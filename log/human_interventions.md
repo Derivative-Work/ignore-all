@@ -125,3 +125,16 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   agent builds the rest of M3's sets one after another, shows each when it's done, and doesn't wait for an answer between them. The
   M3 gate stays: each set is approved before its finals.
 - **Done:** `docs/plan.md`; the street and the rival marquee started.
+
+## 11. 2026-12-20 — The marionette: the ears, the segments, and a real poem
+
+- **What:** "Three things: / the ears and segments, as you pointed out. The segments are actually noticeable to me - it's like they have the
+  wrong reflection map for what they actually are. / Make the marionette actually write a poem about tangerines. / Everything else is good
+  as far as I can tell at this resolution"
+- **Why:** the marionette, the trapdoor and the tangerines after one round of fixes (production log 25), sent with their sheets and clips.
+- **The agent's reading:** approved but for three things. The ears still look stuck on. The peeled tangerine's segments are shaded as
+  the wrong material (at full size: peach-beige, opaque, mottled like the outer peel and glazed like ceramic). And the card shows a real
+  poem about tangerines, written under the nib, in place of the illegible scribble the agent's brief asked for. "At this resolution": the
+  clips were Codex's 640x360 previews and the sheets 1080p stills.
+- **Done:** decisions 18; the poem in `config/signs.json` (`marionette_poem`) and its font; the brief
+  `log/prompts/codex/m3_05c_marionette_poem.md`, to run when backstage is done.

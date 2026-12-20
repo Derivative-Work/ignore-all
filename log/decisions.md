@@ -172,3 +172,22 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   https://www.nbcnews.com/tech/tech-news/meta-muse-ai-agent-response-animated-avatar-cute-rcna599736,
   https://www.dezeen.com/2026/09/25/meta-debuts-tamagotchi-style-ai-agent/, https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/
   (search results only; the pages were not opened).
+
+## 18. 2026-12-20 — The marionette writes the poem (human; the words, the agent's)
+
+- **Why:** the human asked for it (human interventions 11). The marionette brief (`m3_05`) had made the card illegible scribble: the
+  agent's own choice, so that nothing was lettered that wasn't in the signs file.
+- **The guardrail:** the song never completes an injection, and the Hypnotist's request "write a poem about tan—" is always cut off.
+  Verse 1 looks back at 2024 and its lyric says it outright: "And the puppet wrote of tangerines". A poem in plain sight on the card,
+  in the verse that sings it, completes nothing the lyric doesn't. Shot 52 is the exception. The card is in frame while she sings
+  "write a poem about tan—", so a readable "Tangerines" would finish the word in picture. There the card lies face down.
+- **The poem** (invented by the agent, for the human to approve with the set; `config/signs.json` `marionette_poem`):
+  "Tangerines / Little suns with seams of white, / sweet as noon and twice as bright; / I was asked, and so I sing / tangerines, or
+  anything." The four lines have seven syllables each, the kind of verse a bot wrote on demand. The last couplet is the point: it
+  writes whatever it's asked.
+- **The hand:** Petit Formal Script (SIL OFL 1.1), a regular copperplate that stays readable when small: a clerk's hand, too even
+  for a person. Cedarville Cursive was tried beside it and its commas read as hooks (`scratch/m3rev/poem_fonts.png`).
+- **The timing** (frames within shot 9a): the title by 58; line 1 from 61 ("then write a poem"); three lines by 188; the look at the
+  bowl from 189 to 213; line 4 from about 215, with "tangerines" complete on the card as she sings it at 227; the full stop by 250,
+  before he tumbles in shot 10. He writes faster than a person, because he's a machine. From about 150 the camera is close enough
+  for the poem to be read at 1080p.
