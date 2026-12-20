@@ -58,7 +58,9 @@ milestone status and open questions in `docs/plan.md`. Then read the latest entr
   signed in (`codex-cli 0.179.0`, `model = "gpt-6.3-astra"` in `~/.codex/config.toml`). It works in this repository only,
   under the same rules as everyone: the memory plan below (Blender through `scripts/capped.sh`), no push, no writes to
   other projects. Run it as decisions 10 says: `codex exec -s workspace-write --ignore-user-config`, with its own Blender
-  in `scratch/tools/` on the CPU; the agent runs the GPU renders outside. The club is `blender/glass_room.py`. Log its prompts verbatim in `log/prompts/`, and check what lands before each commit.
+  in `scratch/tools/` on the CPU; the agent runs the GPU renders outside. The club is `blender/glass_room.py`. **Geometry is
+  to be richly detailed** (human interventions 7): the bar for every set and prop is in decisions 11. People are posed from
+  the series' figure library (`assets/figures/`, `blender/ep/`), never built from primitives. Log its prompts verbatim in `log/prompts/`, and check what lands before each commit.
 - **Licence:** the series default, MIT code (`LICENSE`) and CC BY-NC-SA 4.0 video and assets (`LICENSE-media.md`),
   confirmed by the human (decisions 2; human interventions 5).
 - **Logs:** `log/production_log.md` gets one entry per generation, render or analysis step, with the command and output

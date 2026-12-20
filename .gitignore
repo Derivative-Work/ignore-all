@@ -2,6 +2,9 @@
 audio/
 renders/
 assets/gen/
+# The series' figure library (MPFB, CC0 system assets) and its textures: copied from all-systems-operational and meta.
+assets/figures/
+assets/mpfb/
 # The human's recordings (the live test, the photo of the cast): checked for account names, emails and anything
 # private before anything is published (brief, shots 18, 57 and 58).
 assets/capture/

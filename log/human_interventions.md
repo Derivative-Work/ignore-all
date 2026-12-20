@@ -82,3 +82,18 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   Microsoft line shortened as proposed.
 - **Done:** the riff is a line of the Volunteer's in `lyrics/as_sung.txt` and the map; shot 54's cues; `card_through` on
   shot 18; M2 started.
+
+## 7. 2026-12-20 — The M2 gate passed; more detail in the geometry; shot 18's material
+
+- **What:** "1. A is fine. It doesn't look like a real performer to me. 2. Color and film finish are good. 3. 16:9 works for
+  me. 4. Yes the lip sync is correct. 5. Yes club and probe are good 6. A few options, see attached as well as
+  ~/Downloads/20231220_125725.mp4. I don't think the employer is necessary for this to sell the point." Then: "on the
+  whole, the geometry could use a *lot* more detail".
+- **Supplied for shot 18:** a photo of the creator at a lab bench with the left hand in a splint beside a keyboard; an X-ray of
+  the hand dated 7 November 2023, with the human's own black boxes over the private fields; and a 7.8 s phone video dated
+  20 December 2023, of the same splinted hand at a microscope.
+- **Why:** the M2 gate's questions (`docs/plan.md`, 7 and 14 to 18).
+- **The agent's reading:** the face is `hyp_a`, the frame 16:9, the look and LongCat stand. The club's layout and the probe are
+  approved to build on; their block-out geometry is not the standard for the film. The employer is not named on the card,
+  and nothing in the picture may name it.
+- **Done:** `docs/plan.md`, `config/picks.json`, `CLAUDE.md`; decisions 11 and 12; M3 started.

@@ -27,6 +27,9 @@ ownership reason as "subscribed" (a paid plan), so the free tier's terms, under 
 - **Code** (`scripts/`, `remotion/`, `blender/`, `config/` and the build files): MIT, see [LICENSE](LICENSE). Where a
   source file holds both code and on-screen text or design, the code is MIT and the frames it renders are CC BY-NC-SA.
 - **Other companies' products** seen in the live-test recordings: their interfaces are their makers', shown as a record.
+- **The figure library's parts** (`assets/figures/`, built in the series' Ever Present; `assets/mpfb/`): MakeHuman's CC0
+  system assets, built with the MPFB add-on under its own licence. Not stored in git.
+- **Other companies' products** in shot 18's photo (2023): incidental.
 - **The generative models and add-ons** (Suno, FLUX.2 [dev], LTX-2.3, LongCat-Video-Avatar 1.6, GPT-6.3 Astra and any
   others logged) are used under their own licences and terms and aren't offered here.
 - **The Suno page records** in `docs/suno/` are Suno's metadata, kept as a record.

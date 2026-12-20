@@ -1,5 +1,5 @@
 {
- "_doc": "Working picks, the AGENT'S, for tests only until the human picks (M2 gate, production log 9). stills: item -> take.",
+ "_doc": "stills: item -> take. hyp_a is the human's pick for the Hypnotist (human interventions 7; the take s100 is the one in the approved lip-sync test). shot4_hyp s100 is the still under the approved lip-sync take.",
  "stills": {
   "hyp_a": "hyp_a_s100",
   "shot4_hyp": "shot4_hyp_s100"

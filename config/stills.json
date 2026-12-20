@@ -1,5 +1,5 @@
 {
- "_doc": "FLUX.2 [dev] stills (scripts/stills.py). Prompt = subject + style. Every surface is prompted blank: every word on screen comes from code. No artist, band, film or performer is named. No green anywhere: green is the Volunteer's LED. Stage 'faces' (M2): four invented candidates for the Hypnotist, for the human to pick from and to check against real performers; no top hat, no white tie. Stage 'shot4' (M2): the lip-sync test's still. Its references are the Blender plate (blender/glass_room.py shot=4) and the working pick of the face: image 1 and image 2 in the prompt.",
+ "_doc": "FLUX.2 [dev] stills (scripts/stills.py). Prompt = subject + style. Every surface is prompted blank: every word on screen comes from code. No artist, band, film or performer is named. No green anywhere: green is the Volunteer's LED. Stage 'faces' (M2): four invented candidates for the Hypnotist, for the human to pick from and to check against real performers; no top hat, no white tie. Stage 'shot4' (M2): the lip-sync test's still. Its references are the Blender plate (blender/glass_room.py shot=4) and the working pick of the face: image 1 and image 2 in the prompt. Stage 'refs' (M3, decisions 11): pictures of each set and prop for the modeller to look at, for the level of detail; never in the film. Those over a block-out take its render as image 1.",
  "model": {
   "unet": "flux2_dev_fp8mixed.safetensors",
   "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
@@ -9,7 +9,8 @@
   "sampler": "euler"
  },
  "styles": {
-  "film": "photographed on 1950s three-strip color film, saturated reds and golds and deep blues, rich blacks, soft key light with a gentle glow around the highlights, fine film grain, natural skin texture, no green anywhere in the picture, no text, no letters, no numbers, no logos"
+  "film": "photographed on 1950s three-strip color film, saturated reds and golds and deep blues, rich blacks, soft key light with a gentle glow around the highlights, fine film grain, natural skin texture, no green anywhere in the picture, no text, no letters, no numbers, no logos",
+  "set": "a real place photographed on 1950s three-strip color film, sharp and richly detailed, true materials with wear, seams, stitching, scratches and fingerprints, saturated reds and golds and deep blues, rich blacks, warm key light, no green anywhere in the picture, every sign, page, card and screen completely blank, no text, no letters, no numbers, no logos"
  },
  "items": {
   "hyp_a": {
@@ -65,6 +66,155 @@
     "hyp_a"
    ],
    "subject": "The supper-club stage of image 1, with the same camera, the same red velvet curtain, the same microphone, the same band in silhouette and the same spotlight, and the woman of image 2 standing at centre stage in the spotlight: the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse. A medium shot of her from the waist up, facing the camera, bare-headed, her lips closed, her hands relaxed and out of the picture, a calm, amused, confident look. Nobody else on the stage but the silhouetted band far behind her, out of focus"
+  },
+  "ref_club_wide": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "refs": [
+    "assets/gen/blender/m2/wide.png"
+   ],
+   "subject": "The same late-1950s supper club as image 1, from the same camera, with the same layout, the same stage, the same gold proscenium and the same curved booths, as it would look built for real: heavy velvet curtains with deep irregular folds, gathered tops and weighted fringed hems, a coffered plaster ceiling with stepped cove mouldings and small recessed lights, panelled walls with quilted fabric insets, brass wall lamps with frosted glass shades, button-tufted booths with piping, patterned carpet with brass edge strips, tables laid with pressed white cloths, small pleated silk lamps, ashtrays, cocktail glasses, folded napkins and little bowls of nuts"
+  },
+  "ref_stage_band": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "refs": [
+    "assets/gen/blender/m2/3_069.png"
+   ],
+   "subject": "The same small nightclub stage as image 1, from the same camera, as it would look built for real, with five real musicians upstage in black silhouette against the glowing red velvet curtain, every outline crisp and natural: a man in a dinner jacket playing a full-size vibraphone with rows of bars and hanging resonator tubes, a man with bongo drums on a stand, a man playing an upright bass with its strings, tuning pegs, scroll and f-hole outline, a drummer seated at a small kit with brushes, hi-hat, cymbals and lugs, and a man playing a muted trumpet with three valves. A chrome microphone on a stand at centre, a turned wooden stool, a round side table, worn polished floorboards with nail heads, brass footlights along the stage edge, cables, a gold-trimmed riser"
+  },
+  "ref_ringside": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "refs": [
+    "assets/gen/blender/m2/5.png"
+   ],
+   "subject": "The same ringside table in a late-1950s supper club as image 1, from the same camera, with the same layout, as it would look for real: a man seen from behind in a well-cut midnight-blue suit with its seams, vents, collar, shirt cuffs and creases and neatly barbered dark hair, his face not visible, a walnut-veneered late-1950s table television with fluted gold knobs, a speaker cloth grille and a softly glowing blank curved screen, a small polished chrome robot sphere with one round glass lens on a red upholstered chair with piping and brass nail heads, a pressed white linen cloth falling in soft uneven folds to the floor, an ashtray, a coffee cup and saucer with a spoon, two cocktail glasses, a matchbook and a folded napkin"
+  },
+  "ref_booth": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "subject": "Close view of a curved red velvet booth in a late-1950s supper club: deep diamond button tufting, piped seams, a rolled top edge with a brass cap rail, a kick plate, a small round table with a pressed white linen cloth in natural uneven folds, a brass table lamp with a pleated gold silk shade and tassel trim, a crystal ashtray, a coupe glass, a small dish of olives, patterned deep-red carpet with a brass edge strip"
+  },
+  "ref_street": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "subject": "Night street in a late-1950s city after rain, seen from the pavement opposite a small nightclub: a curved black glass tile front, a canopy with rows of small round bulbs underneath, a big blank sign panel framed by unlit looping neon tube on standoffs with its transformer boxes and cables, a blank white letter board with rails, brass double doors with porthole windows, framed blank poster cases, a red rope barrier, brick and stone storeys above with sash windows and fire escapes, a wet kerb with a drain, reflections on the asphalt, deep blue sky, no people and no cars"
+  },
+  "ref_rival_window": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "subject": "View from inside a dark supper club through a large front window at night, with a velvet drape at one side and a brass sill rail, rain drops on the glass, across the wet street a cinema-style marquee with a large blank glowing white letter board, chasing rows of round bulbs and unlit neon trim, brick storeys above, deep blue night"
+  },
+  "ref_marionette": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "subject": "A carved wooden marionette of a little clerk with jointed limbs, a painted smooth face with simple features, a tiny grey wool suit with buttons and lapels, strings running up to a wooden control bar out of the picture, sitting at a small round side table with a tiny pen over a blank white card, beside a glazed bowl heaped with fresh tangerines with dimpled peel and stalks, on a small nightclub stage in front of deep red velvet, lit by one warm spotlight"
+  },
+  "ref_mirror": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "subject": "A late-1950s backstage dressing-room mirror ringed with round frosted bulbs in porcelain sockets, its silvering spotted at the edges, set on a cluttered walnut vanity: open lipsticks in gold tubes, a powder puff and compact, hairpins in a dish, brushes in a jar, perfume bottles with atomiser bulbs, a vase of red roses without visible leaves, blank cards tucked into the mirror frame, a dinner jacket on a hanger and a feather boa reflected in the mirror, the glass itself clean and unwritten"
+  },
+  "ref_door": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "subject": "A backstage corridor of a late-1950s theatre, at its end a panelled wooden door with a blank polished brass plate, a worn brass push plate, a ball handle, a keyhole with a large old key, hinges and a kick plate, a transom window above, painted brick walls with conduit, fire buckets, a rope and sandbag on a cleat, stacked blank flats and a costume rail, a caged bulb, scuffed floorboards"
+  },
+  "ref_rival_machine": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "subject": "Inside a late-1950s automated theatre act: a precise mechanical hand of brass rods, pulleys, steel cables and jointed fingers with leather fingertips reaching across a large control panel crowded with rows of toggle switches, rotary knobs, jewel lamps in red and amber and blue, round blank meters, screws and cable looms, on a small stage with a midnight-blue curtain"
+  },
+  "ref_office": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "subject": "A clerk's desk in a late-1950s theatre office: a large open reel-to-reel tape recorder with two empty metal reels, vacuum-fluorescent level meter, bakelite knobs and leatherette case, beside a spiral notepad with a few faint illegible pencil strokes, a pencil with a worn eraser, a brass banker's lamp with a red glass shade, a black rotary telephone with a cloth cord, paper clips, a blotter with ink stains"
+  },
+  "ref_front_desk": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "subject": "A late-1950s hotel front desk at night: a walnut counter with a marble top, a brass bell, a pen set, a long paper scroll lying in folds, behind it a wall of wooden pigeonhole mail slots with brass frames, letters and room keys on heavy fobs, a small lamp with a pleated shade, a telephone switchboard with rows of jacks, patch cords and lamps to one side, marble floor, a long corridor with doors and wall lamps leading away"
+  },
+  "ref_props_desk": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "subject": "Still life of late-1950s business machines on a walnut counter: an ornate nickel-plated cash register with round keys on stems and an open paper receipt curling out, a wall time clock with a brass dial face and no hands or numerals beside a rack of blank punch cards, a teletype machine with its keyboard, type basket and a blank sheet of paper, a pneumatic message tube station of polished brass pipe with a hinged flap and a felt-ended carrier, a black telephone"
+  },
+  "ref_lobby": {
+   "stage": "refs",
+   "style": "set",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 2,
+   "subject": "A late-1950s theatre lobby: a large blank black felt booking board in a brass and walnut frame with grooved rows, a mechanical split-flap tote board with blank black flaps in a steel case, framed blank poster cases with small brass picture lamps, a crystal and brass chandelier, flocked deep red wallpaper, a marble floor with a dark border, a velvet rope on brass posts, a standing ashtray"
   }
  }
 }

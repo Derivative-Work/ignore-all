@@ -8,8 +8,8 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | --- | --- | --- | --- | --- |
 | Setup | **Done** 2026-12-20 (production log 1–4) | Brief mirror, planning chat and Suno captures, the take and its stems, audio checks, the mono fold and the post-filter, logs, licences | Passed 2026-12-20 (human interventions 5) | Post-filter |
 | M1 | **Done** 2026-12-20 (production log 5–7; decisions 7–9; AI changes 2) | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Passed 2026-12-20 (human interventions 6) | WhisperX |
-| M2 | **At the gate** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Approve the look, 16:9 or scope, her face and the lip-sync route | FLUX.2 [dev], the lip-sync model, Blender |
-| M3 | — | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Approve each set | Blender |
+| M2 | **Done** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Passed 2026-12-20 (human interventions 7) | FLUX.2 [dev], the lip-sync model, Blender |
+| M3 | **Started** 2026-12-20 (decisions 11, 12) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Approve each set | Blender |
 | M4 | — | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
 | M5 | — | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
 | M6 | — | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
@@ -35,8 +35,10 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 4. ~~Milestones.~~ Confirmed (human interventions 5).
 5. ~~Licences.~~ The series default, confirmed (human interventions 5).
 6. ~~The planning chat's capture.~~ Published whole: what it says of the human is already public (human interventions 5).
-7. **Shot 18:** is there a 2023 photo of the cast, or is it to be a labelled recreation? Which one-handed layout? Is the
-   employer named?
+7. **Shot 18:** ~~a 2023 photo, or a recreation?~~ A photo, an X-ray and a video, all real; the employer isn't named (human
+   interventions 7). Still open, for the card's words (M5): the picture shows a splint where the brief says "cast"; the
+   X-ray seems to show the break in the hand (the bone behind the ring finger) where the brief says "finger"; and the
+   one-handed layout's name, if it is to be named.
 8. **The live test:** the planning chat's protocol (message 22: a private test cut that finishes the line, an ordinary task,
    three outcomes, one run each) was offered for the brief and isn't in it. Is it the plan? The test cut would be a working
    injection, so it is never uploaded, and it would stay out of git and the release.
@@ -52,12 +54,12 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 
 **M2 gate** (`review/m2/looktest_16x9.mp4`, `looktest_scope.mp4`, `faces.jpg`, `glass_room.jpg`, `lipsync_sung_line.mp4`):
 
-14. **Her face:** `hyp_a`, `hyp_b`, `hyp_c` or `hyp_d`? The tests use `hyp_a` s100, the agent's working pick. Does she, or the
-    one picked, look like a real performer?
-15. **The look:** the colour and the film finish, as they are, or stronger or weaker?
-16. **16:9 or scope?** The agent proposes 16:9.
-17. **The lip sync:** does LongCat pass, moving and against the sound, spoken and sung?
-18. **The Glass Room:** the layout and the probe, before the sets are finished at M3? The band and the owner are stand-ins.
+14. ~~Her face.~~ `hyp_a`; she doesn't look like a real performer to the human (human interventions 7).
+15. ~~The look.~~ Good as it is (human interventions 7).
+16. ~~16:9 or scope?~~ 16:9 (human interventions 7).
+17. ~~The lip sync.~~ Correct (human interventions 7).
+18. ~~The Glass Room.~~ The club and the probe are good to build on; "the geometry could use a *lot* more detail" (human
+    interventions 7; decisions 11).
 
 ## The brief's own open items, for the agent to check
 

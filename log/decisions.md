@@ -94,3 +94,34 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
 - **The alternative,** running Codex with no sandbox, wasn't taken: the human asked for Codex, not for that.
 - Briefs verbatim in `log/prompts/codex/`, its closing reports in `log/codex/`. The agent reads what lands before
   committing it.
+
+## 11. 2026-12-20 — The detail bar for M3 (human: "a *lot* more detail"; the bar itself is the agent's)
+
+- **What was wrong:** M2's club is primitives: ball-and-stick players and owner, curtains as one sine wave, booths as bent
+  boxes, bare walls and tables. It was asked for as a block-out, and looks it.
+- **The bar, for every set and prop:**
+  - nothing in a shot reads as an untouched primitive: every object is built the way the real one is, from its parts
+    (frame, upholstery, piping, buttons, feet, screws, hinges), with bevels, seams and thickness;
+  - cloth is cloth: simulated or sculpted folds with irregular spacing, weight at the hem, gathers at the top, no regular
+    sine waves;
+  - people come from the series' figure library, posed and dressed, never from balls and rods;
+  - rooms have their trim: mouldings, panels, skirting, light fittings, stage hardware, and tables laid with things used;
+  - surfaces carry wear and variation at a small scale: grain, pile, scratches, fingerprints, stitching;
+  - each is checked in a close-up at final quality, not only in its shot's framing.
+- **What doesn't change:** the approved layout, light, colour and the probe's design.
+- **References:** FLUX.2 pictures of each place, made over the block-out renders where there are some, show Codex the level of
+  detail. They are references only: nothing in the film is taken from them, and the geometry is modelled.
+- **People:** the MPFB figure library (`assets/figures/figures.blend`, sha256 `a587ce45…`) and `blender/ep/`, from meta's
+  `kits/ep-people` and All Systems Operational's textures, both read only.
+
+## 12. 2026-12-20 — Shot 18's material (agent; for the human at M5)
+
+- **Copies, without their metadata:** the video's file held the GPS position of where it was shot. The repository has a copy
+  without it, and without the sound, which the shot doesn't use (`assets/capture/shot18/`, git-ignored). The three
+  black boxes on the X-ray were checked: nothing is left under them.
+- **Proposed:** the X-ray first, close on the break, then the photo from the splinted hand and keyboard out to the whole
+  picture. Both are real, dated and need no explaining. The crop leaves out the product names at the photo's right edge.
+- **The video is the weakest of the three for this:** the hand is in it for under half of its length, beside a board game's
+  box art, and the screen's window has a title.
+- **The card's words against the pictures** (`docs/plan.md`, 7): "cast" or splint, "finger" or hand. The agent isn't a
+  radiologist: the human says.
