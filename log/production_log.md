@@ -111,3 +111,31 @@ Human interventions 4; decisions 4.
   `timing/bars.json` and `audio/check/click_bars.wav`. The pulse is steady; the bar phase isn't sure. Margins run from
   1.05 to 2.70, under 1.3 in four of twelve passages, and the phase moves between sections (Bridge, Verse 4, Outro).
   **No cut depends on it:** every cut hangs on a word, or on the nearest pulse (shots 2 and 47).
+
+## 7. 2026-12-20 — M1: the timing map, the edit's sound and the slate (CPU)
+
+Decisions 7–9.
+
+- **The shots:** `config/shots.json`, the brief's table verbatim with an anchor for each cut, and two proposed inserts;
+  `config/edl.json`, the edit list.
+- **The map:** `.venv/bin/python -I scripts/timing_map.py` (Chapter One's, without its bells and added sounds) →
+  `timing/map.json` and `edit/audio_edl.md`. 60 shots, contiguous, 8,895 frames, 6:10.62; 68 lines.
+  - By type: Blender sets 165 s, generated performer 91 s, probe 66 s, code 22 s, real footage 27 s (the closing's
+    placeholders included).
+  - Shortest: the probe's "No." (53) 1.04 s; 23, 31 and 6 about 2 s. Longest inside the song: 51 (three cuts inside it)
+    18.3 s, 22 (the probe and its owner) 15.9 s, 54 12.5 s, 16 11.4 s, 9a and 48 10.7 s.
+- **The edit's sound:** `.venv/bin/python -I scripts/audio_edit.py` → `edit/audio/ignore-all-edit-nofallback.wav` (48 kHz,
+  24-bit, both channels the same sample for sample), a copy with a tick on every cut (`-cutcheck`), the unfiltered fold
+  for comparison (`-unfiltered`), and `timing/audio_edit.json`. Gain +1.9 dB: **−14.4 LUFS, −1.0 dBTP.** The peak stops it
+  short of −14, with no limiter, as in Chapter One.
+- **The cut:** found from the aligner's letter times on both vocal stems and the master's level in 10 ms steps (inline).
+  Checked: silence from the cut's frame on, and in the advisory.
+- **The slate:** `.venv/bin/python -I scripts/m1_review.py` → `review/m1_slate_nofallback.mp4` (960×540, the shot, its times
+  and description, the cue inside it, and the line being sung) and `edit/captions_draft.srt`. Ten frames looked at.
+- **Corrections to entry 6.** Seven words score under 0.3, not eight (four of them "I", "An" and "in"; the others "ALL",
+  "came" and "door"). And "each line's first word sits on an onset" was written without a check, and isn't so: at 23 of
+  68 lines the stem's level doesn't rise by 6 dB at the aligned start. Looked at in 60 ms steps, those starts are in the
+  right place, but at the shouts and some sung lines the voice comes in 0.1 to 0.2 s before the aligner's time, and 0.3 s
+  before it at "I came in by the door". The cuts there (the ends of 13, 15a, 16, 33 and 50, and the last cue in 51) were moved ahead
+  of the voice, by 0.2 s or 0.35 s. `timing/words.json` is unchanged, so captions built from it start late by as much on those lines: to settle
+  before the captions.

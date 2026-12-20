@@ -1,0 +1,49 @@
+{
+ "_doc": "The audio edit list (brief: the opening card is silent, and the last shout is cut mid-word to silence and black). Edit time runs from the first frame of shot 1. The music is the take from its first sample, never stretched, after 5 s of silence. It ends inside \"INSTRUCTIONS\" of the hundredth shout: the voice's \"c\" closes at 328.62 s of song time and its \"sh\" starts at 328.67 s; 328.625 is the frame edge between them. Everything after is silence until the live test's own sound. masters: the post-filtered mono (scripts/postfilter.sh) and, for comparison, the fold it was made from. scripts/audio_edit.py folds either to exactly one signal in both channels (decisions 4). Written out for reading as edit/audio_edl.md by scripts/timing_map.py.",
+ "take": "audio/song/ignore-all-suno.wav",
+ "masters": {
+  "nofallback": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
+  "unfiltered": "audio/mix/ignore-all-mono.wav"
+ },
+ "default_master": "nofallback",
+ "segments": [
+  {
+   "id": "advisory",
+   "type": "silence",
+   "dur_s": 5.0,
+   "why": "shot 1: the VIEWER ADVISORY card, silent, about 5 seconds (brief)"
+  },
+  {
+   "id": "song",
+   "type": "song",
+   "from": {
+    "song_s": 0.0
+   },
+   "to": {
+    "song_s": 328.625
+   },
+   "fade_out_ms": 3,
+   "why": "the take from its first sample to the cut inside the hundredth shout (INSTRUC—); a 3 ms fade so the cut doesn't click"
+  },
+  {
+   "id": "tail",
+   "type": "silence",
+   "to_end_of_shot": "59",
+   "why": "black and silence, the live test and the end cards; the live test brings its own sound"
+  }
+ ],
+ "dropped": [
+  {
+   "song_s": [
+    328.625,
+    333.92
+   ],
+   "why": "the end of \"INSTRUCTIONS\" and the band's last hit (328.9 s): cut by the brief"
+  }
+ ],
+ "sounds": [],
+ "loudness": {
+  "target_lufs": -14,
+  "max_true_peak_dbtp": -1.0
+ }
+}

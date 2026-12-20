@@ -1,10 +1,11 @@
 """M1: apply the audio edit list -> edit/audio/ignore-all-edit-<master>.wav (48 kHz stereo, 24-bit).
 
 Reads timing/map.json (scripts/timing_map.py): the song segments are copied sample for sample onto the edit timeline
-with their fades (never stretched), the added sounds are laid on top, and one gain brings the song to the brief's
--14 LUFS integrated if the true peak allows (config/edl.json loudness; no limiter: the final master is M6's).
-Also writes a cut-check copy with a tick on every shot cut.
-Usage: .venv/bin/python -I scripts/audio_edit.py [nofallback|fallback|premix ...]      (CPU, a few seconds each)
+with their fades (never stretched), folded to exactly one signal in both channels (decisions 4), the added sounds are
+laid on top, and one gain brings the song to the series' -14 LUFS integrated if the true peak allows (config/edl.json
+loudness; no limiter). Also writes a cut-check copy with a tick on every shot cut.
+From Chapter One's (same author, MIT), with the mono fold.
+Usage: .venv/bin/python -I scripts/audio_edit.py [nofallback|unfiltered ...]      (CPU, a few seconds each)
 """
 import json
 import re
@@ -43,6 +44,7 @@ def build(name):
     src = ROOT / EDL["masters"][name]
     song, sr = sf.read(str(src), dtype="float64", always_2d=True)
     assert sr == SR
+    song = np.repeat(song.mean(1, keepdims=True), 2, axis=1)
     n = int(round(MAP["duration"] * SR))
     music = np.zeros((n, 2))
     for s in MAP["segments"]:

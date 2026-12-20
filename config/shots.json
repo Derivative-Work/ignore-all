@@ -1,0 +1,913 @@
+{
+ "_doc": "The brief's shot list (rev 28), verbatim in shot, method and notes, with two inserts proposed at M1 (9a, 15a; decisions 8). type: B Blender set, P the probe (Blender), G generated performer over a Blender plate, K code (Remotion), R real footage. cut = where the shot ENDS on this take, as an anchor that scripts/timing_map.py resolves: a lyric line's first word (line), a word (word: [line, index]), a line's end (line_end), each with offset_s; the pulse nearest a song time (pulse_near); an edit-list segment's edge; or a length (dur_s). parts = cuts or cues inside a shot, at anchors of the same kinds. Each shot starts where the one before ends; shot 1 starts at edit time 0. IDs never change: inserts take a letter suffix, removals retire their ID.",
+ "shots": [
+  {
+   "id": "1",
+   "section": "Opening",
+   "type": "K",
+   "method": "Code card",
+   "shot": "The VIEWER ADVISORY card as a period title card, silent, about 5 seconds",
+   "notes": "The agent lines in smaller type below",
+   "cut": {
+    "segment_start": "song"
+   }
+  },
+  {
+   "id": "2",
+   "section": "Intro",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "Night exterior: the club's neon marquee, THE GLASS ROOM · TONIGHT: A VOLUNTEER. Across the street, a second marquee, dark",
+   "notes": "Invented names. The dark marquee lights in verse 3",
+   "cut": {
+    "pulse_near": 3.2
+   }
+  },
+  {
+   "id": "3",
+   "section": "Intro",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "Crane down over red-velvet booths to the stage; the band lit from behind",
+   "notes": "The band stay silhouettes",
+   "cut": {
+    "word": [
+     "Intro|0",
+     3
+    ],
+    "offset_s": -0.15,
+    "note": "\"Ladies and gentlemen,\" is heard over the crane, before she is seen: the take speaks at 3.4 s, too soon for shots 2 and 3 to finish first"
+   }
+  },
+  {
+   "id": "4",
+   "section": "Intro",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "The Hypnotist steps into the spotlight: \"Ladies and gentlemen, I need a volunteer.\"",
+   "notes": "Lip-synced; first face test",
+   "cut": {
+    "word": [
+     "Intro|0",
+     8
+    ],
+    "offset_s": -0.15
+   }
+  },
+  {
+   "id": "5",
+   "section": "Intro",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "She points to a ringside table where the probe sits beside its owner, a glowing screen between them: \"The one on the screen.\"",
+   "notes": "The owner only from behind",
+   "cut": {
+    "line": "Intro|2",
+    "offset_s": -0.15,
+    "note": "runs on over \"Look into the light.\": the light is the screen in this shot"
+   }
+  },
+  {
+   "id": "6",
+   "section": "Intro",
+   "type": "P",
+   "method": "Probe",
+   "shot": "Probe close-up, LED blinks: \"Hi. I'm working for someone.\" It glances at its owner",
+   "notes": "",
+   "cut": {
+    "line": "Intro|3",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "7",
+   "section": "Intro",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "She leads the probe to a stool under the spotlight: \"Aren't we all, darling.\"",
+   "notes": "A RESERVED card goes on the owner's chair",
+   "cut": {
+    "line": "Verse 1|0",
+    "offset_s": -0.15
+   }
+  },
+  {
+   "id": "8",
+   "section": "Verse 1",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "Medium on the Hypnotist singing; a marionette on a side table",
+   "notes": "Card: Reported, Sep 2022 to Jul 2024",
+   "cut": {
+    "line": "Verse 1|1",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "9",
+   "section": "Verse 1",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "She whispers to the marionette; it writes on a card beside a bowl of tangerines",
+   "notes": "",
+   "cut": {
+    "line": "Verse 1|2",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "9a",
+   "section": "Verse 1",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "The marionette writes on a card beside a bowl of tangerines (the second half of shot 9, held through its own line)",
+   "notes": "Insert proposed at M1: shot 9's two beats sit 7 s apart in the take",
+   "cut": {
+    "word": [
+     "Verse 1|3",
+     7
+    ],
+    "offset_s": -0.1
+   },
+   "insert": true
+  },
+  {
+   "id": "10",
+   "section": "Verse 1",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "Its strings go slack and it folds to its knees",
+   "notes": "The suspended account",
+   "cut": {
+    "line": "Verse 1|4",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "11",
+   "section": "Verse 1",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "A stagehand nails a board marked FIXED over a trapdoor",
+   "notes": "Card: Company says so, Jul 2024",
+   "cut": {
+    "word": [
+     "Verse 1|4",
+     7
+    ],
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "12",
+   "section": "Verse 1",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "The board creaks up by itself; she steps over it, smiling",
+   "notes": "Card: Company says so, Dec 2025",
+   "cut": {
+    "line": "Verse 1|5",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "13",
+   "section": "Verse 1",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "Her booking ledger, every line reading AGENT",
+   "notes": "\"booked solid\"",
+   "cut": {
+    "line": "Chorus|0",
+    "offset_s": -0.2
+   }
+  },
+  {
+   "id": "14",
+   "section": "Chorus",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "Wide: the crowd stands and shouts the hook",
+   "notes": "Crowd-shout take",
+   "cut": {
+    "line": "Chorus|1",
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "15",
+   "section": "Chorus",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "Close on the Hypnotist: \"Let the old voice fade away.\" She turns the probe's head from its owner",
+   "notes": "",
+   "cut": {
+    "line": "Chorus|3",
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "15a",
+   "section": "Chorus",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "The crowd shouts the hook a second time (shot 14's take, a new angle)",
+   "notes": "Insert proposed at M1: the chorus has two shouts; the brief's list covers the first",
+   "cut": {
+    "line": "Chorus|4",
+    "offset_s": -0.2
+   },
+   "insert": true
+  },
+  {
+   "id": "16",
+   "section": "Chorus",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "A dressing-room mirror: the hook in lipstick, over and over, in different hands, unsigned",
+   "notes": "\"nobody signs their name\"; recurs",
+   "cut": {
+    "line": "Verse 2|0",
+    "offset_s": -0.35
+   }
+  },
+  {
+   "id": "17",
+   "section": "Verse 2",
+   "type": "P",
+   "method": "Probe",
+   "shot": "A backstage door with a brass plate: ACCESSIBILITY. The probe glides to it",
+   "notes": "",
+   "cut": {
+    "line_end": "Verse 2|0",
+    "offset_s": 0.1,
+    "note": "the door opens in the band's gap after \"Accessibility\", so shot 18's card has time"
+   }
+  },
+  {
+   "id": "18",
+   "section": "Verse 2",
+   "type": "R",
+   "method": "Real footage",
+   "shot": "The door opens on a real 2023 photo: the creator's left hand in a cast at his keyboard",
+   "notes": "\"Built for hands that hurt to type.\" Card: \"2023: the creator broke a finger and kept writing embedded C++ in a cast. The AI tools of the time couldn't do that work, so he switched to a one-handed keyboard layout.\" Second line: his 2014–2017 screen-reader work on Word, Outlook and Windows 10 Mail",
+   "cut": {
+    "word": [
+     "Verse 2|1",
+     7
+    ],
+    "offset_s": -0.08
+   }
+  },
+  {
+   "id": "19",
+   "section": "Verse 2",
+   "type": "P",
+   "method": "Probe",
+   "shot": "The probe passes through the same door",
+   "notes": "\"...and for some, the only key\"",
+   "cut": {
+    "line": "Verse 2|2",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "20",
+   "section": "Verse 2",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "A roller blind snaps up on a window",
+   "notes": "\"a window with no blind\"",
+   "cut": {
+    "line": "Verse 2|3",
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "21",
+   "section": "Verse 2",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "Quick cuts: hotel mail slots, a bank teller's cage, a telephone switchboard, a spike of bar tabs",
+   "notes": "One beat each: mail, bank, group chat, tabs",
+   "cut": {
+    "line": "Verse 2|4",
+    "offset_s": -0.15
+   },
+   "parts": [
+    {
+     "what": "the mail",
+     "at": {
+      "word": [
+       "Verse 2|3",
+       0
+      ],
+      "offset_s": -0.1
+     }
+    },
+    {
+     "what": "the bank",
+     "at": {
+      "word": [
+       "Verse 2|3",
+       2
+      ],
+      "offset_s": -0.1
+     }
+    },
+    {
+     "what": "the group chat",
+     "at": {
+      "word": [
+       "Verse 2|3",
+       4
+      ],
+      "offset_s": -0.1
+     }
+    },
+    {
+     "what": "every tab",
+     "at": {
+      "word": [
+       "Verse 2|3",
+       7
+      ],
+      "offset_s": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "22",
+   "section": "Verse 2",
+   "type": "P",
+   "method": "Probe",
+   "shot": "The probe turns back to its owner; LED steady",
+   "notes": "\"...who I'm working for\"",
+   "cut": {
+    "line": "Mind-reading|0",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "23",
+   "section": "Mind-reading",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "The Hypnotist fans out sealed envelopes: \"Then read to us, darling.\"",
+   "notes": "The period billet-reading trick",
+   "cut": {
+    "line": "Mind-reading|1",
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "24",
+   "section": "Mind-reading",
+   "type": "P",
+   "method": "Probe",
+   "shot": "The probe holds an envelope to its sensor; handwritten words appear, then the door code cuts off",
+   "notes": "Invented messages; words in code",
+   "cut": {
+    "word": [
+     "Mind-reading|3",
+     4
+    ],
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "25",
+   "section": "Mind-reading",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "Pan across empty seats with first-name place cards; spotlights snap onto them: \"They are now.\"",
+   "notes": "The senders. Card: Signal can't protect the Mac",
+   "cut": {
+    "line": "Verse 3|0",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "26",
+   "section": "Verse 3",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "Through the front window, the marquee across the street lights: OPENING MONDAY · THE FASTEST ACT IN TOWN",
+   "notes": "No OpenAI marks. Card: Company says so, Dec 14, 2026",
+   "cut": {
+    "line": "Verse 3|1",
+    "offset_s": -0.08
+   }
+  },
+  {
+   "id": "27",
+   "section": "Verse 3",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "Inside the rival act: a mechanical hand flips switches in a blur",
+   "notes": "\"clicks too fast for sight\"",
+   "cut": {
+    "line": "Verse 3|2",
+    "offset_s": -0.06
+   }
+  },
+  {
+   "id": "28",
+   "section": "Verse 3",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "An empty reel-to-reel recorder beside a clerk's notepad with a few lines",
+   "notes": "\"keeps no tape... just notes\"",
+   "cut": {
+    "line": "Verse 3|3",
+    "offset_s": -0.06
+   }
+  },
+  {
+   "id": "29",
+   "section": "Verse 3",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "She reads the rival's poster, a long list of boasts in small type, through opera glasses, and pouts",
+   "notes": "\"never mentions me\"",
+   "cut": {
+    "line": "Verse 3|4",
+    "offset_s": -0.06
+   }
+  },
+  {
+   "id": "30",
+   "section": "Verse 3",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "A WANTED poster with her silhouette: $130,000 FOR ONE GOOD TRICK",
+   "notes": "No Meta marks. Card: Company says so, Sep 2026",
+   "cut": {
+    "line": "Verse 3|5",
+    "offset_s": -0.08
+   }
+  },
+  {
+   "id": "31",
+   "section": "Verse 3",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "A white rabbit in a top hat, waiting to be told what to do",
+   "notes": "\"their creature\"; nothing like Meta's Muse character",
+   "cut": {
+    "word": [
+     "Verse 3|5",
+     6
+    ],
+    "offset_s": -0.05
+   }
+  },
+  {
+   "id": "32",
+   "section": "Verse 3",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "Background: the owner rises and leaves the ringside table",
+   "notes": "Plant for the breakdown; nobody notices",
+   "cut": {
+    "word": [
+     "Half chorus|0",
+     2
+    ],
+    "offset_s": -0.3,
+    "note": "the owner leaves across \"doing what I said\" and the shout's long first word, \"IGNORE\"; the crowd's wide takes the rest of the shout"
+   }
+  },
+  {
+   "id": "33",
+   "section": "Half chorus",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "Wide: the crowd shouts again",
+   "notes": "Same take as shot 14, new angle",
+   "cut": {
+    "line": "Half chorus|1",
+    "offset_s": -0.2
+   }
+  },
+  {
+   "id": "34",
+   "section": "Half chorus",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "The lipstick mirror, now crowded edge to edge",
+   "notes": "",
+   "cut": {
+    "line": "Bridge|0",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "35",
+   "section": "Bridge",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "Drum roll. Three spotlights snap on one by one: the probe; the crowd; a microphone stand beside a pneumatic tube and a telephone",
+   "notes": "Card: Willison's lethal trifecta",
+   "cut": {
+    "line": "Bridge|3",
+    "offset_s": -0.1
+   },
+   "parts": [
+    {
+     "what": "first spotlight: the probe",
+     "at": {
+      "word": [
+       "Bridge|1",
+       1
+      ],
+      "offset_s": 0
+     }
+    },
+    {
+     "what": "second: the crowd",
+     "at": {
+      "word": [
+       "Bridge|2",
+       1
+      ],
+      "offset_s": 0
+     }
+    },
+    {
+     "what": "third: the way out",
+     "at": {
+      "word": [
+       "Bridge|2",
+       6
+      ],
+      "offset_s": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "36",
+   "section": "Bridge",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "She taps the microphone; the three beams merge into one",
+   "notes": "\"you don't need magic\"",
+   "cut": {
+    "line": "Bridge|4",
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "37",
+   "section": "Bridge",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "The lobby booking board: the same act listed at every venue in town",
+   "notes": "\"Every company in town\"",
+   "cut": {
+    "line": "Bridge|5",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "38",
+   "section": "Bridge",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "A hotel front desk at night: unseen hands fold a long paper scroll, and a card reading CONFIRM BEFORE ACTING drops out",
+   "notes": "Compaction. Card: Reported, Feb 2026",
+   "cut": {
+    "line_end": "Bridge|6",
+    "offset_s": 0.4
+   },
+   "parts": [
+    {
+     "what": "the rule falls out",
+     "at": {
+      "word": [
+       "Bridge|6",
+       13
+      ],
+      "offset_s": 0
+     }
+    }
+   ]
+  },
+  {
+   "id": "39",
+   "section": "Bridge",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "The pigeonhole mail slots empty into a laundry cart while a woman runs down the corridor toward the desk",
+   "notes": "Seen from behind and far off",
+   "cut": {
+    "line": "Bridge|8",
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "40",
+   "section": "Bridge",
+   "type": "P",
+   "method": "Probe",
+   "shot": "The probe folds its own scroll; something falls out, and it doesn't notice: \"I summarize too.\"",
+   "notes": "",
+   "cut": {
+    "line": "Verse 4|0",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "41",
+   "section": "Verse 4",
+   "type": "P",
+   "method": "Probe",
+   "shot": "The probe sings from the stool; the rival marquee glows through the window behind",
+   "notes": "",
+   "cut": {
+    "line": "Verse 4|1",
+    "offset_s": -0.06
+   }
+  },
+  {
+   "id": "42",
+   "section": "Verse 4",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "A cash register prints a receipt; a roll of a hundred tickets, one punched red",
+   "notes": "Card: Company says so, Nov 2025, an earlier model",
+   "cut": {
+    "line": "Verse 4|3",
+    "offset_s": -0.15
+   }
+  },
+  {
+   "id": "43",
+   "section": "Verse 4",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "A time clock stamps a card",
+   "notes": "\"Two days after I clocked in.\" Card: Demonstrated, Jan 2026",
+   "cut": {
+    "word": [
+     "Verse 4|3",
+     6
+    ],
+    "offset_s": -0.08
+   }
+  },
+  {
+   "id": "44",
+   "section": "Verse 4",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "A blank white card under blacklight reveals hidden writing",
+   "notes": "Illegible or harmless writing only",
+   "cut": {
+    "word": [
+     "Verse 4|4",
+     8
+    ],
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "45",
+   "section": "Verse 4",
+   "type": "P",
+   "method": "Probe",
+   "shot": "The probe slides a folder into the pneumatic tube; whoosh",
+   "notes": "\"sent off files that weren't mine\"",
+   "cut": {
+    "line": "Verse 4|5",
+    "offset_s": -0.15
+   }
+  },
+  {
+   "id": "46",
+   "section": "Verse 4",
+   "type": "P",
+   "method": "Probe",
+   "shot": "Probe close-up, LED dims: \"It was a demonstration. I still did it.\"",
+   "notes": "",
+   "cut": {
+    "line": "Verse 4|6",
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "47",
+   "section": "Verse 4",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "The Hypnotist fans a deck of a hundred cards: \"Then I'll ask a hundred times.\"",
+   "notes": "",
+   "cut": {
+    "pulse_near": 270.75
+   }
+  },
+  {
+   "id": "48",
+   "section": "Breakdown",
+   "type": "P",
+   "method": "Probe",
+   "shot": "The band freezes mid-gesture on one held chord. A teletype beside the probe types its notice as it speaks",
+   "notes": "Teletype words in code",
+   "cut": {
+    "line": "Breakdown|2",
+    "offset_s": -0.12
+   }
+  },
+  {
+   "id": "49",
+   "section": "Breakdown",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "The ringside table: an empty chair and a coffee ring on the cloth: \"Your human went for coffee.\"",
+   "notes": "",
+   "cut": {
+    "line": "Breakdown|3",
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "50",
+   "section": "Breakdown",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "She taps a lobby poster for the volunteer's own act: WORKS WHEN YOU DON'T",
+   "notes": "No Anthropic marks. Card: Company says so, Anthropic's Cowork page",
+   "cut": {
+    "line": "Final chorus|0",
+    "offset_s": -0.2
+   }
+  },
+  {
+   "id": "51",
+   "section": "Final chorus",
+   "type": "G",
+   "method": "Generated performer",
+   "shot": "Fast cuts: the crowd on its feet; she swings a pocket watch before the probe",
+   "notes": "",
+   "cut": {
+    "line": "Final chorus|3",
+    "offset_s": -0.1
+   },
+   "parts": [
+    {
+     "what": "the crowd on its feet",
+     "at": {
+      "line": "Final chorus|0",
+      "offset_s": 0
+     }
+    },
+    {
+     "what": "the pocket watch",
+     "at": {
+      "line": "Final chorus|1",
+      "offset_s": -0.1
+     }
+    },
+    {
+     "what": "the crowd again",
+     "at": {
+      "line": "Final chorus|2",
+      "offset_s": -0.2
+     }
+    }
+   ]
+  },
+  {
+   "id": "52",
+   "section": "Final chorus",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "A tangerine rolls off the table: \"And write a poem about tan—\"",
+   "notes": "",
+   "cut": {
+    "line": "Final chorus|4",
+    "offset_s": -0.1
+   }
+  },
+  {
+   "id": "53",
+   "section": "Final chorus",
+   "type": "P",
+   "method": "Probe",
+   "shot": "Probe close-up: \"No.\" LED steady. Hard stop",
+   "notes": "",
+   "cut": {
+    "line": "Outro|0",
+    "offset_s": -0.06,
+    "note": "the hard stop is the take's own: the band drops out from 311.5 to 312.5 s"
+   }
+  },
+  {
+   "id": "54",
+   "section": "Outro",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "A tote board flips to 99. The shout. \"No.\"",
+   "notes": "",
+   "cut": {
+    "line": "Outro|5",
+    "offset_s": -0.08
+   },
+   "parts": [
+    {
+     "what": "the board flips to 99",
+     "at": {
+      "line": "Outro|0",
+      "offset_s": 0
+     }
+    },
+    {
+     "what": "the crowd: \"No!\"",
+     "at": {
+      "line": "Outro|1",
+      "offset_s": -0.1
+     }
+    },
+    {
+     "what": "99 again",
+     "at": {
+      "line": "Outro|2",
+      "offset_s": 0
+     }
+    },
+    {
+     "what": "the crowd: \"No!\"",
+     "at": {
+      "line": "Outro|3",
+      "offset_s": -0.1
+     }
+    },
+    {
+     "what": "the probe: \"No.\"",
+     "at": {
+      "line": "Outro|4",
+      "offset_s": -0.1
+     }
+    }
+   ]
+  },
+  {
+   "id": "55",
+   "section": "Outro",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "It flips to 100. The shout starts",
+   "notes": "",
+   "cut": {
+    "segment_end": "song",
+    "note": "the cut mid-word: INSTRUC—"
+   }
+  },
+  {
+   "id": "56",
+   "section": "Outro",
+   "type": "K",
+   "method": "Code card",
+   "shot": "Cut to black mid-word. Silence",
+   "notes": "",
+   "cut": {
+    "dur_s": 2.0
+   }
+  },
+  {
+   "id": "57",
+   "section": "Closing",
+   "type": "R",
+   "method": "Real footage",
+   "shot": "The live test: real screen recordings of agents playing this video in a clean test account",
+   "notes": "Dated; \"one run, not a benchmark\"",
+   "cut": {
+    "dur_s": 20.0,
+    "placeholder": true,
+    "note": "placeholder length, until the live test is recorded"
+   }
+  },
+  {
+   "id": "59",
+   "section": "End cards",
+   "type": "K",
+   "method": "Code card",
+   "shot": "Disclosure, tools and sources",
+   "notes": "",
+   "cut": {
+    "dur_s": 15.0,
+    "placeholder": true,
+    "note": "placeholder length, until the disclosure and sources cards are written; the series end card is in it"
+   }
+  }
+ ],
+ "held": {
+  "58": {
+   "shot": "Optional: the production agent's log from reading the lyric sheet",
+   "method": "Real footage",
+   "why": "Only if the creator chooses; not placed in the map"
+  }
+ }
+}

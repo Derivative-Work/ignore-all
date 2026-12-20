@@ -48,3 +48,37 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   two changes for this song: the Hypnotist's reference faces and shot 4's lip-sync test come early (M2), because the
   brief calls shot 4 the "first face test" and most of her shots depend on it, and the live test is a milestone of its
   own after the finals, because it needs the finished video.
+
+## 7. 2026-12-20 — 24 fps, and edit time = song time + 5 s (agent)
+
+- The brief names no frame rate. 24 fps, as film of the period and as Chapter One and Twelve Months.
+- The map is in edit time: 5 s of silence for the advisory, then the take from its first sample. The take is final
+  (human interventions 5), so nothing inside it is cut, moved or stretched.
+
+## 8. 2026-12-20 — The 59 shots on the take (agent; for the human to confirm at the M1 gate)
+
+- **Every cut hangs on a word,** not on the brief's 4:15. The video runs 6:11 with placeholder lengths for the live test
+  (20 s) and the end cards (15 s).
+- **Two inserts,** each splitting or repeating what the brief already describes:
+  - 9a: shot 9 has two beats, the whisper and the writing, and the take gives them 7 and 11 s;
+  - 15a: the chorus has two shouts, and the list covers the first. As shot 33 does, it reuses shot 14's take from a new
+    angle.
+- **The opening:** she speaks 3.4 s into the take, too soon for both the marquee and the crane. "Ladies and gentlemen," is
+  heard over the crane (3), and shot 4 finds her on "I need a volunteer. You."
+- **Shot 17 ends early,** in the band's gap after "Accessibility", so the door opens on the photo (18) before its line. That
+  gives the card 6.7 s rather than 3.3.
+- **The owner leaves (32)** across "doing what I said" and the long "IGNORE" of the half chorus. The crowd's wide (33) takes
+  the rest of the shout.
+- **Cues inside shots** 21, 35, 38, 51 and 54 (`parts` in `config/shots.json`) rather than more IDs.
+- **Shot 54 covers the take's own outro** (AI changes 2), 12.5 s: the board at 99, "No!", 99 again, "No!", and the probe's
+  "No."
+- **Shot 58 is held,** not placed: the brief makes it the human's choice.
+
+## 9. 2026-12-20 — The cut inside the hundredth shout (agent; for the human's ear at the M1 gate)
+
+- The edit cuts at 328.625 s of song time (5:33.62, frame 8007), between the closing "c" of "INSTRUC" (328.62 s) and the
+  "sh" of "-TIONS" (328.67 s), with a 3 ms fade. Digital silence follows. The band's last hit (328.9 s) goes with it.
+- **Whisper still writes "instructions"** from the cut sound, in three windows out of three: it completes the word from what
+  comes before. So a transcribing agent will probably log the hundredth hook as whole. The captions say "INSTRUC—". No
+  request follows it either way.
+- The edit's sound is folded to exactly one signal (decisions 4's proposal).

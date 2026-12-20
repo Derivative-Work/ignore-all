@@ -51,7 +51,9 @@ milestone status and open questions in `docs/plan.md`. Then read the latest entr
   `audio/mix/ignore-all-mono-m6f10k-nofallback.wav` (`scripts/postfilter.sh`; run music-deslop in place, never modify
   it). Never post-filter the stereo. Any change to the music is made before the fold and the post-filter. The
   human approved the master by ear, and the take is final and whole: no separate takes, no new voices (human
-  interventions 5).
+  interventions 5). `timing/map.json` (`scripts/timing_map.py`) is the one timing source, in edit time: **edit time = song
+  time + 5 s**, at 24 fps. The edit's sound is `edit/audio/ignore-all-edit-nofallback.wav` (`scripts/audio_edit.py`), cut
+  inside the hundredth shout (decisions 9). To move a cut, change its anchor in `config/shots.json` and run both again.
 - **3D modelling is Codex's job,** with GPT-6.3 Astra (human interventions 4; decisions 5). Codex is installed and
   signed in (`codex-cli 0.179.0`, `model = "gpt-6.3-astra"` in `~/.codex/config.toml`). It works in this repository only,
   under the same rules as everyone: the memory plan below (Blender through `scripts/capped.sh`), no push, no writes to
@@ -65,7 +67,7 @@ milestone status and open questions in `docs/plan.md`. Then read the latest entr
   One git commit per logged step. A contact sheet for every render goes to `review/<shot>.jpg`.
 - **Seeds:** every random process reads its seed from `config/seeds.json`; main 100 (the hundredth try, where the song
   cuts out; decisions 3).
-- **Shot IDs** (1–59) never change: inserts take a letter suffix, removals retire their ID.
+- **Shot IDs** (1–59, with the inserts 9a and 15a proposed at M1) never change: inserts take a letter suffix, removals retire their ID.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (140 GB free at setup, 86% used; a song
   leaves 20–50 GB).
