@@ -107,3 +107,11 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **The agent's reading:** "cast" stands. "Broke a finger" (the brief, and the human in the planning chat) becomes a broken
   bone in the left hand, as the X-ray shows. The layout is named on the card.
 - **Done:** decisions 13; `docs/plan.md`, 7.
+
+## 9. 2026-12-20 — Codex at Extra High effort
+
+- **What:** "for follow-up rounds: I upgraded my plan (was running out of usage); use Astra Extra High effort moving forward"
+- **Why:** the human had set the effort to "medium" to save usage on the Codex plan.
+- **The agent's reading:** every Codex round from here on, with the same model: GPT-6.3 Astra at `xhigh`.
+- **Done:** the fixes round on The Glass Room (`m3_02`) was six minutes in at medium; stopped and resumed at `xhigh`, in the same
+  session with its work kept (`log/prompts/codex/m3_02b_continue.md`). Decisions 14; `CLAUDE.md`.

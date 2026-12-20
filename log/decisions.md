@@ -135,3 +135,9 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   brief itself isn't changed: it is the human's document.
 - **The layout's source,** for the description: Karabiner-Elements' public rule list has it as "half-qwerty keyboard
   emulation (rev 2)", "for one handed typing" (`https://ke-complex-modifications.pqrs.org/#half-qwerty`, read 2026-12-20).
+
+## 14. 2026-12-20 — Codex's effort: Extra High (human interventions 9)
+
+- Replaces "medium" in decisions 10: every `codex exec` and `resume` passes `-c 'model_reasoning_effort="xhigh"'`. The rest of
+  decisions 10 stands. The human's own `~/.codex/config.toml` still says medium and isn't touched; the runs don't read it.
+- Made at medium: the M2 club (`m2_01`, `m2_02`), the first detailed pass (`m3_01`) and the first six minutes of `m3_02`.
