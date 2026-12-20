@@ -49,14 +49,15 @@ milestone status and open questions in `docs/plan.md`. Then read the latest entr
   interventions 4), so **the working sound is mono**: the fold `audio/mix/ignore-all-mono.wav`
   (`scripts/mono_mix.py`), post-filtered with music-deslop M6f 10k without the fallback →
   `audio/mix/ignore-all-mono-m6f10k-nofallback.wav` (`scripts/postfilter.sh`; run music-deslop in place, never modify
-  it). Never post-filter the stereo. Any change to the music is made before the fold and the post-filter. The human
-  hasn't approved the master by ear yet (`docs/plan.md`, question 1).
+  it). Never post-filter the stereo. Any change to the music is made before the fold and the post-filter. The
+  human approved the master by ear, and the take is final and whole: no separate takes, no new voices (human
+  interventions 5).
 - **3D modelling is Codex's job,** with GPT-6.3 Astra (human interventions 4; decisions 5). Codex is installed and
   signed in (`codex-cli 0.179.0`, `model = "gpt-6.3-astra"` in `~/.codex/config.toml`). It works in this repository only,
   under the same rules as everyone: the memory plan below (Blender through `scripts/capped.sh`), no push, no writes to
   other projects. Log its prompts verbatim in `log/prompts/`, and check what lands before each commit.
 - **Licence:** the series default, MIT code (`LICENSE`) and CC BY-NC-SA 4.0 video and assets (`LICENSE-media.md`),
-  for the human to confirm (decisions 2).
+  confirmed by the human (decisions 2; human interventions 5).
 - **Logs:** `log/production_log.md` gets one entry per generation, render or analysis step, with the command and output
   paths. Every human action goes in `log/human_interventions.md`. Anything the generator changed goes in
   `log/ai_changes.md`; deviations from the brief and open choices go in `log/decisions.md`. Every prompt and seed

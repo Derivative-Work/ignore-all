@@ -22,5 +22,4 @@ those are not yet checked.
 - The take: [`docs/suno/`](docs/suno/), [`log/prompts/m0_suno.md`](log/prompts/m0_suno.md); what the generator
   changed: [`log/ai_changes.md`](log/ai_changes.md)
 
-Code is MIT ([`LICENSE`](LICENSE)); the video and its assets are CC BY-NC-SA 4.0 ([`LICENSE-media.md`](LICENSE-media.md)),
-pending the human's confirmation.
+Code is MIT ([`LICENSE`](LICENSE)); the video and its assets are CC BY-NC-SA 4.0 ([`LICENSE-media.md`](LICENSE-media.md)).

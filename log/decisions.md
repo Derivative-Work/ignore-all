@@ -12,7 +12,7 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
 - New here: `scripts/mono_mix.py` and `scripts/postfilter_check.py`. Adapted: `scripts/postfilter.sh` (its input is the
   mono fold; Chapter One's was a premix) and `scripts/m0_audio_checks.py` (its header).
 
-## 2. 2026-12-20 — Licences: the series default (agent; for the human to confirm)
+## 2. 2026-12-20 — Licences: the series default (agent; confirmed by the human, human interventions 5)
 
 - MIT for code (`LICENSE`) and CC BY-NC-SA 4.0 for the video and assets (`LICENSE-media.md`), as in the rest of the
   series. Suno's record gives the take's ownership reason as "subscribed".
@@ -42,7 +42,7 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   the probe's shots to Codex.
 - The disclosure and tools cards name both.
 
-## 6. 2026-12-20 — Milestones proposed, since the brief has none (agent; for the human to confirm)
+## 6. 2026-12-20 — Milestones proposed, since the brief has none (agent; confirmed by the human, human interventions 5)
 
 - The brief has a shot list and open items but no production plan. `docs/plan.md` proposes the series' usual order, with
   two changes for this song: the Hypnotist's reference faces and shot 4's lip-sync test come early (M2), because the

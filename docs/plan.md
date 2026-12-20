@@ -1,12 +1,12 @@
 # Production plan
 
-The brief (rev 28) has a shot list and open items but no milestones, so these are the agent's proposal, for the human to
-confirm (decisions 6). Each ends at a human gate. Shot IDs (1–59) never change. The machine is shared: GPU and heavy CPU
+The brief (rev 28) has a shot list and open items but no milestones, so these are the agent's proposal, confirmed by the
+human (decisions 6; human interventions 5). Each ends at a human gate. Shot IDs (1–59) never change. The machine is shared: GPU and heavy CPU
 work waits until it is idle (`CLAUDE.md`, memory plan).
 
 | # | Milestone | Agent does | Human gate | Needs the GPU |
 | --- | --- | --- | --- | --- |
-| Setup | **Done** 2026-12-20 (production log 1–4) | Brief mirror, planning chat and Suno captures, the take and its stems, audio checks, the mono fold and the post-filter, logs, licences | Questions 1–6 below | Post-filter |
+| Setup | **Done** 2026-12-20 (production log 1–4) | Brief mirror, planning chat and Suno captures, the take and its stems, audio checks, the mono fold and the post-filter, logs, licences | Passed 2026-12-20 (human interventions 5) | Post-filter |
 | M1 | — | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Check the edit by ear; confirm the lyrics as sung | WhisperX |
 | M2 | — | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Approve the look, 16:9 or scope, her face and the lip-sync route | FLUX.2 [dev], the lip-sync model, Blender |
 | M3 | — | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Approve each set | Blender |
@@ -29,17 +29,13 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 
 ## Open questions for the human
 
-1. **The post-filtered master, by ear:** does `audio/mix/ignore-all-mono-m6f10k-nofallback.wav` stand? The filter changed
-   very little (39.7 dB under the song, against 27.3 dB for Chapter One). A/B clips of 10–30 s, in order, in
-   `audio/check/m0_*.wav`: Suno's stereo, the mono, the post-filtered mono, and the difference raised 30 dB.
-2. **The voices:** in the take, is the Hypnotist a woman and the Volunteer a man throughout? The style prompt asked for
-   the opposite, and the casting, the lip sync and the LED all follow from it.
-3. **Is the take the final one, whole?** In particular its length, and its spoken lines (the brief leaves open who voices
-   the patter, and suggests separate takes).
-4. **Milestones:** the order above (decisions 6).
-5. **Licences:** the series default (decisions 2).
-6. **Before the repository goes public:** the planning chat's capture names the 2023 employer (message 18), which the brief
-   leaves open, and quotes the human's LinkedIn and résumé. Keep it whole, or redact it?
+1. ~~The post-filtered master, by ear.~~ It stands: it significantly reduces compression-sounding artifacts on the vocals
+   (human interventions 5).
+2. ~~The voices.~~ The Hypnotist is a woman and the Volunteer a man in the take (human interventions 5).
+3. ~~Is the take the final one, whole?~~ Yes, with its own spoken lines (human interventions 5).
+4. ~~Milestones.~~ Confirmed (human interventions 5).
+5. ~~Licences.~~ The series default, confirmed (human interventions 5).
+6. ~~The planning chat's capture.~~ Published whole: what it says of the human is already public (human interventions 5).
 7. **Shot 18:** is there a 2023 photo of the cast, or is it to be a labelled recreation? Which one-handed layout? Is the
    employer named?
 8. **The live test:** the planning chat's protocol (message 22: a private test cut that finishes the line, an ordinary task,

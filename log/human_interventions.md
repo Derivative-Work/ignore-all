@@ -58,3 +58,15 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   siblings are read-only. The memory flag is `--disable-pinned-memory` in `scripts/comfy_batch.sh`. Codex waits for the
   first 3D work.
 - **Done:** production log 1–4; decisions 1–6.
+
+## 5. 2026-12-20 — The setup gate passed
+
+- **What:** on the plan's questions 1–5: "1. Yes, the filtered master does improve things -- there's compression-sounding
+  artifacts on the vocals in some places that are significantly reduced 2. Yes, the gender swap worked 3. Yes, I'm good
+  with the audio 4. Yes, milestones are good 5. Usual licenses are fine". On the planning chat: "Planning chat is fine as
+  is. All of that content you flagged is already public."
+- **Why:** the setup gate; the agent can't hear the take.
+- **The agent's reading:** the post-filtered mono is the master. The Hypnotist is a woman and the Volunteer a man in the
+  take. The take is final, whole, at 5:34, with Suno's own voices for the spoken lines, so there are no separate takes to
+  wait for. The milestones and licences are confirmed. The planning chat's capture is published unredacted.
+- **Done:** `docs/plan.md`, `CLAUDE.md`, `README.md` and `LICENSE-media.md` updated; M1 started.
