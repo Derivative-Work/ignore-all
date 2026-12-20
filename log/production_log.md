@@ -251,3 +251,12 @@ Human interventions 6.
 - **Scope** trims the top of her hair in shot 4 and the sunburst over the stage in shot 3, and the advisory's frame touches
   the bars: in scope, every shot and card would be framed again.
 - **Stand-ins:** shot 2 is lettering on a plain night, until the exterior is built (M3).
+
+## 16. 2026-12-20 — M3: detail references for every set (GPU: FLUX.2)
+
+- **Run:** `scripts/comfy_batch.sh m3_refs '.venv/bin/python -I scripts/stills.py --stage refs'` → 14 items, 2 takes each, 28 pictures
+  at 1280x720 in `assets/gen/stills/ref_*/`; `review/m3/refs_1.jpg`, `refs_2.jpg`. 975 s; lowest 29.9 GB RAM available, peak 31.3 GB
+  VRAM; GPU 121.8 Wh, peak 585 W; UPS 174.5 Wh, peak 774 W (4 readings failed).
+- **For:** the modeller to see the level of detail the human asked for (human interventions 7; decisions 11). None goes in the film.
+- **Looked at:** rich and usable. What the modeller must not copy: green leaves, olives and dials; letterlike marks and numerals; the
+  owner's cheek in `ref_ringside` s101; the band lit from the front; booths in blue or tan; a radio's tuning dial on the tape recorder.
