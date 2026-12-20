@@ -115,3 +115,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **The agent's reading:** every Codex round from here on, with the same model: GPT-6.3 Astra at `xhigh`.
 - **Done:** the fixes round on The Glass Room (`m3_02`) was six minutes in at medium; stopped and resumed at `xhigh`, in the same
   session with its work kept (`log/prompts/codex/m3_02b_continue.md`). Decisions 14; `CLAUDE.md`.
+
+## 10. 2026-12-20 — The Glass Room approved
+
+- **What:** "Yes, this is great, keep going"
+- **Why:** the agent's questions on The Glass Room in detail (production log 19): is it approved, and is it enough detail for the other
+  sets; anything to change; the plucked bass and the bongo player as a woman in an evening dress.
+- **The agent's reading:** approved, the bass and the bongo player included, and the standard for every other set. "Keep going": the
+  agent builds the rest of M3's sets one after another, shows each when it's done, and doesn't wait for an answer between them. The
+  M3 gate stays: each set is approved before its finals.
+- **Done:** `docs/plan.md`; the street and the rival marquee started.

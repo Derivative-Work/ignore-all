@@ -141,3 +141,12 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
 - Replaces "medium" in decisions 10: every `codex exec` and `resume` passes `-c 'model_reasoning_effort="xhigh"'`. The rest of
   decisions 10 stands. The human's own `~/.codex/config.toml` still says medium and isn't touched; the runs don't read it.
 - Made at medium: the M2 club (`m2_01`, `m2_02`), the first detailed pass (`m3_01`) and the first six minutes of `m3_02`.
+
+## 15. 2026-12-20 — Lettering on built signs (agent)
+
+- **The rule** is that words on screen come from code, and every generated picture is prompted blank. A built sign has to light its street and
+  be reflected in it, so its letters are part of the set, not laid over the render.
+- **How:** every word on a sign, card, page or prop in a set is in `config/signs.json`, copied by the agent from the brief or the lyrics, or
+  invented and marked so. The Blender scripts read it and set it with the project's own licensed fonts (`remotion/public/fonts`) or as
+  drawn tube. Codex adds no word of its own and leaves a sign blank when the file has nothing for it.
+- **Checked** in each set's stills: spelling, nothing that reads as a real name or mark, and no hidden text in the picture.
