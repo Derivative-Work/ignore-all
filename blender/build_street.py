@@ -22,7 +22,8 @@ def main():
         import subprocess
 
         subprocess.run(
-            [str(g.k.ROOT / ".venv/bin/python"), str(g.k.ROOT / "blender/lib/gr_prints.py")], check=True
+            [str(g.k.ROOT / ".venv/bin/python"), str(g.k.ROOT / "blender/lib/gr_prints.py")],
+            check=True,
         )
     avenue = g.group("Avenue")
     for name, (make, pos, angle) in street.assets().items():
@@ -51,8 +52,10 @@ def main():
         flush=True,
     )
     if "preview" in opts:
-        from street import render
+        from street import render, window
 
+        if "Window" in opts["preview"].split(","):
+            window()
         render(opts)
 
 

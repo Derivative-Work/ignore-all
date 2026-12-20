@@ -56,7 +56,8 @@ def circuits(view, f, rival="dark"):
             gain = 0.72 + 0.28 * ease((f - LAST_TUBE) / (DOWNBEAT - LAST_TUBE))
         else:
             gain = next(
-                (p for start, p in zip(STRIKES, (0.55, 0.88, 1)) if start <= f < start + 2 and i < 2), 0
+                (p for start, p in zip(STRIKES, (0.55, 0.88, 1)) if start <= f < start + 2 and i < 2),
+                0,
             )
         state[f"gas{i}"] = gain
     state["club"] = sum(state.values()) / 3
@@ -66,13 +67,19 @@ def circuits(view, f, rival="dark"):
         lower = (0.45 + 0.55 * ease((f - MONDAY) / (FULL - MONDAY))) if f >= MONDAY else 0
     else:
         edge = top = lower = float(
-            view in ("s_rival", "booth") or (view != "s_rival_dark" and rival == "lit")
+            view
+            in ("s_rival", "booth", "s_rival_posters", "gloves", "bolt", "fin", "lobby", "sightline")
+            or (view != "s_rival_dark" and rival == "lit")
         )
     state.update(edge=edge, upper=top, lower=lower, steady=1)
-    for i in range(4):
-        phase = (i - (f - 1) // 3) % 4
-        state[f"chase{i}"] = (1, 0.6, 0.095, 0.21)[phase]
-        state[f"race{i}"] = edge * (1, 0.42, 0.045, 0.14)[(i - (f - CHASE) // 2) % 4]
+    # Five interleaved lamp circuits. Keep three lamps worth of light
+    # throughout the hand-off. The actual cue is still on its first frame.
+    for i in range(5):
+        for name, start, gain in (("chase", 1, 1), ("race", CHASE, edge)):
+            step, offset = divmod(f - start, 4)
+            level = float((i - step) % 5 < 3)
+            after = float((i - step - 1) % 5 < 3)
+            state[f"{name}{i}"] = gain * (level + (after - level) * ease(max(0, offset - 1) / 3))
     return state
 
 
@@ -89,6 +96,10 @@ def animate(view, frame, rival="dark"):
         if "feed" in lamp:
             lamp.energy = lamp["watts"] * gains[lamp["feed"]]
     for obj in bpy.data.objects:
+        if "reverse_only" in obj:
+            obj.hide_render = view in ("26", "sightline")
+        if "bill" in obj:
+            obj.hide_render = gains[obj["bill"]] == 0
         if "swing" in obj:
             obj.rotation_euler.x = 0.034 * sin(frame * 0.087 + obj["swing"])
 
@@ -307,7 +318,9 @@ def tube_run(points, circuit, height=0.057, loop=False, detail=True):
 
 def neon():
     global channels
-    channels = [current(paint("Ruby backing", "#77131b"), f"gas{i}", "#ff0803", 0.54) for i in range(3)]
+    channels = [
+        current(paint("Ruby backing", "#77131b"), f"gas{i}", "#ff0803", 0.54) for i in range(3)
+    ]
     z = 4.73
 
     def silhouette(d):
@@ -404,9 +417,25 @@ def lamp(loc, target, size, watts, colour, feed="steady", reflection=False):
     return o
 
 
+def spill_on_road():
+    # Long, low specular sources stand in for the reflected return and soffit
+    # cut off by the canopy at the very low camera angle.
+    for x, y, z, w, h, energy, c, feed in [
+        (11.28, -5.27, 1.37, 4.05, 0.113, 112, "#ff1608", "club"),
+        (11.55, -4.86, 1.13, 4.55, 0.092, 145, "#ff2209", "club"),
+        (10.82, -4.45, 0.88, 3.66, 0.14, 58, "#ffb05c", "steady"),
+        (11.85, -3.96, 0.64, 3.81, 0.095, 131, "#ff3012", "club"),
+    ]:
+        src = lamp((x, y, z), (x, y, -0.19), (h, w), energy, c, feed, True)
+        src.rotation_euler.z = -0.27
+        src.data.diffuse_factor = 0
+        src.visible_transmission = src.visible_diffuse = src.visible_volume_scatter = False
+
+
 def lighting():
-    lamp((9.97, -6.92, 2.27), (7.22, -5.42, 1.24), (0.136, 1.81), 72, "#ffdd9c", reflection=True)
-    lamp((10.18, -3.39, 2.02), (7.22, -5.52, 1.34), (0.256, 1.69), 79, "#ffca77", reflection=True)
+    spill_on_road()
+    lamp((9.97, -6.92, 2.27), (7.22, -5.42, 1.24), (2.66, 1.72), 64, "#ffce8b", reflection=True)
+    lamp((10.18, -3.39, 2.02), (7.22, -5.52, 1.34), (1.15, 1.58), 79, "#ffca77", reflection=False)
     lamp((10.68, -5.76, 2.41), (12.42, -9.42, -0.13), (2.37, 0.61), 356, "#ff993d")
     lamp((9.77, -5.78, 3.91), (11.8, -8.09, -0.16), (4.34, 0.119), 186, "#ff2406", "club", True)
     lamp((16.48, -5.61, 5.9), (19.61, -1.44, 3.2), (2.1, 2.2), 539, "#6387ff", reflection=False)
@@ -418,14 +447,15 @@ def lighting():
     lamp((15.33, 13.19, 5.83), (19.68, 13.93, 3.6), (3.9, 2.07), 532, "#4169ff", reflection=True)
     lamp(local((0, -0.32, 4.77)), local((0, 0, 4.77)), (5, 0.45), 215, "#ff1007", "club")
     lamp(local((0, -0.18, 4.34)), local((0, -3, 0.1)), (5, 0.6), 280, "#ff1608", "club")
-    lamp((8.97, -4.9, 2.6), (7, -5.3, 0.7), (2.4, 1.45), 490, "#ffbf69")
-    lamp((9.38, -4.56, 2.5), (11, -5.5, 0), (3, 1), 210, "#ffab51")
+    lamp((8.97, -4.9, 2.39), (7, -5.3, 0.7), (2.4, 1.45), 490, "#ffbf69")
+    lamp((9.38, -4.56, 2.36), (11, -5.5, 0), (3, 1), 210, "#ffab51")
     lamp((10.2, -4, 5.6), (7, -4, 6), (5, 2), 928, "#ff0905", "club")
 
 
 def assets():
     return {
         "Upper": (upper, (0, 0, 0), 0),
+        "Distance": (distance, (0, 0, 0), 0),
         "Block": (block, (0, 0, 0), 0),
         "Furniture": (furniture, (0, 0, 0), 0),
         "Road": (road, (0, 0, 0), 0),
@@ -506,7 +536,11 @@ def board(width=6, bottom=2.88, pitch=0.597, rival=False):
     trim = steel if rival else gold
     case = enamel if rival else lacquer
     box(
-        "Display case", (0, 0.135, bottom + pitch), (width + 0.13, 0.26, 2 * pitch + 0.136), case, 0.039
+        "Display case",
+        (0, 0.135, bottom + pitch),
+        (width + 0.13, 0.26, 2 * pitch + 0.136),
+        case,
+        0.039,
     )
     face_frame(0, -0.018, bottom + pitch, width + 0.024, 2 * pitch + 0.029, 0.065, trim, 0.087)
     face_frame(0, -0.055, bottom + pitch, width - 0.042, 2 * pitch - 0.029, 0.015, noir)
@@ -520,9 +554,25 @@ def board(width=6, bottom=2.88, pitch=0.597, rival=False):
         gap = 0.106
         spans = [glyphs[c][1] if c != " " else 0.292 for c in line]
         sy = pitch * (0.742 if not j else 0.715) / glyphs["T"][2]
-        sx = (width * (0.64 if not j else 0.9)) / (sum(spans) + gap * (len(line) - 1))
+        # In the reverse angle both uprights must fall in word spaces.
+        # Set the two short end words in tighter tracking on the actual board.
+        width_ratio = (0.558 if rival else 0.64) if not j else 0.9
+        sx = width * width_ratio / (sum(spans) + gap * (len(line) - 1))
         x = -sx * (sum(spans) + gap * (len(line) - 1)) / 2
-        for c, span in zip(line, spans):
+        for order, (c, span) in enumerate(zip(line, spans)):
+            if rival and j:
+                first = line.index(" ")
+                last = line.rindex(" ")
+                zones = (
+                    (0, first, -4.196, -3.397, 0.04),
+                    (first + 1, last, -2.945, 2.826, 0.165),
+                    (last + 1, len(line), 3.316, 4.568, 0.064),
+                )
+                for a, b, lo, hi, track in zones:
+                    if order == a:
+                        gap = track
+                        sx = (hi - lo) / (sum(spans[a:b]) + gap * (b - a - 1))
+                        x = lo
             x += sx * span / 2
             if c != " ":
                 d, w, h = glyphs[c]
@@ -532,7 +582,11 @@ def board(width=6, bottom=2.88, pitch=0.597, rival=False):
                 letter.location = (x, -0.01453 if rival else -0.039, base)
                 letter.scale = (sx, sy, 0.028 if rival else 0.65)
                 letter.rotation_euler = (pi / 2, skew, 0)
-                if not rival:
+                if rival:
+                    # The unlit face is an unbroken sheet of smoked glass.
+                    # Keep both foil silhouette and contact shadow out of every ray.
+                    letter["bill"] = feed
+                else:
                     box(
                         "Clear slide",
                         (x, -0.025, z),
@@ -545,14 +599,14 @@ def board(width=6, bottom=2.88, pitch=0.597, rival=False):
                     back.rotation_euler = letter.rotation_euler
                     back.material_slots[0].link = "OBJECT"
                     back.material_slots[0].material = shadow
-                for side in SIDES:
-                    box(
-                        "Rail clip",
-                        (x, -0.024, z + side * pitch * 0.474),
-                        (0.028, 0.021 if rival else 0.017, pitch * 0.064),
-                        wire,
-                        0.003,
-                    )
+                    for side in SIDES:
+                        box(
+                            "Rail clip",
+                            (x, -0.024, z + side * pitch * 0.474),
+                            (0.028, 0.017, pitch * 0.064),
+                            wire,
+                            0.003,
+                        )
             x += sx * (span / 2 + gap)
     for j in range(3):
         z = bottom + pitch * j
@@ -579,7 +633,16 @@ def component(name, builder, *args):
 
 def bulb(index, rival):
     feed = ("race" if rival else "chase") + str(index)
-    m = current(paint("Frosted lamp", "#928280", 0.23), feed, "#ffcb73", 20, "#ff8422")
+    m = current(paint("Frosted lamp", "#928280", 0.23), feed, "#ffac83", 6.05, "#ff7019")
+    sh = Shader(m)
+    p = sh.tree.nodes["Principled BSDF"]
+    # Keep the direct end of the filament hot, lower its image in polished metal.
+    reflect = sh.node("LightPath").outputs["Is Glossy Ray"]
+    power = p.inputs["Emission Strength"]
+    sh.set(
+        power,
+        sh.math("MULTIPLY", power.links[0].from_socket, sh.math("MULTIPLY_ADD", reflect, -0.66, 1)),
+    )
     lathe(
         "Glazed socket",
         (0, 0, 0),
@@ -619,9 +682,10 @@ def bulb(index, rival):
 
 
 def globe(point, index, rival=False, front=False):
-    name = component(("Race" if rival else "Chase") + str(index % 4), bulb, index % 4, rival)
+    name = component(("Race" if rival else "Chase") + str(index % 5), bulb, index % 5, rival)
     lamp = g.place(name, point)
     lamp.rotation_euler.x = pi / 2 if front else pi
+    return lamp
 
 
 def canopy():
@@ -643,12 +707,14 @@ def canopy():
         limit = min(10.91, 7.44 + (y + 8.54) * 0.602)
         if limit < 7.58:
             continue
-        box("Pressed panel", ((limit + 7.32) / 2, y, 2.616), (limit - 7.32, 0.223, 0.014), gold, 0.005)
+        box(
+            "Pressed panel", ((limit + 7.32) / 2, y, 2.616), (limit - 7.32, 0.223, 0.014), gold, 0.005
+        )
         for j in range(int((limit - 7.55) / 0.218)):
             globe((limit - 0.339 - j * 0.218, y, 2.61), i + j)
     for j in range(2):
-        for i in range(49):
-            globe(local(((i - 24) * 0.129, -0.099 + 0.099 * j, 2.612)), i + j)
+        for i in range(43):
+            globe(local(((i - 21) * 0.147, -0.099 + 0.11 * j, 2.612)), i)
     # Northern return and chrome ribs.
     for x, y, w, angle in [(10.78, -2.15, 1.54, pi / 2), (9.04, -1.46, 3.93, pi)]:
         box("Canopy return", (x, y, 3.456), (w, 0.205, 1.222), lacquer, 0.054, angle)
@@ -683,7 +749,8 @@ def leaf(x, side):
     def skin(u, v):
         a = angles[round(u * len(angles)) % len(angles)]
         limit = min(
-            0.445 / max(0.0001, abs(cos(a))), (0.77 if sin(a) > 0 else 1.654) / max(0.0001, abs(sin(a)))
+            0.445 / max(0.0001, abs(cos(a))),
+            (0.77 if sin(a) > 0 else 1.654) / max(0.0001, abs(sin(a))),
         )
         r = 0.19 + (limit - 0.19) * v
         return x + r * cos(a), -0.046, 1.664 + r * sin(a)
@@ -696,8 +763,7 @@ def leaf(x, side):
     for z, h in [(1.66, 1.127), (0.61, 0.562)]:
         face_frame(x, -0.053, z, 0.639, h, 0.018, gold)
         face_frame(x, -0.053, z, 0.696, h + 0.061, 0.008, bronze)
-    rod((x, 0.03, 1.664), (x, 0.045, 1.664), 0.202, enamel)
-    rod((x, -0.05, 1.664), (x, -0.034, 1.664), 0.191, glass)
+    rod((x, -0.05, 1.664), (x, -0.034, 1.664), 0.191, g.crystal(1.26, rough=0.043))
     for r, b, y, m in [
         (0.188, 0.014, -0.064, noir),
         (0.204, 0.025, -0.058, bronze),
@@ -784,6 +850,58 @@ def stanchion(x, y):
         vertical_ring(x + 0.041 * s, y, 0.879, 0.017, 0.004, bronze)
 
 
+def entrance_pile(runner):
+    m = worn("oxblood", 316 if runner else 502, 0.85, depth=0.0024)
+    sh = Shader(m)
+    point = sh.node("TexCoord").outputs["Generated"]
+    p = sh.tree.nodes["Principled BSDF"]
+    grit = sh.tree.nodes["Noise Texture"].outputs[0]
+    scatter = streak_noise(sh, point, (33, 31, 5))
+    grain = sh.math("MULTIPLY", grit, scatter)
+    mask = ramp_mask(sh, grain, 0.138, 0.35)
+    tint = mix_colour(sh, mask, "#520514", "#9f1119" if runner else "#bd1328")
+    sh.set(p.inputs["Sheen Tint"], k.lin("#c93848"))
+    sh.set(p.inputs["Sheen Weight"], 0.314 if runner else 0.56)
+    sh.set(p.inputs["Sheen Roughness"], 0.64)
+    sh.set(p.inputs["Specular IOR Level"], 0.098)
+    if runner:
+        split = sh.node("SeparateXYZ")
+        sh.set(split.inputs[0], point)
+        u, v = [sh.math("ABSOLUTE", sh.math("SUBTRACT", 0.5, t)) for t in split.outputs[:2]]
+        noise = sh.math("MULTIPLY_ADD", streak_noise(sh, point, (14, 11, 2)), 0.145, -0.078)
+        edge = sh.math("MAXIMUM", u, v)
+        damp = ramp_mask(sh, sh.math("ADD", edge, noise), 0.404, 0.49)
+        fade = ramp_mask(sh, sh.math("ADD", u, noise), 0.07, 0.256)
+        faded = mix_colour(sh, mask, "#530c1c", "#892321")
+        tint = mix_colour(sh, fade, faded, tint)
+        tint = mix_colour(sh, damp, tint, "#440612")
+        sh.set(p.inputs["Sheen Weight"], sh.math("MULTIPLY_ADD", damp, -0.26, 0.29))
+    sh.set(p.inputs[0], tint)
+    return m
+
+
+def mat_fibres():
+    r = Random(g.seed)
+    for colour in ("#95602f", "#693413", "#a96a36"):
+        verts, faces = [], []
+        for i in range(10300):
+            x, y = r.uniform(-0.77, 0.77), r.uniform(-1.042, -0.409)
+            k0 = len(verts)
+            verts.extend(
+                [
+                    (x - 0.0014, y, 0.012),
+                    (x + 0.0014, y, 0.013),
+                    (
+                        x + r.uniform(-0.003, 0.003),
+                        y + r.uniform(-0.004, 0.004),
+                        r.uniform(0.016, 0.024),
+                    ),
+                ]
+            )
+            faces.append((k0, k0 + 1, k0 + 2))
+        g.mesh("Cut coconut fibre", (0, 0, 0), paint("Coir", colour, 0.88), verts, faces)
+
+
 def doors():
     global door_brass
     door_brass = worn("gold", 4.4, 0.334, 0.72, 0.00054, (2.6, 1, 1))
@@ -807,6 +925,24 @@ def doors():
             bronze if i % 2 else gold,
             0.013,
         )
+    # The short vestibule sits behind the brass leaves. The interior set
+    # keeps its own opaque wall on this side of the building.
+    plush = worn("oxblood", 134, 0.79)
+    box("Foyer back", (0, 1.43, 1.22), (2.37, 0.118, 2.64), plush)
+    box("Foyer ceiling", (0, 0.76, 2.55), (2.37, 1.44, 0.118), noir)
+    for i in range(-4, 5):
+        box("Foyer rib", (i * 0.237, 1.359, 1.18), (0.017, 0.03, 2.46), bronze, 0.005)
+    for s in SIDES:
+        box("Return", (1.139 * s, 0.747, 1.24), (0.067, 1.49, 2.52), plush)
+        box("Dado", (s * 1.103, 0.757, 1.128), (0.02, 1.49, 0.041), gold, 0.003)
+        for i in range(5):
+            box("Bead", (1.099 * s, 0.216 + i * 0.248, 1.26), (0.018, 0.019, 2.44), bronze, 0.005)
+    amber = current(paint("Foyer opal", "#ffcd9c"), "steady", "#ff9d55", 1.44)
+    for u, v in ((-0.156, 1.284), (0.57, 1.284)):
+        roundel("Foyer globe", (u, v, 1.83), 0.071, 0.57, amber, 0.014)
+        for z in (1.56, 1.622, 2.058, 2.104):
+            ring((u, v, z), 0.072, 0.008, gold)
+    lamp((0, 0.674, 2.163), None, 0.34, 39, "#ff9846")
     # Dressed stone lip and brass divider strips.
     stone = worn("cream", 182, 0.285, depth=0.00039)
     ramp = stone.node_tree.nodes["Color Ramp"].color_ramp
@@ -827,13 +963,16 @@ def doors():
     box("Bound mat", (0, -0.725, -0.007), (1.58, 0.684, 0.028), rubber, 0.012)
     for j in range(40):
         box("Coir ribs", (0, -1.037 + j * 0.016, 0.009), (1.529, 0.014, 0.012), coir, 0.004)
-    box("Runner", (0, -2.15, -0.018), (1.815, 3.15, 0.014), g.pile("oxblood", True), 0.006)
+    mat_fibres()
+    braid = worn("brass", 398, 0.71)
+    box("Runner", (0, -2.15, -0.018), (1.815, 3.15, 0.014), entrance_pile(True), 0.006)
     for s in SIDES:
         for x in (0.81, 0.844):
-            box("Loom stripe", (s * x, -2.148, -0.0107), (0.016, 3.145, 0.001), bronze)
+            box("Loom stripe", (s * x, -2.148, -0.0107), (0.012, 3.145, 0.001), braid)
         for j in range(3):
             stanchion(s * 1.01, -0.83 - 1.35 * j)
-    velvet = g.pile("lipstick", False)
+    velvet = entrance_pile(False)
+    seam = paint("Cord piping", "#560718", 0.81)
     for s in SIDES:
         for i in range(2):
             x = s * 1.01
@@ -843,6 +982,8 @@ def doors():
                 t = 0.042 + 0.916 * j / 80
                 pts.append((x, y - 1.35 * t, 0.886 - (0.279 + 0.031 * i) * 4 * t * (1 - t)))
             cord("Velvet cord", pts, 0.026, velvet).data.bevel_resolution = 5
+            cord("Rolled seam", [(a + s * 0.024, b, z - 0.009) for a, b, z in pts], 0.00191, seam)
+            cord("Welt", [(a - s * 0.025, b, z + 0.004) for a, b, z in pts], 0.00172, seam)
             for p, q in [(pts[0], y), (pts[-1], y - 1.35)]:
                 step = (Vector((x, q, 0.884)) - Vector(p)).normalized()
                 rod(Vector(p) - 0.047 * step, p, 0.029, gold)
@@ -858,7 +999,9 @@ def case(index, rival=False):
     sh = Shader(m)
     b = sh.tree.nodes["Principled BSDF"]
     tex = sh.node("TexImage")
-    tex.image = bpy.data.images.load(str(library.parent / f"litho{index}.png"), check_existing=True)
+    tex.image = bpy.data.images.load(
+        str(library.parent / f"litho{index + 4 if rival else index}.png"), check_existing=True
+    )
     if not tex.image.packed_file:
         tex.image.pack()
     split = sh.node("SeparateXYZ")
@@ -879,7 +1022,13 @@ def case(index, rival=False):
         (0.89, 1.27, -0.058, 0.022, metal),
     ]:
         face_frame(0, d, 0, w, h, breadth, mat, 0.076)
-    box("Glazing", (0, -0.097, 0), (0.793, 0.005, 1.172), glass, 0.001)
+    box(
+        "Glazing",
+        (0, -0.097, 0),
+        (0.793, 0.005, 1.172),
+        glass if rival else g.crystal(1.34, rough=0.063),
+        0.001,
+    )
     for s in SIDES:
         for t in SIDES:
             fastening(0.421 * s, -0.111, 0.613 * t, 0.006)
@@ -933,7 +1082,9 @@ def front():
                 m = ruby if j in (1, 2, 17, 18) and low == 0 else rng.choice(tiles)
                 depth = 0.033 + rng.uniform(-0.002, 0.002)
                 runs.add(
-                    (cursor + w / 2, -0.43 - depth / 2, z), (w - 0.004, depth + 0.002, pitch - 0.004), m
+                    (cursor + w / 2, -0.43 - depth / 2, z),
+                    (w - 0.004, depth + 0.002, pitch - 0.004),
+                    m,
                 )
                 if rng.random() < 0.061:
                     x = cursor + 0.004
@@ -1003,13 +1154,13 @@ def rival_face():
     board(WING - 0.22, 2.974, 0.786, True)
     box("Fascia", (0, 0.127, 3.76), (WING, 0.24, 2.204), noir, 0.027)
     for s in SIDES:
-        for j in range(3):
-            z = 3.76 + s * (0.895 + j * 0.093)
-            box("Mirror raceway", (0, -0.003, z), (WING, 0.048, 0.089), steel, 0.012)
-            for i in range(79):
-                globe(((i - 39) * 0.131, -0.028, z), i + j, True, True)
-        for i in range(12):
-            globe((s * 5.089, -0.041, 3.044 + i * 0.129), i, True, True)
+        for j in range(2):
+            z = 3.76 + s * (0.898 + j * 0.163)
+            box("Mirror raceway", (0, -0.003, z), (WING, 0.048, 0.154), steel, 0.012)
+            for i in range(43):
+                globe(((i - 21) * 0.239, -0.028, z), i, True, True).scale = (1.66,) * 3
+        for i in range(7):
+            globe((s * 5.089, -0.041, 3.069 + i * 0.23), i, True, True).scale = (1.57,) * 3
         for j in range(2):
             z = 3.76 + s * (1.17 + 0.087 * j)
             box("Stainless lip", (0, 0.061, z), (WING, 0.215, 0.089), steel, 0.019)
@@ -1038,7 +1189,9 @@ def blade():
     )
     panel("Blade", contour, 0, 0.323, steel, 0.02)
     for s in SIDES:
-        panel("Recess", [(x * 0.91, 5 + 0.962 * (z - 5)) for x, z in contour], s * 0.168, 0.025, enamel)
+        panel(
+            "Recess", [(x * 0.91, 5 + 0.962 * (z - 5)) for x, z in contour], s * 0.168, 0.025, enamel
+        )
         for i in range(5):
             z = 5.25 + i * 0.761
             for dy in (0, 0.131):
@@ -1046,7 +1199,10 @@ def blade():
                     [(-0.511, z + 0.363 + dy), (0, z + dy), (0.511, z + 0.363 + dy)], 0.091
                 )
                 cord(
-                    "Chasing arrow", [(x, s * 0.212, h) for x, h in a], 0.032, tubes[4 if i % 2 else 5]
+                    "Chasing arrow",
+                    [(x, s * 0.212, h) for x, h in a],
+                    0.032,
+                    tubes[4 if i % 2 else 5],
                 )
         for j in SIDES:
             cord(
@@ -1055,14 +1211,14 @@ def blade():
                 0.021,
                 tubes[4],
             )
-        for i in range(8):
-            a = i * tau / 8
-            cord(
-                "Burst",
-                [(d * cos(a), s * 0.213, 9.167 + d * sin(a)) for d in (0.08, 0.29 if i % 2 else 0.39)],
-                0.018,
-                tubes[5],
-            )
+        vertical_ring(0, s * 0.184, 9.163, 0.332, 0.024, steel)
+        vertical_ring(0, s * 0.184, 9.163, 0.205, 0.013, steel)
+        for i in range(12):
+            a = i * tau / 12
+            point = (0.27 * cos(a), s * 0.181, 9.163 + 0.27 * sin(a))
+            bulb_mount = globe(point, i, True, True)
+            bulb_mount.rotation_euler.x = -s * pi / 2
+            bulb_mount.scale = (1.48,) * 3
     for z in (5.56, 7.05, 8.82):
         box("Cantilever", (0.9, 0, z), (1.79, 0.16, 0.158), wire, 0.017)
         box("Anchor", (1.753, 0, z), (0.112, 0.48, 0.46), steel, 0.016)
@@ -1159,6 +1315,39 @@ def foyer():
         roundel("Sconce", (23.045, y, 1.52), 0.105, 0.674, lamp_glass, 0.033)
         for z in (1.178, 1.277, 1.763, 1.862):
             roundel("Collar", (23.045, y, z), 0.116, 0.035, steel, 0.006)
+    velour = worn("oxblood", 318, 0.81, depth=0.0016)
+    wood = worn("walnut", 44, 0.39, grain=(6, 1, 1))
+    for bay in (2, 4, 6, 7):
+        y = -4.98 + 2.74 * (bay - 0.5)
+        box("Carpet", (22.163, y, 0.111), (2.218, 1.944, 0.018), velour, 0.006)
+        for i in range(2):
+            x = 22.48 + i * 0.34
+            z = 0.178 + i * 0.106
+            box("Carpeted tread", (x, y, z), (0.349, 1.996, 0.118), velour, 0.009)
+            box("Stair edge", (x - 0.166, y, z + 0.057), (0.034, 2, 0.015), bronze, 0.004)
+        for sign in SIDES:
+            u = y + 0.457 * sign
+            box("Inner door", (23.097, u, 1.345), (0.124, 0.907, 2.014), wood, 0.012)
+            for d, h, z, mat in (
+                (0.696, 1.77, 1.329, bronze),
+                (0.638, 1.694, 1.329, velour),
+                (0.126, 1.023, 1.674, bronze),
+                (0.071, 0.954, 1.674, lamp_glass),
+            ):
+                x = 23.02 - 0.049 * (0.7 - d)
+                box("Inlaid stile", (x, u, z), (0.02, d, h), mat, 0.009)
+            box("Threshold", (23.066, u, 0.342), (0.621, 0.922, 0.03), bronze, 0.006)
+            v = y + 0.125 * sign
+            for z in (0.998, 1.566):
+                rod((23.052, v, z), (22.886, v, z), 0.017, bronze)
+            rod((22.886, v, 0.931), (22.886, v, 1.633), 0.024, gold)
+            v = y + sign * 0.91
+            for x, z in ((22.176, 0.902), (22.973, 1.178)):
+                rod((x, v, 0.114), (x, v, z), 0.023, steel)
+            rod((22.176, v, 0.902), (22.973, v, 1.178), 0.034, gold)
+            for d in (0.847, 0.886):
+                box("Bound edge", (21.725, y + d * sign, 0.12), (1.146, 0.011, 0.002), bronze)
+        lamp((22.18, y, 2.197), (22.89, y, 0.246), (0.77, 1.51), 68, "#ffb577", "upper")
     for y in (-2.1, 3.36, 8.84, 14.32):
         lamp((22.17, y, 2.256), (23.38, y, 0.741), (4.41, 0.31), 249, "#ffac59", "upper")
 
@@ -1212,7 +1401,9 @@ def rival():
             box("Poster pier", (21.154, y, 1.368), (0.696, 1, 2.604), enamel, 0.027)
             if i != 1:
                 g.place(
-                    component("Film card " + str(i % 4), case, i % 4, True), (20.81, y, 1.386), -pi / 2
+                    component("Film card " + str((i + 5) % 4), case, (i + 5) % 4, True),
+                    (20.81, y, 1.386),
+                    -pi / 2,
                 )
             continue
         for d, m in ((0, steel), (0.114, noir)):
@@ -1231,14 +1422,19 @@ def rival():
                     m,
                     0.006,
                 )
+        hand = y + (0.312 if i % 2 else -0.312)
+        for z in (1.199, 1.643):
+            rod((20.972, hand, z), (20.829, hand, z), 0.018, bronze)
+            rod((20.942, hand, z), (20.909, hand, z), 0.036, steel)
+        rod((20.829, hand, 1.149), (20.829, hand, 1.702), 0.024, bronze)
         box("Tempered glass", (20.967, y, 1.23), (0.012, 0.854, 2.124), glass, 0.002)
         for z in (0.244, 1.09):
             box("Door crosspiece", (20.951, y, z), (0.082, 0.902, 0.138), steel, 0.009)
         for s in SIDES:
             rod((20.929, y + 0.277 * s, 1.09), (20.844, y + 0.277 * s, 1.09), 0.017, wire)
         rod((20.844, y - 0.315, 1.09), (20.844, y + 0.315, 1.09), 0.021, steel)
-    for y in (-5.563, -4.927, 16.795, 17.406):
-        for j in range(8):
+    for y in (-5.706, 17.034):
+        for j in range(9):
             roundel("Fluted corner", (20.725, y + 0.068 * j, 2.499), 0.041, 5.083, steel, 0.009)
 
 
@@ -1256,6 +1452,8 @@ def wet(role, scale, sidewalk=False):
         sh.set(node.inputs["Detail"], detail)
         return node.outputs[0]
 
+    if not sidewalk:
+        return grit_and_water(m, sh, point, texture, role)
     edge = sh.node("ValToRGB")
     sh.set(edge.inputs[0], texture(0.97, 6))
     for e, pos, v in zip(
@@ -1277,11 +1475,80 @@ def wet(role, scale, sidewalk=False):
             sh.math("MULTIPLY", dry, sh.math("MULTIPLY", grit, 0.8 if sidewalk else 1.42)),
         ),
     )
-    sh.set(b.inputs["Roughness"], sh.math("MULTIPLY_ADD", dry, sh.math("MULTIPLY", grit, 0.431), 0.059))
+    sh.set(
+        b.inputs["Roughness"], sh.math("MULTIPLY_ADD", dry, sh.math("MULTIPLY", grit, 0.431), 0.059)
+    )
     sh.set(b.inputs["Metallic"], sh.math("MULTIPLY_ADD", dry, -0.28, 0.48))
     sh.set(b.inputs["Coat Weight"], 0.34)
     sh.set(b.inputs["Coat Roughness"], sh.math("MULTIPLY_ADD", dry, 0.176, 0.044))
     sh.set(b.inputs["Coat Normal"], bump.outputs[0])
+    return m
+
+
+def ramp_mask(sh, signal, lo, hi):
+    ramp = sh.node("ValToRGB")
+    ramp.color_ramp.elements[0].position = lo
+    ramp.color_ramp.elements[1].position = hi
+    sh.set(ramp.inputs[0], signal)
+    return ramp.outputs[0]
+
+
+def mix_colour(sh, factor, a, b):
+    mix = sh.node("MixRGB")
+    sh.set(mix.inputs[0], factor)
+    for i, v in enumerate((a, b)):
+        sh.set(mix.inputs[i + 1], k.lin(v) if isinstance(v, str) else v)
+    return mix.outputs[0]
+
+
+def grit_and_water(m, sh, point, texture, role):
+    math = sh.math
+    surface = sh.tree.nodes["Principled BSDF"]
+    xyz = sh.node("SeparateXYZ")
+    sh.set(xyz.inputs[0], point)
+    x, y = xyz.outputs[:2]
+    crown = math("ABSOLUTE", math("SUBTRACT", x, 14.2))
+    outer = math("MULTIPLY_ADD", crown, 0.36, 0)
+    verge = ramp_mask(sh, outer, 0.8, 0.952)
+    wobble = math("MULTIPLY", math("SUBTRACT", texture(0.31, 3), 0.5), 0.51)
+    track = math("ABSOLUTE", math("SUBTRACT", math("ADD", crown, wobble), 1.42))
+    band = math("ABSOLUTE", math("SUBTRACT", track, 0.725))
+    worn_path = math("SUBTRACT", 1, ramp_mask(sh, band, 0.062, 0.23))
+    hollow = math("ADD", texture(0.811, 6), math("MULTIPLY", 0.096, verge))
+    # Eroded low spots just off the drain.
+    dist = sh.distance(point, (12.22, -8.73, -0.19))
+    dip = sh.fade(math("MULTIPLY", dist, 0.572))
+    hollow = math("ADD", hollow, math("MULTIPLY", 0.217, dip))
+    # A shallow rut stretches down the near wheel path below the club.
+    rut = sh.node("CombineXYZ")
+    sh.set(rut.inputs[0], math("ADD", math("SUBTRACT", x, 12.54), wobble))
+    sh.set(rut.inputs[1], math("MULTIPLY_ADD", y, 0.139, 0.93))
+    pool = sh.fade(sh.distance(rut.outputs[0], (0, 0, 0)))
+    hollow = math("ADD", hollow, math("MULTIPLY", pool, 0.258))
+    water = ramp_mask(sh, hollow, 0.561, 0.589)
+    dry = math("SUBTRACT", 1, water)
+    grit = sh.tree.nodes["Noise Texture"].outputs[0]
+    fleck = math("MULTIPLY", grit, texture(53, 2))
+    aggregate = ramp_mask(sh, fleck, 0.184, 0.328)
+    light = "#645b59" if role == "ink" else "#423d42"
+    base = mix_colour(sh, aggregate, "#100e18", light)
+    weight = math("MULTIPLY_ADD", worn_path, 0.59, math("MULTIPLY", texture(3.4, 3), 0.3))
+    base = mix_colour(sh, weight, base, "#131324")
+    sh.set(surface.inputs[0], mix_colour(sh, water, base, "#100e1a"))
+    ripple = texture(17, 3)
+    bump = sh.tree.nodes["Bump"]
+    sh.set(bump.inputs["Strength"], 0.42)
+    sh.set(bump.inputs["Distance"], 0.0032)
+    grain = math(
+        "MULTIPLY", math("MULTIPLY", grit, dry), math("MULTIPLY_ADD", worn_path, -1.28, 2.36)
+    )
+    sh.set(bump.inputs["Height"], math("ADD", grain, math("MULTIPLY", ripple, 1.66)))
+    rough = math("MULTIPLY_ADD", aggregate, 0.235, math("MULTIPLY_ADD", worn_path, -0.105, 0.303))
+    sh.set(surface.inputs["Roughness"], math("MULTIPLY_ADD", dry, rough, 0.064))
+    sh.set(surface.inputs["Metallic"], math("MULTIPLY_ADD", water, 0.31, 0.088))
+    sh.set(surface.inputs["Coat Weight"], math("MULTIPLY_ADD", water, 0.66, 0.096))
+    sh.set(surface.inputs["Coat Roughness"], math("MULTIPLY_ADD", dry, 0.27, 0.041))
+    sh.set(surface.inputs["Coat Normal"], bump.outputs[0])
     return m
 
 
@@ -1297,6 +1564,125 @@ def drain(x, y):
     box("Spine", (x, y, -0.165), (0.036, 0.982, 0.048), iron, 0.005)
 
 
+def kerbstone():
+    m = worn("walnut", 131, 0.53, depth=0.0036)
+    sh = Shader(m)
+    point = sh.node("NewGeometry").outputs["Position"]
+    z = sh.node("SeparateXYZ")
+    sh.set(z.inputs[0], point)
+    grit = sh.tree.nodes["Noise Texture"].outputs[0]
+    dirt = streak_noise(sh, point, (11, 4, 14))
+    scuff = streak_noise(sh, point, (13, 1, 58))
+    dry = ramp_mask(
+        sh,
+        sh.math("MULTIPLY_ADD", z.outputs[2], 2.5, sh.math("MULTIPLY_ADD", dirt, 0.41, 0.38)),
+        0.119,
+        0.382,
+    )
+    grain = sh.math("MULTIPLY", grit, dirt)
+    tint = mix_colour(sh, ramp_mask(sh, grain, 0.148, 0.327), "#453c3b", "#958475")
+    tint = mix_colour(sh, ramp_mask(sh, scuff, 0.55, 0.68), tint, "#211b21")
+    p = sh.tree.nodes["Principled BSDF"]
+    sh.set(p.inputs[0], mix_colour(sh, dry, mix_colour(sh, grit, "#1d1620", "#534241"), tint))
+    sh.set(p.inputs["Roughness"], sh.math("MULTIPLY_ADD", dry, 0.31, 0.19))
+    sh.set(p.inputs["Coat Weight"], sh.math("MULTIPLY_ADD", dry, -0.36, 0.43))
+    sh.set(p.inputs["Coat Normal"], sh.tree.nodes["Bump"].outputs[0])
+    return m
+
+
+def chipped_edge(x, y, sign, stone, r):
+    # Each spall cuts a short bevel of variable depth through the arris.
+    profile = [(-0.616, 0.004)]
+    for _ in range(r.randint(1, 5)):
+        t = r.uniform(-0.573, 0.55)
+        profile.extend(
+            [
+                (t - 0.024, 0.005),
+                (t - 0.008, r.uniform(0.01, 0.025)),
+                (t, r.uniform(0.009, 0.034)),
+                (t + 0.033, 0.005),
+            ]
+        )
+    profile.append((0.616, 0.005))
+    verts, faces = [], []
+    for t, d in sorted(profile):
+        i = len(verts)
+        for u, z in ((0, -0.211), (0, -0.026 - d), (d, -0.026), (0.171, -0.026), (0.171, -0.211)):
+            verts.append((x + u * sign, y + t, z))
+        if i:
+            for j in range(5):
+                a, b = i + j, i + (j + 1) % 5
+                faces.append([a - 5, a, b, b - 5][::sign])
+    faces.extend((list(range(5))[::-sign], list(range(i, i + 5))[::sign]))
+    g.mesh("Spalled kerb", (0, 0, 0), stone, verts, faces, 0.002)
+
+
+def gutter_litter():
+    rand = Random(g.seed)
+    paper = paint("Rain soaked pulp", "#8e7e68", 0.35)
+    filter_tip = worn("brass", 216, 0.88)
+    ink = paint("Bleeding ink", "#3d3540", 0.43)
+    for x, y, z in (
+        (11.13, -8.804, -0.1725),
+        (11.08, -8.86, -0.1725),
+        (10.77, -7.49, -0.025),
+        (11.52, -6.57, -0.1725),
+        (11.09, -10.76, -0.1725),
+    ):
+        a = rand.random() * tau
+
+        def p(t):
+            return (x + t * cos(a), y + t * sin(a), z + 0.0042)
+
+        rod(p(0), p(0.018), 0.0043, filter_tip)
+        rod(p(0.018), p(0.025), 0.004, paper)
+        rod(p(0.025), p(0.029), 0.004, rubber)
+    box("Ticket stub", (11.145, -7.414, -0.171), (0.061, 0.118, 0.002), paper, 0.001, 0.62)
+    for t in (-0.037, 0.031, 0.042):
+        box(
+            "Faded rule",
+            (11.145 - t * sin(0.62), -7.414 + t * cos(0.62), -0.16991),
+            (0.05, 0.004, 0.00015),
+            lacquer,
+            0,
+            0.62,
+        )
+
+    def fold(u, v, d=0):
+        return (
+            11.054 + 0.23 * u + 0.127 * v,
+            -9.432 - 0.081 * u + 0.31 * v,
+            -0.1717
+            + 0.0025 * abs(sin(13 * u + 6 * v))
+            + 0.003 * sin(17 * v - 4 * u) ** 2
+            + 0.034 * (u * v) ** 8
+            + d,
+        )
+
+    surface("Waterlogged paper", paper, 36, 48, fold, thickness=0.0013)
+    for i in range(4):
+        for j in range(36):
+            if i < 2 and 16 < j < 33:
+                continue
+            w = rand.uniform(0.129, 0.198)
+            for offset in (0, 0.111):
+                surface(
+                    "Smeared column",
+                    ink,
+                    4,
+                    1,
+                    lambda u, v: fold(
+                        0.04 + i * 0.235 + offset + w * 0.475 * u,
+                        0.035 + j * 0.023 + 0.008 * v,
+                        0.00064,
+                    ),
+                )
+    surface(
+        "Photogravure", ink, 18, 23, lambda u, v: fold(0.04 + 0.429 * u, 0.42 + 0.353 * v, 0.00054)
+    )
+    surface("Masthead", ink, 35, 6, lambda u, v: fold(0.04 + 0.907 * u, 0.879 + 0.063 * v, 0.00054))
+
+
 def road():
     global iron
     iron = worn("chrome", 113, 0.345, 0.74, depth=0.0024)
@@ -1304,16 +1690,16 @@ def road():
     concrete = wet("brass", 192, True)
     for e in concrete.node_tree.nodes["Color Ramp"].color_ramp.elements:
         e.color = (*[c * 0.44 for c in k.lin("#968686")[:3]], 1)
-    kerb = worn("chrome", 114, 0.34, 0.176, 0.0026)
-    for e in kerb.node_tree.nodes["Color Ramp"].color_ramp.elements:
-        e.color = (*[c * 0.42 for c in e.color[:3]], 1)
-    box("Wet asphalt", (14.2, 0, -0.278), (7.15, 82, 0.18), asphalt)
+    kerb = kerbstone()
+    chisel = Random(g.seed)
+    gutter_litter()
+    box("Wet asphalt", (14.2, 0, -0.278), (7.15, 220, 0.18), asphalt)
     slabs = g.Masonry()
     for s in SIDES:
         edge = 14.2 + 3.2 * s
-        box("Subgrade", (edge + s * 2, 0, -0.167), (3.97, 82, 0.18), rubber)
-        for j in range(-33, 33):
-            slabs.add((edge + s * 0.083, j * 1.24 + 0.62, -0.129), (0.176, 1.234, 0.205), kerb)
+        box("Subgrade", (edge + s * 2, 0, -0.167), (3.97, 74.35, 0.18), rubber)
+        for j in range(-30, 30):
+            chipped_edge(edge, j * 1.24 + 0.62, s, kerb, chisel)
             for i in range(3):
                 slabs.add(
                     (
@@ -1325,41 +1711,49 @@ def road():
                     concrete,
                 )
         # Gutter, open under the grating.
-        for a, b in [(-41, -9.83), (-9.83, -8.63), (-7.57, -6.32), (-6.32, -5.09), (-5.09, 41)]:
-            box(
-                "Channel",
-                (edge - s * 0.31, (a + b) / 2, -0.205),
-                (0.63, b - a - 0.003, 0.065),
-                kerb,
-                0.008,
-            )
+        for a, b in [(-37.2, -8.63), (-7.57, 37.2)]:
+            n = round((b - a) / 1.24)
+            stride = (b - a) / n
+            for i in range(n):
+                slabs.add(
+                    (edge - s * 0.31, a + (i + 0.5) * stride, -0.205),
+                    (0.63, stride - 0.006, 0.065),
+                    kerb,
+                )
         start = len(g.current.objects)
         drain(edge - s * 0.31, -8.1)
         for part in list(g.current.objects)[start:]:
             part.location.z -= 0.034
     slabs.build("Flags and curb", 0.007)
     x, y = 12.78, -8.97
-    for r, z, m in (
-        (0.418, -0.185, noir),
-        (0.397, -0.181, iron),
-        (0.366, -0.176, noir),
-        (0.349, -0.174, iron),
-    ):
-        roundel("Utility cover", (x, y, z), r, 0.013, m, 0.003)
-        ring((x, y, z + 0.006), r - 0.005, 0.0024, steel)
+    # Lip, seat and plate are flush. Only the traction ribs break the plane.
+    pitch = paint("Bitumen", "#100e15", 0.278)
+    joint = Random(g.seed)
+    seal = []
+    for i in range(170):
+        a = i * tau / 170
+        r = joint.uniform(0.437, 0.463) + 0.009 * sin(21 * a)
+        seal.append((x + r * cos(a), y + r * sin(a)))
+    solid("Packed pitch", (0, 0, -0.191), seal, 0.0067, pitch)
+    for r, z, m in ((0.415, -0.18744, iron), (0.368, -0.18716, rubber), (0.352, -0.18699, iron)):
+        roundel(
+            "Cast collar" if r > 0.4 else "Utility cover", (x, y, z - 0.004), r, 0.008, m, 0.00058
+        )
+    for r in (0.402, 0.377, 0.341):
+        ring((x, y, -0.18707), r, 0.0015, iron)
     for i in range(-6, 7):
         for j in range(-6, 7):
             if i * i + j * j < 40:
                 box(
                     "Raised tread",
-                    (x + 0.049 * i, y + 0.049 * j, -0.166),
-                    (0.034, 0.016, 0.006),
+                    (x + 0.049 * i, y + 0.049 * j, -0.18627),
+                    (0.034, 0.016, 0.0028),
                     iron,
                     0.002,
                     0.65 * (-1) ** j,
                 )
     for s in SIDES:
-        roundel("Lift socket", (x + s * 0.322, y, -0.165), 0.017, 0.003, rubber, 0.001)
+        roundel("Lift socket", (x + s * 0.322, y, -0.186), 0.017, 0.003, rubber, 0.001)
     # Crumbling tar and gravel washed up against the channels.
     gravel = Random(g.seed)
     chips = {rubber: ([], []), iron: ([], [])}
@@ -1378,8 +1772,13 @@ def road():
     for m, (vertices, faces) in chips.items():
         g.mesh("Grit", (0, 0, 0), m, vertices, faces)
     tar = wet("shadow", 76)
-    for i in range(32):
-        x, y = rng.uniform(11.97, 16.46), rng.uniform(-16, 25)
+    seal = paint("Pitch", "#0c0b11", 0.22, 0.11)
+    for i in range(22):
+        x, y = rng.uniform(12.17, 16.24), rng.uniform(-16, 25)
+        if i == 0:
+            x, y = 14.8, -6.95
+        if abs(x - 12.78) < 1 and abs(y + 8.97) < 1.38:
+            continue
         block = [
             (
                 x + (0.47 + rng.uniform(-0.043, 0.043)) * cos(a),
@@ -1387,17 +1786,24 @@ def road():
             )
             for a in (j * tau / 32 for j in range(32))
         ]
+        if i % 2 == 0:
+            block = [(x + (u - x) * 1.13, y + (v - y) * 0.85) for u, v in block]
         solid("Repair", (0, 0, -0.1877), block, 0.0018, tar)
+        sealant = cord("Tar seam", [(u, v, -0.187) for u, v in block], 0.013, seal, True)
+        sealant.scale.z = 0.28
+        sealant.location.z = -0.187 * 0.72
     for i in range(68):
         x, y = rng.uniform(11.3, 16.74), rng.uniform(-18, 26)
         a = rng.uniform(0, tau)
         points = []
         for j in range(rng.randint(12, 46)):
-            points.append((x, y, -0.187))
+            points.append((x, y, -0.189))
             a += rng.uniform(-0.71, 0.71)
             x += 0.045 * cos(a)
             y += 0.063 * sin(a)
-        cord("Fissure", points, rng.uniform(0.0015, 0.0051), rubber)
+        width = rng.uniform(0.002, 0.004)
+        if all((a - 12.78) ** 2 + (b + 8.97) ** 2 > 0.217 for a, b, z in points):
+            cord("Fissure", points, width, rubber)
 
 
 def steam():
@@ -1431,11 +1837,70 @@ def steam():
     sh.set(volume.inputs["Emission Color"], k.lin("#b29aff"))
     sh.set(
         volume.inputs["Emission Strength"],
-        sh.math("MULTIPLY", 3.28, sh.math("MULTIPLY", billow, sh.math("MULTIPLY", shape, sh.fade(z)))),
+        sh.math(
+            "MULTIPLY", 3.28, sh.math("MULTIPLY", billow, sh.math("MULTIPLY", shape, sh.fade(z)))
+        ),
     )
     sh.set(sh.tree.nodes["Material Output"].inputs["Volume"], volume.outputs[0])
     o = box("Steam", (11.46, -7.83, 0.69), (1.33, 1.79, 1.66), m)
     o.visible_shadow = o.visible_diffuse = o.visible_glossy = False
+
+
+def raindrops():
+    """Water caps and thin gravity trails on the street face of the plate glass."""
+    water = g.crystal(1.333, rough=0.009)
+    r = Random(g.seed)
+    verts, faces = [], []
+
+    def drop(y, z, size, stretch):
+        # Close each dome with a flat contact face just proud of the pane.
+        n = 14
+        start = len(verts)
+        for i in range(6):
+            a = i * pi / 10
+            for j in range(n):
+                b = tau * j / n
+                u, v = cos(b) * cos(a), sin(b) * cos(a)
+                verts.append(
+                    (
+                        6.92902 + size * 0.78 * sin(a),
+                        y + size * u * (1 - 0.161 * v),
+                        z + size * stretch * v,
+                    )
+                )
+                if i:
+                    k = start + i * n + j
+                    k1 = start + i * n + (j + 1) % n
+                    faces.append((k - n, k1 - n, k1, k))
+        faces.append(tuple(range(start + n - 1, start - 1, -1)))
+
+    for i in range(472):
+        y = r.uniform(0.194, 3.806)
+        z = r.uniform(0.977, 3.029)
+        if 1.739 < z < 2.341 or abs(abs(y - 2) - 1.148) < 0.047:
+            continue
+        if 0.716 < y < 3.33 and 1.32 < z < 2.61 and r.random() < 0.81:
+            continue
+        drop(y, z, 0.0017 + 0.0059 * r.random() ** 2, r.uniform(1.01, 1.61))
+    for y, z, length in (
+        (0.549, 2.443, 0.189),
+        (0.775, 1.171, 0.21),
+        (1.214, 2.598, 0.189),
+        (2.729, 1.393, 0.108),
+        (3.423, 2.63, 0.31),
+        (3.51, 1.073, 0.161),
+        (3.144, 2.442, 0.317),
+    ):
+        drop(y, z, 0.0078, 1.51)
+        pts = []
+        for i in range(40):
+            t = i / 39
+            u = y + 0.0033 * sin(13 * t) + 0.009 * t
+            pts.append((6.92901, u, z + t * length))
+            if i in (11, 21, 38):
+                drop(u, z + t * length, r.uniform(0.002, 0.0041), 1.41)
+        cord("Runlet", pts, 0.00135, water)
+    g.mesh("Water beads", (0, 0, 0), water, verts, faces, smooth=True)
 
 
 def sky(scene):
@@ -1443,14 +1908,26 @@ def sky(scene):
     world.use_nodes = True
     sh = Shader(world)
     xyz = sh.node("SeparateXYZ")
-    sh.set(xyz.inputs[0], sh.node("TexCoord").outputs["Normal"])
+    normal = sh.node("TexCoord").outputs["Normal"]
+    sh.set(xyz.inputs[0], normal)
     twilight = sh.node("ValToRGB")
     sh.set(twilight.inputs[0], sh.math("ABSOLUTE", xyz.outputs[2]))
     ramp = twilight.color_ramp
     ramp.elements[0].color = k.lin("#418eff")
     ramp.elements[1].color = k.lin("#080f4f")
     ramp.elements.new(0.34).color = k.lin("#1234bc")
-    sh.set(sh.tree.nodes["Background"].inputs[0], twilight.outputs[0])
+    altitude = sh.math("ABSOLUTE", xyz.outputs[2])
+    cloud = streak_noise(sh, normal, (5.3, 4.6, 32), 6)
+    wisps = streak_noise(sh, normal, (13, 10, 117), 4)
+    split = sh.math("MULTIPLY_ADD", wisps, 0.21, cloud)
+    veil = ramp_mask(sh, split, 0.635, 0.77)
+    limit = sh.math("SUBTRACT", 1, ramp_mask(sh, altitude, 0.156, 0.418))
+    coverage = sh.math("MULTIPLY", limit, veil)
+    underlit = mix_colour(sh, ramp_mask(sh, split, 0.652, 0.846), "#9b84b5", "#2c3081")
+    sh.set(
+        sh.tree.nodes["Background"].inputs[0],
+        mix_colour(sh, sh.math("MULTIPLY", coverage, 0.51), twilight.outputs[0], underlit),
+    )
     sh.set(sh.tree.nodes["Background"].inputs[1], 2.23)
 
 
@@ -1521,7 +1998,9 @@ def lamppost():
         (0.058, 4.686),
         (0.008, 4.694),
     ]
-    lathe("Acorn", (0, 0, 0), profile, diffuser, 80).modifiers.new("Blown", "SUBSURF").render_levels = 2
+    lathe("Acorn", (0, 0, 0), profile, diffuser, 80).modifiers.new(
+        "Blown", "SUBSURF"
+    ).render_levels = 2
     for i in range(6):
         a = i * tau / 6
         cord("Cage", [(r * cos(a), r * sin(a), z) for r, z in profile], 0.007, iron)
@@ -1615,10 +2094,10 @@ def furniture():
     for x, y in [
         (10.51, -12.87),
         (10.54, 6.18),
-        (10.51, 13),
+        (10.51, 17.16),
         (17.93, -6.69),
         (17.95, 14),
-        (17.99, 26),
+        (17.99, 32.67),
         (10.46, 24),
     ]:
         g.place(component("Acorn standard", lamppost), (x, y, -0.025))
@@ -1636,7 +2115,38 @@ def furniture():
             o["swing"] = i + j * 0.49
 
 
-def brickwork(tone):
+def streak_noise(sh, point, scales, detail=5):
+    mapping = sh.node("VectorMath", operation="MULTIPLY")
+    sh.set(mapping.inputs[0], point)
+    sh.set(mapping.inputs[1], scales)
+    n = sh.node("TexNoise")
+    sh.set(n.inputs[0], mapping.outputs[0])
+    sh.set(n.inputs["Detail"], detail)
+    sh.set(n.inputs["Scale"], 1)
+    sh.set(n.inputs["Roughness"], 0.646)
+    return n.outputs[0]
+
+
+def limestone():
+    m = worn("walnut", 71, 0.69, depth=0.0036)
+    sh = Shader(m)
+    b = sh.tree.nodes["Principled BSDF"]
+    point = sh.node("TexCoord").outputs["Object"]
+    rain = streak_noise(sh, point, (13, 14, 1.4))
+    dirt = sh.math(
+        "ADD",
+        sh.math("MULTIPLY", rain, 0.78),
+        sh.math("MULTIPLY", sh.tree.nodes["Noise Texture"].outputs[0], 0.22),
+    )
+    tint = mix_colour(sh, ramp_mask(sh, dirt, 0.336, 0.709), "#392c2c", "#b19983")
+    edge = sh.node("SeparateXYZ")
+    sh.set(edge.inputs[0], sh.node("TexCoord").outputs["Generated"])
+    rim = ramp_mask(sh, edge.outputs[2], 0.89, 0.997)
+    sh.set(b.inputs[0], mix_colour(sh, sh.math("MULTIPLY", rim, 0.39), tint, "#a5947d"))
+    return m
+
+
+def brickwork(tone, spacing=None, height=None):
     m = worn("walnut", 98, 0.716, depth=0.002)
     sh = Shader(m)
     p = sh.tree.nodes["Principled BSDF"]
@@ -1647,14 +2157,14 @@ def brickwork(tone):
     for j, i in enumerate((0, 2, 1)):
         sh.set(plane.inputs[j], xyz.outputs[i])
     sh.set(bricks.inputs[0], plane.outputs[0])
-    for j, c in enumerate([tone, "#392028", "#8d6c5c"]):
+    for j, c in enumerate([tone, "#5b3536", "#937768"]):
         sh.set(bricks.inputs[j + 1], k.lin(c))
     for key, v in [
         ("Scale", 1),
         ("Brick Width", 0.254),
         ("Row Height", 0.083),
         ("Mortar Size", 0.004),
-        ("Mortar Smooth", 0.84),
+        ("Mortar Smooth", 0.35),
     ]:
         sh.set(bricks.inputs[key], v)
     noise = sh.tree.nodes["Noise Texture"].outputs[0]
@@ -1662,16 +2172,38 @@ def brickwork(tone):
     sh.set(ramp.inputs[0], 0.64)
     sh.set(ramp.inputs[1], bricks.outputs[0])
     sh.set(ramp.inputs[2], noise)
-    sh.set(p.inputs[0], ramp.outputs[0])
+    base = ramp.outputs[0]
+    if spacing:
+        # A wash below the coping and broken streaks under every sill.
+        math = sh.math
+        pos = sh.node("TexCoord").outputs["Generated"]
+        axes = sh.node("SeparateXYZ")
+        sh.set(axes.inputs[0], pos)
+        rain = streak_noise(sh, sh.node("TexCoord").outputs["Object"], (14, 12, 1.67))
+        x = math("MULTIPLY", axes.outputs[0], spacing)
+        z = math("MULTIPLY", axes.outputs[2], height)
+        offset = math("ABSOLUTE", math("SUBTRACT", math("FRACT", x), 0.5))
+        sill = math("SUBTRACT", 1, ramp_mask(sh, offset, 0.251, 0.321))
+        down = math("FLOORED_MODULO", math("SUBTRACT", 0.568, z), 3.072)
+        under = sh.fade(math("MULTIPLY", down, 0.93))
+        top = sh.fade(math("MULTIPLY", math("SUBTRACT", height, z), 0.56))
+        run = math(
+            "MULTIPLY",
+            ramp_mask(sh, rain, 0.35, 0.631),
+            math("MAXIMUM", top, math("MULTIPLY", sill, under)),
+        )
+        base = mix_colour(sh, run, base, "#1b1721")
+    sh.set(p.inputs[0], base)
     bump = sh.tree.nodes["Bump"]
     sh.set(bump.inputs["Height"], sh.math("MULTIPLY_ADD", bricks.outputs[1], -1.13, noise))
-    sh.set(bump.inputs["Distance"], 0.004)
+    sh.set(bump.inputs["Distance"], 0.006)
+    sh.set(bump.inputs["Strength"], 0.47)
     return m
 
 
 def sash(kind):
     frame = worn("walnut", 37, 0.373, depth=0.00018)
-    stone = worn("chrome", 29, 0.57, depth=0.0016)
+    stone = limestone()
     pane = paint("Sky reflection", "#111227", 0.145, 0.436)
     if kind > 1:
         current(pane, "steady", "#ffaf57" if kind == 2 else "#ef8444", 1.4)
@@ -1698,7 +2230,9 @@ def sash(kind):
             current(blind, "steady", "#ffba67", 0.335)
         for j in range(29 if kind == 2 else 16):
             y = -0.159 if j < 19 else -0.104
-            slat = box("Venetian blind", (0, y, 0.841 - 0.041 * j), (1.003, 0.017, 0.027), blind, 0.004)
+            slat = box(
+                "Venetian blind", (0, y, 0.841 - 0.041 * j), (1.003, 0.017, 0.027), blind, 0.004
+            )
             slat.rotation_euler.x = 0.34
     if kind == 3:
         drape = current(worn("oxblood", 19, 0.71), "steady", "#bf4123", 0.37)
@@ -1769,24 +2303,57 @@ def escape():
 
 def tenement(width, base, rows, tone, escape_x=None):
     height = rows * 3.072 + 0.578
-    box("Masonry", (0, 3, base + height / 2), (width, 6, height), brickwork(tone), 0.016)
+    box(
+        "Masonry",
+        (0, 3, base + height / 2),
+        (width, 6, height),
+        brickwork(tone, round(width / 2.4), height),
+        0.016,
+    )
     count = round(width / 2.4)
     for j in range(rows):
         for i in range(count):
             x = width * ((i + 0.5) / count - 0.5)
             z = base + 1.566 + j * 3.072
             kind = rng.choices([0, 1, 2, 3], weights=[6, 3, 1, 1])[0]
-            g.place(component("Sash " + str(kind), sash, kind), (x, 0, z))
+            unit = g.place(component("Sash " + str(kind), sash, kind), (x, 0, z))
+            if base < 4.1:
+                if rows == 2:
+                    unit.scale = (1.09, 1, 0.89)
+                    box(
+                        "Belt course",
+                        (x, -0.112, z - 1.01),
+                        (width / count, 0.274, 0.104),
+                        wire,
+                        0.006,
+                    )
+                if rows == 3:
+                    unit.scale = (0.84, 1, 0.99)
+                    for offset in (-0.233, 0.233):
+                        box(
+                            "Light bar",
+                            (x + offset, -0.187, z + 0.44),
+                            (0.028, 0.04, 0.83),
+                            wire,
+                            0.005,
+                        )
+                if rows == 4 and i % 2 == 0:
+                    box("Keystone", (x, -0.266, z + 1.112), (0.291, 0.147, 0.294), wire, 0.021)
     for s in SIDES:
         x = s * (width / 2 - 0.181)
         box("End pier", (x, -0.05, base + height / 2), (0.374, 0.147, height), brickwork(tone), 0.007)
         rod((x - s * 0.32, -0.067, base), (x - s * 0.32, -0.067, base + height), 0.059, wire)
         for i in range(2 * rows):
             roundel(
-                "Drain collar", (x - s * 0.32, -0.067, base + 0.42 + 1.54 * i), 0.072, 0.098, noir, 0.01
+                "Drain collar",
+                (x - s * 0.32, -0.067, base + 0.42 + 1.54 * i),
+                0.072,
+                0.098,
+                noir,
+                0.01,
             )
     top = base + height
-    stone = worn("chrome", 42, 0.62)
+    stone = limestone()
     for h, d, z, m in [
         (0.068, 0.176, -0.644, stone),
         (0.314, 0.151, -0.437, wire),
@@ -1795,11 +2362,12 @@ def tenement(width, base, rows, tone, escape_x=None):
         (0.121, 0.47, -0.03, stone),
     ]:
         box("Crown", (0, -d / 2, top + z), (width, d, h), m, 0.008)
-    for i in range(count * 6):
+    divisions = count * (3 if rows == 2 else 6)
+    for i in range(divisions):
         box(
             "Dentil",
-            (width * ((i + 0.5) / (count * 6) - 0.5), -0.182, top - 0.384),
-            (0.198, 0.135, 0.226),
+            (width * ((i + 0.5) / divisions - 0.5), -0.182, top - 0.384),
+            (0.39 if rows == 2 else 0.198, 0.135, 0.226),
             stone,
             0.009,
         )
@@ -1809,65 +2377,508 @@ def tenement(width, base, rows, tone, escape_x=None):
 
 def upper():
     lamp((11.427, 6.01, 9.566), (7.16, 2.82, 7.23), (2, 4), 840, "#4674ff", reflection=True)
-    g.place(component("Hotel", tenement, 16.66, 4.508, 4, "#aa4433", 5.89), (7.19, -1.8, 0), pi / 2)
+    g.place(component("Hotel", tenement, 16.66, 4.508, 4, "#86483b", 5.89), (7.19, -1.8, 0), pi / 2)
     g.place(
-        component("Apartments", tenement, 23.68, 4.98, 4, "#8b4443", -6.95), (20.98, 5.9, 0), -pi / 2
+        component("Apartments", tenement, 23.68, 4.98, 4, "#75413e", -6.95), (20.98, 5.9, 0), -pi / 2
     )
 
 
-def neighbour(width, rows, tone):
-    count = round(width / 2.4)
-    pier = -width / count * (0.5 if count % 2 else 1)
-    tenement(width, 3.963, rows, tone, pier if rows >= 3 else None)
-    box("Ground floor", (0, 2, 1.983), (width, 4, 4.22), brickwork(tone))
-    stone = worn("chrome", 69, 0.41)
-    count = round(width / 3)
-    w = width / count
-    for j in range(count):
-        x = (j + 0.5) * w - width / 2
-        for i in range(9):
+# The street trades use the same bay datum as the theatres, glass on local Y=0.
+def tailor():
+    canvas = worn("cream", 181, 0.71)
+    for j, x in enumerate((-0.561, 0.672)):
+        for r, z, h, m in [
+            (0.217, 0.461, 0.064, bronze),
+            (0.108, 0.523, 0.072, gold),
+            (0.024, 0.857, 0.68, wire),
+        ]:
+            roundel("Pedestal", (x, 0.58, z), r, h, m, 0.008)
+        # Padded dressmaker forms with a separate neck cap, waist tape and panel seams.
+        rings = [
+            (0.175, 0.132, 1.043),
+            (0.19, 0.14, 1.052),
+            (0.197, 0.143, 1.129),
+            (0.192, 0.133, 1.199),
+            (0.126, 0.098, 1.343),
+            (0.124, 0.094, 1.394),
+            (0.167, 0.117, 1.525),
+            (0.184, 0.142, 1.591),
+            (0.19, 0.133, 1.644),
+            (0.214, 0.096, 1.719),
+            (0.198, 0.079, 1.747),
+            (0.094, 0.069, 1.788),
+            (0.06, 0.064, 1.812),
+            (0.058, 0.062, 1.869),
+        ]
+
+        def shell(a, row):
+            rx, ry, z = rings[row]
+            return x + rx * cos(a), 0.58 + ry * sin(a), z + 0.057 * j
+
+        surface(
+            "Linen",
+            canvas,
+            56,
+            len(rings) - 1,
+            lambda u, v: shell(u * tau, round(v * (len(rings) - 1))),
+            True,
+        )
+        for a in (-2.44, -1.57, -0.7):
+            cord("Seam", [shell(a, i) for i in range(len(rings))], 0.0021, bronze)
+        for z, r, h in [(1.045, 0.178, 0.025), (1.866, 0.066, 0.022), (1.895, 0.023, 0.049)]:
+            cap = roundel("Cap", (x, 0.58, z + 0.057 * j), r, h, bronze, 0.005)
+            if z < 1.1:
+                cap.scale.y = 0.76
+        ball("Finial", (x, 0.58, 1.927 + 0.057 * j), (0.036,) * 3, gold)
+        roundel("Belt", (x, 0.58, 1.37 + 0.057 * j), 0.132, 0.042, lacquer, 0.004).scale.y = 0.8
+        if j:
+            cord(
+                "Tape",
+                [
+                    (x - 0.144, 0.469, 1.217),
+                    (x - 0.14, 0.445, 1.631),
+                    (x - 0.104, 0.512, 1.833),
+                    (x, 0.604, 1.891),
+                    (x + 0.113, 0.506, 1.828),
+                    (x + 0.081, 0.437, 1.641),
+                    (x + 0.09, 0.444, 1.149),
+                ],
+                0.011,
+                gold,
+            )
+    for i in range(8):
+        x = (-1 if i % 2 else 1) * (1.178 + i * 0.068)
+        rod(
+            (x, 0.438, 0.454),
+            (x - 0.198, 0.831, 1.144 + i * 0.067),
+            0.108,
+            [lacquer, bronze, enamel, porcelain][(i // 2) % 4],
+        )
+    for i in range(4):
+        box(
+            "Linen fold",
+            (0.025, 0.35, 0.488 + 0.086 * i),
+            (0.604, 0.37, 0.083),
+            [wire, bronze, lacquer, porcelain][i],
+            0.035,
+        )
+    lamp((0, 0.258, 2.507), (0, 0.69, 1.149), (2.14, 0.231), 82, "#ffb07a")
+
+
+def street_door(x, metal):
+    for side in SIDES:
+        box("Entry reveal", (x + side * 0.64, 0.322, 1.399), (0.116, 0.91, 2.851), metal, 0.018)
+    box("Step", (x, 0.379, 0.032), (1.255, 0.9, 0.127), wire, 0.012)
+    box("Street door", (x, 0.697, 1.33), (1.233, 0.106, 2.466), enamel, 0.014)
+    face_frame(x, 0.624, 1.351, 1.172, 2.461, 0.111, metal)
+    for z, h in [(0.408, 0.391), (1.547, 1.68)]:
+        box("Obscure glass", (x, 0.621, z), (0.982, 0.019, h), noir, 0.012)
+        face_frame(x, 0.609, z, 0.979, h, 0.041, metal)
+    box("Latch plate", (x + 0.435, 0.571, 1.152), (0.111, 0.056, 0.302), bronze, 0.009)
+    rod((x + 0.44, 0.555, 1.16), (x + 0.44, 0.484, 1.16), 0.022, steel)
+    ball("Pull", (x + 0.44, 0.476, 1.16), (0.051,) * 3, gold)
+    lamp((x, 0.146, 2.506), (x, 0.69, 1), (0.42, 0.164), 19, "#ff9959")
+    for z in (2.591, 2.87):
+        box("Transom", (x, 0.004, z), (1.291, 0.17, 0.055), metal, 0.008)
+    box("Overlight", (x, 0.03, 2.736), (1.238, 0.069, 0.236), enamel, 0.008)
+
+
+def store(kind, width):
+    half = width / 2
+    side = 1 if kind in (1, 3) else -1
+    centre = -side * 0.69
+    span = width - 1.752
+    metal = [
+        paint("Port", "#552838", 0.35, 0.24),
+        steel,
+        wire,
+        paint("Eggplant", "#432039", 0.46, 0.14),
+    ][kind]
+    facing = [enamel, lacquer, paint("Garnet", "#94242c", 0.4), noir][kind]
+    brick = brickwork("#653435")
+    box("Shop wall", (0, 1.891, 1.982), (width, 0.18, 4), brick)
+    box("Floor", (0, 0.953, -0.035), (width, 1.905, 0.106), wire)
+    box("Pelmet", (0, 0.97, 3.478), (width, 2.03, 1.167), facing, 0.009)
+    for sign in SIDES:
+        box("Party wall", (sign * (half - 0.086), 0.85, 1.992), (0.169, 2.024, 4.02), brick, 0.008)
+        box("Quoin", (sign * (half - 0.087), -0.184, 1.541), (0.16, 0.129, 3.114), wire, 0.008)
+    street_door(side * (half - 0.854), metal)
+    box("Display plinth", (centre, 0.769, 0.194), (span, 1.775, 0.465), facing, 0.017)
+    box("Ledge", (centre, 0.756, 0.413), (span, 1.881, 0.049), metal, 0.011)
+    face_frame(centre, -0.047, 1.635, span, 2.434, 0.084, metal)
+    pane = g.crystal(1.42, rough=0.021)
+    pane.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.14
+    box("Plate glass", (centre, -0.018, 1.634), (span, 0.008, 2.41), pane, 0.002)
+    for z in (0.16, 0.241, 2.467):
+        box("Bead", (centre, -0.126, z), (span, 0.055, 0.034), metal, 0.006)
+    for j in range(-2, 3):
+        box("Mullion", (centre + j * span * 0.2, -0.092, 2.681), (0.036, 0.075, 0.404), metal, 0.006)
+    for j in SIDES:
+        box(
+            "Astragal",
+            (centre + j * span * 0.314, -0.062, 1.481),
+            (0.035, 0.055, 2.071),
+            metal,
+            0.004,
+        )
+    box("Blank fascia", (0, -0.132, 3.41), (width - 0.168, 0.304, 0.793), facing, 0.021)
+    face_frame(0, -0.291, 3.425, width - 0.297, 0.639, 0.038, metal)
+    for z, d, h, m in [(3.88, 0.44, 0.119, metal), (3.967, 0.54, 0.082, wire)]:
+        box("Cornice", (0, -d / 2, z), (width - 0.008, d, h), m, 0.01)
+    if kind != 1:
+        cloth = worn("oxblood" if kind == 0 else "midnight", 148, 0.75)
+        rod((-half + 0.131, -0.26, 2.983), (half - 0.131, -0.26, 2.983), 0.113, cloth)
+        for sign in SIDES:
+            rod(
+                (sign * (half - 0.112), -0.04, 2.761),
+                (sign * (half - 0.112), -0.26, 2.98),
+                0.033,
+                wire,
+            )
+        for i in range(23):
+            x = (width - 0.33) * ((i + 0.5) / 23 - 0.5)
             box(
-                "Pier",
-                (x - w / 2 + 0.217, -0.135, 0.19 + 0.428 * i),
-                (0.393, 0.341, 0.412),
-                stone,
+                "Valance",
+                (x, -0.32, 2.843),
+                ((width - 0.33) / 23, 0.044, 0.21 + 0.017 * sin(i)),
+                cloth if i % 2 else porcelain,
                 0.014,
             )
-        box("Shopfront", (x + 0.199, -0.028, 1.853), (w - 0.518, 0.067, 2.849), enamel, 0.013)
-        face_frame(x + 0.199, -0.097, 1.853, w - 0.501, 2.865, 0.097, wire)
-        for d in (-0.346, 0.346):
-            box("Glazing bar", (x + 0.199 + d, -0.091, 1.853), (0.033, 0.092, 2.84), wire, 0.003)
-        box("Transom", (x + 0.199, -0.091, 2.607), (w - 0.501, 0.094, 0.045), wire, 0.006)
-        box("Sill", (x + 0.199, -0.118, 0.416), (w - 0.487, 0.248, 0.124), stone, 0.009)
-    for z, d, h in [
-        (3.526, 0.389, 0.136),
-        (3.708, 0.317, 0.226),
-        (3.863, 0.459, 0.092),
-        (3.974, 0.663, 0.136),
+    g.place(component("Trade " + str(kind), [tailor, lunch, pawn, florist][kind]), (centre, 0, 0))
+
+
+def lunch():
+    box("Counter", (0, 1, 0.64), (6.28, 1, 0.65), enamel, 0.037)
+    for h, w, d, m in [
+        (0.699, 0.116, 0.44, lacquer),
+        (0.778, 0.03, 0.42, steel),
+        (0.935, 0.08, 0.35, steel),
+        (0.991, 0.067, 0.326, porcelain),
     ]:
-        box("Cornice", (0, -d / 2, z), (width, d, h), stone, 0.012)
+        box("Diner trim", (0, d + 0.485, h), (6.29, 0.971, w), m, 0.021)
+    for i in range(7):
+        x = (i - 3) * 0.864
+        for z, r, h, m in [
+            (1.078, 0.217, 0.113, lacquer),
+            (1.146, 0.211, 0.042, steel),
+            (1.184, 0.166, 0.04, noir),
+        ]:
+            roundel("Seat upside down", (x, 0.846, z), r, h, m, 0.014)
+        for j in range(4):
+            a = (j + 0.5) * pi / 2
+            p, q = [
+                (x + r * cos(a), 0.846 + r * sin(a), z) for r, z in ((0.137, 1.18), (0.208, 1.865))
+            ]
+            rod(p, q, 0.019, steel)
+            rod(q, Vector(q) + (Vector(q) - Vector(p)) * 0.041, 0.024, rubber)
+        ring((x, 0.846, 1.574), 0.183, 0.016, steel)
+        if i % 2 == 1:
+            box("Dispenser", (x - 0.39, 0.63, 1.154), (0.167, 0.144, 0.271), steel, 0.026)
+            box("Fold", (x - 0.39, 0.557, 1.154), (0.106, 0.008, 0.175), porcelain, 0.006)
+    for i in range(13):
+        z = 2.854 - 0.069 * i
+        box("Rolling shutter", (0, 0.085, z), (6.59, 0.036, 0.072), wire, 0.009)
+    box("Shutter rail", (0, 0.08, 1.993), (6.59, 0.068, 0.09), steel, 0.012)
+    lamp((0.24, 0.332, 1.949), (0, 1.28, 1.33), (4.871, 0.112), 61, "#ff9354")
+
+
+def pawn():
+    wood = worn("walnut", 39, 0.34)
+    box("Shelf", (0, 0.75, 0.658), (4.52, 0.849, 0.413), wood, 0.019)
+    # Hollow-body guitar with a rounded waist.
+    profile = [
+        (0.008, 0.005),
+        (0.103, 0.021),
+        (0.18, 0.073),
+        (0.205, 0.155),
+        (0.184, 0.218),
+        (0.128, 0.291),
+        (0.145, 0.382),
+        (0.154, 0.428),
+        (0.121, 0.489),
+        (0.067, 0.524),
+        (0.003, 0.533),
+    ]
+    outline = [(r, z) for r, z in profile] + [(-r, z) for r, z in reversed(profile)]
+    for x in (-1.127, -0.59):
+        path = [(x + 0.179 * h + dx, 0.865 + h) for dx, h in outline]
+        panel("Guitar", rounded_path(path, 0.036, True), 0.628, 0.126, wood, 0.007)
+        panel(
+            "Spruce",
+            rounded_path(path, 0.036, True),
+            0.563,
+            0.011,
+            paint("Spruce", "#bf582c", 0.47) if x < -1 else lacquer,
+            0.002,
+        )
+        rod((x + 0.053, 0.548, 1.195), (x + 0.053, 0.56, 1.195), 0.059, noir)
+        vertical_ring(x + 0.053, 0.546, 1.195, 0.067, 0.005, porcelain)
+        box("Bridge", (x + 0.031, 0.539, 1.035), (0.16, 0.028, 0.031), wood, 0.004)
+        rod((x + 0.07, 0.543, 1.24), (x + 0.184, 0.543, 1.891), 0.033, wood)
+        box(
+            "Head", (x + 0.177, 0.54, 1.857), (0.081, 0.06, 0.156), wood, 0.012
+        ).rotation_euler.y = 0.174
+        for j in range(6):
+            d = (j - 2.5) * 0.008
+            rod((x + 0.031 + d, 0.506, 1.039), (x + 0.187 + d, 0.506, 1.912), 0.0014, steel)
+            if j < 3:
+                rod(
+                    (x + 0.112, 0.535, 1.819 + 0.037 * j),
+                    (x + 0.252, 0.535, 1.819 + 0.037 * j),
+                    0.009,
+                    porcelain,
+                )
+        for j in range(16):
+            w = j * 0.032
+            rod(
+                (x + 0.042 + 0.18 * w, 0.514, 1.273 + w),
+                (x + 0.109 + 0.18 * w, 0.514, 1.273 + w),
+                0.0025,
+                steel,
+            )
+    for j in range(3):
+        x = 0.411 + 0.587 * j
+        r = 0.213 + 0.033 * (j % 2)
+        z = 1.54 + 0.148 * (j % 2)
+        box("Mantle clock", (x, 0.887, 1.283), (0.412, 0.266, 0.851), wood, 0.029)
+        face_frame(x, 0.73, 1.123, 0.284, 0.413, 0.024, gold)
+        rod((x, 0.679, 1.413), (x, 0.679, 1.084), 0.009, bronze)
+        rod((x, 0.648, 1.084), (x, 0.702, 1.084), 0.083, gold)
+        rod((x, 0.691, z), (x, 0.975, z), r + 0.064, wood)
+        rod((x, 0.675, z), (x, 0.711, z), r, porcelain)
+        vertical_ring(x, 0.669, z, r, 0.024, bronze)
+        for i in range(12):
+            a = i * tau / 12
+            rod(*[(x + v * r * cos(a), 0.658, z + v * r * sin(a)) for v in (0.75, 0.92)], 0.006, noir)
+        for a in (0.69 + j, 3.54 - 0.44 * j):
+            rod((x, 0.639, z), (x + r * 0.79 * cos(a), 0.639, z + r * 0.79 * sin(a)), 0.011, noir)
+    box("Camera", (-0.142, 0.548, 1.003), (0.35, 0.212, 0.274), noir, 0.029)
+    for z in (0.892, 1.116):
+        box("Binding", (-0.142, 0.546, z), (0.355, 0.218, 0.036), steel, 0.009)
+    for j, m in enumerate([wire, noir, steel, enamel]):
+        rod(
+            (-0.142, 0.449 - 0.044 * j, 1.007),
+            (-0.142, 0.398 - 0.044 * j, 1.007),
+            0.117 - j * 0.015,
+            m,
+        )
+    box("Finder", (-0.167, 0.547, 1.161), (0.076, 0.134, 0.056), steel, 0.009)
+    vertical_ring(-0.141, 0.261, 1.006, 0.063, 0.007, steel)
+    lamp((0, 0.12, 2.276), (0, 0.758, 1.245), (3, 0.15), 101, "#ffb164")
+
+
+def florist():
+    blind = worn("walnut", 57, 0.53, 0.19)
+    for i in range(58):
+        o = box("Closed blind", (0, 0.159, 2.827 - 0.041 * i), (5.186, 0.092, 0.012), blind, 0.003)
+        o.rotation_euler.x = 0.572 + 0.045 * sin(i * 0.48)
+    for x in (-2.19, -0.598, 0.598, 2.19):
+        box("Tape", (x, 0.094, 1.657), (0.023, 0.005, 2.4), noir)
+    lamp((0, 0.882, 1.049), (0, 0, 0.812), (2.4, 0.229), 21, "#fc623a")
+
+
+def stairwell():
+    walls = worn("plum", 45, 0.59)
+    for side in SIDES:
+        box("Party wall", (side * 0.883, 1.624, 1.981), (0.154, 3.71, 4.05), walls, 0.021)
+        rod((side * 0.712, 0.2, 1.108), (side * 0.712, 3.096, 3.496), 0.036, bronze)
+        for j in range(0, 13, 3):
+            rod(
+                (side * 0.712, 0.201 + j * 0.24, 0.22 + j * 0.198),
+                (side * 0.712, 0.201 + j * 0.24, 1.12 + j * 0.198),
+                0.02,
+                wire,
+            )
+    for j in range(14):
+        box("Stairs", (0, 0.178 + j * 0.24, 0.1 + j * 0.198), (1.67, 0.245, 0.208), wire, 0.006)
+        box("Nosings", (0, 0.08 + j * 0.24, 0.191 + j * 0.198), (1.62, 0.067, 0.029), bronze, 0.005)
+    box("Back wall", (0, 3.503, 2), (1.86, 0.15, 4), walls)
+    box("Hood", (0, 1.58, 3.552), (1.76, 3.86, 0.924), enamel, 0.009)
+    face_frame(0, -0.176, 1.586, 1.644, 3.149, 0.099, wire)
+    box("Door", (0, -0.166, 1.536), (1.593, 0.013, 3.117), g.crystal(1.45), 0.003)
+    box("Push bar", (0, -0.234, 1.147), (1.587, 0.041, 0.087), steel, 0.012)
+    box("Transom", (0, -0.22, 2.536), (1.588, 0.072, 0.07), bronze, 0.009)
+    ball(
+        "Light",
+        (0, 0.66, 2.858),
+        (0.148, 0.148, 0.236),
+        current(paint("Milk glass", "cream"), "steady", "#ffb365", 5),
+    )
+    rod((0, 0.66, 2.959), (0, 0.66, 3.189), 0.04, wire)
+    lamp((0, 0.655, 2.754), None, 0.316, 121, "#ff9644")
 
 
 def block():
-    for i, (w, r, tone) in enumerate([(11, 3, "#694b4d"), (13, 2, "#aa5441"), (10, 4, "#746074")]):
-        component(f"Neighbour {i}", neighbour, w, r, tone)
-    for x, y, side, order in [
-        (7.08, 6.511, 1, (0, 1, 2)),
-        (7, -10.1, -1, (1, 2, 0)),
-        (21, 17.72, 1, (2, 0, 1)),
-        (21, -5.908, -1, (0, 2, 1)),
+    # Different arrangements on each side of the street.
+    widths = (6.7, 8.4, 6.32, 7.01, 1.92)
+    for i, w in enumerate(widths[:4]):
+        component("Shop " + str(i), store, i, w)
+    component("Shop 4", stairwell)
+    for x, y, side, groups in [
+        (7.08, 6.511, 1, [(3, (0, 4)), (2, (1,)), (4, (2, 3))]),
+        (7.08, -10.1, -1, [(2, (3,)), (4, (2, 4, 0)), (2, (1,))]),
+        (20.98, 17.72, 1, [(3, (2, 4)), (2, (3, 4))]),
+        (20.98, -5.908, -1, [(3, (1,)), (2, (4, 3)), (4, (2, 0))]),
     ]:
-        for i in order:
-            w = (11, 13, 10)[i]
-            g.place(f"Neighbour {i}", (x, y + side * w / 2, 0), pi / 2 if x < 10 else -pi / 2)
-            y += side * w
-    for y in (-40, 40):
-        for i in range(3):
+        direction = pi / 2 if x < 10 else -pi / 2
+        for rows, trades in groups:
+            width = sum(widths[i] for i in trades)
+            first = trades[0]
+            tone = ("#794036", "#774e47", "#674754", "#644234", "#965044")[first]
+            at = (x, y + side * width * 0.5, 0)
+            count = round(width / 2.4)
+            pier = width / count * (0.5 if count % 2 else 0)
+            upper_name = f"Flats {rows} {first} {width:.2f}"
             g.place(
-                f"Neighbour {i}", (3 + 11.32 * i, y + (0.32 if i == 2 else 0), 0), 0 if y > 0 else pi
+                component(upper_name, tenement, width, 3.988, rows, tone, pier if rows > 2 else None),
+                at,
+                direction,
             )
-        box("Closing block", (14, y * 1.077, 4), (28, 2, 10), wire)
-        for x, h in [(8.6, 12.21), (13, 10.844), (17.16, 11.438)]:
-            box("Chimney", (x, y * 1.048, h), (0.77, 0.934, 2.084), brickwork("#764243"), 0.01)
-            box("Chimney cap", (x, y * 1.048, h + 1.04), (0.88, 1.024, 0.141), wire, 0.01)
-        lamp((14, 0.58 * y, 7), (14, y, 4), (9, 9), 2730, "#375eff")
+            for i in trades:
+                w = widths[i]
+                g.place("Shop " + str(i), (x, y + side * w / 2, 0), direction)
+                y += side * w
+
+
+def tank():
+    metal = paint("Ironwork", "#1f1523", 0.47, 0.66)
+    wood = worn("walnut", 29, 0.79, grain=(2, 2, 0.04))
+    for sign in SIDES:
+        for side in SIDES:
+            rod((sign * 1.17, side * 1.17, -0.14), (sign * 0.919, side * 0.919, 3.07), 0.086, metal)
+            rod((sign * 1.17, side * 1.17, 0.1), (-sign * 0.919, side * 0.919, 2.979), 0.033, metal)
+    roundel("Deck", (0, 0, 3.019), 2.11, 0.148, metal, 0.017)
+    roundel("Cedar", (0, 0, 4.887), 1.753, 3.56, wood, 0.013)
+    for j in range(68):
+        a = j * tau / 68
+        box("Stave", (1.748 * cos(a), 1.748 * sin(a), 4.887), (0.057, 0.148, 3.545), wood, 0.004, a)
+    for i in range(8):
+        ring((0, 0, 3.266 + i * 0.452), 1.776, 0.035, metal)
+    roundel("Roof", (0, 0, 7.098), 2, 1, metal, 0.016, 0.12)
+    roundel("Vent", (0, 0, 7.64), 0.136, 0.337, metal, 0.019)
+    for x in (0.247, -0.247):
+        rod((x, -1.855, 0), (x, -1.855, 6.64), 0.037, metal)
+    for i in range(21):
+        rod((-0.247, -1.855, 0.245 + i * 0.304), (0.247, -1.855, 0.245 + i * 0.304), 0.018, metal)
+    rod((0.61, -1.74, 0), (0.61, -1.74, 3.293), 0.107, metal)
+
+
+def distance():
+    # Long sight line, open intersections, then progressively cooler silhouettes.
+    pavement = paint("Flags", "#53495a", 0.56)
+    cross = wet("shadow", 114)
+    upper_blue = current(paint("Twilight", "#15182a", 0.73), "steady", "#3847b2", 0.23)
+    for d in SIDES:
+        box("Cross street", (14, 42 * d, -0.281), (98, 11, 0.179), cross)
+        for side in SIDES:
+            x = 14.2 + side * 5.2
+            box("Sidewalk", (x, d * 77.172, -0.154), (4, 60, 0.258), pavement, 0.012)
+            box(
+                "Crosswalk curb",
+                (x + side * 19, d * 49.08, -0.158),
+                (36, 3.8, 0.264),
+                pavement,
+                0.015,
+            )
+            box(
+                "Return sidewalk",
+                (x + side * 19, d * 35.316, -0.158),
+                (36, 3.762, 0.264),
+                pavement,
+                0.015,
+            )
+            for i in range(6):
+                g.place(
+                    component("Acorn standard", lamppost),
+                    (
+                        x - side * 1.39,
+                        d * (35.926 + 12.8 * i + (2.7 if side > 0 and i not in (0, 1) else 0)),
+                        -0.025,
+                    ),
+                )
+            for i in range(6):
+                h = [8.71, 6.51, 10.71, 6.82, 8.05, 5.27][i]
+                w = 9.965
+                y = d * (50.84 + w * (0.5 + i))
+                mat = current(
+                    paint("Distant brick", "#392839", 0.71), "steady", "#586dd8", 0.09 + 0.108 * i
+                )
+                windows = current(
+                    paint("Dark sash", "#140f1e"), "steady", "#5662ba", 0.063 + i * 0.102
+                )
+                glow = current(paint("Room", "walnut"), "steady", "#ff9560", 1.81 - 0.216 * i)
+                box("Next block", (x + 7.9 * side, y, h / 2 - 0.16), (11.826, w, h + 0.32), mat)
+                box("Parapet", (x + 7.9 * side, y, h), (12.2, w + 0.11, 0.337), upper_blue)
+                batch = g.Masonry()
+                for z in [1.59, 4.777, 7.472]:
+                    if z > h - 0.76:
+                        continue
+                    for j in range(4):
+                        batch.add(
+                            (x + side * 1.971, y - 3.76 + 2.51 * j, z),
+                            (0.09, 1.2, 1.971),
+                            glow if rng.random() < 0.207 else windows,
+                        )
+                    if i == 0:
+                        for j in range(5):
+                            batch.add(
+                                (x + side * (3.449 + j * 2.183), d * 50.831, z),
+                                (1.017, 0.072, 1.768),
+                                glow if rng.random() < 0.22 else windows,
+                            )
+                for z in [1.59, 4.777, 7.472]:
+                    if z > h - 0.76:
+                        continue
+                    for p in (-0.91, 0.17):
+                        batch.add((x + side * 1.924, y, z + p), (0.11, w, 0.112), upper_blue)
+                        if i == 0:
+                            batch.add(
+                                (x + 7.9 * side, d * 50.763, z + p), (11.99, 0.1, 0.103), upper_blue
+                            )
+                    if i == 0:
+                        for j in range(5):
+                            batch.add(
+                                (x + side * (3.449 + j * 2.183), d * 50.758, z),
+                                (0.081, 0.11, 1.826),
+                                upper_blue,
+                            )
+                batch.build("Sashes", 0.004, 1)
+                if i < 3:
+                    for j in range(3):
+                        box(
+                            "Chimney", (x + side * (5 + j), y + j, h + 0.55), (0.62, 0.66, 1.493), mat
+                        )
+            for j in range(8):
+                h = rng.uniform(6.5, 14)
+                box(
+                    "Skyline",
+                    (x + side * (3.44 + 5.13 * j), d * 111, h / 2),
+                    (5.27, 5, h),
+                    upper_blue,
+                )
+        # Distant haze is a series of thin, graduated veils across the street.
+        for i in range(4):
+            mist = paint("Haze", "#384ac6")
+            sh = Shader(mist)
+            haze = sh.node("Emission")
+            sh.set(haze.inputs[0], k.lin("#7379e9" if i < 3 else "#d286b3"))
+            sh.set(haze.inputs[1], 1.64)
+            mix = sh.node("MixShader")
+            height = sh.node("SeparateXYZ")
+            sh.set(height.inputs[0], sh.node("NewGeometry").outputs["Position"])
+            fall = sh.fade(sh.math("MULTIPLY", height.outputs[2], 0.042))
+            sh.set(mix.inputs[0], sh.math("MULTIPLY", fall, (0.159, 0.25, 0.398, 0.666)[i]))
+            sh.set(mix.inputs[1], sh.node("BsdfTransparent").outputs[0])
+            sh.set(mix.inputs[2], haze.outputs[0])
+            sh.set(sh.tree.nodes["Material Output"].inputs[0], mix.outputs[0])
+            mist.cycles.emission_sampling = "NONE"
+            veil = g.mesh(
+                "Atmosphere",
+                (14, d * (39 + i * 19), 0),
+                mist,
+                [(-72, 0, -1), (72, 0, -1), (72, 0, 30), (-72, 0, 30)],
+                [(0, 1, 2, 3)],
+            )
+            veil.visible_shadow = veil.visible_diffuse = False
+        g.place(component("Tank", tank), (5.15, 67.44 * d, 6.664))
+        lamp((15, 38 * d, 7), (14, 48 * d, 0), (9, 8), 1153, "#473cff")

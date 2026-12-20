@@ -150,3 +150,12 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   invented and marked so. The Blender scripts read it and set it with the project's own licensed fonts (`remotion/public/fonts`) or as
   drawn tube. Codex adds no word of its own and leaves a sign blank when the file has nothing for it.
 - **Checked** in each set's stills: spelling, nothing that reads as a real name or mark, and no hidden text in the picture.
+
+## 16. 2026-12-20 — No more than three flashes a second (agent)
+
+- **The rule:** nothing in the picture goes bright and dark again more than three times in any second, over any large part of the frame;
+  red most of all. It is the general limit in the web's accessibility guidelines (WCAG 2.3.1) and in broadcasters' checks. The song has a verse about
+  accessibility, so the video should keep to it without being asked.
+- **Where it bears:** the neon's strike (2), the spotlights snapping on (25, 35), the final chorus's fast cuts (51), the tote board (54, 55), the
+  rival's switches (27), and the film finish's flicker. Chasing bulbs are small and keep the frame's brightness even.
+- **Check:** the frame-to-frame brightness of each motion preview, and the whole edit at M6.

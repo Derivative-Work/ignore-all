@@ -1,0 +1,12 @@
+All twenty show, and the street now holds up at 1920x1080: the red neon in the road, the shops, the far end, the posters. I also rendered shots 2 and 26 whole on the GPU: the cues are on their frames and the movement is smooth. A short last round, eight items. Don't change anything else.
+
+1. **The rival's board:** "TOWN" is set smaller and tighter than the other words, and "FASTEST ACT IN" is tracked out, to clear the window's uprights in shot 41. It looks like a mistake in shot 26, where the sign is the picture. Set the lower line as one line: every letter the same width scale, the same tracking, equal word spaces, centred. In shot 41 an upright may cross a letter; if a small shift of that camera or a slightly narrower line puts the uprights in word spaces, good, but the setting of the sign comes first.
+2. **The rival's lit bulbs** are dull pink in shots 26 and 41. Lit, they are the hottest thing in the frame after the board: warm white cores, amber at the rim, with a glow. Out, they stay grey. The three-on, two-off movement is right.
+3. **The neon's strike in shot 2** goes on and off three and a half times in half a second. For photosensitive viewers, two stutters at most: dark at 1, on 4 to 5 at about half strength, off, on 9 to 10, off, catch at 14, steady by 32. Let each come up over a frame and fall over two, instead of switching. Nothing in any shot may go bright and dark more than three times in a second.
+4. **The rival's left face** has a blue glare over its upper bulbs, in shot 26 from frame 1 to the end. Find the light or reflection and take it off.
+5. **The manhole:** the tar round it has a saw-tooth edge, and the cover goes flat pink under the neon (`s_road`). A smooth, uneven ring of tar; cast iron, dark and wet, with the light only on its raised pattern.
+6. **Shot 41:** the near arm of the probe has a pure white bar along it. Keep a reflection there, a narrower and softer one. The footlights' backs cut into the bottom edge of the frame: leave them out of this view or show them properly.
+7. **Shot 26, the glass:** the drops are good. Remove any that are only white dots.
+8. **The club's window from the street** (`s_window`): the hanging globe lamp in front of the drapes isn't in the approved club. Use the club's own wall lights and table lamps.
+
+Deliver the stills these touch (2 at 1, 4, 9, 14, 40, 79; 26 at 1, 54, 65, 90; 41; `s_rival`, `s_rival_dark`, `s_road`, `s_window`) at 1280x720 and 64 samples, the contact sheet again, and a short report.

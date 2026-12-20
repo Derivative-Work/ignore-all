@@ -338,3 +338,18 @@ Human interventions 6.
   ends in a wall; a road like a canal; stone trim, kerb and gutter too clean; chase bulbs that read as brickwork; white specks on the
   club's window; lines on the dark board; the stage column hides half the sign in shot 41.
 - Sent back to Codex as `m3_04b`.
+
+## 22. 2026-12-20 — M3: the street, second pass (Codex, CPU), its stills at 1080p and two motion previews (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_04b_street_fixes.md`, 20 items, at Extra High in the same session; 56 minutes. Report:
+  `log/codex/m3_04b_street_fixes_answer.md`. The street is 919,000 faces, built in 9 s.
+- **Stills:** `m3_street_1080_b` → `assets/gen/blender/m3/street_1080/` (22 at 1920x1080, 256 samples, 7 to 13 s each; shot 41 and the club's wide
+  20 s). Peak 9.7 GB RSS, 5.8 GB VRAM; lowest 25.1 GB RAM available; GPU 17.7 Wh, peak 399 W; UPS 41.9 Wh, peak 558 W (5 readings failed).
+- **Motion:** `m3_street_motion`, shots 2 and 26 whole at 960x540, 32 samples (4 s a frame) → `scratch/m3rev/street_2.mp4`, `street_26.mp4`.
+  GPU 22.7 Wh; UPS 59.1 Wh. The cameras start and stop softly, nothing pops, and every cue is on its frame (2: 14; 26: 50, 58, 73).
+- **Looked at:** all 20 show. Shops, a street with a far end, red neon in the wet road, the rival's own four posters, proper hands, both
+  lines of the sign in shot 41.
+- **Left for a short third pass:** "TOWN" is set smaller than the other words, to clear a window bar in shot 41; the rival's lit bulbs are dull
+  pink; the tar round the manhole has a saw-tooth edge; a white bar on the probe's arm in shot 41; a blue glare on the rival's left face.
+- **A safety point:** the neon in shot 2 goes on and off three and a half times in half a second. The usual limit for photosensitive viewers
+  is three flashes in a second, saturated red above all. Two stutters, and a rule for every shot from here on (decisions 16).

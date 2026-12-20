@@ -1,0 +1,134 @@
+{
+  "name": "m3_street_1080_b",
+  "run": {
+    "window": [
+      "2026-12-20T14:02:08-05:00",
+      "2026-12-20T14:11:11-05:00"
+    ],
+    "seconds": 543.1,
+    "gpu": {
+      "energy_wh": 17.725,
+      "samples": 544,
+      "peak_power_w": 398.99,
+      "mean_power_w": 117.3,
+      "peak_mem_mib": 5939.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 41.938,
+      "samples": 316,
+      "failed_samples": 5,
+      "peak_power_w": 558.0,
+      "mean_power_w": 268.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-20T14:02:11-05:00",
+        "2026-12-20T14:06:01-05:00"
+      ],
+      "seconds": 230.0,
+      "gpu": {
+        "energy_wh": 12.652,
+        "samples": 230,
+        "peak_power_w": 396.02,
+        "mean_power_w": 198.4,
+        "peak_mem_mib": 5939.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 23.745,
+        "samples": 144,
+        "failed_samples": 1,
+        "peak_power_w": 558.0,
+        "mean_power_w": 340.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/street.py -- shot=2 views=2,26,s_neon,s_canopy,s_doors,s_poster,s_road,s_upper,s_board,s_rival_dark,s_shops,s_rival_posters,s_window res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/street_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T14:06:01-05:00",
+        "2026-12-20T14:06:47-05:00"
+      ],
+      "seconds": 46.0,
+      "gpu": {
+        "energy_wh": 0.905,
+        "samples": 46,
+        "peak_power_w": 386.91,
+        "mean_power_w": 75.0,
+        "peak_mem_mib": 5794.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 2.735,
+        "samples": 32,
+        "failed_samples": 0,
+        "peak_power_w": 558.0,
+        "mean_power_w": 228.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/street.py -- shot=s_rival rival=lit res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/street_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T14:06:47-05:00",
+        "2026-12-20T14:08:57-05:00"
+      ],
+      "seconds": 130.0,
+      "gpu": {
+        "energy_wh": 1.978,
+        "samples": 130,
+        "peak_power_w": 396.39,
+        "mean_power_w": 56.0,
+        "peak_mem_mib": 5890.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 7.128,
+        "samples": 70,
+        "failed_samples": 1,
+        "peak_power_w": 558.0,
+        "mean_power_w": 202.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=41 frames=1:1 rival=lit res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/street_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T14:08:57-05:00",
+        "2026-12-20T14:11:07-05:00"
+      ],
+      "seconds": 130.0,
+      "gpu": {
+        "energy_wh": 1.907,
+        "samples": 130,
+        "peak_power_w": 398.99,
+        "mean_power_w": 54.3,
+        "peak_mem_mib": 5690.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 7.276,
+        "samples": 64,
+        "failed_samples": 3,
+        "peak_power_w": 558.0,
+        "mean_power_w": 204.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=wide res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/street_1080"
+    }
+  ]
+}

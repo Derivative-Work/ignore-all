@@ -420,7 +420,7 @@ def lighting():
 
 def camera(frame):
     if shot == "41":
-        return k.camera("Volunteer", (-0.61, 3.48, 1.554), (0.84, 3.126, 1.461), 37, 6.3, 1.427)
+        return k.camera("Volunteer", (-0.81, 2.39, 1.515), (0.19, 2.541, 1.524), 31.85, 6.9, 1.73)
     if shot == "3":
         t = (frame - 1) / 68
         t = t * t * (3 - 2 * t)

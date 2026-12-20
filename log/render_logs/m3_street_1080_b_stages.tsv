@@ -1,0 +1,5 @@
+start	end	stage
+2026-12-20T14:02:11-05:00	2026-12-20T14:06:01-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/street.py -- shot=2 views=2,26,s_neon,s_canopy,s_doors,s_poster,s_road,s_upper,s_board,s_rival_dark,s_shops,s_rival_posters,s_window res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/street_1080
+2026-12-20T14:06:01-05:00	2026-12-20T14:06:47-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/street.py -- shot=s_rival rival=lit res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/street_1080
+2026-12-20T14:06:47-05:00	2026-12-20T14:08:57-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=41 frames=1:1 rival=lit res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/street_1080
+2026-12-20T14:08:57-05:00	2026-12-20T14:11:07-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=wide res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/street_1080
