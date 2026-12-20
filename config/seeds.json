@@ -1,4 +1,22 @@
 {
-  "_doc": "Every random process reads its seed from here by name (CLAUDE.md). main: the hundredth try, where the song cuts out (decisions 3). An item with n takes uses the first n seeds of its list. Add each list when its stage comes: scripts/stills.py reads \"stills\" and scripts/clips.py \"m3_clips\" (four seeds each, counting on from main).",
-  "main": 100
+ "_doc": "Every random process reads its seed from here by name (CLAUDE.md). main: the hundredth try, where the song cuts out (decisions 3). An item with n takes uses the first n seeds of its list. remotion: named offsets from main (remotion/src/config.ts). Add each list when its stage comes: scripts/stills.py reads \"stills\" and scripts/clips.py \"m3_clips\" (four seeds each, counting on from main).",
+ "main": 100,
+ "stills": [
+  100,
+  101,
+  102,
+  103
+ ],
+ "remotion": {
+  "_doc": "offsets from main",
+  "grain": 0,
+  "weave": 1,
+  "registration": 2,
+  "dust": 3,
+  "neon": 4
+ },
+ "lipsync_test": [
+  100,
+  101
+ ]
 }

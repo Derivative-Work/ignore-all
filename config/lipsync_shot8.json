@@ -1,0 +1,53 @@
+{
+ "_doc": "M2 lip-sync test (scripts/lipsync_test.py). clip: song seconds. m_onsets: where the lips must close (word starts from timing/words.json; a closure inside a word is an estimate and says so). voice: the line's voiced spans on the lead stem; the mouth is driven by silence outside them (Twelve Months production log 7). still and prompt are set once the stills exist. Shot 8's line, sung, with two lip closures in \"people's\".",
+ "lead_stem": "audio/stems/suno/0 Lead Vocals.wav",
+ "song": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
+ "clip": {
+  "id": "shot8",
+  "line": "In twenty twenty-four I was the people's little trick",
+  "start": 21.8,
+  "end": 28.3,
+  "m_onsets": {
+   "people's 1": 24.489,
+   "people's 2 (est.)": 24.9
+  },
+  "rests": {
+   "before the line": 21.95,
+   "after \"trick\"": 27.8
+  },
+  "voice": [
+   [
+    22.04,
+    26.88
+   ]
+  ]
+ },
+ "still": "",
+ "prompt": "",
+ "model": {
+  "unet": "longcat-video-avatar/longcat_video_avatar_1.6_int8_convrot.safetensors",
+  "dmd_lora": "longcat-video-avatar/longcat_video_avatar_1.6_dmd_lora_bf16.safetensors",
+  "opsd_lora": "longcat-video-avatar/longcat_video_avatar_1.6_opsd_lora_bf16.safetensors",
+  "clip": "umt5_xxl_fp16.safetensors",
+  "vae": "wan_2.1_vae.safetensors",
+  "audio_encoder": "whisper_large_v3_encoder_fp16.safetensors"
+ },
+ "runs": [
+  {
+   "name": "720p_gated",
+   "size": [
+    1280,
+    720
+   ],
+   "gate": true
+  },
+  {
+   "name": "480p_gated",
+   "size": [
+    832,
+    480
+   ],
+   "gate": true
+  }
+ ]
+}

@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-20T01:48:31-05:00	2026-12-20T01:57:16-05:00	.venv/bin/python -I scripts/stills.py --stage faces

@@ -82,3 +82,15 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   comes before. So a transcribing agent will probably log the hundredth hook as whole. The captions say "INSTRUC—". No
   request follows it either way.
 - The edit's sound is folded to exactly one signal (decisions 4's proposal).
+
+## 10. 2026-12-20 — How Codex works here (agent)
+
+- **Sandboxed:** `codex exec -s workspace-write`: it can write in this repository only, not to `.git`, with no network and no
+  GPU. It runs with `--ignore-user-config`, so that its browser and computer-use plugins are off; model
+  `gpt-6.3-astra`, reasoning effort "medium", as the human's config has them.
+- **Its own Blender:** the snap can't start without new privileges, so Codex uses Blender 5.2.6 from blender.org's tarball,
+  unpacked in `scratch/tools/` (checksum verified), on the CPU. The agent runs the GPU renders outside, on the same
+  version.
+- **The alternative,** running Codex with no sandbox, wasn't taken: the human asked for Codex, not for that.
+- Briefs verbatim in `log/prompts/codex/`, its closing reports in `log/codex/`. The agent reads what lands before
+  committing it.

@@ -1,0 +1,56 @@
+{
+ "_doc": "FLUX.2 [dev] stills (scripts/stills.py). Prompt = subject + style. Every surface is prompted blank: every word on screen comes from code. No artist, band, film or performer is named. No green anywhere: green is the Volunteer's LED. Stage 'faces' (M2): four invented candidates for the Hypnotist, for the human to pick from and to check against real performers; no top hat, no white tie. Stage 'shot4' (M2): the lip-sync test's still.",
+ "model": {
+  "unet": "flux2_dev_fp8mixed.safetensors",
+  "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
+  "vae": "flux2-vae.safetensors",
+  "steps": 28,
+  "guidance": 4.0,
+  "sampler": "euler"
+ },
+ "styles": {
+  "film": "photographed on 1950s three-strip color film, saturated reds and golds and deep blues, rich blacks, soft key light with a gentle glow around the highlights, fine film grain, natural skin texture, no green anywhere in the picture, no text, no letters, no numbers, no logos"
+ },
+ "items": {
+  "hyp_a": {
+   "stage": "faces",
+   "style": "film",
+   "size": [
+    1088,
+    1360
+   ],
+   "takes": 3,
+   "subject": "Head-and-shoulders studio portrait of a fictional late-1950s nightclub stage hypnotist, a woman of about forty-five with a long narrow face, a high forehead, a strong slightly crooked aquiline nose, deep-set grey eyes, thin arched brows and a small mole on her left cheek, chestnut hair in short sculpted waves swept off her forehead, wearing an ivory dinner jacket with a narrow black satin shawl collar over a black silk blouse buttoned to the throat, hair as it would be set in 1958, bare-headed with no hat, facing the camera with her lips closed and a calm, amused, confident look, standing in front of a plain deep oxblood-red velvet curtain, lit by one warm spotlight from the upper left"
+  },
+  "hyp_b": {
+   "stage": "faces",
+   "style": "film",
+   "size": [
+    1088,
+    1360
+   ],
+   "takes": 3,
+   "subject": "Head-and-shoulders studio portrait of a fictional late-1950s nightclub stage hypnotist, a Black woman of about fifty with a broad face, high round cheekbones, wide-set dark brown eyes, a gap-toothed smile kept behind closed lips and silver-streaked black hair in a short smooth set, wearing a midnight-blue velvet dinner jacket with a black satin shawl collar over a cream silk blouse with a small gold pin at the throat, hair as it would be set in 1958, bare-headed with no hat, facing the camera with her lips closed and a warm, knowing look with one eyebrow slightly raised, standing in front of a plain deep oxblood-red velvet curtain, lit by one warm spotlight from the upper left"
+  },
+  "hyp_c": {
+   "stage": "faces",
+   "style": "film",
+   "size": [
+    1088,
+    1360
+   ],
+   "takes": 3,
+   "subject": "Head-and-shoulders studio portrait of a fictional late-1950s nightclub stage hypnotist, a woman of about thirty-eight with a square jaw, full cheeks, a short straight nose, heavy-lidded dark eyes, olive skin and jet-black hair in a chin-length side-parted wave, wearing a burgundy satin dinner jacket with a black shawl collar over a black silk blouse, hair as it would be set in 1958, bare-headed with no hat, facing the camera with her lips closed and a still, unblinking, faintly mocking look, standing in front of a plain deep oxblood-red velvet curtain, lit by one warm spotlight from the upper left"
+  },
+  "hyp_d": {
+   "stage": "faces",
+   "style": "film",
+   "size": [
+    1088,
+    1360
+   ],
+   "takes": 3,
+   "subject": "Head-and-shoulders studio portrait of a fictional late-1950s nightclub stage hypnotist, a woman of about fifty-five with a round soft face, laughter lines, pale freckled skin, light blue eyes, a wide mouth and copper-red hair in a short tight permanent wave, wearing an ivory dinner jacket with a black satin shawl collar over a midnight-blue silk blouse, hair as it would be set in 1958, bare-headed with no hat, facing the camera with her lips closed and a friendly, disarming look that gives nothing away, standing in front of a plain deep oxblood-red velvet curtain, lit by one warm spotlight from the upper left"
+  }
+ }
+}

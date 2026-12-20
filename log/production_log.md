@@ -149,3 +149,30 @@ Human interventions 6.
   and four "no"s (inline), finds the held note and not the slide, so the line's start is set by hand (`line_start_set`).
 - **Rebuilt:** `timing/words.json`, `timing/voices.json`, `timing/map.json` (69 lines; no cut moved), the slate and
   `edit/captions_draft.srt`. The edit's sound is unchanged.
+
+## 9. 2026-12-20 — M2: four candidates for the Hypnotist's face (GPU: FLUX.2)
+
+- **What:** `config/stills.json`, stage `faces`: four invented women in dinner jackets (`hyp_a` to `hyp_d`), head and
+  shoulders in front of a plain red curtain, bare-headed (no top hat, no white tie). Seeds 100 to 102 (`config/seeds.json`
+  `stills`). Prompts verbatim in `log/prompts/stills/`.
+- **Run:** `scripts/comfy_batch.sh m2_faces '.venv/bin/python -I scripts/stills.py --stage faces'` → 12 takes in
+  `assets/gen/stills/hyp_*/`, 41 to 52 s each; lowest 28.6 GB RAM available, peak swap 3.2 GB, peak 31.3 GB VRAM; power in
+  `log/render_logs/m2_faces_power.json` (GPU 67.6 Wh, peak 565 W; UPS 105.0 Wh, peak 864 W).
+- **Looked at:** `review/m2/faces.jpg`. The colour is right: saturated reds, ivory that holds, no green. `hyp_b` has her lips
+  parted in all three takes, against the prompt. `hyp_a`'s hair comes out red rather than chestnut, and her mole changes
+  side between takes. Whether any of them resembles a real performer is for the human's eye.
+- **A working pick for the tests, the agent's, not the human's:** `hyp_a` s100. The ivory jacket stands clear of the red
+  curtain. Every later still of her is made again if the human picks another.
+
+## 10. 2026-12-20 — M2: the look layer and the first cards, in code (CPU)
+
+- **The finish:** `config/look.json` (palette and `film` values) and `remotion/src/components/Film.tsx`: a dye matrix that
+  pulls the three colour records apart without moving neutrals, a soft S curve, the red and blue records a hair off
+  register and drifting, red halation, diffusion, vignette, seeded grain and gate weave. `remotion/src/` starts from
+  Chapter One's kit (`rand.ts`, the shape of `config.ts` and `Fonts.tsx`).
+- **Words:** `config/cards.json`: the advisory verbatim from the brief, one fact card for the test (shot 11's), the
+  marquee. `components/Cards.tsx` draws them, and a caption line from the map (the Volunteer's in the LED's green).
+- **Fonts:** the kit's, and Sacramento (OFL) for the neon script (`remotion/public/fonts/SOURCES.md`).
+- **Stills** (`npx remotion still LookStill …`, to scratch): the advisory and the marquee. The marquee's script wrapped onto
+  two lines and the advisory's title touched its frame; both made smaller. Remotion warns that `zod` is at another version
+  than it expects, from the template's lock; the stills render.

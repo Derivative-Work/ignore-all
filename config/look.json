@@ -1,0 +1,21 @@
+{
+ "_doc": "The look layer: the frame, the palette and the late-1950s three-strip colour film finish (remotion/src/components/Film.tsx). film: matrix strength (how far each dye record is pulled from the other two: neutrals don't move), the tone curve, registration (the red and blue records a hair off the green one, drifting), halation, diffusion, grain, gate weave and vignette. aspect: 16:9 or scope bars, for the human to choose at the M2 gate. The palette's kit roles (chrome, probe, lens, shadow, standby ...) are the ones blender/lib/sr_kit.py reads. standby is the Volunteer's LED, the series' green for Claude (Not Yet), and the only green anywhere. M2 values: for the human's eye.",
+ "frame": {"width": 1920, "height": 1080, "fps": 24},
+ "aspect": {"choice": "16:9", "scope": 2.39},
+ "palette": {
+  "oxblood": "#7c0f1d", "lipstick": "#c8142b", "gold": "#e0a63a", "brass": "#c8963c", "cream": "#f4e6c6", "ivory": "#fbf3df",
+  "midnight": "#131c46", "royal": "#23378c", "plum": "#3c1230", "walnut": "#4a2616", "ink": "#160b0c", "black": "#070406",
+  "tangerine": "#f07a1c", "blacklight": "#6a3df0", "standby": "#5fe39a",
+  "chrome": "#c9ccd2", "probe": "#d4d7dd", "lens": "#0b0d12", "shadow": "#0a0c12", "amber": "#ffa21f", "key": "#ffd9a0", "fill": "#5a3f8c", "rim": "#a9c2ff"
+ },
+ "materials": {"plastic_roughness": 0.12, "plastic_coat": 0.6, "chrome_roughness": 0.05, "floor_roughness": 0.1},
+ "bloom": {"threshold": 2.5, "size": 0.35, "strength": 0.4},
+ "film": {
+  "matrix": 0.24, "toe": 0.035, "shoulder": 0.97, "contrast": 0.62,
+  "registration_px": 0.9, "registration_drift_px": 0.5, "registration_period_f": 9,
+  "halation_threshold": 0.72, "halation_px": 22, "halation": 0.5, "halation_tint": [1.0, 0.36, 0.14],
+  "diffusion_px": 7, "diffusion": 0.16,
+  "grain": 0.13, "grain_freq": 0.82, "weave_px": 1.3, "weave_period_f": 7, "vignette": 0.34
+ },
+ "captions": {"passage_gap_f": 12, "hold_f": 10, "font_px": 44, "bottom_px": 76}
+}
