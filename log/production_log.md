@@ -311,3 +311,12 @@ Human interventions 6.
 - **Looked at:** all 17 show in the renders. The batch now lights shots 4, 5 and 6 as they are lit alone.
 - **Small things left:** the folds in the back of the owner's jacket are gentle; the trumpeter's hands merge with the valves; the tumblers'
   far walls go dark at the rim; the view from the window waits for the street. The owner's exit needs a moving jacket.
+
+## 20. 2026-12-20 — M3: the Volunteer's voice as a light (CPU)
+
+- `.venv/bin/python scripts/voice_curve.py` → `timing/voice.json`: for every edit frame, the probe's `sing` (0 to 1) and `led` (0.3 to 1),
+  from the lead stem's level inside the Volunteer's own lines, sung and spoken lines scaled apart (−41 to −16 dB and −60 to −16 dB).
+- **Checked:** every line of his reaches at least 0.5; the light is at rest in the Hypnotist's and the crowd's words, except for the tail
+  of its own fade in three places (543, 7749 and 7897, under 0.45). It is lit in shots 6, 17 to 22, 24, 25, 40 to 46, 48, 53 and 54, with
+  fading tails in 7, 47 and 55.
+- Shots may override it: 46 dims, 53 holds steady.

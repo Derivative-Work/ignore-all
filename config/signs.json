@@ -2,5 +2,6 @@
  "_doc": "Every word on a built sign, card, page or prop in the Blender sets (decisions 15). Blender scripts read it; nothing is lettered that isn't here. source: brief (shot list or lyrics, verbatim) or invented (the agent's, for the human to approve with the set). Fonts are files in remotion/public/fonts. Letter case as written.",
  "club_neon": {"text": "THE GLASS ROOM", "shots": ["2"], "source": "brief", "how": "neon tube on the club's main sign panel"},
  "club_board": {"lines": ["TONIGHT:", "A VOLUNTEER"], "shots": ["2"], "source": "brief", "font": "AlfaSlabOne-Regular.ttf", "how": "changeable letters on the lit board under the neon"},
- "rival_board": {"lines": ["OPENING MONDAY", "THE FASTEST ACT IN TOWN"], "shots": ["26", "41"], "source": "brief", "font": "AlfaSlabOne-Regular.ttf", "how": "changeable letters on the rival marquee's board; there but unreadable while it is dark (shot 2 and before 26)"}
+ "rival_board": {"lines": ["OPENING MONDAY", "THE FASTEST ACT IN TOWN"], "shots": ["26", "41"], "source": "brief", "font": "AlfaSlabOne-Regular.ttf", "how": "changeable letters on the rival marquee's board; there but unreadable while it is dark (shot 2 and before 26)"},
+ "fixed_board": {"text": "FIXED", "shots": ["11", "12"], "source": "brief", "font": "AlfaSlabOne-Regular.ttf", "how": "stencilled on the plank over the trapdoor, with stencil bridges"}
 }
