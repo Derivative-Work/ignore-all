@@ -1,0 +1,175 @@
+{
+ "_doc": "Inputs for scripts/align_lyrics.py, scripts/bars.py and scripts/timing_map.py. Song time = the take's timeline (audio/song/ignore-all-suno.wav, 333.92 s; the stems, the mono fold and the post-filtered master share it). Edit time = the video's timeline (config/edl.json).",
+ "master": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
+ "stems": {
+  "lead": "audio/stems/suno/0 Lead Vocals.wav",
+  "backing": "audio/stems/suno/1 Backing Vocals.wav"
+ },
+ "fps": 24,
+ "beats": {
+  "_doc": "No project tempo. Pulse: librosa's beat tracker on the drums, percussion and bass stems (scripts/m0_audio_checks.py), about 124.5 per minute = quarter notes. Bar lines (4/4) are estimated per passage from where the harmony changes (scripts/bars.py); check them against audio/check/click_bars.wav.",
+  "from": "timing/m0_audio_checks.json",
+  "pulses_per_bar": 4
+ },
+ "line_windows": {
+  "_doc": "Alignment window (s, song time) for every line of lyrics/as_sung.txt, read off the WhisperX passes (timing/whisper_*.json, timing/m1_spot_checks.json) and the stems' levels. Each line is force-aligned alone inside its window.",
+  "Intro": [
+   [3.2, 11.2],
+   [13.2, 14.8],
+   [15.3, 17.5],
+   [17.4, 19.2]
+  ],
+  "Verse 1": [
+   [21.9, 27.6],
+   [29.2, 35.4],
+   [36.4, 43.2],
+   [44.1, 51.0],
+   [52.2, 59.2],
+   [59.9, 66.2]
+  ],
+  "Chorus": [
+   [66.0, 69.8],
+   [69.6, 73.4],
+   [73.4, 79.8],
+   [79.7, 83.2],
+   [84.2, 88.6],
+   [88.9, 96.4]
+  ],
+  "Verse 2": [
+   [95.8, 102.6],
+   [103.6, 110.9],
+   [111.3, 118.2],
+   [118.7, 125.9],
+   [127.6, 135.2],
+   [135.3, 143.2]
+  ],
+  "Mind-reading": [
+   [143.5, 145.4],
+   [145.4, 147.6],
+   [147.4, 149.1],
+   [149.0, 153.2],
+   [153.2, 155.8]
+  ],
+  "Verse 3": [
+   [156.0, 160.2],
+   [160.0, 164.05],
+   [163.8, 167.8],
+   [167.6, 172.0],
+   [171.8, 176.1],
+   [175.9, 180.1]
+  ],
+  "Half chorus": [
+   [179.5, 185.4],
+   [186.8, 190.6],
+   [190.7, 196.6]
+  ],
+  "Bridge": [
+   [196.4, 199.1],
+   [199.1, 201.9],
+   [201.7, 205.2],
+   [205.2, 208.8],
+   [208.8, 212.0],
+   [212.3, 214.5],
+   [214.3, 221.6],
+   [222.6, 224.7],
+   [224.5, 231.9]
+  ],
+  "Verse 4": [
+   [232.6, 236.9],
+   [236.5, 240.7],
+   [240.4, 246.3],
+   [247.0, 251.7],
+   [251.4, 261.9],
+   [262.5, 265.2],
+   [265.1, 270.3]
+  ],
+  "Breakdown": [
+   [271.6, 277.4],
+   [277.0, 281.2],
+   [281.2, 284.9],
+   [284.9, 288.4]
+  ],
+  "Final chorus": [
+   [289.3, 292.7],
+   [292.5, 303.1],
+   [302.8, 307.3],
+   [307.6, 310.25],
+   [310.2, 311.2]
+  ],
+  "Outro": [
+   [311.2, 312.5],
+   [317.6, 318.7],
+   [319.0, 321.4],
+   [321.4, 322.6],
+   [322.9, 323.9],
+   [323.8, 325.2],
+   [325.3, 329.2]
+  ]
+ },
+ "line_end_max": {
+  "_doc": "Song time a line can't end after, where the voice goes on after its words: the wordless stretch after the first \"Ninety-nine\" (312.5-318 s).",
+  "Outro|0": 312.45
+ },
+ "bar_passages": [
+  [
+   "Intro",
+   0,
+   21.9
+  ],
+  [
+   "Verse 1",
+   21.9,
+   66.0
+  ],
+  [
+   "Chorus",
+   66.0,
+   96.0
+  ],
+  [
+   "Verse 2",
+   96.0,
+   143.4
+  ],
+  [
+   "Mind-reading",
+   143.4,
+   156.0
+  ],
+  [
+   "Verse 3",
+   156.0,
+   179.5
+  ],
+  [
+   "Half chorus",
+   179.5,
+   196.4
+  ],
+  [
+   "Bridge",
+   196.4,
+   232.6
+  ],
+  [
+   "Verse 4",
+   232.6,
+   270.3
+  ],
+  [
+   "Breakdown",
+   270.3,
+   289.3
+  ],
+  [
+   "Final chorus",
+   289.3,
+   311.2
+  ],
+  [
+   "Outro",
+   311.2,
+   333.92
+  ]
+ ]
+}

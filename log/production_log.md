@@ -100,3 +100,14 @@ Human interventions 4; decisions 4.
   entry 6's alignment). The two keep their own lines through the whole take. The Hypnotist: 230 Hz spoken, 294 Hz sung
   (medians of her lines). The Volunteer: 80 Hz spoken, 193 Hz sung. It agrees with the human's ear (human interventions
   5). A first version with a stricter threshold found no voiced frames in the Volunteer's speech, and was replaced.
+
+## 6. 2026-12-20 — M1: alignment and the bar grid (GPU: WhisperX's aligner, 7 s; CPU)
+
+- **Alignment:** `NLTK_DATA=$PWD/.venv/nltk_data .venv/bin/python -I scripts/align_lyrics.py` (Chapter One's, with this
+  song's voices) → `timing/words.json`: every line aligned alone on its stem, in its window from `config/timing.json`. Eight
+  words score under 0.3 (five of them "I", "An", "in" and the like); each line's first word sits on an onset. The first
+  "Ninety-nine" is capped at 312.45 s, where the voice goes on without words (`line_end_max`).
+- **Bars:** `OMP_NUM_THREADS=4 nice .venv/bin/python -I scripts/bars.py` (Chapter One's, at four pulses a bar) →
+  `timing/bars.json` and `audio/check/click_bars.wav`. The pulse is steady; the bar phase isn't sure. Margins run from
+  1.05 to 2.70, under 1.3 in four of twelve passages, and the phase moves between sections (Bridge, Verse 4, Outro).
+  **No cut depends on it:** every cut hangs on a word, or on the nearest pulse (shots 2 and 47).

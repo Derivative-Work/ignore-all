@@ -1,15 +1,16 @@
 """M1 timing: estimate bar lines on the take -> timing/bars.json, and a click track to check them by ear.
 
-The take has no project tempo and Suno flattened the odd meters (planning chat 7), so the grid is measured:
-1. Pulse: librosa's beat tracker on the drums, percussion and bass stems (timing/m0_audio_checks.json), about 152 per
-   minute, taken as eighth notes at 76 bpm.
-2. Bars: 8 pulses (4/4 at 76 bpm). In each passage (config below: the movements, split where the arrangement changes)
-   the bar phase is the one where the harmony changes most: chroma (CQT) of the bass, keyboard, guitar, strings and
-   synth stems, median per pulse, cosine distance between neighbouring pulses, averaged per phase (mod 8).
-   "margin" = the best phase's mean change over the runner-up's that is not its half-bar twin; under 1.3 the phase is
-   a guess. A half-bar twin (phase + 4) scoring close means the harmony moves twice a bar there.
-3. audio/check/click_bars.wav: the song at -6 dB with a high click on each bar line and a low one on the half bar.
+The take has no project tempo, so the grid is measured:
+1. Pulse: librosa's beat tracker on the drums, percussion and bass stems (timing/m0_audio_checks.json), about 124.5 per
+   minute, taken as quarter notes.
+2. Bars: 4 pulses (4/4). In each passage (config/timing.json: the song's sections) the bar phase is the one where the
+   harmony changes most: chroma (CQT) of the bass, keyboard, guitar, strings and synth stems, median per pulse, cosine
+   distance between neighbouring pulses, averaged per phase (mod 4). "margin" = the best phase's mean change over the
+   runner-up's that is not its half-bar twin; under 1.3 the phase is a guess. A half-bar twin (phase + 2) scoring close
+   means the harmony moves twice a bar there.
+3. audio/check/click_bars.wav: the master at -6 dB with a high click on each bar line and a low one on the half bar.
 An estimate for placing cuts, to be checked by ear (docs/plan.md, M1 gate). CPU, about 30 s.
+From Chapter One's (same author, MIT).
 Usage: OMP_NUM_THREADS=4 nice .venv/bin/python -I scripts/bars.py
 """
 import json

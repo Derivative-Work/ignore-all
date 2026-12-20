@@ -1,0 +1,56 @@
+{
+  "name": "m1_align",
+  "run": {
+    "window": [
+      "2026-12-20T01:27:08-05:00",
+      "2026-12-20T01:27:22-05:00"
+    ],
+    "seconds": 14.0,
+    "gpu": {
+      "energy_wh": 0.198,
+      "samples": 15,
+      "peak_power_w": 118.41,
+      "mean_power_w": 49.9,
+      "peak_mem_mib": 2280.0,
+      "peak_util_pct": 28.0
+    },
+    "ups": {
+      "energy_wh": 0.856,
+      "samples": 14,
+      "failed_samples": 0,
+      "peak_power_w": 315.0,
+      "mean_power_w": 231.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-20T01:27:11-05:00",
+        "2026-12-20T01:27:18-05:00"
+      ],
+      "seconds": 7.0,
+      "gpu": {
+        "energy_wh": 0.089,
+        "samples": 7,
+        "peak_power_w": 118.41,
+        "mean_power_w": 53.6,
+        "peak_mem_mib": 2280.0,
+        "peak_util_pct": 21.0
+      },
+      "ups": {
+        "energy_wh": 0.391,
+        "samples": 7,
+        "failed_samples": 0,
+        "peak_power_w": 315.0,
+        "mean_power_w": 237.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "NLTK_DATA=/home/antiai-aiclub/Projects/ignore-all/.venv/nltk_data .venv/bin/python -I scripts/align_lyrics.py 2>log/render_logs/m1_align.err"
+    }
+  ]
+}

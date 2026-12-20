@@ -1,10 +1,11 @@
 """M1 timing: force-align lyrics/as_sung.txt, line by line, on the vocal stems -> timing/words.json (song time).
 
 Every line has an alignment window in config/timing.json (read off the WhisperX passes). Each line is aligned alone
-(WhisperX wav2vec2) on its stem: the lead stem, or the backing stem for the choir's answers ("e~| "). Word starts in
+(WhisperX wav2vec2) on its stem: the lead stem, or the backing stem for the crowd's shouts ("c~| "). Word starts in
 silence move to the stem's first onset, and ends before a pause to where the voice drops (refine), as in Sugar Push and
 Sitting On It (scripts/timing_map.py there; same author, MIT). The lyrics are a draft until the human's listen.
 Usage: NLTK_DATA=$PWD/.venv/nltk_data .venv/bin/python -I scripts/align_lyrics.py      (GPU, a few seconds)
+From Chapter One's (same author, MIT), with this song's parts and spoken lines ("hs| ").
 """
 import json
 import re
@@ -17,7 +18,7 @@ import whisperx
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.load(open(ROOT / "config/timing.json"))
 STEMS = {k: str(ROOT / v) for k, v in CFG["stems"].items()}
-PARTS = {"a": "author", "f": "founder", "e": "engineers", "x": "everyone"}
+PARTS = {"h": "hypnotist", "v": "volunteer", "c": "audience"}
 
 
 def sung_text(line):
@@ -35,10 +36,10 @@ def parse_lyrics():
         if m:
             sections.append({"name": m.group(1), "lines": []})
             continue
-        m = re.match(r"([afex])(~?)\| (.+)$", line)
+        m = re.match(r"([hvc])(s?)(~?)\| (.+)$", line)
         assert m, line
-        sections[-1]["lines"].append({"text": m.group(3), "sung": sung_text(m.group(3)), "part": PARTS[m.group(1)],
-                                      "stem": "backing" if m.group(2) else "lead"})
+        sections[-1]["lines"].append({"text": m.group(4), "sung": sung_text(m.group(4)), "part": PARTS[m.group(1)],
+                                      "spoken": bool(m.group(2)), "stem": "backing" if m.group(3) else "lead"})
     return sections
 
 
@@ -95,11 +96,14 @@ def main():
             lines.append(l)
     thr = {stem: refine(lines, stem) for stem in STEMS}
     for l in lines:
+        cap = CFG.get("line_end_max", {}).get(l["key"])  # the voice goes on after the words: not part of the line
+        if cap and l["words"][-1]["end"] > cap:
+            l["words"][-1]["end_refined"], l["words"][-1]["end"] = l["words"][-1]["end"], cap
         l["start"], l["end"] = l["words"][0]["start"], l["words"][-1]["end"]
     out = {"_doc": "Song time (s). Made by scripts/align_lyrics.py from lyrics/as_sung.txt (a draft until the human's "
                    "listen) and config/timing.json. score = the aligner's confidence per word.",
            "level_thresholds_db": thr,
-           "lines": [{k: l[k] for k in ("key", "section", "text", "part", "stem", "window", "start", "end", "words")}
+           "lines": [{k: l[k] for k in ("key", "section", "text", "part", "spoken", "stem", "window", "start", "end", "words")}
                      for l in lines]}
     (ROOT / "timing/words.json").write_text(json.dumps(out, indent=1, ensure_ascii=False))
     for l in lines:

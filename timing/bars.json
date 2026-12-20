@@ -1,0 +1,1203 @@
+{
+ "_doc": "Estimated bar lines (song time). Made by scripts/bars.py; see its docstring. Check by ear against audio/check/click_bars.wav.",
+ "pulse_median_s": 0.487,
+ "pulses_per_bar": 4,
+ "passages": [
+  {
+   "passage": "Intro",
+   "from_s": 0,
+   "to_s": 21.9,
+   "phase": 2,
+   "margin": 1.05,
+   "half_bar_twin_ratio": 0.77,
+   "mean_change_by_phase": [
+    0.304,
+    0.226,
+    0.396,
+    0.377
+   ],
+   "n_bars": 11
+  },
+  {
+   "passage": "Verse 1",
+   "from_s": 21.9,
+   "to_s": 66.0,
+   "phase": 2,
+   "margin": 1.4,
+   "half_bar_twin_ratio": 0.64,
+   "mean_change_by_phase": [
+    0.281,
+    0.312,
+    0.436,
+    0.057
+   ],
+   "n_bars": 23
+  },
+  {
+   "passage": "Chorus",
+   "from_s": 66.0,
+   "to_s": 96.0,
+   "phase": 2,
+   "margin": 1.47,
+   "half_bar_twin_ratio": 0.84,
+   "mean_change_by_phase": [
+    0.393,
+    0.319,
+    0.47,
+    0.103
+   ],
+   "n_bars": 16
+  },
+  {
+   "passage": "Verse 2",
+   "from_s": 96.0,
+   "to_s": 143.4,
+   "phase": 2,
+   "margin": 1.26,
+   "half_bar_twin_ratio": 0.87,
+   "mean_change_by_phase": [
+    0.376,
+    0.343,
+    0.433,
+    0.122
+   ],
+   "n_bars": 24
+  },
+  {
+   "passage": "Mind-reading",
+   "from_s": 143.4,
+   "to_s": 156.0,
+   "phase": 3,
+   "margin": 1.23,
+   "half_bar_twin_ratio": 0.36,
+   "mean_change_by_phase": [
+    0.14,
+    0.079,
+    0.178,
+    0.219
+   ],
+   "n_bars": 7
+  },
+  {
+   "passage": "Verse 3",
+   "from_s": 156.0,
+   "to_s": 179.5,
+   "phase": 2,
+   "margin": 1.28,
+   "half_bar_twin_ratio": 0.86,
+   "mean_change_by_phase": [
+    0.342,
+    0.313,
+    0.399,
+    0.098
+   ],
+   "n_bars": 12
+  },
+  {
+   "passage": "Half chorus",
+   "from_s": 179.5,
+   "to_s": 196.4,
+   "phase": 2,
+   "margin": 1.61,
+   "half_bar_twin_ratio": 0.77,
+   "mean_change_by_phase": [
+    0.436,
+    0.353,
+    0.569,
+    0.15
+   ],
+   "n_bars": 9
+  },
+  {
+   "passage": "Bridge",
+   "from_s": 196.4,
+   "to_s": 232.6,
+   "phase": 3,
+   "margin": 2.05,
+   "half_bar_twin_ratio": 0.95,
+   "mean_change_by_phase": [
+    0.112,
+    0.575,
+    0.295,
+    0.606
+   ],
+   "n_bars": 18
+  },
+  {
+   "passage": "Verse 4",
+   "from_s": 232.6,
+   "to_s": 270.3,
+   "phase": 1,
+   "margin": 2.23,
+   "half_bar_twin_ratio": 0.81,
+   "mean_change_by_phase": [
+    0.193,
+    0.43,
+    0.081,
+    0.348
+   ],
+   "n_bars": 20
+  },
+  {
+   "passage": "Breakdown",
+   "from_s": 270.3,
+   "to_s": 289.3,
+   "phase": 2,
+   "margin": 2.62,
+   "half_bar_twin_ratio": 0.33,
+   "mean_change_by_phase": [
+    0.115,
+    0.12,
+    0.348,
+    0.133
+   ],
+   "n_bars": 10
+  },
+  {
+   "passage": "Final chorus",
+   "from_s": 289.3,
+   "to_s": 311.2,
+   "phase": 2,
+   "margin": 2.7,
+   "half_bar_twin_ratio": 0.81,
+   "mean_change_by_phase": [
+    0.577,
+    0.263,
+    0.71,
+    0.104
+   ],
+   "n_bars": 11
+  },
+  {
+   "passage": "Outro",
+   "from_s": 311.2,
+   "to_s": 333.92,
+   "phase": 1,
+   "margin": 1.34,
+   "half_bar_twin_ratio": 0.74,
+   "mean_change_by_phase": [
+    0.346,
+    0.464,
+    0.319,
+    0.344
+   ],
+   "n_bars": 8
+  }
+ ],
+ "bars": [
+  {
+   "s": 1.324,
+   "pulse": 2,
+   "passage": "Intro",
+   "half_s": 2.322
+  },
+  {
+   "s": 3.297,
+   "pulse": 6,
+   "passage": "Intro",
+   "half_s": 4.249
+  },
+  {
+   "s": 5.201,
+   "pulse": 10,
+   "passage": "Intro",
+   "half_s": 6.177
+  },
+  {
+   "s": 7.129,
+   "pulse": 14,
+   "passage": "Intro",
+   "half_s": 8.104
+  },
+  {
+   "s": 9.056,
+   "pulse": 18,
+   "passage": "Intro",
+   "half_s": 10.031
+  },
+  {
+   "s": 10.983,
+   "pulse": 22,
+   "passage": "Intro",
+   "half_s": 11.935
+  },
+  {
+   "s": 12.887,
+   "pulse": 26,
+   "passage": "Intro",
+   "half_s": 13.862
+  },
+  {
+   "s": 14.814,
+   "pulse": 30,
+   "passage": "Intro",
+   "half_s": 15.813
+  },
+  {
+   "s": 16.834,
+   "pulse": 34,
+   "passage": "Intro",
+   "half_s": 17.856
+  },
+  {
+   "s": 18.878,
+   "pulse": 38,
+   "passage": "Intro",
+   "half_s": 19.76
+  },
+  {
+   "s": 20.643,
+   "pulse": 42,
+   "passage": "Intro",
+   "half_s": 21.641
+  },
+  {
+   "s": 22.616,
+   "pulse": 46,
+   "passage": "Verse 1",
+   "half_s": 23.591
+  },
+  {
+   "s": 24.567,
+   "pulse": 50,
+   "passage": "Verse 1",
+   "half_s": 25.519
+  },
+  {
+   "s": 26.471,
+   "pulse": 54,
+   "passage": "Verse 1",
+   "half_s": 27.446
+  },
+  {
+   "s": 28.398,
+   "pulse": 58,
+   "passage": "Verse 1",
+   "half_s": 29.35
+  },
+  {
+   "s": 30.325,
+   "pulse": 62,
+   "passage": "Verse 1",
+   "half_s": 31.277
+  },
+  {
+   "s": 32.229,
+   "pulse": 66,
+   "passage": "Verse 1",
+   "half_s": 33.181
+  },
+  {
+   "s": 34.157,
+   "pulse": 70,
+   "passage": "Verse 1",
+   "half_s": 35.109
+  },
+  {
+   "s": 36.061,
+   "pulse": 74,
+   "passage": "Verse 1",
+   "half_s": 37.036
+  },
+  {
+   "s": 37.988,
+   "pulse": 78,
+   "passage": "Verse 1",
+   "half_s": 38.94
+  },
+  {
+   "s": 39.915,
+   "pulse": 82,
+   "passage": "Verse 1",
+   "half_s": 40.867
+  },
+  {
+   "s": 41.819,
+   "pulse": 86,
+   "passage": "Verse 1",
+   "half_s": 42.794
+  },
+  {
+   "s": 43.746,
+   "pulse": 90,
+   "passage": "Verse 1",
+   "half_s": 44.698
+  },
+  {
+   "s": 45.65,
+   "pulse": 94,
+   "passage": "Verse 1",
+   "half_s": 46.626
+  },
+  {
+   "s": 47.578,
+   "pulse": 98,
+   "passage": "Verse 1",
+   "half_s": 48.553
+  },
+  {
+   "s": 49.505,
+   "pulse": 102,
+   "passage": "Verse 1",
+   "half_s": 50.457
+  },
+  {
+   "s": 51.409,
+   "pulse": 106,
+   "passage": "Verse 1",
+   "half_s": 52.384
+  },
+  {
+   "s": 53.336,
+   "pulse": 110,
+   "passage": "Verse 1",
+   "half_s": 54.288
+  },
+  {
+   "s": 55.263,
+   "pulse": 114,
+   "passage": "Verse 1",
+   "half_s": 56.216
+  },
+  {
+   "s": 57.168,
+   "pulse": 118,
+   "passage": "Verse 1",
+   "half_s": 58.12
+  },
+  {
+   "s": 59.072,
+   "pulse": 122,
+   "passage": "Verse 1",
+   "half_s": 60.047
+  },
+  {
+   "s": 60.999,
+   "pulse": 126,
+   "passage": "Verse 1",
+   "half_s": 61.974
+  },
+  {
+   "s": 62.949,
+   "pulse": 130,
+   "passage": "Verse 1",
+   "half_s": 63.925
+  },
+  {
+   "s": 64.853,
+   "pulse": 134,
+   "passage": "Verse 1",
+   "half_s": 65.875
+  },
+  {
+   "s": 66.827,
+   "pulse": 138,
+   "passage": "Chorus",
+   "half_s": 67.802
+  },
+  {
+   "s": 68.754,
+   "pulse": 142,
+   "passage": "Chorus",
+   "half_s": 69.706
+  },
+  {
+   "s": 70.658,
+   "pulse": 146,
+   "passage": "Chorus",
+   "half_s": 71.61
+  },
+  {
+   "s": 72.562,
+   "pulse": 150,
+   "passage": "Chorus",
+   "half_s": 73.538
+  },
+  {
+   "s": 74.49,
+   "pulse": 154,
+   "passage": "Chorus",
+   "half_s": 75.442
+  },
+  {
+   "s": 76.417,
+   "pulse": 158,
+   "passage": "Chorus",
+   "half_s": 77.369
+  },
+  {
+   "s": 78.321,
+   "pulse": 162,
+   "passage": "Chorus",
+   "half_s": 79.296
+  },
+  {
+   "s": 80.248,
+   "pulse": 166,
+   "passage": "Chorus",
+   "half_s": 81.223
+  },
+  {
+   "s": 82.175,
+   "pulse": 170,
+   "passage": "Chorus",
+   "half_s": 83.151
+  },
+  {
+   "s": 84.103,
+   "pulse": 174,
+   "passage": "Chorus",
+   "half_s": 85.055
+  },
+  {
+   "s": 86.03,
+   "pulse": 178,
+   "passage": "Chorus",
+   "half_s": 86.982
+  },
+  {
+   "s": 87.934,
+   "pulse": 182,
+   "passage": "Chorus",
+   "half_s": 88.886
+  },
+  {
+   "s": 89.861,
+   "pulse": 186,
+   "passage": "Chorus",
+   "half_s": 90.813
+  },
+  {
+   "s": 91.765,
+   "pulse": 190,
+   "passage": "Chorus",
+   "half_s": 92.717
+  },
+  {
+   "s": 93.693,
+   "pulse": 194,
+   "passage": "Chorus",
+   "half_s": 94.645
+  },
+  {
+   "s": 95.62,
+   "pulse": 198,
+   "passage": "Chorus",
+   "half_s": 96.572
+  },
+  {
+   "s": 97.524,
+   "pulse": 202,
+   "passage": "Verse 2",
+   "half_s": 98.499
+  },
+  {
+   "s": 99.451,
+   "pulse": 206,
+   "passage": "Verse 2",
+   "half_s": 100.403
+  },
+  {
+   "s": 101.378,
+   "pulse": 210,
+   "passage": "Verse 2",
+   "half_s": 102.33
+  },
+  {
+   "s": 103.282,
+   "pulse": 214,
+   "passage": "Verse 2",
+   "half_s": 104.258
+  },
+  {
+   "s": 105.21,
+   "pulse": 218,
+   "passage": "Verse 2",
+   "half_s": 106.162
+  },
+  {
+   "s": 107.137,
+   "pulse": 222,
+   "passage": "Verse 2",
+   "half_s": 108.089
+  },
+  {
+   "s": 109.064,
+   "pulse": 226,
+   "passage": "Verse 2",
+   "half_s": 110.016
+  },
+  {
+   "s": 110.968,
+   "pulse": 230,
+   "passage": "Verse 2",
+   "half_s": 111.943
+  },
+  {
+   "s": 112.895,
+   "pulse": 234,
+   "passage": "Verse 2",
+   "half_s": 113.847
+  },
+  {
+   "s": 114.823,
+   "pulse": 238,
+   "passage": "Verse 2",
+   "half_s": 115.775
+  },
+  {
+   "s": 116.727,
+   "pulse": 242,
+   "passage": "Verse 2",
+   "half_s": 117.702
+  },
+  {
+   "s": 118.654,
+   "pulse": 246,
+   "passage": "Verse 2",
+   "half_s": 119.606
+  },
+  {
+   "s": 120.558,
+   "pulse": 250,
+   "passage": "Verse 2",
+   "half_s": 121.533
+  },
+  {
+   "s": 122.485,
+   "pulse": 254,
+   "passage": "Verse 2",
+   "half_s": 123.46
+  },
+  {
+   "s": 124.413,
+   "pulse": 258,
+   "passage": "Verse 2",
+   "half_s": 125.388
+  },
+  {
+   "s": 126.34,
+   "pulse": 262,
+   "passage": "Verse 2",
+   "half_s": 127.292
+  },
+  {
+   "s": 128.244,
+   "pulse": 266,
+   "passage": "Verse 2",
+   "half_s": 129.219
+  },
+  {
+   "s": 130.171,
+   "pulse": 270,
+   "passage": "Verse 2",
+   "half_s": 131.123
+  },
+  {
+   "s": 132.098,
+   "pulse": 274,
+   "passage": "Verse 2",
+   "half_s": 133.05
+  },
+  {
+   "s": 134.026,
+   "pulse": 278,
+   "passage": "Verse 2",
+   "half_s": 134.978
+  },
+  {
+   "s": 135.93,
+   "pulse": 282,
+   "passage": "Verse 2",
+   "half_s": 136.905
+  },
+  {
+   "s": 137.88,
+   "pulse": 286,
+   "passage": "Verse 2",
+   "half_s": 138.809
+  },
+  {
+   "s": 139.784,
+   "pulse": 290,
+   "passage": "Verse 2",
+   "half_s": 140.759
+  },
+  {
+   "s": 141.711,
+   "pulse": 294,
+   "passage": "Verse 2",
+   "half_s": 142.687
+  },
+  {
+   "s": 144.126,
+   "pulse": 299,
+   "passage": "Mind-reading",
+   "half_s": 145.101
+  },
+  {
+   "s": 146.054,
+   "pulse": 303,
+   "passage": "Mind-reading",
+   "half_s": 147.029
+  },
+  {
+   "s": 147.981,
+   "pulse": 307,
+   "passage": "Mind-reading",
+   "half_s": 148.933
+  },
+  {
+   "s": 149.908,
+   "pulse": 311,
+   "passage": "Mind-reading",
+   "half_s": 150.86
+  },
+  {
+   "s": 151.835,
+   "pulse": 315,
+   "passage": "Mind-reading",
+   "half_s": 152.787
+  },
+  {
+   "s": 153.763,
+   "pulse": 319,
+   "passage": "Mind-reading",
+   "half_s": 154.715
+  },
+  {
+   "s": 155.667,
+   "pulse": 323,
+   "passage": "Mind-reading",
+   "half_s": 156.642
+  },
+  {
+   "s": 157.106,
+   "pulse": 326,
+   "passage": "Verse 3",
+   "half_s": 158.058
+  },
+  {
+   "s": 159.01,
+   "pulse": 330,
+   "passage": "Verse 3",
+   "half_s": 159.985
+  },
+  {
+   "s": 160.938,
+   "pulse": 334,
+   "passage": "Verse 3",
+   "half_s": 161.89
+  },
+  {
+   "s": 162.865,
+   "pulse": 338,
+   "passage": "Verse 3",
+   "half_s": 163.817
+  },
+  {
+   "s": 164.769,
+   "pulse": 342,
+   "passage": "Verse 3",
+   "half_s": 165.744
+  },
+  {
+   "s": 166.719,
+   "pulse": 346,
+   "passage": "Verse 3",
+   "half_s": 167.695
+  },
+  {
+   "s": 168.623,
+   "pulse": 350,
+   "passage": "Verse 3",
+   "half_s": 169.599
+  },
+  {
+   "s": 170.574,
+   "pulse": 354,
+   "passage": "Verse 3",
+   "half_s": 171.549
+  },
+  {
+   "s": 172.501,
+   "pulse": 358,
+   "passage": "Verse 3",
+   "half_s": 173.453
+  },
+  {
+   "s": 174.405,
+   "pulse": 362,
+   "passage": "Verse 3",
+   "half_s": 175.38
+  },
+  {
+   "s": 176.332,
+   "pulse": 366,
+   "passage": "Verse 3",
+   "half_s": 177.284
+  },
+  {
+   "s": 178.26,
+   "pulse": 370,
+   "passage": "Verse 3",
+   "half_s": 179.212
+  },
+  {
+   "s": 180.164,
+   "pulse": 374,
+   "passage": "Half chorus",
+   "half_s": 181.139
+  },
+  {
+   "s": 182.091,
+   "pulse": 378,
+   "passage": "Half chorus",
+   "half_s": 183.043
+  },
+  {
+   "s": 184.018,
+   "pulse": 382,
+   "passage": "Half chorus",
+   "half_s": 184.97
+  },
+  {
+   "s": 185.945,
+   "pulse": 386,
+   "passage": "Half chorus",
+   "half_s": 186.897
+  },
+  {
+   "s": 187.849,
+   "pulse": 390,
+   "passage": "Half chorus",
+   "half_s": 188.825
+  },
+  {
+   "s": 189.777,
+   "pulse": 394,
+   "passage": "Half chorus",
+   "half_s": 190.729
+  },
+  {
+   "s": 191.704,
+   "pulse": 398,
+   "passage": "Half chorus",
+   "half_s": 192.656
+  },
+  {
+   "s": 193.631,
+   "pulse": 402,
+   "passage": "Half chorus",
+   "half_s": 194.606
+  },
+  {
+   "s": 195.582,
+   "pulse": 406,
+   "passage": "Half chorus",
+   "half_s": 196.534
+  },
+  {
+   "s": 197.997,
+   "pulse": 411,
+   "passage": "Bridge",
+   "half_s": 198.972
+  },
+  {
+   "s": 199.924,
+   "pulse": 415,
+   "passage": "Bridge",
+   "half_s": 200.899
+  },
+  {
+   "s": 201.874,
+   "pulse": 419,
+   "passage": "Bridge",
+   "half_s": 202.826
+  },
+  {
+   "s": 203.825,
+   "pulse": 423,
+   "passage": "Bridge",
+   "half_s": 204.777
+  },
+  {
+   "s": 205.752,
+   "pulse": 427,
+   "passage": "Bridge",
+   "half_s": 206.704
+  },
+  {
+   "s": 207.679,
+   "pulse": 431,
+   "passage": "Bridge",
+   "half_s": 208.631
+  },
+  {
+   "s": 209.607,
+   "pulse": 435,
+   "passage": "Bridge",
+   "half_s": 210.559
+  },
+  {
+   "s": 211.534,
+   "pulse": 439,
+   "passage": "Bridge",
+   "half_s": 212.509
+  },
+  {
+   "s": 213.461,
+   "pulse": 443,
+   "passage": "Bridge",
+   "half_s": 214.436
+  },
+  {
+   "s": 215.412,
+   "pulse": 447,
+   "passage": "Bridge",
+   "half_s": 216.364
+  },
+  {
+   "s": 217.339,
+   "pulse": 451,
+   "passage": "Bridge",
+   "half_s": 218.314
+  },
+  {
+   "s": 219.266,
+   "pulse": 455,
+   "passage": "Bridge",
+   "half_s": 220.241
+  },
+  {
+   "s": 221.217,
+   "pulse": 459,
+   "passage": "Bridge",
+   "half_s": 222.169
+  },
+  {
+   "s": 223.144,
+   "pulse": 463,
+   "passage": "Bridge",
+   "half_s": 224.096
+  },
+  {
+   "s": 225.025,
+   "pulse": 467,
+   "passage": "Bridge",
+   "half_s": 225.953
+  },
+  {
+   "s": 226.882,
+   "pulse": 471,
+   "passage": "Bridge",
+   "half_s": 227.857
+  },
+  {
+   "s": 228.809,
+   "pulse": 475,
+   "passage": "Bridge",
+   "half_s": 229.785
+  },
+  {
+   "s": 230.76,
+   "pulse": 479,
+   "passage": "Bridge",
+   "half_s": 231.689
+  },
+  {
+   "s": 233.639,
+   "pulse": 485,
+   "passage": "Verse 4",
+   "half_s": 234.614
+  },
+  {
+   "s": 235.566,
+   "pulse": 489,
+   "passage": "Verse 4",
+   "half_s": 236.542
+  },
+  {
+   "s": 237.494,
+   "pulse": 493,
+   "passage": "Verse 4",
+   "half_s": 238.469
+  },
+  {
+   "s": 239.421,
+   "pulse": 497,
+   "passage": "Verse 4",
+   "half_s": 240.396
+  },
+  {
+   "s": 241.348,
+   "pulse": 501,
+   "passage": "Verse 4",
+   "half_s": 242.323
+  },
+  {
+   "s": 243.275,
+   "pulse": 505,
+   "passage": "Verse 4",
+   "half_s": 244.251
+  },
+  {
+   "s": 245.203,
+   "pulse": 509,
+   "passage": "Verse 4",
+   "half_s": 246.178
+  },
+  {
+   "s": 247.13,
+   "pulse": 513,
+   "passage": "Verse 4",
+   "half_s": 248.105
+  },
+  {
+   "s": 249.057,
+   "pulse": 517,
+   "passage": "Verse 4",
+   "half_s": 250.009
+  },
+  {
+   "s": 250.984,
+   "pulse": 521,
+   "passage": "Verse 4",
+   "half_s": 251.937
+  },
+  {
+   "s": 252.889,
+   "pulse": 525,
+   "passage": "Verse 4",
+   "half_s": 253.887
+  },
+  {
+   "s": 254.816,
+   "pulse": 529,
+   "passage": "Verse 4",
+   "half_s": 255.791
+  },
+  {
+   "s": 256.766,
+   "pulse": 533,
+   "passage": "Verse 4",
+   "half_s": 257.741
+  },
+  {
+   "s": 258.694,
+   "pulse": 537,
+   "passage": "Verse 4",
+   "half_s": 259.669
+  },
+  {
+   "s": 260.621,
+   "pulse": 541,
+   "passage": "Verse 4",
+   "half_s": 261.596
+  },
+  {
+   "s": 262.548,
+   "pulse": 545,
+   "passage": "Verse 4",
+   "half_s": 263.523
+  },
+  {
+   "s": 264.499,
+   "pulse": 549,
+   "passage": "Verse 4",
+   "half_s": 265.474
+  },
+  {
+   "s": 266.403,
+   "pulse": 553,
+   "passage": "Verse 4",
+   "half_s": 267.355
+  },
+  {
+   "s": 268.33,
+   "pulse": 557,
+   "passage": "Verse 4",
+   "half_s": 269.305
+  },
+  {
+   "s": 270.257,
+   "pulse": 561,
+   "passage": "Verse 4",
+   "half_s": 271.232
+  },
+  {
+   "s": 270.745,
+   "pulse": 562,
+   "passage": "Breakdown",
+   "half_s": 271.697
+  },
+  {
+   "s": 272.672,
+   "pulse": 566,
+   "passage": "Breakdown",
+   "half_s": 273.647
+  },
+  {
+   "s": 274.622,
+   "pulse": 570,
+   "passage": "Breakdown",
+   "half_s": 275.598
+  },
+  {
+   "s": 276.573,
+   "pulse": 574,
+   "passage": "Breakdown",
+   "half_s": 277.525
+  },
+  {
+   "s": 278.5,
+   "pulse": 578,
+   "passage": "Breakdown",
+   "half_s": 279.475
+  },
+  {
+   "s": 280.451,
+   "pulse": 582,
+   "passage": "Breakdown",
+   "half_s": 281.426
+  },
+  {
+   "s": 282.378,
+   "pulse": 586,
+   "passage": "Breakdown",
+   "half_s": 283.353
+  },
+  {
+   "s": 284.328,
+   "pulse": 590,
+   "passage": "Breakdown",
+   "half_s": 285.327
+  },
+  {
+   "s": 286.302,
+   "pulse": 594,
+   "passage": "Breakdown",
+   "half_s": 287.277
+  },
+  {
+   "s": 288.253,
+   "pulse": 598,
+   "passage": "Breakdown",
+   "half_s": 289.228
+  },
+  {
+   "s": 290.203,
+   "pulse": 602,
+   "passage": "Final chorus",
+   "half_s": 291.178
+  },
+  {
+   "s": 292.13,
+   "pulse": 606,
+   "passage": "Final chorus",
+   "half_s": 293.105
+  },
+  {
+   "s": 294.058,
+   "pulse": 610,
+   "passage": "Final chorus",
+   "half_s": 295.033
+  },
+  {
+   "s": 296.008,
+   "pulse": 614,
+   "passage": "Final chorus",
+   "half_s": 296.96
+  },
+  {
+   "s": 297.935,
+   "pulse": 618,
+   "passage": "Final chorus",
+   "half_s": 298.91
+  },
+  {
+   "s": 299.862,
+   "pulse": 622,
+   "passage": "Final chorus",
+   "half_s": 300.838
+  },
+  {
+   "s": 301.813,
+   "pulse": 626,
+   "passage": "Final chorus",
+   "half_s": 302.765
+  },
+  {
+   "s": 303.74,
+   "pulse": 630,
+   "passage": "Final chorus",
+   "half_s": 304.715
+  },
+  {
+   "s": 305.691,
+   "pulse": 634,
+   "passage": "Final chorus",
+   "half_s": 306.643
+  },
+  {
+   "s": 307.641,
+   "pulse": 638,
+   "passage": "Final chorus",
+   "half_s": 308.64
+  },
+  {
+   "s": 309.615,
+   "pulse": 642,
+   "passage": "Final chorus",
+   "half_s": 310.567
+  },
+  {
+   "s": 313.028,
+   "pulse": 649,
+   "passage": "Outro",
+   "half_s": 314.003
+  },
+  {
+   "s": 314.979,
+   "pulse": 653,
+   "passage": "Outro",
+   "half_s": 315.954
+  },
+  {
+   "s": 316.929,
+   "pulse": 657,
+   "passage": "Outro",
+   "half_s": 317.881
+  },
+  {
+   "s": 318.856,
+   "pulse": 661,
+   "passage": "Outro",
+   "half_s": 319.832
+  },
+  {
+   "s": 320.807,
+   "pulse": 665,
+   "passage": "Outro",
+   "half_s": 321.805
+  },
+  {
+   "s": 322.804,
+   "pulse": 669,
+   "passage": "Outro",
+   "half_s": 323.802
+  },
+  {
+   "s": 324.801,
+   "pulse": 673,
+   "passage": "Outro",
+   "half_s": 325.822
+  },
+  {
+   "s": 326.891,
+   "pulse": 677,
+   "passage": "Outro",
+   "half_s": 327.912
+  }
+ ]
+}
