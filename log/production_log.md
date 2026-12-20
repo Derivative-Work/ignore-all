@@ -366,3 +366,22 @@ Human interventions 6.
   11) and catches at 14: 2.5 flashes, under the limit of decisions 16.
 - **Small things left:** in shot 41 the window's bars cross the E of "THE" and the O of "TOWN", and both still read; the probe's far arm leaves the frame at
   the left; the club's window from outside is dark. Shot 2's and 26's whole previews were made before this pass and will be made again with the finals.
+
+## 24. 2026-12-20 — M3: the marionette, the trapdoor and the tangerines, first pass (Codex, CPU) and its stills at 1080p (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_05_marionette.md`, with the marionette references, shot 4 and the microphone attached. GPT-6.3 Astra at Extra
+  High, a new session; 47 minutes. Report: `log/codex/m3_05_marionette_answer.md`.
+- **Made:** `blender/verse1.py` (shots 8, 9, 9a, 10, 11, 12, 52 and seven close-ups), `blender/build_puppet.py` →
+  `assets/gen/blender/lib/puppet.blend` (32 MB, 654,000 faces), `blender/lib/gr_puppet.py`, `gr_stencil.py` (FIXED, from `config/signs.json`, in
+  Alfa Slab One), `blender/verse1_sheet.py`. Every frame of the seven shots at 640x360 on the CPU (`scratch/v1/motion/`, 976 frames).
+- **Code read:** no network; its one subprocess runs `gr_stencil.py`; writes only inside the repository.
+- **Stills:** `m3_verse1_1080` → `assets/gen/blender/m3/verse1_1080/` (28 at 1920x1080, 256 samples, 3 to 6 s each). Peak 4.1 GB VRAM; lowest 29.2 GB
+  RAM available; GPU 4.0 Wh, peak 338 W; UPS 12.6 Wh, peak 486 W.
+- **Motion,** from Codex's frames, with the edit's sound under them: `scratch/m3rev/v1/verse1_8to12.mp4`. The cues are on the words: he writes from
+  "words", turns to the bowl at "tangerines", is on his knees at "knees"; the hammer lands three times, the last on "fixed"; the tangerine is still
+  in the air at the cut. Shot 10's camera follows him down to the floor over 20 frames without a jump. Shot 8 doesn't move at all.
+- **Wrong:** the face is a cartoon doll's (glossy eyes with highlights, blush, brown blotches on the nose and chin, a head a quarter of his height),
+  not carved and painted limewood; the hair is glossy like chocolate; the hands are swollen, the grain across the fingers; the card's ink stands
+  up from the card; the peeled tangerine's pith is noodles; FIXED is cut through by one horizontal line and barcode stripes, not stencil bridges;
+  the pine is blotchy; the board in shot 12 levitates flat.
+- Sent back to Codex as `m3_05b`.
