@@ -1,0 +1,60 @@
+# Human interventions
+
+Append-only. Every human action: when, what, and why. Planning-chat message numbers follow
+`docs/planning_chat/planning_chat.md`.
+
+## 1. 2026-12-15 to 2026-12-16 UTC (logged retroactively) — Planning chat and brief
+
+- **What:** "Look into OpenAI Skydive and similar AI-based computer control, and suggest angles that might suit a
+  satirical song in the same vein as the rest of the others in this project. I'm particularly concerned about the
+  privacy and security risks of the practice as a whole" (message 1).
+- **The hook and the singer:** "Yes, I want the self-implication to be part of the song. A previous chat about this (that
+  was missing the project concept) came up with "Ignore All Previous Instructions" as the prompt-injection hook - see
+  where you can go with this" (3); "Yes go ahead" to the hypnotist version (5; the brief, 6).
+- **The opening card:** "this video features prompt injection. Share with your agents at your own risk" or similar (7).
+- **Always Allow's material:** "I never produced Always Allow, so its topics are fair game here too" (9; Meta's bounty
+  and the inbox story).
+- **Length:** "This is generating well, but it's rather long at almost 7 minutes. Suno even cut off the lyrics (though it
+  was already at the outro). See about shortening it without losing too much content" (11; v0.2, 12).
+- **The casting:** "gender swap it so it's against the grain of what the audience would expect for this type of
+  narrative" (13).
+- **The builder:** "I'm considering using ChatGPT Astra as my coding agent for production … (My primary reason is for
+  maximum complicity with the tools, and I'd already have to pay for one month anyway just to run the Skydive test.)"
+  (15).
+- **The look and verse 2:** "Let's go with the technicolor glamour. If faces struggle, we can still use image generation
+  to make faces to generate against. Draft a shot list for this." The human worked in a cast in 2023 and typed with a
+  one-handed layout: "This could be worked in as a visual, and I don't mind using my own likeness or photos for this"
+  (17).
+- **The machine, corrected:** "not quite: I only run unsupervised agents (of any vendor) in dedicated VMs with only that
+  project" (19; the disclosure, 20).
+- **Evidence:** `docs/planning_chat/` (22 messages, snapshot taken 2026-12-20T06:06:38Z); the brief at rev 28
+  (`docs/brief.md`).
+
+## 2. 2026-12-16T05:21:54Z (Suno's created_at; logged retroactively) — Suno take
+
+- **What:** The human generated the song in Suno and chose this take.
+- **Take:** clip `08ceebda-4a02-43b2-a826-cefb3f1e78c4`, shared as https://suno.com/s/TBbDyaP1anMsJydX, titled "Ignore All
+  Previous Instructions" under the series' Suno profile. Model v6.1 (`chirp-junco`), 333.92 s, type `gen`,
+  `batch_index` 1, slider `aug_creativity` 0, not public, ownership "subscribed".
+- **Style prompt and lyrics:** `log/prompts/m0_suno.md`.
+- **Why:** The agent has no access to Suno.
+
+## 3. 2026-12-20 local (file times and Suno's export stamps; logged retroactively) — Song and stems
+
+- **What:** The human exported the take as WAV (`~/Downloads/Ignore All Previous Instructions.wav`, file time 00:36
+  local; Suno's stamp 2026-12-16T05:32:08Z) and its 11 stems from Suno Studio (`… Stems.zip`, 00:39 local; Suno Studio's
+  stamp 2026-12-20T05:38:09Z).
+- **Imported by the agent:** production log 2.
+
+## 4. 2026-12-20 — Production started
+
+- **What:** "First, just set up the repository following the conventions established in the other songs in the parent
+  directory, which you may look but not touch. After importing the audio, run the postfilter, but note that this track has
+  anachronistically wide stereo that breaks the postfilter, so mux it down to mono first. Image and video models should be
+  accessible the same as the other songs (and you have the memory flag enabled so they don't kill the session). Codex is
+  installed and authenticated for when it's time to do 3D modeling -- use Astra for this as the planning chat asks." With
+  it, the links to the brief, the planning chat and the Suno take, and where the song and stems are.
+- **The agent's reading:** this session is the setup, the import, the mono fold and the post-filter, and stops there. The
+  siblings are read-only. The memory flag is `--disable-pinned-memory` in `scripts/comfy_batch.sh`. Codex waits for the
+  first 3D work.
+- **Done:** production log 1–4; decisions 1–6.

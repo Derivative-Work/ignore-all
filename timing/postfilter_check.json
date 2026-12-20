@@ -1,0 +1,49 @@
+{
+ "_doc": "Made by scripts/postfilter_check.py.",
+ "runs": {
+  "nofallback": {
+   "same_length": true,
+   "lag_samples": 0,
+   "peak_dbfs": -2.86,
+   "level_db": -19.2,
+   "input_level_db": -19.3,
+   "side_vs_mid_db": -47.7,
+   "side_peak_dbfs": -45.5,
+   "change_rel_db": -39.7,
+   "change_rel_db_by_band": {
+    "under 150 Hz": -39.9,
+    "150 Hz-1 kHz": -40.3,
+    "1-4 kHz": -38.0,
+    "4-10 kHz": -39.4,
+    "10-18 kHz": -38.5,
+    "18-24 kHz": -40.7
+   }
+  },
+  "fallback": {
+   "same_length": true,
+   "lag_samples": 0,
+   "peak_dbfs": -2.86,
+   "level_db": -19.2,
+   "input_level_db": -19.3,
+   "side_vs_mid_db": -47.7,
+   "side_peak_dbfs": -45.5,
+   "change_rel_db": -39.7,
+   "change_rel_db_by_band": {
+    "under 150 Hz": -39.9,
+    "150 Hz-1 kHz": -40.3,
+    "1-4 kHz": -38.0,
+    "4-10 kHz": -39.4,
+    "10-18 kHz": -38.5,
+    "18-24 kHz": -40.7
+   }
+  }
+ },
+ "nofallback_minus_fallback": {
+  "identical": true,
+  "level_db": -200.0,
+  "worst_0.5s": {
+   "song_s": 0.0,
+   "level_db": -200.0
+  }
+ }
+}

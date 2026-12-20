@@ -1,0 +1,175 @@
+{
+ "status": "complete",
+ "title": "Ignore All Previous Instructions",
+ "play_count": 69,
+ "upvote_count": 0,
+ "allow_comments": true,
+ "is_verified": false,
+ "id": "08ceebda-4a02-43b2-a826-cefb3f1e78c4",
+ "entity_type": "song_schema",
+ "video_url": "",
+ "audio_url": "https://studio-api.prod.suno.com/api/forbidden",
+ "media_urls": [
+  {
+   "url": "https://d2lwuy8qc234o3.cloudfront.net/1/clip/08ceebda-4a02-43b2-a826-cefb3f1e78c4.m4a",
+   "content_type": "m4a-opus",
+   "delivery": "progressive",
+   "encoding": "1.0.0"
+  }
+ ],
+ "image_url": "https://cdn2.suno.ai/image_08ceebda-4a02-43b2-a826-cefb3f1e78c4.jpeg",
+ "image_large_url": "https://cdn2.suno.ai/image_large_08ceebda-4a02-43b2-a826-cefb3f1e78c4.jpeg",
+ "major_model_version": "v6.1",
+ "model_name": "chirp-junco",
+ "metadata": {
+  "tags": "late 1950s lounge exotica, supper club, swinging mid-tempo, vibraphone lead, bongos and congas, upright bass, brushed drums, muted trumpet, flute flourishes, soft string pad, smoky baritone crooner, theatrical spoken patter, cool clear female alto, nightclub crowd shouts, call and response, live room ambience, warm mono tape",
+  "negative_tags": "bird calls, jungle sounds, theremin, surf guitar, bossa nova, big band brass, choir, operatic, disco, EDM, modern pop production",
+  "prompt": "$a1",
+  "type": "gen",
+  "duration": 333.92,
+  "refund_credits": false,
+  "stream": true,
+  "make_instrumental": false,
+  "is_max_mode": true,
+  "control_sliders": {
+   "aug_creativity": 0
+  },
+  "can_remix": true,
+  "is_remix": false,
+  "priority": 10,
+  "has_stem": true,
+  "video_is_stale": true,
+  "uses_latest_model": false,
+  "model_badges": {
+   "songcard": {
+    "display_name": "V6.1",
+    "light": {
+     "text_color": "FD429C",
+     "background_color": "0000004D",
+     "border_color": "00000000"
+    },
+    "dark": {
+     "text_color": "FD429C",
+     "background_color": "0000004D",
+     "border_color": "00000000"
+    }
+   },
+   "songrow": {
+    "display_name": "V6.1",
+    "light": {
+     "text_color": "FD429C",
+     "text_color_gradient": [
+      "FD429C",
+      "FF5126"
+     ],
+     "background_color": "00000000",
+     "border_color": "00000000"
+    },
+    "dark": {
+     "text_color": "FD429C",
+     "text_color_gradient": [
+      "FD429C",
+      "FF5126"
+     ],
+     "background_color": "00000000",
+     "border_color": "00000000"
+    }
+   }
+  },
+  "image_config": {
+   "use_image_config_template": true,
+   "id": "camcorder",
+   "default_cover_style": "brand_refresh"
+  },
+  "is_mumble": false
+ },
+ "is_liked": false,
+ "user_id": "b136ba79-b707-4129-8a0f-c20e3d41f767",
+ "display_name": "Derivative Work",
+ "handle": "derivativework",
+ "is_handle_updated": false,
+ "avatar_image_url": "https://cdn2.suno.ai/image_9bd3501a-1684-4bd8-ac0f-d3f0b88a4fa3.jpeg",
+ "is_trashed": false,
+ "is_hidden": false,
+ "created_at": "2026-12-16T05:21:54.901Z",
+ "updated_at": "2026-12-16T05:27:01.457Z",
+ "is_public": false,
+ "is_persona_root": false,
+ "is_following_creator": false,
+ "albums": [],
+ "ownership": {
+  "ownership_reason": "subscribed"
+ },
+ "explicit": false,
+ "comment_count": 0,
+ "flag_count": 0,
+ "display_tags": "lounge, exotica",
+ "can_download_remix": true,
+ "is_contest_clip": false,
+ "has_hook": false,
+ "batch_index": 1,
+ "action_config": {
+  "actions": [
+   {
+    "action_type": "add_to_playlist",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "like_song",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "share_song",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "dislike_song",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "report_song",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "remove_from_playlist",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "play_next",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "add_to_queue",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "playback",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "remix_extend",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "remix_cover",
+    "disabled": false,
+    "visible": true
+   },
+   {
+    "action_type": "remix_reuse_style",
+    "disabled": false,
+    "visible": true
+   }
+  ]
+ }
+}

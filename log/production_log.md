@@ -1,0 +1,85 @@
+# Production log
+
+Append-only. One entry per generation, render or analysis step, with the command and output paths. Planning-chat
+message numbers follow `docs/planning_chat/planning_chat.md` (snapshot index + 1). Song time is the take's timeline;
+edit time is the video's.
+
+## 1. 2026-12-20 — Project setup and captures (no GPU)
+
+- **Brief** read with the docs tools (doc `27fbf357-93d8-4ea0-9b77-d0ea54ec6b72`,
+  https://claude.ai/artifact/5wNUMR7zVsSYxHrFRskKA9): its one tab ("Tab 1", `37dba690-4792`, body `a0adf680-3e35`) at
+  rev 28. Raw read kept as `docs/brief_reads/tab1_rev28.json`; mirrored with
+  `python3 -I scripts/mirror_brief.py docs/brief_reads/tab1_rev28.json docs/brief.md "its one tab, Tab 1"`.
+- **Planning chat:** `node scripts/fetch_share.mjs https://claude.ai/share/c2b5c7b6-bafd-4caf-9ac7-096dcdb6b403 docs/planning_chat/planning_chat`
+  → `planning_chat.json` (snapshot "Planned song: Ignore All Previous Instructions (computer control agents)", taken
+  2026-12-20T06:06:38Z, 22 messages, indices 0–21 with none missing, 2026-12-15T14:51Z to 2026-12-16T06:21Z);
+  `python3 -I scripts/chat_snapshot_to_md.py … > planning_chat.md` (552 lines). The snapshot has no email addresses. It
+  doesn't carry the chat project's notes (`claude/skydive-notes.md`, which Claude mentions saving) or the doc's contents.
+  It does name the human's 2023 employer and quote their LinkedIn (`docs/plan.md`, question 6).
+- **Suno take:** `node scripts/fetch_suno.mjs https://suno.com/s/TBbDyaP1anMsJydX docs/suno` (resolves to
+  `suno.com/song/08ceebda-…?sh=TBbDyaP1anMsJydX`, 19 JSON responses);
+  `python3 -I scripts/suno_clip.py docs/suno 08ceebda-4a02-43b2-a826-cefb3f1e78c4` → `docs/suno/clip.json`,
+  `docs/suno/lyrics.txt` (copied to `lyrics/as_pasted.txt`). Settings and prompt in `log/prompts/m0_suno.md`. The page
+  counted 69 plays at capture. The record's media URLs weren't fetched: the take comes from the human's own download
+  (entry 2).
+- **Lyrics as pasted** = the brief's Suno paste block (v0.2) but for one section tag (`log/prompts/m0_suno.md`).
+- **Scaffold:** `~/Projects/meta/tools/new_song.sh ignore-all --dir <scratch> --brief 5wNUMR7zVsSYxHrFRskKA9 --no-env`,
+  copied into this folder's empty repository (decisions 1).
+- **Environment:** `uv lock && uv sync --locked` (torch 2.8.0+cu128, WhisperX 3.8.6, librosa 1.0.1; the same versions as
+  the template's lock, package by package); NLTK data copied from `meta/large` (`go-w`); `PUPPETEER_SKIP_DOWNLOAD=1 npm ci`
+  (Chrome 148.0.7778.97 already in `~/.cache/puppeteer`).
+- **Machine at start:** GPU idle (RTX 5090, driver 595.112.07, 631 MiB in use by the desktop); load 0.24; 32 GB RAM
+  available; 140 GB free on `/` (86% used). No other project's job running. Blender 5.2.6 LTS; ComfyUI v0.42.1 in
+  `~/ComfyUI` (FLUX.2 [dev], LTX-2.3, LongCat-Video-Avatar 1.6); codex-cli 0.179.0, logged in with ChatGPT,
+  `model = "gpt-6.3-astra"`, effort "medium". Neither ComfyUI nor Codex was run.
+
+## 2. 2026-12-20 — Audio import (no GPU)
+
+The stems were unzipped into an empty scratch folder (flat names checked first), then copied with `cp -p`. Git-ignored;
+in the manifest.
+
+| File | Source | Format | Length | Notes |
+| --- | --- | --- | --- | --- |
+| `audio/song/ignore-all-suno.wav` | `~/Downloads/Ignore All Previous Instructions.wav` (file time 2026-12-20 00:36 local) | WAV 48 kHz stereo s16 | 333.920 s | Suno's export: comment "made with suno; created=2026-12-16T05:32:08Z; id=08ceebda-…"; −15.9 LUFS; sample peak −2.68 dBFS; sha256 `54d1c2af…` |
+| `audio/stems/suno/` (11) | `~/Downloads/Ignore All Previous Instructions Stems.zip` (00:39; sha256 `f9c2209d…`) | WAV 48 kHz stereo s16 | 333.920 s each | Suno Studio's export: comment "made with suno studio; created=2026-12-20T05:38:09Z"; its names kept: 0 Lead Vocals, 1 Backing Vocals, 2 Drums, 3 Bass, 4 Guitar, 5 Keyboard, 6 Percussion, 7 Strings, 8 Synth, 9 Brass, 10 Woodwinds |
+
+## 3. 2026-12-20 — Audio checks (CPU)
+
+`OMP_NUM_THREADS=4 nice .venv/bin/python -I scripts/m0_audio_checks.py` → `timing/m0_audio_checks.json`.
+
+- **The stems are separations, not the song's parts.** Their sample-level sum misses the song by −8.0 dB of residual
+  (−8.8 dB at the best single gain, 0.86), −17.5 to −5.0 dB per 5 s window (median −8.7). Timings come from the stems;
+  levels from the song.
+- **What sounds where** (10 ms RMS above −50 dBFS, of 333.9 s): percussion 266.7 s, bass 256.9 s, lead vocal 256.6 s,
+  drums 201.0 s, keyboard 170.2 s, brass 91.9 s, backing vocals 74.1 s, guitar 43.5 s, strings 31.2 s, synth 22.3 s,
+  woodwinds 12.3 s.
+- **One silence:** below −60 dBFS for 0.3 s or more only at the end, 332.83–333.92 s. Sound from 0.17 to 332.72 s.
+- **Tempo:** about 124.5 bpm, not the brief's 112 (AI changes 1; straight-line fits to the beat tracker's beats, inline).
+- **The lead's pitch** (inline: pYIN on the lead stem at 16 kHz, 65–700 Hz, voiced frames above −40 dBFS, median per
+  10 s): AI changes 1.
+
+## 4. 2026-12-20 — The mono fold and the post-filter (GPU: music-deslop M6f 10k, 72 s)
+
+Human interventions 4; decisions 4.
+
+- **The fold:** `OMP_NUM_THREADS=4 nice .venv/bin/python -I scripts/mono_mix.py` → `audio/mix/ignore-all-mono.wav` (48 kHz,
+  one channel, 24-bit, peak −2.94 dBFS, sha256 `05c51715…`) and `timing/mono_check.json`. It loses 0.4 dB over the song,
+  at most 0.9 dB in any 5 s window (at 180, 290 and 325 s), and 0.1 dB in the lead vocal and bass. The strings lose the
+  most, 2.1 dB. Nothing cancels.
+- **The post-filter:** `scripts/power_run.sh m0_postfilter scripts/postfilter.sh` →
+  `audio/mix/ignore-all-mono-m6f10k-{nofallback,fallback}.wav` (48 kHz, two channels, 24-bit) and
+  `log/render_logs/m0_postfilter.log`. music-deslop at `bb374a4` (clean tree), weights sha256 `8ec6156d…`,
+  `--source suno`, strength 1.0. 36.9 s and 35.5 s.
+- **The checks:** `OMP_NUM_THREADS=4 nice .venv/bin/python -I scripts/postfilter_check.py` →
+  `timing/postfilter_check.json`.
+  - **The fallback never stepped in.** It reports no passage, and the two runs are sample for sample the same. On the mono
+    fold, the model's output never turns noisy by its own measure. The stereo take wasn't post-filtered for comparison.
+  - Same length, no shift. −16.4 LUFS, the same as the fold played on two channels; sample peak −2.86 dBFS.
+  - **The change is small:** 39.7 dB under the song, even across the bands (−38.0 to −40.7 dB). Chapter One's was 27.3 dB
+    under. Why isn't known.
+  - The output is nearly, not exactly, mono: its side is 47.7 dB under its mid.
+- **Unheard by the agent.** Clips of 10–30 s, where the change is among its largest, for the human's ear:
+  `audio/check/m0_1_suno_stereo_10s.wav`, `m0_2_mono_10s.wav`, `m0_3_mono_postfiltered_10s.wav` and
+  `m0_4_difference_plus30dB_10s.wav` (cut inline).
+- **Power and memory:** GPU 5.3 Wh, peak 567 W; UPS 9.2 Wh, peak 783 W; peak VRAM 4.4 GB; lowest 25.7 GB RAM available
+  (`log/render_logs/m0_postfilter_power.json`, `_mem.log`).
