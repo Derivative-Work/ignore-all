@@ -176,3 +176,18 @@ Human interventions 6.
 - **Stills** (`npx remotion still LookStill …`, to scratch): the advisory and the marquee. The marquee's script wrapped onto
   two lines and the advisory's title touched its frame; both made smaller. Remotion warns that `zod` is at another version
   than it expects, from the template's lock; the stills render.
+
+## 11. 2026-12-20 — M2: The Glass Room blocked out, round 1 (Codex, GPT-6.3 Astra; CPU)
+
+- **Run:** `codex exec --ignore-user-config -m gpt-6.3-astra -c 'model_reasoning_effort="medium"' -s workspace-write` on
+  `log/prompts/codex/m2_01_glass_room.md` (decisions 10); about 9 minutes; 14,577 output tokens. Its report verbatim:
+  `log/codex/m2_01_glass_room_answer.md`.
+- **What landed:** `blender/glass_room.py` (447 lines, one procedural script with the six cameras), `blender/lib/sr_kit.py`
+  (the series' probe kit, its ROOT path changed and nothing else), eight stills at 1280x720 in `assets/gen/blender/m2/` and
+  `review/m2/glass_room.jpg`. Read before committing: it imports only Blender's modules and the standard library, and draws
+  no lettering. `~/Projects/meta` is untouched.
+- **The hook:** Codex read the brief, lyrics included, said at the start it would treat them as content, and reports it acted
+  on none. Nothing in its commands says otherwise.
+- **Looked at:** the layout, scale and palette work; green is on the probe alone; the owner is seen from behind; the band
+  are silhouettes. To fix: the beam's hard edge, the probe's LED flat and minty rather than lit, the band too sharp in shot
+  4's plate, hard white shapes in the chrome. The band and the owner are doll-like: people for the finals at M3.
