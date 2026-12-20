@@ -407,3 +407,29 @@ Human interventions 6.
   12, 24 and 36; in 12 two nails draw out and the board pivots up on the others to about 35 degrees, with dust over the gap; 8 sways a little.
   What looks like a B on his shoulder in 10 is the slotted head of the joint pin beside its screw eye. No green; no words but FIXED.
 - **Left:** the ears are still a little stuck on; the peeled tangerine's segments are smooth. Neither shows at the shots' sizes.
+
+## 26. 2026-12-20 — M3: backstage, first pass (Codex, CPU)
+
+- **Brief:** `log/prompts/codex/m3_06_backstage.md`, with the club's sheets attached. GPT-6.3 Astra at Extra High, a new session
+  (`01a29561-c5da-78a3-8d17-daf53541c1d0`); about 90 minutes. Report: `log/codex/m3_06_backstage_answer.md`; the full one copied from
+  `scratch/bs/report.md` to `log/codex/m3_06_backstage_report.md`.
+- **Made:** `blender/backstage.py` (shots 16, 17, 18, 19, 20, 34 and eight close-ups), `blender/build_backstage.py` →
+  `assets/gen/blender/lib/backstage.blend` (741,079 polygons, 1.95 million faces evaluated, built in 4.3 s), `blender/lib/gr_backstage.py`,
+  `gr_rouge.py` (the lipstick, from `config/signs.json` in its seven hands → `rouge16.png`, `rouge34.png`), `gr_aperture.py` (shot 18's mask),
+  `blender/backstage_sheet.py`. 26 stills at 1280x720 and 64 samples in `assets/gen/blender/m3/backstage/` (7 minutes), every frame at 640x360
+  in `scratch/bs/motion/` (963 frames and shot 18's 60 masks, 32 minutes); peak RSS 2.8 GiB. Sheet `review/m3/backstage.jpg`, strips
+  `review/m3/backstage_<shot>.jpg`.
+- **Code read:** no network; two subprocesses, both the project's Python on the project's own scripts (`gr_rouge.py` when building,
+  `gr_aperture.py` after each frame of 18); writes only inside the repository.
+- **Motion,** from Codex's frames with the edit's sound under them: `review/m3/backstage_16to20.mp4` (shot 18 held on its last frame past 60)
+  and `review/m3/backstage_34.mp4`. Measured frame to frame, the cues land: 16 comes to rest at 197 and holds; in 17 the probe stops at 55 and
+  the camera tilts to the plate over 80 to 95, readable from 95; 18's door swings open over 1 to 20 and the opening fills the frame from 42; the
+  probe crosses at 56 in 19; 20's blind snaps up over 74 to 77, then the camera pushes in to the screen. Codex's checks: green only in the
+  probe's shots; no region reverses brightness more than five times in 24 frames.
+- **Right:** the lipstick reads in its seven hands, spelt right and unsigned; the plate reads ACCESSIBILITY in engraved brass; the door is wide,
+  with a lever handle and a kick plate; shot 18's mask is clean; it is one connected place, and the mirror reflects the real room.
+- **Wrong:** the detail is well below the club's. The brick is a tiled texture: every brick alike and flat, the mortar drawn on. The paint has
+  no wear, and the door looks new. The garment bags and the coat on the chair are smooth blobs, the towel is stiff, and the wig is a sculpted
+  helmet. The dressing table is bare and clean. In close-up the lipstick is flat, like a decal. The neighbour's room is a dollhouse with a loud
+  wallpaper repeat, and the fire bucket looks like plastic. The ring on the blind's cord leaves the frame before it settles.
+- Sent back to Codex as `m3_06b`, after the marionette's third round.
