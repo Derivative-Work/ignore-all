@@ -36,7 +36,8 @@ SIDES = (-1, 1)
 rng = Random(g.seed)
 
 # All times are local, one-based film frames.
-STRIKES = (3, 7, 11)
+STRIKES = ((4, 0.52), (9, 0.78))
+STRIKE_RISE, STRIKE_FALL = 1, 2
 LAST_TUBE, DOWNBEAT = 14, 32
 CHASE, OPENED, MONDAY, FULL = 50, 58, 73, 80
 LENGTH = {"2": 79, "26": 95, "41": 94, "3": 69}
@@ -47,19 +48,25 @@ def ease(t):
     return t * t * (3 - 2 * t)
 
 
+def strike_gain(frame, circuit):
+    """Two short attempts on the first two banks. All three catch together."""
+    if frame >= LAST_TUBE - STRIKE_RISE:
+        catch = ease(1 + (frame - LAST_TUBE) / STRIKE_RISE)
+        return catch * (0.72 + 0.28 * ease((frame - LAST_TUBE) / (DOWNBEAT - LAST_TUBE)))
+    if circuit == 2:
+        return 0
+    for start, peak in STRIKES:
+        t = frame - start
+        if -STRIKE_RISE < t < 1 + STRIKE_FALL:
+            # The first exposure sees the rising tube, the second its peak.
+            rise = ease((t + 0.8) / STRIKE_RISE)
+            fall = ease((t - 1) / STRIKE_FALL)
+            return peak * rise * (1 - fall)
+    return 0
+
+
 def circuits(view, f, rival="dark"):
-    state = {}
-    for i in range(3):
-        if view != "2" or f >= DOWNBEAT:
-            gain = 1
-        elif f >= LAST_TUBE:
-            gain = 0.72 + 0.28 * ease((f - LAST_TUBE) / (DOWNBEAT - LAST_TUBE))
-        else:
-            gain = next(
-                (p for start, p in zip(STRIKES, (0.55, 0.88, 1)) if start <= f < start + 2 and i < 2),
-                0,
-            )
-        state[f"gas{i}"] = gain
+    state = {f"gas{i}": strike_gain(f, i) if view == "2" else 1 for i in range(3)}
     state["club"] = sum(state.values()) / 3
     if view == "26":
         edge = float(f >= CHASE)
@@ -444,7 +451,7 @@ def lighting():
     lamp((10.67, -6.06, 2.81), (13, -9.68, 0), (1.81, 0.11), 124, "#ff1808", "club", True)
     lamp((13, -4, 12), (7, -4, 4), (13, 9), 2450, "#648aff")
     lamp((13, 3, 10), (21, 4, 3), (13, 7), 2150, "#678cff")
-    lamp((15.33, 13.19, 5.83), (19.68, 13.93, 3.6), (3.9, 2.07), 532, "#4169ff", reflection=True)
+    lamp((15.33, 13.19, 5.83), (19.68, 13.93, 3.6), (3.9, 2.07), 532, "#4169ff", reflection=False)
     lamp(local((0, -0.32, 4.77)), local((0, 0, 4.77)), (5, 0.45), 215, "#ff1007", "club")
     lamp(local((0, -0.18, 4.34)), local((0, -3, 0.1)), (5, 0.6), 280, "#ff1608", "club")
     lamp((8.97, -4.9, 2.39), (7, -5.3, 0.7), (2.4, 1.45), 490, "#ffbf69")
@@ -554,25 +561,14 @@ def board(width=6, bottom=2.88, pitch=0.597, rival=False):
         gap = 0.106
         spans = [glyphs[c][1] if c != " " else 0.292 for c in line]
         sy = pitch * (0.742 if not j else 0.715) / glyphs["T"][2]
-        # In the reverse angle both uprights must fall in word spaces.
-        # Set the two short end words in tighter tracking on the actual board.
-        width_ratio = (0.558 if rival else 0.64) if not j else 0.9
+        # One centred run per rail, including the spaces. The two faces
+        # share this geometry and the same changeable type.
+        if rival and j:
+            gap = 0.136
+        width_ratio = (0.558, 0.775)[j] if rival else (0.64, 0.9)[j]
         sx = width * width_ratio / (sum(spans) + gap * (len(line) - 1))
-        x = -sx * (sum(spans) + gap * (len(line) - 1)) / 2
-        for order, (c, span) in enumerate(zip(line, spans)):
-            if rival and j:
-                first = line.index(" ")
-                last = line.rindex(" ")
-                zones = (
-                    (0, first, -4.196, -3.397, 0.04),
-                    (first + 1, last, -2.945, 2.826, 0.165),
-                    (last + 1, len(line), 3.316, 4.568, 0.064),
-                )
-                for a, b, lo, hi, track in zones:
-                    if order == a:
-                        gap = track
-                        sx = (hi - lo) / (sum(spans[a:b]) + gap * (b - a - 1))
-                        x = lo
+        x = -width * width_ratio / 2
+        for c, span in zip(line, spans):
             x += sx * span / 2
             if c != " ":
                 d, w, h = glyphs[c]
@@ -633,15 +629,29 @@ def component(name, builder, *args):
 
 def bulb(index, rival):
     feed = ("race" if rival else "chase") + str(index)
-    m = current(paint("Frosted lamp", "#928280", 0.23), feed, "#ffac83", 6.05, "#ff7019")
+    bulb_glass = paint("Frosted lamp", "#928280", 0.23)
+    if rival:
+        m = current(bulb_glass, feed, "#ffdfbd", 19.5, "#ff510f")
+    else:
+        m = current(bulb_glass, feed, "#ffac83", 6.05, "#ff7019")
     sh = Shader(m)
     p = sh.tree.nodes["Principled BSDF"]
     # Keep the direct end of the filament hot, lower its image in polished metal.
-    reflect = sh.node("LightPath").outputs["Is Glossy Ray"]
+    # The club window transmits a glossy ray. Attenuate only reflections
+    # in the rival's chrome, leaving the bulb hot through the glass.
+    paths = sh.node("LightPath")
+    reflect = paths.outputs["Is Glossy Ray"]
+    if rival:
+        reflect = sh.math("MULTIPLY", reflect, paths.outputs["Is Reflection Ray"])
     power = p.inputs["Emission Strength"]
+    reflected_loss = 0.91 if rival else 0.66
     sh.set(
         power,
-        sh.math("MULTIPLY", power.links[0].from_socket, sh.math("MULTIPLY_ADD", reflect, -0.66, 1)),
+        sh.math(
+            "MULTIPLY",
+            power.links[0].from_socket,
+            sh.math("MULTIPLY_ADD", reflect, -reflected_loss, 1),
+        ),
     )
     lathe(
         "Glazed socket",
@@ -1727,20 +1737,38 @@ def road():
     slabs.build("Flags and curb", 0.007)
     x, y = 12.78, -8.97
     # Lip, seat and plate are flush. Only the traction ribs break the plane.
-    pitch = paint("Bitumen", "#100e15", 0.278)
-    joint = Random(g.seed)
+    # Oxidised casting in the recesses, burnished metal on the tread.
+    casting = worn("ink", 156, 0.396, 1.0, depth=0.0021)
+    casting.name = "Wet cast iron"
+    for key, colour in zip(
+        casting.node_tree.nodes["Color Ramp"].color_ramp.elements, ("#100f15", "#282431")
+    ):
+        key.color = k.lin(colour)
+    tread = worn("ink", 190, 0.317, 0.93, depth=0.0028)
+    tread.name = "Scuffed ribs"
+    for key, colour in zip(
+        tread.node_tree.nodes["Color Ramp"].color_ramp.elements, ("#38313b", "#9492a0")
+    ):
+        key.color = k.lin(colour)
+    pitch = paint("Bitumen", "#100e15", 0.33, 0.88)
     seal = []
-    for i in range(170):
-        a = i * tau / 170
-        r = joint.uniform(0.437, 0.463) + 0.009 * sin(21 * a)
+    for i in range(256):
+        a = i * tau / 256
+        r = (
+            0.45
+            + 0.009 * sin(3 * a + 0.72)
+            + 0.006 * sin(7 * a + 0.41)
+            + 0.004 * sin(11 * a + 1.14)
+            + 0.002 * sin(19 * a)
+        )
         seal.append((x + r * cos(a), y + r * sin(a)))
     solid("Packed pitch", (0, 0, -0.191), seal, 0.0067, pitch)
-    for r, z, m in ((0.415, -0.18744, iron), (0.368, -0.18716, rubber), (0.352, -0.18699, iron)):
+    for r, z, m in ((0.415, -0.18744, casting), (0.368, -0.18716, pitch), (0.352, -0.18699, casting)):
         roundel(
             "Cast collar" if r > 0.4 else "Utility cover", (x, y, z - 0.004), r, 0.008, m, 0.00058
         )
     for r in (0.402, 0.377, 0.341):
-        ring((x, y, -0.18707), r, 0.0015, iron)
+        ring((x, y, -0.18707), r, 0.0015, casting)
     for i in range(-6, 7):
         for j in range(-6, 7):
             if i * i + j * j < 40:
@@ -1748,7 +1776,7 @@ def road():
                     "Raised tread",
                     (x + 0.049 * i, y + 0.049 * j, -0.18627),
                     (0.034, 0.016, 0.0028),
-                    iron,
+                    tread,
                     0.002,
                     0.65 * (-1) ** j,
                 )
@@ -1881,7 +1909,12 @@ def raindrops():
             continue
         if 0.716 < y < 3.33 and 1.32 < z < 2.61 and r.random() < 0.81:
             continue
-        drop(y, z, 0.0017 + 0.0059 * r.random() ** 2, r.uniform(1.01, 1.61))
+        # Four pixels across at the beginning of 26. Smaller caps resolve
+        # as a point of light. Draw both values so the larger ones stay put.
+        size = 0.0017 + 0.0059 * r.random() ** 2
+        stretch = r.uniform(1.01, 1.61)
+        if size >= 0.006:
+            drop(y, z, size, stretch)
     for y, z, length in (
         (0.549, 2.443, 0.189),
         (0.775, 1.171, 0.21),
@@ -1897,8 +1930,6 @@ def raindrops():
             t = i / 39
             u = y + 0.0033 * sin(13 * t) + 0.009 * t
             pts.append((6.92901, u, z + t * length))
-            if i in (11, 21, 38):
-                drop(u, z + t * length, r.uniform(0.002, 0.0041), 1.41)
         cord("Runlet", pts, 0.00135, water)
     g.mesh("Water beads", (0, 0, 0), water, verts, faces, smooth=True)
 

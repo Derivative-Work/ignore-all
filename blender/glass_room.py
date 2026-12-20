@@ -322,6 +322,19 @@ def detail_probe():
             boss.parent = pin.parent
 
 
+def stage_arm(original):
+    """Keep a fine satin reflection of the overhead spot on the near rod."""
+    arm = original.copy()
+    for face in arm.polygons:
+        face.use_smooth = len(face.vertices) == 4
+    satin = original.materials[0].copy()
+    shader = satin.node_tree.nodes["Principled BSDF"]
+    shader.inputs["Base Color"].default_value = k.lin("#242127")
+    shader.inputs["Roughness"].default_value = 0.33
+    arm.materials[0] = satin
+    return arm
+
+
 def audience():
     settings = iter(("Coffee", "Table", "Party", "Cleared", "Table", "Cleared", "Coffee", "Party"))
     for s in (-1, 1):
@@ -420,7 +433,7 @@ def lighting():
 
 def camera(frame):
     if shot == "41":
-        return k.camera("Volunteer", (-0.81, 2.39, 1.515), (0.19, 2.541, 1.524), 31.85, 6.9, 1.73)
+        return k.camera("Volunteer", (-0.81, 2.382, 1.515), (0.19, 2.533, 1.556), 31.85, 6.9, 1.73)
     if shot == "3":
         t = (frame - 1) / 68
         t = t * t * (3 - 2 * t)
@@ -542,8 +555,12 @@ def main():
         for obj in scene.objects
         if obj.type == "LIGHT" and obj.data.type == "AREA" and obj.visible_glossy
     ]
+    near_arm = bpy.data.objects["probe.upper_r"]
+    house_finish = near_arm.data
+    stage_finish = stage_arm(house_finish) if any(view == "41" for view, _ in views) else None
     for shot, f in views:
         stage_view = shot == "41"
+        near_arm.data = stage_finish if stage_view else house_finish
         street.animate(shot, f, opts.get("rival", "lit" if stage_view else "dark"))
         if stage_view:
             # Seat centre at deck + 726 mm. Aim the kit lens back to stage left.

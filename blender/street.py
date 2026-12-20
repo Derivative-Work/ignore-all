@@ -14,7 +14,7 @@ from gr_street import local, ease, LENGTH
 
 def camera(view, f):
     if view == "sightline":
-        return k.camera(view, (-0.81, 2.39, 1.515), (0.19, 2.541, 1.524), 31.85, 6.9, 1.73)
+        return k.camera(view, (-0.81, 2.382, 1.515), (0.19, 2.533, 1.556), 31.85, 6.9, 1.73)
     if view == "2":
         t = ease((f - 1) / 78)
         return k.camera(
@@ -118,7 +118,7 @@ def render(opts):
         views = [
             (view, frame)
             for view in opts["views"].split(",")
-            for frame in {"2": [1, 8, 40, 79], "26": [1, 54, 65, 90]}.get(view, [1])
+            for frame in {"2": [1, 4, 9, 14, 40, 79], "26": [1, 54, 65, 90]}.get(view, [1])
         ]
     if len(views) > 1 and out.suffix == ".png":
         raise ValueError("Use a directory for multiple views")
@@ -199,21 +199,6 @@ def window():
     g.place("Wings", (0, 0, 0))
     g.box("Sconce pier", (6.823, 4.09, 2.25), (0.264, 0.28, 4.5), g.material("oxblood"))
     g.place("Sconce", (6.686, 4.081, 2.46), -pi / 2)
-    # An amber pendant at the end of the drape in the reverse set.
-    brass = g.material("brass", metal=0.74)
-    before = set(bpy.context.scene.objects)
-    g.rod((6.27, 3.23, 2.116), (6.27, 3.23, 4.43), 0.012, brass)
-    g.lathe(
-        "Bell",
-        (6.27, 3.23, 2.081),
-        [(0.124, 0), (0.126, 0.008), (0.086, 0.034), (0.031, 0.063), (0.017, 0.09)],
-        brass,
-    )
-    g.ball("Amber opal", (6.27, 3.23, 1.982), (0.131, 0.131, 0.16), g.material("key", glow=2.59))
-    for z in (1.969, 1.988):
-        g.ring((6.27, 3.23, z), 0.132, 0.004, brass)
-    for part in set(bpy.context.scene.objects) - before:
-        part["reverse_only"] = True
     g.place("Table", (5.947, 2.777, 0))["reverse_only"] = True
     reverse_lights = set(bpy.context.scene.objects)
     st.lamp((5.95, 2.77, 0.99), None, 0.11, 4, "#ffac53")

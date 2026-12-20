@@ -353,3 +353,16 @@ Human interventions 6.
   pink; the tar round the manhole has a saw-tooth edge; a white bar on the probe's arm in shot 41; a blue glare on the rival's left face.
 - **A safety point:** the neon in shot 2 goes on and off three and a half times in half a second. The usual limit for photosensitive viewers
   is three flashes in a second, saturated red above all. Two stutters, and a rule for every shot from here on (decisions 16).
+
+## 23. 2026-12-20 — M3: the street, last polish (Codex, CPU) and its stills at 1080p (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_04c_street_polish.md`, eight items, at Extra High in the same session; 22 minutes. Report:
+  `log/codex/m3_04c_street_polish_answer.md`.
+- **Stills:** `m3_street_1080_c` → `assets/gen/blender/m3/street_1080/` (24 at 1920x1080, 256 samples), and frames 1 to 40 of shot 2 at 640x360
+  for the strike. Peak 9.7 GB RSS, 5.6 GB VRAM; lowest 23.9 GB RAM available; GPU 23.1 Wh, peak 402 W; UPS 56.6 Wh, peak 567 W (7 readings
+  failed).
+- **Sheets for the human:** `review/m3/street_shots.jpg`, `street_closeups.jpg` (`blender/m3_sheet.py`).
+- **Looked at:** all eight show. The rival's sign is one even line, its lit bulbs white-hot and amber; the neon makes two soft stutters (4 to 6, 9 to
+  11) and catches at 14: 2.5 flashes, under the limit of decisions 16.
+- **Small things left:** in shot 41 the window's bars cross the E of "THE" and the O of "TOWN", and both still read; the probe's far arm leaves the frame at
+  the left; the club's window from outside is dark. Shot 2's and 26's whole previews were made before this pass and will be made again with the finals.
