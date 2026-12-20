@@ -1,0 +1,56 @@
+{
+  "name": "m1_transcribe",
+  "run": {
+    "window": [
+      "2026-12-20T01:24:05-05:00",
+      "2026-12-20T01:24:41-05:00"
+    ],
+    "seconds": 36.0,
+    "gpu": {
+      "energy_wh": 0.868,
+      "samples": 37,
+      "peak_power_w": 325.25,
+      "mean_power_w": 85.7,
+      "peak_mem_mib": 7114.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 2.729,
+      "samples": 30,
+      "failed_samples": 0,
+      "peak_power_w": 594.0,
+      "mean_power_w": 285.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-20T01:24:08-05:00",
+        "2026-12-20T01:24:38-05:00"
+      ],
+      "seconds": 30.0,
+      "gpu": {
+        "energy_wh": 0.74,
+        "samples": 30,
+        "peak_power_w": 325.25,
+        "mean_power_w": 92.1,
+        "peak_mem_mib": 7114.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 2.38,
+        "samples": 26,
+        "failed_samples": 0,
+        "peak_power_w": 594.0,
+        "mean_power_w": 292.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m0_transcribe.sh"
+    }
+  ]
+}

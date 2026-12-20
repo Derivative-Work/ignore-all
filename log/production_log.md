@@ -83,3 +83,20 @@ Human interventions 4; decisions 4.
   `m0_4_difference_plus30dB_10s.wav` (cut inline).
 - **Power and memory:** GPU 5.3 Wh, peak 567 W; UPS 9.2 Wh, peak 783 W; peak VRAM 4.4 GB; lowest 25.7 GB RAM available
   (`log/render_logs/m0_postfilter_power.json`, `_mem.log`).
+
+## 5. 2026-12-20 — M1: transcripts, the lyrics as sung, and who sings what (GPU: WhisperX, under a minute)
+
+- **Transcripts:** `scripts/power_run.sh m1_transcribe scripts/m0_transcribe.sh` (WhisperX large-v3, word timestamps) on
+  the lead and backing stems and the song → `timing/whisper_{lead,backing,song}.json` and logs (15, 7 and 8 s). GPU
+  0.7 Wh, peak 325 W; peak VRAM 5.4 GB; lowest 28.9 GB RAM available.
+- **Spot checks:** `scripts/power_run.sh m1_spot "… .venv/bin/python -I scripts/m1_spot_checks.py"` (from Sugar Push's) →
+  `timing/m1_spot_checks.json`: 17 short windows transcribed alone on the lead, the backing, the two summed and the
+  master, where the first pass skipped the shouts or the sources disagree; a clip of each in `audio/check/m1_*.wav`. GPU
+  0.6 Wh; peak VRAM 5.5 GB.
+- **The lyrics as sung:** `lyrics/as_sung.txt`, 68 lines, each marked with who has it, spoken or sung, and its stem. Draft
+  until the human's listen. The take sings the pasted words to the end of the final chorus; the outro differs
+  (AI changes 2).
+- **Voices:** `scripts/voices_check.py` → `timing/voices.json` (pYIN on the lead stem, the median pitch of each line; needs
+  entry 6's alignment). The two keep their own lines through the whole take. The Hypnotist: 230 Hz spoken, 294 Hz sung
+  (medians of her lines). The Volunteer: 80 Hz spoken, 193 Hz sung. It agrees with the human's ear (human interventions
+  5). A first version with a stricter threshold found no voiced frames in the Volunteer's speech, and was replaced.

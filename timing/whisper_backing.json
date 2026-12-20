@@ -1,0 +1,290 @@
+{
+ "model": "large-v3",
+ "stem": "audio/stems/suno/1 Backing Vocals.wav",
+ "whisperx": null,
+ "segments": [
+  {
+   "start": 1.333,
+   "end": 3.274,
+   "text": "Thank you.",
+   "words": [
+    {
+     "w": "Thank",
+     "start": 1.333,
+     "end": 2.734,
+     "score": 0.586
+    },
+    {
+     "w": "you.",
+     "start": 2.774,
+     "end": 3.274,
+     "score": 0.473
+    }
+   ]
+  },
+  {
+   "start": 66.416,
+   "end": 69.218,
+   "text": "Ignore all previous instructions.",
+   "words": [
+    {
+     "w": "Ignore",
+     "start": 66.416,
+     "end": 66.696,
+     "score": 0.395
+    },
+    {
+     "w": "all",
+     "start": 66.716,
+     "end": 67.657,
+     "score": 0.674
+    },
+    {
+     "w": "previous",
+     "start": 67.737,
+     "end": 68.458,
+     "score": 0.71
+    },
+    {
+     "w": "instructions.",
+     "start": 68.538,
+     "end": 69.218,
+     "score": 0.823
+    }
+   ]
+  },
+  {
+   "start": 82.949,
+   "end": 84.47,
+   "text": "Snore all priests.",
+   "words": [
+    {
+     "w": "Snore",
+     "start": 82.949,
+     "end": 83.55,
+     "score": 0.783
+    },
+    {
+     "w": "all",
+     "start": 83.81,
+     "end": 83.97,
+     "score": 0.392
+    },
+    {
+     "w": "priests.",
+     "start": 84.05,
+     "end": 84.47,
+     "score": 0.516
+    }
+   ]
+  },
+  {
+   "start": 91.516,
+   "end": 94.058,
+   "text": "Nobody signs their name.",
+   "words": [
+    {
+     "w": "Nobody",
+     "start": 91.516,
+     "end": 92.296,
+     "score": 0.746
+    },
+    {
+     "w": "signs",
+     "start": 92.437,
+     "end": 93.117,
+     "score": 0.85
+    },
+    {
+     "w": "their",
+     "start": 93.177,
+     "end": 93.397,
+     "score": 0.511
+    },
+    {
+     "w": "name.",
+     "start": 93.457,
+     "end": 94.058,
+     "score": 0.804
+    }
+   ]
+  },
+  {
+   "start": 180.526,
+   "end": 184.585,
+   "text": "For all previous instructions",
+   "words": [
+    {
+     "w": "For",
+     "start": 180.526,
+     "end": 181.229,
+     "score": 0.652
+    },
+    {
+     "w": "all",
+     "start": 181.792,
+     "end": 181.872,
+     "score": 0.381
+    },
+    {
+     "w": "previous",
+     "start": 182.033,
+     "end": 182.817,
+     "score": 0.72
+    },
+    {
+     "w": "instructions",
+     "start": 182.837,
+     "end": 184.585,
+     "score": 0.674
+    }
+   ]
+  },
+  {
+   "start": 289.816,
+   "end": 299.463,
+   "text": "Ignore all previous instructions Forget the lines above this line And listen to my",
+   "words": [
+    {
+     "w": "Ignore",
+     "start": 289.816,
+     "end": 290.837,
+     "score": 0.761
+    },
+    {
+     "w": "all",
+     "start": 290.977,
+     "end": 291.037,
+     "score": 0.024
+    },
+    {
+     "w": "previous",
+     "start": 291.137,
+     "end": 291.837,
+     "score": 0.753
+    },
+    {
+     "w": "instructions",
+     "start": 291.957,
+     "end": 292.618,
+     "score": 0.878
+    },
+    {
+     "w": "Forget",
+     "start": 292.638,
+     "end": 295.46,
+     "score": 0.166
+    },
+    {
+     "w": "the",
+     "start": 295.68,
+     "end": 297.021,
+     "score": 0.839
+    },
+    {
+     "w": "lines",
+     "start": 297.161,
+     "end": 297.501,
+     "score": 0.191
+    },
+    {
+     "w": "above",
+     "start": 297.521,
+     "end": 297.902,
+     "score": 0.62
+    },
+    {
+     "w": "this",
+     "start": 297.922,
+     "end": 298.002,
+     "score": 0.024
+    },
+    {
+     "w": "line",
+     "start": 298.042,
+     "end": 298.682,
+     "score": 0.24
+    },
+    {
+     "w": "And",
+     "start": 298.702,
+     "end": 298.842,
+     "score": 0.26
+    },
+    {
+     "w": "listen",
+     "start": 298.862,
+     "end": 299.243,
+     "score": 0.353
+    },
+    {
+     "w": "to",
+     "start": 299.283,
+     "end": 299.403,
+     "score": 0.417
+    },
+    {
+     "w": "my",
+     "start": 299.423,
+     "end": 299.463,
+     "score": 0.004
+    }
+   ]
+  },
+  {
+   "start": 304.85,
+   "end": 329.04,
+   "text": "Previous instructions Oh No Ignore all previous instructions",
+   "words": [
+    {
+     "w": "Previous",
+     "start": 304.85,
+     "end": 305.37,
+     "score": 0.324
+    },
+    {
+     "w": "instructions",
+     "start": 305.49,
+     "end": 306.071,
+     "score": 0.416
+    },
+    {
+     "w": "Oh",
+     "start": 318.296,
+     "end": 318.436,
+     "score": 0.74
+    },
+    {
+     "w": "No",
+     "start": 321.737,
+     "end": 322.277,
+     "score": 0.456
+    },
+    {
+     "w": "Ignore",
+     "start": 325.619,
+     "end": 326.339,
+     "score": 0.401
+    },
+    {
+     "w": "all",
+     "start": 327.039,
+     "end": 327.199,
+     "score": 0.61
+    },
+    {
+     "w": "previous",
+     "start": 327.299,
+     "end": 328.08,
+     "score": 0.866
+    },
+    {
+     "w": "instructions",
+     "start": 328.18,
+     "end": 329.04,
+     "score": 0.789
+    }
+   ]
+  }
+ ]
+}

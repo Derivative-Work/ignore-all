@@ -1,0 +1,458 @@
+{
+ "_doc": "Made by scripts/voices_check.py.",
+ "lines": [
+  {
+   "key": "Intro|0",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 206.5,
+   "voiced_s": 4.27
+  },
+  {
+   "key": "Intro|1",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 172.6,
+   "voiced_s": 0.7
+  },
+  {
+   "key": "Intro|2",
+   "part": "volunteer",
+   "spoken": true,
+   "median_hz": 70.5,
+   "voiced_s": 1.26
+  },
+  {
+   "key": "Intro|3",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 258.6,
+   "voiced_s": 0.99
+  },
+  {
+   "key": "Verse 1|0",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 264.7,
+   "voiced_s": 4.0
+  },
+  {
+   "key": "Verse 1|1",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 295.4,
+   "voiced_s": 4.07
+  },
+  {
+   "key": "Verse 1|2",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 267.7,
+   "voiced_s": 4.47
+  },
+  {
+   "key": "Verse 1|3",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 292.0,
+   "voiced_s": 4.75
+  },
+  {
+   "key": "Verse 1|4",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 275.6,
+   "voiced_s": 4.33
+  },
+  {
+   "key": "Verse 1|5",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 387.5,
+   "voiced_s": 5.32
+  },
+  {
+   "key": "Chorus|1",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 223.8,
+   "voiced_s": 2.92
+  },
+  {
+   "key": "Chorus|2",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 198.3,
+   "voiced_s": 4.88
+  },
+  {
+   "key": "Chorus|3",
+   "part": "audience",
+   "spoken": false,
+   "median_hz": 355.3,
+   "voiced_s": 2.61
+  },
+  {
+   "key": "Chorus|4",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 389.7,
+   "voiced_s": 3.44
+  },
+  {
+   "key": "Chorus|5",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 196.0,
+   "voiced_s": 4.19
+  },
+  {
+   "key": "Verse 2|0",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 171.6,
+   "voiced_s": 3.78
+  },
+  {
+   "key": "Verse 2|1",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 196.0,
+   "voiced_s": 5.28
+  },
+  {
+   "key": "Verse 2|2",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 174.6,
+   "voiced_s": 5.34
+  },
+  {
+   "key": "Verse 2|3",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 147.7,
+   "voiced_s": 4.76
+  },
+  {
+   "key": "Verse 2|4",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 220.0,
+   "voiced_s": 4.09
+  },
+  {
+   "key": "Verse 2|5",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 141.8,
+   "voiced_s": 4.09
+  },
+  {
+   "key": "Mind-reading|0",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 216.8,
+   "voiced_s": 1.16
+  },
+  {
+   "key": "Mind-reading|1",
+   "part": "volunteer",
+   "spoken": true,
+   "median_hz": 92.5,
+   "voiced_s": 1.39
+  },
+  {
+   "key": "Mind-reading|2",
+   "part": "volunteer",
+   "spoken": true,
+   "median_hz": 96.9,
+   "voiced_s": 0.94
+  },
+  {
+   "key": "Mind-reading|3",
+   "part": "volunteer",
+   "spoken": true,
+   "median_hz": 80.1,
+   "voiced_s": 2.83
+  },
+  {
+   "key": "Mind-reading|4",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 227.8,
+   "voiced_s": 0.65
+  },
+  {
+   "key": "Verse 3|0",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 290.3,
+   "voiced_s": 3.59
+  },
+  {
+   "key": "Verse 3|1",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 327.7,
+   "voiced_s": 3.11
+  },
+  {
+   "key": "Verse 3|2",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 327.7,
+   "voiced_s": 3.31
+  },
+  {
+   "key": "Verse 3|3",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 347.2,
+   "voiced_s": 3.11
+  },
+  {
+   "key": "Verse 3|4",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 295.4,
+   "voiced_s": 3.39
+  },
+  {
+   "key": "Verse 3|5",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 331.5,
+   "voiced_s": 3.55
+  },
+  {
+   "key": "Half chorus|1",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 285.3,
+   "voiced_s": 3.17
+  },
+  {
+   "key": "Half chorus|2",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 383.0,
+   "voiced_s": 4.32
+  },
+  {
+   "key": "Bridge|0",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 230.4,
+   "voiced_s": 1.56
+  },
+  {
+   "key": "Bridge|1",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 242.7,
+   "voiced_s": 1.38
+  },
+  {
+   "key": "Bridge|2",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 225.1,
+   "voiced_s": 2.2
+  },
+  {
+   "key": "Bridge|3",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 222.6,
+   "voiced_s": 2.27
+  },
+  {
+   "key": "Bridge|4",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 221.3,
+   "voiced_s": 1.09
+  },
+  {
+   "key": "Bridge|5",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 251.3,
+   "voiced_s": 1.26
+  },
+  {
+   "key": "Bridge|6",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 218.7,
+   "voiced_s": 3.76
+  },
+  {
+   "key": "Bridge|7",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 204.1,
+   "voiced_s": 0.86
+  },
+  {
+   "key": "Bridge|8",
+   "part": "volunteer",
+   "spoken": true,
+   "median_hz": 68.5,
+   "voiced_s": 3.62
+  },
+  {
+   "key": "Verse 4|0",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 193.2,
+   "voiced_s": 3.42
+  },
+  {
+   "key": "Verse 4|1",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 231.1,
+   "voiced_s": 3.02
+  },
+  {
+   "key": "Verse 4|2",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 288.6,
+   "voiced_s": 4.26
+  },
+  {
+   "key": "Verse 4|3",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 173.6,
+   "voiced_s": 3.34
+  },
+  {
+   "key": "Verse 4|4",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 197.1,
+   "voiced_s": 7.81
+  },
+  {
+   "key": "Verse 4|5",
+   "part": "volunteer",
+   "spoken": true,
+   "median_hz": 68.1,
+   "voiced_s": 1.63
+  },
+  {
+   "key": "Verse 4|6",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 231.7,
+   "voiced_s": 2.07
+  },
+  {
+   "key": "Breakdown|0",
+   "part": "volunteer",
+   "spoken": true,
+   "median_hz": 80.1,
+   "voiced_s": 3.47
+  },
+  {
+   "key": "Breakdown|1",
+   "part": "volunteer",
+   "spoken": true,
+   "median_hz": 82.4,
+   "voiced_s": 1.32
+  },
+  {
+   "key": "Breakdown|2",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 283.7,
+   "voiced_s": 1.52
+  },
+  {
+   "key": "Breakdown|3",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 278.8,
+   "voiced_s": 1.58
+  },
+  {
+   "key": "Final chorus|1",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 403.5,
+   "voiced_s": 9.59
+  },
+  {
+   "key": "Final chorus|3",
+   "part": "hypnotist",
+   "spoken": false,
+   "median_hz": 248.4,
+   "voiced_s": 1.62
+  },
+  {
+   "key": "Final chorus|4",
+   "part": "volunteer",
+   "spoken": true,
+   "median_hz": null,
+   "voiced_s": 0.0
+  },
+  {
+   "key": "Outro|0",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 237.2,
+   "voiced_s": 1.94
+  },
+  {
+   "key": "Outro|2",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 351.3,
+   "voiced_s": 0.37
+  },
+  {
+   "key": "Outro|4",
+   "part": "volunteer",
+   "spoken": true,
+   "median_hz": 71.3,
+   "voiced_s": 0.37
+  },
+  {
+   "key": "Outro|5",
+   "part": "hypnotist",
+   "spoken": true,
+   "median_hz": 275.6,
+   "voiced_s": 0.57
+  }
+ ],
+ "median_hz": {
+  "hypnotist sung": {
+   "median": 293.7,
+   "min": 196.0,
+   "max": 403.5,
+   "lines": 20
+  },
+  "hypnotist spoken": {
+   "median": 230.4,
+   "min": 172.6,
+   "max": 351.3,
+   "lines": 19
+  },
+  "volunteer sung": {
+   "median": 193.2,
+   "min": 141.8,
+   "max": 288.6,
+   "lines": 11
+  },
+  "volunteer spoken": {
+   "median": 80.1,
+   "min": 68.1,
+   "max": 96.9,
+   "lines": 9
+  }
+ }
+}
