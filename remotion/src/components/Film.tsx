@@ -1,5 +1,6 @@
 // The look layer: late-1950s three-strip colour film (config/look.json "film"). One wrapper for every shot and card.
-// In order: the dye matrix (each record pulled from the other two, rows summing to 1 so neutrals stay neutral) and a
+// In order: the dye matrix (each record pulled from the other two, rows summing to 1 so neutrals stay
+// neutral; the green record gives way to the red, or warm whites drift to lime) and a
 // soft S curve; the red and blue records a hair off register, drifting; halation (bright light scattering back red);
 // a little lens diffusion; vignette; grain, new each frame; gate weave. Everything random is seeded.
 import React, {useId} from 'react';
@@ -14,7 +15,7 @@ const curve = (() => {
     .map((x) => F.toe + (F.shoulder - F.toe) * (x * (1 - F.contrast) + s(x) * F.contrast)).map((v) => v.toFixed(4)).join(' ');
 })();
 const m = F.matrix;
-const MATRIX = `${1 + m} ${-m * 0.6} ${-m * 0.4} 0 0  ${-m * 0.5} ${1 + m} ${-m * 0.5} 0 0  ${-m * 0.35} ${-m * 0.65} ${1 + m} 0 0  0 0 0 1 0`;
+const MATRIX = `${1 + m} ${-m * 0.6} ${-m * 0.4} 0 0  ${-m * 0.95} ${1 + m * 0.75} ${m * 0.2} 0 0  ${-m * 0.35} ${-m * 0.65} ${1 + m} 0 0  0 0 0 1 0`;
 const T = F.halation_threshold;
 const K = 1 / (1 - T);
 const [tr, tg, tb] = F.halation_tint as number[];

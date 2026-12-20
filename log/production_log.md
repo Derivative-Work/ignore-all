@@ -191,3 +191,19 @@ Human interventions 6.
 - **Looked at:** the layout, scale and palette work; green is on the probe alone; the owner is seen from behind; the band
   are silhouettes. To fix: the beam's hard edge, the probe's LED flat and minty rather than lit, the band too sharp in shot
   4's plate, hard white shapes in the chrome. The band and the owner are doll-like: people for the finals at M3.
+
+## 12. 2026-12-20 — M2: The Glass Room, round 2 (Codex, GPT-6.3 Astra; CPU), and the crane shot (GPU: Blender)
+
+- **Codex's fixes:** `codex exec resume` of the same session, sandboxed as before, on
+  `log/prompts/codex/m2_02_glass_room_fixes.md`; its report: `log/codex/m2_02_glass_room_fixes_answer.md`. A soft warm beam;
+  the probe's LED and iris lit, its voice ring dark until it sings (`led=`, `sing=`); shot 4's plate at 65 mm, f/1.65, the
+  band out of focus; softer chrome; a polished walnut stage. Layout unchanged. The script's changes read before committing.
+- **The crane shot:** `scripts/power_run.sh m2_crane 'scripts/capped.sh 18 /snap/bin/blender -b --factory-startup --python
+  blender/glass_room.py -- shot=3 res=1920x1080 spp=128 frames=1:69 device=gpu out=assets/gen/blender/m2/shot3'` → 69 frames,
+  about 5.6 s each (Blender 5.2.6, Cycles, OptiX). Peak 2.9 GB RSS, 4.7 GB VRAM; lowest 30.4 GB RAM available; GPU 29.9 Wh,
+  peak 419 W; UPS 51.9 Wh, peak 585 W (3 readings failed).
+- **Looked at:** `review/m2/glass_room.jpg`. Good enough for the look test. For M3: the owner and the band as people, the
+  owner's hands, the pink cast where the spot falls on the curtain.
+- **The film finish on these frames:** warm whites drifted toward lime, against the no-green rule. `film.matrix` 0.24 → 0.19,
+  and the green record now gives way to the red. Measured on the tablecloths: hue 23 to 25 degrees after, 28 to 31 before,
+  25 to 33 in the render itself.

@@ -18,6 +18,118 @@ def material(role, metal=0, rough=.4, glow=0):
         p.inputs['Sheen Tint'].default_value=k.col('lipstick')
     return m
 
+class Shader:
+    def __init__(self, m):
+        self.tree=m.node_tree
+
+    def node(self, name, **props):
+        n=self.tree.nodes.new('ShaderNode'+name)
+        for key,value in props.items():
+            setattr(n,key,value)
+        return n
+
+    def set(self, socket, value):
+        if isinstance(value,bpy.types.NodeSocket):
+            self.tree.links.new(value,socket)
+        else:
+            socket.default_value=value
+
+    def math(self, op, *args):
+        n=self.node('Math',operation=op)
+        for i,v in enumerate(args):
+            self.set(n.inputs[i],v)
+        return n.outputs[0]
+
+    def distance(self, point, center):
+        n=self.node('VectorMath',operation='DISTANCE')
+        self.set(n.inputs[0],point)
+        self.set(n.inputs[1],center)
+        return n.outputs['Value']
+
+    def fade(self, radius):
+        return self.math('POWER',self.math('MAXIMUM',0,self.math('SUBTRACT',1,radius)),2)
+
+
+def boards():
+    m,b=k._principled('Waxed walnut')
+    g=Shader(m)
+    xyz=g.node('TexCoord').outputs['Object']
+    brick=g.node('TexBrick')
+    for key,val in {'Vector':xyz,'Scale':1,'Brick Width':1.75,'Row Height':.18,
+                    'Mortar Size':.004,'Mortar Smooth':.8,'Color1':k.col('walnut'),
+                    'Color2':k.col('ink'),'Mortar':k.col('black')}.items():
+        g.set(brick.inputs[key],val)
+    stretch=g.node('VectorMath',operation='MULTIPLY')
+    g.set(stretch.inputs[0],xyz)
+    g.set(stretch.inputs[1],(1,38,1))
+    grain=g.node('TexNoise')
+    g.set(grain.inputs['Vector'],stretch.outputs[0])
+    g.set(grain.inputs['Scale'],3)
+    g.set(grain.inputs['Detail'],2)
+    mix=g.node('MixRGB',blend_type='MULTIPLY')
+    g.set(mix.inputs[0],.75)
+    g.set(mix.inputs[1],brick.outputs[0])
+    g.set(mix.inputs[2],grain.outputs[0])
+    g.set(b.inputs['Base Color'],mix.outputs[0])
+    g.set(b.inputs['Roughness'],g.math('ADD',.11,g.math('MULTIPLY',.14,grain.outputs[0])))
+    g.set(b.inputs['Coat Weight'],.3)
+    g.set(b.inputs['Coat Roughness'],.19)
+    return m
+
+
+def beacon(rig,back):
+    # Give the kit emitters a luminous centre. Only the designated surfaces
+    # receive spill, avoiding green indirect bounces into the rest of the set.
+    objects=bpy.data.objects
+    for part in ('led','iris','halo'):
+        obj=objects['probe.'+part]
+        obj.visible_diffuse=obj.visible_glossy=False
+        m=obj.active_material
+        m.cycles.emission_sampling='NONE'
+        g=Shader(m)
+        emission=next(n for n in g.tree.nodes if n.type=='EMISSION')
+        strength=emission.inputs['Strength']
+        strength.driver_remove('default_value')
+        if part=='halo':
+            k.drive(strength,'default_value',None,rig,'sing','7*x')
+            continue
+        if part=='led':
+            radius=g.node('LayerWeight').outputs['Facing']
+        else:
+            radius=g.math('MULTIPLY',1/(.16*k.PROBE_R),g.distance(g.node('TexCoord').outputs['Object'],(0,0,0)))
+        core=g.fade(radius)
+        gain=g.node('Value').outputs[0]
+        k.drive(gain,'default_value',None,rig,'led','x')
+        g.set(strength,g.math('MULTIPLY',gain,g.math('ADD',3.2,g.math('MULTIPLY',48,core))))
+    # Glossy-only softboxes. Facing fades the silhouette of each card.
+    if shot in ('5','6'):
+        for loc,scale,role in [((-2.91,2.05,1.34),(.23,.19,.52),'rim'),
+                               ((-1.52,1.68,1.31),(.19,.26,.45),'key')]:
+            cardmat=k.mat_emission('Silk reflection',role,1)
+            cardmat.cycles.emission_sampling='NONE'
+            g=Shader(cardmat)
+            emission=next(n for n in g.tree.nodes if n.type=='EMISSION')
+            facing=g.node('LayerWeight').outputs['Facing']
+            g.set(emission.inputs['Strength'],g.math('MULTIPLY',5,g.fade(facing)))
+            card=ball('Softbox',loc,scale,cardmat)
+            card.visible_camera=card.visible_shadow=card.visible_diffuse=False
+    back.active_material=back.active_material.copy()
+    for obj,reach,power in [(objects['probe.shell'],.14,4),(back,.34,.92)]:
+        m=obj.active_material
+        m.cycles.emission_sampling='NONE'
+        g=Shader(m)
+        b=g.tree.nodes['Principled BSDF']
+        if obj!=back:
+            g.set(b.inputs['Roughness'],.145)
+        # Coordinates in LED space, including the kit's parent scale.
+        pos=g.node('TexCoord',object=objects['probe.led']).outputs['Object']
+        d=g.math('MULTIPLY',rig.scale.x/reach,g.distance(pos,(0,0,0)))
+        gain=g.node('Value').outputs[0]
+        k.drive(gain,'default_value',None,rig,'led',f'{power}*x')
+        g.set(b.inputs['Emission Color'],k.col('standby'))
+        g.set(b.inputs['Emission Strength'],g.math('MULTIPLY',gain,g.fade(d)))
+
+
 def mesh(name, loc, mat, vertices, faces, bevel=0, smooth=False):
     data=bpy.data.meshes.new(name)
     data.from_pydata(vertices,[],faces)
@@ -76,6 +188,8 @@ def ball(name,p,r,m):
 def light(p,role,w,size,target=None,angle=None):
     d=bpy.data.lights.new(role,'SPOT' if angle else 'AREA' if target else 'POINT')
     o=k.link(bpy.data.objects.new(role,d))
+    if target and not angle and shot in ('5','6'):
+        o.visible_glossy=False
     d.energy=w
     d.color=k.col(role)[:3]
     o.location=p
@@ -135,7 +249,7 @@ def house():
 
 def stage():
     edge=[(2.85*i/60,2.48+.52*(i/60)**2) for i in range(-60,61)]+[(2.85,5.8),(-2.85,5.8)]
-    for z,h,m in [(.2,.4,wine),(.06,.042,gold),(.39,.04,gold),(.43,.04,material('walnut',rough=.55))]:
+    for z,h,m in [(.2,.4,wine),(.06,.042,gold),(.39,.04,gold),(.43,.04,boards())]:
         solid('Apron',(0,0,z),edge,h,m,.009)
         edge=[(x*1.002,y-.004) for x,y in edge]
     box('Bandstand',(0,4.92,.54),(5.52,1.45,.18),wood,.028)
@@ -145,7 +259,13 @@ def stage():
         v=[(x+w*(i/n-.5),y+depth*(sin(i*pi/10)+.23*sin(i*pi/5)),z)
            for i in range(n+1) for z in [0,h]]
         return mesh('Velvet',(0,0,0),m,v,[(i,i+2,i+3,i+1) for i in range(0,n*2,2)],smooth=True)
-    curtain(0,5.74,13.9,4.5,red,39,.115)
+    velvet=red.copy()
+    g=Shader(velvet)
+    b=g.tree.nodes['Principled BSDF']
+    d=g.distance(g.node('NewGeometry').outputs['Position'],(-.7,5.74,1.7))
+    g.set(b.inputs['Emission Color'],k.col('key'))
+    g.set(b.inputs['Emission Strength'],g.math('MULTIPLY',.85,g.fade(g.math('MULTIPLY',.55,d))))
+    curtain(0,5.74,13.9,4.5,velvet,39,.115)
     for s in [-1,1]:
         curtain(s*4.89,3.64,3.98,4.48,wine,10,.17)
         for j in range(3):
@@ -251,7 +371,7 @@ def chair(x,y,a):
             rod(pos(s*.22,t*.21,0),pos(s*.18,t*.18,.45),.022,wood)
         rod(pos(s*.19,-.21,.43),pos(s*.19,-.26,.96),.022,gold)
     box('Seat',pos(0,0,.455),(.5,.46,.11),red,.05,a)
-    box('Back',pos(0,-.26,.86),(.485,.082,.27),wine,.04,a)
+    return box('Back',pos(0,-.26,.86),(.485,.082,.27),wine,.04,a)
 
 def table(x,y,z=0,vip=False):
     roundel('Base',(x,y,z+.026),.29,.052,wood,.015)
@@ -286,7 +406,7 @@ def audience():
             for j in [-1,1]:
                 chair(s*x+j*.66,.92,j*1.07)
     table(-1.4,1.46,vip=True)
-    chair(-2.29,1.71,-.79)
+    back=chair(-2.29,1.71,-.79)
     chair(-.69,1.32,1.32)
     owner=k.empty('Owner rig',(-.69,1.32,0))
     before=set(bpy.context.scene.objects)
@@ -318,7 +438,9 @@ def audience():
     box('Blank CRT',tv(-.028,.148,.946),(.349,.048,.27),material('ivory',glow=2),.023,a)
     for h in [.89,1]:
         rod(tv(.181,.14,h),tv(.181,.17,h),.023,black)
-    probe=k.probe(loc=(-2.29,1.71,.71),scale=.2/k.PROBE_R,led_role='standby',led=.14)
+    probe=k.probe(loc=(-2.29,1.71,.71),scale=.2/k.PROBE_R,led_role='standby',led=led)
+    probe["sing"]=sing
+    beacon(probe,back)
     probe['arm_l']=probe['arm_r']=.44
     probe.rotation_euler=( -.32,0,2.35)
     light((-2.94,1.69,1.32),'rim',16,.65,probe.location)
@@ -331,13 +453,14 @@ def lighting():
     for s in [-1,1]:
         light((s*4,1,3.1),'key',260,2,(s*4,3.7,2))
         light((s*3,-4,3.9),'key',195,3,(s*3,-3,.5))
-    light((.2,2.83,4.24),'key',3000,.12,(.25,3.33,.45),36)
+    light((.2,2.83,4.24),'key',3600,.12,(.25,3.33,.45),36)
     start=(-4.9,-5.4,4.27)
     end=(0,3.35,.45)
-    light(start,'key',6200,.08,end,15)
+    light(start,'key',6200,.08,end,15).data.spot_blend=.94
+    light((0,3.8,2.55),'key',220,.32,(0,5.74,1.83),78).data.spot_blend=1
     # Emissive volume gives a soft chord-length falloff without noisy scattering.
-    # Keep the composite plate free of foreground haze for a clean matte.
-    if shot not in ('plan','4'):
+    # Haze pass for house views only. Keep the plate and reverse angles clean.
+    if shot not in ('plan','4','5','6'):
         m=bpy.data.materials.new('Haze')
         m.use_nodes=True
         nodes=m.node_tree.nodes
@@ -345,8 +468,20 @@ def lighting():
         nodes.remove(nodes.get('Principled BSDF'))
         vol=nodes.new('ShaderNodeVolumePrincipled')
         vol.inputs['Density'].default_value=0
-        vol.inputs['Emission Strength'].default_value=.042
-        vol.inputs['Emission Color'].default_value=k.col('cream')
+        # Generated Z runs down the cone. Normalize radial distance by
+        # the local radius and taper both ends to zero before the caps.
+        g=Shader(m)
+        xyz=g.node('TexCoord').outputs['Generated']
+        split=g.node('SeparateXYZ')
+        g.set(split.inputs[0],xyz)
+        x,y,z=split.outputs
+        u,v=[g.math('SUBTRACT',a,.5) for a in (x,y)]
+        r2=g.math('ADD',g.math('MULTIPLY',u,u),g.math('MULTIPLY',v,v))
+        width=g.math('ADD',.015,g.math('MULTIPLY',.485,z))
+        profile=g.fade(g.math('DIVIDE',r2,g.math('MULTIPLY',width,width)))
+        length=g.math('MULTIPLY',z,g.math('SUBTRACT',1,z))
+        g.set(vol.inputs['Emission Strength'],g.math('MULTIPLY',.4,g.math('MULTIPLY',profile,length)))
+        vol.inputs['Emission Color'].default_value=k.col('key')
         m.node_tree.links.new(vol.outputs[0],out.inputs['Volume'])
         beam=rod(start,Vector(start)+1.25*(Vector(end)-Vector(start)),.045,m,'Follow spot',1.49)
         beam.visible_shadow=False
@@ -366,15 +501,18 @@ def camera(frame):
         return c
     return k.camera(shot,*{
         'wide':((0,-5.74,1.98),(0,2.5,1.43),14),
-        '4':((.81,1.04,1.71),(0,3.35,1.765),50,2.8),
+        '4':((1.05,.35,1.71),(0,3.35,1.765),65,1.65),
         '5':((.52,2.98,1.84),(-1.5,1.52,.91),40,4),
-        '6':((-1.71,2.46,1.135),(-2.29,1.71,.68),36,5.6)
+        '6':((-1.71,2.46,1.135),(-2.29,1.71,.72),34,5.6)
     }[shot])
 
 def main():
-    global shot,wood,wine,red,gold,navy,black,chrome,cloth,bulb,shade
+    global led,sing,shot,wood,wine,red,gold,navy,black,chrome,cloth,bulb,shade
     opts=dict(arg.split('=',1) for arg in sys.argv[sys.argv.index('--')+1:])
     shot=opts['shot']
+    led,sing=float(opts.get('led',1)),float(opts.get('sing',0))
+    if not (0<=led<=1 and 0<=sing<=1):
+        raise ValueError('led and sing must be between 0 and 1')
     bpy.ops.wm.read_factory_settings(use_empty=True)
     scene=bpy.context.scene
     scene.world=bpy.data.worlds.new('Blue hour')
@@ -396,6 +534,8 @@ def main():
     cy.use_denoising=True
     cy.denoiser='OPENIMAGEDENOISE'
     cy.max_bounces=3
+    cy.volume_biased=True
+    cy.volume_step_rate=.35
     cy.sample_clamp_indirect=3
     if opts.get('device','cpu')=='gpu':
         prefs=bpy.context.preferences.addons['cycles'].preferences
@@ -427,7 +567,7 @@ def main():
         scene.frame_set(f)
         camera(f)
         path=out if out.suffix=='.png' else out/(f'3_{f:03}.png' if shot=='3' else shot+'.png')
-        if path.exists():
+        if first!=last and path.exists():
             print('Existing',path)
             continue
         path.parent.mkdir(parents=True,exist_ok=True)

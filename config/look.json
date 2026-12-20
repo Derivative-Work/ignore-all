@@ -11,7 +11,7 @@
  "materials": {"plastic_roughness": 0.12, "plastic_coat": 0.6, "chrome_roughness": 0.05, "floor_roughness": 0.1},
  "bloom": {"threshold": 2.5, "size": 0.35, "strength": 0.4},
  "film": {
-  "matrix": 0.24, "toe": 0.035, "shoulder": 0.97, "contrast": 0.62,
+  "matrix": 0.19, "toe": 0.035, "shoulder": 0.97, "contrast": 0.62,
   "registration_px": 0.9, "registration_drift_px": 0.5, "registration_period_f": 9,
   "halation_threshold": 0.72, "halation_px": 22, "halation": 0.5, "halation_tint": [1.0, 0.36, 0.14],
   "diffusion_px": 7, "diffusion": 0.16,

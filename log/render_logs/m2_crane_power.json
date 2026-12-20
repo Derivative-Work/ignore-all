@@ -1,0 +1,56 @@
+{
+  "name": "m2_crane",
+  "run": {
+    "window": [
+      "2026-12-20T02:19:06-05:00",
+      "2026-12-20T02:25:42-05:00"
+    ],
+    "seconds": 396.1,
+    "gpu": {
+      "energy_wh": 29.924,
+      "samples": 397,
+      "peak_power_w": 419.07,
+      "mean_power_w": 271.4,
+      "peak_mem_mib": 4762.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 51.905,
+      "samples": 357,
+      "failed_samples": 3,
+      "peak_power_w": 585.0,
+      "mean_power_w": 412.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-20T02:19:09-05:00",
+        "2026-12-20T02:25:39-05:00"
+      ],
+      "seconds": 390.0,
+      "gpu": {
+        "energy_wh": 29.796,
+        "samples": 390,
+        "peak_power_w": 419.07,
+        "mean_power_w": 275.3,
+        "peak_mem_mib": 4762.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 51.423,
+        "samples": 353,
+        "failed_samples": 3,
+        "peak_power_w": 585.0,
+        "mean_power_w": 415.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup --python blender/glass_room.py -- shot=3 res=1920x1080 spp=128 frames=1:69 device=gpu out=assets/gen/blender/m2/shot3"
+    }
+  ]
+}
