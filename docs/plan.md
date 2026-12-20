@@ -35,10 +35,9 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 4. ~~Milestones.~~ Confirmed (human interventions 5).
 5. ~~Licences.~~ The series default, confirmed (human interventions 5).
 6. ~~The planning chat's capture.~~ Published whole: what it says of the human is already public (human interventions 5).
-7. **Shot 18:** ~~a 2023 photo, or a recreation?~~ A photo, an X-ray and a video, all real; the employer isn't named (human
-   interventions 7). Still open, for the card's words (M5): the picture shows a splint where the brief says "cast"; the
-   X-ray seems to show the break in the hand (the bone behind the ring finger) where the brief says "finger"; and the
-   one-handed layout's name, if it is to be named.
+7. ~~Shot 18.~~ A photo, an X-ray and a video, all real; the employer isn't named (human interventions 7). In a cast; the bone
+   behind the ring finger of the left hand; the half-QWERTY layout, through Karabiner-Elements on a Mac (human interventions
+   8; decisions 13).
 8. **The live test:** the planning chat's protocol (message 22: a private test cut that finishes the line, an ordinary task,
    three outcomes, one run each) was offered for the brief and isn't in it. Is it the plan? The test cut would be a working
    injection, so it is never uploaded, and it would stay out of git and the release.

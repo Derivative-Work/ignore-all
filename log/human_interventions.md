@@ -97,3 +97,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   approved to build on; their block-out geometry is not the standard for the film. The employer is not named on the card,
   and nothing in the picture may name it.
 - **Done:** `docs/plan.md`, `config/picks.json`, `CLAUDE.md`; decisions 11 and 12; M3 started.
+
+## 8. 2026-12-20 — Shot 18's facts
+
+- **What:** "1. It's cast 2. Your read of the X-ray is right, it's the bone behind the ring finger in my left hand 3. It's
+  the half-qwerty layout, installed on my Mac via Karabiner Elements https://ke-complex-modifications.pqrs.org/#half-qwerty"
+- **Why:** the agent's questions on the card's words: the photo looked like a splint to it, and the X-ray like a broken hand
+  rather than a finger.
+- **The agent's reading:** "cast" stands. "Broke a finger" (the brief, and the human in the planning chat) becomes a broken
+  bone in the left hand, as the X-ray shows. The layout is named on the card.
+- **Done:** decisions 13; `docs/plan.md`, 7.

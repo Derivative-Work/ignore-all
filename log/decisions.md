@@ -125,3 +125,13 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   box art, and the screen's window has a title.
 - **The card's words against the pictures** (`docs/plan.md`, 7): "cast" or splint, "finger" or hand. The agent isn't a
   radiologist: the human says.
+
+## 13. 2026-12-20 — Shot 18's card, corrected (human interventions 8; final wording at M5)
+
+- **Draft:** "2023: the creator broke a bone in his left hand and kept writing embedded C++ in a cast. The AI tools of the time
+  couldn't do that work, so he typed one-handed, with a half-QWERTY layout on his Mac." The second line, on 2014–2017, as
+  agreed at M1.
+- **Against the brief:** "broke a finger" was wrong by a few centimetres, and the X-ray in the same shot would show it. The
+  brief itself isn't changed: it is the human's document.
+- **The layout's source,** for the description: Karabiner-Elements' public rule list has it as "half-qwerty keyboard
+  emulation (rev 2)", "for one handed typing" (`https://ke-complex-modifications.pqrs.org/#half-qwerty`, read 2026-12-20).
