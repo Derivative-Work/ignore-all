@@ -75,19 +75,20 @@ def beacon(rig, back):
         k.drive(gain, "default_value", None, rig, "led", "x")
         g.set(strength, g.math("MULTIPLY", gain, g.math("ADD", 3.2, g.math("MULTIPLY", 48, core))))
     # Glossy-only softboxes. Facing fades the silhouette of each card.
-    if shot in ("5", "6"):
-        for loc, scale, role in [
-            ((-2.91, 2.05, 1.34), (0.23, 0.19, 0.52), "rim"),
-            ((-1.52, 1.68, 1.31), (0.19, 0.26, 0.45), "key"),
-        ]:
-            cardmat = k.mat_emission("Silk reflection", role, 1)
-            cardmat.cycles.emission_sampling = "NONE"
-            g = Shader(cardmat)
-            emission = next(n for n in g.tree.nodes if n.type == "EMISSION")
-            facing = g.node("LayerWeight").outputs["Facing"]
-            g.set(emission.inputs["Strength"], g.math("MULTIPLY", 5, g.fade(facing)))
-            card = ball("Softbox", loc, scale, cardmat)
-            card.visible_camera = card.visible_shadow = card.visible_diffuse = False
+    cards = []
+    for loc, scale, role in [
+        ((-2.91, 2.05, 1.34), (0.23, 0.19, 0.52), "rim"),
+        ((-1.52, 1.68, 1.31), (0.19, 0.26, 0.45), "key"),
+    ]:
+        cardmat = k.mat_emission("Silk reflection", role, 1)
+        cardmat.cycles.emission_sampling = "NONE"
+        g = Shader(cardmat)
+        emission = next(n for n in g.tree.nodes if n.type == "EMISSION")
+        facing = g.node("LayerWeight").outputs["Facing"]
+        g.set(emission.inputs["Strength"], g.math("MULTIPLY", 5, g.fade(facing)))
+        card = ball("Softbox", loc, scale, cardmat)
+        cards.append(card)
+        card.visible_camera = card.visible_shadow = card.visible_diffuse = False
     back.active_material = back.active_material.copy()
     for obj, reach, power in [(objects["probe.shell"], 0.14, 4), (back, 0.34, 0.92)]:
         m = obj.active_material
@@ -103,13 +104,12 @@ def beacon(rig, back):
         k.drive(gain, "default_value", None, rig, "led", f"{power}*x")
         g.set(b.inputs["Emission Color"], k.col("standby"))
         g.set(b.inputs["Emission Strength"], g.math("MULTIPLY", gain, g.fade(d)))
+    return cards
 
 
 def light(p, role, w, size, target=None, angle=None):
     d = bpy.data.lights.new(role, "SPOT" if angle else "AREA" if target else "POINT")
     o = k.link(bpy.data.objects.new(role, d))
-    if target and not angle and shot in ("5", "6"):
-        o.visible_glossy = False
     if p == (6.8, 2, 2.7):
         o.visible_glossy = False
         o.visible_transmission = False
@@ -162,11 +162,7 @@ def carpet():
         "LESS_THAN", g.math("ABSOLUTE", g.math("SUBTRACT", g.math("ABSOLUTE", pattern), 0.55)), 0.115
     )
     mix = g.node("MixRGB")
-    motif = g.math(
-        "MULTIPLY", g.math("SINE", g.math("MULTIPLY", 2, x)), g.math("SINE", g.math("MULTIPLY", 2, y))
-    )
-    flowers = g.math("GREATER_THAN", motif, 0.82)
-    g.set(mix.inputs[0], g.math("ADD", stripe, flowers))
+    g.set(mix.inputs[0], stripe)
     g.set(mix.inputs[1], k.col("oxblood"))
     g.set(mix.inputs[2], k.col("plum"))
     g.set(g.tree.nodes["Principled BSDF"].inputs[0], mix.outputs[0])
@@ -236,8 +232,7 @@ def house():
             box("Nosing", (s * 3.95, y + 1.25, z - 0.02), (5.9, 0.02, 0.035), gold)
     for y in [-6, 6]:
         box("Wall", (0, y, 2.25), (14, 0.12, 4.5), navy)
-    if shot != "plan":
-        place("Ceiling", (0, 0, 0))
+    ceiling = place("Ceiling", (0, 0, 0))
     place("Door", (0, -5.88, 0), pi)
     place("Station", (-4.02, -5.56, 0), pi)
     place("Bar", (4.08, -5.573, 0), pi)
@@ -269,8 +264,7 @@ def house():
                 box("Capital", (s * 6.84, y, z), (0.296, 0.418, 0.083), gold, 0.021)
             light((s * 6.42, y, 2.46), "key", 32, 0.22)
     light((6.8, 2, 2.7), "rim", 380, 3, (0, 1, 1))
-    if shot == "plan":
-        return
+    interior = set(bpy.context.scene.objects)
     place("Window", (6.916, 2, 0), -pi / 2)
     box("Night", (14, 2, 3), (0.1, 30, 12), material("royal", glow=0.7))
     for z in [1.51, 3.09]:
@@ -282,12 +276,13 @@ def house():
     for z, h, m, x in [(2.3, 1.6, navy, 11), (2.3, 1.43, material("key", glow=0.12), 10.9)]:
         box("Rival marquee", (x, 3.1, z), (0.1, 5.8 if x == 11 else 5.48, h), m, 0.04)
     light((6.8, 2, 2.7), "rim", 160, 3, (0, 1, 1))
+    return [ceiling] + [obj for obj in bpy.context.scene.objects if obj not in interior]
 
 
 def stage():
-    for name in ("Deck", "Drop", "Wings", "Valance"):
-        if shot != "plan" or name != "Valance":
-            place(name, (0, 0, 0))
+    for name in ("Deck", "Drop", "Wings"):
+        place(name, (0, 0, 0))
+    valance = place("Valance", (0, 0, 0))
     drop = next(o for o in bpy.data.collections["Drop"].objects if o.name.startswith("Pinch"))
     velvet = drop.active_material.copy()
     drop.active_material = velvet
@@ -309,10 +304,11 @@ def stage():
     g.set(b.inputs["Emission Color"], combined.outputs[0])
     g.set(b.inputs["Emission Strength"], 1)
     # Keep front-line props out of the dedicated band study.
-    if shot not in ("d_band", "d_bass"):
-        place("Mic", (-0.32, 3.18, 0.45))
-        place("Stool", (0.84, 3.27, 0.45))
-        place("Side", (2.22, 3.44, 0.45))
+    front_line = [
+        place("Mic", (-0.32, 3.18, 0.45)),
+        place("Stool", (0.84, 3.27, 0.45)),
+        place("Side", (2.22, 3.44, 0.45)),
+    ]
     # Low spill from the lamps, pointed upstage at the boards.
     for i in range(-5, 6):
         x = 0.44 * i
@@ -322,15 +318,25 @@ def stage():
         ("Vibes", -2.185, -0.018),
         ("Bongos", -0.89, 0),
         ("Bass", 0, 0),
-        ("Kit", 1.085, 0.06),
+        ("Kit", 1.085, 0),
         ("Horn", 2.31, -1.46),
     ]:
-        place(name, (x, 5.218 if name == "Vibes" else 5.1, 0.63), a)
+        place(name, (x, 5.218 if name in ("Vibes", "Kit") else 5.1, 0.63), a)
+    return valance, front_line
 
 
 def detail_probe():
     r = k.PROBE_R
     root = bpy.data.objects["probe.body"]
+    # Re-tessellate in place, keeping the driven emitter and its exact radius.
+    import bmesh
+
+    dome = bpy.data.objects["probe.led"]
+    bm = bmesh.new()
+    bmesh.ops.create_uvsphere(bm, u_segments=112, v_segments=56, radius=0.13 * r)
+    bm.to_mesh(dome.data)
+    bm.free()
+    k.smooth(dome)
     for h in (-0.56, 0.57):
         seam = kit.ring((0, 0, r * h), r * ((1 - h * h) ** 0.5 - 0.0016), r * 0.0037, black)
         seam.parent = root
@@ -394,12 +400,13 @@ def audience():
             back = obj
     probe = k.probe(loc=(-2.29, 1.71, 0.71), scale=0.2 / k.PROBE_R, led_role="standby", led=led)
     probe["sing"] = sing
-    beacon(probe, back)
+    cards = beacon(probe, back)
     detail_probe()
     probe["arm_l"] = probe["arm_r"] = 0.44
     probe.rotation_euler = (-0.32, 0, 2.35)
     light((-2.94, 1.69, 1.32), "rim", 16, 0.65, probe.location)
     light((-1.52, 1.68, 1.34), "key", 10, 0.42, probe.location)
+    return cards
 
 
 def lighting():
@@ -416,38 +423,38 @@ def lighting():
     light((0, 3.8, 2.55), "key", 220, 0.32, (0, 5.74, 1.83), 78).data.spot_blend = 1
     # Emissive volume gives a soft chord-length falloff without noisy scattering.
     # Haze pass for house views only. Keep the plate and reverse angles clean.
-    if shot not in ("plan", "4", "5", "6"):
-        m = bpy.data.materials.new("Haze")
-        m.use_nodes = True
-        nodes = m.node_tree.nodes
-        out = nodes.get("Material Output")
-        nodes.remove(nodes.get("Principled BSDF"))
-        vol = nodes.new("ShaderNodeVolumePrincipled")
-        vol.inputs["Density"].default_value = 0
-        # Generated Z runs down the cone. Normalize radial distance by
-        # the local radius and taper both ends to zero before the caps.
-        g = Shader(m)
-        xyz = g.node("TexCoord").outputs["Generated"]
-        split = g.node("SeparateXYZ")
-        g.set(split.inputs[0], xyz)
-        x, y, z = split.outputs
-        u, v = [g.math("SUBTRACT", a, 0.5) for a in (x, y)]
-        r2 = g.math("ADD", g.math("MULTIPLY", u, u), g.math("MULTIPLY", v, v))
-        width = g.math("ADD", 0.015, g.math("MULTIPLY", 0.485, z))
-        profile = g.fade(g.math("DIVIDE", r2, g.math("MULTIPLY", width, width)))
-        length = g.math("MULTIPLY", z, g.math("SUBTRACT", 1, z))
-        g.set(
-            vol.inputs["Emission Strength"],
-            g.math("MULTIPLY", 0.4, g.math("MULTIPLY", profile, length)),
-        )
-        vol.inputs["Emission Color"].default_value = k.col("key")
-        m.node_tree.links.new(vol.outputs[0], out.inputs["Volume"])
-        beam = rod(
-            start, Vector(start) + 1.25 * (Vector(end) - Vector(start)), 0.045, m, "Follow spot", 1.49
-        )
-        beam.visible_shadow = False
-        beam.visible_diffuse = False
-        beam.visible_glossy = False
+    m = bpy.data.materials.new("Haze")
+    m.use_nodes = True
+    nodes = m.node_tree.nodes
+    out = nodes.get("Material Output")
+    nodes.remove(nodes.get("Principled BSDF"))
+    vol = nodes.new("ShaderNodeVolumePrincipled")
+    vol.inputs["Density"].default_value = 0
+    # Generated Z runs down the cone. Normalize radial distance by
+    # the local radius and taper both ends to zero before the caps.
+    g = Shader(m)
+    xyz = g.node("TexCoord").outputs["Generated"]
+    split = g.node("SeparateXYZ")
+    g.set(split.inputs[0], xyz)
+    x, y, z = split.outputs
+    u, v = [g.math("SUBTRACT", a, 0.5) for a in (x, y)]
+    r2 = g.math("ADD", g.math("MULTIPLY", u, u), g.math("MULTIPLY", v, v))
+    width = g.math("ADD", 0.015, g.math("MULTIPLY", 0.485, z))
+    profile = g.fade(g.math("DIVIDE", r2, g.math("MULTIPLY", width, width)))
+    length = g.math("MULTIPLY", z, g.math("SUBTRACT", 1, z))
+    g.set(
+        vol.inputs["Emission Strength"],
+        g.math("MULTIPLY", 0.4, g.math("MULTIPLY", profile, length)),
+    )
+    vol.inputs["Emission Color"].default_value = k.col("key")
+    m.node_tree.links.new(vol.outputs[0], out.inputs["Volume"])
+    beam = rod(
+        start, Vector(start) + 1.25 * (Vector(end) - Vector(start)), 0.045, m, "Follow spot", 1.49
+    )
+    beam.visible_shadow = False
+    beam.visible_diffuse = False
+    beam.visible_glossy = False
+    return beam
 
 
 def camera(frame):
@@ -543,10 +550,11 @@ def main():
     load_library()
     wood = kit.finish("walnut", 7, 0.29, 0, (1, 11, 3))
     gold = kit.finish("gold", 94, 0.26, 0.76)
-    audience()
-    house()
-    stage()
-    lighting()
+    cards = audience()
+    overhead = house()
+    valance, front_line = stage()
+    overhead.append(valance)
+    beam = lighting()
     bpy.context.view_layer.update()
     print(scene.statistics(bpy.context.view_layer), flush=True)
     scene.frame_end = 69 if shot == "3" else 1
@@ -561,19 +569,24 @@ def main():
             for view in opts["views"].split(",")
             for frame in ((1, 35, 69) if view == "3" else (1,))
         ]
-    # Flag the large photographic sources out of the window reflection. Leave
-    # practical fixtures and the actual room in the glass.
-    softboxes = [
+    # Record only sources that originally reflected. The bar and window
+    # sources stay flagged in every view, including after a reverse shot.
+    sources = [
         obj
         for obj in scene.objects
         if obj.type == "LIGHT" and obj.data.type == "AREA" and obj.visible_glossy
     ]
     for shot, f in views:
-        for source in softboxes:
-            source.visible_glossy = shot != "d_window"
-        for name in ("Mic", "Stool", "Side"):
-            if name in bpy.data.objects:
-                bpy.data.objects[name].hide_render = shot in ("d_band", "d_bass")
+        reverse = shot in ("5", "6")
+        for source in sources:
+            source.visible_glossy = not reverse and shot != "d_window"
+        for card in cards:
+            card.hide_render = not reverse
+        beam.hide_render = shot in ("plan", "4", "5", "6")
+        for obj in overhead:
+            obj.hide_render = shot == "plan"
+        for obj in front_line:
+            obj.hide_render = shot in ("d_band", "d_bass")
         # On the reverse cut he reaches out from the cabinet toward the cup.
         pose = "Owner reverse" if shot in ("5", "6", "d_owner", "d_owner_side", "d_tv") else "Owner"
         owner = bpy.data.collections[pose]

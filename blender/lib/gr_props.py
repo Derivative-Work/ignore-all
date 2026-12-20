@@ -31,6 +31,7 @@ from gr_kit import (
     surface,
     tuft,
     velvet,
+    walnut_veneer,
     wood,
 )
 
@@ -335,6 +336,32 @@ def lamp():
     rod((0, 0, 0.699), (0, 0, 0.754), 0.003, dark, "Flex through tabletop")
 
 
+def pour(name, base, interior, level, liquid):
+    """Follow the inner wall into the glass by 0.2 mm. Curve up the last millimetre."""
+    bottom = interior[0][1] - 0.0002
+    profile = [(0, bottom), (interior[0][0] - 0.0004, bottom)]
+    for (r, z), (next_r, next_z) in zip(interior, interior[1:]):
+        profile.append((r + 0.0002, z))
+        if level <= next_z:
+            slope = (next_r - r) / (next_z - z)
+            radius = r + (level - z) * slope + 0.0002
+            break
+    else:
+        raise ValueError("Liquid above the rim")
+    profile.extend(
+        [
+            (radius - 0.0005 * slope, level - 0.0005),
+            (radius, level),
+            (radius - 0.00028, level - 0.00035),
+            (radius - 0.00068, level - 0.00061),
+            (radius - 0.00135, level - 0.00072),
+            (radius - 0.0022, level - 0.00075),
+            (0, level - 0.00075),
+        ]
+    )
+    return lathe(name, base, profile, liquid, 112)
+
+
 def coupe(x, y, z=0.747, level=0.119):
     lathe(
         "Champagne coupe",
@@ -361,25 +388,18 @@ def coupe(x, y, z=0.747, level=0.119):
             (0, 0.094),
         ],
         glass,
+        112,
     )
     # Fine burnished rim just below the rolled lip.
     ring((x, y, z + 0.1325), 0.05572, 0.00047, brass)
     if not level:
         return
-    radius = 0.0427 + (level - 0.11) * 0.74
-    lathe(
+    pour(
         "Aperitif",
         (x, y, z),
-        [
-            (0, 0.0943),
-            (0.0277, 0.0992),
-            (0.0427, 0.1103),
-            (radius, level),
-            (radius - 0.002, level - 0.0012),
-            (0, level - 0.0011),
-        ],
-        crystal(1.334, (1, 0.872, 0.611)),
-        72,
+        [(0.0006, 0.094), (0.028, 0.099), (0.043, 0.11), (0.052, 0.122), (0.054, 0.1345)],
+        level,
+        crystal(1.334, (1, 0.965, 0.853), 0.012),
     )
     ball("Black olive", (x, y, z + 0.108), (0.012, 0.009, 0.01), dark)
     rod((x - 0.012, y, z + 0.1), (x + 0.069, y, z + 0.152), 0.001, wood)
@@ -392,40 +412,40 @@ def tumbler(x, y, z=0.747, level=0.055):
         [
             (0, 0),
             (0.036, 0),
+            (0.0389, 0.003),
             (0.039, 0.005),
+            (0.0390465, 0.006),
             (0.043, 0.091),
             (0.0426, 0.092),
             (0.0416, 0.09235),
             (0.0404, 0.0919),
             (0.04, 0.091),
+            (0.03606, 0.0152),
             (0.036, 0.014),
+            (0.035, 0.014),
             (0, 0.014),
         ],
         glass,
-        80,
+        112,
     )
     ring((x, y, z + 0.0896), 0.04291, 0.00047, brass)
     if not level:
         return
-    radius = 0.03565 + 0.051 * (level - 0.014)
-    lathe(
+    pour(
         "Whisky",
         (x, y, z),
-        [
-            (0, 0.0143),
-            (0.0357, 0.0143),
-            (radius, level),
-            (radius - 0.003, level - 0.001),
-            (0, level - 0.001),
-        ],
-        crystal(1.347, (1, 0.575, 0.232)),
-        72,
+        [(0.036, 0.014), (0.04, 0.091)],
+        level,
+        crystal(1.347, (1, 0.608, 0.212), 0.012),
     )
-    ice = crystal(1.31, (1, 0.99, 0.978), 0.078)
-    for i in range(3):
-        box(
-            "Ice", (x + 0.01 * cos(i * 3), y, z + 0.028 + i * 0.022), (0.023,) * 3, ice, 0.005, i
-        ).rotation_euler.y = 0.28
+    ice = crystal(1.31, rough=0.009)
+    for dx, dy, h, a in (
+        (-0.011, -0.012, -0.017, 0.24),
+        (0.012, 0.009, -0.011, -0.33),
+        (-0.01, 0.013, 0.004, 0.18),
+    ):
+        cube = box("Ice", (x + dx, y + dy, z + level + h), (0.022, 0.021, 0.022), ice, 0.0036, a)
+        cube.rotation_euler.y = a * 0.71
 
 
 def setting():
@@ -530,10 +550,16 @@ def bud_vase(x, y):
             (0.009, 0.144),
             (0.009, 0.103),
             (0.023, 0.067),
+            (0.02791, 0.014),
             (0.028, 0.013),
+            (0.027, 0.013),
             (0, 0.013),
         ],
         glass,
+        112,
+    )
+    pour(
+        "Rose water", (x, y, 0.747), [(0.028, 0.013), (0.023, 0.067)], 0.053, crystal(1.333, rough=0.01)
     )
     ring((x, y, 0.896), 0.014, 0.0015, brass)
     cord("Rose stem", [(x, y, 0.761), (x, y, 0.901), (x - 0.021, y, 0.963)], 0.0024, wood)
@@ -569,19 +595,78 @@ def bud_vase(x, y):
 
 
 def napkin(x, y, z=0.747, size=1):
-    def fold(u, v):
-        a = tau * (1.16 * u + 0.23 * v)
-        return (
-            x + size * ((u - 0.5) * 0.188 + 0.024 * sin(5 * v)),
-            y + size * ((v - 0.5) * 0.139 + 0.016 * cos(a)),
-            z
-            + 0.002
-            + 0.016 * (1 + sin(3 * a + v)) * (0.2 + 0.8 * sin(pi * v))
-            + 0.009 * (1 + cos(17 * v)),
-        )
+    """A discarded dinner square, doubled loosely across one diagonal."""
 
-    surface("Crumpled napkin", cloth, 64, 54, fold, thickness=0.002)
-    cord("French hem", [fold(i / 64, 0) for i in range(65)], 0.002, cloth)
+    def fold(u, v):
+        # A turned edge connects two layers. The top one slides off to one side.
+        bend = min(1, max(0, (u - 0.482) / 0.036))
+        along = min(u, 1 - u) * 2
+        width = 0.184 - 0.054 * bend
+        t = v + 0.08 * sin(3 * along + v)
+        dx = (
+            -0.088
+            + width * along
+            + 0.054 * bend
+            + 0.017 * t
+            - 0.028 * t * t
+            + 0.009 * sin(6 * t + 3 * along)
+        )
+        dy = 0.143 * (t - 0.54) + 0.014 * sin(5 * along + v) + bend * (0.039 - 0.056 * v)
+        ridge = 0.027 * exp(-(((along - 0.57 - 0.14 * sin(4 * v)) / 0.146) ** 2)) * sin(2.35 * v + 0.41)
+        ridge += (
+            0.014
+            * exp(-(((along - 0.24 + 0.08 * cos(6 * v)) / 0.073) ** 2))
+            * (0.57 + 0.43 * cos(7 * v))
+        )
+        ridge += 0.013 * exp(-(((v - 0.29 + 0.18 * sin(along * 4)) / 0.085) ** 2)) * along
+        ridge += 0.009 * exp(-(((v - 0.82) / 0.124) ** 2)) * (0.5 + 0.5 * sin(12 * along))
+        height = 0.001 + 0.002 * (1 + sin(11 * along + 7 * v)) + ridge
+        height += bend * (
+            0.006
+            + 0.011 * along
+            + 0.008 * sin(9 * v + along) ** 2 * along
+            + 0.01 * ((1 - v) ** 4 + v**5)
+        )
+        height *= 0.44 + 0.56 * sin(2.38 * along + 0.15)
+        return (x + size * dx, y + size * dy, z + size * height)
+
+    linen = surface("Discarded linen", cloth, 88, 48, fold, thickness=0.00075)
+    linen.modifiers.new("Laundered edges", "SUBSURF").render_levels = 1
+    for side in (0, 1):
+        cord("Narrow hem", [fold(i / 88, side) for i in range(89)], 0.00068 * size, cloth)
+        cord("Narrow hem", [fold(side, i / 48) for i in range(49)], 0.00068 * size, cloth)
+
+
+def folded_linen(x, y, z, width, depth, count, angle=0):
+    """Double returns give each pressed towel two soft noses and three leaves."""
+    for layer in range(count):
+        offset = 0.006 * sin(2.41 * layer)
+        yaw = angle + 0.049 * sin(layer * 3.72)
+
+        def press(u, v):
+            # Stroke across the three leaves, alternating the fold direction.
+            t = u * 3
+            leaf = min(2, int(t))
+            s = t - leaf
+            along = s if leaf != 1 else 1 - s
+            lift = leaf
+            if leaf > 0:
+                lift -= 0.5 * max(0, 1 - s * 14) ** 2
+            if leaf < 2:
+                lift += 0.5 * max(0, 1 - (1 - s) * 14) ** 2
+            dx = width * (along - 0.5) + offset + 0.005 * sin(v * 4 + layer)
+            dy = depth * (v - 0.5) * (1 - 0.022 * t) + 0.003 * sin(5 * u + layer) + offset
+            wave = 0.002 * sin(11 * v + 2 * along) + 0.0015 * cos(14 * along + 5 * v)
+            edge = (2 * v - 1) ** 8
+            heaped = 3 * layer + lift
+            h = 0.0013 + heaped * (0.00205 + 0.00094 * edge)
+            h += min(1, heaped / 5) * wave + 0.0005 * edge * sin(7 * s + layer)
+            return x + dx * cos(yaw) - dy * sin(yaw), y + dx * sin(yaw) + dy * cos(yaw), z + h
+
+        towel = surface("Pressed linen", cloth, 84, 18, press, thickness=0.00182)
+        towel.modifiers.new("Turned cloth", "SUBSURF").render_levels = 1
+        for edge in (0, 1):
+            cord("Selvedge", [press(i / 84, edge) for i in range(85)], 0.00087, cloth)
 
 
 def table(vip=False, setting_name="Drinks"):
@@ -597,7 +682,7 @@ def table(vip=False, setting_name="Drinks"):
         if setting_name == "Coffee":
             coffee()
             bud_vase(-0.174, 0.141)
-            box("Folded linen", (0.206, -0.139, 0.754), (0.167, 0.102, 0.014), cloth, 0.006, -0.35)
+            folded_linen(0.206, -0.139, 0.747, 0.167, 0.102, 1, -0.35)
         elif setting_name == "Cleared":
             napkin(0.143, -0.235)
             ring((-0.22, 0.055, 0.7474), 0.036, 0.00063, material("brass", rough=0.73))
@@ -617,23 +702,22 @@ def table(vip=False, setting_name="Drinks"):
 
 
 def television():
-    box("Cabinet", (0, 0, 0.942), (0.49, 0.255, 0.39), wood, 0.046)
-    for y in (-0.098, 0.099):
-        cord(
-            "Inlay",
-            [
-                (
-                    0.245 * signed(cos(i * tau / 128), 0.22),
-                    y,
-                    0.942 + 0.195 * signed(sin(i * tau / 128), 0.22),
-                )
-                for i in range(128)
-            ],
-            0.002,
-            brass,
-            True,
-        )
-    box("Face", (0, 0.124, 0.942), (0.454, 0.024, 0.341), brass, 0.012)
+    bezel = finish("brass", 45, 0.315, 0.85, (1, 7, 26))
+    bezel.node_tree.nodes["Bump"].inputs["Distance"].default_value = 0.00013
+    cabinet = box("Cabinet", (0, 0, 0.942), (0.49, 0.255, 0.39), walnut_veneer(), 0.046)
+    cabinet.modifiers["bevel"].segments = 22
+    cabinet.data.shade_smooth()
+    for y in (-0.089, 0.089):
+        # Match the straight runs and quadrant radii of the millwork.
+        path = []
+        for i, (cx, cz) in enumerate(((1, 1), (-1, 1), (-1, -1), (1, -1))):
+            for j in range(41):
+                a = (i + j / 40) * pi / 2
+                path.append((cx * 0.199 + 0.0455 * cos(a), y, 0.942 + cz * 0.149 + 0.0455 * sin(a)))
+        cord("Inlay", path, 0.0019, brass, True)
+    fascia = box("Face", (0, 0.124, 0.942), (0.454, 0.024, 0.341), bezel, 0.012)
+    fascia.modifiers["bevel"].segments = 14
+    fascia.data.shade_smooth()
     box("Speaker", (0.181, 0.137, 0.942), (0.066, 0.007, 0.288), cloth, 0.003)
     for i in range(16):
         box("Flute", (0.151 + i * 0.004, 0.142, 0.942), (0.002, 0.004, 0.283), wood, 0.0009)
@@ -653,30 +737,42 @@ def television():
             0.946 + 0.139 * v * signed(sin(tau * u), 0.36),
         )
 
-    surface("Phosphor", material("ivory", glow=2), 128, 36, tube, True)
-    for v, r, m in [(1, 0.011, brass), (0.958, 0.004, dark)]:
-        cord("Gasket", [tube(i / 128, v) for i in range(128)], r, m, True)
+    surface("Phosphor", material("ivory", glow=2), 320, 36, tube, True)
+    for v, r, m in [(1, 0.011, bezel), (0.958, 0.004, dark)]:
+        cord("Gasket", [tube(i / 320, v) for i in range(320)], r, m, True).data.bevel_resolution = 6
     for i in range(20):
         box("Vent", (0, -0.132, 0.805 + i * 0.014), (0.39, 0.012, 0.009), wood, 0.003)
-    cord(
-        "Mains",
-        [
-            (-0.135, -0.135, 0.82),
-            (-0.173, -0.19, 0.751),
-            (-0.12, -0.425, 0.75),
-            (-0.1, -0.48, 0.68),
-            (-0.12, -0.572, 0.404),
-            (-0.14, -0.583, 0.018),
-            (-0.16, -0.575, 0.004),
-            (-0.31, -0.511, 0.004),
-            (-0.58, -0.263, 0.004),
-            (-0.78, -0.047, 0.004),
-            (-0.81, 0.38, 0.004),
-            (-0.83, 0.817, 0.004),
-        ],
-        0.004,
-        dark,
-    )
+    # A slack lead over the rounded edge, then a long sweep along the floor.
+    from mathutils.geometry import interpolate_bezier
+
+    path = [
+        (-0.135, -0.135, 0.82),
+        (-0.117, -0.148, 0.789),
+        (-0.112, -0.173, 0.7515),
+        (-0.108, -0.216, 0.7515),
+        (-0.101, -0.29, 0.7515),
+        (-0.134, -0.347, 0.7515),
+        (-0.123, -0.41, 0.7515),
+        (-0.109, -0.436, 0.751),
+        (-0.103, -0.467, 0.733),
+        (-0.104, -0.482, 0.686),
+        (-0.114, -0.526, 0.553),
+        (-0.194, -0.56, 0.219),
+        (-0.163, -0.608, 0.075),
+        (-0.154, -0.623, 0.034),
+        (-0.178, -0.644, 0.004),
+        (-0.229, -0.632, 0.004),
+        (-0.421, -0.588, 0.004),
+        (-0.513, -0.339, 0.004),
+        (-0.694, -0.213, 0.004),
+        (-0.96, -0.028, 0.004),
+        (-0.761, 0.393, 0.004),
+        (-0.853, 0.827, 0.004),
+    ]
+    lead = []
+    for i in range(0, len(path) - 1, 3):
+        lead.extend(interpolate_bezier(*(Vector(p) for p in path[i : i + 4]), 32)[:-1])
+    cord("Mains", lead, 0.004, dark)
 
 
 def microphone():
@@ -718,7 +814,7 @@ def microphone():
         for i in range(25):
             a = pi * (i if s < 0 else 24 - i) / 48
             yoke.append((s * (0.055 + 0.028 * cos(a)), 0, 1.378 - 0.028 * sin(a)))
-    cord("Cast yoke", yoke + [(0.083, 0, 1.493)], 0.009, chrome)
+    cord("Cast yoke", yoke + [(0.083, 0, 1.493)], 0.009, chrome).data.bevel_resolution = 7
     for s in (-1, 1):
         rod((s * 0.06, 0, 1.49), (s * 0.095, 0, 1.49), 0.013, chrome)
         rod((s * 0.093, 0, 1.49), (s * 0.1, 0, 1.49), 0.019, chrome)
@@ -746,14 +842,15 @@ def microphone():
             "Cast rib",
             [
                 (0.065 * f * signed(cos(a), 0.65), 0.055 * f * signed(sin(a), 0.65), z)
-                for a in [tau * j / 80 for j in range(80)]
+                for a in [tau * j / 288 for j in range(288)]
             ],
             0.004,
             chrome,
             True,
-        )
+        ).data.bevel_resolution = 6
     for s in (-1, 1):
-        ball("Crown", (0, 0, 1.49 + s * 0.077), (0.061, 0.051, 0.028), chrome)
+        crown = ball("Crown", (0, 0, 1.49 + s * 0.077), (0.061, 0.051, 0.028), chrome)
+        crown.modifiers.new("Crown polish", "SUBSURF").render_levels = 2
         box("Spine", (0, s * 0.055, 1.49), (0.012, 0.008, 0.155), chrome, 0.004)
     box("Switch", (0, 0.062, 1.46), (0.019, 0.009, 0.03), dark, 0.004)
     box("Slide", (0, 0.068, 1.466), (0.013, 0.006, 0.011), chrome, 0.002)
@@ -834,7 +931,27 @@ def side_table():
     ring((0, 0, 0.739), 0.319, 0.002, brass)
 
 
-from gr_people import player, reach, joint
+from gr_people import player, reach, joint, roll_palm
+
+
+def stick_grip(rig, s, palm, tip):
+    """The brush or mallet passes through the crook of the index finger."""
+    import figlib
+
+    shaft = palm - tip
+    if shaft.x * s < 0:
+        shaft = -shaft
+    roll_palm(rig, s, shaft)
+    prefix = "LeftHand" if s > 0 else "RightHand"
+    # Curl around the shank in the plane perpendicular to the handle.
+    across = shaft.normalized()
+    down = Vector((0, -1, 0)).cross(across).normalized() * -s
+    for finger in ("Index", "Middle", "Ring", "Pinky"):
+        for n, bend in enumerate((0.83, 1.94, 2.94), 1):
+            figlib.aim(rig, prefix + finger + str(n), Vector((0, -cos(bend), 0)) + down * sin(bend))
+    for n in range(1, 4):
+        figlib.aim(rig, prefix + "Thumb" + str(n), down * 0.68 + Vector((0, -1, 0)))
+    return palm + down * 0.02
 
 
 def vibes():
@@ -873,13 +990,50 @@ def vibes():
             x = s * 0.522
             rod((x, y, 0.07), (x, y, 0.82), 0.016, shadow)
             rod((x - 0.015, y, 0.046), (x + 0.015, y, 0.046), 0.046, shadow, "Caster")
-        palm = reach(rig, s, (s * 0.368, -0.332, 1.18 + s * 0.049), 40)
-        tip = Vector((s * 0.568, -0.423, 1.061 + s * 0.039))
+        palm = reach(rig, s, (s * 0.368, -0.332, 1.18 + s * 0.049), 0)
+        tip = Vector((s * 0.534, -0.423, 1.061 + s * 0.039))
+        palm = stick_grip(rig, s, palm, tip)
         rod(palm - (tip - palm) * 0.22, tip, 0.006, shadow)
         ball("Yarn", tip, (0.026,) * 3, shadow)
     rod((-0.522, -0.36, 0.19), (0.522, -0.36, 0.19), 0.014, shadow)
     rod((0, -0.37, 0.06), (0, -0.37, 0.83), 0.008, shadow)
     box("Pedal", (0, -0.3, 0.052), (0.19, 0.19, 0.018), shadow, 0.007)
+
+
+def bongo(builder, side):
+    """Open bell, rolled hide and four tuning hooks on each stave shell."""
+    x, y, z = side * 0.116, -0.485, 1.021
+    r = 0.098 + side * 0.011
+    builder.cyl((x, y, z - 0.085), r * 0.69, 0.158, "shell", r2=r, caps=False, segs=64)
+    builder.cyl((x, y, z - 0.005), r + 0.002, 0.01, "head", segs=64)
+    for depth, radius in ((0.018, r + 0.006), (0.162, r * 0.74)):
+        builder.cyl((x, y, z - depth), radius, 0.014, "chrome", caps=False, segs=64)
+    for i in range(4):
+        a = pi * i / 2 + 0.26
+
+        def hook(d, h):
+            return x + d * cos(a), y + d * sin(a), z - h
+
+        builder.rod(hook(r + 0.006, 0.018), hook(r * 0.76, 0.168), 0.004, "chrome")
+        builder.cyl(hook(r * 0.77, 0.155), 0.008, 0.025, "chrome", segs=8)
+
+
+def club_drum(builder, centre, radius, depth, axis):
+    """Keep circular hoops round against the backlight, even in a close view."""
+    from mathutils import Matrix
+
+    c, ax = Vector(centre), Vector(axis)
+    builder.cyl(c, radius, depth, "shell", axis=ax, caps=False, segs=112)
+    for sign in (-1, 1):
+        lip = c + ax * (sign * depth / 2)
+        builder.cyl(lip, radius, 0.004, "head", axis=ax, segs=112)
+        builder.cyl(
+            lip - ax * (sign * 0.006), radius + 0.007, 0.022, "chrome", axis=ax, caps=False, segs=112
+        )
+    for i in range(10):
+        radial = Matrix.Rotation(tau * i / 10, 3, ax) @ ax.orthogonal().normalized()
+        p = c + radial * (radius + 0.012)
+        builder.rod(p - ax * depth * 0.46, p + ax * depth * 0.46, 0.005, "chrome")
 
 
 def percussion(kit=False):
@@ -900,50 +1054,83 @@ def percussion(kit=False):
         turn = 1.519
         origin = Vector((-0.479, -0.386, 0))
         head = joint(rig, "Head")
-        ball(
+        bun = ball(
             "Pinned bun",
-            origin + Matrix.Rotation(turn, 3, "Z") @ (head + Vector((0, 0.09, 0.094))),
-            (0.058, 0.054, 0.058),
+            origin + Matrix.Rotation(turn, 3, "Z") @ (head + Vector((0, 0.072, 0.059))),
+            (0.057, 0.058, 0.067),
             shadow,
         )
+        bun.rotation_euler.y = 0.58
+        bun.modifiers.new("Chignon", "SUBSURF").render_levels = 2
         gown = lathe(
             "Bias skirt",
             origin,
-            [(0.21, 0.047), (0.208, 0.127), (0.178, 0.475), (0.18, 0.822), (0.147, 0.96)],
+            [(0.21, 0.047), (0.208, 0.127), (0.205, 0.475), (0.204, 0.822), (0.147, 0.96)],
             shadow,
         )
-        gown.scale.x = 0.816
+        gown.scale.x = 0.875
     builder = stage.Props(
         dict.fromkeys(("black", "shell", "head", "chrome", "hw", "rubber", "bronze"), shadow)
     )
     if kit:
         builder.tripod(0, 0, 0, 0.48, 0.175)
         builder.cyl((0, 0, 0.496), 0.155, 0.064, "black")
-        for x in (-0.09, 0.35):
-            builder.rod((x, -0.695, 0.173), (x, -0.577, 0.01), 0.009, "hw")
-        stage.drum(builder, (0.13, -0.738, 0.24), 0.238, 0.315, (0, 1, 0))
-        stage.drum(builder, (-0.359, -0.426, 0.706), 0.163, 0.126, (0, 0, 1))
-        builder.tripod(-0.359, -0.426, 0, 0.644, 0.18)
-        for x, z, r in ((0.393, 0.901, 0.132), (-0.474, 1.232, 0.158)):
-            builder.tripod(x, -0.55, 0, z + 0.045, 0.17)
-            stage.cymbal(builder, (x, -0.55, z), r, tilt=0.12)
+        kick_x = -0.254
+        for x in (kick_x - 0.202, kick_x + 0.202):
+            builder.rod((x, -0.76, 0.151), (x, -0.601, 0.01), 0.009, "hw")
+        club_drum(builder, (kick_x, -0.787, 0.246), 0.238, 0.308, (0, 1, 0))
+        box("Treadle", (kick_x, -0.481, 0.011), (0.079, 0.26, 0.014), shadow, 0.004)
+        for dx in (-0.047, 0.047):
+            rod((kick_x + dx, -0.607, 0.006), (kick_x + dx, -0.607, 0.133), 0.007, shadow)
+        rod((kick_x - 0.055, -0.607, 0.133), (kick_x + 0.055, -0.607, 0.133), 0.009, shadow)
+        rod((kick_x, -0.607, 0.133), (kick_x, -0.598, 0.267), 0.005, shadow)
+        ball("Felt beater", (kick_x, -0.605, 0.267), (0.025, 0.026, 0.025), shadow)
+        club_drum(builder, (0, -0.433, 0.712), 0.157, 0.133, (0, 0, 1))
+        builder.tripod(0, -0.433, 0, 0.644, 0.158)
+        for x, z, r in ((0.463, 0.901, 0.132), (-0.451, 1.232, 0.158)):
+            builder.tripod(x, -0.455, 0, z + 0.045, 0.156)
+            stage.cymbal(builder, (x, -0.455, z), r, tilt=0.12)
             if x > 0:
-                stage.cymbal(builder, (x, -0.55, z - 0.027), r, tilt=0.12)
+                stage.cymbal(builder, (x, -0.455, z - 0.027), r, tilt=0.12)
     else:
-        builder.tripod(0, -0.485, 0, 0.894, 0.2)
-        builder.rod((-0.14, -0.485, 0.894), (0.14, -0.485, 0.894), 0.02, "hw")
+        builder.tripod(0, -0.485, 0, 0.914, 0.2)
+        builder.rod((-0.064, -0.485, 0.912), (0.064, -0.485, 0.912), 0.02, "hw")
     for s in (-1, 1):
         if kit:
-            palm = reach(rig, s, (s * 0.253, -0.394, 1.007), 42)
-            tip = Vector((s * 0.419, -0.505, 1.13 if s > 0 else 0.81))
+            palm = reach(rig, s, (s * 0.302, -0.394, 1.007), 0)
+            tip = Vector((0.406, -0.514, 1.13) if s > 0 else (-0.079, -0.45, 0.821))
+            palm = stick_grip(rig, s, palm, tip)
             neck = palm + 0.58 * (tip - palm)
             rod(palm - 0.2 * (tip - palm), neck, 0.009, shadow)
+            fan = (tip - neck).cross(Vector((0, 1, 0))).normalized()
             for j in range(-13, 14):
-                rod(neck, tip + Vector((j * 0.0037, 0, -s * j * 0.0021)), 0.0011, shadow)
+                rod(neck, tip + 0.00345 * j * fan, 0.0011, shadow)
         else:
-            stage.drum(builder, (s * 0.143, -0.485, 0.919), 0.1 + s * 0.013, 0.2, (0, 0, 1))
-            goal = Vector((s * 0.082, -0.45, 1.26 if s > 0 else 1.064))
-            reach(rig, s, Matrix.Rotation(-turn, 3, "Z") @ (goal - origin), 13, (0.065, -1, -0.4))
+            bongo(builder, s)
+            goal = Vector((0.047, -0.45, 1.167) if s > 0 else (-0.149, -0.504, 1.0418))
+            reach(
+                rig,
+                s,
+                Matrix.Rotation(-turn, 3, "Z") @ (goal - origin),
+                0,
+                (-0.32 if s > 0 else 0.29, -1, -0.108),
+            )
+            roll_palm(rig, s, (s, 0, 0))
+            prefix = "LeftHand" if s > 0 else "RightHand"
+            # A loose wrist, the pads of the lower hand striking together.
+            for i, finger in enumerate(("Index", "Middle", "Ring", "Pinky")):
+                for segment, dip in enumerate((0.04, 0.18, 0.33), 1):
+                    figlib.aim(
+                        rig,
+                        prefix + finger + str(segment),
+                        (
+                            (-0.32 if s > 0 else 0.29) - 0.035 * s * (i - 1),
+                            -1,
+                            -dip - (0.16 if s > 0 else 0.135),
+                        ),
+                    )
+            figlib.aim(rig, prefix + "Thumb1", (-s * 0.51, -1, -0.08))
+            figlib.aim(rig, prefix + "Thumb2", (-s * 0.22, -1, -0.08))
     if not kit:
         rig.rotation_euler.z = turn
         rig.location += origin
@@ -1008,24 +1195,90 @@ def soundboard(rim, centre):
     plate.modifiers.new("Quarter inch spruce", "SOLIDIFY").thickness = 0.006
 
 
+def pegbox(centre):
+    """The scroll winds in the plane of the ribs. Opposed eyes end the two flutes."""
+    from math import sqrt
+
+    def cheeks(u, v):
+        a = tau * u
+        z = 1.576 + 0.211 * v
+        return (
+            centre(z) + (0.026 - 0.012 * v) * cos(a),
+            -0.309 + 0.072 * v * v + (0.036 - 0.019 * v) * sin(a),
+            z,
+        )
+
+    surface("Pegbox", shadow, 48, 44, cheeks, True, 0.005)
+    for i in range(4):
+        z = 1.602 + i * 0.041
+        y = -0.309 + 0.072 * ((z - 1.576) / 0.206) ** 2
+        side = (-1) ** i
+        p = (centre(z) + side * 0.077, y, z)
+        rod((centre(z), y, z), p, 0.0055, shadow)
+        ball("Tuning key", p, (0.014, 0.009, 0.018), shadow)
+    # The crest reverses toward the fingerboard before winding into the eye.
+    z0, y0 = 1.803, -0.264
+
+    def spiral(t, side):
+        a = -1.15 + t * 10.38
+        r = 0.046 * (1 - 0.93 * t)
+        z = z0 + r * sin(a)
+        x = centre(z) + side * (0.011 + 0.018 * sqrt(t))
+        return x, y0 + r * cos(a), z
+
+    scroll = []
+    for side in (-1, 1):
+        scroll.append(cord("Scroll flute", [spiral(i / 152, side) for i in range(153)], 0.005, shadow))
+        scroll.append(
+            surface(
+                "Ear",
+                shadow,
+                152,
+                8,
+                lambda u, v: Vector(spiral(u, side)).lerp(Vector(spiral(u, 0)), v),
+                thickness=0.005,
+            )
+        )
+    scroll.append(rod((centre(z0) - 0.032, y0, z0), (centre(z0) + 0.032, y0, z0), 0.012, shadow))
+    return scroll
+
+
 def bass():
     from mathutils import Matrix
     from mathutils.geometry import interpolate_bezier
     import figlib
 
     rig = player(18, False)
-    figlib.aim(rig, "Spine", (0, -0.045, 1))
+    figlib.aim(rig, "Spine", (0, -0.096, 1))
     # Player faces along the fingerboard from house left.
-    turn = 1.48
-    origin = Vector((-0.33, -0.126, 0))
+    turn = 1.088
+    origin = Vector((-0.358, -0.141, 0))
+
+    import gr_kit
+
+    pivot = Matrix.Translation((0.237, -0.224, 0))
+    rotation = Matrix.Rotation(-0.165, 4, "Z")
+    instrument = pivot @ rotation @ pivot.inverted()
+    to_player = Matrix.Rotation(-turn, 3, "Z")
 
     def local(p):
-        return Matrix.Rotation(-turn, 3, "Z") @ (Vector(p) - origin)
+        return to_player @ (instrument @ Vector(p) - origin)
 
-    reach(rig, 1, local((0.145, -0.347, 1.442)), 46, (-1, -0.55, -0.11))
-    reach(rig, -1, local((0.174, -0.403, 1.045)), 23, (0.18, -1, -0.33))
+    def direction(x, y, z):
+        return to_player @ (rotation.to_3x3() @ Vector((x, y, z)))
+
+    reach(rig, 1, local((0.234, -0.343, 1.451)), 0, direction(0.04, -1, 0.04))
+    roll_palm(rig, 1, (0, 0, -1))
+    for finger in ("Index", "Middle", "Ring", "Pinky"):
+        for i, dy in enumerate((-0.82, -0.11, 0.65), 1):
+            figlib.aim(rig, "LeftHand" + finger + str(i), direction(-1, dy, -0.13))
+    for i in range(1, 4):
+        figlib.aim(rig, "LeftHandThumb" + str(i), direction(-1, 0.17, 0.01))
+    reach(rig, -1, local((0.141, -0.422, 1.057)), 19, direction(1, -0.18, -0.25))
+    finger_tip(rig, "RightHandIndex", local((0.185, -0.407, 1.086)))
     rig.rotation_euler.z = turn
     rig.location += origin
+    parts = gr_kit.current.objects
     # One treble-side outline, copied in reverse around the centre seam.
     stations = [
         (0, 0.125),
@@ -1042,13 +1295,13 @@ def bass():
         (0.279, 0.955),
         (0.245, 1.045),
         (0.22, 1.154),
-        (0.074, 1.184),
-        (0.044, 1.245),
+        (0.057, 1.187),
+        (0.027, 1.245),
     ]
     half = []
     for i in range(0, len(stations) - 1, 3):
         half.extend(interpolate_bezier(*(Vector((x, z, 0)) for x, z in stations[i : i + 4]), 22)[:-1])
-    half.append(Vector((0.044, 1.245, 0)))
+    half.append(Vector((0.027, 1.245, 0)))
     outline = [(s * p.x, p.y) for s in (1, -1) for p in half[::s] if s == 1 or p.y > 0.125]
 
     def centre(z):
@@ -1057,12 +1310,23 @@ def bass():
     rim = [(centre(z) + x, z) for x, z in outline]
     soundboard(rim, centre)
 
+    # The back inclines into the neck block. In three-quarter view a
+    # square-ended rib would project beyond the heel on the far side.
+    def setback(z):
+        return 0.059 * max(0, (z - 1.11) / 0.135) ** 2
+
     def rib(u, v):
         x, z = rim[round(u * len(rim)) % len(rim)]
-        return x, -0.318 + 0.173 * v, z
+        return x, -0.318 + (0.173 - setback(z)) * v, z
 
     for y in (-0.32, -0.145):
-        cord("Purfling", [(centre(z) + x, y, z) for x, z in outline], 0.006, shadow, True)
+        cord(
+            "Purfling",
+            [(centre(z) + x, y - (setback(z) if y > -0.2 else 0), z) for x, z in outline],
+            0.006,
+            shadow,
+            True,
+        )
     surface(
         "Maple ribs",
         shadow,
@@ -1073,49 +1337,87 @@ def bass():
         0.007,
     )
     back = solid("Back", (0, -0.145, 0), [(centre(z) + x, z) for x, z in outline], 0.009, shadow, 0.002)
+    # Triangulate before bending the back over the block.
+    import bmesh
+
+    bm = bmesh.new()
+    bm.from_mesh(back.data)
+    bmesh.ops.triangulate(bm, faces=[f for f in bm.faces if len(f.verts) > 4])
+    for vert in bm.verts:
+        vert.co.z += setback(vert.co.y)
+    bm.to_mesh(back.data)
+    bm.free()
     back.rotation_euler.x = pi / 2
     rod((0.237, -0.224, 0), (0.225, -0.224, 0.18), 0.009, shadow)
-    rod((0.158, -0.255, 1.19), (0.12, -0.288, 1.771), 0.033, shadow, top=0.023)
-    box("Heel", (0.157, -0.294, 1.239), (0.074, 0.082, 0.096), shadow, 0.018)
 
-    # Ebony board, radiused playing face tapering into the nut.
-    def fingerboard(u, v):
+    # Carved heel flares into the upper block without a shelf at the joint.
+    def heel(u, v):
+        z = 1.214 + 0.132 * v
         return (
-            0.173 - 0.053 * v + (u - 0.5) * (0.094 - 0.052 * v),
-            -0.406 + 0.069 * v + 0.011 * (2 * u - 1) ** 2,
-            0.968 + 0.782 * v,
+            centre(z) + (0.032 - 0.005 * v) * cos(tau * u),
+            -0.24 - 0.076 * v + (0.08 - 0.052 * v) * sin(tau * u),
+            z,
         )
 
-    surface("Fingerboard", shadow, 24, 36, fingerboard, thickness=0.035)
-    rod((0.155, -0.299, 1.23), (0.12, -0.313, 1.734), 0.038, shadow, top=0.024)
-    cord(
-        "Volute",
-        [
-            (
-                0.12 + 0.048 * (1 - i / 80) * cos(i * 0.137),
-                -0.29,
-                1.797 + 0.045 * (1 - i / 80) * sin(i * 0.137),
-            )
-            for i in range(81)
-        ],
-        0.019,
-        shadow,
-    )
-    rod((0.12, -0.29, 1.71), (0.167, -0.29, 1.797), 0.023, shadow)
+    surface("Heel", shadow, 56, 35, heel, True, 0.006)
+
+    def board(u, v):
+        z = 0.968 + 0.652 * v
+        return (
+            centre(z) + (u - 0.5) * (0.094 - 0.046 * v),
+            -0.399 + 0.058 * v + 0.009 * (2 * u - 1) ** 2,
+            z,
+        )
+
+    surface("Fingerboard", shadow, 28, 45, board, thickness=0.029)
+    rod((centre(1.245), -0.30, 1.245), (centre(1.627), -0.301, 1.627), 0.032, shadow, top=0.023)
+    scroll = pegbox(centre)
+    bpy.context.view_layer.update()
+    pivot = Matrix.Translation((centre(1.76), -0.24, 1.76))
+    for part in scroll:
+        part.matrix_world = (
+            pivot @ Matrix.Rotation(-0.40, 4, "Z") @ pivot.inverted() @ part.matrix_world
+        )
     box("Bridge", (0.195, -0.391, 0.629), (0.142, 0.085, 0.026), shadow, 0.008)
     rod((0.222, -0.339, 0.16), (0.21, -0.412, 0.479), 0.018, shadow, top=0.047)
     for i in range(4):
         d = (i - 1.5) * 0.016
         cord(
             "Gut",
-            [(0.21 + d, -0.418, 0.47), (0.195 + d, -0.436, 0.629), (0.119 + d * 0.56, -0.338, 1.744)],
+            [
+                (0.21 + d, -0.418, 0.47),
+                (0.195 + d, -0.436, 0.629),
+                (centre(1.61) + d * 0.65, -0.345, 1.61),
+            ],
             0.0014,
             shadow,
         )
-        s = (-1) ** i
-        p = (0.124 + s * 0.074, -0.29, 1.598 + i * 0.041)
-        rod((0.128, -0.29, p[2]), p, 0.006, shadow)
-        ball("Tuner", p, (0.016, 0.01, 0.019), shadow)
+    bpy.context.view_layer.update()
+    for part in parts:
+        part.matrix_world = instrument @ part.matrix_world
+
+
+def finger_tip(rig, prefix, target):
+    """Solve a three-joint finger, keeping the knuckle above the piston."""
+    import figlib
+
+    names = [prefix + str(j) for j in (1, 2, 3)]
+    joints = [joint(rig, b) for b in names]
+    joints.append(rig.matrix_world @ rig.pose.bones[figlib.P + names[-1]].tail)
+    lengths = [(b - a).length for a, b in zip(joints, joints[1:])]
+    root = joints[0]
+    joints[1] = root + Vector((0.034, 0, 0.018))
+    joints[2] = target + Vector((0, 0, 0.023))
+    for _ in range(10):
+        joints[-1] = target
+        for i in (2, 1, 0):
+            joints[i] = joints[i + 1] + (joints[i] - joints[i + 1]).normalized() * lengths[i]
+        joints[0] = root
+        for i in range(3):
+            joints[i + 1] = joints[i] + (joints[i + 1] - joints[i]).normalized() * lengths[i]
+    for i, name in enumerate(names):
+        figlib.aim(rig, name, joints[i + 1] - joints[i])
+    print(prefix, "tip error", (target - joints[-1]).length)
 
 
 def trumpet():
@@ -1123,7 +1425,7 @@ def trumpet():
     import figlib
 
     figlib.aim(rig, "Spine", (0.08, 0.08, 1))
-    mouth = joint(rig, "Head") + Vector((0, -0.139, 0.004))
+    mouth = joint(rig, "Head") + Vector((-0.004, -0.125, -0.041))
 
     def horn(x, y, z):
         return mouth + Vector((x, y, z))
@@ -1159,10 +1461,32 @@ def trumpet():
     bell.rotation_euler.x = pi / 2
     rod(horn(0.024, -0.541, -0.022), horn(0.024, -0.623, -0.022), 0.015, shadow, top=0.044)
     for i in range(3):
-        y = -0.218 - i * 0.034
+        y = -0.23 - i * 0.027
         rod(horn(0, y, -0.142), horn(0, y, 0.027), 0.012, shadow)
         rod(horn(0, y, 0.018), horn(0, y, 0.043), 0.005, shadow)
         rod(horn(0, y, 0.043), horn(0, y, 0.048), 0.011, shadow)
-    reach(rig, -1, horn(-0.027, -0.246, 0.051), 36, (1, -0.19, -0.29))
-    figlib.aim(rig, "RightHandThumb2", (-0.1, 0.13, -1))
-    reach(rig, 1, horn(0.043, -0.235, -0.08), 32, (-1, -0.3, 0))
+    # Hook opens toward the valve buttons.
+    cord(
+        "Finger hook",
+        [
+            horn(0, -0.311 - 0.011 * cos(a), 0.06 + 0.011 * sin(a))
+            for a in [-pi / 2 + j * 0.145 for j in range(31)]
+        ],
+        0.0027,
+        shadow,
+    )
+    rod(horn(0, -0.311, 0), horn(0, -0.311, 0.049), 0.003, shadow)
+    reach(rig, -1, horn(-0.046, -0.272, 0.079), 0, (1, -0.07, 0.138))
+    roll_palm(rig, -1, (0, -1, 0))
+    for i, finger in enumerate(("Index", "Middle", "Ring", "Pinky")):
+        target = horn(0, -0.23 - i * 0.027, 0.044 if i < 3 else 0.05)
+        finger_tip(rig, "RightHand" + finger, target)
+    for i in (1, 2, 3):
+        figlib.aim(rig, "RightHandThumb" + str(i), (0.68, -0.45, -1))
+    reach(rig, 1, horn(0.061, -0.258, -0.072), 0, (-0.22, -1, 0.04))
+    roll_palm(rig, 1, (0, 0, -1))
+    for finger in ("Index", "Middle", "Ring", "Pinky"):
+        for i, dy in enumerate((-0.75, 0.1, 1.37), 1):
+            figlib.aim(rig, "LeftHand" + finger + str(i), (-1, dy, -0.045))
+    for i in (1, 2, 3):
+        figlib.aim(rig, "LeftHandThumb" + str(i), (-1, -0.12, 0.19))

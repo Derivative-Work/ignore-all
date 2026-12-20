@@ -26,7 +26,7 @@ from gr_kit import (
     velvet,
     wood,
 )
-from gr_props import coupe, tumbler, lamp, napkin
+from gr_props import coupe, tumbler, lamp, napkin, folded_linen
 
 
 def frame(x, z, w, h, y, r, m):
@@ -237,15 +237,7 @@ def service():
     for x in (-0.43, -0.05):
         frame(x, 0.47, 0.336, 0.727, -0.27, 0.021, brass)
         rod((x, -0.27, 0.657), (x, -0.319, 0.657), 0.018, brass)
-        for i in range(5):
-            box(
-                "Pressed cloth",
-                (x, 0.1, 0.93 + i * 0.028),
-                (0.282, 0.211, 0.027),
-                cloth,
-                0.011,
-                i * 0.023,
-            )
+        folded_linen(x, 0.1, 0.914, 0.282, 0.211, 5)
     for s in (-1, 1):
         for t in (-1, 1):
             rod((0.592 + 0.214 * s, 0.162 * t, 0), (0.592 - 0.214 * s, 0.162 * t, 0.785), 0.016, wood)
@@ -286,8 +278,7 @@ def bar():
                 else:
                     bottle(x, y, z + 0.024, rng.uniform(0.236, 0.361), rng.choice(colours))
     for x in (-0.938, 0.953):
-        for h in range(3):
-            box("Linen", (x, -0.101, 1.085 + 0.03 * h), (0.244, 0.209, 0.03), cloth, 0.009, 0.028 * h)
+        folded_linen(x, -0.101, 1.069, 0.244, 0.209, 4, 0.03)
     lathe(
         "Tray",
         (-0.471, -0.075, 1.07),

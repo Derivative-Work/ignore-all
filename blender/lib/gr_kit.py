@@ -216,6 +216,49 @@ def finish(role, scale, rough=0.47, metal=0, grain=(1, 1, 1), pile=0):
     return m
 
 
+def walnut_veneer():
+    """Continuous figure around the waterfall corners under clear lacquer."""
+    m = finish("walnut", 56, 0.28, 0, (1, 28, 1))
+    tree = m.node_tree
+    bs = tree.nodes["Principled BSDF"]
+    bs.inputs["Coat Weight"].default_value = 0.22
+    bs.inputs["Coat Roughness"].default_value = 0.205
+    tree.nodes["Bump"].inputs["Distance"].default_value = 0.000095
+    tree.nodes["Bump"].inputs["Strength"].default_value = 0.14
+    coords = tree.nodes.new("ShaderNodeTexCoord")
+    grain = tree.nodes.new("ShaderNodeVectorMath")
+    grain.operation = "MULTIPLY"
+    grain.inputs[1].default_value = (0.8, 5.3, 2.05)
+    tree.links.new(coords.outputs["Object"], grain.inputs[0])
+    curl = tree.nodes.new("ShaderNodeTexNoise")
+    tree.links.new(grain.outputs[0], curl.inputs[0])
+    curl.inputs["Scale"].default_value = 3.5
+    curl.inputs["Detail"].default_value = 3
+    curl.inputs["Distortion"].default_value = 0.29
+    # Let the fine pores meander along the broad, flat-cut growth bands.
+    growth = tree.nodes.new("ShaderNodeMath")
+    growth.operation = "MULTIPLY"
+    growth.inputs[1].default_value = 18
+    tree.links.new(curl.outputs[0], growth.inputs[0])
+    bands = tree.nodes.new("ShaderNodeMath")
+    bands.operation = "PINGPONG"
+    bands.inputs[1].default_value = 1
+    tree.links.new(growth.outputs[0], bands.inputs[0])
+    ramp = tree.nodes.new("ShaderNodeValToRGB")
+    tree.links.new(bands.outputs[0], ramp.inputs[0])
+    ramp.color_ramp.interpolation = "EASE"
+    for e, gain in zip(ramp.color_ramp.elements, (0.51, 2.32)):
+        e.color = (*(c * gain for c in k.col("walnut")[:3]), 1)
+    pore = ramp.color_ramp.elements.new(0.29)
+    pore.color = (*(c * 0.65 for c in k.col("walnut")[:3]), 1)
+    blend = tree.nodes.new("ShaderNodeMixRGB")
+    blend.inputs[0].default_value = 0.69
+    tree.links.new(bs.inputs["Base Color"].links[0].from_socket, blend.inputs[1])
+    tree.links.new(ramp.outputs[0], blend.inputs[2])
+    tree.links.new(blend.outputs[0], bs.inputs["Base Color"])
+    return m
+
+
 def pile(role, nap):
     """Long brushed theatre pile or short, crushed upholstery velvet."""
     m = finish(role, 143, 0.69, 0, (3, 3, 1), 0.22 if nap else 0.13)
@@ -293,7 +336,8 @@ def linen(variant=0):
 
     def cut(u, v):
         a = tau * u
-        r = 0.38 + v * (0.40 + 0.004 * sin((5 + variant) * a))
+        drop = 0.258 if variant == 3 else 0.40
+        r = 0.38 + v * (drop + 0.004 * sin((5 + variant) * a))
         return (
             r * cos(a),
             r * sin(a),
@@ -311,9 +355,9 @@ def linen(variant=0):
     colliders = []
     if variant == 3:
         # Padded collision envelopes fitted to the seated thighs in table space.
-        for y in (-0.287, -0.016):
-            thigh = ball("Thigh collider", (0.475, y, 0.564), (0.287, 0.141, 0.111), cloth)
-            thigh.rotation_euler.y = -0.159
+        for y in (-0.29, -0.006):
+            thigh = ball("Thigh collider", (0.489, y, 0.566), (0.26, 0.115, 0.121), cloth)
+            thigh.rotation_euler.y = -0.218
             thigh.modifiers.new("Leg", "COLLISION")
             colliders.append(thigh)
         sim.collision_settings.use_self_collision = True
@@ -406,7 +450,8 @@ def rope(name, path, radius):
         cord(name, points, radius * 0.57, brass)
 
 
-def tassel(x, y, z):
+def tassel(x, y, z, lean=0):
+    first = len(current.objects)
     lathe(
         "Tassel head",
         (x, y, z),
@@ -442,6 +487,15 @@ def tassel(x, y, z):
             0.0024,
             brass,
         )
+
+    if lean:
+        from mathutils import Matrix
+
+        pivot = Matrix.Translation((x, y, z))
+        tilt = pivot @ Matrix.Rotation(lean, 4, "Y") @ pivot.inverted()
+        bpy.context.view_layer.update()
+        for part in list(current.objects)[first:]:
+            part.matrix_world = tilt @ part.matrix_world
 
 
 def fringe(path, length):

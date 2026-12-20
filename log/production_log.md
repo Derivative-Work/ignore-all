@@ -299,3 +299,15 @@ Human interventions 6.
   bongo player's upturned hands; the bass's head, a ball; the kick drum's angle; the trumpeter's fingers; polygonal outlines in
   close-up; a carpet pattern that reads as rows of faces; footlights like beer barrels; dark lines in the drinks; two white chevrons on the
   stage; the medallion's glass like a road sign. Sent back as `m3_03`.
+
+## 19. 2026-12-20 — M3: The Glass Room, finishing pass (Codex, CPU) and its stills at 1080p (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_03_club_finish.md`, 17 items, at Extra High; 45 minutes. Report:
+  `log/codex/m3_03_club_finish_answer.md`. 4.18 million faces; `club.blend` 246 MB, built in 17 s.
+- **Stills:** `scripts/power_run.sh m3_club_1080_c` → `assets/gen/blender/m3/club_1080/` (23 at 1920x1080, 256 samples, 12 to 23 s each, in
+  one batch). Shot 3 at 96 samples: 8.6 s a frame, so about 10 minutes for its 69 frames. Peak 8.6 GB RSS, 5.4 GB VRAM; lowest 25.0 GB
+  RAM available; GPU 33.7 Wh, peak 452 W; UPS 55.3 Wh, peak 621 W (7 readings failed).
+- **Sheets:** `review/m3/club_room.jpg`, `club_closeups.jpg` (made again), `club_fixes.jpg` (before and now).
+- **Looked at:** all 17 show in the renders. The batch now lights shots 4, 5 and 6 as they are lit alone.
+- **Small things left:** the folds in the back of the owner's jacket are gentle; the trumpeter's hands merge with the valves; the tumblers'
+  far walls go dark at the rim; the view from the window waits for the street. The owner's exit needs a moving jacket.

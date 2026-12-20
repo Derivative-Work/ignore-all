@@ -9,6 +9,40 @@ import gr_kit as kit
 import figlib as pose
 
 
+def silhouette(obj):
+    """Round the live pose after skinning. Hair cards would render as solid fins."""
+    import bmesh
+
+    if "afro01" in obj.name or "braid01" in obj.name:
+        # Wrap the cut with a single cap, retaining the rig's hair weights.
+        cap = bmesh.new()
+        cap.from_mesh(obj.data)
+        bmesh.ops.delete(cap, geom=list(cap.faces), context="FACES_ONLY")
+        bmesh.ops.delete(cap, geom=list(cap.edges), context="EDGES_FACES")
+        if "braid01" in obj.name:
+            # Gather the hanging length into the chignon above the nape.
+            top = max(v.co.z for v in cap.verts)
+            nape = top - 0.201
+            for v in cap.verts:
+                # Compress the wave toward the nape and expose the forehead.
+                t = min(1, max(0, (top - v.co.z - 0.066) / 0.12))
+                v.co.x *= 1 - 0.26 * t
+                if v.co.y < 0:
+                    v.co.y *= 1 - 0.57 * t
+            bmesh.ops.delete(cap, geom=[v for v in cap.verts if v.co.z < nape], context="VERTS")
+        bmesh.ops.convex_hull(cap, input=list(cap.verts))
+        bmesh.ops.delete(cap, geom=[v for v in cap.verts if not v.link_faces], context="VERTS")
+        cap.to_mesh(obj.data)
+        cap.free()
+    sub = obj.modifiers.new("Stage outline", "SUBSURF")
+    sub.levels = 1
+    sub.render_levels = 3 if "afro01" in obj.name else 2
+    if "suit" in obj.name or "braid" in obj.name:
+        smooth = obj.modifiers.new("Ease edges", "SMOOTH")
+        smooth.iterations = 3
+        smooth.factor = 0.54
+
+
 def player(number, seated, owner=False):
     name = f"fig_{number:02d}_" + ("seated_play" if seated else "stand")
     with bpy.data.libraries.load(str(k.ROOT / "assets/figures/figures.blend")) as (_, data):
@@ -27,13 +61,19 @@ def player(number, seated, owner=False):
                 for slot in o.material_slots:
                     slot.material = kit.finish("black", 98, 0.29)
             continue
+        silhouette(o)
         fabric = shadow
         for slot in o.material_slots:
             slot.material = fabric
     if seated:
         for s, prefix in ((1, "Left"), (-1, "Right")):
-            pose.aim(rig, prefix + "UpLeg", (s * 0.14, -1, -0.22))
-            pose.aim(rig, prefix + "Leg", (s * 0.114, 0.29 if owner else -0.12, -1))
+            if number == 36:
+                # Straddle a 13 inch snare. The right shoe rocks on the treadle.
+                pose.aim(rig, prefix + "UpLeg", (s * 0.405, -1, -0.187 if s < 0 else -0.223))
+                pose.aim(rig, prefix + "Leg", (-s * 0.036, 0.049, -1))
+            else:
+                pose.aim(rig, prefix + "UpLeg", (s * 0.14, -1, -0.22))
+                pose.aim(rig, prefix + "Leg", (s * 0.114, 0.29 if owner else -0.12, -1))
             pose.aim(rig, prefix + "Foot", (s * 0.375 if owner else 0, -1, -0.3))
     pose.aim(rig, "Head", (0, -0.16 if owner else -0.34, 1))
     bpy.context.view_layer.update()
@@ -44,7 +84,8 @@ def player(number, seated, owner=False):
         if o.type == "MESH" and not o.hide_render
         for p in o.evaluated_get(dg).bound_box
     )
-    rig.location.z -= floor
+    # A subdivision pass rounds the outermost sole by a fraction of a millimetre.
+    rig.location.z -= floor + (0 if owner else 0.00075)
     bpy.context.view_layer.update()
     print(
         number,
@@ -83,6 +124,22 @@ def reach(rig, side, goal, curl=26, direction=(0, -1, -0.18)):
     return palm
 
 
+def roll_palm(rig, side, across):
+    """Roll the wrist so the index-to-little-finger line follows across."""
+    prefix = "LeftHand" if side > 0 else "RightHand"
+    hand = rig.pose.bones[pose.P + prefix]
+    axis = (hand.tail - hand.head).normalized()
+
+    def transverse(v):
+        return (v - axis * axis.dot(v)).normalized()
+
+    current = transverse(joint(rig, prefix + "Pinky1") - joint(rig, prefix + "Index1"))
+    turn = Matrix.Translation(hand.head)
+    rotation = current.rotation_difference(transverse(Vector(across))).to_matrix().to_4x4()
+    hand.matrix = turn @ rotation @ turn.inverted() @ hand.matrix
+    bpy.context.view_layer.update()
+
+
 def owner(reverse=False):
     rig = player(44, True, True)
     pose.bend(rig, "Head", 32, "Y")
@@ -91,22 +148,7 @@ def owner(reverse=False):
         if reverse and side < 0:
             target = (-0.469, -0.366, 0.7857)
         reach(rig, side, target, 11, (side * 0.085, -1, -0.168))
-        # Match the plane of the knuckles to the tabletop, preserving the wrist aim.
-        prefix = "Left" if side > 0 else "Right"
-        hand = rig.pose.bones[pose.P + prefix + "Hand"]
-        axis = (hand.tail - hand.head).normalized()
-        across = joint(rig, prefix + "HandPinky1") - joint(rig, prefix + "HandIndex1")
-        across = (across - axis * axis.dot(across)).normalized()
-        horizontal = Vector((side, 0, 0))
-        horizontal = (horizontal - axis * axis.dot(horizontal)).normalized()
-        turn = Matrix.Translation(hand.head)
-        hand.matrix = (
-            turn
-            @ across.rotation_difference(horizontal).to_matrix().to_4x4()
-            @ turn.inverted()
-            @ hand.matrix
-        )
-        bpy.context.view_layer.update()
+        roll_palm(rig, side, (side, 0, 0))
     bpy.context.view_layer.update()
     objects = kit.current.all_objects
     tailor(next(o for o in objects if "elegantsuit" in o.name))
@@ -156,9 +198,85 @@ def lace_shoes(shoes, rig):
                         kit.ring(p, 0.003, 0.0007, kit.dark)
 
 
+def shape_worsted(baked, rig):
+    """Ease in the sleeve caps and shape the pulls along each posed sleeve."""
+    from math import sin, exp
+
+    arms = {}
+    for side, prefix in ((-1, "Right"), (1, "Left")):
+        root, elbow, wrist = [joint(rig, prefix + b) for b in ("Arm", "ForeArm", "Hand")]
+        upper = (elbow - root).normalized()
+        lower = (wrist - elbow).normalized()
+        arms[side] = elbow, (upper + lower).normalized(), (lower - upper).normalized()
+
+    def bell(t):
+        return exp(-t * t)
+
+    def tuck(d, width):
+        # The rounded lip on the loaded side catches the key.
+        return 0.76 * bell(d / width - 1.25) - bell(d / width)
+
+    normals = [v.normal.copy() for v in baked.vertices]
+    for vertex, normal in zip(baked.vertices, normals):
+        x, y, z = vertex.co
+        a = abs(x)
+        if z < 0.5:
+            continue
+        if a < 0.225 and y > 0:
+            tension = 0
+            # Distance along the back from the reaching armhole.
+            u = x + 0.182
+            for start, slope, length, width, depth in (
+                (0.92, 0.88, 0.123, 0.012, 0.008),
+                (0.942, 0.34, 0.18, 0.014, 0.009),
+                (0.905, -0.14, 0.16, 0.017, 0.011),
+                (0.879, -0.68, 0.117, 0.011, 0.008),
+            ):
+                line = start + u * slope - 0.95 * u * u
+                tension += depth * tuck(z - line, width + 0.027 * abs(u)) * bell((u - 0.031) / length)
+            tension += 0.007 * tuck(x - 0.017 * sin(15 * z), 0.021) * bell((z - 1.014) / 0.091)
+            tension += 0.008 * tuck(z - 0.84 - 0.52 * x, 0.016) * bell((x - 0.131) / 0.072)
+            for height, slope, depth in (
+                (0.606, -0.25, 0.009),
+                (0.666, 0.16, 0.012),
+                (0.702, 0.25, 0.007),
+            ):
+                tension += depth * tuck(
+                    z - height - slope * x + 0.013 * sin(18 * x + height * 35), 0.015
+                )
+            fade = min(1, y / 0.052, (0.225 - a) / 0.045, max(0, (1.126 - z) / 0.054))
+            vertex.co.y += fade * (tension - 0.0023 * bell(x / 0.006))
+        if a > 0.16:
+            elbow, axis, inside = arms[1 if x > 0 else -1]
+            d = vertex.co - elbow
+            if d.length < 0.155:
+                t = axis.dot(d)
+                bend = inside.dot(d)
+                cross = axis.cross(inside).dot(d)
+                ridges = 0
+                for centre, slope, depth in (
+                    (-0.063, 0.46, 0.006),
+                    (-0.022, -0.19, 0.011),
+                    (0.015, 0.53, 0.009),
+                    (0.060, -0.29, 0.006),
+                ):
+                    ridges += depth * tuck(t - centre - slope * cross + 4 * cross * cross, 0.011)
+                vertex.co += (
+                    normal
+                    * ridges
+                    * min(1, max(0, (bend + 0.064) / 0.068))
+                    * bell((d.length / 0.121) ** 3)
+                )
+        # Smooth batting follows the shoulder line beyond the armhole.
+        pad = bell((a - 0.209) / 0.037) * bell((y + 0.012) / 0.082) * bell((z - 1.066) / 0.057)
+        vertex.co.z += 0.008 * pad
+        vertex.co += 0.004 * pad * normal
+    baked.update()
+
+
 def tailor(suit):
     """Classify the packed UV islands of the library dinner suit before subdivision."""
-    from math import sin, exp, cos, pi
+    from math import sin, cos, pi
     from mathutils.bvhtree import BVHTree
 
     fabric = finish("midnight", 425, 0.71, 0, (1, 1, 2), 0.1)
@@ -190,27 +308,11 @@ def tailor(suit):
     baked.transform(suit.matrix_world)
     suit.hide_render = True
     coat = kit.attach(bpy.data.objects.new("Seated worsted", baked))
+    press = coat.modifiers.new("Pressed wool", "SMOOTH")
+    press.factor = 0.52
+    press.iterations = 2
     coat.modifiers.new("Turned edges", "SOLIDIFY").thickness = 0.0014
-    # Wrinkles radiate out from the sleeve heads and compress across the waist.
-    normals = [v.normal.copy() for v in baked.vertices]
-    for vertex in baked.vertices:
-        x, y, z = vertex.co
-        a = abs(x)
-        if z < 0.5:
-            continue
-        if a < 0.196 and y > 0:
-            load = exp(-(((z - 0.903 + 0.38 * (0.18 - a)) / 0.117) ** 2))
-            ripples = 0.0075 * sin(101 * z - 43 * a + 1.3 * sin(17 * x) - x * 7) * load * (0.2 + 4 * a)
-            ripples += 0.003 * sin(92 * z + cos(21 * x)) * exp(-(((z - 0.73) / 0.084) ** 2))
-            ripples -= 0.004 * exp(-((x / 0.006) ** 2))
-            vertex.co.y += ripples * min(1, y / 0.05) * min(1, max(0, (1.13 - z) / 0.05))
-        elif a > 0.185 and 0.72 < z < 1.12:
-            elbow = exp(-(((z - 0.811) / 0.066) ** 2) - ((y + 0.096) / 0.097) ** 2)
-            vertex.co += normals[vertex.index] * (
-                0.006 * sin(157 * (z - y * 0.75) + 18 * x) * elbow
-                + 0.004 * exp(-(((a - 0.206) / 0.025) ** 2) - ((z - 1.07) / 0.033) ** 2)
-            )
-    baked.update()
+    shape_worsted(baked, suit.parent)
     tree = BVHTree.FromPolygons([v.co for v in baked.vertices], [f.vertices[:] for f in baked.polygons])
     # Follow the sewn boundary between each sleeve top and underpanel.
     import bmesh
@@ -229,11 +331,11 @@ def tailor(suit):
         for x, z in line:
             p, n, _, _ = tree.ray_cast((x, 0.3, z), (0, -1, 0))
             if p is not None:
-                points.append(p + n * 0.00035)
+                points.append(p + n * 0.00012)
         if len(points) > 1:
             kit.cord(name, points, r, lining)
 
-    seam("Centre back", [(0, 0.684 + i * 0.003) for i in range(155)], 0.00125)
+    seam("Centre back", [(0, 0.684 + i * 0.003) for i in range(155)], 0.00069)
 
     # Shape the overlapping edge of the closed kick pleat over the seated hips.
     def vent(u, v):
@@ -244,29 +346,41 @@ def tailor(suit):
 
     kit.surface("Vent overlap", fabric, 26, 45, vent, thickness=0.0017)
     kit.cord("Vent stitching", [vent(0.977, i / 54) for i in range(55)], 0.00061, lining)
-    for s in (-1, 1):
+    for side in (-1, 1):
+        # Carry the set-in seam over the crown and down the front.
+        head = []
+        for i in range(141):
+            angle = -0.815 + 0.022 * i
+            direction = Vector((0, cos(angle), sin(angle)))
+            axis = Vector((side * (0.19 - 0.02 * cos(2 * angle) - 0.007 * sin(angle)), -0.022, 0.989))
+            p, n, _, _ = tree.ray_cast(axis + direction * 0.27, -direction)
+            if p is not None:
+                head.append(p + n * 0.00005)
+        kit.cord("Armscye", head, 0.00076, lining)
         seam(
-            "Armscye",
+            "Side body",
             [
-                (s * (0.211 - 0.044 * sin(pi * t)), 0.883 + 0.19 * t)
-                for t in [i / 80 for i in range(81)]
+                (side * (0.141 + 0.030 * t**4 - 0.012 * sin(pi * t)), 0.592 + 0.397 * t)
+                for t in (i / 150 for i in range(151))
             ],
-            0.00105,
+            0.00059,
         )
-        seam("Shoulder", [(s * (0.081 + i * 0.0018), 1.135 - i * 0.00089) for i in range(71)], 0.00093)
 
-    # A bias cut collar rolls outward below the existing white neckband.
+    # Continuous bias-cut fall. v starts at the hem, turns over the
+    # stand and returns under the neckband. Ends run forward into lapels.
     def fall(u, v):
-        # Sample the seated shoulder instead of revolving a freestanding collar.
-        f = 2 * u - 1
-        x = f * (0.099 - 0.006 * v)
-        z = 1.143 + 0.035 * v - 0.01 * f * f - 0.027 * v * f * f + 0.002 * sin(4 * f)
-        p, _, _, _ = tree.ray_cast((x, 0.26, z), (0, -1, 0))
-        return x, p.y + (0.004 + 0.004 * sin(pi * v) + 0.003 * v**6) * (1 - 1.39 * f**6), z
+        angle = (0.5 - u) * 4.42
+        t = min(v / 0.88, 1)
+        roll = max(0, (v - 0.88) / 0.12)
+        side = 1 - cos(angle)
+        rx = 0.13 - 0.044 * t - 0.015 * roll
+        ry = 0.096 - 0.028 * t - 0.008 * roll
+        z = 1.133 + 0.045 * t - 0.009 * roll**2 + (0.0135 - 0.018 * t) * side
+        z -= 0.055 * max(0, side - 0.73) ** 2
+        return rx * sin(angle), -0.016 + ry * cos(angle) + 0.003 * sin(pi * t), z
 
-    kit.surface("Collar fall", fabric, 144, 24, fall, thickness=0.0026)
-    for v in (0.045, 0.93):
-        kit.cord("Roll stitching", [fall(i / 144, v) for i in range(145)], 0.00062, lining)
+    kit.surface("Collar fall", fabric, 160, 40, fall, thickness=0.0022)
+    kit.cord("Felled edge", [fall(i / 160, 0.049) for i in range(161)], 0.00043, lining)
 
 
 def groom(cap, rig):

@@ -21,7 +21,7 @@ def main():
     assets = {}
     for variant, name in enumerate(("Linen", "Bistro", "Damask", "Lap")):
         cache = g.library.with_name(name + "_pressed.blend")
-        if not cache.exists() or "simulate" in opts:
+        if not cache.exists() or "simulate" in opts or opts.get("renew") == name:
             cache.parent.mkdir(parents=True, exist_ok=True)
             scene.frame_set(1)
             linen = g.group(name)

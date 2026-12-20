@@ -1,0 +1,82 @@
+{
+  "name": "m3_club_1080_c",
+  "run": {
+    "window": [
+      "2026-12-20T11:11:45-05:00",
+      "2026-12-20T11:19:27-05:00"
+    ],
+    "seconds": 462.1,
+    "gpu": {
+      "energy_wh": 33.686,
+      "samples": 463,
+      "peak_power_w": 452.12,
+      "mean_power_w": 262.0,
+      "peak_mem_mib": 5539.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 55.272,
+      "samples": 234,
+      "failed_samples": 7,
+      "peak_power_w": 621.0,
+      "mean_power_w": 407.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-20T11:11:48-05:00",
+        "2026-12-20T11:12:43-05:00"
+      ],
+      "seconds": 55.0,
+      "gpu": {
+        "energy_wh": 1.567,
+        "samples": 55,
+        "peak_power_w": 381.78,
+        "mean_power_w": 106.0,
+        "peak_mem_mib": 5375.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 3.932,
+        "samples": 46,
+        "failed_samples": 0,
+        "peak_power_w": 540.0,
+        "mean_power_w": 251.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=3 frames=1:3 res=1920x1080 spp=96 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/scratch/m3rev/gpu3"
+    },
+    {
+      "window": [
+        "2026-12-20T11:12:43-05:00",
+        "2026-12-20T11:19:23-05:00"
+      ],
+      "seconds": 400.0,
+      "gpu": {
+        "energy_wh": 31.896,
+        "samples": 400,
+        "peak_power_w": 452.12,
+        "mean_power_w": 287.5,
+        "peak_mem_mib": 5539.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 50.892,
+        "samples": 185,
+        "failed_samples": 7,
+        "peak_power_w": 621.0,
+        "mean_power_w": 450.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=wide views=wide,4,5,6,d_owner,d_owner_side,d_band,d_bass,d_table,d_setting,d_booth,d_curtain,d_valance,d_foot,d_mic,d_tv,d_wall,d_ceiling,d_window,d_bar,3 res=1920x1080 spp=256 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/assets/gen/blender/m3/club_1080"
+    }
+  ]
+}
