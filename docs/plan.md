@@ -8,7 +8,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | --- | --- | --- | --- | --- |
 | Setup | **Done** 2026-12-20 (production log 1–4) | Brief mirror, planning chat and Suno captures, the take and its stems, audio checks, the mono fold and the post-filter, logs, licences | Passed 2026-12-20 (human interventions 5) | Post-filter |
 | M1 | **Done** 2026-12-20 (production log 5–7; decisions 7–9; AI changes 2) | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Passed 2026-12-20 (human interventions 6) | WhisperX |
-| M2 | **Started** 2026-12-20 | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Approve the look, 16:9 or scope, her face and the lip-sync route | FLUX.2 [dev], the lip-sync model, Blender |
+| M2 | **At the gate** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Approve the look, 16:9 or scope, her face and the lip-sync route | FLUX.2 [dev], the lip-sync model, Blender |
 | M3 | — | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Approve each set | Blender |
 | M4 | — | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
 | M5 | — | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
@@ -49,6 +49,15 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 11. ~~The cuts.~~ Fine, 9a and 15a included (human interventions 6).
 12. ~~The outro's staging.~~ The crowd has come over to the Volunteer's side (human interventions 6).
 13. ~~Shot 18's card.~~ It holds through shot 19 (human interventions 6).
+
+**M2 gate** (`review/m2/looktest_16x9.mp4`, `looktest_scope.mp4`, `faces.jpg`, `glass_room.jpg`, `lipsync_sung_line.mp4`):
+
+14. **Her face:** `hyp_a`, `hyp_b`, `hyp_c` or `hyp_d`? The tests use `hyp_a` s100, the agent's working pick. Does she, or the
+    one picked, look like a real performer?
+15. **The look:** the colour and the film finish, as they are, or stronger or weaker?
+16. **16:9 or scope?** The agent proposes 16:9.
+17. **The lip sync:** does LongCat pass, moving and against the sound, spoken and sung?
+18. **The Glass Room:** the layout and the probe, before the sets are finished at M3? The band and the owner are stand-ins.
 
 ## The brief's own open items, for the agent to check
 

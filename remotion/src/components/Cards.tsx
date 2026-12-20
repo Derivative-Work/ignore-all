@@ -71,9 +71,14 @@ export const Caption: React.FC<{t: number; scope?: boolean}> = ({t, scope}) => {
   });
   if (i < 0) return null;
   const l = ls[i];
+  const base = scope ? SCOPE_BAR : 0;
   return (
-    <div style={{position: 'absolute', left: 0, right: 0, bottom: (scope ? SCOPE_BAR : 0) + C.bottom_px - (scope ? 34 : 0), textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontStyle: l.spoken ? 'italic' : 'normal',
+    <>
+      {/* a soft dark fade behind the line, for pale clothes and tablecloths */}
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: base, height: 250, background: 'linear-gradient(0deg, rgba(6,2,4,0.72), rgba(6,2,4,0.5) 45%, rgba(6,2,4,0))'}} />
+      <div style={{position: 'absolute', left: 0, right: 0, bottom: (scope ? SCOPE_BAR : 0) + C.bottom_px - (scope ? 34 : 0), textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontStyle: l.spoken ? 'italic' : 'normal',
       fontSize: C.font_px, color: l.part === 'volunteer' ? PAL.standby : l.part === 'audience' ? PAL.gold : PAL.ivory, textShadow: '0 2px 5px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.8)', padding: '0 220px'}}>{l.text}</div>
+    </>
   );
 };
 

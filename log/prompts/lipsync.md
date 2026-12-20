@@ -4,3 +4,6 @@ Append-only: every take, kept or rejected. LongCat-Video-Avatar 1.6 through the 
 
 | Take | Clip (song s) | Seed | Size | Still | Output | Seconds | When |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| shot4_720p_gated_s100 | 3.10–9.60 (gated) | 100 | 1280×720 | `assets/gen/stills/shot4_hyp/shot4_hyp_s100.png` | `assets/gen/lipsync/longcat/shot4_720p_gated_s100.mp4` | 517.5 | 2026-12-20T02:40:56-05:00 |
+| shot8_720p_gated_s100 | 21.80–28.30 (gated) | 100 | 1280×720 | `assets/gen/stills/shot4_hyp/shot4_hyp_s100.png` | `assets/gen/lipsync/longcat/shot8_720p_gated_s100.mp4` | 515.6 | 2026-12-20T02:49:34-05:00 |
+| shot4_720p_gated_s101 | 3.10–9.60 (gated) | 101 | 1280×720 | `assets/gen/stills/shot4_hyp/shot4_hyp_s100.png` | `assets/gen/lipsync/longcat/shot4_720p_gated_s101.mp4` | 515.8 | 2026-12-20T02:58:14-05:00 |

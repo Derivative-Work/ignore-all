@@ -217,3 +217,37 @@ Human interventions 6.
   microphone and curtain; s102 keeps them and adds a blue beam; s101 gives the band guitars; s103 redraws the stage. Lips
   closed in all four.
 - **The agent's working pick for the lip-sync test:** s100 (`config/picks.json`, marked as the agent's).
+
+## 14. 2026-12-20 — M2: the lip-sync test (GPU: LongCat-Video-Avatar 1.6)
+
+- **How:** Twelve Months' route (its production log 7): the distilled 8-step path at 1280x720, 25 fps, the mouth driven by
+  the lead stem with everything outside the line's voiced spans silenced. `scripts/lipsync_test.py` (theirs, with more than
+  one span per clip), `lipsync_sheet.py`, `lipsync_mouth.py`. The still is `shot4_hyp` s100. Prompts in
+  `log/prompts/lipsync/`, takes in `log/prompts/lipsync.md`.
+- **Two lines:** shot 4's, spoken (`config/lipsync_shot4.json`), which has one real lip closure; and shot 8's, sung
+  (`config/lipsync_shot8.json`), whose "people's" has two.
+- **Run:** `scripts/comfy_batch.sh m2_lipsync` with three stages → `assets/gen/lipsync/longcat/shot4_720p_gated_s100`,
+  `shot8_720p_gated_s100`, `shot4_720p_gated_s101` (163 frames each; 516 to 518 s each). Lowest 26.9 GB RAM available,
+  peak 31.1 GB VRAM; GPU 239.9 Wh, peak 583 W; UPS 317.1 Wh, peak 792 W (15 readings failed).
+- **Looked at** (`review/m2/shot*_720p_gated_s*.jpg` and `_mouth.jpg`):
+  - On the sung "people's" the lips are shut for the four frames before the first "p" and open on it. On "gentlemen" they
+    come together at the "m" (its time is an estimate).
+  - Shut in every rest, and before each line until a few frames ahead of the first word.
+  - The same face, hair and jacket through 6.5 s, across the seam between the two segments.
+  - s100 lifts a hand on "volunteer", unasked; s101 moves the vibraphonist's arms behind her.
+- **What the agent can't judge:** how it looks moving, against the sound. That is the gate.
+
+## 15. 2026-12-20 — M2: the opening as a look test, in 16:9 and scope (CPU: Remotion)
+
+- **Staged:** `.venv/bin/python -I scripts/m2_stage.py assets/gen/blender/m2/shot3
+  assets/gen/lipsync/longcat/shot4_720p_gated_s100.mp4` → `remotion/public/gen/m2/`.
+- **Rendered:** `scripts/power_run.sh m2_looktest scripts/m2_looktest.sh` → `review/m2/looktest_16x9.mp4` and
+  `looktest_scope.mp4`: shots 1 to 4, 349 frames, 1920x1080, BT.709, with the edit's sound; `_small.mp4` copies for sending.
+  533 s for both, about 0.76 s a frame; lowest 28.7 GB RAM available; UPS 43.5 Wh.
+- **Checked:** both are in step with the edit's sound (lag 0.0 ms by cross-correlation); the frames either side of each
+  cut are right (`review/m2/looktest.jpg`).
+- **Her jacket** comes out of the models slightly lime (hue 72 to 90 degrees at 8% saturation); through the finish it is ivory
+  (52 to 57). Captions over it needed a soft dark fade behind them.
+- **Scope** trims the top of her hair in shot 4 and the sunburst over the stage in shot 3, and the advisory's frame touches
+  the bars: in scope, every shot and card would be framed again.
+- **Stand-ins:** shot 2 is lettering on a plain night, until the exterior is built (M3).
