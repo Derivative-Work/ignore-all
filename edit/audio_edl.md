@@ -91,9 +91,10 @@ Type: B Blender set · P probe · G generated performer · K code · R real foot
 | 53 | P | 5:15.42–5:16.46 | 7570–7595 | 1.04 | 310.42–311.46 | Probe close-up: "No." LED steady. Hard stop | the hard stop is the take's own: the band drops out from 311.5 to 312.5 s |
 | 54 | B | 5:16.46–5:28.96 | 7595–7895 | 12.50 | 311.46–323.96 | A tote board flips to 99. The shout. "No." |  |
 | | | · 5:16.50 | 7596 | | 311.50 | · the board flips to 99 | |
-| | | · 5:22.76 | 7746 | | 317.76 | · the crowd: "No!" | |
+| | | · 5:17.50 | 7620 | | 312.50 | · the probe riffs the "no" up | |
+| | | · 5:22.76 | 7746 | | 317.76 | · the crowd, on its side now: "No!" | |
 | | | · 5:24.30 | 7783 | | 319.30 | · 99 again | |
-| | | · 5:26.62 | 7839 | | 321.62 | · the crowd: "No!" | |
+| | | · 5:26.62 | 7839 | | 321.62 | · the crowd with it again: "No!" | |
 | | | · 5:28.15 | 7876 | | 323.15 | · the probe: "No." | |
 | 55 | B | 5:28.96–5:33.62 | 7895–8007 | 4.67 | 323.96–328.62 | It flips to 100. The shout starts | the cut mid-word: INSTRUC— |
 | 56 | K | 5:33.62–5:35.62 | 8007–8055 | 2.00 | — | Cut to black mid-word. Silence |  |

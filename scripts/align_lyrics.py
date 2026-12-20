@@ -99,6 +99,9 @@ def main():
         cap = CFG.get("line_end_max", {}).get(l["key"])  # the voice goes on after the words: not part of the line
         if cap and l["words"][-1]["end"] > cap:
             l["words"][-1]["end_refined"], l["words"][-1]["end"] = l["words"][-1]["end"], cap
+        first = CFG.get("line_start_set", {}).get(l["key"])
+        if first:
+            l["words"][0]["start"] = first
         l["start"], l["end"] = l["words"][0]["start"], l["words"][-1]["end"]
     out = {"_doc": "Song time (s). Made by scripts/align_lyrics.py from lyrics/as_sung.txt (a draft until the human's "
                    "listen) and config/timing.json. score = the aligner's confidence per word.",

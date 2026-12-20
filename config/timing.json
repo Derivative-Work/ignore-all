@@ -98,6 +98,7 @@
   ],
   "Outro": [
    [311.2, 312.5],
+   [312.4, 317.8],
    [317.6, 318.7],
    [319.0, 321.4],
    [321.4, 322.6],
@@ -105,6 +106,10 @@
    [323.8, 325.2],
    [325.3, 329.2]
   ]
+ },
+ "line_start_set": {
+  "_doc": "Song time a line starts at, where the aligner misses the voice: the Volunteer's \"no\" slides up an octave from 312.5 s before the held note the aligner finds at 313.9 s.",
+  "Outro|1": 312.5
  },
  "line_end_max": {
   "_doc": "Song time a line can't end after, where the voice goes on after its words: the wordless stretch after the first \"Ninety-nine\" (312.5-318 s).",

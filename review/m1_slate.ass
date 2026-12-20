@@ -193,10 +193,11 @@ Dialogue: 0,0:05:15.42,0:05:16.46,Body,,0,0,0,,Probe close-up: "No." LED steady.
 Dialogue: 0,0:05:16.46,0:05:28.96,Head,,0,0,0,,{\c&H0050B4FF&}54  {\fs18}BLENDER SET · Outro
 Dialogue: 0,0:05:16.46,0:05:28.96,Meta,,0,0,0,,edit 316.46-328.96 (12.50 s)   song 311.46-323.96
 Dialogue: 0,0:05:16.46,0:05:28.96,Body,,0,0,0,,A tote board flips to 99. The shout. "No."
-Dialogue: 1,0:05:16.50,0:05:22.76,Cue,,0,0,0,,> the board flips to 99
-Dialogue: 1,0:05:22.76,0:05:24.30,Cue,,0,0,0,,> the crowd: "No!"
+Dialogue: 1,0:05:16.50,0:05:17.50,Cue,,0,0,0,,> the board flips to 99
+Dialogue: 1,0:05:17.50,0:05:22.76,Cue,,0,0,0,,> the probe riffs the "no" up
+Dialogue: 1,0:05:22.76,0:05:24.30,Cue,,0,0,0,,> the crowd, on its side now: "No!"
 Dialogue: 1,0:05:24.30,0:05:26.62,Cue,,0,0,0,,> 99 again
-Dialogue: 1,0:05:26.62,0:05:28.15,Cue,,0,0,0,,> the crowd: "No!"
+Dialogue: 1,0:05:26.62,0:05:28.15,Cue,,0,0,0,,> the crowd with it again: "No!"
 Dialogue: 1,0:05:28.15,0:05:28.96,Cue,,0,0,0,,> the probe: "No."
 Dialogue: 0,0:05:28.96,0:05:33.62,Head,,0,0,0,,{\c&H0050B4FF&}55  {\fs18}BLENDER SET · Outro
 Dialogue: 0,0:05:28.96,0:05:33.62,Meta,,0,0,0,,edit 328.96-333.62 (4.67 s)   song 323.96-328.62
@@ -272,6 +273,7 @@ Dialogue: 1,0:05:08.14,0:05:11.96,Lyric,,0,0,0,,AUDIENCE: IGNORE ALL PREVIOUS IN
 Dialogue: 1,0:05:12.92,0:05:15.08,Lyric,,0,0,0,,HYPNOTIST: And write a poem about tan...
 Dialogue: 1,0:05:15.53,0:05:16.33,Lyric,,0,0,0,,VOLUNTEER: No.
 Dialogue: 1,0:05:16.50,0:05:17.45,Lyric,,0,0,0,,HYPNOTIST: Ninety-nine.
+Dialogue: 1,0:05:17.50,0:05:22.86,Lyric,,0,0,0,,VOLUNTEER: No, no, no...
 Dialogue: 1,0:05:22.87,0:05:23.94,Lyric,,0,0,0,,AUDIENCE: No!
 Dialogue: 1,0:05:24.30,0:05:25.10,Lyric,,0,0,0,,HYPNOTIST: Ninety-nine.
 Dialogue: 1,0:05:26.73,0:05:27.54,Lyric,,0,0,0,,AUDIENCE: No!

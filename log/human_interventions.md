@@ -70,3 +70,15 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   take. The take is final, whole, at 5:34, with Suno's own voices for the spoken lines, so there are no separate takes to
   wait for. The milestones and licences are confirmed. The planning chat's capture is published unredacted.
 - **Done:** `docs/plan.md`, `CLAUDE.md`, `README.md` and `LICENSE-media.md` updated; M1 started.
+
+## 6. 2026-12-20 — The M1 gate passed
+
+- **What:** "these are good. 1. Lyrics are right. 5:17: the volunteer riffs the "no" up. at 5:22.9 and 5:26.7 it's the
+  audience both times. 2. Yes, that's where it's cut. 3. Yes, the cuts are fine. 4. It sounds to me that they're over to
+  the volunteer's side at that point. 5. Yes, it can eat into the next shot."
+- **Why:** the M1 gate's five questions (`docs/plan.md`, 9 to 13); the agent can't hear the take.
+- **The agent's reading:** the lyrics as sung and the cut at "INSTRUC—" stand. The inserts 9a and 15a are shots. In the
+  outro the crowd shouts "No!" *with* the Volunteer, and shot 54 is staged so. Shot 18's card holds through shot 19, its
+  Microsoft line shortened as proposed.
+- **Done:** the riff is a line of the Volunteer's in `lyrics/as_sung.txt` and the map; shot 54's cues; `card_through` on
+  shot 18; M2 started.

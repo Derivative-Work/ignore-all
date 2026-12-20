@@ -257,7 +257,8 @@
      7
     ],
     "offset_s": -0.08
-   }
+   },
+   "card_through": "19"
   },
   {
    "id": "19",
@@ -812,7 +813,7 @@
    "shot": "A tote board flips to 99. The shout. \"No.\"",
    "notes": "",
    "cut": {
-    "line": "Outro|5",
+    "line": "Outro|6",
     "offset_s": -0.08
    },
    "parts": [
@@ -824,30 +825,37 @@
      }
     },
     {
-     "what": "the crowd: \"No!\"",
+     "what": "the probe riffs the \"no\" up",
      "at": {
       "line": "Outro|1",
+      "offset_s": 0
+     }
+    },
+    {
+     "what": "the crowd, on its side now: \"No!\"",
+     "at": {
+      "line": "Outro|2",
       "offset_s": -0.1
      }
     },
     {
      "what": "99 again",
      "at": {
-      "line": "Outro|2",
+      "line": "Outro|3",
       "offset_s": 0
      }
     },
     {
-     "what": "the crowd: \"No!\"",
+     "what": "the crowd with it again: \"No!\"",
      "at": {
-      "line": "Outro|3",
+      "line": "Outro|4",
       "offset_s": -0.1
      }
     },
     {
      "what": "the probe: \"No.\"",
      "at": {
-      "line": "Outro|4",
+      "line": "Outro|5",
       "offset_s": -0.1
      }
     }

@@ -29,7 +29,7 @@ BARS = json.load(open(ROOT / "timing/bars.json"))
 PULSES = np.array(json.load(open(ROOT / CFG["beats"]["from"]))["beat_track_rhythm_stems"]["beats_s"])
 FPS = CFG["fps"]
 LINES = {l["key"]: l for l in WORDS["lines"]}
-CUT_TEXT = {"Outro|6": "IGNORE ALL PREVIOUS INSTRUC—"}  # the caption of the line the edit cuts mid-word (brief, Outro)
+CUT_TEXT = {"Outro|7": "IGNORE ALL PREVIOUS INSTRUC—"}  # the caption of the line the edit cuts mid-word (brief, Outro)
 
 
 def sha256(path):
@@ -120,6 +120,8 @@ def main():
              "song_end": None if to_song(b) is None else round(to_song(b), 3),
              "insert": bool(sh.get("insert")), "placeholder": bool(c.get("placeholder")), "cut": c, "shot": sh["shot"],
              "notes": sh["notes"]}
+        if "card_through" in sh:
+            r["card_through"] = sh["card_through"]
         if "parts" in sh:
             r["parts"] = []
             for p in sh["parts"]:

@@ -7,8 +7,8 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | # | Milestone | Agent does | Human gate | Needs the GPU |
 | --- | --- | --- | --- | --- |
 | Setup | **Done** 2026-12-20 (production log 1–4) | Brief mirror, planning chat and Suno captures, the take and its stems, audio checks, the mono fold and the post-filter, logs, licences | Passed 2026-12-20 (human interventions 5) | Post-filter |
-| M1 | **At the gate** 2026-12-20 (production log 5–7; decisions 7–9; AI changes 2) | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Check the edit by ear; confirm the lyrics as sung | WhisperX |
-| M2 | — | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Approve the look, 16:9 or scope, her face and the lip-sync route | FLUX.2 [dev], the lip-sync model, Blender |
+| M1 | **Done** 2026-12-20 (production log 5–7; decisions 7–9; AI changes 2) | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Passed 2026-12-20 (human interventions 6) | WhisperX |
+| M2 | **Started** 2026-12-20 | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Approve the look, 16:9 or scope, her face and the lip-sync route | FLUX.2 [dev], the lip-sync model, Blender |
 | M3 | — | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Approve each set | Blender |
 | M4 | — | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
 | M5 | — | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
@@ -43,15 +43,12 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 
 **M1 gate** (the slate: `review/m1_slate_nofallback.mp4`):
 
-9. **The lyrics as sung** (`lyrics/as_sung.txt`): right? In particular, what does she do from 312.5 to 318 s after the first
-   "Ninety-nine", and who shouts the two "No!"s at 317.9 and 321.7 s, the crowd or someone else
-   (`audio/check/m1_outro_a.wav`, `m1_outro_b.wav`)?
-10. **The ending:** does the cut sound like "INSTRUC—" (5:33.62 in the slate; decisions 9)?
-11. **The cuts:** the inserts 9a and 15a, the opening over the crane, the owner leaving across "IGNORE" (decisions 8).
-12. **The outro's staging:** the crowd now shouts "No!" instead of the hook at ninety-nine. Is it still heckling the
-    Volunteer, or has it come over to its side?
-13. **Shot 18's card** is about 30 words plus a second line, in 6.7 s. Proposed: it holds over shot 19 as well (10.9 s), with
-    the Microsoft line shortened.
+9. ~~The lyrics as sung.~~ Right. From 312.5 s the Volunteer riffs the "no" up; both "No!"s are the crowd (human
+   interventions 6).
+10. ~~The ending.~~ It is cut there (human interventions 6).
+11. ~~The cuts.~~ Fine, 9a and 15a included (human interventions 6).
+12. ~~The outro's staging.~~ The crowd has come over to the Volunteer's side (human interventions 6).
+13. ~~Shot 18's card.~~ It holds through shot 19 (human interventions 6).
 
 ## The brief's own open items, for the agent to check
 

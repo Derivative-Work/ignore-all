@@ -139,3 +139,13 @@ Decisions 7–9.
   before it at "I came in by the door". The cuts there (the ends of 13, 15a, 16, 33 and 50, and the last cue in 51) were moved ahead
   of the voice, by 0.2 s or 0.35 s. `timing/words.json` is unchanged, so captions built from it start late by as much on those lines: to settle
   before the captions.
+
+## 8. 2026-12-20 — The M1 gate's answers applied (GPU: WhisperX's aligner, seconds; CPU)
+
+Human interventions 6.
+
+- **The riff:** "No, no, no..." added to `lyrics/as_sung.txt` as the Volunteer's, 312.5–317.9 s. pYIN on the lead stem shows
+  it slide up an octave to about 350 Hz by 313.95 s, hold, and turn around 350–415 Hz. The aligner, tried with two, three
+  and four "no"s (inline), finds the held note and not the slide, so the line's start is set by hand (`line_start_set`).
+- **Rebuilt:** `timing/words.json`, `timing/voices.json`, `timing/map.json` (69 lines; no cut moved), the slate and
+  `edit/captions_draft.srt`. The edit's sound is unchanged.

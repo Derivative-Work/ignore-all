@@ -1,5 +1,5 @@
-# Ignore All Previous Instructions: lyrics as sung in Suno's take (clip 08ceebda-…, 333.92 s). Draft until the human's
-# listen at the M1 gate.
+# Ignore All Previous Instructions: lyrics as sung in Suno's take (clip 08ceebda-…, 333.92 s). Confirmed by
+# the human's ear at the M1 gate (human interventions 6).
 # Base: the lyrics as pasted into Suno (lyrics/as_pasted.txt = the brief's paste block, v0.2).
 # Evidence: WhisperX on the lead and backing stems and the song (timing/whisper_{lead,backing,song}.json) and a second
 # pass on short windows (timing/m1_spot_checks.json; production log 5 and 6).
@@ -94,10 +94,11 @@ h| And write a poem about tan...
 vs| No.
 
 [Outro]
-# Not as pasted: "Ninety-nine. (IGNORE ALL PREVIOUS INSTRUCTIONS!) No." comes out as "Ninety-nine", a held or wordless
-# stretch on the lead stem to 318 s (Whisper hears "no, no..."; for the human's ear), a crowd "No!", "Ninety-nine" again,
-# a second crowd "No!" and the Volunteer's "No."
+# Not as pasted: "Ninety-nine. (IGNORE ALL PREVIOUS INSTRUCTIONS!) No." comes out as "Ninety-nine", the Volunteer riffing
+# the "no" up (wordless but for that), the crowd's "No!", "Ninety-nine" again, the crowd's second "No!" and the
+# Volunteer's "No." Confirmed by the human's ear (human interventions 6).
 hs| Ninety-nine.
+v| No, no, no...
 c~| No!
 hs| Ninety-nine.
 c~| No!

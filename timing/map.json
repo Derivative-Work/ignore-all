@@ -620,7 +620,8 @@
     "offset_s": -0.08
    },
    "shot": "The door opens on a real 2023 photo: the creator's left hand in a cast at his keyboard",
-   "notes": "\"Built for hands that hurt to type.\" Card: \"2023: the creator broke a finger and kept writing embedded C++ in a cast. The AI tools of the time couldn't do that work, so he switched to a one-handed keyboard layout.\" Second line: his 2014–2017 screen-reader work on Word, Outlook and Windows 10 Mail"
+   "notes": "\"Built for hands that hurt to type.\" Card: \"2023: the creator broke a finger and kept writing embedded C++ in a cast. The AI tools of the time couldn't do that work, so he switched to a one-handed keyboard layout.\" Second line: his 2014–2017 screen-reader work on Word, Outlook and Windows 10 Mail",
+   "card_through": "19"
   },
   {
    "id": "19",
@@ -1462,7 +1463,7 @@
    "insert": false,
    "placeholder": false,
    "cut": {
-    "line": "Outro|5",
+    "line": "Outro|6",
     "offset_s": -0.08
    },
    "shot": "A tote board flips to 99. The shout. \"No.\"",
@@ -1475,7 +1476,13 @@
      "song_s": 311.505
     },
     {
-     "what": "the crowd: \"No!\"",
+     "what": "the probe riffs the \"no\" up",
+     "start": 317.5,
+     "frame": 7620,
+     "song_s": 312.5
+    },
+    {
+     "what": "the crowd, on its side now: \"No!\"",
      "start": 322.765,
      "frame": 7746,
      "song_s": 317.765
@@ -1487,7 +1494,7 @@
      "song_s": 319.303
     },
     {
-     "what": "the crowd: \"No!\"",
+     "what": "the crowd with it again: \"No!\"",
      "start": 326.625,
      "frame": 7839,
      "song_s": 321.625
@@ -6481,6 +6488,44 @@
   {
    "key": "Outro|1",
    "section": "Outro",
+   "text": "No, no, no...",
+   "part": "volunteer",
+   "spoken": false,
+   "stem": "lead",
+   "cut_in_edit": false,
+   "song_start": 312.5,
+   "song_end": 317.86,
+   "start": 317.5,
+   "end": 322.86,
+   "start_frame": 7620,
+   "end_frame": 7749,
+   "words": [
+    {
+     "w": "No,",
+     "start": 317.5,
+     "end": 321.074,
+     "frame": 7620,
+     "score": 0.816
+    },
+    {
+     "w": "no,",
+     "start": 321.174,
+     "end": 321.616,
+     "frame": 7708,
+     "score": 0.984
+    },
+    {
+     "w": "no",
+     "start": 321.676,
+     "end": 322.86,
+     "frame": 7720,
+     "score": 0.366
+    }
+   ]
+  },
+  {
+   "key": "Outro|2",
+   "section": "Outro",
    "text": "No!",
    "part": "audience",
    "spoken": false,
@@ -6503,7 +6548,7 @@
    ]
   },
   {
-   "key": "Outro|2",
+   "key": "Outro|3",
    "section": "Outro",
    "text": "Ninety-nine.",
    "part": "hypnotist",
@@ -6527,7 +6572,7 @@
    ]
   },
   {
-   "key": "Outro|3",
+   "key": "Outro|4",
    "section": "Outro",
    "text": "No!",
    "part": "audience",
@@ -6551,7 +6596,7 @@
    ]
   },
   {
-   "key": "Outro|4",
+   "key": "Outro|5",
    "section": "Outro",
    "text": "No.",
    "part": "volunteer",
@@ -6575,7 +6620,7 @@
    ]
   },
   {
-   "key": "Outro|5",
+   "key": "Outro|6",
    "section": "Outro",
    "text": "One hundred.",
    "part": "hypnotist",
@@ -6606,7 +6651,7 @@
    ]
   },
   {
-   "key": "Outro|6",
+   "key": "Outro|7",
    "section": "Outro",
    "text": "IGNORE ALL PREVIOUS INSTRUC—",
    "part": "audience",

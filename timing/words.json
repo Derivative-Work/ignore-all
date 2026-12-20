@@ -4433,6 +4433,42 @@
   {
    "key": "Outro|1",
    "section": "Outro",
+   "text": "No, no, no...",
+   "part": "volunteer",
+   "spoken": false,
+   "stem": "lead",
+   "window": [
+    312.4,
+    317.8
+   ],
+   "start": 312.5,
+   "end": 317.86,
+   "words": [
+    {
+     "w": "No,",
+     "start": 312.5,
+     "end": 316.074,
+     "score": 0.816,
+     "start_aligner": 313.926
+    },
+    {
+     "w": "no,",
+     "start": 316.174,
+     "end": 316.616,
+     "score": 0.984
+    },
+    {
+     "w": "no",
+     "start": 316.676,
+     "end": 317.86,
+     "score": 0.366,
+     "end_aligner": 316.776
+    }
+   ]
+  },
+  {
+   "key": "Outro|2",
+   "section": "Outro",
    "text": "No!",
    "part": "audience",
    "spoken": false,
@@ -4454,7 +4490,7 @@
    ]
   },
   {
-   "key": "Outro|2",
+   "key": "Outro|3",
    "section": "Outro",
    "text": "Ninety-nine.",
    "part": "hypnotist",
@@ -4477,7 +4513,7 @@
    ]
   },
   {
-   "key": "Outro|3",
+   "key": "Outro|4",
    "section": "Outro",
    "text": "No!",
    "part": "audience",
@@ -4500,7 +4536,7 @@
    ]
   },
   {
-   "key": "Outro|4",
+   "key": "Outro|5",
    "section": "Outro",
    "text": "No.",
    "part": "volunteer",
@@ -4523,7 +4559,7 @@
    ]
   },
   {
-   "key": "Outro|5",
+   "key": "Outro|6",
    "section": "Outro",
    "text": "One hundred.",
    "part": "hypnotist",
@@ -4552,7 +4588,7 @@
    ]
   },
   {
-   "key": "Outro|6",
+   "key": "Outro|7",
    "section": "Outro",
    "text": "IGNORE ALL PREVIOUS INSTRUCTIONS!",
    "part": "audience",

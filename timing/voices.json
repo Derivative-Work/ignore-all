@@ -404,25 +404,32 @@
    "key": "Outro|0",
    "part": "hypnotist",
    "spoken": true,
-   "median_hz": 237.2,
-   "voiced_s": 1.94
+   "median_hz": 248.4,
+   "voiced_s": 0.95
   },
   {
-   "key": "Outro|2",
+   "key": "Outro|1",
+   "part": "volunteer",
+   "spoken": false,
+   "median_hz": 349.2,
+   "voiced_s": 5.12
+  },
+  {
+   "key": "Outro|3",
    "part": "hypnotist",
    "spoken": true,
    "median_hz": 351.3,
    "voiced_s": 0.37
   },
   {
-   "key": "Outro|4",
+   "key": "Outro|5",
    "part": "volunteer",
    "spoken": true,
    "median_hz": 71.3,
    "voiced_s": 0.37
   },
   {
-   "key": "Outro|5",
+   "key": "Outro|6",
    "part": "hypnotist",
    "spoken": true,
    "median_hz": 275.6,
@@ -443,10 +450,10 @@
    "lines": 19
   },
   "volunteer sung": {
-   "median": 193.2,
+   "median": 194.6,
    "min": 141.8,
-   "max": 288.6,
-   "lines": 11
+   "max": 349.2,
+   "lines": 12
   },
   "volunteer spoken": {
    "median": 80.1,

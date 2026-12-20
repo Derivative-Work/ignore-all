@@ -67,7 +67,7 @@ milestone status and open questions in `docs/plan.md`. Then read the latest entr
   One git commit per logged step. A contact sheet for every render goes to `review/<shot>.jpg`.
 - **Seeds:** every random process reads its seed from `config/seeds.json`; main 100 (the hundredth try, where the song
   cuts out; decisions 3).
-- **Shot IDs** (1–59, with the inserts 9a and 15a proposed at M1) never change: inserts take a letter suffix, removals retire their ID.
+- **Shot IDs** (1–59, with the inserts 9a and 15a, approved at M1) never change: inserts take a letter suffix, removals retire their ID.
 - **Large files** (audio, generated assets, renders, the edit) stay out of git; run `scripts/manifest.sh` after adding
   any. Log the command that regenerates them. Check `df -h ~` before big renders (140 GB free at setup, 86% used; a song
   leaves 20–50 GB).
