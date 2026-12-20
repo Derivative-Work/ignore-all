@@ -320,3 +320,21 @@ Human interventions 6.
   of its own fade in three places (543, 7749 and 7897, under 0.45). It is lit in shots 6, 17 to 22, 24, 25, 40 to 46, 48, 53 and 54, with
   fading tails in 7, 47 and 55.
 - Shots may override it: 46 dims, 53 holds steady.
+
+## 21. 2026-12-20 — M3: the street, first pass (Codex, CPU) and its stills at 1080p (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_04_street.md`, with the two street references, the two window references, the approved club and shot 6
+  attached. GPT-6.3 Astra at Extra High, 59 minutes. Report: `log/codex/m3_04_street_answer.md`.
+- **Made:** `blender/street.py` (shots 2 and 26, ten close-ups), `blender/build_street.py` → `assets/gen/blender/lib/street.blend` (49 MB,
+  670,000 faces), `blender/lib/gr_street.py`, `gr_prints.py` (four posters without words, `litho0–3.png`). `glass_room.py` now has the street
+  outside its window, `rival=dark|lit`, and shot 41.
+- **Stills:** `scripts/power_run.sh m3_street_1080` → `assets/gen/blender/m3/street_1080/` (19 at 1920x1080, 256 samples, 6 to 11 s each; shot
+  41 and the club's wide 18 s). Peak 9.3 GB RSS, 5.7 GB VRAM; lowest 24.3 GB RAM available; GPU 13.7 Wh, peak 408 W; UPS 31.0 Wh, peak
+  576 W (1 reading failed).
+- **Code read:** no network; its one subprocess runs `gr_prints.py`; writes only inside the repository.
+- **Looked at, every still.** The signs read in a second and are spelled right; the cues of shots 2 and 26 are on their frames; nothing in
+  the approved club changed. **Wrong:** four-pointed sparkles on the posters and a ray burst on the rival's blade, both too close to AI
+  companies' marks; the rival shows the club's own posters; the hands on one poster are claws; blank colonnades for shops and a street that
+  ends in a wall; a road like a canal; stone trim, kerb and gutter too clean; chase bulbs that read as brickwork; white specks on the
+  club's window; lines on the dark board; the stage column hides half the sign in shot 41.
+- Sent back to Codex as `m3_04b`.

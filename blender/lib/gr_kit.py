@@ -564,3 +564,100 @@ def weave(m, pitch, depth):
     bump = tree.nodes["Bump"]
     tree.links.new(product.outputs[0], bump.inputs["Height"])
     bump.inputs["Distance"].default_value = depth
+
+
+class Shader:
+    def __init__(self, m):
+        self.tree = m.node_tree
+
+    def node(self, kind, **props):
+        n = self.tree.nodes.new("ShaderNode" + kind)
+        for key, value in props.items():
+            setattr(n, key, value)
+        return n
+
+    def set(self, socket, value):
+        if isinstance(value, bpy.types.NodeSocket):
+            self.tree.links.new(value, socket)
+        else:
+            socket.default_value = value
+
+    def math(self, op, *args):
+        n = self.node("Math", operation=op)
+        for i, v in enumerate(args):
+            self.set(n.inputs[i], v)
+        return n.outputs[0]
+
+    def distance(self, point, center):
+        n = self.node("VectorMath", operation="DISTANCE")
+        self.set(n.inputs[0], point)
+        self.set(n.inputs[1], center)
+        return n.outputs["Value"]
+
+    def fade(self, radius):
+        return self.math("POWER", self.math("MAXIMUM", 0, self.math("SUBTRACT", 1, radius)), 2)
+
+
+def rounded_path(points, cut, closed=False, steps=12):
+    """Trim polyline corners and form a tangent quadratic elbow between the cuts."""
+    points = list(map(Vector, points))
+    result = []
+    for i, p in enumerate(points):
+        if not closed and i in (0, len(points) - 1):
+            result.append(p)
+            continue
+        a, b = points[i - 1] - p, points[(i + 1) % len(points)] - p
+        r = min(cut, 0.48 * a.length, 0.48 * b.length)
+        for j in range(steps + 1):
+            t = j / steps
+            result.append(p + r * ((1 - t) ** 2 * a.normalized() + t * t * b.normalized()))
+    return result
+
+
+def face_frame(x, y, z, w, h, section, mat, depth=None, bevel=None):
+    """Frame facing local -Y, sizes measured to centre of section."""
+    d = depth or section
+    b = min(section, d) * 0.19 if bevel is None else bevel
+    for s in (-1, 1):
+        box("Stile", (x + s * w / 2, y, z), (section, d, h + section), mat, b)
+        box("Rail", (x, y, z + s * h / 2), (w - section, d, section), mat, b)
+
+
+def repeat_mesh(master, loc, angle=0):
+    obj = attach(bpy.data.objects.new(master.name.split(".")[0], master.data))
+    obj.location = loc
+    obj.rotation_euler.z = angle
+    return obj
+
+
+class Masonry:
+    """Batch independent blocks sharing a finish before rounding their edges."""
+
+    def __init__(self):
+        self.blocks = {}
+
+    def add(self, centre, dims, mat):
+        verts, faces = self.blocks.setdefault(mat, ([], []))
+        x, y, z = centre
+        w, d, h = (v / 2 for v in dims)
+        n = len(verts)
+        verts.extend(
+            (x + i * w, y + j * d, z + s * h)
+            for s in (-1, 1)
+            for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1))
+        )
+        for quad in (
+            (3, 2, 1, 0),
+            (4, 5, 6, 7),
+            (0, 1, 5, 4),
+            (1, 2, 6, 5),
+            (2, 3, 7, 6),
+            (3, 0, 4, 7),
+        ):
+            faces.append(tuple(n + i for i in quad))
+
+    def build(self, name, bevel=0, segments=2):
+        for mat, (vertices, faces) in self.blocks.items():
+            o = mesh(name, (0, 0, 0), mat, vertices, faces, bevel)
+            if bevel:
+                o.modifiers[0].segments = segments

@@ -11,39 +11,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import sr_kit as k
 
 import gr_kit as kit
-from gr_kit import material, box, ball, rod, place
-
-
-class Shader:
-    def __init__(self, m):
-        self.tree = m.node_tree
-
-    def node(self, name, **props):
-        n = self.tree.nodes.new("ShaderNode" + name)
-        for key, value in props.items():
-            setattr(n, key, value)
-        return n
-
-    def set(self, socket, value):
-        if isinstance(value, bpy.types.NodeSocket):
-            self.tree.links.new(value, socket)
-        else:
-            socket.default_value = value
-
-    def math(self, op, *args):
-        n = self.node("Math", operation=op)
-        for i, v in enumerate(args):
-            self.set(n.inputs[i], v)
-        return n.outputs[0]
-
-    def distance(self, point, center):
-        n = self.node("VectorMath", operation="DISTANCE")
-        self.set(n.inputs[0], point)
-        self.set(n.inputs[1], center)
-        return n.outputs["Value"]
-
-    def fade(self, radius):
-        return self.math("POWER", self.math("MAXIMUM", 0, self.math("SUBTRACT", 1, radius)), 2)
+import gr_street as street
+from gr_kit import material, box, ball, rod, place, Shader
 
 
 def beacon(rig, back):
@@ -266,15 +235,7 @@ def house():
     light((6.8, 2, 2.7), "rim", 380, 3, (0, 1, 1))
     interior = set(bpy.context.scene.objects)
     place("Window", (6.916, 2, 0), -pi / 2)
-    box("Night", (14, 2, 3), (0.1, 30, 12), material("royal", glow=0.7))
-    for z in [1.51, 3.09]:
-        box("Dark border", (10.84, 3.1, z), (0.14, 5.83, 0.074), material("royal", glow=0.16), 0.025)
-    marquee = material("ivory", glow=0.87)
-    for i in range(34):
-        for z in (1.534, 3.066):
-            ball("Lamp", (10.776, 0.257 + i * 0.172, z), (0.036,) * 3, marquee)
-    for z, h, m, x in [(2.3, 1.6, navy, 11), (2.3, 1.43, material("key", glow=0.12), 10.9)]:
-        box("Rival marquee", (x, 3.1, z), (0.1, 5.8 if x == 11 else 5.48, h), m, 0.04)
+    street.load()
     light((6.8, 2, 2.7), "rim", 160, 3, (0, 1, 1))
     return [ceiling] + [obj for obj in bpy.context.scene.objects if obj not in interior]
 
@@ -458,6 +419,8 @@ def lighting():
 
 
 def camera(frame):
+    if shot == "41":
+        return k.camera("Volunteer", (-0.61, 3.48, 1.554), (0.84, 3.126, 1.461), 37, 6.3, 1.427)
     if shot == "3":
         t = (frame - 1) / 68
         t = t * t * (3 - 2 * t)
@@ -551,13 +514,16 @@ def main():
     wood = kit.finish("walnut", 7, 0.29, 0, (1, 11, 3))
     gold = kit.finish("gold", 94, 0.26, 0.76)
     cards = audience()
+    probe = bpy.data.objects["probe"]
+    seat = probe.location.copy(), probe.rotation_euler.copy()
+    reflectors = [card.location.copy() for card in cards]
     overhead = house()
     valance, front_line = stage()
     overhead.append(valance)
     beam = lighting()
     bpy.context.view_layer.update()
     print(scene.statistics(bpy.context.view_layer), flush=True)
-    scene.frame_end = 69 if shot == "3" else 1
+    scene.frame_end = street.LENGTH.get(shot, 1)
     first, last = map(int, opts.get("frames", f"1:{scene.frame_end}").split(":"))
     out = Path(opts["out"]).resolve()
     if not 1 <= first <= last <= scene.frame_end or (first != last and out.suffix == ".png"):
@@ -577,12 +543,24 @@ def main():
         if obj.type == "LIGHT" and obj.data.type == "AREA" and obj.visible_glossy
     ]
     for shot, f in views:
-        reverse = shot in ("5", "6")
+        stage_view = shot == "41"
+        street.animate(shot, f, opts.get("rival", "lit" if stage_view else "dark"))
+        if stage_view:
+            # Seat centre at deck + 726 mm. Aim the kit lens back to stage left.
+            probe.location = (0.84, 3.27, 1.376)
+            probe.rotation_euler = (-0.115, 0, -1.715)
+            cards[0].location = (0.287, 2.81, 1.907)
+            cards[1].location = (0.465, 3.802, 1.844)
+        else:
+            probe.location, probe.rotation_euler = seat
+            for card, position in zip(cards, reflectors):
+                card.location = position
+        reverse = shot in ("5", "6", "41")
         for source in sources:
             source.visible_glossy = not reverse and shot != "d_window"
         for card in cards:
             card.hide_render = not reverse
-        beam.hide_render = shot in ("plan", "4", "5", "6")
+        beam.hide_render = shot in ("plan", "4", "5", "6", "41")
         for obj in overhead:
             obj.hide_render = shot == "plan"
         for obj in front_line:
@@ -599,7 +577,9 @@ def main():
         scene.frame_set(f)
         camera(f)
         path = (
-            out if out.suffix == ".png" else out / (f"3_{f:03}.png" if shot == "3" else shot + ".png")
+            out
+            if out.suffix == ".png"
+            else out / (f"{shot}_{f:03}.png" if shot in ("3", "41") else shot + ".png")
         )
         if (first != last or "views" in opts) and path.exists():
             print("Existing", path)
