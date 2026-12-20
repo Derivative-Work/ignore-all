@@ -1,0 +1,3 @@
+start	end	stage
+2026-12-20T08:53:48-05:00	2026-12-20T08:54:33-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=3 frames=1:4 res=1920x1080 spp=96 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/scratch/m3rev/gpu
+2026-12-20T08:54:33-05:00	2026-12-20T08:55:38-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=d_owner views=d_owner,d_table,d_band,d_curtain res=1920x1080 spp=256 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/scratch/m3rev/gpu

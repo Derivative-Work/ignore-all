@@ -260,3 +260,24 @@ Human interventions 6.
 - **For:** the modeller to see the level of detail the human asked for (human interventions 7; decisions 11). None goes in the film.
 - **Looked at:** rich and usable. What the modeller must not copy: green leaves, olives and dials; letterlike marks and numerals; the
   owner's cheek in `ref_ringside` s101; the band lit from the front; booths in blue or tan; a radio's tuning dial on the tape recorder.
+
+## 17. 2026-12-20 — M3: The Glass Room in detail, first pass (Codex, CPU; GPU timing by the agent)
+
+- **Brief:** `log/prompts/codex/m3_01_club_detail.md`, with seven of the reference pictures. Codex (GPT-6.3 Astra, effort medium) ran for
+  about an hour; its report is `log/codex/m3_01_club_detail_answer.md`.
+- **Built:** `blender/lib/gr_kit.py` (shared helpers), `gr_people.py`, `gr_props.py`, `gr_stage.py`, `gr_house.py`, `blender/build_club.py`
+  → `assets/gen/blender/lib/club.blend` (127 MB) and `linen.blend`; `blender/glass_room.py` rewritten on them, with twelve close-up
+  cameras; `blender/club_sheet.py`. 1.59 million faces. Stills in `assets/gen/blender/m3/club/`; sheet `review/m3/club.jpg`.
+- **Code read by the agent:** no network, no text objects, writes only to `assets/gen/blender/` and `scratch/`. No sibling project touched.
+- **GPU timing:** `scripts/power_run.sh m3_club_gpu_test` → shot 3 at 1920x1080 and 96 samples takes 6.2 s a frame (the first, 10.9 s);
+  close-ups at 256 samples, 11 to 20 s. Peak 4.7 GB RSS, 5.0 GB VRAM; lowest 29.0 GB RAM available; GPU 6.5 Wh, peak 409 W; UPS 11.5 Wh,
+  peak 567 W (3 readings failed). Half of the budget, so there is room for more.
+- **Looked at, every still.** The layout, light, colour and probe are as approved. Good: the booths' tufting, the lamps, the microphone,
+  the television, the wall panels. **Not yet at the bar:**
+  - the owner: a seamless jacket like rubber, a collar like a neck brace, tan shoes, a hand in the air over the table;
+  - the band: the bass and its player are one blob with a polygonal outline; a snare in place of the bongos; the trumpet can't be read;
+  - glass is dark grey (too few light bounces); every table is laid alike; lamp cords are bent wire; linen looks like sandpaper;
+  - curtains hang short of the floor with a blue gap behind the band; the swags ripple instead of hanging; tassels are bells;
+  - broken white lines of light along the ceiling; the footlights are eggs in cups; the gold edge of the stage is in pieces;
+  - the main floor has no boards; carpet stretches on the steps; the bar is nearly empty; chairs' buttoning is flat.
+- Sent back to Codex as `m3_02`.
