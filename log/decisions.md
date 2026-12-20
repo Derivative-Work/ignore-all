@@ -159,3 +159,16 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
 - **Where it bears:** the neon's strike (2), the spotlights snapping on (25, 35), the final chorus's fast cuts (51), the tote board (54, 55), the
   rival's switches (27), and the film finish's flicker. Chasing bulbs are small and keep the frame's brightness even.
 - **Check:** the frame-to-frame brightness of each motion preview, and the whole edit at M6.
+
+## 17. 2026-12-20 — Nothing like the agents' mascots (agent)
+
+- **Why:** the brief says the rabbit (shot 31) is to be nothing like Meta's Muse character. Searched on 2026-12-20: Muse's default character
+  is "Jolly", round, plush, cream-white, with rosy cheeks and beady black eyes (Fortune, 2026-10-02; NBC News; Dezeen, 2026-09-25). OpenAI's
+  agent has its own, "Dots": round, brightly coloured cartoon blobs (TechCrunch, 2026-09-29).
+- **So:** the rabbit is a real, lean domestic rabbit (long upright ears, narrow face, short dense fur, pink-ruby eyes), never round, plush,
+  rosy-cheeked or toy-like, and wears nothing. The hill's set has no corporate blue and no loop or infinity shapes; the rival's set has
+  nothing round, coloured and cartoonish with or without a face. The mechanical hand is a machine with no character.
+- **Sources:** https://fortune.com/2026/10/02/meta-openai-ai-agent-mascots-jolly-dots-trust/,
+  https://www.nbcnews.com/tech/tech-news/meta-muse-ai-agent-response-animated-avatar-cute-rcna599736,
+  https://www.dezeen.com/2026/09/25/meta-debuts-tamagotchi-style-ai-agent/, https://techcrunch.com/2026/09/29/openai-launches-dots-its-bubbly-agentic-avatar/
+  (search results only; the pages were not opened).
