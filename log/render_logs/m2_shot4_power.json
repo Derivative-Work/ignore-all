@@ -1,0 +1,56 @@
+{
+  "name": "m2_shot4",
+  "run": {
+    "window": [
+      "2026-12-20T02:25:57-05:00",
+      "2026-12-20T02:31:59-05:00"
+    ],
+    "seconds": 362.1,
+    "gpu": {
+      "energy_wh": 49.663,
+      "samples": 363,
+      "peak_power_w": 581.06,
+      "mean_power_w": 492.5,
+      "peak_mem_mib": 31344.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 69.146,
+      "samples": 217,
+      "failed_samples": 0,
+      "peak_power_w": 765.0,
+      "mean_power_w": 690.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-20T02:26:06-05:00",
+        "2026-12-20T02:31:50-05:00"
+      ],
+      "seconds": 344.0,
+      "gpu": {
+        "energy_wh": 49.185,
+        "samples": 344,
+        "peak_power_w": 581.06,
+        "mean_power_w": 515.5,
+        "peak_mem_mib": 31344.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 67.74,
+        "samples": 208,
+        "failed_samples": 0,
+        "peak_power_w": 765.0,
+        "mean_power_w": 711.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py shot4_hyp"
+    }
+  ]
+}

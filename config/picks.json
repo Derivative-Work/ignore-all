@@ -1,6 +1,7 @@
 {
  "_doc": "Working picks, the AGENT'S, for tests only until the human picks (M2 gate, production log 9). stills: item -> take.",
  "stills": {
-  "hyp_a": "hyp_a_s100"
+  "hyp_a": "hyp_a_s100",
+  "shot4_hyp": "shot4_hyp_s100"
  }
 }

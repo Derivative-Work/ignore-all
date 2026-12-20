@@ -18,3 +18,7 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | hyp_d | 100 | 1088×1360 | `assets/gen/stills/hyp_d/hyp_d_s100.png` | 45.1 | 2026-12-20T01:55:52-05:00 |
 | hyp_d | 101 | 1088×1360 | `assets/gen/stills/hyp_d/hyp_d_s101.png` | 42.1 | 2026-12-20T01:56:34-05:00 |
 | hyp_d | 102 | 1088×1360 | `assets/gen/stills/hyp_d/hyp_d_s102.png` | 42.1 | 2026-12-20T01:57:16-05:00 |
+| shot4_hyp (refs: assets/gen/blender/m2/4.png, hyp_a) | 100 | 1280×720 | `assets/gen/stills/shot4_hyp/shot4_hyp_s100.png` | 91.2 | 2026-12-20T02:27:37-05:00 |
+| shot4_hyp (refs: assets/gen/blender/m2/4.png, hyp_a) | 101 | 1280×720 | `assets/gen/stills/shot4_hyp/shot4_hyp_s101.png` | 84.1 | 2026-12-20T02:29:01-05:00 |
+| shot4_hyp (refs: assets/gen/blender/m2/4.png, hyp_a) | 102 | 1280×720 | `assets/gen/stills/shot4_hyp/shot4_hyp_s102.png` | 84.3 | 2026-12-20T02:30:25-05:00 |
+| shot4_hyp (refs: assets/gen/blender/m2/4.png, hyp_a) | 103 | 1280×720 | `assets/gen/stills/shot4_hyp/shot4_hyp_s103.png` | 84.1 | 2026-12-20T02:31:50-05:00 |

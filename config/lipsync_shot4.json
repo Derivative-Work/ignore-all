@@ -27,8 +27,8 @@
    ]
   ]
  },
- "still": "",
- "prompt": "",
+ "still": "assets/gen/stills/shot4_hyp/shot4_hyp_s100.png",
+ "prompt": "A woman of about forty-five with chestnut-red hair set in short waves, in an ivory dinner jacket with a black satin shawl collar over a black silk blouse, stands in a warm spotlight on the stage of a late-1950s supper club and speaks to the audience, calm and amused. A chrome microphone stands beside her, a deep red velvet curtain hangs behind her, and the band behind her is in silhouette, out of focus. Medium shot, still camera.",
  "model": {
   "unet": "longcat-video-avatar/longcat_video_avatar_1.6_int8_convrot.safetensors",
   "dmd_lora": "longcat-video-avatar/longcat_video_avatar_1.6_dmd_lora_bf16.safetensors",

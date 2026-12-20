@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-20T02:26:06-05:00	2026-12-20T02:31:50-05:00	.venv/bin/python -I scripts/stills.py shot4_hyp

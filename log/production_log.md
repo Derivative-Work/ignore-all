@@ -207,3 +207,13 @@ Human interventions 6.
 - **The film finish on these frames:** warm whites drifted toward lime, against the no-green rule. `film.matrix` 0.24 → 0.19,
   and the green record now gives way to the red. Measured on the tablecloths: hue 23 to 25 degrees after, 28 to 31 before,
   25 to 33 in the render itself.
+
+## 13. 2026-12-20 — M2: the Hypnotist in shot 4's plate (GPU: FLUX.2)
+
+- **Run:** `scripts/comfy_batch.sh m2_shot4 '.venv/bin/python -I scripts/stills.py shot4_hyp'` → 4 takes at 1280x720, 84 to
+  91 s each. Two references: the Blender plate (`assets/gen/blender/m2/4.png`) as image 1 and the working face (`hyp_a` s100)
+  as image 2. Lowest 29.8 GB RAM available, peak 30.5 GB VRAM; GPU 49.7 Wh, peak 581 W; UPS 69.1 Wh, peak 765 W.
+- **Looked at:** `review/m2/shot4_still.jpg`. The face is the same woman in all four. s100 keeps the plate's camera, band,
+  microphone and curtain; s102 keeps them and adds a blue beam; s101 gives the band guitars; s103 redraws the stage. Lips
+  closed in all four.
+- **The agent's working pick for the lip-sync test:** s100 (`config/picks.json`, marked as the agent's).
