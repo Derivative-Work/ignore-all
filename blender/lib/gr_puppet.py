@@ -26,16 +26,13 @@ def finish(name, lo, hi, scale=0.25, grain=(1, 1, 1), rough=0.4, metal=0, height
 
 
 def materials():
-    global lime, skin, hair, cut, tea, white, ink, lip, brass, steel, line, wool, seam
+    global lime, skin, hair, tea, ink, brass, steel, line, wool, seam
     global leather, shoe, linen, silk, walnut, worn, glass, oak, repair
     lime = finish("Oil and beeswax", "#9d5022", "#f0bb6b", 0.087, (11, 10, 1), 0.32, height=0.066)
     skin = paint()
-    hair = finish("Chestnut lacquer", "#34130e", "#864124", 0.15, (7, 3, 2), 0.27)
-    cut = finish("Gouge", "#2b100b", "#4c2115", 0.4, rough=0.31)
+    hair = paint(True)
     tea = finish("Sepia", "#462315", "#8a4623", 0.43)
-    white = finish("Bone white", "#e3c894", "#fff5dc", 0.38, height=0.03)
     ink = finish("Indian ink", "#110a12", "#261615", 0.2, rough=0.24, height=0.018)
-    lip = finish("Carmine", "#7b2020", "#b7442b", 0.24)
     brass = finish("Handled brass", "#72401c", "#e8b86d", 0.65, (1, 1, 4), 0.28, 0.74, 0.062)
     steel = finish("Blued steel", "#28212a", "#85797a", 0.32, (1, 2, 6), 0.32, 0.72)
     line = finish("Linen cord", "#2d1813", "#754b31", 1, rough=0.49)
@@ -54,45 +51,77 @@ def materials():
     oak = finish("Honey oak", "#934b22", "#e9a54f", 0.051, (1, 10, 14), 0.335)
 
 
-def paint():
-    m = finish("Old distemper", "#dfa76a", "#f6c883", 0.076, (11, 11, 1), 0.39, height=0.038)
+def colour(sh, base, factor, pigment):
+    mix = sh.node("MixRGB")
+    for i, value in enumerate(
+        (factor, base, k.lin(pigment) if isinstance(pigment, str) else pigment)
+    ):
+        sh.set(mix.inputs[i], value)
+    return mix.outputs[0]
+
+
+def paint(crown=False):
+    # All colour, including the eyes, lives below a single satin finish.
+    if crown:
+        m = finish("Walnut stain", "#301713", "#512918", 0.067, (9, 7, 1.2), 0.53, height=0.055)
+    else:
+        m = finish("Old distemper", "#d39561", "#efbc82", 0.085, (8, 7, 1), 0.56, height=0.045)
     sh = Shader(m)
     n = sh.tree.nodes
     bs = n["Principled BSDF"]
     pos = sh.node("TexCoord").outputs["Object"]
-
-    def colouring(base, factor, colour):
-        mix = sh.node("MixRGB")
-        for i, value in enumerate((factor, base, k.lin(colour))):
-            sh.set(mix.inputs[i], value)
-        return mix.outputs[0]
-
     color = n["Color Ramp"].outputs[0]
-    for s in SIDES:
-        blush = sh.distance(pos, (s * 29, -40, 49))
-        color = colouring(color, sh.fade(sh.math("MULTIPLY", blush, 0.049)), "#d45331")
     noise = n["Noise Texture"].outputs[0]
-    for p, r in [((0, -51, 11), 8), ((0, -64, 45), 6.8)]:
-        d = sh.math("ADD", sh.math("MULTIPLY", sh.distance(pos, p), 1 / r), noise)
-        color = colouring(color, sh.math("LESS_THAN", d, 1.16), "#bb7039")
+    if crown:
+        wear = [((-8, -5, 84.9), 3.55), ((4, 1, 85.9), 4.3)]
+    else:
+        import subprocess
+
+        subprocess.run(
+            [str(k.ROOT / ".venv/bin/python"), "-B", str(k.ROOT / "blender/lib/gr_paint.py")],
+            check=True,
+        )
+        axes = sh.node("SeparateXYZ")
+        sh.set(axes.inputs[0], pos)
+        uv = sh.node("CombineXYZ")
+        for i, j, span, shift in ((0, 0, 80, 0.5), (1, 2, 90, 0)):
+            sh.set(uv.inputs[i], sh.math("MULTIPLY_ADD", axes.outputs[j], 1 / span, shift))
+        ink = sh.node("TexImage")
+        ink.image = bpy.data.images.load(str(LIB.with_name("distemper.png")))
+        ink.image.pack()
+        sh.set(ink.inputs[0], uv.outputs[0])
+        for s in SIDES:
+            warmth = sh.fade(sh.math("MULTIPLY", sh.distance(pos, (s * 17, -30, 32)), 0.049))
+            color = colour(sh, color, warmth, "#dc8555")
+        front = sh.math("LESS_THAN", axes.outputs[1], -6)
+        color = colour(sh, color, sh.math("MULTIPLY", front, ink.outputs[1]), ink.outputs[0])
+        wear = [((0, -42.2, 31.2), 3.45), ((-1, -35.6, 8.1), 3.15)]
+        wear.extend(((s * 36.5, 1.3, 42.5), 2.75) for s in SIDES)
     jitter = sh.node("TexNoise")
     sh.set(jitter.inputs[0], pos)
-    sh.set(jitter.inputs["Scale"], 0.32)
+    sh.set(jitter.inputs["Scale"], 0.55)
     warp = sh.node("VectorMath", operation="ADD")
     sh.set(warp.inputs[0], pos)
     sh.set(warp.inputs[1], jitter.outputs[1])
     v = sh.node("TexVoronoi", feature="DISTANCE_TO_EDGE")
     sh.set(v.inputs[0], warp.outputs[0])
-    sh.set(v.inputs["Scale"], 0.208)
+    sh.set(v.inputs["Scale"], 0.33)
     crack = sh.math(
         "MULTIPLY",
-        sh.math("LESS_THAN", v.outputs[0], 0.008),
-        sh.math("MAXIMUM", 0, sh.math("SUBTRACT", sh.math("MULTIPLY", jitter.outputs[0], 2), 0.84)),
+        sh.math("LESS_THAN", v.outputs[0], 0.009),
+        sh.math("MAXIMUM", 0, sh.math("MULTIPLY_ADD", jitter.outputs[0], 1.68, -0.56)),
     )
-    sh.set(bs.inputs[0], colouring(color, crack, "#70351b"))
+    color = colour(sh, color, crack, "#5e351d" if not crown else "#21100d")
+    fibres = colour(sh, k.lin("#e5b780"), noise, "#ffebbe")
+    for pt, r in wear:
+        d = sh.math("MULTIPLY", sh.distance(pos, pt), 1 / r)
+        rough = sh.math("MULTIPLY_ADD", noise, 0.48, sh.math("MULTIPLY", jitter.outputs[0], 0.72))
+        boundary = sh.math("ADD", d, rough)
+        color = colour(sh, color, sh.math("MULTIPLY_ADD", boundary, -4.2, 6.68), "#f9ddae")
+        color = colour(sh, color, sh.math("LESS_THAN", boundary, 1.30), fibres)
+    sh.set(bs.inputs[0], color)
     sh.set(n["Bump"].inputs["Height"], sh.math("SUBTRACT", noise, crack))
-    bs.inputs["Coat Weight"].default_value = 0.17
-    bs.inputs["Coat Roughness"].default_value = 0.32
+    bs.inputs["Specular IOR Level"].default_value = 0.29
     return m
 
 
@@ -136,125 +165,124 @@ def eyelet(p, r=3.2):
     roundel("Bush", (x, y, z - 4.9), 2.4, 0.95, steel, 0.24)
 
 
+# Sawn profile: radius across the grain, depth, then centre along Y.
 HEAD = [
-    (0, 1, 1, -17),
-    (2, 17, 15, -21),
-    (7, 28, 28, -19),
-    (15, 37, 37, -14),
-    (27, 44, 44, -9),
-    (44, 49, 49, -5),
-    (61, 51, 51, -1),
-    (84, 52, 52, 1),
-    (99, 48, 48, 1),
-    (111, 40, 40, 2),
-    (122, 23, 24, 3),
-    (126, 0.2, 0.2, 2),
+    (0, 0.1, 0.1, -14),
+    (1.8, 10.6, 13, -16),
+    (5, 15.5, 18.5, -15),
+    (9, 20.1, 22, -12),
+    (16, 23, 25.7, -7),
+    (24, 25.7, 28, -4.6),
+    (33, 27.8, 31.2, -1.7),
+    (42, 28.7, 32.4, 0.3),
+    (52, 28.2, 33, 1.4),
+    (62, 27.7, 31, 2.2),
+    (70, 24, 27, 2.5),
+    (76, 18, 21, 2.7),
+    (80.3, 9.5, 11.4, 2.8),
+    (82, 0.15, 0.15, 2.8),
 ]
-
-
-def front(x, z):
-    rx, ry, cy = profile(HEAD, z)
-    return cy - ry * sqrt(max(0, 1 - (x / rx) ** 2))
+PIN = 90.7
 
 
 def face():
+    # Leave the ears and nose in the blank. Narrow V-cuts mark the
+    # temples, eyebrow ledges and the return under the cheek bones.
     def skull(u, v):
-        z = v * 126
-        x, y, c = profile(HEAD, z)
-        return x * sin(tau * u), c - y * cos(tau * u), z
+        a = tau * u
+        z = v * 82
+        rx, ry, c = profile(HEAD, z)
+        sa, ca = sin(a), cos(a)
+        x = rx * sa
+        y = c - ry * ca
+        d = abs(x)
+        # Shallow strokes along the sides from a flat chisel.
+        scallop = abs(sin(13 * a + 0.29 * sin(z * 0.17 + a * 4))) ** 1.65
+        y += 0.137 * ca * scallop
+        x -= 0.139 * sa * scallop
+        if ca > 0:
 
-    surface("Limewood head", skin, 192, 132, skull, True)
+            def hill(a, b):
+                return exp(-a * a - b * b)
 
-    # Raised, round-ended brush strokes on the actual turned surface.
-    def brush(name, x, z, w, h, m, lift):
-        def pt(u, v):
-            a = tau * u
-            px = x + v * w * cos(a)
-            pz = z + v * h * sin(a)
-            return px, front(px, pz) - lift - 0.28 * (1 - v * v), pz
+            y += ca**0.6 * (
+                1.65 * hill((d - 12) / 8, (z - 42.8) / 4.15)
+                - 1.59 * hill((d - 10) / 13, (z - 49 + 0.085 * d) / 3.3)
+                - 1.87 * hill((d - 18) / 7.3, (z - 33 - 0.23 * (d - 16)) / 5.4)
+                + 0.76 * hill((d - 18) / 6.3, (z - 23 + 0.28 * (d - 17)) / 5.35)
+                - 1.22 * hill(d / 10, (z - 18.8) / 3.4)
+                + 0.86 * hill(d / 7, (z - 13.8) / 2)
+                - 0.94 * hill(d / 7, (z - 8) / 4)
+            )
+            # Bridge and two small alae, planed at different angles.
+            if 26 < z < 51 and d < 10:
+                w, h = profile(
+                    [
+                        (26, 3, 0),
+                        (28, 4.9, 3.4),
+                        (31, 5.3, 7.8),
+                        (33, 4.65, 7.1),
+                        (41, 4.25, 3.74),
+                        (48, 5.25, 1.13),
+                        (51, 5, 0.0),
+                    ],
+                    z,
+                )
+                y -= h * max(0, 1 - (d / w) ** 1.56) ** 1.41 + 3.49 * hill(
+                    (d - 4.13) / 1.92, (z - 29.9) / 2.12
+                )
+        # Relief-carved helix and a dish scooped into the side of the head.
+        if abs(sa) > 0.8:
+            q = (z - 38.4) / 10.9
+            t = (y - 0.2 - 1.76 * q) / 6.3
+            rho = sqrt(q * q + t * t)
+            if rho < 1.38:
+                ear = (
+                    4.16 * exp(-(rho**4))
+                    + 4.92 * exp(-(((rho - 0.72) / 0.184) ** 2))
+                    - 2.8 * exp(-((t + 0.17) ** 2 + (q + 0.14) ** 2) / 0.13)
+                    + 1.18 * exp(-(((t - 0.17 - 0.23 * q) / 0.125) ** 2) - 3 * q * q)
+                )
+                x += (1 if sa > 0 else -1) * (ear + 3.35 * t * exp(-(rho**6)))
+                y -= 0.25 * ear
+        return x, y, z
 
-        surface(name, m, 84, 12, pt, True)
+    surface("Limewood head", skin, 376, 194, skull, True)
 
-    for s in SIDES:
-        oval("Ear", (s * 50, 0, 54), (9, 7.3, 14.5), lime)
-        oval("Concha", (s * 52, -5.3, 54), (5, 2.8, 9.9), tea)
-        oval("Carved ear", (s * 51, -6.7, 53), (4, 2.6, 8), lime)
-
-        def lid(t, upper):
-            x = s * (21 + 12 * t)
-            z = 60 + 0.75 * t + (7.6 if upper else -5.4) * (1 - t * t) ** 0.84
-            return x, front(x, z) - 0.65, z
-
-        def sclera(u, v):
-            x, _, z = lid(2 * u - 1, False)
-            z += (lid(2 * u - 1, True)[2] - z) * v
-            return x, front(x, z) - 0.28, z
-
-        surface("Ivory enamel", white, 62, 16, sclera)
-        x = s * 20
-        brush("Iris", x, 60.9, 6.7, 6.6, tea, 0.48)
-        brush("Pupil", x, 60.7, 4.95, 5.5, ink, 0.61)
-        brush("Painted light", x - 1.75, 63.35, 1.47, 1.39, white, 0.82)
-        linework("Upper lid", lambda t: lid(2 * t - 1, True), 1.07, cut, taper=True)
-        linework("Lower lid", lambda t: lid(2 * t - 1, False), 0.43, tea, taper=True)
-
-        def brow(t):
-            x = s * (9 + 25 * t)
-            z = 78 - 4 * t + 3.3 * sin(pi * t) + (0.9 if s < 0 else 0)
-            return x, front(x, z) - 0.61, z
-
-        linework("Painted brow", brow, 1.82, hair, taper=True)
-
-    def nose(u, v):
-        z = 37 + 32 * v
-        w, h = profile(
-            [(37, 1, 1), (40, 6.2, 7.4), (45, 7.7, 11), (50, 6, 9), (60, 4.5, 2), (69, 2, 0)], z
-        )
-        x = w * (2 * u - 1)
-        return x, front(x, z) - h * sin(pi * u) ** 0.52 + 0.12, z
-
-    surface("Snub nose", skin, 56, 54, nose)
-    for s in SIDES:
-        oval("Nostril", (s * 3.42, -59.36, 40.55), (1.35, 1.1, 0.63), tea)
-
-    def smile(t):
-        x = 25 * t - 12.5
-        z = 25.7 + 3.8 * (2 * t - 1) ** 2 + 1.2 * t
-        return x, front(x, z) - 0.7, z
-
-    brush("Lower lip", 0, 25.4, 7.1, 2.58, lip, 0.32)
-    linework("Smile", smile, 1.05, cut, taper=True)
-    linework("Jaw cut", lambda t: skull(0.23 + 0.54 * t, 0.14 + 0.18 * (2 * t - 1) ** 2), 0.43, tea)
-
-    # Comb-over cut into the cap. Flutes converge at a crown off centre.
-    def lock(a, t, depth=0):
+    # Each long scallop is scooped out of the cap. Offset the field at
+    # the parting so the short side combs the other way.
+    def lock(u, t):
+        a = tau * u
         b = atan2(sin(a), cos(a))
-        hairline = (
-            34
-            + 62 * exp(-((abs(b) / 1.47) ** 4))
-            - 9 * exp(-(((b - 0.39) / 0.36) ** 2))
-            + 6 * exp(-(((b - 0.78) / 0.17) ** 2))
+        brow = (
+            28
+            + 35.9 * exp(-((abs(b) / 1.54) ** 5))
+            - 4.33 * exp(-(((b - 0.32) / 0.39) ** 2))
+            + 4.2 * exp(-(((b - 0.73) / 0.22) ** 2))
+            - 13 * exp(-(((abs(b) - 1.27) / 0.114) ** 2))
         )
-        hairline -= 18 * exp(-(((abs(b) - 1.28) / 0.14) ** 2))
-        z = hairline + (126 - hairline) * sin(1.569 * t)
+        z = brow + (82 - brow) * sin(pi * 0.5 * t)
         x, y, c = profile(HEAD, z)
-        ang = a - 0.85 * sin(t * 2.1) + 0.25 * t
-        ridge = 1.2 * sin(13 * a + sin(3 * a)) + 0.38 * cos(71 * a)
-        r = (3.6 + ridge + depth) * min(1, 0.18 + 18 * t) * (1 - t**4)
-        return (x + r) * sin(ang), c - (y + r) * cos(ang), z + 5 * t + 1.8 * sin(pi * t)
-
-    surface("Parted hair", hair, 360, 64, lambda u, v: lock(tau * u, v), True, 1.75)
-    for j in range(56):
-        a = tau * (j + 0.24 * sin(j * 3.6)) / 56
-        linework(
-            "Veiner",
-            lambda t: lock(a, 0.017 + t * (0.54 + 0.28 * sin(j * 18) ** 2), 0.05),
-            0.29 + 0.13 * sin(j * 12),
-            cut,
-            32,
-            True,
+        sweep = sin(1.93 * t)
+        ang = a - 0.59 * sweep + 0.066 * sin(3 * a + t) * sweep
+        wave = (
+            19 * a
+            + 0.85 * sin(5 * a + 1.7 * t)
+            + 0.44 * sin(10 * a + 4 * t)
+            + 0.15 * cos(2 * a - 9 * t)
         )
-    eyelet((0, 0, 135.7))
+        gouge = abs(sin(wave)) ** 0.47
+        ridge = 1.54 * gouge + 0.5 * abs(sin(wave * 2 - a)) ** 0.7 + 0.58 * sin(12 * a)
+        ridge -= 0.92 * exp(-(((b - 0.686) / 0.052) ** 2))
+        r = (1.54 + ridge) * min(1, 0.11 + 19 * t) * (1 - t**3)
+        return (
+            (x + r) * sin(ang),
+            c - (y + r) * cos(ang),
+            z + t * 2.83 + (0.82 * ridge + 0.68) * sin(pi * t),
+        )
+
+    surface("Gouged walnut hair", hair, 512, 80, lock, True, 0.58)
+    eyelet((0, 0, PIN - 2.3), 2.94)
 
 
 def hinge(p, r):
@@ -528,45 +556,143 @@ def pen():
     linework("Slit", lambda t: nib(0.5, t * 0.54), 0.12, ink)
 
 
-def digit(points, r):
-    pts = g.rounded_path(points, 5, False, 10)
-    cord("Carved finger", pts, r, lime)
-    for p in (pts[0], pts[-1]):
-        oval("Round end", p, (r,) * 3, lime)
-    d = (pts[-1] - pts[-2]).normalized()
-    rod(pts[-1] - 3.8 * d, pts[-1] - 3.48 * d, r + 0.06, tea, "Knuckle line")
+def digit(points, r, wood, nail, lateral=(1, 0, 0)):
+    # Sweep a section along the three bones. Transport the grain with
+    # the bend and cut the nail into the last phalanx.
+    rows = [(i, *p) for i, p in enumerate(points)]
+
+    def spine(t):
+        return V(profile(rows, max(0, min(t, 3))))
+
+    def frame(t):
+        along = (spine(t + 0.014) - spine(t - 0.014)).normalized()
+        up = along.cross(V(lateral)).normalized()
+        return spine(t), up.cross(along), up
+
+    def size(t):
+        return (
+            r
+            * profile(
+                [
+                    (0, 1.21),
+                    (0.69, 1.04),
+                    (0.97, 1.13),
+                    (1.29, 0.94),
+                    (1.9, 0.91),
+                    (2, 0.97),
+                    (2.22, 0.86),
+                    (2.62, 0.835),
+                    (2.84, 0.74),
+                    (2.96, 0.48),
+                    (3, 0.007),
+                ],
+                t,
+            )[0]
+        )
+
+    def finger(u, v):
+        t = 3 * v
+        org, w, n = frame(t)
+        a = tau * u
+        h = cos(a)
+        if h > 0:
+            h -= 0.115 * exp(-(((t - 2.58) / 0.36) ** 4)) * h**2
+        return org + size(t) * (sin(a) * w + h * n)
+
+    o = surface("Phalanges", wood, 32, 72, lambda u, v: finger(-u, v), True)
+    attr = o.data.attributes.new("Lime grain", "FLOAT_VECTOR", "POINT")
+    for i, pt in enumerate(attr.data):
+        a = -tau * (i % 32) / 32
+        t = (i // 32) / 24
+        pt.vector = (r * sin(a) + points[0][0], r * cos(a), t * 8)
+
+    def plate(u, v):
+        t = 2.28 + v * 0.574
+        a = 0.102 * (2 * u - 1) * (0.52 + 0.48 * sin(pi * v) ** 0.32)
+        return finger(a, t / 3) + frame(t)[2] * 0.039
+
+    surface("Fingernail", nail, 14, 17, lambda u, v: plate(1 - u, v))
+    rim = [plate(0, i / 16) for i in range(16, -1, -1)]
+    rim.extend(plate(i / 16, 0) for i in range(1, 17))
+    rim.extend(plate(1, i / 16) for i in range(1, 17))
+    cord("Nail cut", rim, 0.063, tea)
+    for t in (0.912, 1.994):
+        linework(
+            "Knuckle",
+            lambda u: finger((u - 0.5) * 0.245, (t + 0.054 * sin(pi * u)) / 3),
+            0.081,
+            tea,
+            20,
+            True,
+        )
 
 
 def hand(s):
     hinge(ZERO, 9.3)
-    oval("Palm", (0, -12, 1), (14, 14, 8.9), lime)
+    palm = finish("Waxed palm", "#b8743b", "#dfaa70", 0.139, (7, 0.66, 6), 0.49, height=0.056)
+    wood = finish(
+        "Along the fingers", "#bc7b42", "#e8ae6f", 0.177, (8, 8, 0.83), 0.46, height=0.044
+    )
+    sh = Shader(wood)
+    sh.set(
+        sh.tree.nodes["Vector Math"].inputs[0],
+        sh.node("Attribute", attribute_name="Lime grain").outputs["Vector"],
+    )
+    nail = finish("Cut nail", "#d59454", "#f7cb92", 0.24, rough=0.55, height=0.018)
+
+    def back(u, v):
+        w, d, h = profile(
+            [
+                (0, 7.26, 5.51, 1),
+                (0.47, 13.6, 7.41, 1.45),
+                (0.73, 12.37, 5.79, 1.27),
+                (0.87, 11.59, 4.74, 1),
+                (0.967, 9.15, 2.1, 1),
+                (1, 0.1, 0.1, 1),
+            ],
+            v,
+        )
+        a = tau * u
+        x = w * sin(a)
+        return x, -1 - 21 * v - 0.87 * cos(a), h + d * cos(a) + 0.24 * cos(1.04 * x + pi) * v * v
+
+    surface("Metacarpals", palm, 72, 38, back, True)
+    oval("Thenar pad", (-s * 8, -12, -1), (6.5, 8.4, 5.66), palm)
     eyelet((0, -9, 14), 2.9)
     if s < 0:
-        for i in range(4):
-            x = 9.3 - i * 6.15
-            digit(
-                [
-                    (x, -16, 3),
-                    (x + 1, -26 + i * 1.1, 4 - i),
-                    (x + 4, -30 + i * 1.52, -0.5 - i),
-                    (x + 6, -27 + i, -6 - i * 0.78),
-                ],
-                3.13 - i * 0.09,
-            )
-        digit([(10, -8, 1), (18, -12, 0), (22, -17, -2), (22, -24, -2)], 3.9)
+        paths = [
+            [
+                (8.66, -14.6, 2.3),
+                (11.36, -25.8, 5.08),
+                (16.5, -28.34, 2.36),
+                (20.35, -29.16, -4.17),
+            ],
+            [(2.88, -17, 2.65), (5.26, -27.6, 2.1), (10.8, -31.6, -4.34), (19.12, -26.33, -7.13)],
+            [(-3.18, -17, 1.85), (-1.1, -26.4, 0.9), (3.71, -30.5, -5.96), (8.56, -26.6, -9.18)],
+            [(-8.84, -16, 1.29), (-7.14, -24, -0.15), (-3.5, -27.8, -6.26), (0.31, -24, -9.7)],
+        ]
+        thumb = [
+            (9.8, -8.9, 0.65),
+            (17.28, -11.27, 0.46),
+            (22.7, -16.31, -0.7),
+            (24.62, -22.34, -2.29),
+        ]
     else:
-        for i in range(4):
-            x = i * 6.32 - 9.4
-            digit(
+        paths = []
+        for i, dy in enumerate([1.35, 0, 2.61, 5.45]):
+            x = i * 5.99 - 9
+            paths.append(
                 [
-                    (x, -15, 3),
-                    (x, -29 + i, -1),
-                    (x + 1, -34 + i * 1.6, -8),
-                    (x, -32 + i * 1.6, -13),
-                ],
-                3.1 - i * 0.085,
+                    (x, -17, 2.3),
+                    (x - 0.51, -27 + dy * 0.46, 1.4 - 0.28 * i),
+                    (x - 0.37, -34 + dy, -5.19),
+                    (x + i * 0.29, -34 + dy, -15.43 + 0.17 * i),
+                ]
             )
-        digit([(-10, -9, 1), (-17, -15, -2), (-18, -22, -9)], 3.9)
+        thumb = [(-10, -9, 1), (-15.2, -15, -1), (-18.48, -20.69, -5), (-19.78, -25.5, -11.2)]
+    for pts, r in zip(paths, [2.55, 2.63, 2.42, 2.16]):
+        digit(pts, r, wood, nail)
+    digit(thumb, 3.16, wood, nail, (0.42, 0, s))
 
 
 TIP = V((34, -36, -24))
@@ -854,46 +980,152 @@ def fruit(i, peeled=False):
         return d * sin(a), -d * cos(a) * (1 + 0.039 * cos(i)), z
 
     if peeled:
-        pith = finish("Pith", "#ffd494", "#fff3c5", 1.48, rough=0.68, height=0.45)
-        pulp = finish("Juice sacs", "#e96909", "#ffbe43", 1.31, (1, 1, 0.64), 0.27, height=0.32)
-        for j in range(10):
+        pith = finish("Spongy albedo", "#e8c987", "#fff9db", 2.34, rough=0.79, height=0.57)
+        sh = Shader(pith)
+        cells = sh.node("TexVoronoi")
+        sh.set(cells.inputs[0], sh.node("TexCoord").outputs["Object"])
+        sh.set(cells.inputs["Scale"], 2.54)
+        sh.set(sh.tree.nodes["Bump"].inputs["Height"], cells.outputs[0])
+        sh.set(sh.tree.nodes["Bump"].inputs["Strength"], 0.69)
+        fibre = finish("Loose fibres", "#edd5ae", "#fff6e3", 2.1, rough=0.66, height=0.043)
+        sh = Shader(fibre)
+        sh.set(sh.tree.nodes["Principled BSDF"].inputs["Transmission Weight"], 0.27)
+        pulp = finish(
+            "Juice sacs", "#db5304", "#ffae27", 1.13, (1.55, 1.55, 0.54), 0.31, height=0.175
+        )
+        sh = Shader(pulp)
+        cells = sh.node("TexVoronoi", feature="DISTANCE_TO_EDGE")
+        sh.set(cells.inputs[0], sh.tree.nodes["Vector Math"].outputs[0])
+        sh.set(cells.inputs["Scale"], 1.43)
+        sh.set(sh.tree.nodes["Bump"].inputs["Height"], sh.math("MINIMUM", cells.outputs[0], 0.27))
+        sh.set(sh.tree.nodes["Bump"].inputs["Strength"], 0.74)
+        sh.set(sh.tree.nodes["Principled BSDF"].inputs["Coat Weight"], 0.23)
+        veil = finish(
+            "Segment membrane", "#f6c889", "#fff6cb", 1.17, (1.29, 1.29, 0.43), 0.43, height=0.075
+        )
+        sh = Shader(veil)
+        sh.set(sh.tree.nodes["Principled BSDF"].inputs["Alpha"], 0.239)
 
-            def wedge(u, v):
-                a = (j + 0.5) * tau / 10
+        # One tapering lobe per segment with a transparent membrane that
+        # runs across its cheek and folds in the cleft between lobes.
+        count = 10
+
+        def edge(j):
+            a = j * tau / count
+            return a + 0.056 * sin(4 * a + 0.19) + 0.03 * sin(2 * a)
+
+        for j in range(count):
+
+            def wedge(u, v, offset=0):
+                a = 0.5 * (edge(j) + edge(j + 1)) + 0.037 * sin(pi * v + 0.33)
                 b = (v - 0.5) * pi
-                d = cos(b) * (12 + 10.2 * cos(tau * u))
-                w = cos(b) * 5.7 * sin(tau * u)
-                return d * sin(a) + w * cos(a), -d * cos(a) + w * sin(a), (h - 1.75) * sin(b)
-
-            surface("Segment", pulp, 36, 52, wedge, True)
-            for l in (-1, 1):
-                linework(
-                    "Membrane",
-                    lambda t: wedge(l * (0.154 + 0.006 * sin(t * 39 + j)), t),
-                    0.36,
-                    pith,
+                k = cos(tau * u)
+                radius = r - 2.42 + 0.41 * sin(j * 3.14 + 0.5) + 0.34 * sin(j * 9.83 + 3 * v)
+                radial = radius * (0.52 + 0.48 * (1 if k > 0 else -1) * abs(k) ** 0.71)
+                d = cos(b) * radial
+                w = d * (0.5 * (edge(j + 1) - edge(j))) * sin(tau * u) * 1.15
+                z = (h - 2.08 + 0.53 * cos(j * 7)) * sin(b) - 2.14 * exp(-((d / 4.21) ** 2)) * sin(
+                    b
                 )
+                d += cos(b) * offset
+                z += sin(b) * offset
+                return V((d * sin(a) + w * cos(a), -d * cos(a) + w * sin(a), z))
+
+            surface("Segment", pulp, 60, 48, wedge, True)
+            surface(
+                "Membrane",
+                veil,
+                32,
+                36,
+                lambda u, v: wedge(
+                    0.48 * (u - 0.5), 0.32 + 0.668 * v, 0.091 + 0.024 * sin(17 * u + 22 * v + j)
+                ),
+            )
+            if j not in (0, 1, 8, 9):
+                continue
+            for side in (-1, 1):
+                begin = 0.51 + 0.105 * sin(5 * j + side)
+                end = 0.91 + 0.065 * sin(12 * j + side)
+                linework(
+                    "Seam",
+                    lambda t: wedge(
+                        side * (0.145 + 0.009 * sin(9 * t + j)), begin + (end - begin) * t, 0.097
+                    ),
+                    0.094 + 0.025 * cos(j * 2 + side),
+                    fibre,
+                    37,
+                    True,
+                )
+            for a, b, c in {
+                0: [(0.058, 0.62, 0.79)],
+                1: [(-0.072, 0.57, 0.86), (-0.067, 0.71, 0.78)],
+                8: [(0.09, 0.64, 0.74)],
+                9: [(0.008, 0.47, 0.73), (-0.077, 0.78, 0.939)],
+            }[j]:
+
+                def thread(t):
+                    u = (
+                        a
+                        + 0.024 * sin(t * 6 + j)
+                        + 0.006 * sin(19 * t + j * 4)
+                        + 0.003 * sin(41 * t)
+                    )
+                    return wedge(u, b + (c - b) * t, 0.13 + 0.046 * sin(11 * t + j))
+
+                linework("Pith strand", thread, 0.095 + 0.019 * cos(22 * b), fibre, 32, True)
+        oval("Pith heart", (0, 0, h - 4.02), (3.02, 2.86, 1.63), pith)
+
+        def tear(u):
+            a = tau * u
+            b = atan2(sin(a), cos(a))
+            return min(
+                1,
+                0.386
+                + 0.34 * (1 - cos(a))
+                + 0.069 * sin(4 * a + 1.7)
+                + 0.034 * sin(9 * a)
+                + 0.016 * sin(17 * a + 0.34)
+                + 0.007 * sin(48 * a)
+                + 0.006 * sin(119 * a)
+                - 0.162 * exp(-(((b + 0.14) / 0.065) ** 2))
+                - 0.081 * exp(-(((b - 0.73) / 0.05) ** 2)),
+            )
 
         def flap(u, v):
-            top = 0.413 + 0.041 * sin(u * 11 + 1) + 0.024 * cos(19 * u) + 0.334 * (1 - cos(tau * u))
-            return peel(u, v * min(1, top))
+            return V(peel(u, v * tear(u)))
 
-        part = surface("Broken skin", m, 160, 62, flap, True, 1.72)
-        part.data.materials.append(pith)
-        part.modifiers[0].material_offset = 1
-        part.modifiers[0].material_offset_rim = 1
-        linework("Ragged edge", lambda t: flap(t, 1), 0.58, pith, 140)
-        for j in range(24):
-            u = rng.uniform(-0.19, 0.19)
+        surface("Torn peel", m, 384, 52, flap, True)
+
+        def lining(u, v):
+            t = tear(u)
+            a = tau * u
+            q = V(peel(u, t - v * 0.125))
+            return q.normalized() * (
+                q.length - 1.81 - 0.28 * sin(a * 11 + v * 4) - 0.18 * cos(82 * a + 12 * v)
+            )
+
+        surface("Inside rind", pith, 384, 16, lining, True)
+
+        def torn(u, v):
+            a = tau * u
+            t = flap(u, 1)
+            return t.lerp(lining(u, 0), v) + V(
+                (0, 0, (0.29 + 0.23 * sin(a * 49 + v) + 0.18 * cos(a * 89 - v * 5)) * sin(pi * v))
+            )
+
+        surface("Ragged lip", pith, 512, 7, torn, True)
+        for j in range(31):
+            a = 0.19 * sin(2.39 * j)
             linework(
-                "Albedo",
+                "Torn fibre",
                 lambda t: (
-                    V(peel(u + 0.005 * sin(t * 8 + j), 0.56 + t * (0.12 + 0.18 * sin(j) ** 2)))
-                    * 0.926
+                    torn(a + 0.0017 * t, 0.66 + 0.31 * t)
+                    + V((0, 0, t * (0.44 + 0.53 * sin(9 * j))))
                 ),
-                0.19,
-                pith,
-                20,
+                0.091,
+                fibre,
+                7,
+                True,
             )
     else:
         surface("Mandarin", m, 128, 78, peel, True)
@@ -1029,7 +1261,7 @@ def armature():
     return rig
 
 
-NAIL_XY = [(-477, 43), (-448, -59), (446, 61), (475, -31)]
+NAIL_XY = [(-521, 43), (-521, -59), (446, 61), (456, -53)]
 PLANK_Y = -191
 THICK = 36
 
@@ -1041,34 +1273,37 @@ def plank():
         [str(k.ROOT / ".venv/bin/python"), "-B", str(k.ROOT / "blender/lib/gr_stencil.py")],
         check=True,
     )
-    m = finish("Sawn pine", "#98512a", "#eec387", 0.013, (1, 17, 8), 0.59, height=0.74)
+    m = finish("Sawn pine", "#a05e34", "#d39d68", 0.023, (1, 21, 20), 0.64, height=0.53)
     sh = Shader(m)
     bs = sh.tree.nodes["Principled BSDF"]
-    tex = sh.node("TexImage")
-    tex.image = bpy.data.images.load(str(LIB.with_name("stencil.png")))
-    tex.image.colorspace_settings.name = "Non-Color"
-    tex.image.pack()
-    tex.extension = "CLIP"
     coord = sh.node("TexCoord").outputs["Object"]
     uv = sh.node("VectorMath", operation="MULTIPLY_ADD")
     sh.set(uv.inputs[0], coord)
     sh.set(uv.inputs[1], (1 / 1080, 1 / 220, 0))
     sh.set(uv.inputs[2], (0.5, 0.5, 0))
-    sh.set(tex.inputs[0], uv.outputs[0])
+
+    def grain_map(file):
+        tex = sh.node("TexImage")
+        tex.image = bpy.data.images.load(str(LIB.with_name(file + ".png")))
+        if file != "pine":
+            tex.image.colorspace_settings.name = "Non-Color"
+        tex.image.pack()
+        tex.extension = "EXTEND"
+        sh.set(tex.inputs[0], uv.outputs[0])
+        return tex.outputs[0]
+
     z = sh.node("SeparateXYZ")
     sh.set(z.inputs[0], coord)
-    mix = sh.node("MixRGB")
-    sh.set(
-        mix.inputs[0],
-        sh.math("MULTIPLY", tex.outputs[0], sh.math("GREATER_THAN", z.outputs[2], 17)),
-    )
-    sh.set(mix.inputs[1], sh.tree.nodes["Color Ramp"].outputs[0])
-    sh.set(mix.inputs[2], k.col("oxblood"))
-    sh.set(bs.inputs[0], mix.outputs[0])
-    # Small splinters along the sawn edges.
+    face = sh.math("GREATER_THAN", z.outputs[2], 17)
+    inked = colour(sh, grain_map("pine"), grain_map("stencil"), k.col("oxblood"))
+    sh.set(bs.inputs[0], colour(sh, sh.tree.nodes["Color Ramp"].outputs[0], face, inked))
+    sh.set(sh.tree.nodes["Bump"].inputs["Height"], grain_map("sawn"))
+    sh.set(sh.tree.nodes["Bump"].inputs["Strength"], 0.52)
+    end = finish("Sawn ends", "#683819", "#b27848", 0.43, (1, 1, 1.8), 0.78, height=1.17)
+    rough = Random(g.seed)
     path = [
         (-540, -104),
-        (-534, -109),
+        (-533, -109),
         (-497, -110),
         (-408, -109),
         (-399, -106),
@@ -1076,57 +1311,40 @@ def plank():
         (362, -110),
         (371, -107),
         (420, -109),
-        (539, -109),
-        (540, -67),
-        (537, -63),
-        (540, -58),
-        (540, 91),
-        (534, 103),
-        (479, 110),
-        (93, 109),
-        (71, 107),
-        (-10, 109),
-        (-536, 110),
-        (-540, 94),
+        (535, -109),
     ]
-    solid("Stencilled plank", (0, 0, 18), path, THICK, m, 1.38)
-    grain = finish("Latewood", "#6f331a", "#ae7240", 0.1, (1, 16, 9), 0.6)
-    pale = finish("Ragged cut", "#af6f3a", "#f4cd95", 0.12, rough=0.61)
-    for x, y, w in [(-389, -22, 19), (398, 33, 14), (251, -95, 11), (-171, 88, 9), (-512, 69, 6)]:
-        oval("Knot", (x, y, 36), (w, 0.54 * w, 0.36), grain)
-        for i in range(1, 9):
-
-            def swirl(t):
-                a = tau * t
-                r = w * (0.36 + i * 0.143 + 0.081 * sin(3 * a + i * 0.29))
-                return x + r * cos(a), y + 0.53 * r * sin(a) + 0.12 * r * cos(a), 36.3
-
-            linework("Growth ring", swirl, 0.18 + i * 0.043, pale if i < 5 else grain)
-    for i in range(191):
-        x = rng.uniform(-531, 520)
-        y = rng.uniform(-106, 105)
-        size = min(533 - x, rng.uniform(5, 91))
-        if abs(y) < 81 and abs(x) < 347:
-            continue
-        linework(
-            "Check",
-            lambda t: (x + size * t, y + 1.1 * t + 0.3 * sin(4 * t), 36.06),
-            rng.uniform(0.1, 0.61),
-            rng.choice((grain, pale)),
-            7,
-            True,
-        )
-    for j in range(96):
-        x = -527 + j * 11 + rng.uniform(-2, 2)
-        h = rng.uniform(6, 81)
-        linework(
-            "Saw kerf",
-            lambda t: (x + 13 * t - 4 * t * t, -108 + h * t, 36.04),
-            rng.uniform(0.13, 0.39),
-            pale,
-            8,
-            True,
-        )
+    path.extend((539 - rough.random() ** 2 * 3.5, y) for y in range(-106, 101, 3))
+    path.extend([(534, 103), (479, 110), (93, 109), (71, 107), (-10, 109), (-536, 110)])
+    path.extend((-539 + rough.random() ** 2 * 3.1, y) for y in range(106, -103, -2))
+    blank = solid("Stencilled plank", (0, 0, 18), path, THICK, m, 0.64)
+    blank.data.materials.append(end)
+    for polygon in list(blank.data.polygons)[2:]:
+        if abs(polygon.center.x) > 535:
+            polygon.material_index = 1
+    grain = finish("Bruised fibre", "#713a1d", "#9e6032", 0.11, (1, 14, 9), 0.6)
+    for s in SIDES:
+        for i in range(27):
+            x = s * rough.uniform(536, 539)
+            y = rough.uniform(-101, 101)
+            length = rough.uniform(3, 35)
+            z = rough.uniform(1, 35)
+            linework(
+                "Splinter",
+                lambda t: (x + s * t * 4, y + 0.55 * sin(pi * t), z + 0.64 * t),
+                rough.uniform(0.17, 0.66),
+                end,
+                6,
+                True,
+            )
+            if i % 3 == 1:
+                linework(
+                    "End check",
+                    lambda t: (x - s * length * t, y + 0.31 * sin(6 * t), 36.07),
+                    rough.uniform(0.11, 0.63),
+                    grain,
+                    9,
+                    True,
+                )
     for x, y in NAIL_XY + [(-499, -42), (382, -81), (-411, 66), (514, 44)]:
         oval("Bruise", (x, y, 36), (6.5, 5.2, 0.49), grain)
         box("Cut hole", (x, y, 36.5), (6.3, 4.4, 0.31), ink, 0.13, 0.17)
@@ -1229,7 +1447,7 @@ def rolled_sleeve():
     # The elbow end continues past the frame. A turned cuff over the forearm.
     chambray = finish("Cotton drill", "#49445a", "#9992a0", 0.76, (2, 1, 4), 0.72, nap=0.11)
     g.weave(chambray, 1.12, 0.00013)
-    for layer, (start, end, r) in enumerate(((169, 721, 50), (144, 203, 48), (167, 212, 53))):
+    for layer, (start, end, r) in enumerate(((169, 1030, 50), (144, 203, 48), (167, 212, 53))):
 
         def shirt(u, v):
             a = tau * u
@@ -1245,7 +1463,7 @@ def rolled_sleeve():
                 d += 4 * cos(tau * v + 0.34)
             return d * cos(a), y, d * sin(a)
 
-        surface("Rolled sleeve", chambray, 72, 80, shirt, True, 3.6)
+        surface("Rolled sleeve", chambray, 72, 125, shirt, True, 3.6)
         linework("Cuff seam", lambda t: shirt(t, 0.07), 0.63, repair, 96)
 
 
@@ -1354,13 +1572,13 @@ def build():
 def study_model(view):
     if view == "p_face":
         face()
-        return (0, -4, 64), 245, (-0.48, -1, 0.1)
+        return (0, -4, 44), 178, (-0.48, -1, 0.1)
     if view == "p_hands":
         hand(-1)
         before = len(g.current.objects)
         pen()
         mount("Holder", before, TIP, PEN_AXIS.to_track_quat("Z", "Y").to_matrix())
-        return (10, -21, 4), 125, (-0.27, -1, 0.48)
+        return (10, -21, 4), 120, (-0.27, -1, 0.48)
     if view == "p_suit":
         coat()
         for s in SIDES:

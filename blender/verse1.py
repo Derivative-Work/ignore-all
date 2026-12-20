@@ -17,12 +17,16 @@ LIFT, TURN, LISTEN = 40, 72, 83
 WORDS, WRITE, PLEASE, BOWL, BACK = 28, 61, 115, 189, 227
 DROP, SLIDE, RELEASE, KNEES, FOLD, BOW, REST = 3, 30, 39, 47, 60, 70, 90
 STRIKES = (12, 24, 36)
-NAILS, CREAK = 19, 52
+NAILS, FREE, CREAK, OPEN = 19, 45, 52, 75
+MOTES = 29
 ROLL, EDGE, TIP, CUT = 6, 29, 38, 41
 CUES = {"8": 89, "9": LISTEN, "9a": PLEASE, "10": KNEES, "11": STRIKES[-1], "12": CREAK, "52": CUT}
-# Local mm of the sideshow. In the club the boards lie at z=.45 m.
+# Workshop coordinates for the sideshow. In the club the boards lie at z=.45 m.
 ORIGIN = V((0.32, 3.51, 1.189))
 TRAP = V((-1.53, 3.43, 0.45))
+# The carved blank (85 workshop units) is one sixth of a small adult.
+UNIT = 0.00111
+FLOOR_DROP = 0.739 / UNIT
 OBJ = bpy.data.objects
 I = M.Identity(3)
 Z = V((0, 0, 1))
@@ -60,12 +64,71 @@ def scribble(j, t):
             + 1.58 * sin(a + 1.6 * cos(1.53 * a + j))
             + 1.49 * sin(a * 3.21 + j)
             + 0.6 * sin(a * 0.39),
-            p.TABLE + 1.32,
+            p.TABLE + 1.16,
         )
     )
 
 
 RUNS = [(WORDS, WRITE - 4), (WRITE, PLEASE), (122, 151), (157, 181)]
+
+
+def charge_nib():
+    """Rasterise arrival times once. Fibres wick the ink at the edges of a stroke."""
+    import numpy as np
+
+    scale = 24
+    w, h = 64 * scale, 36 * scale
+    arrival = np.full((h, w, 3), 999, dtype=np.int16)
+    fibres = np.random.default_rng(g.seed).normal(0, 0.035, (h, w))
+    yy, xx = np.mgrid[-14:15, -14:15]
+    for j, (start, end) in enumerate(RUNS):
+        for i in range(4801):
+            u = i / 4800
+            x, y, _ = scribble(j, u)
+            x, y = (x + 22) * scale, (y + 167.5) * scale
+            a, b = round(x), round(y)
+            tile = np.s_[b - 14 : b + 15, a - 14 : a + 15]
+            d = np.hypot(xx + a - x, yy + b - y) / scale + fibres[tile]
+            width = 0.219 + 0.043 * sin(142 * u + j) + 0.026 * cos(u * 17)
+            time = start + int(np.ceil((end - start) * u))
+            patch = arrival[tile]
+            np.minimum(
+                patch, time, out=patch, where=d[:, :, None] < (width + np.array([0, 0.063, 0.167]))
+            )
+    image = bpy.data.images.new("Capillary ink", width=w, height=h, float_buffer=True)
+    image.colorspace_settings.name = "Non-Color"
+    rgba = np.ones((h, w, 4), dtype=np.float32)
+    rgba[:, :, :3] = arrival / 1000
+    image.pixels.foreach_set(rgba.ravel())
+    image.update()
+    sh = g.Shader(OBJ["Pasteboard"].active_material)
+    uv = sh.node("VectorMath", operation="MULTIPLY_ADD")
+    sh.set(uv.inputs[0], sh.node("TexCoord").outputs["Object"])
+    sh.set(uv.inputs[1], (1 / 64, 1 / 36, 0))
+    sh.set(uv.inputs[2], (34 / 64, 17.5 / 36, 0))
+    tex = sh.node("TexImage", image=image, extension="EXTEND", interpolation="Closest")
+    sh.set(tex.inputs[0], uv.outputs[0])
+    times = sh.node("SeparateXYZ")
+    sh.set(times.inputs[0], tex.outputs[0])
+    clock = sh.node("Value").outputs[0]
+    strength = 0
+    for i, weight in enumerate((0.62, 0.242, 0.127)):
+        wet = sh.math("LESS_THAN", times.outputs[i], clock)
+        strength = sh.math("MULTIPLY_ADD", wet, weight, strength)
+    n = sh.tree.nodes
+    sh.set(
+        n["Principled BSDF"].inputs["Base Color"],
+        p.colour(sh, n["Color Ramp"].outputs[0], strength, "#231829"),
+    )
+
+    def stain(t):
+        clock.default_value = (t + 0.5) / 1000
+
+    return stain
+
+
+stain = None
+PEN_LIFTS = ((19, 62), (103, 149))
 
 
 def write(view, f):
@@ -78,12 +141,11 @@ def write(view, f):
         elif j and RUNS[j - 1][1] < t:
             u = ease(t, RUNS[j - 1][1], a)
             tip = tip.lerp(scribble(j, 0), u) + Z * (4 * sin(pi * u))
-        o = OBJ.get("Scratch %d" % j)
-        if o:
-            o.hide_render = progress == 0
-            pts = o.data.splines[0].points
-            for i, pt in enumerate(pts):
-                pt.co = (*scribble(j, min(i / (len(pts) - 1), progress)), 1)
+    if stain:
+        stain(t)
+    if view == "8":
+        for a, b in PEN_LIFTS:
+            tip.z += 8.7 * sin(pi * ease(f, a, b)) ** 2
     tip.z += 4 * (1 - ease(t, WORDS - 6, WORDS)) + 4 * ease(t, 182, 188)
     return tip
 
@@ -110,10 +172,12 @@ def pose(view, f):
     bow = ease(fall, FOLD - 2, BOW)
     settle = sin((fall - BOW) * 0.44) * (1 - ease(fall, BOW, REST)) if fall > BOW else 0
     # Pay out on the fly as he falls off the front left of the side table.
-    slide = V((-209 * slip - 65 * drop, -129 * slip - 95 * drop, -739 * drop))
+    slide = V((-209 * slip - 65 * drop, -129 * slip - 95 * drop, -FLOOR_DROP * drop))
     pull = ease(fall, DROP, DROP + 6)
-    control = V((0, 0, 529 + idle * 1.7 - 39 * pull - 46 * fold)) + slide
+    control = V((0, 0, 491 + idle * 1.7 - 39 * pull - 46 * fold)) + slide
     swing = rot(0.035 * idle - 0.091 * pull, -0.027 * idle + 0.16 * pull, 0.025 * idle)
+    breath = sin((f - 1) * 0.071) if view == "8" else 0
+    control += V((6.7 * breath, 0, 0))
     bone("Control", control, swing)
     # The bar carries the pose controls. Pull the master through the fall
     # and pay out line independently at each guide. Re-evaluate without history.
@@ -131,7 +195,7 @@ def pose(view, f):
         master["slack " + name] = ease(fall, DROP + 3 * j, 15 + 3 * j)
     control = master.location.copy()
     swing = master.rotation_quaternion.to_matrix()
-    slide = control - V((0, 0, 529 + idle * 1.7 - 39 * pull - 46 * fold))
+    slide = control - V((6.7 * breath, 0, 491 + idle * 1.7 - 39 * pull - 46 * fold))
 
     def hook(name):
         return control + swing @ (V(p.HOOKS[name]) - Z * 4)
@@ -145,6 +209,7 @@ def pose(view, f):
     lift, turn, look, bow = (master[prop] for prop in ("lift", "turn", "look", "bow"))
     head = rot(
         0.27
+        + 0.034 * breath
         - 0.39 * lift
         + 0.097 * look
         + 0.2 * slip
@@ -153,10 +218,10 @@ def pose(view, f):
         + 1.04 * bow
         + 0.061 * settle,
         -0.11 * turn - 0.17 * slip + 0.13 * drop + 0.018 * idle,
-        0.04 - 0.35 * turn + 0.77 * look - 0.23 * slip,
+        0.04 + 0.027 * breath - 0.35 * turn + 0.77 * look - 0.23 * slip,
     )
     bone("Head", neck, head)
-    anchors["Head"] = neck + head @ V((0, 0, 138))
+    anchors["Head"] = neck + head @ V((0, 0, p.PIN))
     for s, side in zip(p.SIDES, "LR"):
         thigh = hip + V((s * 30, 0, 0))
         # Knees tuck back under the hips, insteps trail after them.
@@ -249,7 +314,7 @@ def pose(view, f):
             (
                 -38 - 112 * roll - 110 * tumble - 196 * coast,
                 -209 - 47 * roll - 125 * tumble - 11 * coast,
-                233.2 - 230 * off - 739 * tumble + 12 * sin(pi * coast) * exp(-6 * coast),
+                233.2 - 230 * off - FLOOR_DROP * tumble + 12 * sin(pi * coast) * exp(-6 * coast),
             )
         )
         tip = tip.lerp(travel, release)
@@ -332,16 +397,14 @@ def stage(view):
         with bpy.data.libraries.load(str(p.LIB)) as (_, data):
             data.collections = ["Marionette", "Secretary", "Reservoir", "Fruit dish", "Roll", "Nib"]
         root = k.empty("Miniature stage", ORIGIN)
-        root.scale = (0.001,) * 3
+        root.scale = (UNIT,) * 3
         troupe = bpy.data.collections["Marionette"]
         bpy.context.scene.collection.children.link(troupe)
         for o in troupe.objects:
             if not o.parent:
                 o.parent = root
-        for j in range(len(RUNS)):
-            g.cord(
-                "Scratch %d" % j, [p.ZERO] * 181, 0.31, bpy.data.materials["Indian ink"]
-            ).parent = root
+        global stain
+        stain = charge_nib() if view in ("9a", "10", "52", "p_hands") else None
         for name, label, pos in [
             ("Secretary", "Writing desk", p.ZERO),
             ("Fruit dish", "Fruit bowl", p.BOWL),
@@ -373,8 +436,8 @@ def camera(view, f):
     # lens, view width and a direction towards the camera in puppet space
     target, w, direction, lens, stop = {
         "8": ((-193, -90, 433), 1860, (0.08, -1, 0.083), 56, 4),
-        "9": ((-37, -18, 348), 434, (0.36, -1, 0.037), 76, 9),
-        "9a": ((66, -91, 316 - 4 * t), 659 - 123 * t, (-0.156 + 0.105 * t, -1, 0.34), 67, 16),
+        "9": ((-29, -18, 330), 338, (0.36, -1, 0.037), 76, 9),
+        "9a": ((66, -91, 291 + 4 * t), 603 - 123 * t, (-0.156 + 0.105 * t, -1, 0.34), 67, 16),
         "10": ((-8, -99, 266), 1220, (-0.31 - 0.41 * ease(f, 24, 55), -1, 0.19), 51, 12),
         "52": (
             (124 + 70 * ease(f, 6, 43), -163, 251 - 60 * ease(f, 18, 48)),
@@ -383,10 +446,10 @@ def camera(view, f):
             67,
             11,
         ),
-        "p_face": ((2, -32, 364), 278, (-0.22, -1, 0.015), 72, 14),
+        "p_face": ((1, -21, 344), 185, (-0.33, -1, 0.015), 72, 14),
         "p_suit": ((0, -12, 224), 333, (-0.76, -1, 0.15), 67, 16),
         "p_hands": ((-9, -130, 254), 216, (-0.39, -1, 0.48), 66, 18),
-        "p_bar": ((0, -61, 505), 387, (0.31, -1, 0.37), 69, 20),
+        "p_bar": ((0, -61, 467), 387, (0.31, -1, 0.37), 69, 20),
         "p_tangerines": ((154, -158, 288), 269, (-0.16, -1, 0.42), 69, 18),
     }[view]
     if view == "10":
@@ -394,11 +457,12 @@ def camera(view, f):
         target = (
             -8 - 162 * ease(f, 6, 32) - 140 * t,
             -99 - 174 * t,
-            266 - 804 * t - 81 * ease(f, 50, 77),
+            266 - (FLOOR_DROP + 65) * t - 81 * ease(f, 50, 77),
         )
-        w -= 370 * ease(f, 43, 86)
-    target = ORIGIN + V(target) * 0.001
-    pos = target + V(direction).normalized() * (w * 0.001 * lens / 36)
+        w -= 304 * ease(f, 43, 86) + 66 * ease(f, 39, 47)
+    unit = 0.001 if view == "8" else UNIT
+    target = ORIGIN + V(target) * unit
+    pos = target + V(direction).normalized() * (w * unit * lens / 36)
     return k.camera(view, pos, target, lens, stop)
 
 
@@ -516,9 +580,9 @@ def cut_floor():
                     return
                 cut = g.solid(
                     "Lid stave" if moving else "Trimmed board",
-                    o.location,
+                    o.location + Z * (0.011 if moving else 0),
                     region,
-                    0.034,
+                    0.012 if moving else 0.034,
                     o.active_material,
                     0.0014,
                 )
@@ -578,13 +642,15 @@ def cut_floor():
     b = m.node_tree.nodes["Principled BSDF"]
     sh = g.Shader(m)
     coords = sh.node("TexCoord").outputs["Object"]
-    hot = sh.fade(sh.math("MULTIPLY", 1.79, sh.distance(coords, (-0.067, -0.256, 0))))
+    hot = sh.fade(sh.math("MULTIPLY", 1.53, sh.distance(coords, (-0.033, -0.054, 0))))
     color = sh.node("MixRGB")
     sh.set(color.inputs[0], hot)
     sh.set(color.inputs[1], k.lin("#310f08"))
     sh.set(color.inputs[2], k.lin("#ff9439"))
     sh.set(b.inputs["Emission Color"], color.outputs[0])
     g.box("Foot of well", (-1.53, 3.43, 0.417), (0.792, 0.788, 0.001), m)
+    # The recessed lip exposes this warm return beneath the opening.
+    g.box("Lit reveal", TRAP + V((0, -0.384, -0.011)), (0.774, 0.003, 0.034), m)
     for i in range(2):
         data = bpy.data.lights.new("Leak %d" % i, "POINT")
         obj = g.attach(bpy.data.objects.new("Leak", data))
@@ -615,65 +681,104 @@ def floor_scene(view):
         mallet.name = "Claw"
         g.place("Grip", (252, 103, 99), parent=mallet).name = "Striking hand"
         g.place("Brace", (-425, 91, 57), parent=plank).name = "Holding hand"
+        global sleeve_rest
+        sleeve_rest = []
+        for o in bpy.data.collections["Grip"].objects:
+            if o.type == "MESH" and o.name.startswith("Rolled sleeve"):
+                sleeve_rest.extend((v, v.co.copy()) for v in o.data.vertices if v.co.y > 214)
     if view == "12":
         from random import Random
 
         dust = Random(g.seed)
         m = g.material("key", rough=0.84, glow=1.15)
-        for i in range(97):
+        for i in range(MOTES):
             a = g.ball("Mote %d" % i, p.ZERO, (dust.uniform(0.39, 1.37),) * 3, m)
             a.parent = root
             a["path"] = (
                 dust.uniform(-373, 373),
                 dust.uniform(-402, -347),
                 dust.uniform(0, 31),
-                dust.uniform(60, 263),
+                dust.uniform(58, 166),
                 dust.uniform(-56, 55),
             )
+
+
+def swing_hammer(f, contact, seat):
+    # With the striking face centred at the origin in the hammer model,
+    # identity at each impact puts both planes into exact coincidence.
+    if f <= STRIKES[-1]:
+        hit = next(h for h in STRIKES if h >= f)
+        q = f - hit + 12
+        if hit == STRIKES[0]:
+            q = 3 + 0.75 * q
+        height = (1.0, 0.91, 1.04)[STRIKES.index(hit)]
+        up = height * ease(q, -0.95, 7) * (1 - ease(q, 7, 12) ** 1.48)
+    else:
+        dt = f - STRIKES[-1]
+        up = 0.236 * ease(dt, 0, 4) - 0.11 * ease(dt, 4, 9) + 0.68 * ease(dt, 9, 28)
+    # Flex about the elbow, then turn the hammer in the forearm.
+    # The forearm's longitudinal axis passes through wrist and elbow.
+    elbow = V((252, 103 + 247, 99))
+    flex = rot(-0.413 * up, 0, -0.146 * up)
+    roll = rot(0, 1.059 * up)
+    rotation = seat @ flex @ roll
+    place(OBJ["Claw"], contact + seat @ elbow - rotation @ elbow, rotation)
+    # Bend the cloth above the crook back up to the shoulder. Always
+    # work from the rest mesh, even if the requests are out of sequence.
+    direction = rotation.transposed() @ V((-0.07, 0.939, 0.336)) - V((0, 1, 0))
+    for vertex, rest in sleeve_rest:
+        bend = rest.y - 247
+        weight = max(0, bend) if abs(bend) > 33 else (bend + 33) ** 2 / 132
+        vertex.co = rest + direction * weight
+    sleeve_rest[0][0].id_data.update()
 
 
 def hammer(view, f):
     raising = view == "12"
     t = f if raising else 0
-    creak = ease(t, CREAK - 3, CREAK + 19)
-    wag = sin((t - CREAK) * 0.39) * exp(-max(0, t - CREAK) / 19) * ease(t, CREAK, CREAK + 6)
-    OBJ["Hatch"].rotation_euler.x = -0.082 * creak - 0.007 * wag
+    creak = ease(t, CREAK - 3, OPEN)
+    # A damped overshoot once the released end springs up.
+    wobble = (
+        sin((t - OPEN + 5) * 0.345)
+        * exp(-max(0, t - OPEN + 5) / 12)
+        * ease(t, OPEN - 10, OPEN - 2)
+        * (1 - ease(t, OPEN + 24, OPEN + 40))
+    )
+    OBJ["Hatch"].rotation_euler.x = -0.026 * creak - 0.002 * wobble
     plank = OBJ["Pine"]
-    # The first nail has caught. A wedge of daylight opens at the far end.
-    drive = sum(ease(f, hit - 2, hit) for hit in STRIKES) if view == "11" else 3
+    drive = sum(ease(f, hit - 1, hit) for hit in STRIKES) if view == "11" else 3
     rise = 3 - drive
-    r = rot(0.39 * creak + 0.058 * wag, -0.09 * creak - 0.034 * wag - 0.004 * rise, 0.014)
-    pos = V((0, p.PLANK_Y, 4.17 + rise * 2.33 + 165 * creak + 24 * wag))
+    bounce = 0
+    if view == "11":
+        for hit in STRIKES:
+            dt = f - hit
+            if 0 < dt < 6:
+                bounce += 8.9 * exp(-0.54 * dt) * abs(sin(1.19 * dt))
+    # The heads of the two left-hand nails define one stationary axis.
+    # Rotation around it also takes the board down onto its seat in 11.
+    hinge = V((p.NAIL_XY[0][0], 0, p.THICK + 2.15))
+    level = rot(z=0.014)
+    angle = 35 * pi / 180 * creak + 0.065 * wobble + (0.0048 * rise + 0.001 * bounce)
+    r = level @ rot(y=-angle)
+    pos = V((0, p.PLANK_Y, 4.17)) + level @ hinge - r @ hinge
     place(plank, pos, r)
-    if view == "p_trap":
-        plank.hide_render = True
+    plank.hide_render = view == "p_trap"
     for i, (x, y) in enumerate(p.NAIL_XY):
-        pull = ease(t, NAILS + i * 3, CREAK + 3 * i)
-        height = p.THICK + 2.15 + pull * (50 + 3 * i) + (rise * 14 if i == 3 else 0)
+        pull = ease(t, NAILS + (3 if i == 2 else 0), FREE - (3 if i == 3 else 0)) if i >= 2 else 0
+        height = p.THICK + 2.15 + pull * (51 if i == 3 else 46) + (rise * 13.5 if i == 3 else 0)
         nail = OBJ["Nail %d" % i]
         nail.hide_render = view == "p_trap"
-        place(nail, (x, y, height), rot(0.04 * i * pull, 0.08 * (i - 2) * pull, 0.17))
+        turn = rot(0.028 * i * pull, 0.066 * (i - 2) * pull, 0.17)
+        place(nail, (x, y, height), turn)
     if view == "11":
-        end = STRIKES[-1]
-        # At contact the hammer face and the struck ferrule share a plane.
-        if f <= end:
-            phase = f % 12
-            up = ease(phase, -6 if f < STRIKES[0] else 0, 7) * (1 - ease(phase, 7, 12))
-        else:
-            up = 0.26 * ease(f, end, end + 5) + 0.52 * ease(f, end + 6, end + 24)
-        pivot = V((252, 0, 65))
-        strike = pos + r @ (nail.location + V((0, 0, 2)))
-        swing = rot(0, 0.74 * up, 0.04 * up)
-        place(
-            OBJ["Claw"], strike + r @ (pivot - swing @ pivot + V((0, 44 * up, 38 * up))), r @ swing
-        )
+        swing_hammer(f, pos + r @ (nail.location + Z * 2), r)
     b = bpy.data.materials["Understage"].node_tree.nodes["Principled BSDF"]
-    b.inputs["Emission Strength"].default_value = 2.8 * creak
+    b.inputs["Emission Strength"].default_value = 4.38 * creak
     b.inputs["Base Color"].default_value = k.lin("#130b0f")
     for i in range(2):
-        bpy.data.lights["Leak %d" % i].energy = 0.43 * creak
+        bpy.data.lights["Leak %d" % i].energy = 1.18 * creak
     if raising:
-        for i in range(97):
+        for i in range(MOTES):
             mote = OBJ["Mote %d" % i]
             x, y, delay, h, drift = mote["path"]
             age = min(1, max(0, (t - CREAK - delay) / 56))
@@ -684,8 +789,8 @@ def hammer(view, f):
 
 def floor_camera(view, f):
     target, w, d, lens, stop = {
-        "11": ((0.105, -0.124, 0.07), 1.76, (0.12, -1, 1.43), 59, 10),
-        "12": ((0.0, -0.146, 0.17), 1.55, (-0.17, -1, 0.218), 57, 9),
+        "11": ((0.125, -0.124, 0.133), 1.71, (0.021, -1, 0.98), 59, 10),
+        "12": ((0.0, -0.146, 0.25), 1.76, (-0.17, -1, 0.218), 57, 9),
         "p_trap": ((0, 0, 0.012), 1.91, (-0.31, -1, 1.49), 64, 18),
         "p_board": ((0, -0.191, 0.034), 1.23, (0.08, -1, 1.35), 67, 14),
     }[view]

@@ -385,3 +385,25 @@ Human interventions 6.
   up from the card; the peeled tangerine's pith is noodles; FIXED is cut through by one horizontal line and barcode stripes, not stencil bridges;
   the pine is blotchy; the board in shot 12 levitates flat.
 - Sent back to Codex as `m3_05b`.
+
+## 25. 2026-12-20 — M3: the marionette, the trapdoor and the tangerines, fixes (Codex, CPU) and its stills at 1080p (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_05b_marionette_fixes.md` (nine items), with four of the 1080p stills attached; resumed thread
+  `01a29509-5ef5-7983-ab74-c1ca198f6cc6`, GPT-6.3 Astra at Extra High; 40 minutes (15:50 to 16:30). Report:
+  `log/codex/m3_05b_marionette_fixes_answer.md`.
+- **Changed:** `blender/lib/gr_puppet.py`, `gr_stencil.py`, `blender/verse1.py`; new `blender/lib/gr_paint.py` (the face's paint layer,
+  drawn with PIL in the project's Python, → `assets/gen/blender/lib/distemper.png`). The library is 522,536 polygons, built in 4.4 s; CPU
+  renders 2 min 39 s for the stills and 20 min 41 s for the 976 motion frames; peak 3.0 GB RSS. Code read: no network; its two subprocesses
+  run the project's own `gr_paint.py` and `gr_stencil.py`, which write only to `assets/gen/blender/lib/`.
+- **Stills:** the first pass's moved to `archive/m3/verse1_1080_r1/`; `m3_verse1b_1080` rendered only the close-ups, because `verse1.py`
+  skips a shot's frames that exist, so `m3_verse1b_1080_shots` rendered the rest after the old ones were moved. 28 in
+  `assets/gen/blender/m3/verse1_1080/`, 1920x1080, 256 samples, 3 to 6 s each; peak 4.3 GB VRAM, lowest 29.1 GB RAM available; GPU 5.4 Wh, UPS
+  17.7 Wh over the two runs.
+- **Sheets for the human:** `review/m3/verse1_shots.jpg`, `review/m3/verse1_closeups.jpg`; motion from Codex's 640x360 frames with the
+  edit's sound under them: `review/m3/verse1_8to12.mp4` (shots 8 to 12 back to back, 38.1 s), `review/m3/verse1_52.mp4`.
+- **Looked at:** the face is carved and painted now (flat almond eyes, thin brows, crazed paint, pale wear at the chin and nose tip, gouged
+  hair); the fingers are slender and grained along their length; the ink lies in the card and can't be read; FIXED has bridges only in the D,
+  with overspray; the pine has long grain and two knots; the peeled tangerine shows segments and torn rind. In 11 the hammer lands square at
+  12, 24 and 36; in 12 two nails draw out and the board pivots up on the others to about 35 degrees, with dust over the gap; 8 sways a little.
+  What looks like a B on his shoulder in 10 is the slotted head of the joint pin beside its screw eye. No green; no words but FIXED.
+- **Left:** the ears are still a little stuck on; the peeled tangerine's segments are smooth. Neither shows at the shots' sizes.
