@@ -96,7 +96,7 @@ def paint(crown=False):
         front = sh.math("LESS_THAN", axes.outputs[1], -6)
         color = colour(sh, color, sh.math("MULTIPLY", front, ink.outputs[1]), ink.outputs[0])
         wear = [((0, -42.2, 31.2), 3.45), ((-1, -35.6, 8.1), 3.15)]
-        wear.extend(((s * 36.5, 1.3, 42.5), 2.75) for s in SIDES)
+
     jitter = sh.node("TexNoise")
     sh.set(jitter.inputs[0], pos)
     sh.set(jitter.inputs["Scale"], 0.55)
@@ -113,6 +113,14 @@ def paint(crown=False):
     )
     color = colour(sh, color, crack, "#5e351d" if not crown else "#21100d")
     fibres = colour(sh, k.lin("#e5b780"), noise, "#ffebbe")
+    if not crown:
+        edge = sh.node("Attribute", attribute_name="Polished helix").outputs["Fac"]
+        color = colour(
+            sh,
+            color,
+            sh.math("MULTIPLY", edge, sh.math("MULTIPLY_ADD", noise, 2.85, -0.62)),
+            fibres,
+        )
     for pt, r in wear:
         d = sh.math("MULTIPLY", sh.distance(pos, pt), 1 / r)
         rough = sh.math("MULTIPLY_ADD", noise, 0.48, sh.math("MULTIPLY", jitter.outputs[0], 0.72))
@@ -185,12 +193,76 @@ HEAD = [
 PIN = 90.7
 
 
+def carved_ear(y, z):
+    """Relief in the blank, measured along and across the tilted ear."""
+    v = z - 39
+    u = y - 2.15 - 0.26795 * v
+    if abs(v) > 14 or abs(u) > 11:
+        return 0, 0
+
+    def smooth(t):
+        t = max(0, min(1, t))
+        return t * t * (3 - 2 * t)
+
+    def plane(x):
+        return max(0, 1 - abs(x) ** 1.37) ** 1.64
+
+    # Taper to a low lobe. The helix leaves the temple in front,
+    # turns over the fork, and dies into the lobe at the back.
+    a = (u + 0.39 * cos(v * 0.46)) / (5.37 + 0.112 * v)
+    b = (v - 0.3) / 10.05
+    rho = (abs(a) ** 2.35 + abs(b) ** 2.35) ** (1 / 2.35)
+    if rho > 1.57:
+        return 0, 0
+    base = smooth((1.39 - rho) * 2.29)
+    crest = smooth((a + 0.09 + 0.254 * (v - 3)) * 1.2 + 0.75) * smooth((v + 7.8) / 6.8)
+    edge = (rho - 0.905) * 6.4
+    rim = plane(edge / 1.57) * crest
+    height = (1.82 + 0.064 * v + 0.108 * u) * base
+    height += rim * 2.67
+    height -= 1.13 * plane((edge - 2.42) / 1.86) * smooth((a - 0.27) * 1.32) * smooth((v + 7) / 6)
+    # Concha, triangular fossa and the ascending fork of the antihelix.
+    height -= 3.14 * plane(((u + 0.64) / 3.64) ** 2 + ((v + 1.49) / 4.87) ** 2)
+    height -= 1.09 * plane(((u - 0.13) / 2.23) ** 2 + ((v - 4.56) / 2.13) ** 2)
+
+    def cut(x, y, X, Y, r):
+        dx, dy = X - x, Y - y
+        t = max(0, min(1, ((u - x) * dx + (v - y) * dy) / (dx * dx + dy * dy)))
+        return plane(sqrt((u - x - t * dx) ** 2 + (v - y - t * dy) ** 2) / r)
+
+    stem = max(
+        cut(-0.26, -5.54, 1.87, -3.07, 1.33),
+        cut(1.87, -3.07, 2.24, 0.43, 1.53),
+        cut(2.24, 0.43, 1.16, 2.42, 1.36),
+    )
+    fork = max(cut(1.16, 2.42, -2.64, 3.34, 1.13), cut(1.16, 2.42, 2.32, 5.89, 1.31))
+    height += max(stem * 1.38, fork * 1.29)
+    height += 2.19 * plane(((u + 3.25) / 1.48) ** 2 + ((v + 2.06) / 2.19) ** 2)
+    height += 0.87 * plane(((u + 0.17) / 2.85) ** 2 + ((v + 8.09) / 2.88) ** 2)
+    height += 0.079 * base * sin(3.6 * u + 0.45 * v + sin(0.71 * v))
+    return height, plane(edge / 0.54) * crest
+
+
 def face():
+    polish = []
+    # Keep the sampling on the face and refine around the ears alone.
+    angles = [tau * i / 376 for i in range(376)]
+    angles += [
+        tau * (i + j / 4) / 376
+        for i in range(376)
+        if abs(cos(i * tau / 376)) < 0.51
+        for j in (1, 2, 3)
+    ]
+    levels = [i * 82 / 194 for i in range(195)]
+    levels += [(i + j / 3) * 82 / 194 for i in range(56, 130) for j in (1, 2)]
+    angles.sort()
+    levels.sort()
+
     # Leave the ears and nose in the blank. Narrow V-cuts mark the
     # temples, eyebrow ledges and the return under the cheek bones.
     def skull(u, v):
-        a = tau * u
-        z = v * 82
+        a = angles[round(u * len(angles))]
+        z = levels[round(v * (len(levels) - 1))]
         rx, ry, c = profile(HEAD, z)
         sa, ca = sin(a), cos(a)
         x = rx * sa
@@ -231,23 +303,12 @@ def face():
                 y -= h * max(0, 1 - (d / w) ** 1.56) ** 1.41 + 3.49 * hill(
                     (d - 4.13) / 1.92, (z - 29.9) / 2.12
                 )
-        # Relief-carved helix and a dish scooped into the side of the head.
-        if abs(sa) > 0.8:
-            q = (z - 38.4) / 10.9
-            t = (y - 0.2 - 1.76 * q) / 6.3
-            rho = sqrt(q * q + t * t)
-            if rho < 1.38:
-                ear = (
-                    4.16 * exp(-(rho**4))
-                    + 4.92 * exp(-(((rho - 0.72) / 0.184) ** 2))
-                    - 2.8 * exp(-((t + 0.17) ** 2 + (q + 0.14) ** 2) / 0.13)
-                    + 1.18 * exp(-(((t - 0.17 - 0.23 * q) / 0.125) ** 2) - 3 * q * q)
-                )
-                x += (1 if sa > 0 else -1) * (ear + 3.35 * t * exp(-(rho**6)))
-                y -= 0.25 * ear
-        return x, y, z
+        relief, rub = carved_ear(y, z) if abs(sa) > 0.8 else (0, 0)
+        polish.append(rub)
+        return x + (relief if sa > 0 else -relief), y, z
 
-    surface("Limewood head", skin, 376, 194, skull, True)
+    head = surface("Limewood head", skin, len(angles), len(levels) - 1, skull, True)
+    head.data.attributes.new("Polished helix", "FLOAT", "POINT").data.foreach_set("value", polish)
 
     # Each long scallop is scooped out of the cap. Offset the field at
     # the parting so the short side combs the other way.
@@ -261,6 +322,7 @@ def face():
             + 4.2 * exp(-(((b - 0.73) / 0.22) ** 2))
             - 13 * exp(-(((abs(b) - 1.27) / 0.114) ** 2))
         )
+        brow += 19.7 * exp(-(((abs(b) - 1.79) / 0.293) ** 4))
         z = brow + (82 - brow) * sin(pi * 0.5 * t)
         x, y, c = profile(HEAD, z)
         sweep = sin(1.93 * t)
@@ -768,6 +830,9 @@ def bar():
 
 
 TABLE = 230
+CARD = (20, -121, TABLE + 0.58)
+STOCK = (124, 56, 1.16)
+POT = (-11, -171, TABLE)
 DESK = (100, -156, 0)
 BOWL = (154, -158, TABLE)
 SIDE = (210, -8, 0)
@@ -901,11 +966,11 @@ def furniture():
             oval("Dowel", (s * 54, 36 + 0.15 * (z - 121), z), (2, 2, 2), brass)
     rod((-54, 0, 45), (54, 0, 45), 3.4, walnut, "Stretcher")
     paper = finish("Vellum", "#e5cda3", "#fff2d6", 2.1, (1, 2, 1), 0.7, height=0.19)
-    box("Pasteboard", (12, -150, TABLE + 0.58), (83, 61, 1.16), paper, 0.49)
+    box("Pasteboard", CARD, STOCK, paper, 0.49)
 
 
 def inkpot():
-    loc = (66, -207, TABLE)
+    loc = POT
     lathe(
         "Cut ink pot",
         loc,
@@ -928,8 +993,10 @@ def inkpot():
         16,
     )
     lathe("Ink reservoir", loc, [(0, 3.98), (13.1, 3.98), (13.1, 13), (12, 12.6), (0, 12.6)], ink)
-    ring((66, -207, TABLE + 24), 8.8, 1.3, brass)
-    roundel("Pot lid", (66, -188, TABLE + 24), 10, 3, brass, 0.78).rotation_euler.x = 0.48
+    ring((loc[0], loc[1], TABLE + 24), 8.8, 1.3, brass)
+    roundel(
+        "Pot lid", (loc[0] + 19, loc[1], TABLE + 24), 10, 3, brass, 0.78
+    ).rotation_euler.y = -0.48
 
 
 def rind(i):
@@ -990,24 +1057,29 @@ def fruit(i, peeled=False):
         fibre = finish("Loose fibres", "#edd5ae", "#fff6e3", 2.1, rough=0.66, height=0.043)
         sh = Shader(fibre)
         sh.set(sh.tree.nodes["Principled BSDF"].inputs["Transmission Weight"], 0.27)
-        pulp = finish(
-            "Juice sacs", "#db5304", "#ffae27", 1.13, (1.55, 1.55, 0.54), 0.31, height=0.175
-        )
+        # Scattering distances in metres in the rendered scene. Both
+        # surfaces share the dry cuticle. The sacs push it up from below.
+        pulp = finish("Endocarp", "#db4700", "#ef4c00", 0.5, rough=0.48, height=0.015)
         sh = Shader(pulp)
-        cells = sh.node("TexVoronoi", feature="DISTANCE_TO_EDGE")
-        sh.set(cells.inputs[0], sh.tree.nodes["Vector Math"].outputs[0])
-        sh.set(cells.inputs["Scale"], 1.43)
-        sh.set(sh.tree.nodes["Bump"].inputs["Height"], sh.math("MINIMUM", cells.outputs[0], 0.27))
-        sh.set(sh.tree.nodes["Bump"].inputs["Strength"], 0.74)
-        sh.set(sh.tree.nodes["Principled BSDF"].inputs["Coat Weight"], 0.23)
-        veil = finish(
-            "Segment membrane", "#f6c889", "#fff6cb", 1.17, (1.29, 1.29, 0.43), 0.43, height=0.075
-        )
-        sh = Shader(veil)
-        sh.set(sh.tree.nodes["Principled BSDF"].inputs["Alpha"], 0.239)
-
-        # One tapering lobe per segment with a transparent membrane that
-        # runs across its cheek and folds in the cleft between lobes.
+        bs = sh.tree.nodes["Principled BSDF"]
+        bs.subsurface_method = "RANDOM_WALK"
+        for key, val in [
+            ("Subsurface Weight", 0.69),
+            ("Subsurface Radius", (1.0, 0.409, 0.14)),
+            ("Subsurface Scale", 0.0036),
+            ("Specular IOR Level", 0.254),
+            ("Coat Weight", 0),
+        ]:
+            sh.set(bs.inputs[key], val)
+        values = sh.node("SeparateXYZ")
+        sh.set(values.inputs[0], sh.node("Attribute", attribute_name="Vesicles").outputs["Vector"])
+        juice, edge_light, fold = values.outputs
+        color = colour(sh, k.lin("#d73e01"), juice, "#fd6301")
+        color = colour(sh, color, edge_light, "#ff951c")
+        color = colour(sh, color, fold, "#942405")
+        sh.set(bs.inputs[0], color)
+        sh.set(bs.inputs["Roughness"], sh.math("MULTIPLY_ADD", juice, -0.167, 0.543))
+        vein = finish("Fibrous vein", "#db721a", "#ffbc59", 1.6, rough=0.59, height=0.012)
         count = 10
 
         def edge(j):
@@ -1031,18 +1103,60 @@ def fruit(i, peeled=False):
                 z += sin(b) * offset
                 return V((d * sin(a) + w * cos(a), -d * cos(a) + w * sin(a), z))
 
-            surface("Segment", pulp, 60, 48, wedge, True)
-            surface(
-                "Membrane",
-                veil,
-                32,
-                36,
-                lambda u, v: wedge(
-                    0.48 * (u - 0.5), 0.32 + 0.668 * v, 0.091 + 0.024 * sin(17 * u + 22 * v + j)
-                ),
+            # More cuts across the visible face. The growing end of a sac
+            # is broader. Stagger the rows and follow the radial fan.
+            exposed = j not in (4, 5)
+            samples = 192 if exposed else 40
+            depth = 132 if exposed else 40
+            detail = []
+
+            def skin(u, v):
+                if not exposed:
+                    detail.extend((0.39, 0, 0))
+                    return wedge(u, v)
+                u = u - 0.5
+                u = 0.44 * u + 0.28 * (2 * u) ** 9
+                q = abs(u)
+                length = cos(pi * (v - 0.5))
+                fan = (
+                    61 * u * (0.69 + 0.31 * length)
+                    + 0.25 * sin(28 * v + u * 27 + j)
+                    + 0.17 * sin(14 * v + u * 101 - j)
+                    + 0.085 * sin(88 * v + 147 * u + j)
+                )
+                row = round(fan)
+                along = (
+                    v * (13.4 + 1.64 * sin(37.13 * row + j))
+                    + 0.29 * sin(21 * v + row)
+                    + 0.451 * sin(5.34 * row + j)
+                    + 0.095 * sin(151 * u + 24 * v)
+                )
+                t = along % 1
+                width = 0.54 * (0.61 + 0.78 * t)
+                swell = max(0, 1 - ((fan - row) / width) ** 2 - (2 * t - 1) ** 2) ** 0.63
+                swell *= max(0, min(1, 2 * length)) * max(0, min(1, (0.18 - q) * 28))
+                pale = exp(-(((q - 0.125) / 0.014) ** 2)) * 0.47
+                groove = max(0, min(1, (q - 0.131) * 29))
+                detail.extend((swell, pale, groove))
+                return wedge(u, v, swell * 0.14)
+
+            segment = surface("Membrane over sacs", pulp, samples, depth, skin, True)
+            segment.data.attributes.new("Vesicles", "FLOAT_VECTOR", "POINT").data.foreach_set(
+                "vector", detail
             )
             if j not in (0, 1, 8, 9):
                 continue
+            for i in range(5):
+                base = 0.48 + 0.06 * i + 0.024 * sin(i * 4 + j)
+                side = (-1) ** (i + j)
+
+                def vessel(t):
+                    u = side * (
+                        0.125 - 0.085 * t + 0.006 * sin(6 * t + j + i) + 0.002 * sin(17 * t)
+                    )
+                    return wedge(u, base + t * (0.093 + 0.036 * cos(i + j)), 0.084)
+
+                linework("Vein", vessel, 0.033, vein, 28, True)
             for side in (-1, 1):
                 begin = 0.51 + 0.105 * sin(5 * j + side)
                 end = 0.91 + 0.065 * sin(12 * j + side)
@@ -1550,6 +1664,11 @@ def stage_props():
 
 
 def build():
+    import subprocess
+
+    subprocess.run(
+        [str(k.ROOT / ".venv/bin/python"), "-B", str(k.ROOT / "blender/lib/gr_pen.py")], check=True
+    )
     groups = []
     for name, builder in [
         ("Marionette", armature),

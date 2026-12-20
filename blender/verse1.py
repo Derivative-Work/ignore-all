@@ -11,10 +11,11 @@ sys.path[:0] = [str(Path(__file__).parent / p) for p in ("lib", ".")]
 import gr_kit as g
 import sr_kit as k
 import gr_puppet as p
+from gr_pen import WORDS, DIPS, THIRD_END, LAST, WORD_END, STOP
 
 LENGTH = {"8": 177, "9": 173, "9a": 256, "10": 123, "11": 70, "12": 115, "52": 62}
 LIFT, TURN, LISTEN = 40, 72, 83
-WORDS, WRITE, PLEASE, BOWL, BACK = 28, 61, 115, 189, 227
+PLEASE, BOWL, BACK = 115, THIRD_END + 1, WORD_END
 DROP, SLIDE, RELEASE, KNEES, FOLD, BOW, REST = 3, 30, 39, 47, 60, 70, 90
 STRIKES = (12, 24, 36)
 NAILS, FREE, CREAK, OPEN = 19, 45, 52, 75
@@ -52,102 +53,108 @@ def place(o, pos, r=I):
     o.rotation_euler = r.to_euler()
 
 
-def scribble(j, t):
-    x = -18 + t * (54 - 4 * sin(j * 7))
-    a = 2 * pi * t * (10 + j * 0.65)
-    # Asymmetric scratches with no alphabet or repeated glyphs.
-    return V(
-        (
-            x + 1.4 * sin(a * 1.73),
-            -163
-            + j * 9
-            + 1.58 * sin(a + 1.6 * cos(1.53 * a + j))
-            + 1.49 * sin(a * 3.21 + j)
-            + 0.6 * sin(a * 0.39),
-            p.TABLE + 1.16,
-        )
-    )
-
-
-RUNS = [(WORDS, WRITE - 4), (WRITE, PLEASE), (122, 151), (157, 181)]
-
-
-def charge_nib():
-    """Rasterise arrival times once. Fibres wick the ink at the edges of a stroke."""
-    import numpy as np
-
-    scale = 24
-    w, h = 64 * scale, 36 * scale
-    arrival = np.full((h, w, 3), 999, dtype=np.int16)
-    fibres = np.random.default_rng(g.seed).normal(0, 0.035, (h, w))
-    yy, xx = np.mgrid[-14:15, -14:15]
-    for j, (start, end) in enumerate(RUNS):
-        for i in range(4801):
-            u = i / 4800
-            x, y, _ = scribble(j, u)
-            x, y = (x + 22) * scale, (y + 167.5) * scale
-            a, b = round(x), round(y)
-            tile = np.s_[b - 14 : b + 15, a - 14 : a + 15]
-            d = np.hypot(xx + a - x, yy + b - y) / scale + fibres[tile]
-            width = 0.219 + 0.043 * sin(142 * u + j) + 0.026 * cos(u * 17)
-            time = start + int(np.ceil((end - start) * u))
-            patch = arrival[tile]
-            np.minimum(
-                patch, time, out=patch, where=d[:, :, None] < (width + np.array([0, 0.063, 0.167]))
-            )
-    image = bpy.data.images.new("Capillary ink", width=w, height=h, float_buffer=True)
-    image.colorspace_settings.name = "Non-Color"
-    rgba = np.ones((h, w, 4), dtype=np.float32)
-    rgba[:, :, :3] = arrival / 1000
-    image.pixels.foreach_set(rgba.ravel())
-    image.update()
-    sh = g.Shader(OBJ["Pasteboard"].active_material)
-    uv = sh.node("VectorMath", operation="MULTIPLY_ADD")
-    sh.set(uv.inputs[0], sh.node("TexCoord").outputs["Object"])
-    sh.set(uv.inputs[1], (1 / 64, 1 / 36, 0))
-    sh.set(uv.inputs[2], (34 / 64, 17.5 / 36, 0))
-    tex = sh.node("TexImage", image=image, extension="EXTEND", interpolation="Closest")
-    sh.set(tex.inputs[0], uv.outputs[0])
-    times = sh.node("SeparateXYZ")
-    sh.set(times.inputs[0], tex.outputs[0])
-    clock = sh.node("Value").outputs[0]
-    strength = 0
-    for i, weight in enumerate((0.62, 0.242, 0.127)):
-        wet = sh.math("LESS_THAN", times.outputs[i], clock)
-        strength = sh.math("MULTIPLY_ADD", wet, weight, strength)
-    n = sh.tree.nodes
-    sh.set(
-        n["Principled BSDF"].inputs["Base Color"],
-        p.colour(sh, n["Color Ramp"].outputs[0], strength, "#231829"),
-    )
-
-    def stain(t):
-        clock.default_value = (t + 0.5) / 1000
-
-    return stain
-
-
-stain = None
+# The path and ink pixels have a shared clock, including subframe lifts.
 PEN_LIFTS = ((19, 62), (103, 149))
+CARD_TOP = V(p.CARD) + Z * (p.STOCK[2] / 2)
+REST_TIP = V((-18, -136, p.TABLE + 5.16))
+CLEAR_TIP = V((-54, -129, p.TABLE + 19))
+trace = None
+
+
+class Lettering:
+    def __init__(self):
+        import numpy as np
+
+        with np.load(p.LIB.with_name("pen.npz")) as data:
+            self.path = data["path"]
+            self.starts = set(data["starts"])
+            h, w = data["shape"]
+            rgba = np.zeros((w * h, 4), dtype="float32")
+            rgba[:, 3] = 1
+            rgba[data["pixels"], 0] = data["strength"]
+            rgba[data["pixels"], 1] = data["when"] / 512
+        self.times = self.path[:, 2].tolist()
+        image = bpy.data.images.new("Copperplate", width=int(w), height=int(h), float_buffer=True)
+        image.colorspace_settings.name = "Non-Color"
+        image.pixels.foreach_set(rgba.ravel())
+        image.update()
+        sh = g.Shader(OBJ["Pasteboard"].active_material)
+        uv = sh.node("VectorMath", operation="MULTIPLY_ADD")
+        sh.set(uv.inputs[0], sh.node("TexCoord").outputs["Object"])
+        sh.set(uv.inputs[1], (1 / p.STOCK[0], 1 / p.STOCK[1], 0))
+        sh.set(uv.inputs[2], (0.5, 0.5, 0))
+        tex = sh.node("TexImage", image=image, extension="CLIP", interpolation="Closest")
+        sh.set(tex.inputs[0], uv.outputs[0])
+        channels = sh.node("SeparateXYZ")
+        sh.set(channels.inputs[0], tex.outputs[0])
+        self.clock = sh.node("Value").outputs[0]
+        age = sh.math("MULTIPLY_ADD", channels.outputs[1], -512, self.clock)
+        ink = sh.math("MULTIPLY", channels.outputs[0], sh.math("GREATER_THAN", age, -0.0001))
+        wet = sh.math("MULTIPLY", ink, sh.math("LESS_THAN", age, 12))
+        n = sh.tree.nodes
+        bs = n["Principled BSDF"]
+        sh.set(bs.inputs[0], p.colour(sh, n["Color Ramp"].outputs[0], ink, "#211528"))
+        sh.set(bs.inputs["Roughness"], sh.math("MULTIPLY_ADD", wet, -0.47, 0.7))
+        sh.set(bs.inputs["Coat Weight"], sh.math("MULTIPLY", wet, 0.23))
+
+    def point(self, i):
+        return CARD_TOP + V((*self.path[i, :2], 0))
+
+    def letter(self, f):
+        from bisect import bisect_left
+
+        i = bisect_left(self.times, f)
+        if i == 0:
+            return self.point(0)
+        if i >= len(self.times):
+            return self.point(-1)
+        a, b = self.times[i - 1 : i + 1]
+        t = (f - a) / (b - a)
+        here = self.point(i - 1).lerp(self.point(i), t)
+        if i in self.starts:
+            here += Z * min(8, (b - a) * 6) * sin(pi * t)
+        return here
 
 
 def write(view, f):
-    t = f if view == "9a" else 250 if view in ("10", "52") else 1
-    tip = scribble(0, 0)
-    for j, (a, b) in enumerate(RUNS):
-        progress = min(1, max(0, (t - a) / (b - a)))
-        if t >= a:
-            tip = scribble(j, progress)
-        elif j and RUNS[j - 1][1] < t:
-            u = ease(t, RUNS[j - 1][1], a)
-            tip = tip.lerp(scribble(j, 0), u) + Z * (4 * sin(pi * u))
-    if stain:
-        stain(t)
-    if view == "8":
-        for a, b in PEN_LIFTS:
-            tip.z += 8.7 * sin(pi * ease(f, a, b)) ** 2
-    tip.z += 4 * (1 - ease(t, WORDS - 6, WORDS)) + 4 * ease(t, 182, 188)
-    return tip
+    if view not in ("9a", "10", "poem"):
+        tip = REST_TIP.copy()
+        if view == "8":
+            for a, b in PEN_LIFTS:
+                tip.z += 8.7 * sin(pi * ease(f, a, b)) ** 2
+        return tip, I
+    global trace
+    if trace is None:
+        trace = Lettering()
+    t = f if view != "10" else 256 + f
+    trace.clock.default_value = t
+    if t <= WORDS:
+        return REST_TIP.copy(), I
+    for start, down, out, end in DIPS:
+        if start <= t <= end:
+            into = V(p.POT) + V((1.45, -1.28, 11.6))
+            above = into + Z * 23
+            if t <= down - 2:
+                u = ease(t, start, down - 2)
+                begin = REST_TIP if start == WORDS else trace.letter(start)
+                tip = begin.lerp(above, u) + Z * (12 * sin(pi * u))
+                angle = u
+            elif t <= out + 2:
+                tip = above.lerp(into, ease(t, down - 2, down) - ease(t, out, out + 2))
+                angle = 1
+            else:
+                u = ease(t, out + 2, end)
+                tip = above.lerp(trace.letter(end), u) + Z * (11 * sin(pi * u))
+                angle = 1 - u
+            return tip, M.Rotation(0.588 * angle, 3, V((0.66, 0.75, 0)))
+    if THIRD_END < t < LAST:
+        u = ease(t, THIRD_END, 197)
+        tip = trace.letter(THIRD_END).lerp(CLEAR_TIP, u) + Z * 11 * sin(pi * u)
+        return tip.lerp(trace.letter(LAST), ease(t, 210, LAST)), I
+    if t > STOP:
+        u = ease(t, STOP, 256)
+        return trace.letter(STOP).lerp(CLEAR_TIP, u) + Z * 12 * sin(pi * u), I
+    return trace.letter(t), I
 
 
 def pose(view, f):
@@ -160,7 +167,16 @@ def pose(view, f):
         b.location = pos
         b.rotation_quaternion = r.to_quaternion()
 
-    tip = write(view, f)
+    tip, grip = write(view, f)
+    if view == "9a":
+        # Turn the wrist to clear the bowed head, then open the grip angle
+        # on the last line so the fingers leave the new word visible.
+        _, _, up, title = DIPS[0]
+        second_end, down, rise, third = DIPS[1]
+        roll_in = ease(f, up, title) - ease(f, second_end, down - 2)
+        roll_in += ease(f, rise + 2, third) - ease(f, THIRD_END, 197)
+        roll_in += 0.263 * (ease(f, 210, LAST) - ease(f, STOP, 256))
+        grip = rot(z=0.70 * roll_in) @ grip
     fall = f if view == "10" else 0
     lift = ease(f, LIFT - 3, LIFT + 15) if view == "9" else 0
     turn = ease(f, TURN, LISTEN) if view == "9" else 0
@@ -178,6 +194,9 @@ def pose(view, f):
     swing = rot(0.035 * idle - 0.091 * pull, -0.027 * idle + 0.16 * pull, 0.025 * idle)
     breath = sin((f - 1) * 0.071) if view == "8" else 0
     control += V((6.7 * breath, 0, 0))
+    # Raise the cross and pay out silk as the lens cranes above the desk.
+    fly = 595 * ease(f, 23, 140) if view == "9a" else 0
+    control.z += fly
     bone("Control", control, swing)
     # The bar carries the pose controls. Pull the master through the fall
     # and pay out line independently at each guide. Re-evaluate without history.
@@ -195,15 +214,18 @@ def pose(view, f):
         master["slack " + name] = ease(fall, DROP + 3 * j, 15 + 3 * j)
     control = master.location.copy()
     swing = master.rotation_quaternion.to_matrix()
-    slide = control - V((6.7 * breath, 0, 491 + idle * 1.7 - 39 * pull - 46 * fold))
+    slide = control - V((6.7 * breath, 0, 491 + fly + idle * 1.7 - 39 * pull - 46 * fold))
 
     def hook(name):
         return control + swing @ (V(p.HOOKS[name]) - Z * 4)
 
     # The pitch and height of the cross also drive the shoulders and the pen lift.
     pitch = 0.062 + 0.21 * slip - 0.24 * drop + 0.94 * fold + 0.027 * settle - 0.18 * swing[2][1]
-    trunk = rot(pitch, -0.45 * slip + 0.46 * drop, -0.22 * slip)
-    hip = slide + V((0, 0, 159 - 25.7 * drop - 27.52 * fold + 1.3 * idle))
+    study = ease(f, 29, 145) - ease(f, 231, 256) if view == "9a" else 0
+    pitch += 0.305 * study
+    trunk = rot(pitch, -0.45 * slip + 0.46 * drop - 0.08 * study, -0.22 * slip + 0.35 * study)
+    trunk = rot(y=-0.207 * study) @ trunk
+    hip = slide + V((-22 * study, 0, 159 - 25.7 * drop - 27.52 * fold + 1.3 * idle))
     bone("Coat", hip, trunk)
     neck = hip + trunk @ V((0, 0, 148))
     lift, turn, look, bow = (master[prop] for prop in ("lift", "turn", "look", "bow"))
@@ -211,14 +233,15 @@ def pose(view, f):
         0.27
         + 0.034 * breath
         - 0.39 * lift
-        + 0.097 * look
+        - 0.40 * study
+        - 0.13 * look
         + 0.2 * slip
         - 0.13 * drop
         + 0.37 * fold
         + 1.04 * bow
         + 0.061 * settle,
         -0.11 * turn - 0.17 * slip + 0.13 * drop + 0.018 * idle,
-        0.04 + 0.027 * breath - 0.35 * turn + 0.77 * look - 0.23 * slip,
+        0.04 + 0.28 * study + 0.027 * breath - 0.35 * turn + 0.77 * look - 0.23 * slip,
     )
     bone("Head", neck, head)
     anchors["Head"] = neck + head @ V((0, 0, p.PIN))
@@ -234,7 +257,9 @@ def pose(view, f):
         bone(side + " shin", knee, axis(ankle - knee))
         bone(side + " shoe", ankle, rot(-0.05 - 2.73 * drop, 0, 0.19 * s))
         shoulder = hip + trunk @ V((s * 59, 0, 115))
-        target = V(master["nib"]) - p.TIP if s < 0 else V((58, -103, 247))
+        target = V(master["nib"]) - grip @ p.TIP if s < 0 else V((66, -65, 248))
+        if s > 0 and view != "10":
+            target = V((58, -103, 247)).lerp(target, ease(f, 27, 53) if view == "9a" else 0)
         if view == "52":
             target = V((-59, -112, 173)) if s < 0 else V((53, -96, 247))
         loose = ease(fall, 6 if s < 0 else 10, 26 if s < 0 else 29)
@@ -248,8 +273,8 @@ def pose(view, f):
             clear = ease(fall, 8, 16) * (1 - ease(fall, 22, 30))
             skim = V(
                 (
-                    58 - 154 * ease(fall, 10, 23),
-                    -103 - 99 * ease(fall, 9, 22),
+                    66 - 162 * ease(fall, 10, 23),
+                    -65 - 137 * ease(fall, 9, 22),
                     247 + 39 * ease(fall, 9, 17) - 14 * ease(fall, 18, 22),
                 )
             )
@@ -262,6 +287,10 @@ def pose(view, f):
         wrist = shoulder + d * reach
         support = 1 - ease(fall, 19, 29)
         pole = V((s * 0.63, 0.28 + clear, -1 + support * (0.77 if s < 0 else 1.03) + 0.07 * clear))
+        if view == "9a" and s > 0:
+            pole = pole.lerp(V((0.78, 0.6, 0.39)), study)
+        if view == "9a" and s < 0:
+            pole = pole.lerp(V((-0.91, 0.06, 0.2)), ease(f, 35, 68) - ease(f, 235, 256))
         along = (reach**2 + 84**2 - 83**2) / (2 * reach)
         elbow = (
             shoulder
@@ -272,6 +301,10 @@ def pose(view, f):
         bone(side + " sleeve", shoulder, sleeve)
         bone(side + " forearm", elbow, axis(wrist - elbow))
         palm = rot(1.07 * loose + 0.21 * fold, 0, s * 0.24 * loose)
+        if s < 0:
+            palm = palm @ grip
+        elif view == "9a" or view == "10":
+            palm = palm @ rot(z=-0.48 * (ease(f, 27, 53) if view == "9a" else 1 - ease(f, 4, 17)))
         bone(side + " wrist", wrist, palm)
         anchors[side + " sleeve"] = hip + trunk @ V((s * 64, 0, 138))
         anchors[side + " wrist"] = wrist + palm @ V((0, -9, 16.8))
@@ -319,7 +352,7 @@ def pose(view, f):
         )
         tip = tip.lerp(travel, release)
         tip.z += 31 * sin(pi * release)
-        delta = p.PEN_AXIS.lerp(V((-0.12, -0.99, 0)), release).normalized()
+        delta = (grip @ p.PEN_AXIS).lerp(V((-0.12, -0.99, 0)), release).normalized()
         place(
             barrel, tip, delta.to_track_quat("Z", "Y").to_matrix() @ rot(z=-28 * roll - 81 * coast)
         )
@@ -370,7 +403,7 @@ def stage(view):
     if floor:
         floor_scene(view)
     else:
-        if view in ("8", "10"):
+        if view in ("8", "10", "9a"):
             g.place("Deck", (0, 0, 0))
         else:
             for obj in bpy.data.collections["Deck"].objects:
@@ -403,8 +436,14 @@ def stage(view):
         for o in troupe.objects:
             if not o.parent:
                 o.parent = root
-        global stain
-        stain = charge_nib() if view in ("9a", "10", "52", "p_hands") else None
+        if view == "52":
+            OBJ["Pasteboard"].rotation_euler.x = pi
+        if view == "poem":
+            for o in list(bpy.context.scene.objects):
+                o.hide_render = True
+            page = g.attach(OBJ["Pasteboard"])
+            page.parent = root
+            root.hide_render = False
         for name, label, pos in [
             ("Secretary", "Writing desk", p.ZERO),
             ("Fruit dish", "Fruit bowl", p.BOWL),
@@ -412,7 +451,7 @@ def stage(view):
             ("Roll", "Solo", p.ZERO),
             ("Nib", "Barrel", p.ZERO),
         ]:
-            if name != "Reservoir" or view != "52":
+            if view != "poem" and (name != "Reservoir" or view != "52"):
                 g.place(name, pos, parent=root).name = label
     # One soft-edged tungsten spot and the return from the house.
     target = origin + (0.26 * Z if not floor else 0.03 * Z)
@@ -430,14 +469,35 @@ def stage(view):
 
 
 def camera(view, f):
-    t = (f - 1) / max(1, LENGTH.get(view, 2) - 1)
     if view in ("11", "12", "p_trap", "p_board"):
         return floor_camera(view, f)
+    if view == "poem":
+        target = ORIGIN + CARD_TOP * UNIT
+        return k.camera(view, target + Z * 0.357, target, 90)
+    if view == "9a":
+        # First bring the reservoir into view, then hold on face and card
+        # for the glance. Follow the nib down for the final line.
+        travel = ease(f, 18, 161)
+        closer = ease(f, 211, 256)
+        angle = 0.328 + 0.915 * travel + 0.21 * closer
+        w = 603 - 276 * travel - 165 * closer
+        aim = (
+            V((66, -91, 291))
+            .lerp(V((4, -109 + 30 * ease(f, 142, 185), 301)), travel)
+            .lerp(CARD_TOP, closer)
+        )
+        target = ORIGIN + aim * UNIT
+        sight = V(
+            (-0.156 * (1 - travel) - 0.015 * travel * (1 - closer), -cos(angle), sin(angle))
+        ).normalized()
+        lens = 67 + 12 * travel
+        eye = target + sight * (w * UNIT * lens / 36)
+        focus = (eye - target).length + travel * (aim - CARD_TOP).dot(sight) * UNIT
+        return k.camera(view, eye, target, lens, 16 + 68 * travel, focus)
     # lens, view width and a direction towards the camera in puppet space
     target, w, direction, lens, stop = {
         "8": ((-193, -90, 433), 1860, (0.08, -1, 0.083), 56, 4),
         "9": ((-29, -18, 330), 338, (0.36, -1, 0.037), 76, 9),
-        "9a": ((66, -91, 291 + 4 * t), 603 - 123 * t, (-0.156 + 0.105 * t, -1, 0.34), 67, 16),
         "10": ((-8, -99, 266), 1220, (-0.31 - 0.41 * ease(f, 24, 55), -1, 0.19), 51, 12),
         "52": (
             (124 + 70 * ease(f, 6, 43), -163, 251 - 60 * ease(f, 18, 48)),
@@ -446,9 +506,11 @@ def camera(view, f):
             67,
             11,
         ),
+        "p_ear": ((-30, -4, 345), 46, (-1, -0.445, 0.028), 72, 42),
+        "p_segments": ((154, -198, 309), 85, (-0.16, -1, 0.43), 69, 32),
         "p_face": ((1, -21, 344), 185, (-0.33, -1, 0.015), 72, 14),
         "p_suit": ((0, -12, 224), 333, (-0.76, -1, 0.15), 67, 16),
-        "p_hands": ((-9, -130, 254), 216, (-0.39, -1, 0.48), 66, 18),
+        "p_hands": ((2, -121, 257), 233, (-0.37, -1, 0.62), 66, 25),
         "p_bar": ((0, -61, 467), 387, (0.31, -1, 0.37), 69, 20),
         "p_tangerines": ((154, -158, 288), 269, (-0.16, -1, 0.42), 69, 18),
     }[view]
@@ -470,7 +532,10 @@ def main():
     global OBJ
     opts = dict(s.split("=", 1) for s in sys.argv[sys.argv.index("--") + 1 :])
     view = opts["shot"]
-    length = LENGTH.get(view, 1)
+    card = view == "p_card"
+    if card:
+        view = "9a"
+    length = 256 if view == "poem" else LENGTH.get(view, 1)
     out = Path(opts["out"]).resolve()
     first, last = map(int, opts.get("frames", f"1:{length}").split(":"))
     frames = range(first, last + 1)
@@ -482,6 +547,8 @@ def main():
         )
     if not 1 <= min(frames) <= max(frames) <= length or (len(frames) > 1 and out.suffix == ".png"):
         raise ValueError("Invalid range or output directory")
+    if card:
+        frames = [256]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     OBJ = bpy.data.objects
     scene = bpy.context.scene
@@ -495,7 +562,9 @@ def main():
     r.threads_mode = "FIXED"
     r.threads = 16
     r.use_persistent_data = True
-    r.resolution_x, r.resolution_y = map(int, opts.get("res", "1280x720").split("x"))
+    r.resolution_x, r.resolution_y = map(
+        int, opts.get("res", "1920x1080" if card else "1280x720").split("x")
+    )
     r.resolution_percentage = 100
     r.fps = 24
     r.image_settings.file_format = "PNG"
@@ -530,7 +599,14 @@ def main():
         path = (
             out
             if out.suffix == ".png"
-            else out / (f"{view}_{f:03}.png" if view in LENGTH else view + ".png")
+            else out
+            / (
+                "p_card.png"
+                if card
+                else f"{view}_{f:03}.png"
+                if view in LENGTH or view == "poem"
+                else view + ".png"
+            )
         )
         if len(frames) > 1 and path.exists():
             continue
@@ -538,10 +614,12 @@ def main():
         scene.frame_set(f)
         if view in ("11", "12", "p_trap", "p_board"):
             hammer(view, f)
+        elif view == "poem":
+            write(view, f)
         else:
             pose(
-                {"p_hands": "9a", "p_suit": "8", "p_face": "9"}.get(view, view),
-                {"p_hands": 93, "p_face": 57}.get(view, f),
+                {"p_hands": "9a", "p_suit": "8", "p_face": "9", "p_ear": "9"}.get(view, view),
+                {"p_hands": 77, "p_face": 57, "p_ear": 57}.get(view, f),
             )
         cam = camera(view, f)
         path.parent.mkdir(parents=True, exist_ok=True)

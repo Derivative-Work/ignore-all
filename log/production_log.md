@@ -433,3 +433,35 @@ Human interventions 6.
   helmet. The dressing table is bare and clean. In close-up the lipstick is flat, like a decal. The neighbour's room is a dollhouse with a loud
   wallpaper repeat, and the fire bucket looks like plastic. The ring on the blind's cord leaves the frame before it settles.
 - Sent back to Codex as `m3_06b`, after the marionette's third round.
+
+## 27. 2026-12-20 — M3: the marionette, third round: the ears, the segments and the poem (Codex, CPU), and its stills at 1080p (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_05c_marionette_poem.md` (human interventions 11; decisions 18), with crops of the ear and the segments,
+  9a/115 and the poem's layout attached. The marionette's session, resumed at Extra High; about 35 minutes. Report:
+  `log/codex/m3_05c_marionette_poem_answer.md`.
+- **Made:** `blender/lib/gr_pen.py` (new): it compiles the poem from `config/signs.json` in Petit Formal Script into nib paths and ink
+  arrival times. A penman's guide is written through each glyph, so the nib follows the strokes and comes back for the dots and crosses,
+  and only the font's own shapes take ink. Changes to `blender/lib/gr_puppet.py` (the ears recarved into the head; the segments' material),
+  `blender/verse1.py` (the writing, the two dips, 9a's camera, the card half as big again, the card face down in 52) and
+  `blender/verse1_sheet.py`. The library has 877,196 polygons and builds in 8.2 s. 31 stills at 1280x720 and the previews of 8, 9a and 52
+  at 640x360 on the CPU (`scratch/v1/motion/`); `review/m3/verse1_poem.jpg` shows the card from above at eight frames.
+- **Code read:** no network; three subprocesses, the project's Python on `gr_paint.py`, `gr_stencil.py` and the new `gr_pen.py`; writes
+  only inside the repository.
+- **Stills:** `scratch/run_verse1_1080c.sh` as `m3_verse1c_1080` → `assets/gen/blender/m3/verse1_1080/`: 38 at 1920x1080 and 256 samples,
+  2.4 to 5.1 s each, with seven more frames of 9a for the writing. Round 2's set moved to `archive/m3/verse1_1080_r2/`. Peak 4.4 GB of VRAM;
+  lowest 28.7 GB of RAM available, peak swap 3.8 GB; GPU 6.2 Wh, peak 312 W; UPS 17.7 Wh, peak 459 W; 212 s. Sheets:
+  `review/m3/verse1_shots.jpg`, `verse1_poem_1080.jpg`, `verse1_closeups.jpg`.
+- **Motion,** with the edit's sound: `review/m3/verse1_8to12.mp4` (8, 9 and 9a new; 10 to 12 from round 2, unchanged) and
+  `review/m3/verse1_52.mp4`.
+- **Right:**
+  - Read back off the 1080p card, the poem matches the signs file word for word and stop for stop.
+  - The ink appears under the nib along the strokes, on cue: the title by 58, line 1 from 61, three lines by 188, "tangerines"
+    complete at 227 and the full stop at 250. From 150 the poem can be read at 1080p.
+  - The card is blank in 8, 9 and the start of 9a, and face down in 52.
+  - The ears are carved out of the head, with a rim, an inner ridge, a bowl and a tragus, and the crazing runs across them.
+  - The segments are deep orange and translucent, with juice sacs under a satin membrane and dark seams.
+- **Left:**
+  - 9a's camera stops while he looks at the bowl (200 to 210), then rushes in over the last line: the frame-to-frame change rises from 8
+    to 20 and more between 214 and 254. The hand leaves the frame in the last four frames. The brief asked for one slow, steady move.
+  - The poem's own reflection in the inkwell's glass shows mirrored fragments, one like "Dies".
+  - Close up, the juice sacs make a regular pattern, and the pith threads still look like cracks.

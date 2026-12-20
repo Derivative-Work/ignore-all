@@ -12,7 +12,7 @@ REVIEW = ROOT / "review/m3"
 VIEWS = {
     "8": [1, 25, 50, 77, 89, 117, 152, 177],
     "9": [1, 40, 48, 57, 72, 79, 83, 173],
-    "9a": [1, 28, 61, 115, 181, 204, 227, 256],
+    "9a": [1, 32, 61, 146, 188, 204, 227, 256],
     "10": [1, 10, 30, 39, 47, 60, 70, 123],
     "11": [1, 12, 19, 24, 31, 36, 46, 70],
     "12": [1, 19, 38, 52, 59, 70, 85, 115],
@@ -22,7 +22,9 @@ VIEWS = {
 
 def sheet(path, frames, columns, w):
     h = w * 9 // 16
-    font = ImageFont.truetype(str(ROOT / "remotion/public/fonts/Inter-VF.ttf"), max(13, w // 32))
+    font = ImageFont.truetype(
+        str(ROOT / "remotion/public/fonts/Inter-VF.ttf"), min(21, max(13, w // 32))
+    )
     panel = Image.new(
         "RGB", (w * columns, (h + 32) * ((len(frames) + columns - 1) // columns)), "#190f13"
     )
@@ -72,12 +74,21 @@ def contact():
         assert len(files) == 3, (name, len(files))
         shots.extend(files)
         shots.append(FINAL / f"p_{study}.png")
+    shots.extend(FINAL / f"p_{study}.png" for study in ("ear", "segments", "card"))
     sheet(REVIEW / "verse1.jpg", shots, 4, 640)
+
+
+def poem():
+    src = ROOT / "scratch/v1d/strip"
+    frames = (58, 100, 150, 188, 213, 227, 250, 256)
+    sheet(REVIEW / "verse1_poem.jpg", [src / f"poem_{f:03}.png" for f in frames], 2, 1152)
 
 
 if __name__ == "__main__":
     for shot in sys.argv[1:] or [*VIEWS, "sheet"]:
         if shot == "sheet":
             contact()
+        elif shot == "poem":
+            poem()
         else:
             motion(shot)
