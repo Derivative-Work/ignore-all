@@ -1,0 +1,134 @@
+{
+  "name": "m3_club_1080_b",
+  "run": {
+    "window": [
+      "2026-12-20T10:22:59-05:00",
+      "2026-12-20T10:25:49-05:00"
+    ],
+    "seconds": 169.1,
+    "gpu": {
+      "energy_wh": 4.962,
+      "samples": 170,
+      "peak_power_w": 400.02,
+      "mean_power_w": 105.3,
+      "peak_mem_mib": 4747.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 12.643,
+      "samples": 79,
+      "failed_samples": 0,
+      "peak_power_w": 576.0,
+      "mean_power_w": 266.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-20T10:23:02-05:00",
+        "2026-12-20T10:23:41-05:00"
+      ],
+      "seconds": 39.0,
+      "gpu": {
+        "energy_wh": 0.964,
+        "samples": 39,
+        "peak_power_w": 392.01,
+        "mean_power_w": 90.6,
+        "peak_mem_mib": 4731.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 2.704,
+        "samples": 20,
+        "failed_samples": 0,
+        "peak_power_w": 576.0,
+        "mean_power_w": 244.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=4 res=1920x1080 spp=256 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/assets/gen/blender/m3/club_1080/4.png"
+    },
+    {
+      "window": [
+        "2026-12-20T10:23:41-05:00",
+        "2026-12-20T10:24:24-05:00"
+      ],
+      "seconds": 43.0,
+      "gpu": {
+        "energy_wh": 1.327,
+        "samples": 43,
+        "peak_power_w": 400.02,
+        "mean_power_w": 113.3,
+        "peak_mem_mib": 4747.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 3.151,
+        "samples": 19,
+        "failed_samples": 0,
+        "peak_power_w": 567.0,
+        "mean_power_w": 251.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=5 res=1920x1080 spp=256 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/assets/gen/blender/m3/club_1080/5.png"
+    },
+    {
+      "window": [
+        "2026-12-20T10:24:24-05:00",
+        "2026-12-20T10:25:05-05:00"
+      ],
+      "seconds": 41.0,
+      "gpu": {
+        "energy_wh": 1.273,
+        "samples": 41,
+        "peak_power_w": 396.36,
+        "mean_power_w": 114.1,
+        "peak_mem_mib": 4747.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 2.877,
+        "samples": 16,
+        "failed_samples": 0,
+        "peak_power_w": 567.0,
+        "mean_power_w": 266.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=6 res=1920x1080 spp=256 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/assets/gen/blender/m3/club_1080/6.png"
+    },
+    {
+      "window": [
+        "2026-12-20T10:25:05-05:00",
+        "2026-12-20T10:25:46-05:00"
+      ],
+      "seconds": 41.0,
+      "gpu": {
+        "energy_wh": 1.223,
+        "samples": 40,
+        "peak_power_w": 394.8,
+        "mean_power_w": 112.2,
+        "peak_mem_mib": 4747.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 3.143,
+        "samples": 22,
+        "failed_samples": 0,
+        "peak_power_w": 558.0,
+        "mean_power_w": 306.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=6 sing=1 res=1920x1080 spp=256 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/assets/gen/blender/m3/club_1080/6_sing.png"
+    }
+  ]
+}

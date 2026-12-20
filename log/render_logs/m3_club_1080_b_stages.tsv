@@ -1,0 +1,5 @@
+start	end	stage
+2026-12-20T10:23:02-05:00	2026-12-20T10:23:41-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=4 res=1920x1080 spp=256 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/assets/gen/blender/m3/club_1080/4.png
+2026-12-20T10:23:41-05:00	2026-12-20T10:24:24-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=5 res=1920x1080 spp=256 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/assets/gen/blender/m3/club_1080/5.png
+2026-12-20T10:24:24-05:00	2026-12-20T10:25:05-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=6 res=1920x1080 spp=256 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/assets/gen/blender/m3/club_1080/6.png
+2026-12-20T10:25:05-05:00	2026-12-20T10:25:46-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=6 sing=1 res=1920x1080 spp=256 device=gpu out=/home/antiai-aiclub/Projects/ignore-all/assets/gen/blender/m3/club_1080/6_sing.png

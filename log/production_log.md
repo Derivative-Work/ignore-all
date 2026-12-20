@@ -281,3 +281,21 @@ Human interventions 6.
   - broken white lines of light along the ceiling; the footlights are eggs in cups; the gold edge of the stage is in pieces;
   - the main floor has no boards; carpet stretches on the steps; the bar is nearly empty; chairs' buttoning is flat.
 - Sent back to Codex as `m3_02`.
+
+## 18. 2026-12-20 — M3: The Glass Room, second pass (Codex, CPU) and its stills at 1080p (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_02_club_fixes.md`, then `m3_02b_continue.md` when the effort went up to Extra High (human
+  interventions 9). 71 minutes at Extra High, after six at medium. Report: `log/codex/m3_02_club_fixes_answer.md`.
+- **Rebuilt:** the owner (tailored jacket, 49,200 strands of hair, black shoes, hands on the cloth), the five players and their
+  instruments, curtains and swags, columns, footlights, glass, four table settings on simulated cloths, parquet, bar, window. Assembled:
+  3.65 million faces; `assets/gen/blender/lib/club.blend` 238 MB. The bass is plucked, without a bow (the agent's call).
+- **Stills:** `scripts/power_run.sh m3_club_1080` and `m3_club_1080_b` → `assets/gen/blender/m3/club_1080/` (24 views at 1920x1080, 256
+  samples, 12 to 23 s each). Shot 3 at 96 samples: 8.5 s a frame. Peak 6.5 GB RSS, 5.2 GB VRAM; lowest 27.3 GB RAM available; GPU
+  39.8 Wh, peak 454 W; UPS 70.7 Wh, peak 630 W (18 readings failed).
+- **Sheets for the human:** `review/m3/club_room.jpg`, `club_closeups.jpg` (`blender/m3_sheet.py`).
+- **A trap:** `views=` builds the lights for the first view only, so shots 4, 5 and 6 in a mixed batch get the wrong ones (the probe's shell
+  came out white). Rendered again one by one; the fix is in the next brief.
+- **Looked at, every still.** The room is at or near the bar. **Still wrong:** the owner's collar and the lack of folds in his jacket; the
+  bongo player's upturned hands; the bass's head, a ball; the kick drum's angle; the trumpeter's fingers; polygonal outlines in
+  close-up; a carpet pattern that reads as rows of faces; footlights like beer barrels; dark lines in the drinks; two white chevrons on the
+  stage; the medallion's glass like a road sign. Sent back as `m3_03`.

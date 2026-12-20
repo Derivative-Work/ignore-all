@@ -3,6 +3,13 @@
 from math import cos, pi, sin, tau
 from gr_kit import (
     ball,
+    crystal,
+    rng,
+    cloth,
+    tassel,
+    rope,
+    pile,
+    red,
     box,
     brass,
     chrome,
@@ -19,7 +26,7 @@ from gr_kit import (
     velvet,
     wood,
 )
-from gr_props import coupe, tumbler
+from gr_props import coupe, tumbler, lamp, napkin
 
 
 def frame(x, z, w, h, y, r, m):
@@ -100,6 +107,28 @@ def window():
     frame(0, 2.185, 3.82, 2.626, 0, 0.133, wood)
     frame(0, 2.185, 3.69, 2.51, -0.063, 0.037, brass)
     box("Sill", (0, -0.11, 0.864), (4, 0.297, 0.081), wood, 0.017)
+    pane = crystal(1.49, (1, 0.992, 0.985), 0.047)
+    tree = pane.node_tree
+    dust = tree.nodes.new("ShaderNodeTexNoise")
+    dust.inputs["Scale"].default_value = 746
+    ramp = tree.nodes.new("ShaderNodeValToRGB")
+    low, high = ramp.color_ramp.elements
+    low.position = 0.627
+    low.color = (0.032, 0.032, 0.032, 1)
+    high.position = 0.754
+    high.color = (0.47, 0.47, 0.47, 1)
+    tree.links.new(dust.outputs[0], ramp.inputs[0])
+    tree.links.new(ramp.outputs[0], tree.nodes["Principled BSDF"].inputs["Roughness"])
+    # Attenuate the reflection at both surfaces without mixing refracted and
+    # unrefracted views of the marquee.
+    tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = 0.163
+    for x, width in [(-1.512, 0.682), (0, 2.283), (1.512, 0.682)]:
+        for z, h in ((1.985, 2.147), (3.229, 0.329)):
+            box("Plate glass", (x, 0.009, z), (width, 0.008, h), pane, 0.002)
+    box("Transom", (0, -0.011, 3.068), (3.682, 0.071, 0.046), wood, 0.006)
+    for x in (-0.57, 0, 0.57):
+        box("Fanlight muntin", (x, -0.021, 3.255), (0.031, 0.036, 0.357), brass, 0.005)
+    curtain_velvet = pile("oxblood", True)
     for x in (-1.148, 1.148):
         box("Mullion", (x, 0, 2.2), (0.065, 0.107, 2.62), wood, 0.01)
         box("Catch", (x, -0.069, 1.124), (0.042, 0.033, 0.132), brass, 0.009)
@@ -107,31 +136,127 @@ def window():
     for s in (-1, 1):
 
         def curtain(u, v):
-            width = 0.215 + 1.54 * abs(v - 0.32) ** 2
+            width = 0.274 + 1.47 * abs(v - 0.32) ** 2
             return (
                 s * (1.94 - width * u),
                 -0.212 + 0.054 * sin(33 * u + 3 * v) - 0.11 * u,
                 0.695 + 2.86 * v,
             )
 
-        surface("Looped velvet", velvet, 144, 64, curtain, thickness=0.007)
-        lathe(
-            "Knot",
-            (s * 1.761, -0.363, 1.569),
-            [(0.049, -0.248), (0.023, -0.097), (0.039, -0.06), (0.012, 0)],
-            brass,
-        )
-        cord(
-            "Tie",
-            [
-                (s * 1.951, -0.22, 1.686),
-                (s * 1.846, -0.382, 1.569),
-                (s * 1.73, -0.379, 1.57),
-                (s * 1.695, -0.233, 1.603),
-            ],
-            0.021,
-            brass,
-        )
+        surface("Looped velvet", curtain_velvet, 136, 87, curtain, thickness=0.004)
+        cord("Selvedge", [curtain(1, i / 96) for i in range(97)], 0.007, curtain_velvet)
+        for dz in (0, 0.026):
+            rope(
+                "Tieback",
+                [
+                    (
+                        s * (1.846 + 0.17 * cos(tau * j / 80)),
+                        -0.268 - 0.126 * sin(tau * j / 80),
+                        1.609 + dz - 0.042 * sin(tau * j / 80),
+                    )
+                    for j in range(81)
+                ],
+                0.017,
+            )
+        tassel(s * 1.78, -0.408, 1.579)
+
+
+def bottle(x, y, z, height, colour):
+    r = 0.034 + 0.009 * rng.random()
+    profile = [
+        (0, 0.012),
+        (0.73, 0),
+        (0.94, 0.001),
+        (1, 0.029),
+        (1, 0.605),
+        (0.95, 0.656),
+        (0.45, 0.742),
+        (0.36, 0.789),
+        (0.36, 0.917),
+        (0.46, 0.92),
+        (0.46, 0.956),
+        (0.333, 0.96),
+        (0.27, 0.95),
+        (0.27, 0.785),
+        (0.38, 0.717),
+        (0.9, 0.604),
+        (0.91, 0.042),
+        (0, 0.045),
+    ]
+    lathe("Bottle", (x, y, z), [(r * w, height * v) for w, v in profile], colour, 28)
+    lathe("Blank label", (x, y, z), [(r + 0.0005, height * v) for v in (0.157, 0.483)], cloth, 28)
+    round_cap = brass if rng.random() < 0.56 else velvet
+    rod((x, y, z + height * 0.95), (x, y, z + height), r * 0.46, round_cap)
+    ring((x, y, z + height * 0.934), r * 0.46, 0.0018, brass)
+
+
+def bar_stool(x, y, z):
+    lathe(
+        "Swivel",
+        (x, y, z),
+        [
+            (0, 0),
+            (0.187, 0),
+            (0.19, 0.015),
+            (0.177, 0.026),
+            (0.069, 0.065),
+            (0.046, 0.091),
+            (0.029, 0.142),
+            (0.029, 0.603),
+            (0.052, 0.637),
+            (0.127, 0.66),
+            (0.127, 0.683),
+            (0, 0.683),
+        ],
+        brass,
+    )
+    ring((x, y, z + 0.268), 0.175, 0.012, brass)
+    for i in range(3):
+        a = i * tau / 3
+        rod((x, y, z + 0.243), (x + 0.175 * cos(a), y + 0.175 * sin(a), z + 0.268), 0.008, brass)
+    lathe(
+        "Swivel seat",
+        (x, y, z + 0.677),
+        [
+            (0, 0),
+            (0.168, 0),
+            (0.183, 0.015),
+            (0.184, 0.074),
+            (0.174, 0.092),
+            (0.144, 0.101),
+            (0, 0.104),
+        ],
+        red,
+    )
+    ring((x, y, z + 0.749), 0.185, 0.004, velvet)
+
+
+def service():
+    box("Station", (-0.24, 0, 0.436), (0.811, 0.519, 0.872), wood, 0.019)
+    box("Buffet", (-0.24, 0, 0.892), (0.855, 0.557, 0.043), wood, 0.019)
+    for x in (-0.43, -0.05):
+        frame(x, 0.47, 0.336, 0.727, -0.27, 0.021, brass)
+        rod((x, -0.27, 0.657), (x, -0.319, 0.657), 0.018, brass)
+        for i in range(5):
+            box(
+                "Pressed cloth",
+                (x, 0.1, 0.93 + i * 0.028),
+                (0.282, 0.211, 0.027),
+                cloth,
+                0.011,
+                i * 0.023,
+            )
+    for s in (-1, 1):
+        for t in (-1, 1):
+            rod((0.592 + 0.214 * s, 0.162 * t, 0), (0.592 - 0.214 * s, 0.162 * t, 0.785), 0.016, wood)
+        rod((0.592 + 0.213 * s, -0.171, 0.785), (0.592 + 0.213 * s, 0.171, 0.785), 0.015, brass)
+    lathe(
+        "Tray",
+        (0.592, 0, 0.801),
+        [(0, 0), (0.253, 0), (0.276, 0.031), (0.269, 0.033), (0.25, 0.006), (0, 0.006)],
+        chrome,
+    )
+    napkin(-0.864, -0.422, 0.24)
 
 
 def bar():
@@ -143,11 +268,103 @@ def bar():
         box("Pad", (x, -0.292, 0.538), (0.363, 0.037, 0.722), velvet, 0.017)
         rod((x, -0.27, 0.187), (x, -0.449, 0.187), 0.017, brass)
     rod((-1.191, -0.45, 0.187), (1.191, -0.45, 0.187), 0.027, brass)
+    mirror = material("ivory", metal=1, rough=0.092)
+    box("Silvered glass", (0, 0.241, 1.947), (2.448, 0.021, 1.754), mirror, 0.007)
+    frame(0, 1.945, 2.458, 1.801, 0.241, 0.045, brass)
+    colours = [glass, crystal(1.5, (0.92, 0.435, 0.134)), crystal(1.5, (0.48, 0.097, 0.091))]
     for z in (1.48, 1.9, 2.32):
         box("Shelf", (0, 0.173, z), (2.411, 0.25, 0.047), wood, 0.011)
         rod((-1.19, 0.047, z), (1.19, 0.047, z), 0.013, brass)
-        for i in range(14):
-            (tumbler if z == 1.9 else coupe)((i - 6.5) * 0.158, 0.168, z + 0.024)
+        for row in range(2):
+            for i in range(19):
+                if rng.random() < 0.24:
+                    continue
+                x = (i - 9) * 0.114 + 0.015 * row + rng.uniform(-0.009, 0.009)
+                y = 0.094 + 0.089 * row + rng.uniform(-0.011, 0.011)
+                if not row and z == 1.9 and i < 10:
+                    tumbler(x, y, z + 0.024, 0)
+                else:
+                    bottle(x, y, z + 0.024, rng.uniform(0.236, 0.361), rng.choice(colours))
+    for x in (-0.938, 0.953):
+        for h in range(3):
+            box("Linen", (x, -0.101, 1.085 + 0.03 * h), (0.244, 0.209, 0.03), cloth, 0.009, 0.028 * h)
+    lathe(
+        "Tray",
+        (-0.471, -0.075, 1.07),
+        [(0, 0), (0.218, 0), (0.238, 0.033), (0.231, 0.034), (0.213, 0.006), (0, 0.006)],
+        chrome,
+    )
+    for i in range(6):
+        a = i * tau / 6
+        coupe(-0.471 + 0.147 * cos(a), -0.075 + 0.147 * sin(a), 1.076, 0)
+    lathe(
+        "Shaker",
+        (-0.041, -0.083, 1.07),
+        [
+            (0, 0),
+            (0.046, 0),
+            (0.049, 0.018),
+            (0.064, 0.183),
+            (0.062, 0.196),
+            (0.066, 0.199),
+            (0.066, 0.213),
+            (0.032, 0.235),
+            (0.027, 0.251),
+            (0.031, 0.254),
+            (0.031, 0.281),
+            (0, 0.283),
+        ],
+        chrome,
+    )
+    for z, r in ((1.271, 0.066), (1.325, 0.03)):
+        ring((-0.041, -0.083, z), r, 0.0021, brass)
+    lathe(
+        "Soda siphon",
+        (0.213, -0.065, 1.07),
+        [
+            (0, 0),
+            (0.066, 0),
+            (0.071, 0.026),
+            (0.071, 0.217),
+            (0.061, 0.242),
+            (0.028, 0.264),
+            (0.024, 0.291),
+            (0.018, 0.291),
+            (0.018, 0.267),
+            (0.06, 0.22),
+            (0.064, 0.019),
+            (0, 0.018),
+        ],
+        glass,
+    )
+    for j in range(9):
+        ring((0.213, -0.065, 1.103 + j * 0.021), 0.071, 0.0015, chrome)
+    rod((0.213, -0.065, 1.342), (0.213, -0.065, 1.412), 0.029, chrome)
+    cord(
+        "Spout", [(0.213, -0.065, 1.389), (0.302, -0.065, 1.389), (0.323, -0.065, 1.367)], 0.008, chrome
+    )
+    rod((0.134, -0.065, 1.416), (0.216, -0.065, 1.404), 0.006, brass)
+    ring((0.099, -0.224, 1.076), 0.046, 0.004, chrome)
+    for j in range(-5, 6):
+        d = (0.046**2 - (j * 0.008) ** 2) ** 0.5
+        rod(
+            (0.099 + j * 0.008, -0.224 - d, 1.077),
+            (0.099 + j * 0.008, -0.224 + d, 1.077),
+            0.001,
+            chrome,
+        )
+    rod((0.139, -0.224, 1.076), (0.308, -0.224, 1.076), 0.006, chrome)
+    import gr_kit as kit
+
+    first = len(kit.current.objects)
+    lamp()
+    for obj in list(kit.current.objects)[first:]:
+        obj.location.x += 0.417
+        obj.location.y -= 0.091
+        obj.location.z += 0.322
+    # The rear booths leave a narrow opening on the raised terrace.
+    bar_stool(0.362, -0.719, 0.24)
+    bar_stool(0.091, -1.185, 0.24)
     for x in (-1.14, 1.14):
         box("Bracket", (x, 0.241, 1.776), (0.055, 0.077, 1.5), brass, 0.009)
     lathe(
@@ -180,8 +397,11 @@ def ceiling():
                 (1.71, 4.47, 0.043, navy),
             ):
                 for s in (-1, 1):
-                    box("Cornice", (x + s * w / 2, y, h), (r, w + r, r), m, 0.012)
-                    box("Return", (x, y + s * w / 2, h), (w, r, r), m, 0.012)
+                    # The perimeter bays stop clear of the continuous cove trough.
+                    inset = 0.754 if abs(i) == 3 else 0
+                    centre = x - inset * (1 if i > 0 else -1) / 2
+                    box("Cornice", (centre + s * (w - inset) / 2, y, h), (r, w + r, r), m, 0.012)
+                    box("Return", (centre, y + s * w / 2, h), (w - inset, r, r), m, 0.012)
             if (i + j) % 3 == 0:
                 ring((x, y, 4.466), 0.088, 0.014, brass)
                 ball("Downlight", (x, y, 4.474), (0.083, 0.083, 0.019), silk)
@@ -196,4 +416,23 @@ def ceiling():
     for s in (-1, 1):
         for x, z, w in ((6.74, 4.23, 0.42), (6.64, 4.3, 0.21), (6.57, 4.367, 0.085)):
             box("Cove", (s * x, 0, z), (w, 12, 0.082), navy, 0.022)
-        box("Strip", (s * 6.516, 0, 4.378), (0.018, 12, 0.021), silk, 0.007)
+        box("Cove lip", (s * 6.457, 0, 4.354), (0.184, 12, 0.061), navy, 0.017)
+        box("Gilt fillet", (s * 6.373, 0, 4.332), (0.034, 12, 0.018), brass, 0.006)
+        source = box(
+            "Concealed lamps",
+            (s * 6.48, 0, 4.395),
+            (0.086, 11.88, 0.012),
+            material("key", glow=9),
+            0.004,
+        )
+        # The cove throws an unbroken amber wash over the curved plaster return.
+        wash = material("brass", rough=0.79, glow=0.262)
+        surface(
+            "Cove return",
+            wash,
+            4,
+            32,
+            lambda u, v: (s * (6.552 - 0.296 * v), 11.95 * (u - 0.5), 4.365 + 0.117 * sin(pi * v / 2)),
+        )
+        source.visible_camera = False
+        source.visible_glossy = False

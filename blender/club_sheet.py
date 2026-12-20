@@ -26,8 +26,12 @@ labels = [
     "d_ceiling",
     "d_window",
     "d_bar",
+    "d_bass",
+    "d_owner_side",
+    "d_foot",
+    "d_setting",
 ]
-sheet = Image.new("RGB", (4 * 496, 5 * 310), "#160b0c")
+sheet = Image.new("RGB", (4 * 496, 6 * 310), "#160b0c")
 draw = ImageDraw.Draw(sheet)
 font = ImageFont.truetype("DejaVuSans.ttf", 16)
 for i, name in enumerate(labels):

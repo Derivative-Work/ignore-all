@@ -110,6 +110,9 @@ def light(p, role, w, size, target=None, angle=None):
     o = k.link(bpy.data.objects.new(role, d))
     if target and not angle and shot in ("5", "6"):
         o.visible_glossy = False
+    if p == (6.8, 2, 2.7):
+        o.visible_glossy = False
+        o.visible_transmission = False
     d.energy = w
     d.color = k.col(role)[:3]
     o.location = p
@@ -144,36 +147,101 @@ def carpet():
     g = Shader(m)
     p = g.node("SeparateXYZ")
     g.set(p.inputs[0], g.node("TexCoord").outputs["Object"])
-    x, y = [g.math("MULTIPLY", c, 26) for c in list(p.outputs)[:2]]
+    # Project the motif onto the dominant face, including the vertical risers.
+    normal = g.node("SeparateXYZ")
+    g.set(normal.inputs[0], g.node("NewGeometry").outputs["Normal"])
+
+    def projected(i):
+        weight = g.math("GREATER_THAN", g.math("ABSOLUTE", normal.outputs[i]), 0.7)
+        a = g.math("MULTIPLY", p.outputs[i], g.math("SUBTRACT", 1, weight))
+        return g.math("MULTIPLY", g.math("ADD", a, g.math("MULTIPLY", weight, p.outputs[2])), 29)
+
+    x, y = projected(0), projected(1)
     pattern = g.math("ADD", g.math("COSINE", x), g.math("COSINE", y))
     stripe = g.math(
         "LESS_THAN", g.math("ABSOLUTE", g.math("SUBTRACT", g.math("ABSOLUTE", pattern), 0.55)), 0.115
     )
     mix = g.node("MixRGB")
-    g.set(mix.inputs[0], stripe)
+    motif = g.math(
+        "MULTIPLY", g.math("SINE", g.math("MULTIPLY", 2, x)), g.math("SINE", g.math("MULTIPLY", 2, y))
+    )
+    flowers = g.math("GREATER_THAN", motif, 0.82)
+    g.set(mix.inputs[0], g.math("ADD", stripe, flowers))
     g.set(mix.inputs[1], k.col("oxblood"))
     g.set(mix.inputs[2], k.col("plum"))
     g.set(g.tree.nodes["Principled BSDF"].inputs[0], mix.outputs[0])
     return m
 
 
+def parquet():
+    """Four narrow staves to a square. Batch by grain direction and timber."""
+    batches = {(vertical, tone): ([], []) for vertical in (False, True) for tone in range(5)}
+    for row in range(36):
+        y = -6 + 0.34 * (row + 0.5)
+        for col in range(42):
+            x = -7 + 0.34 * (col + 0.5)
+            vertical = (row + col) % 2
+            if y < -0.56 and -5 < y:
+                continue
+            if y > 3.27 and abs(x) < 2.54:
+                continue
+            for stave in range(4):
+                vertices, faces = batches[vertical, kit.rng.randrange(5)]
+                offset = 0.085 * (stave - 1.5)
+                base = len(vertices)
+                top = kit.rng.uniform(-0.0005, 0.00042)
+                for z in (-0.008, top):
+                    for i, j in ((-1, -1), (1, -1), (1, 1), (-1, 1)):
+                        dx = 0.04184 * i + offset if vertical else 0.1694 * i
+                        dy = 0.1694 * j if vertical else 0.04184 * j + offset
+                        vertices.append((x + dx, y + dy, z))
+                for side in (
+                    (3, 2, 1, 0),
+                    (4, 5, 6, 7),
+                    (0, 1, 5, 4),
+                    (1, 2, 6, 5),
+                    (2, 3, 7, 6),
+                    (3, 0, 4, 7),
+                ):
+                    faces.append(tuple(base + i for i in side))
+    box("Underlay", (0, 0, -0.084), (14, 12, 0.16), black)
+    for (vertical, tone), (vertices, faces) in batches.items():
+        grain = (12, 1, 5) if vertical else (1, 12, 5)
+        wax = kit.finish("walnut", 5 + tone, 0.257 + 0.024 * tone, 0, grain)
+        wax.node_tree.nodes["Bump"].inputs["Distance"].default_value = 0.00027
+        for e in wax.node_tree.nodes["Color Ramp"].color_ramp.elements:
+            e.color = (*[c * (0.819 + 0.14 * tone) for c in e.color[:3]], 1)
+        kit.mesh("Basket weave", (0, 0, 0), wax, vertices, faces, 0.00072).modifiers[0].segments = 2
+    scuff = kit.material("walnut", rough=0.62)
+    for centre in (-4.32, -1.4, 1.64, 4.42):
+        for i in range(25):
+            x = centre + kit.rng.choice((-0.67, 0.67)) + kit.rng.uniform(-0.21, 0.21)
+            y = kit.rng.uniform(0.52, 1.26)
+            kit.cord(
+                "Chair rub", [(x, y, 0.00046), (x + 0.053, y + 0.022 * sin(i), 0.00046)], 0.00056, scuff
+            )
+
+
 def house():
     rug = carpet()
-    box("Parquet", (0, 0, -0.08), (14, 12, 0.16), wood)
+    parquet()
     box("Aisle", (0, -2.68, 0.003), (1.99, 6.5, 0.006), rug, 0.002)
     for s in (-1, 1):
         box("Binding", (s * 0.963, -2.68, 0.007), (0.028, 6.5, 0.006), gold, 0.002)
     for y, z in [(-3.95, 0.24), (-1.45, 0.12)]:
         for s in [-1, 1]:
             box("Terrace", (s * 3.95, y, z / 2), (5.9, 2.5, z), rug, 0.02)
+            box("Pile return", (s * 3.95, y + 1.236, z + 0.001), (5.897, 0.023, 0.009), rug, 0.004)
+            box("Aisle return", (s * 1.014, y, z + 0.001), (0.023, 2.48, 0.009), rug, 0.004)
             box("Nosing", (s * 3.95, y + 1.25, z - 0.02), (5.9, 0.02, 0.035), gold)
     for y in [-6, 6]:
         box("Wall", (0, y, 2.25), (14, 0.12, 4.5), navy)
     if shot != "plan":
         place("Ceiling", (0, 0, 0))
     place("Door", (0, -5.88, 0), pi)
+    place("Station", (-4.02, -5.56, 0), pi)
     place("Bar", (4.08, -5.573, 0), pi)
-    light((4.1, -4.662, 2.584), "key", 51, 1.19, (4.08, -5.63, 1.66))
+    light((4.1, -4.662, 2.584), "key", 51, 1.19, (4.08, -5.63, 1.66)).visible_glossy = False
     for x in (-6, -4, -2, 2, 4, 6):
         place("Bay", (x, -5.934, 0), pi)
     for s in (-1, 1):
@@ -226,21 +294,38 @@ def stage():
     g = Shader(velvet)
     b = g.tree.nodes["Principled BSDF"]
     d = g.distance(g.node("NewGeometry").outputs["Position"], (-0.7, 5.74, 1.7))
-    g.set(b.inputs["Emission Color"], k.col("key"))
-    g.set(b.inputs["Emission Strength"], g.math("MULTIPLY", 0.85, g.fade(g.math("MULTIPLY", 0.55, d))))
+    low = g.node("SeparateXYZ")
+    g.set(low.inputs[0], g.node("NewGeometry").outputs["Position"])
+    glow = g.math(
+        "MULTIPLY", 1.03, g.fade(g.math("MULTIPLY", 0.427, g.math("SUBTRACT", low.outputs[2], 0.76)))
+    )
+    wash = g.node("VectorMath", operation="SCALE")
+    g.set(wash.inputs[0], k.col("key")[:3])
+    g.set(wash.inputs["Scale"], g.math("MULTIPLY", 0.85, g.fade(g.math("MULTIPLY", 0.55, d))))
+    combined = g.node("VectorMath", operation="MULTIPLY_ADD")
+    g.set(combined.inputs[0], k.col("lipstick")[:3])
+    g.set(combined.inputs[1], glow)
+    g.set(combined.inputs[2], wash.outputs[0])
+    g.set(b.inputs["Emission Color"], combined.outputs[0])
+    g.set(b.inputs["Emission Strength"], 1)
     # Keep front-line props out of the dedicated band study.
-    if shot != "d_band":
+    if shot not in ("d_band", "d_bass"):
         place("Mic", (-0.32, 3.18, 0.45))
         place("Stool", (0.84, 3.27, 0.45))
         place("Side", (2.22, 3.44, 0.45))
+    # Low spill from the lamps, pointed upstage at the boards.
+    for i in range(-5, 6):
+        x = 0.44 * i
+        y = 2.48 + 0.52 * (x / 2.85) ** 2
+        light((x, y - 0.009, 0.534), "key", 0.41, 0.048, (x, y + 0.164, 0.45), 107)
     for name, x, a in [
-        ("Vibes", -2.12, 0.06),
-        ("Bongos", -1.08, 0.19),
-        ("Bass", 0, 0.17),
-        ("Kit", 1.07, 0),
-        ("Horn", 2.17, -0.97),
+        ("Vibes", -2.185, -0.018),
+        ("Bongos", -0.89, 0),
+        ("Bass", 0, 0),
+        ("Kit", 1.085, 0.06),
+        ("Horn", 2.31, -1.46),
     ]:
-        place(name, (x, 5.1, 0.63), a)
+        place(name, (x, 5.218 if name == "Vibes" else 5.1, 0.63), a)
 
 
 def detail_probe():
@@ -271,18 +356,28 @@ def detail_probe():
 
 
 def audience():
+    settings = iter(("Coffee", "Table", "Party", "Cleared", "Table", "Cleared", "Coffee", "Party"))
     for s in (-1, 1):
         for x in (2.36, 5.31):
             for y, z in ((-3.82, 0.24), (-1.29, 0.12)):
                 p = (x * s, y, z)
                 place("Booth", p)
-                place("Table", p, kit.rng.uniform(-0.72, 0.72))
+                place(next(settings), p, kit.rng.uniform(-pi, pi))
                 light((s * x, y, z + 0.97), "key", 2, 0.07)
         for x in [4.32] if s < 0 else [1.64, 4.42]:
-            place("Table", (s * x, 1.25, 0), kit.rng.uniform(-0.72, 0.72))
+            place(
+                "Party" if x == 1.64 else ("Coffee" if s < 0 else "Table"),
+                (s * x, 1.25, 0),
+                kit.rng.uniform(-1.2, 1.2),
+            )
             light((s * x, 1.25, 0.97), "key", 2, 0.07)
             for j in (-1, 1):
-                place("Chair", (s * x + j * 0.66, 0.92, 0), j * 1.07)
+                position = (s * x + j * kit.rng.uniform(0.661, 0.86), kit.rng.uniform(0.73, 1.12), 0)
+                angle = j * kit.rng.uniform(0.69, 1.42)
+                place("Chair", position, angle)
+                if (x == 4.42 and j == 1) or (s < 0 and j < 0):
+                    place("Bag", position, angle)
+
     place("VIP", (-1.4, 1.46, 0))
     place("TV", (-1.4, 1.46, 0), -0.52)
     place("Chair", (-0.69, 1.32, 0), 1.32)
@@ -376,8 +471,12 @@ def camera(frame):
             "d_booth": ((-3.53, 0.68, 1.54), (-2.36, -1.53, 0.789), 35),
             "d_table": ((3.76, 2.39, 1.38), (4.42, 1.25, 0.923), 39),
             "d_curtain": ((2.887, 1.384, 0.748), (3.105, 3.28, 0.306), 33),
-            "d_valance": ((0.79, 0.97, 3.27), (0, 3.27, 3.87), 49),
+            "d_valance": ((0.79, 0.97, 3.27), (0, 3.27, 3.91), 44),
             "d_mic": ((-0.093, 2.392, 1.984), (-0.32, 3.18, 1.926), 53),
+            "d_bass": ((0.14, 1.85, 1.58), (0.014, 4.92, 1.55), 30),
+            "d_owner_side": ((0.12, 2.345, 1.5), (-0.786, 1.409, 1.086), 36),
+            "d_foot": ((1.16, 1.54, 1.085), (0.49, 2.515, 0.46), 65),
+            "d_setting": ((2.025, 0.587, 1.142), (1.623, 1.227, 0.909), 30),
             "d_band": ((0, -0.05, 2.421), (0, 4.94, 1.587), 28),
             "d_owner": ((0.175, 1.795, 1.514), (-0.698, 1.32, 1.136), 34),
             "d_tv": ((-0.951, 2.45, 1.203), (-1.4, 1.46, 0.947), 42),
@@ -421,7 +520,11 @@ def main():
     cy.samples = int(opts.get("spp", 32))
     cy.use_denoising = True
     cy.denoiser = "OPENIMAGEDENOISE"
-    cy.max_bounces = 3
+    cy.max_bounces = 16
+    cy.diffuse_bounces = 3
+    cy.transmission_bounces = 14
+    cy.transparent_max_bounces = 14
+    cy.glossy_bounces = 6
     cy.volume_biased = True
     cy.volume_step_rate = 0.35
     cy.sample_clamp_indirect = 3
@@ -458,12 +561,21 @@ def main():
             for view in opts["views"].split(",")
             for frame in ((1, 35, 69) if view == "3" else (1,))
         ]
+    # Flag the large photographic sources out of the window reflection. Leave
+    # practical fixtures and the actual room in the glass.
+    softboxes = [
+        obj
+        for obj in scene.objects
+        if obj.type == "LIGHT" and obj.data.type == "AREA" and obj.visible_glossy
+    ]
     for shot, f in views:
+        for source in softboxes:
+            source.visible_glossy = shot != "d_window"
         for name in ("Mic", "Stool", "Side"):
             if name in bpy.data.objects:
-                bpy.data.objects[name].hide_render = shot == "d_band"
+                bpy.data.objects[name].hide_render = shot in ("d_band", "d_bass")
         # On the reverse cut he reaches out from the cabinet toward the cup.
-        pose = "Owner reverse" if shot in ("5", "6", "d_owner", "d_tv") else "Owner"
+        pose = "Owner reverse" if shot in ("5", "6", "d_owner", "d_owner_side", "d_tv") else "Owner"
         owner = bpy.data.collections[pose]
         bpy.data.objects["Owner"].instance_collection = owner
         rig = next(o for o in owner.all_objects if o.type == "ARMATURE")
