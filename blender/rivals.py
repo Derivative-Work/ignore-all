@@ -1,0 +1,337 @@
+"""shot=27 frames=1:93 res=640x360 spp=16 device=cpu out=scratch/rv/motion"""
+
+import os, sys, time, traceback
+from math import pi, sin, cos, exp
+from pathlib import Path
+
+sys.dont_write_bytecode = True
+sys.path[:0] = [str(Path(__file__).parent / p) for p in ("lib", ".")]
+import bpy
+from mathutils import Vector as V
+import gr_kit as g
+import sr_kit as k
+import gr_rivals as rv
+
+LENGTH = {"27": 93, "28": 90, "30": 98, "31": 49}
+TILT, CLICKS, LAST_CLICK = 38, 48, 82
+WRITE, UNDERLINE = 42, 74
+GRAND, HEAD = 61, 87
+TWITCH, EAR = (10, 30), 39
+CUES = {"27": CLICKS, "28": WRITE, "30": GRAND, "31": EAR}
+GROUPS = {
+    "27": "Studio Camera Screen Panel SwitchHand",
+    "28": "Desk Recorder Pad PenHand",
+    "30": "Steps Bill",
+    "31": "House Hat Rabbit",
+    "r_camera": "Camera Studio",
+    "r_hand": "SwitchHand",
+    "r_panel": "Panel",
+    "r_recorder": "Recorder Desk",
+    "r_notepad": "Pad PenHand Desk",
+    "r_steps": "Steps",
+    "r_poster": "Steps Bill",
+    "r_hat": "Hat House",
+    "r_rabbit": "House Hat Rabbit",
+}
+O = bpy.data.objects
+
+
+def ease(f, a, b):
+    t = min(1, max(0, (f - a) / (b - a)))
+    return t * t * (3 - 2 * t)
+
+
+def camera(view, f):
+    def aim(target, width, direction, lens=60, stop=11):
+        pos = V(target) * 0.001
+        return k.camera(view, pos + V(direction).normalized() * width * lens / 36000, pos, lens, stop)
+
+    if view == "27":
+        push = ease(f, 1, TILT)
+        tilt = ease(f, TILT, CLICKS) ** 0.68
+        eye = V((130, -3590 + 321 * push, 2050)).lerp(V((-80, -1388, 1464)), tilt)
+        target = V((48, 60, 1708 + 2 * push)).lerp(rv.PANEL + V((111, -57, 67)), tilt)
+        target.x -= 84 * ease(f, CLICKS, CLICKS + 10)
+        track = ease(f, CLICKS, 93)
+        target += V((-23, 117, 12)) * track
+        eye += V((-214, 73, -51)) * track
+        return k.camera(view, 0.001 * eye, 0.001 * target, 43 + tilt * 5.5, 10)
+    if view == "28":
+        t = ease(f, 14, 44)
+        u = ease(f, 42, 82)
+        target = V((-122, -8, 114)).lerp(V((158, -17, 139)), t)
+        target += V((-8, -20, 0)) * u
+        return aim(target, 707 - 356 * t - 104 * u, (-0.08 - 0.27 * t, -1, 1.54 - 0.56 * t), 60, 18)
+    if view == "30":
+        t = ease(f, -9, GRAND)
+        end = ease(f, 67, HEAD + 4)
+        eye = V((-7314, -1710, -2090)).lerp(V((-219, -2276, 1480)), t)
+        eye.y -= 411 * sin(pi * t)
+        eye = eye.lerp(V((-49, -1086, 1610)), end)
+        target = V((-2930, -1145, -729)).lerp(V((0, -22, 1550)), t)
+        target.z += 216 * sin(t * pi)
+        target = target.lerp(V((41, -31, 1591)), end)
+        return k.camera(view, 0.001 * eye, 0.001 * target, 26 + 13 * t + 11 * end, 9)
+    if view == "31":
+        t = ease(f, 1, 49)
+        return aim((-12, -5, 949 + 135 * t), 1369 - 588 * t, (0.103, -1, 0.129 + t * 0.016), 73, 6.3)
+    return aim(
+        *{
+            "r_camera": ((-640, 300, 1580), 1560, (0.45, -1, 0.26)),
+            "r_hand": ((-130, -697, 1008), 456, (-0.91, -1, 0.72), 62, 17),
+            "r_steps": ((-2750, -1432, -980), 3800, (-1, -0.044, 0.46), 39, 13),
+            "r_hat": ((0, 0, 922), 610, (0.34, -1, 0.434), 68, 13),
+            "r_rabbit": ((-25, -35, 1102), 258, (0.15, -1, 0.095), 74, 20),
+            "buck": ((0, 0, 1127), 704, (0.07, -1, 0.175), 68, 12),
+            "table": ((0, 0, 766), 952, (-0.13, -1, 0.31), 58, 8),
+            "r_poster": ((0, -21, 1550), 2065, (-0.085, -1, 0.035), 52, 10),
+            "door": ((954, 0, 1514), 6091, (-0.53, -1, 0), 42, 13),
+            "r_notepad": ((171, -18, 130), 466, (-0.24, -1, 1.73), 62, 20),
+            "r_recorder": ((-165, -31, 81), 724, (0.18, -1, 1.49), 62, 15),
+            "r_panel": ((-206, -728, 927), 434, (0.5, -1, 0.87), 55, 18),
+            "r_screen": ((640, -230, 1600), 1820, (-0.55, -1, 0.1)),
+        }[view]
+    )
+
+
+# Each stroke is traced on the spherical cap of its bat. Lift clear on
+# the return, then traverse one pitch or index the carriage to a new row.
+def key_machine():
+    hits = [
+        (row, col) for row in range(3) for col in (range(6, 0, -1) if row % 2 == 0 else range(1, 7))
+    ]
+
+    def state(i, t):
+        row, col = hits[i]
+        lever = O[f"Throw {row} {col}"]
+        s = (-1) ** row
+        a = s * 0.56 * (1 - 2 * ease(t, -0.48, 0.48))
+        offset = V((23 * sin(a) + s * 13, 0, 23 * cos(a) + 3))
+        return lever, a, rv.toggle_position(row, col) + offset
+
+    for i in range(len(hits)):
+        mid = CLICKS + (LAST_CLICK - CLICKS) * i / (len(hits) - 1)
+        for j in range(-4, 5):
+            t = j / 8
+            lever, a, _ = state(i, t)
+            lever.rotation_euler.y = a
+            lever.keyframe_insert("rotation_euler", index=1, frame=mid + t)
+        for j in range(-4, 12):
+            t = j / 8
+            _, _, p = state(i, t)
+            if t > 0.5:
+                nextpos = state(i + 1, -0.5)[2] if i + 1 < len(hits) else p + V((0, 0, 34))
+                p = p.lerp(nextpos, ease(t, 0.5, 1.5))
+                if i + 1 < len(hits):
+                    p.z += 23 * sin(pi * (t - 0.5)) ** 2
+            key_wrist(p, mid + t)
+    start = state(0, -0.5)[2]
+    key_wrist(start + V((32, 0, 43)), TILT)
+    key_wrist(start + V((3, 0, 20)), CLICKS - 3)
+
+
+def key_wrist(p, f):
+    for name, point in [("Traveller", p), ("Gantry slide", (rv.PANEL.x + 788, p.y + 32, p.z + 89))]:
+        o = O[name]
+        o.location = point
+        o.keyframe_insert("location", frame=f)
+        o.cycles.motion_steps = 3
+    yoke = O["Yoke"]
+    yoke.location.y = p.y + 32
+    yoke.keyframe_insert("location", index=1, frame=f)
+
+
+STROKES = [(WRITE, 46), (47, 54), (55, 59), (60, 67), (UNDERLINE, 81)]
+
+
+def paper(f):
+    for i, (a, b) in enumerate(STROKES):
+        line = O[f"Minute {i}"]
+        line.hide_render = f < a
+        line.data.bevel_factor_mapping_end = "RESOLUTION"
+        line.data.bevel_factor_end = max(0, min(1, (f - a) / (b - a)))
+
+
+def write_keys():
+    lines = rv.new_line()
+
+    def point(t):
+        last = V(lines[0][0]) + V((30, 26, 19))
+        prev = 23
+        for line, (a, b) in zip(lines, STROKES):
+            if t < a:
+                u = ease(t, prev, a)
+                p = last.lerp(V(line[0]), u)
+                p.z += sin(pi * u) * min(10, 2 * (a - prev))
+                return p
+            if t < b:
+                j = (t - a) / (b - a) * (len(line) - 1)
+                return V(line[int(j)]).lerp(V(line[int(j) + 1]), j % 1)
+            last = V(line[-1])
+            prev = b
+        return last + V((12, 3, 13)) * ease(t, 81, 89)
+
+    for j in range(22 * 4, 91 * 4):
+        f = j / 4
+        o = O["Writer"]
+        o.location = rv.PAD + point(f) + V((4, -12, 0))
+        o.keyframe_insert("location", frame=f)
+    for s in (-1, 1):
+        o = O["Reel " + str(s)]
+        for f in range(0, 92):
+            o.rotation_euler.z = s * 0.43 + 0.14 - f * (0.138 + 0.034 * s)
+            o.keyframe_insert("rotation_euler", index=2, frame=f)
+
+
+def light_desk():
+    rv.light((-413, -343, 996), 62, "#fff6ea", 525, (0, 0, 0), 145)
+    rv.light((440, 270, 621), 41, "#e9edff", 470, (0, 0, 100), 75)
+    rv.light((624, -591, 382), 23, "#ffdfbd", 286, (110, 0, 122), 350)
+
+
+def setup(view, scene):
+    scene.world = bpy.data.worlds.new("Studio bounce")
+    scene.world.color = (0.24, 0.23, 0.25)
+    scene.view_settings.view_transform = "Standard"
+    scene.view_settings.exposure = -2.48
+    if view in ("31", "r_hat", "r_rabbit", "buck", "table"):
+        scene.world.use_nodes = True
+        scene.world.node_tree.nodes["Background"].inputs[0].default_value = k.lin("#291721")
+        scene.view_settings.exposure = -1.28
+        rv.stage_lights()
+        return
+    if view in ("30", "r_steps", "r_poster", "door"):
+        scene.world.use_nodes = True
+        scene.world.node_tree.nodes["Background"].inputs[0].default_value = k.lin("#321932")
+        scene.view_settings.exposure = -1.07
+        rv.hill_light()
+        return
+    if view in ("28", "r_recorder", "r_notepad"):
+        light_desk()
+    else:
+        rv.studio_light()
+    if view == "28":
+        write_keys()
+        scene.render.use_motion_blur = True
+        scene.render.motion_blur_shutter = 0.46
+    if view == "27":
+        key_machine()
+        scene.render.use_motion_blur = True
+        scene.render.motion_blur_shutter = 0.84
+
+
+def action(view, f):
+    if view == "31":
+        twitch = sum(
+            exp(-(((f - a) / 1.12) ** 2)) - 0.29 * exp(-(((f - a - 1.7) / 1.25) ** 2)) for a in TWITCH
+        )
+        O["Nares"].location = (0, -twitch * 0.72, 2.78 * twitch)
+        for s in (-1, 1):
+            O["Vibrissae " + str(s)].location.z = 1.28 * twitch
+        ear = O["Listening 1"]
+        turn = ease(f, EAR - 2, EAR + 3) - 0.11 * ease(f, EAR + 3, EAR + 7)
+        ear.rotation_euler = (-0.23 - 0.186 * turn, 0.255 + 0.183 * turn, 0.48 + 1.43 * turn)
+    if view in ("30", "r_poster") and "Broadside" in O:
+        t = f if view == "30" else GRAND
+        O["Broadside"].data.shape_keys.key_blocks["Lift"].value = (
+            0.52 + 0.39 * sin(0.218 * t + 0.47) + 0.085 * sin(0.42 * t + 0.54)
+        )
+    if view == "28":
+        paper(f)
+    if view == "r_notepad" and "Minute 0" in O:
+        for i in range(5):
+            O[f"Minute {i}"].hide_render = True
+
+
+def render(opts):
+    view = opts["shot"]
+    length = LENGTH.get(view, 1)
+    out = Path(opts["out"]).resolve()
+    first, last = map(int, opts.get("frames", f"1:{length}").split(":"))
+    frames = range(first, last + 1)
+    if "picks" in opts:
+        frames = (
+            [1, CUES[view], length]
+            if opts["picks"] == "cues"
+            else list(map(int, opts["picks"].split(",")))
+        )
+    if not 1 <= min(frames) <= max(frames) <= length or (len(frames) > 1 and out.suffix == ".png"):
+        raise ValueError("Invalid range or path")
+    scene = bpy.context.scene
+    scene.frame_end = length
+    r = scene.render
+    r.engine = "CYCLES"
+    r.threads_mode = "FIXED"
+    r.threads = 16
+    r.use_persistent_data = True
+    r.resolution_x, r.resolution_y = map(int, opts.get("res", "1280x720").split("x"))
+    r.resolution_percentage = 100
+    r.fps = 24
+    r.image_settings.file_format = "PNG"
+    r.image_settings.color_mode = "RGB"
+    cy = scene.cycles
+    cy.seed = g.seed
+    cy.samples = int(opts.get("spp", 64))
+    cy.use_denoising = True
+    cy.denoiser = "OPENIMAGEDENOISE"
+    cy.use_adaptive_sampling = True
+    cy.adaptive_threshold = 0.05
+    cy.adaptive_min_samples = min(8, cy.samples)
+    cy.max_bounces = 6
+    cy.diffuse_bounces = 2
+    cy.glossy_bounces = 4
+    cy.transmission_bounces = 6
+    cy.sample_clamp_indirect = 4
+    if opts.get("device", "cpu") == "gpu":
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        prefs.compute_device_type = "OPTIX"
+        prefs.refresh_devices()
+        for d in prefs.devices:
+            d.use = d.type == "OPTIX"
+        if not any(d.use for d in prefs.devices):
+            raise RuntimeError("OptiX unavailable")
+        cy.device = "GPU"
+    setup(view, scene)
+    bpy.context.view_layer.update()
+    print(scene.statistics(bpy.context.view_layer), flush=True)
+    for f in frames:
+        path = (
+            out
+            if out.suffix == ".png"
+            else out / (f"{view}_{f:03}.png" if view in LENGTH else view + ".png")
+        )
+        if len(frames) > 1 and path.exists():
+            continue
+        start = time.monotonic()
+        scene.frame_set(f)
+        action(view, f)
+        cam = camera(view, f)
+        path.parent.mkdir(parents=True, exist_ok=True)
+        r.filepath = str(path)
+        bpy.ops.render.render(write_still=True)
+        print("Rendered", path, round(time.monotonic() - start, 3), "s", flush=True)
+        bpy.data.cameras.remove(cam.data, do_unlink=True)
+
+
+def main():
+    global O
+    opts = dict(s.split("=", 1) for s in sys.argv[sys.argv.index("--") + 1 :])
+    bpy.ops.wm.read_factory_settings(use_empty=True)
+    O = bpy.data.objects
+    with bpy.data.libraries.load(str(rv.LIB)) as (_, data):
+        data.collections = GROUPS[opts["shot"]].split()
+    for group in data.collections:
+        bpy.context.scene.collection.children.link(group)
+    render(opts)
+
+
+if __name__ == "__main__":
+    try:
+        main()
+    except BaseException:
+        traceback.print_exc()
+        sys.stderr.flush()
+        sys.stdout.flush()
+        os._exit(1)
+    sys.stdout.flush()
+    os._exit(0)

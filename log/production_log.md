@@ -505,3 +505,41 @@ Human interventions 6.
   - The lipstick has barely changed in close-up: the skips and build-up are faint.
   - In close-up the upper brick is still clean, the paint loss stippled; the clutter is laid out evenly.
 - Shown to the human; the leftovers wait for their reading.
+
+## 29. 2026-12-20 — M3: the rivals, first pass (Codex, CPU), and its stills at 1080p (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_07_rivals.md`, with the club's two sheets and the Hypnotist's reference still (for the silhouette's shape)
+  attached. A new Codex session (`01a29633-fef9-7b70-b71b-dbe9a4b70541`) at Extra High; about 30 minutes. Report:
+  `log/codex/m3_07_rivals_answer.md`.
+- **Made:** `blender/lib/gr_rivals.py`, `blender/build_rivals.py` → `assets/gen/blender/lib/rivals.blend` (514,684 polygons, 1.56 million
+  faces evaluated, 650,262 hair curves for the rabbit; built in 5.5 s) and `rivals_print.png` (the poster, from `config/signs.json`
+  `wanted_poster`), `blender/rivals.py` (shots 27, 28, 30, 31 and nine close-ups; motion blur at a shutter of 0.84 frame for the switches,
+  0.46 for the writing). 21 stills at 1280x720 and 64 samples in `assets/gen/blender/m3/rivals/` (3 minutes on the CPU), every frame at
+  640x360 in `scratch/rv/motion/` (330 frames, 6.5 minutes); peak RSS 3.2 GB. Sheet `review/m3/rivals.jpg`, strips `review/m3/rivals_<shot>.jpg`.
+- **Code read:** no network; one subprocess, the project's Python on the builder itself (`--plate`, the poster's print); writes only inside
+  the repository.
+- **Checks on the motion** (`scratch/m3rev/rv_check.py`): no green (one or two stray pixels in five frames of 27 and 28, at 640x360); no blue
+  in the hill's set (30, 31); at most four flash transitions in any 24 frames, against a limit of six. In 27 the camera leaves the screen at 38
+  and lands on the panel by 46 (frame-to-frame change up to 51/255); in 28 it moves from the recorder to the pad over 16 to 42; 30 holds on
+  the poster at 61 and comes to rest on the silhouette by 95.
+- **Stills:** `scratch/run_rivals_1080.sh` as `m3_rivals_1080` → `assets/gen/blender/m3/rivals_1080/`: 27 at 1920x1080 and 256 samples,
+  2.2 to 6.9 s each (every shot at its cues, eight more frames, nine close-ups). Peak 4.1 GB of VRAM; lowest 29.7 GB of RAM available, peak
+  swap 3.8 GB; GPU 5.4 Wh, peak 398 W; UPS 12.8 Wh, peak 567 W; 137 s. Sheets: `review/m3/rivals_shots.jpg`, `rivals_closeups.jpg`.
+- **Motion,** with the edit's sound: `review/m3/rivals_27to28.mp4` and `review/m3/rivals_30to31.mp4` (29, the boasts, is M4's).
+- **Right:**
+  - The poster reads WANTED and $130,000 FOR ONE GOOD TRICK, each line even in its own face, over her cut-paper silhouette: chin-length
+    waves, a shawl collar, nothing of a face. Paste at the edges, an older poster torn under it, a loose corner.
+  - The recorder: empty reels that turn, heads and guides bare, piano keys, a VU meter with a blank scale and its needle at the stop. The
+    pad: spiral top, centre line, curled pages; the shorthand has no letters, a new line at 42 and the underline at 74.
+  - The rival's stage is cold and modern: chrome, cream enamel, the coral-orange, terrazzo. The camera has a lens turret, handles and cables
+    on its pedestal. The hand is brass and blued steel, pinned knuckles and tendon wires, on a rod from a gantry, blurred from 48. The panel's
+    plates are blank.
+  - The rabbit is lean, with long ears, red eyes, whiskers and directional fur; nothing round, plush or rosy (decisions 17).
+- **Wrong:**
+  - The panel's wear: fine scratches radiate from each switch like a small ray burst, alike on every switch. Ray bursts are among the shapes
+    this video never uses.
+  - 27's tilt is a whip, about eight frames.
+  - The rabbit's body is a white column on a long neck; the ears are flat cards; the nose is a petal; the eyes sit on the surface.
+  - The hat is smooth like leather, its brim a flat saucer, with no dent; the hill's stage is evenly lit, its table a padded drum.
+  - The steps' wear reads as chunks cut from the treads, and the sky is flat. The rival's camera reads small beside its monitor.
+- Sent back to Codex as `m3_07b`.
