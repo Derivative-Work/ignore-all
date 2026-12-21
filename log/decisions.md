@@ -224,3 +224,15 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
 - **Fonts:** the notes in two hands, Reenie Beanie and Homemade Apple, both already in the project; the notice in Courier Prime. In
   `config/signs.json` as `envelope_notes` and `teletype_notice`, with shot 40 added to `confirm_card`.
 - **Later:** shot 7's RESERVED card on the owner's chair is a word for M4's generated shots, not yet in the signs file.
+
+## 22. 2026-12-21 — Shot 32, the owner's exit, is built in Blender, not generated (agent; for the human at the M3 gate)
+
+- **Why:** the shot list has 32 as a generated performer, but its only performer is the owner, and the owner is the club's own figure
+  in 5, 6 and 22: a generated owner would change build, clothes and hair between cuts. The owner leaves without a word, from behind,
+  so nothing in the shot needs a face or lip sync. Its ID and timing stay; its type becomes the set's.
+- **Staging (the agent's):** 22's view from the stage, past the probe on its stool. The owner pushes the chair back, rises, takes the
+  coffee cup and walks away from the camera into the house toward the bar across "doing what I said" and the shout's "IGNORE ALL".
+  The ring stays on the cloth and the chair stays pushed back, as 49 finds them. Nobody turns: the probe keeps its lens on the act.
+- **The jacket moves:** the club's owner is a seated pose with sculpted folds (production log 19); walking needs cloth that swings.
+- **The band's playing** (for 48's freeze to read) is left for M4's plates, where the band is seen behind the Hypnotist; every
+  approved club view keeps its still band.
