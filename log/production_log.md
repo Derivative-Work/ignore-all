@@ -682,3 +682,47 @@ Human interventions 6.
     dead freeze for almost five seconds.
   - The receipt doesn't visibly tear at 80. The tickets and the brass are new, as in the rest of the hotel.
 - Shown to the human, with the props' words (decisions 20) for approval.
+
+## 34. 2026-12-21 — The Volunteer's shots in the club, first pass (Codex): 6, 22, 24, 40, 41, 45, 46, 48 and 53, on the voice
+
+- **Brief:** `log/prompts/codex/m3_11_probe_shots.md`, resuming the club's session (`01a29384-19cd-7e71-9fef-b3f4d2929f79`) at Extra
+  High with `scratch/codex/run_m3_11.sh`; about 78 minutes, 103.6M input tokens (102.3M cached), 205k output. Answer verbatim in
+  `log/codex/m3_11_probe_shots_answer.md`. The words come from decisions 21.
+- **Built:** `blender/club_probe.py` (one shot or close-up a call, as `club_inserts.py`), `blender/lib/gr_club_probe.py`,
+  `blender/club_probe_prints.py` (the project's Python; writes `assets/gen/blender/lib/probe_note0.png`, `probe_note1.png` and
+  `probe_wire.png` from the signs file, each word gated by the frame the Volunteer sings it, from `timing/map.json`) and
+  `blender/club_probe_sheets.py`. The probe's `led` and `sing` are read from `timing/voice.json` frame by frame; Codex smoothed the LED
+  only in 41 and 48 (a centred five-frame triangle), dims it to a third from 30 to 52 in 46, and holds 53's frame-10 state to the cut.
+  0.3M to 5.1M faces a shot; on the CPU 0.7 to 6.2 s a motion frame; peak RSS 9.5 GB (41). Stills and close-ups at 1280x720 in
+  `assets/gen/blender/m3/club_probe/` (47), every frame at 640x360 in `scratch/cp/probe_motion/` (1,361). Sheet `review/m3/club_probe.jpg`,
+  strips `review/m3/club_probe_<shot>.jpg`.
+- **Code read:** no network, no subprocess; writes only renders, sheets and the three masks inside the repository. No existing file
+  changed: `glass_room.py`, `club_inserts.py`, the kits and the hotel's plates are as committed (the manifest's hashes of the shared
+  libraries check). The card in 40 reuses the hotel's card and plates. The masks' green channel is a clock, never a colour.
+- **Checks on the motion** (`scratch/m3rev/cp_check.py`): green only on the probe, its lamp and the light it throws; at most four flash
+  transitions in any 24 frames (24), against a limit of six, and three in 6, 46 and 48, where the LED is large. The teletype's 25 words
+  strike on the Volunteer's 25 sung words in 48, the notes' ten words on theirs in 24; the second note ends at "is", with nothing after
+  it. In 40 the card leaves the scroll at 149, the camera follows it down (the largest change, 25.6 at 156) and it lies still from 165.
+- **Stills:** `scratch/run_club_probe_1080.sh` as `m3_club_probe_1080` → `assets/gen/blender/m3/club_probe_1080/`: 53 shot stills and
+  9 close-ups at 1920x1080 and 256 samples, 2.0 to 15.1 s each. Peak 6.0 GB of VRAM; lowest 23.4 GB of RAM available, peak swap 3.9 GB;
+  GPU 14.7 Wh, peak 387 W; UPS 43.1 Wh, peak 540 W (16 UPS samples failed); 563 s. Sheets: `review/m3/club_probe_shots.jpg` (two stills
+  a shot), `club_probe_closeups.jpg`.
+- **The approved views:** 6/1 and 41/1 against their 1080p stills (`club_1080/6.png`, `street_1080/41_001.png`): the same framing,
+  set and marquee; away from the probe the frames differ by 1.0 and 2.0 levels on average, the LED's changed spill and sampling noise.
+- **Motion,** with the edit's sound: `review/m3/club_probe_<shot>.mp4`, and all nine in order in `review/m3/club_probe_reel.mp4`.
+- **Right:**
+  - 6: the probe turns to its owner on "someone" and back. 24: two envelopes held to the lens, the words written in as they are sung,
+    the light cut at 71 and "Those aren't my person's" with the envelopes lowered. 40: the scroll folds up in three pulls and the CONFIRM
+    BEFORE ACTING card drops to the boards. 41: the approved window and marquee. 45: a brass tube station with a hinged carrier; the folder
+    goes in, the lid shuts and the carrier rises through an inspection glass on "off". 46 and 53: the LED dims, then the hard stop.
+    48: the band frozen in silhouette, the notice typed word by word in capitals, the camera pushing in until the sheet fills the frame.
+  - The owner in 22 is seen from behind and over the shoulder, never the face.
+- **Wrong:**
+  - 22: the probe turns its back to the camera by 29 and keeps it there to 382; the lens is out of sight for about 14 seconds of singing,
+    with only the lamp on top. A camera behind the owner would show the probe's face and still keep the owner's back to us.
+  - 24: the envelopes glow mint for the whole reading: Codex made the paper emit the LED's own colour, up to a sixth of the frame. It is
+    the LED's light, but the paper reads as green.
+  - 48: the teletype reads as a typewriter: round keys and a cut sheet on the platen, with no paper roll and no hood.
+  - 40: the scroll's folds are regular, and the probe is out of frame once the camera follows the card, so its not noticing isn't seen.
+  - 45: the probe hovers beside the station, as the series' probes do, though it sits on its stool everywhere else in this video.
+- Shown to the human, with the probe's words (decisions 21) for approval.
