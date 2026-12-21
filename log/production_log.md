@@ -574,3 +574,35 @@ Human interventions 6.
   - Close up, the rabbit's nose is now a smooth pink bulb, more a rat's than a rabbit's, and the head has narrowed towards a rodent's.
   - The panel's wear is in dark smudges a little like soot; the cloth's fringe is out of frame in 31.
 - Shown to the human.
+
+## 31. 2026-12-20 — M3: the hotel and shot 21's small sets, first pass (Codex, CPU), and its stills at 1080p (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_08_hotel.md`, with the club's two sheets attached; the words from `config/signs.json` (decisions 19).
+  A new Codex session (`01a29673-c88f-7e30-9463-f7c5d6a52bd7`) at Extra High; about 45 minutes. Report: `log/codex/m3_08_hotel_answer.md`.
+- **Made:** `blender/lib/gr_hotel.py`, `blender/build_hotel.py` → `assets/gen/blender/lib/hotel.blend` (546,758 polygons, 2.04 million
+  faces evaluated; built in 15.2 s) and its ink plates (`hotel_leaf0-3.png`, `hotel_card.png`, `hotel_type.png`, drawn in the project's
+  Python from the signs file), `blender/hotel.py` (shots 13, 21, 37, 38, 39 and twelve close-ups; the runner is the library's
+  `fig_07_walk` figure, re-dressed, on a run adapted from `blender/ep/gait.py`). 45 stills at 1280x720 and 64 samples in
+  `assets/gen/blender/m3/hotel/` (6.5 minutes on the CPU), every frame at 640x360 in `scratch/ht/motion/` (736 frames, 18.5 minutes); peak
+  RSS 3.3 GB. Sheet `review/m3/hotel.jpg`, strips `review/m3/hotel_<shot>.jpg`.
+- **Code read:** no network; one subprocess, the project's Python on the builder itself (`--ink`); writes only inside the repository.
+- **Checks on the motion** (`scratch/m3rev/ht_check.py`): no green; at most five flash transitions in any 24 frames (38, as the card falls),
+  against a limit of six. 21 cuts at 30, 54 and 91; 37 barely moves, so the board can be read; 38 holds on the card from about 65 to 100
+  while she says the words; in 39 the runner keeps her back to the camera and is still a metre short of the desk at the end.
+- **Stills:** `scratch/run_hotel_1080.sh` as `m3_hotel_1080` → `assets/gen/blender/m3/hotel_1080/`: 38 at 1920x1080 and 256 samples, 2.1 to
+  7.8 s each. Peak 4.2 GB of VRAM; lowest 28.8 GB of RAM available, peak swap 3.8 GB; GPU 8.2 Wh, peak 362 W; UPS 25.4 Wh, peak 549 W
+  (four UPS samples failed); 343 s. Sheets: `review/m3/hotel_shots.jpg`, `hotel_closeups.jpg`.
+- **Motion,** with the edit's sound: `review/m3/hotel_13.mp4`, `hotel_21.mp4` and `hotel_37to39.mp4`.
+- **Right:**
+  - Read off the 1080p stills, every word matches the signs file: the ledger's 1 to 31 and AGENT on both spreads, the board's heading and
+    seven venues each with A VOLUNTEER, the card's CONFIRM BEFORE ACTING. Nothing else is lettered: envelopes, tags, room numbers, strips and
+    the scroll are blank or illegible; the tabs carry scribble only.
+  - The page turns over by itself from 74 and the next spread is full by 89. The card is clipped to the scroll's head while she says it, the
+    scroll folds itself into a concertina from 121, and the card falls at 186 and lands face up by 192.
+  - The slots empty row by row into a stained, patched canvas cart, bare by 68; the corridor runs to the desk, lamps on, the doors' brass
+    plates blank. The teller's drawer slides open, the cords rise and plug in with their lamps staying on, the camera climbs the spike.
+- **Wrong:**
+  - The runner jogs rather than runs, and her skirt is stiff; the folds of the scroll are mechanically regular and its lines uniform.
+  - The front desk is plain beside the club's bar; the spike is a tall heap of crumpled paper rather than a stack of slips.
+  - Brass everywhere is new: little wear where hands go.
+- Shown to the human, with the invented words (decisions 19) for approval.
