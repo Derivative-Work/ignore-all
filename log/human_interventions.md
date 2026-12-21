@@ -138,3 +138,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   clips were Codex's 640x360 previews and the sheets 1080p stills.
 - **Done:** decisions 18; the poem in `config/signs.json` (`marionette_poem`) and its font; the brief
   `log/prompts/codex/m3_05c_marionette_poem.md`, to run when backstage is done.
+
+## 12. 2026-12-21 — One video for the M3 gate
+
+- **What:** "Make me one video that has everything that needs to be reviewed"
+- **Why:** every M3 set and probe shot was built and waiting, with the gate's twelve questions (plan, questions 19 to 30) spread over
+  separate sheets and clips.
+- **The agent's reading:** one reel of everything the twelve questions ask about, in their order, each opening with its question, the
+  words to check and what the agent has already noted. The questions themselves are unchanged and still wait for the human's answers.
+- **Done:** production log 36.

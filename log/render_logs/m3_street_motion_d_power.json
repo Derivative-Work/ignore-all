@@ -1,0 +1,82 @@
+{
+  "name": "m3_street_motion_d",
+  "run": {
+    "window": [
+      "2026-12-21T05:35:13-05:00",
+      "2026-12-21T05:47:50-05:00"
+    ],
+    "seconds": 757.0,
+    "gpu": {
+      "energy_wh": 22.809,
+      "samples": 757,
+      "peak_power_w": 193.31,
+      "mean_power_w": 108.5,
+      "peak_mem_mib": 5599.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 59.475,
+      "samples": 584,
+      "failed_samples": 5,
+      "peak_power_w": 459.0,
+      "mean_power_w": 244.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-21T05:35:16-05:00",
+        "2026-12-21T05:41:05-05:00"
+      ],
+      "seconds": 349.0,
+      "gpu": {
+        "energy_wh": 10.074,
+        "samples": 349,
+        "peak_power_w": 166.35,
+        "mean_power_w": 104.1,
+        "peak_mem_mib": 5597.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 26.57,
+        "samples": 219,
+        "failed_samples": 1,
+        "peak_power_w": 414.0,
+        "mean_power_w": 267.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/street.py -- shot=2 frames=1:79 res=960x540 spp=32 device=gpu out=scratch/street_motion4"
+    },
+    {
+      "window": [
+        "2026-12-21T05:41:05-05:00",
+        "2026-12-21T05:47:47-05:00"
+      ],
+      "seconds": 402.0,
+      "gpu": {
+        "energy_wh": 12.557,
+        "samples": 401,
+        "peak_power_w": 193.31,
+        "mean_power_w": 113.0,
+        "peak_mem_mib": 5599.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 32.186,
+        "samples": 360,
+        "failed_samples": 4,
+        "peak_power_w": 459.0,
+        "mean_power_w": 230.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/street.py -- shot=26 frames=1:95 res=960x540 spp=32 device=gpu out=scratch/street_motion4"
+    }
+  ]
+}

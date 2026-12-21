@@ -758,3 +758,26 @@ Human interventions 6.
   - The guests' shout is a lean and a raised hand that reads as a wave; their mouths barely move.
   - 49's chair isn't pushed back to match 32's yet (the constants are there for it).
 - Shown to the human, with decisions 22.
+
+## 36. 2026-12-21 — The M3 gate in one reel (human interventions 12), and the street's previews again (GPU: Blender)
+
+- **The street's previews again:** production log 22's previews of 2 and 26 were made before the last polish (23).
+  `scratch/run_street_motion4.sh` as `m3_street_motion_d` rendered both shots whole again at 960x540 and 32 samples, as before →
+  `scratch/street_motion4/` (174 frames; 349 s and 402 s). Peak 4.2 GB RSS, 5.6 GB VRAM; lowest 27.9 GB RAM available, peak swap
+  3.9 GB; GPU 22.8 Wh, peak 193 W; UPS 59.5 Wh, peak 459 W (5 readings failed). Clips with the edit's sound: `review/m3/street_2.mp4`,
+  `street_26.mp4`.
+- **Checks on them** (`scratch/m3rev/st_check.py`, from `ce_check.py`): no green; at most one flash transition in any 24 frames; the cues
+  on their frames (2: the neon catches at 14; 26: the bulbs at 50, the first line at 58, the second at 73). Looked at: the polish shows
+  (one even line on the rival's sign, its bulbs white-hot and amber).
+- **The reel:** `.venv/bin/python -I scripts/m3_gate_reel.py` → `review/m3/m3_gate_reel.mp4` (15 min 39 s, 1920x1080, 24 fps, H.264 and
+  AAC, 171 MB, 14 chapters) and its index `review/m3/m3_gate_reel.txt`; its pieces in `scratch/m3reel/`; 3 min 53 s on the CPU.
+  - The gate's twelve questions in the plan's order (19 to 30). Each part opens with a card: the question, what the part shows, the words
+    to check (the hotel's board and ledger, the props' words, the envelope notes) and what is already noted, from each set's entry.
+  - Then its review clips with the edit's sound (28 in all; Codex's 640x360 previews, the street's 960x540, scaled up to 1812x1020
+    under a label bar), then its 1080p stills from the sets' sheets (218), each labelled. The probe's and 32's stills carry the word
+    sung on that frame, from `timing/map.json`. Words for the human to read are held 6 s, the poem's card 10 s, the rest 2 to 5 s.
+  - An opening card lists the parts' times; a closing card repeats the twelve questions.
+- **Checked:** every card fits (the hotel's, the fullest, to 1016 of 1080 px); the video and audio streams end within 9 ms of each
+  other; each clip's picture lands on its frame and its sound 33 to 39 ms after it, the same at 1:32 and at 14:37, so nothing drifts
+  (under a frame, with the sound late). Looked at: the opening and closing cards, a clip (32) and a still (24/68) in the reel.
+- Sent to the human.
