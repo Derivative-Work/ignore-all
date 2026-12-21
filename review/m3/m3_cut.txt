@@ -1,0 +1,60 @@
+0:00.00    1 K   120 f  M2's look test: the advisory card, in code
+0:05.00    2 B    79 f  M3 preview, 960x540
+0:08.29    3 B    69 f  M3 preview, 960x540
+0:11.17    4 G    81 f  M2's look test: the approved lip-sync test, on M2's plate
+0:14.54    5 G   141 f  M3 plate, a still; the Hypnotist comes in M4
+0:20.42    6 P    50 f  M3 preview (Codex), 640x360
+0:22.50    7 G   109 f  a card: not built yet
+0:27.04    8 G   177 f  M3 preview (Codex), 640x360: the plate; the Hypnotist comes in M4
+0:34.42    9 B   173 f  M3 preview (Codex), 640x360
+0:41.62   9a B   256 f  M3 preview (Codex), 640x360
+0:52.29   10 B   123 f  M3 preview (Codex), 640x360
+0:57.42   11 B    70 f  M3 preview (Codex), 640x360
+1:00.33   12 G   115 f  M3 preview (Codex), 640x360: the plate; the Hypnotist comes in M4
+1:05.12   13 B   147 f  M3 preview (Codex), 640x360
+1:11.25   14 G    86 f  a card: not built yet
+1:14.83   15 G   243 f  a card: not built yet
+1:24.96  15a G   104 f  a card: not built yet
+1:29.29   16 B   274 f  M3 preview (Codex), 640x360
+1:40.71   17 P   118 f  M3 preview (Codex), 640x360
+1:45.62   18 R   160 f  M3 preview (Codex), 640x360, frames 1 to 60; then a card
+1:52.29   19 P   102 f  M3 preview (Codex), 640x360
+1:56.54   20 B   178 f  M3 preview (Codex), 640x360
+2:03.96   21 B   212 f  M3 preview (Codex), 640x360
+2:12.79   22 P   382 f  M3 preview (Codex), 640x360
+2:28.71   23 G    47 f  a card: not built yet
+2:30.67   24 P   128 f  M3 preview (Codex), 640x360
+2:36.00   25 B   125 f  M3 preview (Codex), 640x360
+2:41.21   26 B    95 f  M3 preview, 960x540
+2:45.17   27 B    93 f  M3 preview (Codex), 640x360
+2:49.04   28 B    90 f  M3 preview (Codex), 640x360
+2:52.79   29 G   101 f  a card: not built yet
+2:57.00   30 B    98 f  M3 preview (Codex), 640x360
+3:01.08   31 B    49 f  M3 preview (Codex), 640x360
+3:03.12   32 G    86 f  M3 preview (Codex), 640x360: built in Blender (decisions 22)
+3:06.71   33 G   127 f  a card: not built yet
+3:12.00   34 B   231 f  M3 preview (Codex), 640x360
+3:21.62   35 B   211 f  M3 preview (Codex), 640x360
+3:30.42   36 G    87 f  a card: not built yet
+3:34.04   37 B    84 f  M3 preview (Codex), 640x360
+3:37.54   38 B   205 f  M3 preview (Codex), 640x360
+3:46.08   39 B    88 f  M3 preview (Codex), 640x360
+3:49.75   40 P   192 f  M3 preview (Codex), 640x360
+3:57.75   41 P    94 f  M3 preview (Codex), 640x360
+4:01.67   42 B   252 f  M3 preview (Codex), 640x360
+4:12.17   43 B    60 f  M3 preview (Codex), 640x360
+4:14.67   44 B   142 f  M3 preview (Codex), 640x360
+4:20.58   45 P   171 f  M3 preview (Codex), 640x360
+4:27.71   46 P    63 f  M3 preview (Codex), 640x360
+4:30.33   47 G   130 f  a card: not built yet
+4:35.75   48 P   256 f  M3 preview (Codex), 640x360
+4:46.42   49 B    90 f  M3 preview (Codex), 640x360
+4:50.17   50 G   106 f  a card: not built yet
+4:54.58   51 G   438 f  a card: not built yet
+5:12.83   52 B    62 f  M3 preview (Codex), 640x360
+5:15.42   53 P    25 f  M3 preview (Codex), 640x360
+5:16.46   54 B   300 f  M3 preview (Codex), 640x360
+5:28.96   55 B   112 f  M3 preview (Codex), 640x360
+5:33.62   56 K    48 f  Cut to black mid-word; silence
+5:35.62   57 R   480 f  a card: not built yet
+5:55.62   59 K   360 f  a card: not built yet

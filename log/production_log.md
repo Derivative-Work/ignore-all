@@ -791,3 +791,30 @@ Human interventions 6.
   `-tag:v hvc1`, the sound and the chapters copied → `review/m3/m3_gate_reel_720p.mp4` (28.4 MiB, 15 min 39 s, 14 chapters); 2 min 27 s
   on the CPU. Looked at: the poem's card (3, still 9) reads as in the full reel.
 - Sent to the human; the full reel stays in `review/m3/`.
+
+## 38. 2026-12-21 — A continuous cut of the whole edit at the M3 gate (human interventions 13), and shot 3 in motion (GPU: Blender)
+
+- **Shot 3 in motion:** the club's crane had only three stills at M3. `scratch/run_club3_motion.sh` as `m3_club3_motion`:
+  `blender/glass_room.py -- shot=3 frames=1:69 res=960x540 spp=32 device=gpu out=scratch/club3_motion` (69 frames, 609 s). Peak 8.6 GB
+  RSS, 5.4 GB VRAM; lowest 24.6 GB RAM available, peak swap 3.9 GB; GPU 15.8 Wh, peak 207 W; UPS 45.0 Wh, peak 450 W. Checks
+  (`scratch/m3rev/c3_check.py`, from `ce_check.py`): green only on the probe's LED at the ringside table (194 px at most); at most 3 flash
+  transitions in any 24 frames; the largest change between frames 16.1 of 255 (the crane). The owner is seen from above and behind,
+  facing the screen, at most an ear, as in the approved stills.
+- **The cut:** `.venv/bin/python -I scripts/m3_cut.py` → `review/m3/m3_cut.mp4` (1920x1080, 24 fps, H.264 and AAC, 8,895 frames,
+  370.625 s, 143 MB, a chapter for each of the 15 sections) and its list of sources `review/m3/m3_cut.txt`; pieces in `scratch/m3cut/`;
+  1 min 28 s on the CPU. Every shot of `timing/map.json` at its own frames over `edit/audio/ignore-all-edit-nofallback.wav` from frame 0, so
+  it is in sync by construction. For each shot the best there is, named in a bar over the picture:
+  - the M3 motion previews (40 shots; Codex's 640x360 frames, the street's and 3's 960x540); 8 and 12 as plates, the Hypnotist to come;
+    18's door for its first 60 frames, then a card;
+  - M2's look test for 1 (the advisory card) and 4 (the approved lip-sync test, on M2's plate, with M2's draft caption);
+  - the club's plate for 5, a still;
+  - 56 black, as the brief has it;
+  - a card for the 14 shots not built: 7, 14, 15, 15a, 23, 29, 33, 36, 47, 50 and 51 (M4), 57 (the live test) and 59 (the end cards),
+    with the brief's description. 18's card is the agent's own words: the brief's text there predates decisions 13.
+  - No look layer, no fact cards.
+- **Checked:** 8,895 frames; video and audio both 370.625 s. Sampled frames of 3, 9a, 22, 26, 41, 53 and 55 at their first, middle and
+  last frames match their own source frames, not a neighbour's (ties only where the shot holds still). Looked at: 1, 4, 5, 18 (both
+  parts), 32, 56 and 57 in the cut.
+- **To send:** two-pass HEVC at 1280x720 and 500 kbps, `-tag:v hvc1`, AAC at 128 kbps, the chapters kept →
+  `review/m3/m3_cut_720p.mp4` (27.4 MiB).
+- Sent to the human.

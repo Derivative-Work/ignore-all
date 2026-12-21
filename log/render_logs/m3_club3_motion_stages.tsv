@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-21T07:15:37-05:00	2026-12-21T07:25:46-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=3 frames=1:69 res=960x540 spp=32 device=gpu out=scratch/club3_motion

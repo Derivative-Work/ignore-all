@@ -147,3 +147,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **The agent's reading:** one reel of everything the twelve questions ask about, in their order, each opening with its question, the
   words to check and what the agent has already noted. The questions themselves are unchanged and still wait for the human's answers.
 - **Done:** production log 36.
+
+## 13. 2026-12-21 — A continuous cut to the music
+
+- **What:** "Also make a continuous cut to the music straight through"
+- **Why:** the M3 gate's reel (production log 36, 37) shows each set on its own; nothing yet ran the edit whole.
+- **The agent's reading:** the whole edit, every shot at its own frames from the first to the last, over the edit's sound without a
+  break, with what exists now for each shot and a card for each shot not built yet. A rough cut for the gate, not M5's animatic; the
+  gate's questions still wait.
+- **Done:** production log 38.

@@ -1,0 +1,56 @@
+{
+  "name": "m3_club3_motion",
+  "run": {
+    "window": [
+      "2026-12-21T07:15:34-05:00",
+      "2026-12-21T07:25:51-05:00"
+    ],
+    "seconds": 617.2,
+    "gpu": {
+      "energy_wh": 15.791,
+      "samples": 618,
+      "peak_power_w": 207.13,
+      "mean_power_w": 92.0,
+      "peak_mem_mib": 5390.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 45.028,
+      "samples": 615,
+      "failed_samples": 0,
+      "peak_power_w": 450.0,
+      "mean_power_w": 257.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-21T07:15:37-05:00",
+        "2026-12-21T07:25:46-05:00"
+      ],
+      "seconds": 609.0,
+      "gpu": {
+        "energy_wh": 15.613,
+        "samples": 609,
+        "peak_power_w": 207.13,
+        "mean_power_w": 92.4,
+        "peak_mem_mib": 5390.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 44.478,
+        "samples": 609,
+        "failed_samples": 0,
+        "peak_power_w": 450.0,
+        "mean_power_w": 258.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=3 frames=1:69 res=960x540 spp=32 device=gpu out=scratch/club3_motion"
+    }
+  ]
+}
