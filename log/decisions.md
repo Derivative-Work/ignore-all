@@ -203,3 +203,13 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
 - **Fonts:** her hand is Nothing You Could Do (quick fountain-pen capitals; compared with seven others in `scratch/m3rev/ledger_fonts.png`),
   the board Jost, the card Special Elite, all already in the project. In `config/signs.json` as `booking_ledger`, `booking_board` and
   `confirm_card`.
+
+## 20. 2026-12-20 — The props' words: place cards, the tote board, the time card, the tickets (agent; for the human to approve with the sets)
+
+- **From the brief:** the tote board's 99 (shot 54) and 100 (55).
+- **Invented:** six first names on the place cards in 25 (Dottie, Irene, Gus, Peggy, Vern, June: period names, none a public figure's in
+  the industry); the time card's two stamps in 43, JAN 12 9:00 and JAN 14 9:00, whose dates are the fact card's (Cowork's launch and the
+  hidden-text demonstration two days later); and the ticket roll's numbers in 42, 001 to 100, so that "a hundred" can be counted.
+- **Fonts:** the place cards in Sacramento (a host's neat hand), the tote board in Alfa Slab One like the club's board, the time card in
+  Courier Prime Bold as a stamp, the tickets in Old Standard. In `config/signs.json` as `place_cards`, `tote_board`, `time_card` and
+  `ticket_roll`. The receipt and the blacklight card (44) carry no letters: illegible figures and illegible writing only.
