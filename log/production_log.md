@@ -644,3 +644,41 @@ Human interventions 6.
   - In 49 the chair stands square beside the table rather than pushed back, and the ring is small in the frame.
   - The falling flaps catch a strong pink from the curtains; the place cards are crisp and new.
 - Shown to the human, with the props' words (decisions 20) for approval.
+
+## 33. 2026-12-21 — The hotel's props, first pass (Codex): the register and the hundred tickets (42), the time clock (43), the blacklight card (44)
+
+- **Brief:** `log/prompts/codex/m3_10_hotel_props.md`, resuming the hotel's session (`01a29673-c88f-7e30-9463-f7c5d6a52bd7`) at Extra
+  High with `scratch/codex/run_m3_10.sh`; about 29 minutes, 39.7M input tokens (39.3M cached), 90k output. Answer verbatim in
+  `log/codex/m3_10_hotel_props_answer.md`. The words come from decisions 20.
+- **Built:** in `blender/hotel.py`, `blender/lib/gr_hotel.py` and `blender/build_hotel.py`; new plates from the builder's `--plates`
+  (`assets/gen/blender/lib/hotel_receipt.png`, `hotel_tickets.png`, `hotel_grid.png`, `hotel_punch0-1.png`, `hotel_fluorescence.png`).
+  160k new base polygons; the library evaluates to 2.61M faces; build 19 s; on the CPU 0.93 s a motion frame, 7 s a still; peak RSS 2.7 GB.
+  Stills in `assets/gen/blender/m3/hotel/`, every frame at 640x360 in `scratch/ht/motion/` (454). Sheet `review/m3/hotel.jpg` (updated),
+  strips `review/m3/hotel_42.jpg`, `hotel_43.jpg`, `hotel_44.jpg`.
+- **Code read:** no network; one new subprocess, the project's Python on the builder itself (`--plates`), as `--ink` before; writes only
+  inside the repository. The receipt is random strokes and the blacklight writing random flecks, both from the main seed, with no
+  typeface and no source text; the tickets and stamps are drawn from the signs file.
+- **Checks on the motion** (`scratch/m3rev/hp_check.py`): no green; at most three, five and two flash transitions in any 24 frames in 42,
+  43 and 44, against a limit of six. 44's light changes once, at 50. 42 pushes in on the register, cuts to the cloakroom at 89, travels the
+  roll fast enough to blur from 114 to 126, lands on 099 by 130 and holds without moving from 136 to 252. 43 is one push from the wall to
+  the card, through the stamp.
+- **Stills:** `scratch/run_hotel_props_1080.sh` as `m3_hotel_props_1080` → `assets/gen/blender/m3/hotel_1080/`: 28 at 1920x1080 and 256
+  samples, 2.1 to 7.3 s each; no green in any. Peak 4.1 GB of VRAM; lowest 29.1 GB of RAM available, peak swap 3.8 GB; GPU 5.2 Wh, peak
+  346 W; UPS 15.2 Wh, peak 540 W (one UPS sample failed); 188 s. Sheets: `review/m3/hotel_props_shots.jpg`, `hotel_props_closeups.jpg`.
+  The club's run (32) left its render logs out of that commit; they are in this one.
+- **The approved shots unchanged:** the same run rendered 13/89, 21/72, 38/192, 39/68 and the slots' close-up again to
+  `scratch/m3rev/ht_regress/`; each matches its 1080p still of production log 31 to within one level, with no pixel off by more than 8.
+- **Motion,** with the edit's sound: `review/m3/hotel_42to44.mp4`.
+- **Right:**
+  - Every word matches the signs file: tickets 001 to 100, JAN 12 9:00 and JAN 14 9:00 in purple with a ribbon's uneven inking. Keys, flags,
+    the clock face (batons only) and the rack's cards are blank; the receipt and the glowing writing are illegible at 1080p, close up.
+  - The register is ornate brass with its crank, drawer and receipt printer; the paper feeds out from 58 and curls over. The ticket roll
+    runs on its spindle beside a counter bell; Codex punched 099. The time clock's bar drops at 38 and both stamps read by 48. The lamp goes
+    out and the tube comes on in one change at 50; the flecks glow violet-white by 76 and the camera pushes in on them.
+- **Wrong:**
+  - The roll is a fat cylinder of plain white paper on a holder: it reads as a toilet roll. Period cloakroom rolls were narrower and
+    coloured, printed to the core.
+  - The travel along the tickets is a swish: the numbers can't be read while "one in a hundred" is sung, and the hold that follows is a
+    dead freeze for almost five seconds.
+  - The receipt doesn't visibly tear at 80. The tickets and the brass are new, as in the rest of the hotel.
+- Shown to the human, with the props' words (decisions 20) for approval.

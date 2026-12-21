@@ -4,6 +4,7 @@ Examples of arguments after -- (one shot per invocation)
     shot=13 frames=1:147 res=640x360 spp=16 device=cpu out=scratch/ht/motion
     shot=21 picks=1,15,42,72,152,212 out=assets/gen/blender/m3/hotel
     shot=38 picks=cues out=assets/gen/blender/m3/hotel
+    shot=42 picks=cues out=assets/gen/blender/m3/hotel
     shot=h_woman out=assets/gen/blender/m3/hotel
 
 All times are shot-local, one-based at 24 fps. Multiple frames resume by
@@ -49,6 +50,8 @@ def aim(p, width, d, lens=58, stop=12):
 
 
 def camera(view, f):
+    if view in INSERTS:
+        return insert_camera(view, f)
     if view in ("13", "h_ledger"):
         close = view == "h_ledger"
         t = ease(f, -14, TURN)
@@ -70,6 +73,8 @@ def setup(view, scene):
     scene.world.color = (0.152, 0.126, 0.164)
     scene.view_settings.view_transform = "Standard"
     scene.view_settings.exposure = -2.12
+    if view in INSERTS:
+        return insert_light(view)
     if view in ("13", "h_ledger"):
         p = V(h.TABLE)
         light(p + V((-312, 162, 265)), 5, "#ffda9f", 235, p, 128)
@@ -80,6 +85,8 @@ def setup(view, scene):
 
 
 def action(view, f):
+    if view in INSERTS:
+        return insert_action(view, f)
     if view == "13":
         h.turn(ease(f, TURN, AGENTS))
     elif view != "h_ledger":
@@ -446,6 +453,230 @@ def hall_lights(view):
         light((1147, -9380, 2477), 203, "#ffe9cf", 1170, (-415, -11170, 975), 443)
 
 
+LENGTH.update({"42": 252, "43": 60, "44": 142})
+FEED, TEAR, CLOAKROOM, THROUGH = 58, 80, 89, 133
+CLOCKED, STAMP_READ = 38, 48
+LIGHT_CHANGE, GLOW = 50, 76
+CUES.update({"42": THROUGH, "43": CLOCKED, "44": GLOW})
+INSERT_CUES = {
+    "42": [FEED, TEAR, CLOAKROOM, THROUGH],
+    "43": [CLOCKED, STAMP_READ],
+    "44": [LIGHT_CHANGE, GLOW],
+}
+INSERTS = {
+    "42": "Till Tickets",
+    "43": "Recorder",
+    "44": "Study Ultraviolet",
+    "h_register": "Till",
+    "h_receipt": "Till",
+    "h_tickets": "Tickets",
+    "h_punch": "Tickets",
+    "h_clock": "Recorder",
+    "h_timecard": "Recorder",
+    "h_blacklight": "Study Ultraviolet",
+}
+GROUPS.update(INSERTS)
+
+
+def at_bar(view, f):
+    return view in ("h_register", "h_receipt") or (view == "42" and f < CLOAKROOM)
+
+
+def insert_camera(view, f):
+    if at_bar(view, f):
+        bpy.context.scene.render.use_motion_blur = False
+        p = V(h.TILL)
+        if view == "h_register":
+            return aim(p + V((22, 0, 204)), 1178, (0.46, -1, 0.42), 56, 13)
+        if view == "h_receipt":
+            return aim(p + V((-157, -45, 380)), 339, (-0.66, -1, 0.32), 58, 18)
+        t = ease(f, 9, 72)
+        return aim(
+            p + V((25 - 181 * t, 8 - 58 * t, 207 + 171 * t)),
+            1142 * 0.38**t,
+            (0.39 - 0.85 * t, -1, 0.43 + 0.04 * t),
+            56,
+            16,
+        )
+    if "Ultraviolet" in INSERTS[view]:
+        return lamp_camera(view, f)
+    if view in ("h_clock", "43", "h_timecard"):
+        return clock_camera(view, f)
+    return ticket_camera(view, f)
+
+
+def insert_light(view):
+    if "Ultraviolet" in INSERTS[view]:
+        p = V(h.TABLE)
+        light(p + V((-312, 162, 265)), 5, "#ffda9f", 235, p, 128).name = "Lamplight"
+        light(p + V((60, -257, 625)), 12, "#ffe2c4", 487, p, 243).name = "Warm reflection"
+        light(p + V((633, 526, 710)), 12, "#a7b3ff", 420, p, 137)
+        light(p + V((-564, -301, 483)), 5, "#bebaff", 460, p, 230)
+        light(p + V((0, 135, 116)), 0, "#7441ff", 289, p + V((0, -20, 0)), 37).name = "Blacklight"
+        light(p + V((131, -254, 430)), 0, "#a465ff", 410, p, 96).name = "Violet bounce"
+    if "Recorder" in INSERTS[view]:
+        p = V(h.STAFF)
+        light(p + V((-558, -701, 367)), 26, "#ffdaaf", 379, p, 578)
+        light(p + V((453, -647, 715)), 22, "#ffd9bf", 520, p, 184)
+        light(p + V((561, -364, -120)), 8, "#c5caff", 128, p, 470)
+        light(p + V((-144, -643, -287)), 7, "#ffeddf", 396, p + V((0, -112, -75)), 155)
+    if "Tickets" in INSERTS[view]:
+        p = V(h.COATS)
+        light(p + V((141, 31, 684)), 17, "#ffe1be", 503, p, 287)
+        light(p + V((-461, 155, 477)), 11, "#afc1ff", 251, p, 363)
+        light(p + V((-73, -583, 316)), 12, "#ffedd6", 620, p, 311)
+        light(p + V((1945, 128, 981)), 93, "#ffdebe", 3720, p + V((1883, 21, 0)), 374)
+        q = p + V((h.LAST_CHECK, 0, 0))
+        light(q + V((-180, -311, 491)), 11, "#ffe3ce", 353, q, 173)
+        light(q + V((290, 377, 522)), 13, "#c1cdff", 395, q, 285)
+    if "Till" in INSERTS[view]:
+        p = V(h.TILL)
+        light(p + V((-503, -491, 1023)), 32, "#ffe0b6", 594, p + V((0, 0, 294)), 277)
+        light(p + V((572, -450, 642)), 22, "#ffebd4", 212, p + V((0, 0, 255)), 715)
+        light(p + V((-513, 421, 675)), 34, "#c5ceff", 144, p + V((0, 0, 326)), 623)
+        light(p + V((321, 668, 915)), 41, "#ffb263", 668, p + V((0, 672, 0)), 211)
+        light(p + V((0, -964, 243)), 14, "#f9d3c6", 717, p, 135)
+
+
+def insert_action(view, f):
+    if "Till" in INSERTS[view]:
+        receipt({"h_register": 1, "h_receipt": TEAR - 2}.get(view, min(f, CLOAKROOM - 1)))
+    elif "Recorder" in INSERTS[view]:
+        clock_in(f if view == "43" else (STAMP_READ if view == "h_timecard" else 1))
+    elif "Ultraviolet" in INSERTS[view]:
+        reveal(GLOW if view == "h_blacklight" else f)
+
+
+def receipt(f):
+    """Arc length advances under a serrated edge. A tear runs from right to left."""
+    m = O["Torn receipt"].data
+    n, rows = h.SLIP_W, h.SLIP_H
+    length = 7 + 235 * ease(f, FEED - 1, TEAR - 2)
+    t = max(0, f - TEAR)
+    co = []
+    for j in range(rows + 1):
+        v = j / rows
+        d = v * length
+        theta = d / 80
+        y = 25 - 80 * (1 - cos(theta))
+        z = 339 + 80 * sin(theta)
+        for i in range(n + 1):
+            u = i / n
+            tear = ease(f + u * 3, TEAR - 3, TEAR)
+            saw = (i % 2 * 1.52 + 0.33 * sin(i * 8.2)) * ((1 - v) ** 50 * tear - v**50)
+            ripple = 2.5 * sin(u * 4.3 + v * 3.9) * v
+            co.extend(
+                (
+                    -155 + 80 * (u - 0.5) - t * 1.9 + v * tear * 4,
+                    y - ripple - saw * sin(theta) - tear * (15 + 14 * u) - t * (12 + v * 3),
+                    z + saw * cos(theta) + tear * (12 + 19 * u) + t * (3 + v * 5) - 2.23 * t * t,
+                )
+            )
+    m.vertices.foreach_set("co", co)
+    # Only reveal the ink that has passed the nip. The leading edge keeps its UV.
+    uv = m.uv_layers.active.data
+    for loop in m.loops:
+        v = loop.vertex_index // (n + 1) / rows
+        uv[loop.index].uv.y = 1 - (1 - v) * length / 242
+    m.update()
+
+
+def tracking(f):
+    # Slow enough over the last checks to bring the number and cut edge into focus.
+    u = ease(f, CLOAKROOM, THROUGH)
+    return u + u * u * (1 - u) * 0.85
+
+
+def ticket_camera(view, f):
+    p = V(h.COATS)
+    if view == "h_tickets":
+        return aim(p + V((25, 28, 63)), 674, (-0.29, -1, 0.61), 48, 13)
+    if view == "h_punch":
+        return aim(p + V((h.LAST_CHECK, 0, 2)), 134, (0.04, -0.34, 1), 63, 18)
+    t = tracking(f)
+    zoom = ease(f, 104, THROUGH)
+    target = p + V((42 + (h.LAST_CHECK - 42) * t, 24 - 24 * t, 52 - 51 * ease(f, CLOAKROOM, 107)))
+    width = 693 * (0.205**zoom)
+    direction = V((-0.52, -1, 0.58)).lerp(V((0.025, -0.29, 1)), ease(f, CLOAKROOM + 5, THROUGH - 1))
+    cam = aim(target, width, direction, 51, 14)
+    # Integrate the tracking move over the shutter so the passing perforations
+    # don't strobe. No preroll or forward simulation to reconstruct velocity.
+    r = bpy.context.scene.render
+    r.use_motion_blur = CLOAKROOM < f < THROUGH
+    if r.use_motion_blur:
+        r.motion_blur_shutter = 0.06 + 0.27 * ease(f, 116, THROUGH - 1)
+        for offset in (-1, 0, 1):
+            travel = tracking(f + offset)
+            cam.location.x = (
+                target.x + (h.LAST_CHECK - 42) * (travel - t) + direction.normalized().x * width * 51 / 36
+            ) * 0.001
+            cam.keyframe_insert(data_path="location", frame=f + offset)
+        cam.location.x = (target.x + direction.normalized().x * width * 51 / 36) * 0.001
+    return cam
+
+
+def clock_in(f):
+    frame = f - CLOCKED
+    hold = ease(frame, -5, 0) - ease(f, CLOCKED + 1, STAMP_READ - 1)
+    press = ease(frame, -1, 0) - ease(frame, 1, 2)
+    rebound = {0: -3.6, 1: 2.1, 2: -1.3, 3: 0.52, 4: -0.17}.get(frame, 0)
+    cabinet = O["Time recorder"]
+    cabinet.location.z = rebound
+    cabinet.rotation_euler.y = rebound * 0.0016
+    crosshead = O["Reciprocating head"]
+    crosshead.location.z = -29 - 81.5 * hold
+    crosshead.location.y = 3.3 * press
+    for s in h.S:
+        O["Return spring " + str(s)].scale.z = (110 - 81.5 * hold) / 108
+    # Change impressions under the ribbon when the cam is at full travel.
+    card = O["Clock card"].data
+    card.polygons.foreach_set("material_index", [int(f >= CLOCKED)] * len(card.polygons))
+    card.update()
+
+
+def clock_camera(view, f):
+    p = V(h.STAFF)
+    if view == "h_clock":
+        return aim(p + V((128, -128, -4)), 1248, (-0.33, -1, 0.09), 52, 15)
+    if view == "h_timecard":
+        return aim(p + V((0, -164, -99)), 173, (-0.055, -1, 0.069), 66, 19)
+    t = ease(f, 1, 36)
+    u = ease(f, CLOCKED + 2, STAMP_READ + 3)
+    target = V((117, -143, 5)).lerp(V((0, -164, -85)), t) + V((0, 0, -14 * u))
+    width = 1228 * 0.214**t - 79 * u
+    return aim(p + target, width, (-0.24 + 0.3 * t, -1, 0.055), 54, 16)
+
+
+def reveal(f):
+    # One switch event. Only the fluorescence builds over the following beat.
+    uv = f >= LIGHT_CHANGE
+    O["Lamplight"].data.energy = 0 if uv else 6
+    O["Warm reflection"].data.energy = 0 if uv else 14
+    O["Blacklight"].data.energy = 1.65 if uv else 0
+    O["Violet bounce"].data.energy = 5.2 if uv else 0
+    for key, value in (
+        ("Silk", 0 if uv else 3.2),
+        ("Violet tube", 9 if uv else 0),
+        ("White card", 1 if uv else 0),
+    ):
+        nodes = O[key].active_material.node_tree.nodes
+        nodes["Principled BSDF"].inputs["Emission Strength"].default_value = value
+    nodes = O["White card"].active_material.node_tree.nodes
+    nodes["Ink response"].inputs[1].default_value = 8.5 * ease(f, LIGHT_CHANGE, GLOW)
+
+
+def lamp_camera(view, f):
+    p = V(h.TABLE)
+    if view == "h_blacklight":
+        return aim(p + V((0, 71, 61)), 649, (-0.095, -1, 0.872), 56, 16)
+    t = ease(f, -10, LIGHT_CHANGE)
+    u = ease(f, LIGHT_CHANGE, 134)
+    a = V((-96, 101, 129)).lerp(V((-54, 80, 104)), t)
+    target = a.lerp(V((4, -6, 5)), 1 - (1 - u) ** 1.66)
+    d = V((0.17, -1, 0.86 + 0.16 * t)).lerp(V((0.021, -0.38, 1)), u)
+    return aim(p + target, (1067 - 192 * t) * 0.334**u, d, 54, 16)
+
+
 def render(opts):
     view = opts["shot"]
     length = LENGTH.get(view, 1)
@@ -454,7 +685,7 @@ def render(opts):
     frames = range(first, last + 1)
     if "picks" in opts:
         frames = (
-            [1, CUES[view], length]
+            [1, *INSERT_CUES.get(view, [CUES[view]]), length]
             if opts["picks"] == "cues"
             else list(map(int, opts["picks"].split(",")))
         )
