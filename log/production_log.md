@@ -726,3 +726,35 @@ Human interventions 6.
   - 40: the scroll's folds are regular, and the probe is out of frame once the camera follows the card, so its not noticing isn't seen.
   - 45: the probe hovers beside the station, as the series' probes do, though it sits on its stool everywhere else in this video.
 - Shown to the human, with the probe's words (decisions 21) for approval.
+
+## 35. 2026-12-21 — The owner leaves (32), first pass (Codex), built in Blender (decisions 22)
+
+- **Brief:** `log/prompts/codex/m3_12_owner_exit.md`, resuming the club's session (`01a29384-19cd-7e71-9fef-b3f4d2929f79`) at Extra
+  High with `scratch/codex/run_m3_12.sh`, with 22's strip as the picture; about 49 minutes, 123.2M input tokens (121.6M cached), 247k
+  output. Answer verbatim in `log/codex/m3_12_owner_exit_answer.md`.
+- **Built:** `blender/club_exit.py` (as `club_probe.py`), `blender/lib/gr_club_exit.py` and `blender/club_exit_sheets.py`. The club's
+  owner, rigged to push the chair back, rise with the cup and saucer and walk off with planted feet (IK, as `blender/ep/gait.py`); the
+  suit's folds are driven frame by frame (no cloth bake); six of the inserts' guests in the booths lean in and raise a hand on "IGNORE".
+  The probe stays at rest on the voice (`led` 0.3, `sing` 0). `CHAIR_END` and `CHAIR_ANGLE` hold where the chair is left, for 49.
+  2.5M faces; build 17 s; on the CPU 2.2 s a motion frame, 9.1 s a still; peak RSS 5.4 GB. Stills in `assets/gen/blender/m3/club_exit/`
+  (11), every frame at 640x360 in `scratch/ce/exit_motion/` (86). Sheet `review/m3/club_exit.jpg`, strip `review/m3/club_exit_32.jpg`.
+- **Code read:** no network, no subprocess; writes only renders and sheets inside the repository. No existing file changed. The IK prints
+  its residuals (all 0.0) to the log.
+- **Checks on the motion** (`scratch/m3rev/ce_check.py`): green only on the probe's lens and lamp; no flash transitions; the largest
+  change between frames 1.2 of 255 (the rise). The owner's face is never seen: the back of the head and at most an ear, from the first
+  frame to the last.
+- **Stills:** `scratch/run_club_exit_1080.sh` as `m3_club_exit_1080` → `assets/gen/blender/m3/club_exit_1080/`: 11 frames of 32 and 4
+  close-ups at 1920x1080 and 256 samples, 4.2 to 6.1 s each. Peak 4.4 GB of VRAM; lowest 26.7 GB of RAM available; GPU 3.8 Wh, peak
+  281 W; UPS 14.3 Wh, peak 441 W (one UPS sample failed); 206 s. Sheet: `review/m3/club_exit_1080.jpg`.
+- **The delivered shots unchanged:** the same run rendered 22/189 again to `scratch/m3rev/ce_regress/`; it matches production log 34's
+  still to a mean of 0.001 and a maximum of 4 levels.
+- **Motion,** with the edit's sound: `review/m3/club_exit_32.mp4`.
+- **Right:** 22's room, wider. The chair slides back from 4, the owner rises over the table and takes the cup by 30, steps up from the
+  ringside floor and walks away into the house past the booths, back to the camera, and is small by 86. The ring stays on the cloth,
+  the screen stays on, the chair stays at an angle. Nobody turns: the probe's lens stays on the act and the guests shout at the stage.
+- **Wrong:**
+  - The cup and saucer are carried out to the side at arm's length, like a waiter's tray, not close to the body.
+  - The first turning step is broad, and the suit's folds are more regular than wool's.
+  - The guests' shout is a lean and a raised hand that reads as a wave; their mouths barely move.
+  - 49's chair isn't pushed back to match 32's yet (the constants are there for it).
+- Shown to the human, with decisions 22.

@@ -1,0 +1,212 @@
+{
+  "name": "m3_club_exit_1080",
+  "run": {
+    "window": [
+      "2026-12-21T02:46:42-05:00",
+      "2026-12-21T02:50:08-05:00"
+    ],
+    "seconds": 206.1,
+    "gpu": {
+      "energy_wh": 3.844,
+      "samples": 207,
+      "peak_power_w": 280.52,
+      "mean_power_w": 67.0,
+      "peak_mem_mib": 4526.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 14.31,
+      "samples": 118,
+      "failed_samples": 1,
+      "peak_power_w": 441.0,
+      "mean_power_w": 254.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-21T02:46:45-05:00",
+        "2026-12-21T02:47:37-05:00"
+      ],
+      "seconds": 52.0,
+      "gpu": {
+        "energy_wh": 1.267,
+        "samples": 52,
+        "peak_power_w": 260.86,
+        "mean_power_w": 88.9,
+        "peak_mem_mib": 4526.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 3.788,
+        "samples": 35,
+        "failed_samples": 0,
+        "peak_power_w": 414.0,
+        "mean_power_w": 266.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=32 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080"
+    },
+    {
+      "window": [
+        "2026-12-21T02:47:37-05:00",
+        "2026-12-21T02:48:16-05:00"
+      ],
+      "seconds": 39.0,
+      "gpu": {
+        "energy_wh": 0.855,
+        "samples": 39,
+        "peak_power_w": 276.47,
+        "mean_power_w": 81.1,
+        "peak_mem_mib": 4524.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 2.718,
+        "samples": 23,
+        "failed_samples": 0,
+        "peak_power_w": 441.0,
+        "mean_power_w": 277.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=32 picks=12,24,47,72 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080"
+    },
+    {
+      "window": [
+        "2026-12-21T02:48:16-05:00",
+        "2026-12-21T02:48:40-05:00"
+      ],
+      "seconds": 24.0,
+      "gpu": {
+        "energy_wh": 0.324,
+        "samples": 24,
+        "peak_power_w": 280.52,
+        "mean_power_w": 52.7,
+        "peak_mem_mib": 4512.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 1.423,
+        "samples": 13,
+        "failed_samples": 0,
+        "peak_power_w": 396.0,
+        "mean_power_w": 229.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=e_rise res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080"
+    },
+    {
+      "window": [
+        "2026-12-21T02:48:40-05:00",
+        "2026-12-21T02:49:04-05:00"
+      ],
+      "seconds": 24.0,
+      "gpu": {
+        "energy_wh": 0.306,
+        "samples": 24,
+        "peak_power_w": 218.16,
+        "mean_power_w": 49.9,
+        "peak_mem_mib": 4514.0,
+        "peak_util_pct": 96.0
+      },
+      "ups": {
+        "energy_wh": 1.576,
+        "samples": 9,
+        "failed_samples": 1,
+        "peak_power_w": 387.0,
+        "mean_power_w": 252.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=e_jacket res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080"
+    },
+    {
+      "window": [
+        "2026-12-21T02:49:04-05:00",
+        "2026-12-21T02:49:29-05:00"
+      ],
+      "seconds": 25.0,
+      "gpu": {
+        "energy_wh": 0.31,
+        "samples": 25,
+        "peak_power_w": 210.6,
+        "mean_power_w": 48.2,
+        "peak_mem_mib": 4514.0,
+        "peak_util_pct": 95.0
+      },
+      "ups": {
+        "energy_wh": 1.506,
+        "samples": 16,
+        "failed_samples": 0,
+        "peak_power_w": 423.0,
+        "mean_power_w": 236.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=e_walk res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080"
+    },
+    {
+      "window": [
+        "2026-12-21T02:49:29-05:00",
+        "2026-12-21T02:49:54-05:00"
+      ],
+      "seconds": 25.0,
+      "gpu": {
+        "energy_wh": 0.337,
+        "samples": 25,
+        "peak_power_w": 246.3,
+        "mean_power_w": 52.0,
+        "peak_mem_mib": 4514.0,
+        "peak_util_pct": 96.0
+      },
+      "ups": {
+        "energy_wh": 1.492,
+        "samples": 13,
+        "failed_samples": 0,
+        "peak_power_w": 378.0,
+        "mean_power_w": 244.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=e_table res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080"
+    },
+    {
+      "window": [
+        "2026-12-21T02:49:54-05:00",
+        "2026-12-21T02:50:04-05:00"
+      ],
+      "seconds": 10.0,
+      "gpu": {
+        "energy_wh": 0.155,
+        "samples": 10,
+        "peak_power_w": 225.8,
+        "mean_power_w": 70.6,
+        "peak_mem_mib": 4280.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.457,
+        "samples": 5,
+        "failed_samples": 0,
+        "peak_power_w": 351.0,
+        "mean_power_w": 234.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=22 picks=189 res=1920x1080 spp=256 device=gpu out=scratch/m3rev/ce_regress"
+    }
+  ]
+}

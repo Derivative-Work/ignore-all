@@ -1,0 +1,8 @@
+start	end	stage
+2026-12-21T02:46:45-05:00	2026-12-21T02:47:37-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=32 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080
+2026-12-21T02:47:37-05:00	2026-12-21T02:48:16-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=32 picks=12,24,47,72 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080
+2026-12-21T02:48:16-05:00	2026-12-21T02:48:40-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=e_rise res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080
+2026-12-21T02:48:40-05:00	2026-12-21T02:49:04-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=e_jacket res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080
+2026-12-21T02:49:04-05:00	2026-12-21T02:49:29-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=e_walk res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080
+2026-12-21T02:49:29-05:00	2026-12-21T02:49:54-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_exit.py -- shot=e_table res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_exit_1080
+2026-12-21T02:49:54-05:00	2026-12-21T02:50:04-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=22 picks=189 res=1920x1080 spp=256 device=gpu out=scratch/m3rev/ce_regress
