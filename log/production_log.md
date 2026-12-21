@@ -606,3 +606,41 @@ Human interventions 6.
   - The front desk is plain beside the club's bar; the spike is a tall heap of crumpled paper rather than a stack of slips.
   - Brass everywhere is new: little wear where hands go.
 - Shown to the human, with the invented words (decisions 19) for approval.
+
+## 32. 2026-12-20 — The club's inserts, first pass (Codex): the place cards (25), the three spotlights (35), the coffee ring (49), the tote board (54, 55)
+
+- **Brief:** `log/prompts/codex/m3_09_club_props.md`, resuming the club's own session (`01a29384-19cd-7e71-9fef-b3f4d2929f79`) at Extra
+  High with `scratch/codex/run_m3_09.sh`; about an hour, 88.6M input tokens (87.5M cached), 172k output. Answer verbatim in
+  `log/codex/m3_09_club_inserts_answer.md`. The words come from decisions 20.
+- **Built:** `blender/club_inserts.py` (a renderer beside `glass_room.py`, which it loads unchanged), its modelling in
+  `blender/lib/gr_club_inserts.py`, `blender/club_ink.py` (the names and digits as ink masks from `config/signs.json`, to
+  `assets/gen/blender/lib/guest0-5.png` and `wheel0-9.png`) and `blender/club_sheets.py`. 0.83M to 3.15M faces a shot (35 the most), built
+  in 0.7 to 25 s; on the CPU 5.4 to 6.9 s a still at 1280x720 and 64 samples; peak RSS 5.9 GB. Stills in
+  `assets/gen/blender/m3/club_inserts/` (25), every frame at 640x360 in `scratch/cp/motion/` (838). Sheet `review/m3/club_inserts.jpg`,
+  strips `review/m3/club_inserts_<shot>.jpg`.
+- **Code read:** no subprocess, no network; writes only renders, sheets and the ink masks, all inside the repository. `glass_room.py` is
+  untouched.
+- **Checks on the motion** (`scratch/m3rev/ci_check.py`): no green in 25, 49, 54 and 55; in 35 only the probe's LED and its spill on the
+  shell (frames 1 to 106 and the pull-back), and stray mint pixels on the chrome stand at 182 and 195 that the 256-sample stills don't
+  have. At most two flash transitions in any 24 frames. 35 dims smoothly from 1 to 30 (mean luma 41 to 18); each spot snaps once (135:
+  25.9, 182: 16.7) and stays on; the camera's two journeys between the pools are eased swings of about 20 frames, peaking at 20 (27's
+  whip tilt peaked at 51). The ring's rim measures brown (115, 77, 48).
+- **Stills:** `scratch/run_club_inserts_1080.sh` as `m3_club_inserts_1080` → `assets/gen/blender/m3/club_inserts_1080/`: 33 at 1920x1080
+  and 256 samples, 2.2 to 6.9 s each. Peak 4.5 GB of VRAM; lowest 26.3 GB of RAM available, peak swap 3.8 GB; GPU 5.7 Wh, peak 297 W;
+  UPS 21.0 Wh, peak 468 W; 282 s. Sheets: `review/m3/club_inserts_shots.jpg`, `club_inserts_closeups.jpg`.
+- **Motion,** with the edit's sound, from the 640x360 frames: `review/m3/club_25.mp4`, `club_35.mp4`, `club_49.mp4` and
+  `club_54to55.mp4`.
+- **Right:**
+  - Every word matches the signs file: the six names on cream place cards in one hand; 99 with the first wheel blank, and 100. Nothing
+    else is lettered: the telephone's dial is blank, the receipt-free table carries no print.
+  - 25 pans across the tables and the spots snap on together at 73. In 35 the club dims, then the probe (72, LED steady), the crowd (135)
+    and the way out (182: microphone, brass tube station with its carrier and lever, black telephone with its coiled cord) light one by one
+    and stay lit, and the pull-back shows all three pools. 49's cloth has a brown ring darker at its rim, crumbs, the napkin dropped on the
+    chair. The tote board's flaps fall with a bounce on cue: 99 at 2, the units wheel running round from 189 back to 99, 100 at 8 in 55,
+    heads in silhouette below.
+- **Wrong:**
+  - The crowd's clothes are skin-tight and without folds, more bodysuit than evening dress; eight guests at two tables is a thin
+    audience for "shouting suggestions".
+  - In 49 the chair stands square beside the table rather than pushed back, and the ring is small in the frame.
+  - The falling flaps catch a strong pink from the curtains; the place cards are crisp and new.
+- Shown to the human, with the props' words (decisions 20) for approval.
