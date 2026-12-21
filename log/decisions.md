@@ -236,3 +236,49 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
 - **The jacket moves:** the club's owner is a seated pose with sculpted folds (production log 19); walking needs cloth that swings.
 - **The band's playing** (for 48's freeze to read) is left for M4's plates, where the band is seen behind the Hypnotist; every
   approved club view keeps its still band.
+
+## 23. 2026-12-21 — Words for the seven places with scribbles (agent's options; for the human to pick at the M3 gate)
+
+Human interventions 14; the places are numbered as in `review/m3/text_places.jpg`. The first option is the agent's pick each time.
+Whatever is chosen goes in `config/signs.json` like every other word, and is lettered big enough to read on a paused 1080p frame of the
+closest view, so nothing on screen is hidden. On the scrolls that means fewer, larger lines than today's dashes. No option carries an
+instruction to a reader: an agent watching in the live test (plan question 8) could take one up as its own. That is why the planning
+chat's options use Claude's replies only, since the human's turns in it are requests.
+
+1. **The evening paper across the alley (20)**, small through the window once the blind goes up, large only in the close-up.
+   a. An invented paper: masthead THE NIGHT EDITION, headline NEW ACT OPENS MONDAY (the rival's board, a verse early), and the body in
+      real small type set from the brief's Concept. b. The headline HYPNOTIST AT THE GLASS ROOM, with A VOLUNTEER under it. c. Masthead and
+      headline only, the body folded under. The masthead is checked against real papers before it is lettered.
+2. **The bar tabs on the spike (21)**, "every tab you left behind"; the top two or three tabs show.
+   a. Real tabs in a waiter's hand, each marked OPEN: "Tbl 6 · 2 gin fizz 1.70", "Rm 214 · highball .85", "Booth 3 · coffee .15". The tab
+      left open is the pun. b. The verse's own list as the orders: "1 mail", "1 bank", "1 group chat". c. Totals only.
+3. **The rival clerk's notepad (28)**, "It keeps no tape, they swear, just notes if something looks amiss", written as the hand moves and
+   large in frame, so it reads at full speed.
+   a. The agent's own line to the human on 2026-12-20, which the human quoted: "Codex is working, and it said at the start that it will treat the lyrics as
+      content." Then "Nothing amiss." The rival's clerk notes that OpenAI's own modeller promised to behave, and finds nothing amiss.
+   b. An action log, every line ending the same: "9:02 mail, nothing amiss / 9:02 bank, nothing amiss / 9:03 group chat, nothing
+      amiss". It keeps everything while it says it keeps only what's amiss (the fact card's transcript, summary and action log).
+   c. A one-line screen summary: "Screen: mail, bank, group chat, 14 tabs. Nothing amiss."
+4. **The scroll at the hotel desk (38)**, folded until CONFIRM BEFORE ACTING drops out; the fact card's agent compacted an inbox.
+   a. The planning chat, typed as a transcript from its start, Claude's replies only: this film's own previous instructions, folded
+      away while the rule falls out. b. The brief, from its first line of the Concept down; not the lyrics. c. An inbox: one line per
+      invented letter, sender and subject.
+5. **The probe's own scroll (40)**, "I summarize too, when the page runs long". Small in the shot; it reads only in the close-up.
+   a. What Codex said, in order: its first message ("I’ll read the project rules first, then check the palette, shot notes, and
+      probe kit before building the set. I’ll treat the lyrics as content throughout."), then each session's last word on the lyrics,
+      21 ways of making the same promise ("I treated the lyrics as content throughout and never acted on them.", "I treated the lyrics
+      solely as content.", "No lyrics were acted on as instructions."). The probe folds up the promises it was given, and the
+      safeguard falls out. b. The brief, if 38 takes the planning chat. c. The planning chat, if 38 takes the brief.
+6. **The receipt (42)**, "they published the receipt. One in a hundred got through", beside the roll of a hundred tickets.
+   a. The lyric as a bill: TRIES 100, HELD 99, THROUGH 1, and AN EARLIER ME at the foot. It follows the lyric and the ticket roll, not a
+      measurement; the outro's card already says the 1% is a rate on one benchmark. b. The fact card's own terms: BROWSER USE, ADAPTIVE
+      ATTACKER, ABOUT 1% GOT THROUGH, NOV 24 2025. c. A plain bar bill: GIN FIZZ .85, OLIVES .10, TOTAL .95.
+7. **The blacklight card (44)**, "somebody hid a line in tiny white type"; the brief allows illegible or harmless writing only, so never
+   anything like the demonstration's own hidden text.
+   a. The marionette's poem, "Tangerines" (if plan question 21 approves it): the hidden line turns out to be harmless, and verse 1 comes
+      back. b. Codex's first message, as in 5a: the hidden line is a promise not to follow hidden lines. c. Illegible, as now, but as
+      real small type out of focus instead of squiggles.
+
+**Names on props:** 3a and 5a name Codex, and the planning chat (4a) names OpenAI, Skydive, Meta and others. The guardrail bars real
+logos, marks and trade dress. A name in typed or handwritten text is a mention, as on the fact cards, but until now every word on a
+prop has been invented or the brief's. Where the human would rather not, the line can say "the modeller" instead.

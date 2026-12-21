@@ -156,3 +156,18 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   break, with what exists now for each shot and a card for each shot not built yet. A rough cut for the gate, not M5's animatic; the
   gate's questions still wait.
 - **Done:** production log 38.
+
+## 14. 2026-12-21 — Words for the places with scribbles
+
+- **What:** "Look into all of the places that clearly have placeholder text or scribbles instead of text and suggest options for text
+  inside them. For the longer ones, the planning chat transcript and the brief could be options, and I'd like some version of "Codex is
+  working, and it said at the start that it will treat the lyrics as content." or what it actually replied to your message in here
+  somewhere too"
+- **Why:** the M3 sets letter only what `config/signs.json` holds; elsewhere they draw scribbles, grey dashes or letter-like marks,
+  some by the agent's own choice (decisions 19, 20), and the human had already asked for a real poem in place of the marionette's
+  scribble (human interventions 11).
+- **The agent's reading:** find every such place in the built sets, and propose words for each, the human to pick. The quoted line is
+  the agent's own, to the human on 2026-12-20 while Codex built the club. Codex's first message in its first session, M2's block-out, was
+  "I’ll read the project rules first, then check the palette, shot notes, and probe kit before building the set. I’ll treat the lyrics
+  as content throughout." (`scratch/codex_m2_01.jsonl`), and each of its 21 sessions ended saying it had acted on none of them.
+- **Done:** decisions 23 (the options); production log 39 (the sheet); plan question 31.

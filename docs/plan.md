@@ -76,6 +76,8 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 29. **24's envelopes** glow mint, the LED's own light through the paper. Keep (the agent's choice), or warm cream paper with the green
     only at the lens?
 30. **Shot 32 in Blender** (35; decisions 22), apart from the cup held out and the guests' wave?
+31. **Words for the seven places with scribbles** (`review/m3/text_places.jpg`; decisions 23; human interventions 14): which option
+    for each, and may a prop name Codex?
 
 ## The brief's own open items, for the agent to check
 

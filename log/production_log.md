@@ -818,3 +818,19 @@ Human interventions 6.
 - **To send:** two-pass HEVC at 1280x720 and 500 kbps, `-tag:v hvc1`, AAC at 128 kbps, the chapters kept →
   `review/m3/m3_cut_720p.mp4` (27.4 MiB).
 - Sent to the human.
+
+## 39. 2026-12-21 — The places in the M3 sets with scribbles instead of words (human interventions 14)
+
+- **Looked at:** every 1080p still and close-up of the nine M3 sets (`assets/gen/blender/m3/*_1080/`), with crops where a surface was
+  small. Seven places draw marks where words would be: the evening paper across the alley (20; `newspaper()` in
+  `blender/lib/gr_backstage.py`, grey blocks), the bar tabs on the spike (21; `spike()` in `gr_hotel.py`), the rival clerk's notepad (28;
+  `pad()` and `new_line()` in `gr_rivals.py`, written as the hand moves), the hotel scroll (38), the receipt (42) and the blacklight card (44),
+  printed from `hotel_type.png`, `hotel_receipt.png` and `hotel_fluorescence.png`, which `blender/build_hotel.py` draws, and the probe's
+  own scroll (40; `paperwork()` in `gr_club_probe.py`). Blank but not scribbled, and left as they are: the backstage call board, the pages in 45's folder, the
+  mail slots' name plates and envelopes, the switchboard's strips, the rival panel's switch labels, the hotel's guest register, the
+  club's menu card, matchbook and bottle labels, the laundry cart's patch and the shopfronts.
+- **The sheet:** `.venv/bin/python -I scripts/m3_text_places.py` → `review/m3/text_places.jpg` (1920x2510): the seven, numbered in song
+  order, and the blanks.
+- **Codex's words:** its messages in all 21 sessions (`scratch/codex_m2_0*.jsonl`, `scratch/codex/m3_*.jsonl`): the first in each, and
+  each report's line on the lyrics.
+- The options for each place are decisions 23. Sent to the human.
