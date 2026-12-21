@@ -781,3 +781,13 @@ Human interventions 6.
   other; each clip's picture lands on its frame and its sound 33 to 39 ms after it, the same at 1:32 and at 14:37, so nothing drifts
   (under a frame, with the sound late). Looked at: the opening and closing cards, a clip (32) and a still (24/68) in the reel.
 - Sent to the human.
+
+## 37. 2026-12-21 — The M3 gate's reel, small enough to send
+
+- **Why:** the reel (36) is 163 MiB, over the 30 MiB the agent can send; the upload was refused.
+- **Tested:** two minutes of it (the hotel's part, from 6:20) at 1280x720: H.264 at CRF 26 and 30 made 493 and 319 kbps; HEVC at CRF 28
+  and 32, 300 and 191 kbps. At twice the size the hotel's board reads the same in all of them; HEVC fits the budget.
+- **Made:** `ffmpeg -i review/m3/m3_gate_reel.mp4 -vf scale=1280:720:flags=lanczos -c:v libx265 -preset medium -b:v 200k` in two passes,
+  `-tag:v hvc1`, the sound and the chapters copied → `review/m3/m3_gate_reel_720p.mp4` (28.4 MiB, 15 min 39 s, 14 chapters); 2 min 27 s
+  on the CPU. Looked at: the poem's card (3, still 9) reads as in the full reel.
+- Sent to the human; the full reel stays in `review/m3/`.
