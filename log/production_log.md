@@ -465,3 +465,43 @@ Human interventions 6.
     to 20 and more between 214 and 254. The hand leaves the frame in the last four frames. The brief asked for one slow, steady move.
   - The poem's own reflection in the inkwell's glass shows mirrored fragments, one like "Dies".
   - Close up, the juice sacs make a regular pattern, and the pith threads still look like cracks.
+
+## 28. 2026-12-20 — M3: backstage, second pass: detail (Codex, CPU), and its stills at 1080p (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_06b_backstage_fixes.md`, with the first pass's `b_door`, `b_vanity`, `b_lipstick` and 20/78 attached
+  (now in `archive/m3/backstage_r1/`). Backstage's session, resumed at Extra High; about 90 minutes. Report:
+  `log/codex/m3_06b_backstage_fixes_answer.md`, and the longer one copied from `scratch/bs/r2/report.md` to
+  `log/codex/m3_06b_backstage_report.md`.
+- **Made:** changes to `blender/lib/gr_backstage.py` (about 2,400 lines changed: the modelled brick, the door, the corridor's props, the
+  costumes, the dressing table and its clutter, the coat, towel and wig, the mirror's silvering and bulbs, the neighbour's room, the blind),
+  `blender/lib/gr_rouge.py` (wax build-up and skips), `blender/backstage.py` (four new close-ups and the blind's reel) and
+  `blender/backstage_sheet.py`. The library has 2,381,306 polygons (4.40 million faces evaluated) and builds in 10.9 s. 30 stills at
+  1280x720 and 64 samples in `assets/gen/blender/m3/backstage/` (10 minutes on the CPU), every frame at 640x360 in `scratch/bs/motion2/`
+  (963 frames and shot 18's 60 masks, 40 minutes); peak RSS 4.1 GiB. Sheet `review/m3/backstage.jpg`, strips `review/m3/backstage_<shot>.jpg`.
+- **Code read:** no network; the same two subprocesses as before, the project's Python on `gr_rouge.py` and `gr_aperture.py`; writes only
+  inside the repository.
+- **Checks on the motion** (`scratch/m3rev/bs2/check.py`, `flash.py`): green only in 17 and 19, the probe's shots. 16 comes to rest by 200 and
+  holds. Flashes: at most three transitions of 25/255 in any 24 frames, in any quarter of the frame, against a limit of six. The ring stays in
+  frame until 110 and leaves only as the camera pushes past it.
+- **Stills:** `scratch/run_backstage_1080b.sh` as `m3_backstage2_1080` → `assets/gen/blender/m3/backstage_1080/`: 34 at 1920x1080 and 256
+  samples, 3.4 to 10.6 s each (every shot at its cues, 20 at 110 as well, and the twelve close-ups). Peak 4.4 GB of VRAM; lowest 28.4 GB of
+  RAM available, peak swap 3.8 GB; GPU 12.1 Wh, peak 390 W; UPS 29.5 Wh, peak 558 W; 359 s. Sheets: `review/m3/backstage_shots.jpg`,
+  `backstage_closeups.jpg`.
+- **Motion,** with the edit's sound: `review/m3/backstage_16to20.mp4` (18 held on its last frame past 60) and `review/m3/backstage_34.mp4`,
+  from `scratch/bs/motion2/`. The first pass's clips moved to `archive/m3/backstage_r1/`.
+- **Right:**
+  - The corridor works: a call board with blank notices, a copper extinguisher with no label, a red-painted fire bucket with sand, a wicker
+    hamper with a strap, a stool, a coil of cable and a broom.
+  - The rack holds costumes on hangers: a pinstripe jacket, dresses, a sequinned hem, a canvas cover.
+  - The brick is modelled block by block, the lower wall's paint worn through; the airshaft is wet and streaked, with its drainpipe.
+  - The door has deeper panels, chipped edges, a brass kick plate with screws, and the threshold and ramp in `b_door`.
+  - The dressing table is used: rings, spilt powder, open tins, cold cream, tissues, hairpins, a hand mirror, an atomiser, a cold coffee.
+    The wig has waves and strands. Two bulbs are dead and three dim, the same in 16 and 34.
+  - The neighbour's room has depth: a ceiling light, a door ajar onto a dark hall, an antimacassar, a side table with an ashtray and a
+    newspaper with no letters, a frame with no picture, a quieter paper. Our window has sash cords and pulleys.
+- **Left:**
+  - The mirror's lost silvering is ink-black and jagged, like a scorched edge; 16 holds on it for about three seconds (197 to 274).
+  - The towel hangs like a thin lace curtain, its stripe a wavy fringe; seen from above, the coat on the chair is still a grey shell.
+  - The lipstick has barely changed in close-up: the skips and build-up are faint.
+  - In close-up the upper brick is still clean, the paint loss stippled; the clutter is laid out evenly.
+- Shown to the human; the leftovers wait for their reading.

@@ -6,7 +6,7 @@ from PIL import Image, ImageDraw, ImageFont
 import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
-MOTION = ROOT / "scratch/bs/motion"
+MOTION = ROOT / "scratch/bs/motion2"
 FINAL = ROOT / "assets/gen/blender/m3/backstage"
 REVIEW = ROOT / "review/m3"
 VIEWS = {
@@ -26,7 +26,13 @@ STUDIES = {
     "b_plate": "Engraved brass",
     "b_blind": "Roller and pull",
     "b_view": "Across the airshaft",
+    "b_brick": "Paint and pointing",
+    "b_rack": "Costumes and travelling covers",
+    "b_table": "The dressing table",
+    "b_neighbour": "Through both windows",
+    "18_001_mask": "Shot 18, frame 1, photograph mask",
     "18_020_mask": "Shot 18, frame 20, photograph mask",
+    "18_048_mask": "Shot 18, frame 48, photograph mask",
 }
 TITLES = {
     "16": "The unsigned corner",
@@ -104,7 +110,7 @@ def contact():
         assert len(trio) == 3
         files.extend(trio)
     files.extend(FINAL / f"{name}.png" for name in STUDIES)
-    assert len(files) == 27
+    assert len(files) == 33
     for mask in ("18_001_mask", "18_020_mask", "18_048_mask"):
         with Image.open(FINAL / f"{mask}.png") as m:
             assert m.mode == "L" and m.size == (1280, 720)

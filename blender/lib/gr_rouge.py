@@ -81,10 +81,27 @@ def write(page, x, y, width, angle, hand, case, ink, br, age=0):
     grain = (
         sum(nd.map_coordinates(fleck, (v + dy * j, u + dx * j), order=1) for j in range(-8, 9)) / 3
     )
-    pressure = 0.94 + noise(a.shape, 48, 33) * 0.155 + across * 0.095
-    deposit = pressure + grain * 0.174 + fleck * 0.095
-    skips = noise(a.shape, 9, 12) + 0.48 * grain
-    a *= np.clip((deposit - 0.42) * 2.9, 0.03, 1) * np.clip((2.01 - skips) * 1.92, 0.07, 1)
+
+    # The stick rolls over as the pen changes direction. A local mixture of
+    # tangents finds ends and bends even in connected script. Use the very
+    # same draws as the first layout so no subsequent hand or line moves.
+    def blur(x):
+        return nd.gaussian_filter(x, 4.6)
+
+    straight = np.hypot(blur(dx * dx - dy * dy), blur(2 * dx * dy))
+    turn = np.clip((0.805 - straight) * 2.18, 0, 1)
+    press = noise(a.shape, 48, 33)
+    jumps = noise(a.shape, 9, 12)
+    edge = 1 - nd.gaussian_filter(a, 2.65)
+    pressure = 0.735 + 0.225 * press + across * 0.117 + 0.34 * turn
+    deposit = pressure + 0.209 * grain + 0.068 * fleck - 0.56 * edge
+    skips = jumps + 0.34 * grain + edge * 0.986 - 0.42 * turn
+    drag = np.clip((deposit - 0.27) * 1.98, 0.03, 1)
+    # Threadlike gaps and dry crumbling margins, with a little wax displaced
+    # to the outside of a tight turn.
+    fringe = np.maximum(0, nd.maximum_filter(a, 5) - a)
+    a = a * drag * np.clip((1.844 - skips) * 2.58, 0, 1)
+    a += fringe * np.clip((grain + turn * 0.79 - 0.691) * 0.63, 0, 0.71)
     if age:
         # A sleeve picks up the old wax in a shallow arc and leaves streaks
         # where it turns back.
@@ -97,7 +114,7 @@ def write(page, x, y, width, angle, hand, case, ink, br, age=0):
         )
     rgba = np.zeros((h, w, 4), dtype="uint8")
     tint = np.array(list(bytes.fromhex(REDS[ink])))
-    gain = np.clip(1.13 - 0.16 * deposit + 0.09 * grain, 0.6, 1.3)
+    gain = np.clip(1.116 - 0.21 * deposit + 0.162 * grain + 0.12 * edge, 0.58, 1.31)
     rgba[:, :, :3] = np.minimum(255, tint * gain[:, :, None])
     rgba[:, :, 3] = np.clip(a * (199 if age else 255), 0, 255)
     patch = Image.fromarray(rgba).rotate(angle, Image.Resampling.BICUBIC, expand=True)

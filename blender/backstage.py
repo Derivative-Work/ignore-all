@@ -28,6 +28,12 @@ HALL_VIEWS = {
     "17",
     "18",
     "19",
+    "b_brick",
+    "b_rack",
+    "hamper",
+    "board",
+    "copper",
+    "tools",
     "b_corridor",
     "b_door",
     "b_plate",
@@ -44,6 +50,10 @@ HALL_VIEWS = {
 }
 WINDOW_VIEWS = {
     "20",
+    "b_neighbour",
+    "shaft",
+    "paper",
+    "sill",
     "b_blind",
     "b_view",
     "b_roll",
@@ -54,7 +64,22 @@ WINDOW_VIEWS = {
     "closed",
     "pulley",
 }
-TABLE_VIEWS = {"b_vanity", "puff", "glass", "pot", "brush", "cases", "grips", "sticks"}
+TABLE_VIEWS = {
+    "b_table",
+    "handglass",
+    "coffee",
+    "perfume",
+    "tins",
+    "paper_wads",
+    "b_vanity",
+    "puff",
+    "glass",
+    "pot",
+    "brush",
+    "cases",
+    "grips",
+    "sticks",
+}
 O = bpy.data.objects
 
 
@@ -174,6 +199,11 @@ def spring(f):
     O["Blind hem"].location.z = height
     O["Holland"].scale.z = b.ROLLER - height
     O["Roller"].rotation_euler.x = t * b.RISE / 0.041
+    # Spring end caps coast after the batten reaches its stop. Give the
+    # pull an extra 42 cm of line from the small reel in the batten.
+    coast = min(1, max(0, (f - SNAP + 1) / (UP + 6 - SNAP + 1)))
+    O["Recoil"].rotation_euler.x = 2 * pi * 2.05 * (1 - (1 - coast) ** 1.24)
+    length = 0.138 + 0.421 * ease(f, SNAP - 1, UP + 3)
     cord = O["Blind cord"].data.splines[0].points
     tip = V((0, 0, 0))
     for j, knot in enumerate(cord):
@@ -182,14 +212,14 @@ def spring(f):
             0.49 * sin((f - SNAP + 1 - u) * 0.86) * ease(f, SNAP - 1, UP) * (1 - ease(f, UP, UP + 4))
             + swing
             * (
-                0.862 * sin(0.326 * (age - 1.21 * u) + 0.42)
-                + 0.484 * exp(-age * 0.19) * sin(age * 0.87 - u * 4.18)
+                0.59 * sin(0.326 * (age - 1.21 * u) + 0.42)
+                + 0.266 * exp(-age * 0.19) * sin(age * 0.87 - u * 4.18)
             )
             * t
         )
         curl = -0.42 * exp(-age * 0.201) * t * (1 - ease(f, SETTLE - 6, SETTLE))
         if j:
-            tip += 0.006 * V((sin(a) * cos(curl), sin(curl), -cos(a) * cos(curl)))
+            tip += length / (len(cord) - 1) * V((sin(a) * cos(curl), sin(curl), -cos(a) * cos(curl)))
         knot.co = (*tip, 1)
     ob = O["Ring and pull"]
     ob.location = tip
@@ -222,6 +252,10 @@ def camera(view, f):
         p, w, d, lens, stop = {
             "b_blind": ((0, -0.246, 2.257), 2.5, (-0.179, -1, 0.136), 41, 11),
             "b_roll": ((0, -0.139, 2.296), 2.241, (-0.116, -1, 0.202), 34, 11),
+            "b_neighbour": ((0.003, 3.46, 1.348), 2.314, (0, -1, 0.014), 77, 13),
+            "shaft": ((1.248, 2.34, 1.368), 1.32, (-0.51, -1, 0.19), 54, 11),
+            "paper": ((-0.292, 3.09, 0.915), 0.79, (0.15, -1, 0.57), 44, 13),
+            "sill": ((-0.536, -0.02, 0.791), 0.985, (-0.33, -1, 0.45), 54, 9),
             "b_view": ((0, 2.416, 1.522), 3.62, (0.018, -1, -0.038), 32, 11),
             "closed": ((0, -0.125, 1.503), 3.85, (-0.13, -1, 0.02), 20, 11),
             "pulley": ((-0.826, -0.016, 2.165), 0.472, (0.385, -1, -0.46), 52, 9),
@@ -264,6 +298,12 @@ def camera(view, f):
         else:
             args = {
                 "b_lipstick": ((-0.051, -0.005, 1.683), 1.126, (0.116, -1, 0.058), 68, 8),
+                "b_table": ((0, -0.327, 0.805), 3.09, (0, -1, 1), 38, 13),
+                "handglass": ((-0.748, -0.484, 0.82), 0.55, (0.1, -1, 1.25), 51, 12),
+                "coffee": ((0.533, -0.272, 0.84), 0.35, (-0.18, -1, 0.854), 53, 12),
+                "perfume": ((-0.54, -0.223, 0.878), 0.38, (0.64, -1, 0.31), 53, 12),
+                "tins": ((0.081, -0.25, 0.815), 0.435, (0.15, -1, 1.2), 54, 12),
+                "paper_wads": ((-0.547, -0.486, 0.827), 0.316, (-0.12, -1, 0.825), 52, 12),
                 "b_vanity": ((0, -0.31, 0.955), 2.884, (0.11, -1, 0.47), 37, 10),
                 "puff": ((-0.324, -0.363, 0.841), 0.397, (0.27, -1, 0.65), 56, 13),
                 "pot": ((-0.659, -0.315, 0.83), 0.279, (-0.38, -1, 0.63), 62, 14),
@@ -304,6 +344,12 @@ def camera(view, f):
 
     return frame(
         *{
+            "b_brick": ((1.222, -0.04, 2.1), 1.136, (-0.435, -1, -0.073), 51, 12),
+            "b_rack": ((-3.315, -0.352, 0.921), 3.868, (0.786, -1, 0.089), 20, 12),
+            "hamper": ((2.164, -0.36, 0.375), 1.724, (0.59, -1, 0.5), 39, 10),
+            "board": ((-2.143, -0.054, 1.55), 1.353, (0.39, -1, -0.06), 49, 12),
+            "copper": ((-0.884, -0.149, 0.597), 1.546, (0.29, -1, 0.12), 44, 10),
+            "tools": ((-4.764, -0.285, 0.876), 3.21, (0.16, -1, 0.112), 22, 11),
             "b_corridor": ((-0.65, -1.21, 1.22), 5.31, (-1, -0.074, 0.027), 22, 11),
             "rail": ((-3.4, -0.32, 1), 3.4, (0.26, -1, 0.03), 21, 8),
             "pins": ((-3.11, -2.18, 1.1), 2.52, (0.45, 1, 0.15), 25, 9),

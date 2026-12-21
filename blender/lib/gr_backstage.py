@@ -230,27 +230,31 @@ def chip(x, y, z, w, h, m):
 
 
 def leaf():
+    red = coachpaint()
+    horizontal = coachpaint(True)
+    pooled = texture("#530f1a", 87, 0.244)
     box("Solid core", (0, -0.008, 1.102), (1.122, 0.061, 2.182), red, 0.005)
     for s in (-1, 1):
-        box("Stile", (0.494 * s, -0.051, 1.102), (0.133, 0.028, 2.18), red, 0.003)
+        box(
+            "Stile",
+            (0.494 * s, -0.051, 1.102),
+            (0.133, 0.028, 2.18),
+            worn_stile() if s < 0 else red,
+            0.003,
+        )
     for a, b in ((0.012, 0.35), (0.866, 1.113), (1.424, 1.69), (2.052, 2.192)):
-        box("Rail", (0, -0.051, (a + b) / 2), (0.856, 0.028, b - a), red, 0.003)
+        box("Rail", (0, -0.051, (a + b) / 2), (0.856, 0.028, b - a), horizontal, 0.003)
     for a, b in ((0.35, 0.866), (1.113, 1.424), (1.69, 2.052)):
         h, z = b - a, (a + b) / 2
         box("Muntin", (0, -0.051, z), (0.082, 0.028, h), red, 0.002)
         for x in [-0.234, 0.234]:
-            box("Raised field", (x, -0.046, z), (0.324, 0.025, h - 0.064), red, 0.012)
-            for d, y, r, m in [
-                (0.013, -0.061, 0.014, red),
-                (0.03, -0.055, 0.006, shell),
-                (0.041, -0.054, 0.012, red),
-            ]:
-                face_frame(x, y, z, 0.386 - d, h - d, r, m)
+            field_panel(x, z, h, True, red, pooled)
     for x in [-0.231, 0.231]:
         for z, h in [(0.573, 0.686), (1.287, 0.43), (1.843, 0.435)]:
-            box("Inside panel", (x, 0.033, z), (0.36, 0.027, h - 0.042), red, 0.013)
-            for trim in (0.0, 0.034):
-                face_frame(x, 0.037, z, 0.404 - trim, h - trim, 0.017, red)
+            # Keep the planted moulding at its original outer dimensions.
+            face_frame(x, 0.037, z, 0.404, h, 0.017, red)
+            face_frame(x, 0.026, z, 0.404, h, 0.014, pooled, 0.012)
+            field_panel(x, z, h, False, red, pooled)
     disk((-0.493, 0.046, 0.977), 0.046, 0.042, brass, 0.004)
     cord(
         "Inside lever",
@@ -308,14 +312,7 @@ def leaf():
         "Shoe plate",
         (0, -0.067, 0.162),
         (1.06, 0.005, 0.239),
-        edge(
-            texture("#b77638", 58, 0.43, (1, 1, 8), 0.0002, 0.73),
-            1.06,
-            0.239,
-            "#643e26",
-            0.026,
-            0.052,
-        ),
+        shoe_brass(),
         0.002,
     )
     for i in [-1, 1]:
@@ -330,6 +327,9 @@ def leaf():
             U(0.0001, 0.00048),
             brass,
         )
+
+    varnish_runs(red)
+    kick_marks()
 
 
 def door():
@@ -371,11 +371,22 @@ def door():
             )
         for h in [z - 0.013, z + 0.111]:
             ball("Finial", (0.571, -0.076, h), (0.012,) * 3, gold)
+    for x in [-0.623, 0.638, -0.69, 0.686]:
+        for i in range(31):
+            z = R.choice([0.317, 0.435, 0.527]) + U(-0.03, 0.03)
+            chip(
+                x + U(-0.009, 0.009),
+                -0.065 if abs(x) < 0.67 else -0.058,
+                z,
+                U(0.004, 0.016),
+                U(0.001, 0.006),
+                R.choice([oat, walnut, dust]),
+            )
     # Flush landing and 9 mm rise with continuous tapered approach.
     g.mesh(
         "Bevelled threshold",
         (0, 0, 0),
-        brass,
+        texture("#ecad58", 32, 0.326, (4, 1, 1), 0.00018, 0.62),
         [
             (x, y, z)
             for x in [-0.564, 0.564]
@@ -383,6 +394,13 @@ def door():
         ],
         [(i, i + 4, i + 5, i + 1) for i in range(3)],
     )
+    for i in range(8):
+        rod(
+            (-0.556, -0.228 + i * 0.012, 0.0018 + 0.00088 * i),
+            (0.556, -0.228 + i * 0.012, 0.0018 + 0.00088 * i),
+            0.00094,
+            gold,
+        )
     for j in range(9):
         rod((-0.558, -0.12 + j * 0.027, 0.009), (0.558, -0.12 + j * 0.027, 0.009), 0.001, gold)
     for x in [-0.53, 0.53]:
@@ -468,26 +486,70 @@ def worklight(x, y, z):
 
 def bucket():
     x, y, z = -1.254, -0.218, 0.39
-    enamel = texture("#bd1c20", 65, 0.33, metal=0.23)
-    lathe(
-        "Fire pail",
-        (x, y, z),
-        [
-            (0, 0),
-            (0.074, 0.019),
-            (0.111, 0.053),
-            (0.137, 0.13),
-            (0.163, 0.32),
-            (0.16, 0.322),
-            (0.133, 0.131),
-            (0.102, 0.062),
-            (0, 0.009),
-        ],
-        enamel,
-        80,
+    enamel = texture("#b31c1d", 83, 0.322, metal=0.4)
+    galvanised = texture("#989297", 111, 0.413, metal=0.77)
+    p = Patina(enamel)
+    l = p.l
+    edge_wear = l("MAXIMUM", p.band(p.z, 0.319, 0.02), p.band(p.z, 0.108, 0.008))
+    chips = l("MULTIPLY_ADD", edge_wear, 0.246, p.noise(87))
+    p.tint("#593832", p.mask(chips, 0.738, 63))
+    p.tint("#beb1a1", p.mask(chips, 0.779, 49))
+    p.relief(chips, 0.00071)
+    p.set(p.bs.inputs["Coat Weight"], 0.249)
+
+    def metal(a, h):
+        r = 0.12 + 0.137 * h
+        if h < 0.094:
+            r *= max(0, sin(h / 0.094 * pi / 2)) ** 0.44
+        for centre, h0, width, depth in [
+            (-1.02, 0.176, 0.052, 0.013),
+            (-1.951, 0.248, 0.042, 0.008),
+            (-0.61, 0.318, 0.021, 0.0027),
+            (-2.402, 0.124, 0.019, 0.007),
+        ]:
+            r -= depth * exp(
+                -((sin((a - centre) * 0.5) * 0.292 / width) ** 2 + ((h - h0) / width) ** 2)
+            )
+        r += 0.0016 * sin(7 * a + 0.8 * h) * min(1, h * 11)
+        return (r * cos(a), r * sin(a), h + 0.0012 * sin(3 * a) * h / 0.32)
+
+    pail = surface(
+        "Galvanised fire pail", enamel, 156, 72, lambda u, v: metal(tau * u, 0.32 * v), True, 0.0024
     )
-    for h, r in [(0.32, 0.164), (0.288, 0.159), (0.115, 0.133)]:
-        ring((x, y, z + h), r, 0.006, enamel)
+    pail.location = (x, y, z)
+    for h, r, m in [
+        (0.32, 0.0066, enamel),
+        (0.315, 0.002, galvanised),
+        (0.284, 0.0033, enamel),
+        (0.109, 0.0043, enamel),
+    ]:
+        cord("Rolled edge", [metal(i * tau / 165, h) for i in range(165)], r, m, True).parent = pail
+    cord("Fold", [metal(-1.059, 0.047 + 0.003 * i) for i in range(91)], 0.0023, enamel).parent = pail
+    for i in range(8):
+        ball(
+            "Rivet", metal(-1.1, 0.065 + i * 0.034), (0.0038,) * 3, brass if i == 5 else enamel
+        ).parent = pail
+    sand = texture("#e2af69", 449, 0.932, depth=0.0027)
+    surface(
+        "Fire sand",
+        sand,
+        108,
+        40,
+        lambda u, v: (
+            0.157 * v * cos(tau * u),
+            0.157 * v * sin(tau * u),
+            0.282 + 0.016 * (1 - v**1.52) + 0.005 * sin(tau * u * 3 + 7 * v) * v,
+        ),
+        True,
+    ).parent = pail
+    for i in range(38):
+        a = U(-pi, pi)
+        cord(
+            "Worn lip",
+            [metal(a + t * 0.0018, 0.3255) for t in range(R.randint(4, 47))],
+            U(0.00052, 0.00163),
+            galvanised,
+        ).parent = pail
     for s in [-1, 1]:
         rod((x + s * 0.15, y, z + 0.265), (x + s * 0.179, y, z + 0.265), 0.011, brass)
     cord(
@@ -504,6 +566,8 @@ def bucket():
         steel,
     )
     disk((x, -0.026, 0.93), 0.051, 0.026, coal)
+    for side in [-1, 1]:
+        screw(x + 0.032 * side, -0.039, 0.931)
     cord(
         "Hook",
         rounded_path(
@@ -525,43 +589,20 @@ def rail():
             rod((x, y, 0.05), (x, y, 0.1), 0.01, steel)
         roundel("Socket", (x, 0, 1.75), 0.025, 0.07, brass, 0.002)
     rod((-0.82, 0, 1.76), (0.82, 0, 1.76), 0.018, steel)
-    for j, c in enumerate(
-        ["#5f2539", "#b3977b", "#3d3042", "#9d3b3d", "#c9a68c", "#503441", "#2e2542", "#b58266"]
+    for i, (x, c, kind, d, angle) in enumerate(
+        [
+            (-0.685, "#73402b", "bag", 1.266, 1.195),
+            (-0.518, "#773b52", "coat", 0.917, 1.274),
+            (-0.354, "#e0b894", "gown", 1.351, 1.225),
+            (-0.201, "#30243a", "coat", 0.801, 1.263),
+            (-0.069, "#ab8468", "bag", 1.15, 1.287),
+            (0.131, "#98192e", "gown", 1.398, 1.177),
+            (0.321, "#654044", "bag", 1.33, 1.158),
+            (0.576, "#24213e", "coat", 0.926, 0.927),
+        ]
     ):
-        m = texture(c, 129, 0.68, (3, 3, 1), 0.00045, pile=0.083)
-        drop = U(1.05, 1.42)
-        phase = U(-4, 4)
-
-        def suit():
-            cord(
-                "Hook",
-                [(0, 0.035 * cos(i * 0.077), 1.76 + 0.039 * sin(i * 0.077)) for i in range(54)]
-                + [(0, 0, 1.677), (0, 0, 1.556)],
-                0.004,
-                steel,
-            )
-
-            def cover(u, v):
-                a = tau * u
-                fl = (
-                    sin(7 * a + v * 4 + sin(5 * v + a) + phase)
-                    + 0.46 * sin(13 * a + phase + v * 3)
-                    + 0.28 * sin(19 * a + 2 * v)
-                )
-                r = 0.23 + 0.77 * min(1, (1 - v) * 9) ** 0.58
-                return (
-                    (0.074 + 0.009 * fl) * cos(a) * r + 0.024 * sin(phase + v * 3),
-                    (0.248 + 0.015 * fl) * sin(a) * r,
-                    1.651 - (1 - v) * drop + 0.013 * fl * (1 - v) ** 3 - 0.056 * sin(a) ** 2 * v**4,
-                )
-
-            surface("Costume cover", m, 96, 52, cover, True, 0.002)
-            for v in (0.016, 0.882):
-                cord("Bound edge", [cover(i / 96, v) for i in range(96)], 0.003, leather, True)
-            cord("Zip", [cover(0.25, i / 66) for i in range(67)], 0.004, brass)
-            ball("Tab", cover(0.25, 0.914), (0.006, 0.008, 0.021), gold)
-
-        pivot("Wardrobe", (-0.657 + j * 0.177 + U(-0.014, 0.014), 0, 0), suit, U(-0.46, -0.23))
+        pivot("Wardrobe", (x, 0, 0), lambda: costume(c, kind, d, angle), angle)
+    lamp((0.78, -0.692, 2.184), 23, "#ffe2bc", 0.742, (0.28, 0, 1.176), True)
 
 
 def flats():
@@ -659,36 +700,13 @@ def flats():
 
 def hall():
     mortar = texture("#694d49", 15)
-    bricks = g.Masonry()
-    paints = [
-        texture(c, 64, 0.77, depth=0.00164)
-        for c in [
-            "#a9806d",
-            "#aa806a",
-            "#aa806e",
-            "#b88f78",
-            "#997267",
-            "#79515a",
-            "#7a4d53",
-            "#70424a",
-        ]
-    ]
+    bricks = Courses()
     for x1, x2 in [(-6, -0.565), (0.565, 3.29), (4.51, 6.98), (-0.565, 0.565), (3.29, 4.51)]:
         lo = 2.2 if x2 - x1 < 1.3 else 0
-        box("Mortar", ((x1 + x2) / 2, 0.092, (lo + 3.36) / 2), (x2 - x1, 0.148, 3.36 - lo), mortar)
-        for j in range(42):
-            z = 0.04 + j * 0.08
-            if z < lo:
-                continue
-            x = x1
-            while x < x2 - 0.001:
-                w = min(x2 - x, 0.126 if x == x1 and j % 2 else 0.252)
-                bricks.add(
-                    (x + w / 2, U(0.012, 0.017), z),
-                    (max(0.003, w - 0.005), 0.042, 0.075),
-                    R.choice(paints[:5] if j >= 13 else paints[5:]),
-                )
-                x += w
+        bricks.wall(x1, x2, lo, 3.36, -0.007)
+        # Carry the original rear reveal all the way back to y=.166.
+        # It defines the holdout silhouette at the far jamb in shot 18.
+        box("Backing", ((x1 + x2) / 2, 0.124, (lo + 3.36) / 2), (x2 - x1, 0.084, 3.36 - lo), mortar)
         if not lo:
             for z, w, d, m in [
                 (0.082, 0.164, 0.066, shell),
@@ -706,7 +724,8 @@ def hall():
                     U(0.0006, 0.005),
                     dust,
                 )
-    bricks.build("Distemper", 0.004)
+    bricks.finish()
+    old_fixings()
     for y, z in [(-1.28, 3.365), (-1.28, -0.062)]:
         box("Shell", (0.49, y, z), (13, 2.6, 0.091), shell)
     # The same timber lining continues around both ends of the passage.
@@ -796,8 +815,11 @@ def hall():
             for t in [-1, 1]:
                 screw(x + s * 0.059, -0.129, 1.38 + t * 0.09)
     bucket()
+    lamp((-0.64, -1.246, 0.422), 18, "#ffd396", 0.877, (-0.14, 0, 0.08))
+    lamp((0.911, -1.89, 1.85), 17, "#f5d6be", 0.894, (0.35, 0, 1.4), True)
     lamp((-0.37, -1.63, 2.754), 119, "#ffdfc1", 1.37, (0, 0, 1.26))
     lamp((0.47, -2.084, 1.47), 44, "#ffddbd", 1.35, (0, 0, 1.38))
+    lamp((-1.725, -0.725, 0.92), 3.5, "#ffe6bf", 0.287, (-1.24, -0.18, 0.505), True)
     # A broad gradient in the direction of the proscenium, reflected in metal.
     for x, z, c in [(-1.28, 2.31, "#ffcf97"), (0.72, 1.65, "#ffe4c5"), (-3.08, 1.85, "#a9b4f8")]:
         m = paint(c, glow=1)
@@ -812,15 +834,7 @@ def hall():
         lamp((x, -1.42, 2.93), 93, "#ffbd8a", 1.61, (x, -1.49, 0.61))
         lamp((x, -1.21, 2.557), 63, "#b3bfff", 1.57, (x, -2.53, 1.26))
     pivot("Rack", (-3.4, -0.351, 0), rail, 0.021)
-    from gr_props import chair
-
-    pivot("Spare", (2, -0.378, 0), chair, pi - 0.195)
-
-    def stack():
-        # Inverted seat to seat.
-        pivot("Upper", (0, 0, 1.029), chair, 0).rotation_euler.x = pi
-
-    pivot("Stack", (2, -0.378, 0), stack, -0.164)
+    backstage_tools()
     for i in range(197):
         x = U(-5.8, 6.73) if i % 2 else R.gauss(0, 0.405)
         y = -1.14 + R.choice([-1, 1]) * R.choice([0.447, 0.503]) if i % 2 else -0.64
@@ -849,33 +863,29 @@ def wax(number):
     tex = sh.node("TexImage", image=bpy.data.images.load(str(LIB.with_name(f"rouge{number}.png"))))
     tex.image.pack()
     plane = sh.node("SeparateXYZ")
-    sh.set(plane.inputs[0], sh.node("TexCoord").outputs["Generated"])
+    sh.set(plane.inputs[0], sh.node("TexCoord").outputs["Object"])
     xy = sh.node("CombineXYZ")
     for i, j in enumerate((0, 2)):
-        sh.set(xy.inputs[i], plane.outputs[j])
+        sh.set(xy.inputs[i], sh.math("MULTIPLY_ADD", plane.outputs[j], 1 / (2.34, 1.04)[i], 0.5))
     sh.set(tex.inputs[0], xy.outputs[0])
     sh.set(bs.inputs[0], tex.outputs[0])
-    sh.set(bs.inputs["Coat Weight"], 0.12)
-    sh.set(bs.inputs["Coat Roughness"], 0.283)
+    sh.set(bs.inputs["Coat Weight"], 0.274)
+    sh.set(bs.inputs["Coat Roughness"], 0.213)
     pressure = tex.outputs["Alpha"]
     relief = sh.node("Bump")
     sh.set(relief.inputs["Height"], pressure)
-    sh.set(relief.inputs["Distance"], 0.00027)
-    sh.set(relief.inputs["Strength"], 0.43)
+    sh.set(relief.inputs["Distance"], 0.00045)
+    sh.set(relief.inputs["Strength"], 0.62)
     sh.set(bs.inputs["Normal"], relief.outputs[0])
+    sh.set(bs.inputs["Coat Normal"], relief.outputs[0])
+    sh.set(bs.inputs["Roughness"], sh.math("MULTIPLY_ADD", pressure, -0.218, 0.504))
     mix = sh.node("MixShader")
     sh.set(mix.inputs[0], pressure)
     sh.set(mix.inputs[1], sh.node("BsdfTransparent").outputs[0])
     sh.set(mix.inputs[2], bs.outputs[0])
     sh.set(sh.tree.nodes["Material Output"].inputs[0], mix.outputs[0])
     # Pigment on the front face. Glossy rays from the silver see its reverse.
-    o = g.mesh(
-        "Rouge " + str(number),
-        (0, -0.0001, CENTRE),
-        m,
-        [(x, 0, z) for x, z in [(-1.17, -0.52), (1.17, -0.52), (1.17, 0.52), (-1.17, 0.52)]],
-        [(0, 1, 2, 3)],
-    )
+    o = wax_surface(tex.image, number, m)
     o.visible_shadow = False
     o.hide_render = number == 34
 
@@ -899,6 +909,7 @@ def mirror():
         if x > 0.65 and z < -0.18:
             continue
         chip(x, 0.00489, CENTRE + z, U(0.0005, 0.0047), U(0.0003, 0.0031), R.choice(tarnish))
+    foxing(silver)
     face_frame(0, 0, CENTRE, 2.474, 1.174, 0.134, ivory, 0.076)
     for w, h, m, r in [
         (2.348, 1.048, gold, 0.009),
@@ -921,6 +932,10 @@ def mirror():
         wax(n)
     bulbs = [paint("#ffcf97", 0.29, 0, n) for n in [0, 4.1, 11.74]]
     bulbs[0] = paint("#bbb0a2", 0.36)
+    for m in bulbs:
+        p = Patina(m)
+        p.relief(p.noise(419), 0.000059, 0.3)
+        p.tint("#ab8869", p.mask(p.noise(181), 0.653, 4))
     for i, m in enumerate(bulbs[1:]):
         sh = Shader(m)
         edge_colour = sh.node("ValToRGB")
@@ -929,6 +944,15 @@ def mirror():
             e.color = k.lin(c)
             e.position = pos
         sh.set(sh.tree.nodes["Principled BSDF"].inputs["Emission Color"], edge_colour.outputs[0])
+        bs = sh.tree.nodes["Principled BSDF"]
+        sh.set(
+            bs.inputs["Emission Strength"],
+            sh.math(
+                "MULTIPLY",
+                bs.inputs["Emission Strength"].default_value,
+                sh.math("MULTIPLY_ADD", Patina(m).noise(172), -0.148, 1.059),
+            ),
+        )
     stations = [(i * 0.205, s * 0.585) for i in range(-6, 7) for s in (-1, 1)]
     stations.extend((s * 1.23, i * 0.195) for i in range(-2, 3) for s in [-1, 1])
     for j, (x, h) in enumerate(stations):
@@ -948,11 +972,15 @@ def mirror():
             for t in [-0.805 + i * (pi / 2 + 0.805) / 40 for i in range(41)]
         ]
         globe = lathe(
-            "Opal globe", (x, -0.086, z), shape, bulbs[0 if j == 7 else 1 if j == 20 else 2], 72
+            "Opal globe",
+            (x, -0.086, z),
+            shape,
+            bulbs[0 if j in (7, 32) else 1 if j in (20, 2, 27) else 2],
+            72,
         )
         globe.rotation_euler.x = pi / 2
-        if j != 7:
-            lamp((x, -0.104, z), 0.43 if j != 20 else 0.19, "#ffb469", 0.059)
+        if j not in (7, 32):
+            lamp((x, -0.104, z), 0.43 if j not in (20, 2, 27) else 0.19, "#ffb469", 0.059, shine=True)
             globe.visible_shadow = False
         for s in [-1, 1]:
             screw(x + s * 0.036, -0.059, z, 0.0024)
@@ -1058,11 +1086,30 @@ def dressing():
 
 
 def table():
-    # Walnut kneespace vanity, two ranks of drawers, brass-edged linoleum.
-    box("Carcase", (0, -0.302, 0.751), (2.754, 0.682, 0.069), walnut, 0.023)
+    # The varnish wears through first at the wrists, then over the rolled edge.
+    for top in (False, True):
+        wood = texture("#713528" if top else "#5c2d1e", 7.61, 0.447, (1, 18, 15), 0.00018)
+        p = Patina(wood)
+        l = p.l
+        grain = p.noise(41, (1, 9, 6))
+        wear = l("MAXIMUM", p.band(p.x, 0.387, 0.51), p.band(p.x, -0.411, 0.621))
+        front = p.band(p.y, -0.331 if top else -0.343, 0.133 if top else 0.039)
+        if not top:
+            front = l("MULTIPLY", front, p.band(p.z, 0.021, 0.037))
+        patches = l(
+            "ADD",
+            l("MULTIPLY", wear, front),
+            l("MULTIPLY_ADD", p.noise(17, (0.64, 2.1, 2.3)), 0.78, -0.386),
+        )
+        p.tint("#b4734a", p.mask(patches, 0.111, 1.39))
+        p.tint("#d9ab75", p.mask(l("ADD", patches, grain), 1.211, 1.74))
+        p.relief(grain, 0.00031)
+        if top:
+            box("Worn walnut", (0, -0.302, 0.787), (2.709, 0.66, 0.014), wood, 0.006)
+            residue(wood)
+        else:
+            box("Carcase", (0, -0.302, 0.751), (2.754, 0.682, 0.069), wood, 0.023)
     box("Inlaid lip", (0, -0.302, 0.778), (2.738, 0.674, 0.006), brass, 0.002)
-    lino = texture("#773d32", 27, 0.503, depth=0.00017)
-    box("Linoleum", (0, -0.302, 0.787), (2.709, 0.66, 0.014), lino, 0.006)
     for s in [-1, 1]:
         x = 1.064 * s
         box("Plinth", (x, -0.28, 0.055), (0.472, 0.597, 0.11), shell, 0.009)
@@ -1089,18 +1136,6 @@ def table():
             )
         for j in range(55):
             chip(U(-1.29, 1.29), -0.6431, U(0.739, 0.765), U(0.001, 0.018), 0.0014, dust)
-    for x, y, r in [(-0.211, -0.441, 0.043), (0.557, -0.38, 0.037), (0.626, -0.29, 0.042)]:
-        for j in range(3):
-            a = U(0, tau)
-            cord(
-                "Water stain",
-                [
-                    (x + r * cos(a + i * 0.046), y + r * sin(a + i * 0.046), TOP + 0.000021)
-                    for i in range(R.randint(16, 126))
-                ],
-                0.00023,
-                dust,
-            )
     lamp((-0.78, -0.96, 2.648), 118, "#fff1e6", 0.84, (-0.7, -0.32, 0.85), True)
     lamp((1.55, -0.61, 1.148), 31, "#ffe4bf", 0.39, (0.21, -0.32, 0.87))
     lamp((-0.44, -1.07, 1.521), 49, "#ffe7d4", 1.32, (0, -0.31, TOP))
@@ -1413,35 +1448,71 @@ def hairbrush():
 
 
 def towel():
-    linen = texture("#ead9bc", 233, 0.822, (1, 1, 2), 0.0008, pile=0.29)
-    g.weave(linen, 0.0018, 0.00016)
-    for j in range(3):
+    linen = texture("#ebd6b9", 187, 0.847, (1, 1, 2), 0.00091, pile=0.41)
+    stripe = texture("#8f2b32", 219, 0.799, depth=0.00054, pile=0.29)
+    g.weave(linen, 0.00165, 0.00026)
+    # Two unequal leaves over a round nosing. Small air pockets on the
+    # horizontal section turn into deep flutes hanging free of the drawers.
+    for j in range(2):
 
-        def weave(u, v):
-            a = 6 * u + sin(7 * v + j)
-            hang = max(0, 0.274 - 1.04 * v)
-            return (
-                0.857 + 0.356 * u + 0.024 * sin(4 * v + j * 0.41) + 0.017 * j,
-                -0.649
-                + max(0, v - 0.25) * 0.572
-                - 0.022 * (1 - v) ** 3 * (sin(14 * u + sin(19 * u)) + 0.4 * sin(27 * u))
-                - 0.012 * j
-                - 0.027 * min(1, hang * 19),
-                TOP
-                + 0.004
-                + 0.009 * j
-                + 0.0037 * sin(2 * a)
-                + 0.002 * cos(24 * u + 8 * v)
-                - hang * (1 + 0.12 * cos(a) + 0.036 * j),
+        def terry(u, v, d=0):
+            phase = 18 * u + 0.817 * sin(23 * u + 2 * v) + 2.5 * sin(v * 5 + u) + 1.44
+            f = sin(phase) + 0.43 * cos(37 * u + 6 * v) + 0.19 * cos(67 * u - 2 * v)
+            k = min(1, max(0, (v - 0.46) / 0.13))
+            a = pi / 2 * k
+            gath = max(0, (v - 0.59) / 0.41)
+            spread = (1 - 0.139 * sin(4 * v + 0.41)) * (1 - j * 0.076)
+            x = 1.067 + (u - 0.5) * 0.372 * spread + 0.032 * sin(v * 6.76 + 1.1 * u) + 0.017 * j
+            drop = (
+                0.278
+                + 0.077 * (u - 0.51)
+                + 0.037 * sin(5 * u + 0.91)
+                + 0.012 * cos(13 * u + 0.317)
+                + 0.013 * f
+                - 0.042 * j
             )
+            h = (
+                min(1, 12 * v)
+                * (1 - k)
+                * (
+                    0.006 * (f + 1.54)
+                    + 0.022 * exp(-(((v - 0.24 - 0.166 * u) * 12) ** 2)) * (1 + cos(11 * u + 6 * v))
+                )
+            )
+            fold = (
+                0.067
+                + h
+                + (0.006 + 0.007 * k) * j
+                + d
+                + (0.006 + 0.023 * gath) * f * k
+                + 0.038 * gath
+            )
+            y = (
+                -0.612
+                + (0.389 + 0.053 * cos(5 * u) + j * 0.023) * max(0, 1 - v / 0.46)
+                - fold * sin(a)
+            )
+            z = TOP - 0.063 + fold * cos(a) - gath * drop
+            return (x, y, z)
 
-        surface("Terrycloth", linen, 106, 93, weave, thickness=0.005)
-        for v in [0.011, 0.045, 0.056, 0.093]:
+        surface("Turkish towel", linen, 142, 132, terry, thickness=-0.0047)
+        for v, width in [(0.866, 0.016), (0.894, 0.006), (0.835, 0.005)]:
+            surface("Woven stripe", stripe, 142, 6, lambda x, y: terry(x, v + width * y, 0.00058))
+        for v in [0.807, 0.923, 0.982, 1]:
+            cord("Herringbone hem", [terry(i / 181, v, 0.00055) for i in range(182)], 0.00206, linen)
+        for i in range(117):
+            x, y, z = terry(i / 117, 1)
+            h = U(0.005, 0.012)
             cord(
-                "Woven selvage",
-                [weave(i / 100, v) for i in range(101)],
-                0.002,
-                red if v in [0.045, 0.056] else linen,
+                "Selvedge loop",
+                [
+                    (x, y, z),
+                    (x + U(-0.004, 0.002), y + 0.002, z - h),
+                    (x + 0.003, y, z - h * 0.96),
+                    (x + 0.0026, y, z),
+                ],
+                0.00064,
+                linen,
             )
 
 
@@ -1503,128 +1574,232 @@ def wig():
                     (0.089, 0.371),
                 ]
             ],
-            0.00067,
-            shell,
+            0.00051,
+            dust,
         )
 
-    def wave(a, t):
-        curtain = (1 + sin(a)) ** 0.4
-        bend = a + 0.103 * sin(6.6 * t + 1.5 * a) * t + 0.092 * sin(13 * t)
-        theta = t * (1.36 + curtain * 0.956)
-        q = sin(theta)
-        roll = sin(17 * t + sin(3 * a) + 0.92 * cos(5 * t + a))
-        r = (
-            0.119 * q
-            + 0.008 * q * roll
-            + 0.036 * t**3 * curtain
-            + 0.007 * sin(t * 24 - 4 * a) * t * t
-        )
-        return (
-            0.03 * (1 - t) ** 3 + r * cos(bend),
-            r * sin(bend) * 1.103,
-            0.353
-            + 0.134 * cos(theta)
-            - 0.047 * t * curtain
-            + 0.008 * q * roll
-            + 0.014 * t * sin(4 * a),
-        )
-
-    hair = texture("#421d1a", 169, 0.47, depth=0.00015)
-    surface("Set waves", hair, 192, 92, lambda u, v: wave(tau * u, v), True, -0.004).location = p
+    # Lay adjacent ribbons of hair on a common cap. Offset their waves,
+    # width, and terminal curl separately, leaving the forehead of the block clear.
+    hair = texture("#381c19", 187, 0.618, depth=0.000081)
     rand = np.random.default_rng(g.seed)
-    for c, n in [("#542516", 7200), ("#793717", 3400), ("#a25a30", 1660), ("#33181a", 4120)]:
-        a = rand.uniform(0, tau, (n, 1))
-        t = np.linspace(0, 1, 47)[None, :] * rand.uniform(0.935, 1.04, (n, 1))
-        q = np.sin(t * (1.36 + (1 + np.sin(a)) ** 0.4 * 0.956))
-        bend = (
-            a
-            + 0.103 * np.sin(6.6 * t + 1.5 * a) * t
-            + 0.092 * np.sin(13 * t)
-            + 0.013 * np.sin(16 * t + a)
-        )
-        roll = np.sin(17 * t + np.sin(3 * a) + 0.92 * np.cos(5 * t + a))
-        r = (
-            0.119 * q
-            + 0.008 * q * roll
-            + 0.036 * t**3 * (1 + np.sin(a)) ** 0.4
-            + 0.007 * np.sin(t * 24 - 4 * a) * t * t
-        )
-        r += rand.uniform(0.00015, 0.006, (n, 1)) * q
-        coords = np.stack(
-            [
-                0.03 * (1 - t) ** 3 + r * np.cos(bend),
-                1.103 * r * np.sin(bend),
-                0.353
-                + 0.134 * np.cos(t * (1.36 + (1 + np.sin(a)) ** 0.4 * 0.956))
-                - 0.047 * t * (1 + np.sin(a)) ** 0.4
-                + 0.008 * q * roll
-                + 0.014 * t * np.sin(4 * a)
-                + rand.uniform(0.0005, 0.006, (n, 1)),
-            ],
-            -1,
-        )
+
+    def locks(a, t, fuzz=0):
+        s, c = np.sin, np.cos
+        theta = a + pi / 2
+        sides = np.clip((0.957 - c(theta + 0.145)) * 2.44, 0, 1)
+        length = 1.18 + 1.374 * sides + 0.102 * s(7 * a) + 0.135 * c(3 * a)
+        b = t * length
+        phase = 5.85 * b + 0.824 * c(3 * a) + 1.34 * s(4 * t + a)
+        groove = c(23 * a + 1.17 * c(5 * a) + 0.623 * s(b * 5))
+        wave = s(phase) + 0.276 * s(2 * phase + 1.33)
+        sweep = 0.313 * s(3.09 * b + 0.278 * c(6 * a)) + 0.123 * s(1.379 * b + 0.57)
+        bend = a + sweep + 0.135 * s(7.92 * b + 1.61 * a) * t + 0.04 * s(15 * a + 4 * b)
+        lift = 0.017 * wave + 0.0071 * groove + 0.004 * s(37 * a + 1.17 * b)
+        r = (0.116 + lift + fuzz) * s(b) + 0.043 * sides * t**2 + 0.008 * s(a * 13 + 3) * t**4
+        r += 0.021 * s(8 * t - 0.235 + 0.608 * c(4 * a)) * t**5
+        z = 0.361 + 0.129 * c(b) - 0.053 * t * sides + 0.012 * c(7 * a) * t * t + 0.715 * lift * s(b)
+        z += 0.014 * s(11 * t + 4 * a) * t**3 + fuzz * c(b)
+        return (0.037 * (1 - t) ** 3 + r * c(bend), 1.118 * r * s(bend), z)
+
+    # A dark foundation only under the roots. The tips and wisps have
+    # silhouettes entirely made of strands.
+    surface(
+        "Hair net", hair, 273, 85, lambda u, v: locks(u * tau, v * 0.884, -0.0057), True, -0.002
+    ).location = p
+    for col, n in [
+        ("#4c221c", 6900),
+        ("#682c1b", 5300),
+        ("#9d4926", 3070),
+        ("#37171a", 6120),
+        ("#ae6739", 383),
+    ]:
+        loose = n < 500
+        angle = rand.uniform(0, tau, (n, 1))
+        length = rand.uniform(0.919, 1.064 if not loose else 1.135, (n, 1))
+        t = np.linspace(0, 1, 61)[None, :] * length
+        phase = rand.uniform(0, tau, (n, 1))
+        distance = rand.uniform(-0.002, 0.007 if not loose else 0.021, (n, 1))
+        bristle = np.sin(phase + 18 * t + angle) * (0.022 if loose else 0.0046)
+        drift = rand.normal(size=(n, 1)) * t**3 * (0.061 if loose else 0.009)
+        xyz = locks(angle + drift + bristle, t, distance + bristle * 0.33)
         data = bpy.data.hair_curves.new("Finger waves")
-        data.add_curves([47] * n)
-        data.attributes["position"].data.foreach_set("vector", coords.astype("f").ravel())
+        data.add_curves([61] * n)
+        data.attributes["position"].data.foreach_set("vector", np.stack(xyz, -1).astype("f").ravel())
         radius = data.attributes.new("radius", "FLOAT", "POINT")
-        radius.data.foreach_set("value", np.tile(np.linspace(0.000179, 0.000042, 47, dtype="f"), n))
-        data.materials.append(paint(c, 0.49))
-        g.attach(bpy.data.objects.new("Auburn", data)).location = p
+        radius.data.foreach_set(
+            "value",
+            np.tile(np.linspace(0.000175 if not loose else 0.000106, 0.000043, 61, dtype="f"), n),
+        )
+        strand = paint(col, 0.391)
+        bs = strand.node_tree.nodes["Principled BSDF"]
+        bs.inputs["Sheen Weight"].default_value = 0.213
+        data.materials.append(strand)
+        g.attach(bpy.data.objects.new("Auburn marcel", data)).location = p
+    lamp(
+        (-1.439, -0.221, 1.494), 8.34, "#ffcf98", 0.221, (-1.146, -0.337, 1.141), True
+    ).light_linking.receiver_collection = g.current
+    for x in [-0.419, 0.492]:
+        lamp(
+            (x, -0.732, 1.141), 6.3, "#fff0d7", 0.187, (x, -0.267, 0.824), True
+        ).light_linking.receiver_collection = g.current
 
 
 def coat():
     from gr_props import chair
 
     chair()
-    cloth = texture("#32304a", 423, 0.74, depth=0.0001, pile=0.18)
-    g.weave(cloth, 0.00087, 0.00006)
+    wool = texture("#292639", 243, 0.779, (1.7, 1, 1.1), 0.00041, pile=0.202)
+    g.weave(wool, 0.00153, 0.00021)
+    felt = texture("#383345", 282, 0.674, depth=0.00032, pile=0.327)
+    satin = texture("#643549", 112, 0.358, (1, 1, 0.13), 0.00009, 0.093, pile=0.12)
+    stitch = paint("#70616b", 0.783)
+    horn = texture("#392023", 89, 0.294, (8, 1, 1))
 
     def fall(u, v):
-        a = (u - 0.5) * 2
-        t = pi * min(1, max(0, (v - 0.66) / 0.175))
-        p = 16 * u + sin(23 * u) + 0.58 * cos(14 * u + 3 * v)
-        fold = 0.015 * sin(p * 1.53) + 0.014 * sin(53 * u + v) + 0.009 * cos(93 * u - 4 * v)
-        y = -0.242 - 0.111 * cos(t) + fold * (1 - v) ** 0.7 + 0.026 * a * a
-        z = (
-            0.301
-            + min(v, 0.66) * 1.09
-            + 0.049 * sin(t)
-            - max(0, v - 0.835) * 2.71
-            - 0.084 * a**6
-            + 0.022 * fold
-            + 0.018 * sin(p) * (1 - v)
+        x = 2 * u - 1
+        turn = pi * min(1, max(0, (v - 0.641) / 0.19))
+        p = 22 * u + 1.54 * sin(12 * u + 2.73 * v) + cos(4.54 * v + 21 * u)
+        gathers = (
+            0.016 * sin(p) + 0.009 * cos(38 * u + 1.44 * sin(v * 5)) + 0.006 * cos(67 * u - 5 * v)
         )
-        return 0.292 * a * (1 - 0.101 * v), y, z
+        y = -0.241 - 0.115 * cos(turn) + gathers * (1 - v) ** 0.51
+        y -= 0.027 * max(0, 1 - v * 1.52) * cos(11 * u + 3 * v)
+        z = 0.295 + 1.096 * min(0.641, v) + 0.047 * sin(turn) - max(0, v - 0.831) * 2.24
+        z += 0.012 * x - 0.083 * x**6 + 0.023 * gathers + 0.029 * sin(p) * (1 - v) ** 3
+        x = x * (0.315 - 0.072 * v) + 0.018 * sin(v * 8 + 1.32) + 0.022 * (1 - v)
+        return (x, y, z)
 
-    surface("Overcoat", cloth, 158, 124, fall, thickness=0.007)
-    for u in [0.004, 0.495, 0.504, 0.996]:
-        cord("Topstitch", [fall(u, j / 150) for j in range(151)], 0.0011, leather)
-    for j in [0.012, 0.024, 0.972]:
-        cord("Hem", [fall(i / 145, j) for i in range(146)], 0.0023, cloth)
+    surface("Overcoat", wool, 148, 127, fall, thickness=0.005)
+    for u in [0.008, 0.364, 0.994]:
+        cord("Felled seam", [fall(u, j / 147) for j in range(148)], 0.00188, felt)
+    for v in (0.008, 0.031, 0.983):
+        cord("Turned hem", [fall(i / 171, v) for i in range(172)], 0.00189, felt)
+
+    # The neck is pulled over the chair back and the lapels fall open.
+    def roll(u, v):
+        a = pi * u
+        return (
+            -0.022 - (0.101 + v * 0.037) * cos(a),
+            -0.36 + (0.176 + 0.035 * v) * sin(a) - v * 0.018,
+            1.011 + 0.031 * sin(a) + 0.069 * v - 0.019 * v * cos(6 * u) + 0.005 * cos(19 * u + 2 * v),
+        )
+
+    surface("Stand collar", felt, 96, 29, roll, thickness=0.006)
+    for v in [0.079, 0.944]:
+        cord("Collar seam", [roll(i / 103, v) for i in range(104)], 0.00122, stitch)
+
+    def lining(u, v):
+        x = 2 * u - 1
+        turn = pi * min(1, v * 2)
+        t = max(0, v * 2 - 1)
+        width = 0.102 * (1 - t) ** 0.768
+        wrinkle = 0.006 * sin(16 * u + cos(10 * v)) + 0.004 * sin(31 * u + 5 * v)
+        top = V(roll(u, 0.193))
+        chest = V(
+            (-0.022 + width * x, -0.39 - 0.027 * t + wrinkle, 0.996 - 0.289 * t + wrinkle * (1 - t))
+        )
+        p = top.lerp(chest, min(1, 2 * v))
+        p.z += sin(turn) * (0.047 + wrinkle)
+        return p
+
+    surface("Satin lining", satin, 75, 83, lining, thickness=0.002)
+    cord("Collar join", [lining(i / 67, 0.019) for i in range(68)], 0.0011, felt)
+    cord(
+        "Hanging loop",
+        [
+            (-0.033 + 0.033 * t, -0.184 - 0.017 * sin(pi * t), 1.058 + 0.035 * sin(pi * t))
+            for t in (j / 35 for j in range(36))
+        ],
+        0.0038,
+        leather,
+    )
     for s in [-1, 1]:
 
+        def edge_points(points):
+            return [(-0.022 + s * x, y, z + 0.019 * s * x * 5) for x, y, z in points]
+
+        facing(
+            "Velvet collar",
+            (
+                edge_points([(0.103, -0.352, 1.018), (0.086, -0.379, 0.979), (0.078, -0.396, 0.947)]),
+                edge_points([(0.139, -0.378, 1.08), (0.166, -0.396, 1.008), (0.18, -0.409, 0.961)]),
+            ),
+            felt,
+            0.0046,
+            stitch,
+        )
+        facing(
+            "Notched lapel",
+            (
+                edge_points(
+                    [
+                        (0.085, -0.393, 0.97),
+                        (0.072, -0.405, 0.93),
+                        (0.035, -0.416, 0.841),
+                        (0.002, -0.416, 0.702),
+                    ]
+                ),
+                edge_points(
+                    [
+                        (0.129, -0.413, 0.941),
+                        (0.163, -0.421, 0.939),
+                        (0.101, -0.426, 0.829),
+                        (0.004, -0.418, 0.698),
+                    ]
+                ),
+            ),
+            felt,
+            0.0051,
+            stitch,
+        )
+
         def sleeve(u, v):
-            a = tau * u
+            a = tau * u + 0.279 * s * v
+            b = exp(-(((v - 0.521) / 0.174) ** 2))
+            crease = (
+                0.006 * sin(49 * v + 2.47 * sin(a + 1.42 * v) + s) + 0.003 * cos(74 * v + 2 * a)
+            ) * b
             r = (
-                0.049
-                + 0.037 * v
-                + 0.009
-                * sin(29 * v + 1.33 * sin(16 * v) + 2 * a + s)
-                * exp(-(((v - 0.47) / 0.22) ** 2))
-                + 0.003 * cos(46 * v + 3 * a)
-            )
-            r *= min(1, (1 - v) * 8) ** 0.42
+                0.048 + 0.029 * v + 0.009 * sin(3 * a + 5 * v) + 0.006 * cos(7 * a + v) + crease
+            ) * min(1, (1 - v) * 9) ** 0.38
             return (
-                s * (0.278 - 0.062 * v + 0.022 * sin(5 * v + s)) + r * cos(a),
-                -0.306 - 0.114 * (1 - v) + r * sin(a) * 0.665,
-                0.227 + 0.803 * v + 0.044 * sin(3 * v),
+                s * (0.204 + 0.087 * sin(2.81 * v + 0.197 * s) + 0.041 * s * (1 - v))
+                + r * cos(a)
+                - 0.019,
+                -0.351
+                - 0.086 * (1 - v) ** 1.341
+                + 0.019 * sin(v * 4.6 + s * 1.31)
+                + 0.55 * r * sin(a),
+                0.324 + 0.704 * v + 0.037 * s * (1 - v) - 0.016 * cos(a) * (1 - v) ** 2,
             )
 
-        surface("Sleeve", cloth, 58, 76, sleeve, True, 0.005)
-        for v in [0.008, 0.094]:
-            cord("Cuff", [sleeve(i / 64, v) for i in range(64)], 0.002, leather, True)
+        surface("Hanging sleeve", wool, 89, 107, sleeve, True, 0.0037)
+        surface(
+            "Silk cuff lining", satin, 89, 20, lambda u, v: sleeve(u, 0.104 * v), True, 0.004
+        ).location.z = -0.004
+        for v in [0.013, 0.089]:
+            cord("Cuff", [sleeve(i / 92, v) for i in range(92)], 0.0019, felt, True)
+        cord("Sleeve seam", [sleeve(0.737, j / 121) for j in range(122)], 0.00164, felt)
         for j in range(3):
-            disk(sleeve(0.75, 0.024 + j * 0.034), 0.008, 0.004, shell)
+            x, y, z = sleeve(0.73, 0.028 + j * 0.028)
+            disk((x, y - 0.003, z), 0.007, 0.0031, horn)
+
+        def pocket(u, v):
+            x, y, z = fall(0.488 + s * (0.12 + 0.202 * u), 0.218 + 0.036 * u - 0.045 * v)
+            return x, y - 0.006 - 0.006 * v, z
+
+        surface("Welt pocket", felt, 36, 12, pocket, thickness=0.002)
+        cord("Pocket stitch", [pocket(i / 43, 0.928) for i in range(44)], 0.00082, stitch)
+    cord("Placket", [fall(0.449, i / 125) for i in range(46)], 0.0034, felt)
+    for j in range(4):
+        x, y, z = fall(0.484, 0.344 - j * 0.082)
+        disk((x, y - 0.004, z), 0.0144, 0.006, horn, 0.002)
+        disk((x, y - 0.007, z), 0.01, 0.001, shell)
+        for a in [-0.0032, 0.0032]:
+            disk((x + a, y - 0.008, z), 0.0014, 0.002, coal)
+    lamp(
+        (-0.305, -1.279, 1.109), 32, "#d4deff", 0.783, (0, -0.3, 0.811), True
+    ).light_linking.receiver_collection = g.current
 
 
 def vanity():
@@ -1632,15 +1807,23 @@ def vanity():
     cosmetics()
     water()
     hairbrush()
+    vanities()
     towel()
-    wig()
+
+    def turn_wig():
+        start = len(g.current.objects)
+        wig()
+        for part in list(g.current.objects)[start:]:
+            part.location -= V((-1.127, -0.363, TOP))
+
+    pivot("Wig on block", (-1.127, -0.363, TOP), turn_wig, 0.33)
     pivot("Chair and coat", (-0.387, -1.032, 0), coat, -0.29)
 
 
 ROLLER = 2.464
 DOWN = 0.792
 RISE = 1.558
-PULL = 0.638
+PULL = 0.385
 
 
 def glazing():
@@ -1649,7 +1832,14 @@ def glazing():
     m = paint("#b2acbe", 0.093, 1)
     sh = Shader(m)
     mix = sh.node("MixShader")
-    sh.set(mix.inputs[0], 0.024)
+    wear = Patina(m)
+    fleck = wear.noise(307)
+    sh.set(
+        mix.inputs[0],
+        wear.l("MULTIPLY_ADD", wear.l("MAXIMUM", 0, wear.l("SUBTRACT", fleck, 0.603)), 0.37, 0.033),
+    )
+    wear.relief(wear.noise(8.5), 0.00074)
+    wear.tint("#ba9c87", wear.mask(fleck, 0.717, 13))
     sh.set(mix.inputs[1], sh.node("BsdfTransparent").outputs[0])
     sh.set(mix.inputs[2], sh.tree.nodes["Principled BSDF"].outputs[0])
     sh.set(sh.tree.nodes["Material Output"].inputs[0], mix.outputs[0])
@@ -1659,6 +1849,11 @@ def glazing():
 def sash():
     plaster = texture("#b87868", 34, 0.87, depth=0.00057)
     trim = texture("#85402d", 9, 0.421, (14, 14, 1))
+    stain = Patina(trim)
+    loss = stain.noise(46, (1.56, 1, 0.64))
+    stain.tint("#cc9a69", stain.mask(loss, 0.739, 35))
+    stain.tint("#583324", stain.mask(loss, 0.774, 54))
+    stain.relief(loss, 0.0018)
     for s in [-1, 1]:
         box("Plaster pier", (1.875 * s, 0.143, 1.68), (2.03, 0.248, 3.36), plaster)
         for z, h in [(0.116, 0.232), (0.226, 0.033), (0.961, 0.064), (3.114, 0.127)]:
@@ -1684,6 +1879,40 @@ def sash():
     for x in [-0.779, 0.779]:
         box("Corbel", (x, -0.081, 0.57), (0.107, 0.111, 0.233), walnut, 0.018)
     clear = glazing()
+    for side in [-1, 1]:
+        for z in [0.783, 1.765, 2.126]:
+            for _ in range(28):
+                x = side * U(0.79, 0.838)
+                chip(
+                    x,
+                    0.014 if z < 1.82 else 0.088,
+                    z + U(-0.033, 0.054),
+                    U(0.0006, 0.0045),
+                    U(0.002, 0.007),
+                    R.choice([oat, shell, dust]),
+                )
+        for _ in range(79):
+            x = side * U(0.199, 0.778)
+            z = R.choice([0.784, 1.705]) + U(0.004, 0.023)
+            chip(x, 0.0139, z, U(0.00071, 0.009), U(0.0007, 0.0031), R.choice([dust, shell, oat]))
+    for _ in range(63):
+        x = U(-0.731, 0.747)
+        z = U(0.78, 0.843)
+        ball("Sill grit", (x, 0.041, z), (U(0.00039, 0.0016), 0.00016, 0.00038), dust)
+    for x, z, w in [(-0.622, 1.224, 0.062), (0.58, 1.59, 0.043), (-0.29, 1.66, 0.066)]:
+        hazy = paint("#dfd2bd")
+        sh = Shader(hazy)
+        sh.set(sh.tree.nodes["Principled BSDF"].inputs["Alpha"], 0.113)
+        for j in range(4):
+            cord(
+                "Dry wipe",
+                [
+                    (x + (w + j * 0.002) * sin(i * 0.033), 0.0416, z + w * cos(i * 0.033))
+                    for i in range(34)
+                ],
+                U(0.00035, 0.0012),
+                hazy,
+            )
     for z, h, y in [(1.267, 0.991, 0.043), (2.09, 0.688, 0.117)]:
         face_frame(0, y, z, 1.633, h, 0.061, trim, 0.057)
         face_frame(0, y - 0.025, z, 1.57, h - 0.061, 0.014, brass)
@@ -1759,7 +1988,7 @@ def sash():
 def pull():
     # Every point is recomputed in backstage.action. The path runs from the
     # hem to the top of the turned pull, with constant segment length.
-    cord("Blind cord", [(0, 0, -i * 0.006) for i in range(29)], 0.0028, oat)
+    cord("Blind cord", [(0, 0, -i * 0.0021) for i in range(81)], 0.0039, oat)
 
     def turn():
         lathe(
@@ -1791,19 +2020,20 @@ def pull():
         ]:
             ring((0, 0, z), r, 0.0016, gold)
         ring((0, 0, -0.098), 0.009, 0.0027, gold).rotation_euler.y = pi / 2
-        ring((0, 0, -0.133), 0.033, 0.0044, gold).rotation_euler.x = pi / 2
+        ring((0, 0, -0.133), 0.034, 0.0057, gold).rotation_euler.x = pi / 2
 
     pivot("Ring and pull", (0, 0, -0.168), turn)
 
 
 def blind():
     linen = texture("#edd0a0", 91, 0.763, depth=0.00016, pile=0.085)
-    g.weave(linen, 0.00079, 0.000082)
+    g.weave(linen, 0.00163, 0.000166)
     sh = Shader(linen)
     for e, f in zip(sh.tree.nodes["Color Ramp"].color_ramp.elements, [0.885, 1.069]):
         e.color = (*(x * f for x in k.lin("#edcc9f")[:3]), 1)
 
     def drum():
+        roller_marks()
         for x, r, d, m in [(0, 0.041, 1.824, linen), (0, 0.013, 2.046, steel)]:
             ob = roundel("Spring barrel", (x, 0, 0), r, d, m, 0.0015)
             ob.rotation_euler.y = pi / 2
@@ -1827,9 +2057,19 @@ def blind():
                 )
             rod((s * 0.929, 0.024, -0.007), (s * 0.929, 0.039, -0.007), 0.002, coal)
 
-    lamp((0.39, -0.836, 2.021), 15, "#ffe6c7", 0.31, (0.657, -0.217, 2.281))
-    lamp((0.594, -1.205, 1.105), 14, "#ffd69b", 0.67, (0.669, -0.267, 0.56))
+    lamp((0.39, -0.836, 2.021), 9, "#ffe6c7", 0.31, (0.657, -0.217, 2.281))
+    lamp(
+        (0.594, -1.205, 1.105), 14, "#ffd69b", 0.61, (PULL, -0.267, 0.56), True
+    ).light_linking.receiver_collection = g.current
+    for s in [-1, 1]:
+        lamp(
+            (0.84 * s, -0.923, 2.238), 4.9, "#ffe8ce", 0.353, (0.965 * s, -0.278, 2.465), True
+        ).light_linking.receiver_collection = g.current
+    lamp(
+        (0.473, -0.947, 1.871), 2.47, "#ffdec6", 0.324, (PULL, -0.29, 1.688), True
+    ).light_linking.receiver_collection = g.current
     pivot("Roller", (0, -0.304, ROLLER), drum)
+    pivot("Recoil", (0, -0.304, ROLLER), ratchet)
     for s in [-1, 1]:
         x = 0.981 * s
         box("Brass foot", (x, -0.068, ROLLER), (0.087, 0.026, 0.17), brass, 0.007)
@@ -1850,6 +2090,17 @@ def blind():
     sh.set(bs.inputs["Emission Color"], k.lin("#ffdcad"))
     sh.set(bs.inputs["Emission Strength"], sh.math("MULTIPLY_ADD", shade, -0.29, 0.81))
     linen.cycles.emission_sampling = "NONE"
+    weave = Patina(linen)
+    weave.tint("#b1875d", weave.mask(weave.noise(19, (1.2, 1, 0.67)), 0.593, 2.3))
+    weave.relief(weave.noise(140, (3.3, 1, 0.65)), 0.00062)
+    weave.set(
+        bs.inputs["Emission Strength"],
+        weave.l(
+            "MULTIPLY",
+            bs.inputs["Emission Strength"].links[0].from_socket,
+            weave.l("MULTIPLY_ADD", weave.noise(84), 0.329, 0.833),
+        ),
+    )
 
     def fabric(u, v):
         return (
@@ -1865,6 +2116,13 @@ def blind():
         cord("Selvedge", [(x, -0.002, -1), (x, -0.002, 0)], 0.0013, ivory).parent = sheet
 
     def hem():
+        box("Batten", (0, -0.012, 0), (1.839, 0.022, 0.044), oat, 0.005)
+        for i in range(67):
+            x = (i - 33) * 0.027
+            rod((x, -0.024, 0.012), (x + 0.012, -0.024, 0.012), 0.0007, ivory)
+        disk((PULL, -0.023, 0), 0.0236, 0.008, brass, 0.002)
+        disk((PULL, -0.027, 0), 0.017, 0.007, walnut)
+        screw(PULL, -0.032, 0, 0.007)
         box("Lath", (0, 0, 0), (1.837, 0.023, 0.041), linen, 0.009)
         for h in [-0.013, 0.013]:
             rod((-0.914, -0.011, h), (0.914, -0.011, h), 0.0011, oat)
@@ -1872,8 +2130,8 @@ def blind():
             box("End cap", (s * 0.918, 0, 0), (0.018, 0.024, 0.042), brass, 0.004)
         disk((PULL, -0.012, 0), 0.014, 0.009, gold)
         screw(PULL, -0.017, 0)
-        ring((PULL, -0.016, -0.019), 0.01, 0.002, brass).rotation_euler.x = pi / 2
-        pivot("Lift cord", (PULL, -0.017, -0.026), pull)
+        ring((PULL, -0.029, -0.019), 0.01, 0.002, brass).rotation_euler.x = pi / 2
+        pivot("Lift cord", (PULL, -0.029, -0.026), pull)
 
     pivot("Blind hem", (0, -0.263, DOWN), hem)
     lamp((0.11, 0.55, 1.36), 55, "#ffcc90", 1.21, (0.11, -0.41, 1.36)).data.use_shadow = False
@@ -1924,6 +2182,7 @@ def armchair():
             x, y, z = back(i / 8, (j * 0.5 - 0.25) / 3)
             ball("Button", (x, y - 0.021, z), (0.02, 0.012, 0.02), velvet)
     cord("Crest", [back(i / 150, 1) for i in range(151)], 0.007, piping)
+    antimacassar(back)
     box("Cushion", (0, -0.071, 0.433), (0.667, 0.663, 0.191), velvet, 0.089).modifiers[
         0
     ].segments = 12
@@ -2084,65 +2343,1565 @@ def apartment():
 
     soot = brickwork("#452836", 2.74, 3.6)
     stone = texture("#766273", 41, 0.79, depth=0.00145)
-    for x, y, z, w, h in [
-        (0, 2.49, -1.182, 8, 3.66),
-        (0, 2.49, 4.678, 8, 4.66),
-        (-2.491, 2.49, 1.496, 2.984, 1.708),
-        (2.491, 2.49, 1.496, 2.984, 1.708),
+    masonry = Courses(True)
+    for a, b, z, h in [
+        (-2.83, 2.83, -0.79, 0.654),
+        (-2.83, 2.83, 2.344, 4.69),
+        (-2.83, -0.994, 0.654, 2.344),
+        (0.994, 2.83, 0.654, 2.344),
     ]:
-        box("Sooty brick", (x, y, z), (w, 0.28, h), soot, 0.005)
-    for s in [-1, 1]:
-        box("Airshaft return", (2.791 * s, 1.33, 2.168), (2.59, 0.16, 8), soot, 0.002, pi / 2)
-        rod((1.423 * s, 2.193, -2.31), (1.423 * s, 2.193, 6.91), 0.06, steel)
-        for j in range(8):
-            roundel("Joint", (1.423 * s, 2.193, -0.868 + j * 0.936), 0.072, 0.109, coal, 0.008)
+        masonry.wall(a, b, z, h, 2.331)
+    masonry.finish()
+    wet_pipe = texture("#39313e", 71, 0.269, (3, 3, 1), 0.00074, 0.503)
+    for side in [-1, 1]:
+        box("Airshaft return", (2.791 * side, 1.33, 2.168), (2.59, 0.16, 8), soot, 0.002, pi / 2)
+        x = 1.265 * side if side > 0 else -1.568
+        y = 2.184
+        r = 0.062 if side > 0 else 0.041
+        rod((x, y, -1.12), (x, y, 4.723), r, wet_pipe)
+        for j in range(6):
+            z = -0.689 + 0.927 * j + (0.344 if side < 0 else 0)
+            roundel("Socket", (x, y, z), r + 0.014, 0.111, wet_pipe, 0.006)
+            for d in [-0.05, 0.043]:
+                ring((x, y, z + d), r + 0.014, 0.005, steel)
+            box("Cast lug", (x, y + 0.084, z), (0.192, 0.055, 0.057), coal, 0.008)
+            for sign in [-1, 1]:
+                xx = x + sign * (r + 0.025)
+                box("Stand-off", (xx, y + 0.113, z), (0.037, 0.114, 0.042), wet_pipe, 0.0038)
+                disk((xx, y + 0.049, z), 0.014, 0.017, steel, 0.001)
+                screw(xx, y + 0.039, z, 0.008)
+    lamp((1.67, 1.782, 2.738), 26, "#93acff", 0.674, (1.32, 2.29, 1.296), True)
+    lamp((-1.251, 1.951, 0.489), 12, "#d59964", 0.664, (-1.017, 2.364, 1.144), True)
     for z, w, h in [(0.626, 2.31, 0.143), (0.549, 2.16, 0.065), (2.393, 2.235, 0.129)]:
         box("Weathered stone", (0, 2.341, z), (w, 0.498, h), stone, 0.009)
     frame = texture("#906457", 48, 0.617, (5, 5, 1))
     face_frame(0, 2.431, 1.52, 1.962, 1.655, 0.104, frame, 0.162)
     face_frame(0, 2.419, 1.52, 1.84, 1.551, 0.042, walnut, 0.092)
-    box("Transom", (0, 2.459, 1.961), (1.826, 0.121, 0.057), frame, 0.008)
-    for x in [-0.51, 0, 0.51]:
-        box("Light", (x, 2.459, 2.117), (0.037, 0.097, 0.284), frame, 0.005)
-    box("Old glass", (0, 2.475, 1.519), (1.824, 0.002, 1.55), glazing())
+    face_frame(0, 2.35, 1.515, 1.915, 1.643, 0.056, walnut)
+    for z, h, y in [(1.332, 1.191, 2.401), (2.102, 0.388, 2.48)]:
+        face_frame(0, y, z, 1.804, h, 0.052, frame, 0.061)
+        face_frame(0, y - 0.031, z, 1.752, h - 0.051, 0.016, walnut)
+        box("Old glass", (0, y, z), (1.756, 0.002, h - 0.053), glazing())
+    for x in [-0.492, 0.492]:
+        box("Light", (x, 2.461, 2.103), (0.036, 0.063, 0.342), frame, 0.006)
     for s in [-1, 1]:
 
         def curtain(u, v):
-            a = 48 * u + sin(17 * u) + 0.56 * sin(6 * v + u)
+            a = 53 * u + 1.33 * sin(18 * u + 0.79 * s) + sin(4.6 * v + 2 * u)
             return (
-                s * (0.754 + 0.53 * u + 0.14 * sin(3.93 * v)),
-                2.799 + 0.047 * sin(a) + 0.009 * sin(a * 2 + v),
-                0.558 + 1.959 * v + 0.016 * cos(23 * u) * (1 - v),
+                s
+                * (0.639 + 0.588 * u + 0.216 * sin(3.47 * v + 0.075 * s) - 0.023 * cos(2.8 * a + v)),
+                2.759 + 0.061 * sin(a) + 0.013 * sin(2 * a + v) + 0.02 * sin(6 * v + u),
+                0.542 + 1.918 * v + 0.024 * cos(19 * u + s) * (1 - v) ** 4,
             )
 
-        surface("Curtain", g.pile("plum", True), 108, 46, curtain, thickness=0.003)
-    paper = texture("#bc7b59", 46, 0.69)
-    box("Papered wall", (0, 4.529, 1.872), (5.28, 0.083, 3.281), paper)
-    # Flocked scallops in alternating courses.
-    flock = texture("#8b4849", 118, 0.83, pile=0.14)
-    for i in range(19):
-        for j in range(12):
-            x = (j - 5.5) * 0.344 + 0.172 * (i % 2)
-            z = 0.408 + i * 0.148
-            for w in [0.075, 0.111, 0.146]:
-                cord(
-                    "Damask arch",
-                    [
-                        (x + w * cos(t * pi / 26), 4.481, z + 0.963 * w * sin(t * pi / 26))
-                        for t in range(27)
-                    ],
-                    0.0035,
-                    flock,
-                )
-    box("Skirt", (0, 4.445, 0.412), (5.28, 0.082, 0.286), walnut, 0.008)
-    box("Floor", (0, 3.728, 0.217), (5.21, 2.44, 0.1), walnut, 0.003)
-    box("Rug", (0, 3.557, 0.274), (2.668, 1.713, 0.014), leather, 0.004)
-    for s in [-1, 1]:
-        box("Return", (s * 2.53, 3.57, 1.836), (0.131, 2.177, 3.2), paper)
-    pivot("Easy chair", (-0.817, 3.732, 0.277), armchair, 0.113)
+        silk = texture("#7a3940" if s < 0 else "#763840", 91, 0.59, pile=0.21)
+        surface("Curtain", silk, 199, 72, curtain, thickness=0.003)
+        for u in (0.008, 0.035):
+            cord("Taped edge", [curtain(u, j / 112) for j in range(113)], 0.004, oat)
+        for v in [0.083, 0.094]:
+            cord("Lower hem", [curtain(i / 152, v) for i in range(153)], 0.0031, brass)
+    sitting_room()
+    pivot("Easy chair", (-0.756, 3.743, 0.277), armchair, 0.113)
     pivot("Standard lamp", (0.867, 3.89, 0.267), standard)
     television()
-    lamp((-0.52, 2.86, 2.561), 111, "#ffce96", 1.359, (0, 3.718, 1.21))
-    lamp((0.39, 2.86, 1.57), 24, "#ffc288", 1.43, (0.21, 3.716, 1.36))
+    lamp((-0.52, 2.86, 2.561), 65, "#ffce96", 1.359, (0, 3.718, 1.21))
+    lamp((0.671, 3.537, 1.716), 7.5, "#ffc58a", 0.314, (-0.301, 3.027, 1.107), True)
+    lamp((-0.76, 2.94, 1.891), 8, "#ffebd6", 0.342, (0.04, 3.617, 1.132), True)
+    lamp((0.39, 2.86, 1.57), 11, "#ffc288", 1.43, (0.21, 3.716, 1.36))
     lamp((-1.034, 1.16, 3.741), 173, "#8a96ff", 2.245, (0, 2.411, 1.73))
     lamp((1.071, 1.361, 0.298), 67, "#b2b7ff", 1.528, (0, 2.413, 1.52))
+
+
+# The common wear shaders all use metres. Keep the low-frequency location of
+# wear independent of the fine-scale breakup at its edge.
+class Patina(Shader):
+    def __init__(self, m):
+        super().__init__(m)
+        self.bs = self.tree.nodes["Principled BSDF"]
+        self.xyz = self.node("TexCoord").outputs["Object"]
+        self.split = self.node("SeparateXYZ")
+        self.set(self.split.inputs[0], self.xyz)
+        self.x, self.y, self.z = self.split.outputs
+        self.l = self.math
+        self.base = self.bs.inputs[0]
+
+    def noise(self, hz, grain=(1, 1, 1), vec=None):
+        v = self.node("VectorMath", operation="MULTIPLY")
+        self.set(v.inputs[0], self.xyz if vec is None else vec)
+        self.set(v.inputs[1], grain)
+        n = self.node("TexNoise")
+        self.set(n.inputs[0], v.outputs[0])
+        self.set(n.inputs["Scale"], hz)
+        self.set(n.inputs["Detail"], 3.5)
+        return n.outputs[0]
+
+    def band(self, x, c, w):
+        return self.l(
+            "MAXIMUM",
+            0,
+            self.l("MULTIPLY_ADD", self.l("ABSOLUTE", self.l("SUBTRACT", x, c)), -1 / w, 1),
+        )
+
+    def mask(self, n, t, slope):
+        return self.l("MULTIPLY_ADD", n, slope, -t * slope)
+
+    def attr(self, name):
+        return self.node("Attribute", attribute_name=name).outputs["Fac"]
+
+    def tint(self, c, f):
+        mix = self.node("MixRGB")
+        self.set(mix.inputs[0], self.l("MINIMUM", 1, self.l("MAXIMUM", 0, f)))
+        self.set(
+            mix.inputs[1],
+            self.base.links[0].from_socket if self.base.links else self.base.default_value,
+        )
+        self.set(mix.inputs[2], k.lin(c) if isinstance(c, str) else c)
+        self.set(self.base, mix.outputs[0])
+
+    def relief(self, value, d, strength=0.46):
+        b = self.node("Bump")
+        socket = self.bs.inputs["Normal"]
+        if socket.links:
+            self.set(b.inputs["Normal"], socket.links[0].from_socket)
+        self.set(b.inputs["Height"], value)
+        self.set(b.inputs["Distance"], d)
+        self.set(b.inputs["Strength"], strength)
+        self.set(socket, b.outputs[0])
+
+
+def fired(wet):
+    m = texture("#503039" if wet else "#c59a80", 119, 0.71, (1, 2, 1.7), 0.0019)
+    p = Patina(m)
+    l = p.l
+    p.tint(p.node("Attribute", attribute_name="Clay").outputs["Color"], 1)
+    field = p.noise(14, (1, 1, 1.52))
+    pit = p.noise(181)
+    edge = p.attr("Loss")
+    streak = p.noise(6.9, (4.2, 1, 0.43))
+    if wet:
+        run = l("ADD", l("MULTIPLY", 0.28, field), streak)
+        p.tint("#201826", p.mask(run, 0.602, 5.3))
+        p.tint("#917167", p.mask(run, 0.356, -9))
+        p.set(p.bs.inputs["Roughness"], l("MAXIMUM", 0.18, l("MULTIPLY_ADD", run, -1.46, 1.42)))
+        p.set(p.bs.inputs["Coat Weight"], p.mask(run, 0.57, 3.6))
+        p.set(p.bs.inputs["Coat Roughness"], 0.143)
+        p.relief(streak, 0.003)
+    else:
+        high = p.band(p.z, 1.47, 0.276)
+        low = p.band(p.z, 0.448, 0.205)
+        wear = l("MAXIMUM", high, low)
+        chips = l(
+            "MULTIPLY_ADD",
+            edge,
+            0.174,
+            l("ADD", l("MULTIPLY", field, 0.48), l("MULTIPLY", pit, 0.52)),
+        )
+        chips = l("MULTIPLY_ADD", wear, 0.102, chips)
+        chips = l("MULTIPLY_ADD", l("MAXIMUM", 0, l("SUBTRACT", p.noise(28), 0.596)), 0.93, chips)
+        p.tint("#66332b", l("MULTIPLY", wear, l("MULTIPLY", 0.62, field)))
+        p.tint("#c3aa85", p.mask(chips, 0.68, 45))
+        p.tint("#925038", p.mask(chips, 0.719, 53))
+        p.tint("#542d28", p.mask(chips, 0.755, 27))
+        p.relief(p.mask(l("MINIMUM", chips, 0.722), 0.67, 12), -0.0014)
+        salts = l("MULTIPLY_ADD", p.band(p.z, 0.11, 0.38), 0.33, field)
+        p.tint("#c1a694", p.mask(salts, 0.723, 6))
+        p.tint("#291c1b", l("MULTIPLY", p.attr("Smoke"), l("MULTIPLY_ADD", streak, 0.77, 0.57)))
+        p.tint(
+            "#472326",
+            l("MULTIPLY", l("MAXIMUM", low, high), p.mask(p.noise(105, (0.055, 1, 1.94)), 0.67, 6)),
+        )
+    p.relief(field, 0.0047, 0.62)
+    return m
+
+
+class Courses:
+    """Independent closed solids with a tooled mortar bed and broken arrises."""
+
+    def __init__(self, wet=False):
+        self.wet = wet
+        self.verts, self.faces, self.edges, self.colours, self.smoke = [], [], [], [], []
+        self.mortar = g.Masonry()
+        self.grout = texture("#574652" if wet else "#977665", 142, 0.91, depth=0.0023)
+        self.dark = texture("#714c48", 126, 0.898, depth=0.002)
+        self.clay = fired(wet)
+
+    def block(self, x, y, z, w, h, colour):
+        slope = U(-0.002, 0.002)
+        skew = U(-0.0019, 0.0019)
+        face = U(-0.0061, 0.0021)
+        # Sample the perimeter of a knocked corner, then roll it over into
+        # the bed. A different bite is removed from every course.
+        start = len(self.verts)
+        N = 10 if w > 0.15 else 6
+        loop = []
+        for i, j in [(1, -1), (1, 1), (-1, 1), (-1, -1)]:
+            bite = min(0.19 * w, U(0.003, 0.0085) + (U(0, 0.023) if R.random() < 0.107 else 0))
+            if i * j < 0:
+                loop.extend(
+                    [
+                        (i * (w / 2 - bite), j * h / 2),
+                        (i * (w / 2 - 0.22 * bite), j * (h / 2 - 0.31 * bite)),
+                    ]
+                )
+                loop.extend([(i * w / 2, j * (h / 2 - bite)), (i * w / 2, 0)])
+            else:
+                loop.extend(
+                    [
+                        (i * w / 2, j * (h / 2 - bite)),
+                        (i * (w / 2 - 0.29 * bite), j * (h / 2 - 0.21 * bite)),
+                    ]
+                )
+                loop.extend(
+                    [(i * (w / 2 - bite), j * h / 2)]
+                    + [
+                        (i * w * (0.5 - k / N), j * h / 2)
+                        for k in range(1, N)
+                        if w * (0.5 - k / N) < w / 2 - bite and w * k / N < w - 0.022
+                    ]
+                )
+        n = len(loop)
+
+        def point(a, b, d, loss):
+            self.verts.append((x + a, y + d + skew * a / w, z + b + slope * a / w))
+            self.edges.append(loss)
+            self.colours.append(colour)
+            haze = 0
+            if not self.wet:
+                for xx in [-4.67, -1.168, 1.17, 4.897]:
+                    dz = z + b - (2.15 if abs(xx) < 2 else 2.392)
+                    if -0.23 < dz < 1.12:
+                        haze += (
+                            0.84
+                            * exp(
+                                -(((x + a - xx - 0.046 * dz) / (0.107 + 0.146 * max(0, dz))) ** 2)
+                                - (dz / 0.56) ** 2
+                            )
+                            * min(1, (dz + 0.23) / 0.23)
+                        )
+            self.smoke.append(haze)
+
+        for a, b in loop:
+            point(a, b, 0.033, 0)
+        self.faces.append(tuple(reversed(range(start, start + n))))
+        rough = [U(0, 0.0018) + (U(0.001, 0.008) if R.random() < 0.072 else 0) for _ in loop]
+        for level in range(4):
+            first = len(self.verts)
+            for i, (a, b) in enumerate(loop):
+                r = rough[i]
+                inset = [0, 0.001, 0.0034, 0.011][level] + r * [0.14, 0.64, 0.97, 0.63][level]
+                d = face + [0.007, 0.002, 0, -0.0006][level] + r * (1 - level * 0.32)
+                point(
+                    a * (1 - 2 * inset / w),
+                    b * (1 - 2 * inset / h),
+                    d + U(-0.00065, 0.00065),
+                    [0.58, 0.89, 0.42, 0][level] + r * 43,
+                )
+                j = first + i
+                k = first + (i + 1) % n
+                self.faces.append((j - n, k - n, k, j))
+        self.faces.append(tuple(range(first, first + n)))
+
+    def wall(self, x1, x2, bottom, top, y):
+        box(
+            "Mortar bed",
+            ((x1 + x2) / 2, y + 0.058, (bottom + top) / 2),
+            (x2 - x1, 0.084, top - bottom),
+            self.grout,
+        )
+        z = bottom
+        row = 0
+        while z < top - 0.035:
+            h = U(0.074, 0.085)
+            if top - z < h + 0.04:
+                h = top - z
+            colour = self.grout if self.wet or z >= 1.02 else self.dark
+            x = x1
+            while x < x2 - 0.035:
+                w = U(0.214, 0.27)
+                if x == x1 and row % 2:
+                    w *= 0.49
+                if x2 - x < w + 0.078:
+                    w = x2 - x
+                crack = R.random() < 0.038
+                paint = R.choice(
+                    (
+                        ["#523b46", "#70443d", "#543440", "#673d38", "#412f38", "#3d3042"]
+                        if self.wet
+                        else ["#bd957e", "#ae826b", "#c19b84", "#b7896e", "#b28e78"]
+                        if z >= 1.02
+                        else ["#87534d", "#76454a", "#7c5051", "#6b4043"]
+                    )
+                )
+                if crack:
+                    paint = R.choice(
+                        ["#a2644f", "#784739", "#7e4c45"] if not self.wet else ["#392737", "#594240"]
+                    )
+                centre = z + h / 2 + U(-0.0013, 0.0013)
+                size = h - U(0.006, 0.011)
+                if crack and w > 0.192 and R.random() < 0.5:
+                    cut = U(0.073, w - 0.08)
+                    for a, b in [(0, cut), (cut, w)]:
+                        self.block(x + (a + b) / 2, y, centre, b - a - 0.007, size, k.lin(paint))
+                else:
+                    self.block(x + w / 2, y, centre, w - U(0.006, 0.011), size, k.lin(paint))
+                # The faces of the pointing are slightly below the fired clay.
+                self.mortar.add((x, y + U(0.014, 0.019), z + h / 2), (0.018, 0.017, h), colour)
+                if not crack:
+                    self.mortar.add(
+                        (x + w / 2, y + U(0.014, 0.018), z), (w + 0.001, 0.016, 0.016), colour
+                    )
+                x += w
+            z += h
+            row += 1
+
+    def finish(self):
+        self.mortar.build("Struck joints", 0.003, 1)
+        o = g.mesh(
+            "Clinker" if self.wet else "Old brick",
+            (0, 0, 0),
+            self.clay,
+            self.verts,
+            self.faces,
+            smooth=True,
+        )
+        import numpy as np
+
+        for name, a in [("Loss", self.edges), ("Smoke", self.smoke)]:
+            o.data.attributes.new(name, "FLOAT", "POINT").data.foreach_set("value", np.array(a, "f"))
+        o.data.color_attributes.new(name="Clay", type="FLOAT_COLOR", domain="POINT").data.foreach_set(
+            "color", np.array(self.colours, "f").ravel()
+        )
+
+
+def old_fixings():
+    rust = texture("#753d2c", 93, 0.75, metal=0.42)
+    for x, z in [
+        (1.01, 2.242),
+        (1.352, 2.244),
+        (0.92, 1.918),
+        (-1.37, 1.24),
+        (-1.22, 1.23),
+        (-2.48, 1.836),
+        (1.857, 1.165),
+        (2.132, 1.178),
+    ]:
+        disk((x, -0.01, z), 0.009, 0.016, coal)
+        disk((x, -0.019, z), 0.0055, 0.004, rust)
+        for _ in range(9):
+            chip(
+                x + U(-0.012, 0.012),
+                -0.015,
+                z + U(-0.009, 0.01),
+                U(0.003, 0.009),
+                U(0.001, 0.003),
+                dust,
+            )
+        if R.random() < 0.6:
+            rod((x, -0.018, z), (x, -0.044, z + 0.007), 0.002, steel)
+            disk((x, -0.044, z + 0.007), 0.0046, 0.002, steel)
+    for x in [-2.405, -1.878, 0.812, 1.434, 2.791, 3.115]:
+        z = 1.867 + U(-0.024, 0.026)
+        cord(
+            "Abandoned clip",
+            rounded_path(
+                [(x, -0.011, z), (x, -0.036, z), (x, -0.036, z + 0.022), (x, -0.012, z + 0.022)],
+                0.011,
+            ),
+            0.0033,
+            rust,
+        )
+        disk((x, -0.014, z), 0.008, 0.014, steel)
+
+
+def coachpaint(horizontal=False):
+    m = texture("#831524", 42, 0.332, (1, 18, 27) if horizontal else (29, 22, 1), 0.00012)
+    p = Patina(m)
+    n = p.noise(4.2, (1, 1, 1.7))
+    p.set(p.bs.inputs["Coat Weight"], 0.24)
+    p.set(p.bs.inputs["Coat Roughness"], 0.274)
+    p.set(p.bs.inputs["Roughness"], p.l("MULTIPLY_ADD", n, 0.38, 0.152))
+    p.relief(p.noise(16, (1, 4, 9) if horizontal else (7, 6, 1)), 0.0005)
+    return m
+
+
+def worn_stile():
+    m = coachpaint()
+    p = Patina(m)
+    l = p.l
+    smear = p.noise(26, (1.3, 1, 0.54))
+    grip = p.band(p.z, -0.126, 0.14)
+    push = l("MULTIPLY", p.band(p.z, 0.181, 0.281), p.band(p.x, 0.017, 0.102))
+    touch = l("MAXIMUM", grip, push)
+    p.tint("#3b1c19", l("MULTIPLY", touch, l("MULTIPLY_ADD", smear, 1.38, 0.054)))
+    old = l("MULTIPLY_ADD", touch, 0.14, p.noise(45, (1.3, 1, 0.8)))
+    old = l("MULTIPLY_ADD", p.band(p.x, -0.06, 0.016), 0.152, old)
+    p.tint("#cb885b", p.mask(old, 0.797, 62))
+    p.tint("#4b2625", p.mask(old, 0.831, 48))
+    p.relief(old, 0.001)
+    return m
+
+
+def field_panel(x, z, h, front, m, pooled):
+    # Mitred ogee, shadow line, raised bevel, flat centre. Signed depth
+    # keeps the jamb and the sweep of the leaf unchanged.
+    w = 0.386 if front else 0.404
+    y = -0.061 if front else 0.039
+    sign = -1 if front else 1
+    sections = [
+        (0, 0),
+        (0.001, 0.004),
+        (0.003, 0.0055),
+        (0.005, 0.0055),
+        (0.007, 0.004),
+        (0.009, 0.001),
+        (0.012, 0),
+        (0.014, -0.001),
+        (0.015, -0.007),
+        (0.017, -0.009),
+        (0.02, -0.01),
+        (0.022, -0.015),
+        (0.026, -0.017),
+        (0.03, -0.016),
+        (0.043, -0.002),
+        (0.045, -0.001),
+        (0.047, 0.002),
+        (0.049, 0.003),
+        (0.053, 0.0035),
+    ]
+    vs = []
+    fs = []
+    for i, (d, depth) in enumerate(sections):
+        for j, (a, b) in enumerate([(-1, -1), (1, -1), (1, 1), (-1, 1)]):
+            vs.append((a * (w / 2 - d), sign * depth, b * (h / 2 - d)))
+            if i:
+                k = i * 4 + j
+                f = i * 4 + (j + 1) % 4
+                fs.append((k - 4, f - 4, f, k))
+    fs.append(tuple(range(len(vs) - 4, len(vs))))
+    panel = g.mesh("Raised and fielded", (x, y, z), m, vs, fs if front else [f[::-1] for f in fs])
+    panel.data.materials.append(pooled)
+    for f in panel.data.polygons:
+        if f.index // 4 in [8, 9, 10, 11, 12]:
+            f.material_index = 1
+    for s in [-1, 1]:
+        ball(
+            "Pooled varnish",
+            (x + s * (w / 2 - 0.026), y - 0.015 * sign, z - h / 2 + 0.026),
+            (0.007, 0.0028, 0.005),
+            pooled,
+        )
+
+
+def varnish_runs(red):
+    for x, z, size in [
+        (-0.532, 1.838, 0.046),
+        (0.136, 1.069, 0.033),
+        (0.151, 1.069, 0.015),
+        (-0.314, 0.287, 0.024),
+    ]:
+        for a in [-1, 1]:
+            cord(
+                "Paint run",
+                [(x + a * 0.002 * (1 - i / 24), -0.0648, z - size * i / 24) for i in range(25)],
+                0.00094,
+                red,
+            )
+        ball("Dried drip", (x, -0.0646, z - size), (0.0023, 0.0019, 0.004), red)
+    primer = texture("#99603c", 96)
+    wood = texture("#71391d", 38, 0.65, (21, 17, 1))
+    for centre, w, h in [(-0.549, 0.005, 0.19), (0.551, 0.004, 0.052), (-0.539, 0.007, 0.038)]:
+        for _ in range(28):
+            x = centre + U(-0.003, 0.003)
+            z = R.choice([0.426, 0.903, 1.112, 1.513]) + U(-h, h)
+            chip(x, -0.06524, z, w, U(0.003, 0.014), primer)
+            chip(x, -0.06543, z, 0.65 * w, U(0.002, 0.009), wood)
+
+
+def shoe_brass():
+    m = edge(
+        texture("#e3a340", 58, 0.311, (1, 1, 12), 0.000103, 0.718),
+        1.06,
+        0.239,
+        "#693722",
+        0.034,
+        0.065,
+    )
+    p = Patina(m)
+    n = p.noise(14, (1, 1, 1.77))
+    p.set(p.bs.inputs["Roughness"], p.l("MULTIPLY_ADD", n, 0.62, 0.065))
+    p.tint("#72462b", p.mask(n, 0.62, 2.49))
+    p.relief(p.noise(151, (0.037, 1, 6.73)), 0.000189)
+    return m
+
+
+def kick_marks():
+    bright = texture("#ffc369", 68, 0.239, (1, 1, 12), 0.0001, 0.56)
+    patina = texture("#764324", 123, 0.61)
+    for i in range(38):
+        x, z = U(-0.49, 0.415), U(0.062, 0.245)
+        w, h = U(0.011, 0.087), U(-0.022, 0.016)
+        for j in range(R.randint(2, 6)):
+            o = U(-0.004, 0.006)
+            cord(
+                "Scraped brass",
+                [
+                    (x + t * w + U(-0.003, 0.003), -0.06974, z + o + t * h + 0.00093 * sin(pi * t))
+                    for t in [0, 0.28, 0.63, 1]
+                ],
+                U(0.0001, 0.00054),
+                R.choice([patina, bright, brass]),
+            )
+    for _ in range(13):
+        x, z = U(-0.468, 0.411), U(0.072, 0.212)
+        for i in range(7):
+            chip(
+                x + U(-0.029, 0.029), -0.06967, z + U(-0.005, 0.005), U(0.004, 0.021), 0.00089, patina
+            )
+
+
+def facing(name, points, m, depth=0.002, piping=None):
+    """Sewn patch with edge piping, using a narrow ruled surface between seams."""
+    left, right = points
+
+    def cloth(u, v):
+        def interp(pts):
+            q = v * (len(pts) - 1)
+            i = min(int(q), len(pts) - 2)
+            return V(pts[i]).lerp(V(pts[i + 1]), q - i)
+
+        p = interp(left).lerp(interp(right), u)
+        return (p.x, p.y - 0.009 * sin(pi * u), p.z + 0.001 * sin(tau * u) * cos(v * 15))
+
+    ob = surface(name, m, 16, 48, cloth, thickness=depth)
+    if piping:
+        cord("Edge stitch", [cloth(1, i / 72) for i in range(73)], 0.00138, piping)
+    return ob
+
+
+def costume(c, kind, drop, angle):
+    bag = kind == "bag"
+    robe = kind == "gown"
+    ph = U(0, 6.28)
+    m = texture(c, 123, 0.68 if bag else 0.476, (2, 2, 1), 0.00039, pile=0.12 if bag else 0.23)
+    g.weave(m, 0.0013, 0.00014)
+    lining = texture("#d99f6f" if robe else "#492a38", 122, 0.292, pile=0.06)
+    if bag:
+        p = Patina(m)
+        p.tint("#542f27", p.mask(p.noise(18, (1.2, 1, 0.67)), 0.615, 6.3))
+    # Steam-bent hardwood. Hooks are parallel to the bar's normal.
+    direction = pi / 2 - angle
+    cord(
+        "Crook",
+        [(0, 0, 1.631), (0, 0, 1.727)]
+        + [
+            (
+                0.032 * (1 - cos(t * 0.086)) * cos(direction),
+                0.032 * (1 - cos(t * 0.086)) * sin(direction),
+                1.729 + 0.03 * sin(t * 0.086),
+            )
+            for t in range(16)
+        ],
+        0.0034,
+        steel,
+    )
+    cord(
+        "Hook",
+        [
+            (
+                0.028 * cos(t * 0.081) * cos(direction),
+                0.028 * cos(t * 0.081) * sin(direction),
+                1.76 + 0.032 * sin(t * 0.081),
+            )
+            for t in range(54)
+        ],
+        0.0038,
+        steel,
+    )
+    for s in (-1, 1):
+        cord(
+            "Maple shoulder",
+            [
+                (s * t * 0.214, 0, 1.653 - 0.073 * t + 0.009 * sin(pi * t))
+                for t in [i / 24 for i in range(25)]
+            ],
+            0.0157,
+            oat,
+        )
+    rod((-0.201, 0, 1.578), (0.201, 0, 1.578), 0.006, walnut)
+    roundel("Ferrule", (0, 0, 1.667), 0.009, 0.024, brass)
+
+    def cloth(u, v):
+        a = tau * u
+        narrow = exp(-(((v - 0.31) / 0.141) ** 2))
+        fullness = (
+            0.267
+            if bag
+            else 0.194
+            + 0.018 * v
+            - (0.048 if robe else 0.019) * narrow
+            + (0.112 * v * v if robe else 0)
+        )
+        neck = (
+            0.137 + 0.863 * min(1, v * drop / 0.117) ** 0.57
+            if bag
+            else 0.53 + 0.47 * min(1, v * drop / 0.077) ** 0.6
+        )
+        fold = (
+            sin(13 * a + ph + 0.86 * sin(4 * v + 3 * a))
+            + 0.59 * cos(23 * a + ph + 4 * v)
+            + 0.24 * sin(37 * a + v * 8 + sin(5 * a))
+        )
+        pinch = 0.008 * sin(56 * v + 7 * a + ph) * exp(-(((v - 0.182) / 0.156) ** 2))
+        z = 1.644 - drop * v - 0.044 * abs(cos(a)) ** 1.9 * (1 - v) ** 6
+        z += 0.014 * fold * v**4 + 0.032 * v * v * cos(3 * a + ph)
+        if robe:
+            z -= 0.123 * max(0, -sin(a)) ** 6 * exp(-v * 16)
+        return (
+            (fullness + 0.01 * fold * v) * neck * cos(a) + 0.023 * sin(4 * v + ph) * v,
+            (0.063 + 0.009 * fold + 0.005 * v * fold + pinch - 0.017 * narrow) * sin(a) * neck
+            + 0.012 * sin(5 * v + 2 * a + ph) * v,
+            z,
+        )
+
+    surface("Dust cover" if bag else "Costume", m, 124, 64, cloth, True, 0.0018)
+    for v in (0, 0.087, 0.981, 1) if bag else (0.002, 0.964, 0.996):
+        cord(
+            "Bound edge",
+            [cloth(i / 164, v) for i in range(164)],
+            0.0021,
+            leather if bag else lining,
+            True,
+        )
+    if bag:
+        for u in [0.002, 0.496, 0.733, 0.756]:
+            cord("Welt", [cloth(u, j / 92) for j in range(93)], 0.0029, leather)
+        for i in range(8):
+            x, y, z = cloth(0.746, 0.087 + i * 0.12)
+            disk((x, y - 0.003, z), 0.0104, 0.004, ivory, 0.0016)
+            for s in [-1, 1]:
+                disk((x + 0.003 * s, y - 0.005, z), 0.0014, 0.0007, coal)
+        return
+    for s in [-1, 1]:
+
+        def sleeve(u, v):
+            a = tau * u
+            w = 0.059 - 0.018 * v + 0.013 * cos(a + ph) * sin(4 * v)
+            w += 0.006 * sin(33 * v + 2 * a + ph) * exp(-(((v - 0.605) / 0.203) ** 2))
+            w *= min(1, (0.015 + v) * 9) ** 0.64
+            return (
+                s * (0.188 + 0.057 * sin(2.43 * v + s * 0.232) + w * cos(a)),
+                -0.047 * v + 0.016 * s * sin(3 * v + ph) + w * sin(a) - 0.009 * sin(7 * v + ph),
+                1.591 - (0.196 if robe else 0.616) * v + 0.015 * cos(a) * v,
+            )
+
+        surface("Sleeve", m, 60, 61, sleeve, True, 0.0025)
+        for v in (0.913, 0.988):
+            cord(
+                "Cuff", [sleeve(i / 64, v) for i in range(64)], 0.0031, gold if robe else lining, True
+            )
+        if not robe:
+            if s < 0:
+                facing(
+                    "Folded shirt front",
+                    (
+                        [(-0.063, -0.054, 1.632), (-0.028, -0.083, 1.505), (0, -0.084, 1.365)],
+                        [(0.063, -0.054, 1.632), (0.028, -0.083, 1.505), (0, -0.084, 1.365)],
+                    ),
+                    ivory,
+                )
+                for z in (1.555, 1.515, 1.475):
+                    disk((0, -0.091, z), 0.0048, 0.003, brass)
+            for j in range(3):
+                x, y, z = sleeve(0.749, 0.852 + j * 0.044)
+                disk((x, y, z), 0.0057, 0.0028, brass)
+
+            def seam(xs, ys, zs):
+                return [(s * x, y, z) for x, y, z in zip(xs, ys, zs)]
+
+            facing(
+                "Satin revers",
+                (
+                    seam(
+                        [0.074, 0.054, 0.039, 0.006],
+                        [0.007, -0.085, -0.092, -0.083],
+                        [1.656, 1.578, 1.47, 1.304],
+                    ),
+                    seam(
+                        [0.102, 0.137, 0.124, 0.009],
+                        [-0.014, -0.079, -0.085, -0.084],
+                        [1.645, 1.525, 1.55, 1.305],
+                    ),
+                ),
+                lining,
+                0.004,
+                brass,
+            )
+            facing(
+                "Flap",
+                (
+                    [(s * 0.053, -0.082, 1.161), (s * 0.055, -0.081, 1.116)],
+                    [(s * 0.168, -0.061, 1.18), (s * 0.164, -0.072, 1.141)],
+                ),
+                m,
+            )
+    if not robe:
+        for j in range(4):
+            disk((0.007, -0.079, 1.308 - j * 0.081), 0.0105, 0.005, brass, 0.002)
+        cord("Front edge", [cloth(0.748, j / 92) for j in range(93)], 0.0018, lining)
+    else:
+        for i in range(2):
+            for j in range(83):
+                u = 0.505 + 0.486 * (j + 0.45 * i) / 83
+                x, y, z = cloth(u, 0.979 - 0.012 * i + 0.005 * sin(j * 0.36))
+                disk(
+                    (x, y - 0.003, z), U(0.0038, 0.0059), 0.0015, gold if j % 4 else brass
+                ).rotation_euler.y = U(-0.6, 0.6)
+        for v in [0.288, 0.303, 0.313]:
+            cord("Sash", [cloth(i / 164, v) for i in range(164)], 0.005, lining, True)
+
+
+def laundry():
+    # Split willow over vertical stakes. Offset every pick by half a wave.
+    wicker = [
+        texture(c, 89, 0.55, (1, 1, 8))
+        for c in ["#ae7546", "#8f5535", "#b47e53", "#955c39", "#b47441"]
+    ]
+
+    def point(t, z, d=0):
+        a = t * tau
+        r = (abs(cos(a)) ** 7 + abs(sin(a)) ** 7) ** (-1 / 7)
+        return (r * (0.409 + 0.043 * z + d) * cos(a), r * (0.212 + 0.024 * z + d) * sin(a), z)
+
+    surface("Basket lining", leather, 124, 4, lambda u, v: point(u, 0.031 + v * 0.556, -0.012), True)
+    for i in range(88):
+        rod(point(i / 88, 0.024), point(i / 88, 0.596), 0.0064, R.choice(wicker))
+    for j in range(50):
+        z = 0.036 + 0.011 * j
+
+        def cane(u, v):
+            return point(
+                u, z + 0.012 * v + 0.0012 * sin(31 * u + j), 0.0075 * cos(88 * pi * u + j * pi)
+            )
+
+        surface("Willow", R.choice(wicker), 440, 1, cane, True, 0.0024)
+    for z in [0.022, 0.578, 0.602, 0.647]:
+        for j in range(2):
+            cord(
+                "Twisted rim",
+                [
+                    point(
+                        i / 640,
+                        z + 0.004 * cos(i * tau / 8 + j * pi),
+                        0.005 + 0.004 * sin(i * tau / 8 + j * pi),
+                    )
+                    for i in range(640)
+                ],
+                0.007,
+                walnut if z == 0.022 else oat,
+                True,
+            )
+    box("Lid", (0, 0, 0.622), (0.881, 0.461, 0.06), wicker[3], 0.029)
+    for j in range(29):
+        x = (j - 14) * 0.028
+        box("Split cane", (x, 0, 0.65), (0.026, 0.414, 0.009), R.choice(wicker), 0.004)
+    for x in [-0.262, 0.248]:
+        for y in (-0.245, 0.24):
+            box("Belt", (x, y, 0.332), (0.049, 0.011, 0.628), leather, 0.004)
+        box("Strap", (x, -0.003, 0.654), (0.049, 0.494, 0.014), leather, 0.005)
+        box("Flap", (x, -0.255, 0.453), (0.046, 0.011, 0.348), leather, 0.004)
+        for i in range(9):
+            disk((x, -0.262, 0.299 + i * 0.023), 0.0038, 0.003, coal)
+        for s in [-1, 1]:
+            cord("Stitch", [(x + s * 0.018, -0.262, z) for z in [0.287, 0.618]], 0.00085, oat)
+        face_frame(x, -0.263, 0.439, 0.064, 0.079, 0.009, brass)
+        rod((x, -0.266, 0.399), (x, -0.274, 0.473), 0.0039, gold)
+        disk((x, -0.253, 0.092), 0.008, 0.007, brass)
+    for s in [-1, 1]:
+        cord(
+            "Rope handle",
+            rounded_path(
+                [
+                    (s * (0.438 + 0.305 * (0.47 - z)), j, z)
+                    for j, z in [(-0.097, 0.47), (-0.133, 0.31), (0.101, 0.31), (0.098, 0.47)]
+                ],
+                0.066,
+            ),
+            0.02,
+            oat,
+        )
+        for y in [-0.102, 0.101]:
+            box("Keeper", (s * 0.433, y, 0.47), (0.026, 0.053, 0.108), leather, 0.012)
+    for i in range(12):
+        disk(((i - 5.5) * 0.062, -0.243, 0.623), 0.0054, 0.006, brass)
+
+
+def callboard():
+    felt = texture("#4e2327", 116, 0.79, pile=0.22)
+    box("Call board", (0, 0, 0), (0.828, 0.042, 0.558), felt, 0.006)
+    face_frame(0, -0.017, 0, 0.833, 0.551, 0.037, walnut)
+    face_frame(0, -0.032, 0, 0.809, 0.532, 0.007, brass)
+    for i, (x, z, w, h) in enumerate(
+        [
+            (-0.259, 0.058, 0.184, 0.286),
+            (0.234, 0.049, 0.186, 0.201),
+            (-0.069, 0.113, 0.147, 0.137),
+            (-0.14, -0.144, 0.204, 0.117),
+            (0.063, -0.052, 0.145, 0.272),
+            (0.259, -0.146, 0.165, 0.08),
+        ]
+    ):
+        m = texture(R.choice(["#e9d3ae", "#daa68b", "#ecdfcd", "#efbd93"]), 127)
+        a = U(-0.16, 0.144)
+
+        def sheet(u, v):
+            s, t = w * (u - 0.5), h * (v - 0.5)
+            return (
+                x + s * cos(a) - t * sin(a),
+                -0.0255 - 0.0018 * i - 0.0016 * sin(u * 11 + v * 4) - 0.014 * u**4 * (1 - v) ** 5,
+                z + t * cos(a) + s * sin(a) + 0.004 * sin(8 * u) * (1 - v) ** 6,
+            )
+
+        surface("Blank notice", m, 24, 18, sheet, thickness=0.00034)
+        xx, yy, zz = sheet(U(0.37, 0.59), 0.924)
+        rod((xx, -0.018, zz), (xx, yy - 0.008, zz), 0.0015, steel)
+        ball("Tack", (xx, yy - 0.007, zz), (0.006, 0.004, 0.006), gold if i % 2 else red)
+    for j in range(20):
+        disk((U(-0.384, 0.38), -0.022, U(-0.243, 0.246)), 0.00183, 0.002, coal)
+
+
+def extinguisher():
+    copper = texture("#e38648", 53, 0.285, (1, 1, 5), 0.000138, 0.84)
+    p = Patina(copper)
+    p.tint("#612b21", p.mask(p.noise(12), 0.56, 4.7))
+    for z in (0.27, 0.655):
+        box("Wall anchor", (0, 0.111, z), (0.085, 0.083, 0.108), coal, 0.007)
+        ring((0, 0, z), 0.097, 0.005, coal)
+    lathe(
+        "Copper cylinder",
+        (0, 0, 0.15),
+        [
+            (0, 0),
+            (0.074, 0),
+            (0.092, 0.014),
+            (0.093, 0.036),
+            (0.093, 0.546),
+            (0.091, 0.559),
+            (0.081, 0.581),
+            (0.056, 0.596),
+            (0.041, 0.603),
+            (0.041, 0.629),
+            (0, 0.63),
+        ],
+        copper,
+        104,
+    )
+    for z, r in [
+        (0.173, 0.099),
+        (0.201, 0.096),
+        (0.682, 0.096),
+        (0.711, 0.092),
+        (0.752, 0.053),
+        (0.779, 0.049),
+    ]:
+        ring((0, 0, z), r, 0.0045, brass)
+    for j in range(16):
+        ball("Peened rivet", (-0.062, -0.069, 0.224 + 0.029 * j), (0.004,) * 3, brass)
+    roundel("Cap", (0, 0, 0.788), 0.056, 0.035, brass, 0.005)
+    roundel("Plunger", (0, 0, 0.844), 0.012, 0.101, steel)
+    roundel("Knob", (0, 0, 0.901), 0.043, 0.028, gold, 0.008)
+    for i in range(20):
+        a = tau * i / 20
+        roundel("Grip", (0.055 * cos(a), 0.055 * sin(a), 0.787), 0.003, 0.024, gold, 0.001)
+    cord(
+        "Handle",
+        rounded_path(
+            [
+                (-0.047, 0, 0.799),
+                (-0.134, 0, 0.879),
+                (-0.111, 0, 0.936),
+                (0.113, 0, 0.936),
+                (0.132, 0, 0.867),
+                (0.046, 0, 0.798),
+            ],
+            0.041,
+        ),
+        0.008,
+        brass,
+    )
+    cord(
+        "Rubber hose",
+        rounded_path(
+            [
+                (0.056, 0, 0.735),
+                (0.144, 0, 0.771),
+                (0.179, -0.015, 0.684),
+                (0.179, -0.018, 0.181),
+                (0.138, -0.074, 0.127),
+                (0.082, -0.086, 0.159),
+                (0.106, -0.082, 0.444),
+            ],
+            0.051,
+        ),
+        0.011,
+        coal,
+    )
+    rod((0.106, -0.082, 0.427), (0.113, -0.08, 0.555), 0.018, gold, "Nozzle", 0.006)
+    for z in [0.441, 0.468]:
+        ring((0.107, -0.082, z), 0.0165, 0.002, brass)
+    lamp((-0.326, -0.53, 0.841), 3.1, "#ffddac", 0.229, (0, 0, 0.66), True)
+
+
+def backstage_tools():
+    from gr_props import stool
+
+    pivot("Hamper", (2.202, -0.375, 0), laundry, -0.172)
+    pivot("Wing notices", (-2.148, -0.055, 1.492), callboard)
+    pivot("Soda acid", (-0.897, -0.171, 0), extinguisher)
+    pivot("Stool", (-5.569, -0.514, 0), stool, 0.146)
+    for x, y in [(2.983, -0.273), (-1.976, -0.245), (-2.299, -0.201)]:
+        box("Stage weight", (x, y, 0.063), (0.284, 0.208, 0.126), coal, 0.018)
+        cord(
+            "Cast grip",
+            rounded_path(
+                [
+                    (x + u, y, h)
+                    for u, h in [(-0.089, 0.095), (-0.079, 0.219), (0.081, 0.219), (0.092, 0.095)]
+                ],
+                0.032,
+            ),
+            0.015,
+            steel,
+        )
+        for u in [-0.103, 0.1]:
+            roundel("Boss", (x + u, y, 0.122), 0.029, 0.011, steel, 0.003)
+    for x, y in [(-2.158, -0.29), (2.909, -0.358)]:
+        z = 0.245 if x < 0 else 0.262
+        for i in range(6):
+            r = U(0.162, 0.204)
+            cord(
+                "Coiled cable",
+                [
+                    (x + r * cos(a), y + (r + 0.017) * sin(a), z + 0.019 * i + 0.005 * sin(a * 3 + i))
+                    for a in (j * tau / 101 for j in range(101))
+                ],
+                0.0098,
+                coal,
+                True,
+            )
+        cord(
+            "Tail",
+            rounded_path(
+                [
+                    (x - 0.18, y, z + 0.086),
+                    (x - 0.245, y - 0.089, 0.24),
+                    (x - 0.21, y - 0.16, 0.016),
+                    (x - 0.029, y - 0.234, 0.014),
+                ],
+                0.081,
+            ),
+            0.008,
+            coal,
+        )
+        rod((x - 0.04, y - 0.23, 0.016), (x + 0.025, y - 0.253, 0.017), 0.016, steel)
+    x = -4.743
+    rod((x, -0.282, 0.164), (x - 0.273, -0.104, 1.744), 0.0156, oat)
+    ball("Rounded handle", (x - 0.273, -0.104, 1.744), (0.0159,) * 3, oat)
+    for _ in range(216):
+        dx = U(-0.142, 0.137)
+        dy = U(-0.038, 0.036)
+        rod(
+            (x + dx, -0.288 + dy, U(0.005, 0.022)),
+            (x + 0.174 * dx - 0.029, -0.263 + 0.59 * dy, U(0.295, 0.336)),
+            0.0038,
+            R.choice([oat, dust, walnut]),
+            "Broomcorn",
+        )
+    for z in [0.167, 0.186, 0.2, 0.253, 0.269, 0.282]:
+        cord(
+            "Binding",
+            [
+                (
+                    x - 0.015 + (0.157 - z * 0.388) * cos(a),
+                    -0.274 + 0.038 * sin(a),
+                    z + 0.006 * cos(a),
+                )
+                for a in (j * tau / 62 for j in range(62))
+            ],
+            0.0045,
+            red if z < 0.23 else brass,
+            True,
+        )
+
+
+def roller_marks():
+    # A doubled selvedge seam on the rotating barrel.
+    for z in [0.011, 0.014, 0.018]:
+        rod((-0.909, -sqrt(0.041**2 - z * z), z), (0.909, -sqrt(0.041**2 - z * z), z), 0.00146, oat)
+    for i in range(19):
+        x = 0.091 * (i - 9)
+        rod((x, -0.039, 0.014), (x + 0.038, -0.039, 0.014), 0.0011, walnut)
+
+
+def ratchet():
+    key = texture("#e0a859", 98, 0.369, (1, 1, 5), 0.000063, 0.49)
+    for s in [-1, 1]:
+        x = 0.872 * s
+        for i in [-1, 1]:
+            ring((x + i * 0.027, 0, 0), 0.048, 0.0025, brass).rotation_euler.y = pi / 2
+        roundel("Spring boss", (x, 0, 0), 0.047, 0.054, walnut, 0.002).rotation_euler.y = pi / 2
+        surface(
+            "Brass winding key",
+            key,
+            22,
+            3,
+            lambda u, v: (x + 0.052 * (v - 0.5), 0.049 * cos(u * 1.76), 0.049 * sin(u * 1.76)),
+        )
+        for a in [0.1, 1.585]:
+            rod(
+                (x - 0.023, 0.048 * cos(a), 0.048 * sin(a)),
+                (x + 0.023, 0.048 * cos(a), 0.048 * sin(a)),
+                0.003,
+                gold,
+            )
+
+
+def antimacassar(back):
+    linen = texture("#ddd2b3", 79, 0.814, pile=0.29)
+    g.weave(linen, 0.00143, 0.00031)
+
+    def lace(u, v):
+        w = 0.52 + 0.54 * (u - 0.5) + 0.012 * sin(v * 4.2)
+        f = min(v / 0.631, 1)
+        x, y, z = back(w, 0.673 + 0.327 * f)
+        a = pi * min(1, max(0, (v - 0.631) / 0.255))
+        return (
+            x,
+            0.214
+            + 0.037 * f
+            + 0.114 * (1 - cos(a))
+            + 0.008 * sin(36 * u + 5 * v)
+            - 0.292 * (w - 0.5) ** 2,
+            z
+            + 0.024
+            + 0.036 * sin(a)
+            - 0.005 * cos(87 * u) * (1 - v) ** 3
+            - max(v - 0.886, 0) * 0.762,
+        )
+
+    surface("Antimacassar", linen, 140, 74, lace, thickness=0.003)
+    for v in [0.012, 0.056, 0.074]:
+        cord("Embroidered band", [lace(i / 128, v) for i in range(129)], 0.00177, oat)
+    for j in range(32):
+        x, y, z = lace(j / 32, 0)
+        cord(
+            "Scallop",
+            [
+                (x + 0.009 * cos(a), y - 0.002, z - 0.004 + 0.011 * sin(a))
+                for a in [i * tau / 26 for i in range(26)]
+            ],
+            0.00167,
+            ivory,
+            True,
+        )
+
+
+def newspaper():
+    wood = g.walnut_veneer()
+    for s in [-1, 1]:
+        for t in [-1, 1]:
+            rod(
+                (s * 0.176, t * 0.123, 0.016),
+                (s * 0.129, t * 0.119, 0.602),
+                0.013,
+                walnut,
+                "Spindle",
+                0.023,
+            )
+    box("Magazine shelf", (0, 0, 0.261), (0.345, 0.27, 0.023), wood, 0.005)
+    box("End table", (0, 0, 0.618), (0.429, 0.332, 0.053), wood, 0.023)
+    box("Edge inlay", (0, 0, 0.621), (0.432, 0.335, 0.006), brass, 0.0026)
+    page = texture("#e6d8b7", 185, 0.79)
+    grey = texture("#9e9281", 257, 0.754)
+
+    def fold(u, v):
+        return (
+            -0.179 + 0.234 * u + 0.036 * v,
+            0.123 - 0.337 * v + u * 0.02,
+            0.675
+            + 0.006 * cos(5 * u + 2 * v)
+            + 0.013 * (1 - u) ** 5
+            - 0.081 * max(0, (v - 0.76) * 4.166) ** 1.461,
+        )
+
+    for j in range(7):
+        surface("Folded newsprint", page, 38, 44, fold, thickness=-0.0017).location = (
+            U(-0.003, 0.003) if j < 6 else 0,
+            U(-0.002, 0.002) if j < 6 else 0,
+            j * 0.003 - 0.018,
+        )
+    for i in range(4):
+        u = 0.047 + i * 0.233
+        for v, l in [(0.094, 0.311), (0.436, 0.531)]:
+            surface(
+                "Grey column", grey, 5, 34, lambda a, b: fold(u + a * 0.201, v + b * l)
+            ).location.z = 0.0011
+        for j in range(28):
+            v = 0.127 + 0.0281 * j
+            cord(
+                "Ink tone",
+                [(x, y, z + 0.00149) for x, y, z in (fold(u + t * 0.024, v) for t in range(9))],
+                0.00059,
+                page,
+            )
+    x, y = 0.147, -0.012
+    lathe(
+        "Pressed glass ashtray",
+        (x, y, 0.645),
+        [
+            (0, 0),
+            (0.051, 0),
+            (0.063, 0.007),
+            (0.068, 0.032),
+            (0.063, 0.039),
+            (0.053, 0.038),
+            (0.045, 0.014),
+            (0, 0.014),
+        ],
+        g.glass,
+        88,
+    )
+    for i in range(4):
+        a = i * pi / 2
+        ball("Rest", (x + 0.058 * cos(a), y + 0.058 * sin(a), 0.68), (0.011, 0.011, 0.006), brass)
+    for i in range(11):
+        ball("Ash", (x + U(-0.024, 0.023), y + U(-0.013, 0.02), 0.661), (0.008, 0.005, 0.002), coal)
+
+
+def sitting_room():
+    paper = texture("#a47a63", 37, 0.816, depth=0.00036)
+    wall = Patina(paper)
+    wall.tint("#bfa285", wall.mask(wall.noise(2.8, (2, 1, 0.3)), 0.409, 1.76))
+    box("Floor", (0, 4.648, 0.219), (5.36, 4.389, 0.096), walnut)
+    rug = texture("#682634", 187, 0.916, pile=0.3)
+    box("Turkey rug", (-0.09, 3.422, 0.274), (2.791, 1.411, 0.014), rug, 0.006)
+    for y in (2.788, 2.822, 3.98):
+        box("Woven band", (0, y, 0.281), (2.639, 0.011, 0.002), oat)
+        for i in range(52):
+            box(
+                "Motif",
+                (-1.25 + i * 0.049, y + 0.028, 0.282),
+                (0.024, 0.024, 0.001),
+                leather,
+                0,
+                pi / 4,
+            )
+    for side in [-1, 1]:
+        box("Return", (side * 2.51, 4.128, 1.783), (0.137, 3.29, 3.034), paper)
+    for l, r in [(-2.54, -1.38), (-0.502, 2.54)]:
+        box("Paper", ((l + r) / 2, 5.383, 1.714), (r - l, 0.119, 2.911), paper)
+        box("Skirt", ((l + r) / 2, 5.307, 0.37), (r - l, 0.054, 0.21), walnut, 0.006)
+        box("Chair rail", ((l + r) / 2, 5.302, 1.054), (r - l, 0.055, 0.066), walnut, 0.006)
+    for i in range(6):
+        x = -0.432 + i * 0.478
+        box("Wallpaper seam", (x, 5.321, 1.837), (0.0045, 0.002, 2.531), dust)
+    # Faded block-printed leaves with a little variation in the ground.
+    printmat = texture("#a77963", 93, 0.796)
+    for i in range(12):
+        for j in range(8):
+            x = -0.336 + 0.353 * j + 0.112 * (i % 2)
+            z = 0.593 + 0.216 * i
+            for s in [-1, 1]:
+                path = [
+                    (x + s * (0.007 + 0.041 * sin(t * pi)), 5.321, z + 0.068 * t)
+                    for t in (k / 19 for k in range(20))
+                ]
+                cord("Faded leaf", path, 0.0019, printmat)
+    box("Ceiling", (0, 4.326, 3.102), (5.187, 3.769, 0.107), ivory)
+    box("Cornice", (0, 5.217, 2.98), (5.092, 0.202, 0.151), ivory, 0.017)
+    x = 0.016
+    roundel("Rose", (x, 4.21, 3.035), 0.178, 0.039, ivory, 0.013)
+    rod((x, 4.21, 2.48), (x, 4.21, 3.05), 0.008, brass)
+    ball("Opaline pendant", (x, 4.21, 2.358), (0.199, 0.199, 0.127), paint("#ffdab4", 0.39, 0, 3.21))
+    for z in [2.34, 2.363]:
+        ring((x, 4.21, z), 0.198, 0.005, brass)
+    lamp((x, 4.21, 2.162), 35, "#ffc492", 0.212)
+    box("Above the door", (-0.937, 5.388, 2.693), (0.89, 0.121, 0.853), paper)
+    box("Dark hall", (0, 6.799, 1.876), (5.318, 0.133, 3.253), shell)
+    box("Hall return", (-0.323, 6.082, 1.87), (0.149, 1.413, 3.27), leather)
+    for w, h, d in [(0.903, 2.046, 0.088), (1.005, 2.142, 0.031)]:
+        face_frame(-0.94, 5.274, 1.269, w, h, d, walnut)
+
+    def ajar():
+        box("Hall door", (0.432, 0, 1.292), (0.855, 0.057, 2.029), shell, 0.007)
+        for z, h in [(0.74, 0.678), (1.747, 0.826)]:
+            face_frame(0.426, -0.035, z, 0.616, h, 0.039, walnut)
+        ball("Knob", (0.774, -0.064, 1.187), (0.039,) * 3, brass)
+
+    pivot("Door to hall", (-1.38, 5.241, 0), ajar, -0.761)
+    lamp((-0.629, 5.939, 1.47), 13, "#a5aaff", 0.591, (-0.998, 6.716, 1.976))
+    x, z = 0.619, 1.932
+    for w, h, d, m in [(0.557, 0.416, 0.039, walnut), (0.503, 0.363, 0.014, brass)]:
+        face_frame(x, 5.295, z, w, h, d, m)
+    box("Faded mount", (x, 5.299, z), (0.497, 0.015, 0.361), oat)
+    image = texture("#63434b", 9, 0.884)
+    p = Patina(image)
+    p.tint("#b28263", p.mask(p.noise(3, (0.78, 1, 1.76)), 0.457, 3.93))
+    box("Faded print", (x, 5.286, z), (0.403, 0.009, 0.272), image)
+    pivot("Evening paper", (-0.307, 3.025, 0.273), newspaper, -0.091)
+
+
+def wax_surface(image, number, mat):
+    """Pressed wax on the first surface. Preserve a transparent border at
+    the edges of the mesh for filtering, and let the map supply fine drag."""
+    import numpy as np
+
+    w, h = image.size
+    rgba = np.empty(w * h * 4, dtype="f")
+    image.pixels.foreach_get(rgba)
+    step = 5
+    w, h = w // step, h // step
+    alpha = rgba[3::4].reshape(h, step, w, step)
+    active = alpha.max(axis=(1, 3)) > 0
+    pressure = alpha.mean(axis=(1, 3))
+    for axis in [0, 1]:
+        active = active | np.roll(active, 1, axis) | np.roll(active, -1, axis)
+    height = np.zeros((h + 1, w + 1), dtype="f")
+    for r in [0, 1]:
+        for c in [0, 1]:
+            height[r : r + h, c : c + w] += pressure * 0.25
+    r, c = np.nonzero(active)
+    corners = (r * (w + 1) + c)[:, None] + np.array([0, 1, w + 2, w + 1])
+    used, indices = np.unique(corners.ravel(), return_inverse=True)
+    y, x = np.divmod(used, w + 1)
+    xyz = np.column_stack(
+        (x * 2.34 / w - 1.17, -0.000046 - 0.000387 * height[y, x], y * 1.04 / h - 0.52)
+    )
+    me = bpy.data.meshes.new("Wax deposit")
+    me.vertices.add(len(used))
+    me.vertices.foreach_set("co", xyz.astype("f").ravel())
+    me.loops.add(indices.size)
+    me.loops.foreach_set("vertex_index", indices.astype("i").ravel())
+    me.polygons.add(len(r))
+    me.polygons.foreach_set("loop_start", np.arange(0, len(r) * 4, 4, dtype="i"))
+    me.polygons.foreach_set("use_smooth", np.ones(len(r), dtype=bool))
+    me.update(calc_edges=True)
+    me.materials.append(mat)
+    o = g.attach(bpy.data.objects.new(f"Rouge {number}", me))
+    o.location = (0, 0, CENTRE)
+    return o
+
+
+def foxing(m):
+    p = Patina(m)
+    l = p.l
+    x = p.band(l("ABSOLUTE", p.x), 1.17, 0.069)
+    z = p.band(l("ABSOLUTE", p.z), 0.52, 0.056)
+    water = l("ADD", l("MAXIMUM", x, z), l("MULTIPLY", 0.413, l("MINIMUM", x, z)))
+    noise = p.noise(76)
+    bloom = l("ADD", l("ADD", water, l("MULTIPLY", 0.727, p.noise(13))), l("MULTIPLY", 1.39, noise))
+    p.tint("#b49571", p.mask(bloom, 1.845, 6.16))
+    p.tint("#422928", p.mask(bloom, 1.946, 9.78))
+    p.tint("#1b161e", p.mask(bloom, 2.032, 12.3))
+    dirt = p.mask(p.noise(436), 0.692, 0.654)
+    p.tint("#b89a8d", dirt)
+    p.set(
+        p.bs.inputs["Roughness"],
+        l("ADD", 0.028, l("ADD", l("MAXIMUM", 0, dirt), l("MAXIMUM", 0, p.mask(bloom, 1.84, 1.57)))),
+    )
+
+
+def residue(wood):
+    """Old rings in the polish and very thin traces picked up by a cloth."""
+    p = Patina(wood)
+    l = p.l
+    crumbs = p.noise(214)
+    for x, y, r in [
+        (-0.904, -0.298, 0.045),
+        (-0.893, -0.321, 0.044),
+        (-0.166, -0.16, 0.04),
+        (0.581, -0.426, 0.042),
+        (0.777, -0.431, 0.037),
+        (0.755, -0.428, 0.036),
+        (-0.288, -0.526, 0.044),
+    ]:
+        radial = p.distance(p.xyz, (x, y + 0.302, 0.007))
+        wet = l("MULTIPLY", p.band(radial, r, 0.0041), p.mask(crumbs, 0.35, 2.49))
+        p.tint("#ca8c62", wet)
+        p.tint("#3d1818", l("MULTIPLY", p.band(radial, r + 0.003, 0.0019), p.mask(crumbs, 0.474, 4)))
+    for x, y, r in [(-0.365, -0.438, 0.119), (0.225, -0.255, 0.061), (-0.44, -0.51, 0.062)]:
+        d = p.distance(p.xyz, (x, y + 0.302, 0.007))
+        intensity = l("ADD", p.band(d, 0, r), l("MULTIPLY_ADD", crumbs, 1.19, -0.594))
+        p.tint("#f9bf8f", p.mask(intensity, 0.45, 2.28))
+    for x, y, a in [(-0.825, -0.188, 0.44), (0.318, -0.571, -0.179)]:
+        for r, m in [(0.006, walnut), (0.004, coal)]:
+            ball(
+                "Scorch", (x, y, TOP + 0.000018), (r * 3, r, 0.00018 if m == coal else 0.00013), m
+            ).rotation_euler.z = a
+    marks = [
+        texture(c, 156, 0.487, depth=0.00007)
+        for c in ["#91162b", "#b13936", "#973932", "#9c473a", "#ab6252"]
+    ]
+    for x, y, w, h, a in [
+        (-0.239, -0.36, 0.077, 0.011, -0.588),
+        (-0.623, -0.387, 0.111, 0.015, 0.296),
+        (0.399, -0.36, 0.098, 0.012, -0.36),
+        (0.761, -0.251, 0.186, 0.019, 0.249),
+        (-0.069, -0.313, 0.161, 0.021, 0.348),
+    ]:
+        for i in range(23):
+            j = U(-h, h)
+            t = U(0, 0.5)
+            d = U(0.036, 0.646)
+            m = marks[R.randrange(3) if abs(j) < 0.33 * h and w < 0.134 else R.randrange(2, 5)]
+
+            def smear(u, v):
+                q = u * d + t - 0.5
+                f = q * w
+                b = j + q * q * 0.021 + (v - 0.5) * 0.0031 * sin(pi * u) ** 0.63
+                return (
+                    x + f * cos(a) - b * sin(a),
+                    y + b * cos(a) + f * sin(a),
+                    TOP + 0.000024 + i * 0.000003,
+                )
+
+            surface("Rouge dragged by rag", m, 16, 1, smear)
+
+
+def handglass():
+    # Face down, with a stepped scalloped back and a handle of tortoiseshell.
+    shellac = texture("#764028", 49, 0.311, (1, 3, 1), 0.000091)
+    p = Patina(shellac)
+    p.tint("#291523", p.mask(p.noise(84), 0.481, 9.6))
+    p.tint("#bd6436", p.mask(p.noise(53), 0.621, 7.2))
+    for z, r, d, m in [
+        (0.004, 0.069, 0.007, brass),
+        (0.009, 0.071, 0.009, shellac),
+        (0.014, 0.065, 0.004, gold),
+        (0.017, 0.061, 0.006, shellac),
+    ]:
+        roundel("Hand mirror", (0, 0, z), r, d, m, 0.0016).scale.y = 1.18
+    for r in [0.048, 0.052, 0.067]:
+        ring((0, 0, 0.013 if r > 0.064 else 0.0198), r, 0.00124, gold).scale.y = 1.18
+    for i in range(45):
+        a = tau * i / 45
+        ball("Beaded edge", (0.063 * cos(a), 0.07434 * sin(a), 0.0164), (0.00152,) * 3, gold)
+    h = lathe(
+        "Handle",
+        (-0.056, 0, 0.011),
+        [
+            (0.021, 0),
+            (0.015, 0.025),
+            (0.013, 0.04),
+            (0.016, 0.043),
+            (0.014, 0.052),
+            (0.012, 0.061),
+            (0.01, 0.097),
+            (0.017, 0.145),
+            (0.021, 0.157),
+            (0.019, 0.167),
+            (0.008, 0.176),
+            (0, 0.177),
+        ],
+        shellac,
+        68,
+    )
+    h.rotation_euler.y = -pi / 2
+    h.scale.x = 0.501
+    for x, r in [(-0.079, 0.016), (-0.092, 0.015), (-0.101, 0.015), (-0.202, 0.019)]:
+        band = ring((x, 0, 0.011), r, 0.00167, gold)
+        band.rotation_euler.y = pi / 2
+        band.scale.x = 0.51
+
+
+def atomiser():
+    juice = paint("#be4f26", 0.248, 0.16)
+    bulbmat = texture("#781933", 203, 0.753, depth=0.00032, pile=0.16)
+    g.weave(bulbmat, 0.00141, 0.00018)
+    lathe(
+        "Scent",
+        (0, 0, 0.007),
+        [(0, 0), (0.029, 0), (0.037, 0.012), (0.038, 0.061), (0.035, 0.063), (0, 0.061)],
+        juice,
+        80,
+    )
+    lathe(
+        "Cut glass",
+        (0, 0, 0),
+        [
+            (0, 0),
+            (0.033, 0),
+            (0.04, 0.006),
+            (0.042, 0.025),
+            (0.041, 0.067),
+            (0.035, 0.082),
+            (0.016, 0.094),
+            (0.015, 0.103),
+            (0.01, 0.103),
+            (0.011, 0.092),
+            (0.031, 0.079),
+            (0.038, 0.065),
+            (0.038, 0.012),
+            (0.03, 0.007),
+            (0, 0.007),
+        ],
+        g.glass,
+        96,
+    )
+    for j in range(24):
+        a = tau * j / 24
+        ball("Flute", (0.04 * cos(a), 0.04 * sin(a), 0.042), (0.00343, 0.00343, 0.035), g.glass)
+    for z, r in [(0.007, 0.041), (0.078, 0.037), (0.098, 0.015), (0.103, 0.015), (0.119, 0.012)]:
+        ring((0, 0, z), r, 0.00181, gold)
+    roundel("Pump", (0, 0, 0.11), 0.014, 0.024, brass, 0.0022)
+    roundel("Cap", (0, 0, 0.122), 0.012, 0.004, gold, 0.001)
+    rod((-0.022, -0.008, 0.115), (0.023, 0, 0.115), 0.0052, gold)
+    rod((-0.022, -0.008, 0.115), (-0.023, -0.008, 0.115), 0.002, coal)
+
+    def tube(t):
+        return V(
+            (
+                0.019 + 0.126 * t - 0.051 * t * t,
+                0.018 * sin(5.4 * t),
+                0.115 - 0.079 * t * t + 0.013 * sin(tau * t),
+            )
+        )
+
+    cord("Hose", [tube(i / 88) for i in range(89)], 0.0048, bulbmat)
+    for s in [0, pi]:
+        cord(
+            "Braid",
+            [
+                tube(i / 295)
+                + 0.00469
+                * V(
+                    (
+                        sin(i * 0.647 + s) * i / 295,
+                        cos(i * 0.647 + s),
+                        sin(i * 0.647 + s) * (1 - i / 295),
+                    )
+                )
+                for i in range(296)
+            ],
+            0.00062,
+            oat,
+        )
+    ball("Squeeze bulb", (0.093, -0.052, 0.027), (0.0264, 0.046, 0.0268), bulbmat)
+    for y in [-0.011, -0.09]:
+        rod((0.093, y - 0.007, 0.028), (0.093, y + 0.003, 0.028), 0.01, gold)
+    for i in range(46):
+        u = U(-0.018, 0.019)
+        cord(
+            "Silk tassel",
+            [
+                (
+                    0.094 + u * t * t,
+                    -0.095 - 0.057 * t,
+                    0.003 + 0.026 * (1 - t) ** 2 + 0.002 * sin(t * 7 + i),
+                )
+                for t in (j / 21 for j in range(22))
+            ],
+            0.000653,
+            bulbmat if i % 4 else gold,
+        )
+
+
+def blotter(x, y, r):
+    # A crushed sheet, with turned over edges and an irregular central blot.
+    mat = texture("#f9e1c8", 341, 0.923, depth=0.000237, pile=0.13)
+    p = Patina(mat)
+    dirty = p.l("ADD", p.noise(56, (1.5, 1, 1.2)), p.l("MULTIPLY", 0.387, p.band(p.x, 0.004, 0.032)))
+    p.tint("#cf725f", p.mask(dirty, 0.831, 6.75))
+    p.tint("#9e1231", p.mask(dirty, 0.928, 11.54))
+    f = U(0, tau)
+
+    def fold(u, v):
+        t = (u - 0.5) * 2
+        b = (v - 0.5) * 2
+        a = sin(4 * t + f + 7 * v) + 0.6 * sin(13 * b - 2 * u) + 0.39 * cos(29 * t + 13 * v)
+        q = cos(8 * u - 4 * v + f) + 0.52 * cos(18 * t + 9 * b) + 0.4 * sin(33 * u + 19 * v)
+        h = 0.48 + 0.183 * a + 0.158 * q + 0.211 * (b**6 + t**6) + 0.14 * abs(sin(19 * b + 8 * t + f))
+        return (r * (t + 0.217 * a - 0.195 * t**3), r * (0.843 * b + 0.221 * q - 0.17 * b**3), r * h)
+
+    ob = surface("Blotted tissue", mat, 96, 96, fold, thickness=0.00029)
+    ob.rotation_euler.z = f
+    ob.location = (x, y, TOP - min(v.co.z for v in ob.data.vertices) + 0.00009)
+
+
+def makeup_tins():
+    tin = texture("#ab9680", 134, 0.366, (1, 1, 13), 0.000067, 0.826)
+    for x, y, r, c in [
+        (0.032, -0.203, 0.041, "#831632"),
+        (0.117, -0.165, 0.037, "#eca782"),
+        (0.104, -0.259, 0.041, "#bc5a41"),
+        (-0.033, -0.265, 0.037, "#3b252c"),
+        (-0.821, -0.231, 0.035, "#e1ad81"),
+    ]:
+        m = texture(c, 142, 0.396, depth=0.000034)
+        lathe(
+            "Tin",
+            (x, y, TOP),
+            [
+                (0, 0),
+                (r - 0.004, 0),
+                (r, 0.0017),
+                (r, 0.019),
+                (r - 0.003, 0.019),
+                (r - 0.003, 0.003),
+                (0, 0.003),
+            ],
+            tin,
+            80,
+        )
+        for z in [0.004, 0.016, 0.019]:
+            ring((x, y, TOP + z), r, 0.00093, steel if z == 0.016 else tin)
+        phase = U(0, tau)
+
+        def pigment(u, v):
+            a = tau * u
+            b = a + phase
+            trough = exp(-12 * (v * sin(b) + 0.35 * v * v) ** 2 - 2 * v * v)
+            return (
+                x + (r - 0.0026) * v * cos(a),
+                y + (r - 0.0026) * v * sin(a),
+                TOP + 0.0155 - 0.0089 * trough + 0.00097 * v * sin(15 * v + 3 * b),
+            )
+
+        surface("Greasepaint", m, 73, 31, pigment, True)
+        for j in range(3):
+            cord(
+                "Finger marks", [pigment(i / 75, j * 0.038 + 0.704) for i in range(4, 44)], 0.00028, m
+            )
+    for j, (x, y) in enumerate([(-0.063, -0.172), (-0.749, -0.184), (0.206, -0.125)]):
+        for i in range(j + 1):
+            z = TOP + 0.01 * i
+            roundel("Loose lid", (x, y, z + 0.005), 0.041, 0.01, tin, 0.0019)
+            ring((x, y, z + 0.006), 0.041, 0.0012, steel)
+            ring((x, y, z + 0.01), 0.034, 0.00052, brass)
+
+
+def vanities():
+    from gr_props import coffee
+
+    cup = pivot("Cold coffee", (0.549 - 0.257, -0.272 - 0.158, TOP - 0.747), coffee)
+    for obj in cup.children:
+        if obj.type == "CURVE" and abs(obj.location.x - 0.302) < 0.001:
+            handle = obj.data.splines[0]
+            handle.use_cyclic_u = False
+            for i, knot in enumerate(handle.points):
+                v = i / (len(handle.points) - 1)
+                a = pi * (v - 0.5)
+                knot.co = (-0.006 + 0.005 * v + 0.029 * cos(a), 0.022 * sin(a), 0, 1)
+        if obj.name.startswith("Coffee"):
+            obj.active_material = paint("#2a1617", 0.204)
+    pivot("Dressing glass", (-0.748, -0.484, TOP), handglass, 0.225)
+    pivot("Atomiser", (-0.55, -0.202, TOP), atomiser, 0.28)
+    makeup_tins()
+    for x, y, r in [
+        (-0.553, -0.478, 0.052),
+        (-0.605, -0.51, 0.031),
+        (0.674, -0.541, 0.041),
+        (0.746, -0.52, 0.044),
+        (-0.998, -0.201, 0.031),
+    ]:
+        blotter(x, y, r)
