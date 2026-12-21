@@ -191,3 +191,15 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
   bowl from 189 to 213; line 4 from about 215, with "tangerines" complete on the card as she sings it at 227; the full stop by 250,
   before he tumbles in shot 10. He writes faster than a person, because he's a machine. From about 150 the camera is close enough
   for the poem to be read at 1080p.
+
+## 19. 2026-12-20 — The hotel's words: the ledger, the booking board and the card (agent; for the human to approve with the set)
+
+- **From the brief:** AGENT on every line of her ledger (shot 13), A VOLUNTEER as the act (as on the club's board, shot 2), and the card
+  CONFIRM BEFORE ACTING (38).
+- **Invented:** the ledger's day numbers, 1 to 31; the board's heading, TONIGHT IN TOWN; and its seven venues: THE GLASS ROOM, THE LAMPLIGHT
+  TERRACE, THE FIRE ESCAPE, THE OPAL CLUB, THE SEVEN LANTERNS, THE HIGH WIRE, THE VELVET HOUR. The fact card names the real products behind
+  "every company in town"; the brief keeps the venues invented, so none of these points at a company, a product or a famous room. THE FIRE
+  ESCAPE is the one joke: the bridge's third thing is "a way out".
+- **Fonts:** her hand is Nothing You Could Do (quick fountain-pen capitals; compared with seven others in `scratch/m3rev/ledger_fonts.png`),
+  the board Jost, the card Special Elite, all already in the project. In `config/signs.json` as `booking_ledger`, `booking_board` and
+  `confirm_card`.
