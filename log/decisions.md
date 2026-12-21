@@ -213,3 +213,14 @@ Append-only. Deviations from the brief and choices it leaves open, each with why
 - **Fonts:** the place cards in Sacramento (a host's neat hand), the tote board in Alfa Slab One like the club's board, the time card in
   Courier Prime Bold as a stamp, the tickets in Old Standard. In `config/signs.json` as `place_cards`, `tote_board`, `time_card` and
   `ticket_roll`. The receipt and the blacklight card (44) carry no letters: illegible figures and illegible writing only.
+
+## 21. 2026-12-21 — The probe's words: the envelope notes (24), the teletype's notice (48), and the card that falls out in 40 (agent; for the human to approve with the shots)
+
+- **From the brief:** the two notes the probe reads in 24, "Don't tell Dad about the car." and "The door code is", which stops there:
+  no digits, no dash, nothing after it, in picture or file; and the Volunteer's notice in 48, typed on the teletype in capitals, as a
+  teletype of the period printed them (its code had the apostrophe, the colon and the question mark the notice needs).
+- **The agent's choice:** the "something" that falls out of the probe's scroll in 40 is the CONFIRM BEFORE ACTING card of 38, so that the
+  probe's own summary drops the same safeguard, and it doesn't notice. No new words.
+- **Fonts:** the notes in two hands, Reenie Beanie and Homemade Apple, both already in the project; the notice in Courier Prime. In
+  `config/signs.json` as `envelope_notes` and `teletype_notice`, with shot 40 added to `confirm_card`.
+- **Later:** shot 7's RESERVED card on the owner's chair is a word for M4's generated shots, not yet in the signs file.
