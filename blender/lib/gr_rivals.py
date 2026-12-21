@@ -197,8 +197,20 @@ def camera_body():
     lens(-95, -46, 106, 43)
     lens(95, -46, 86, 38)
     box("Finder", (0, 282, 249), (231, 281, 194), steel, 24)
-    box("Rubber shade", (0, 454, 248), (214, 135, 173), rubber, 11)
-    box("Eye glass", (0, 523, 248), (187, 4, 145), blue, 2)
+    box("Finder gasket", (0, 424, 248), (217, 20, 176), rubber, 9)
+    box("Eye glass", (0, 436, 248), (187, 5, 143), blue, 2)
+
+    # Flared, raked finder cowl. The operator looks through the open end.
+    def shade(a, t):
+        def corner(s):
+            return (1 if s >= 0 else -1) * abs(s) ** 0.17
+
+        x, z = corner(cos(a)), corner(sin(a))
+        return ((99 + 42 * t) * x, 429 + t * (203 + 31 * z), 248 + (77 + 38 * t) * z + 23 * t)
+
+    surface("Finder hood", rubber, 96, 5, lambda u, v: shade(tau * u, v), True, 5)
+    for t, d, m in [(0.05, 5, steel), (0.11, 4, ebony), (0.94, 4, ebony), (1, 9, grip)]:
+        cord("Bound rim", [shade(tau * i / 96, t) for i in range(96)], d, m, True)
     # Service paint polished through around the grab on the access door.
     path([(-196, -164, 96), (-237, -164, 96), (-237, -164, -53), (-196, -164, -53)], 10, grip, 17)
     for i in range(68):
@@ -212,7 +224,7 @@ def camera():
         camera_body()
         lathe(
             "Hydraulic column",
-            (0, 0, -1600),
+            (0, 0, -1521),
             [
                 (0, 93),
                 (181, 93),
@@ -220,14 +232,14 @@ def camera():
                 (149, 178),
                 (112, 202),
                 (103, 239),
-                (103, 907),
-                (119, 927),
-                (119, 962),
-                (81, 976),
-                (81, 1215),
-                (131, 1238),
-                (131, 1285),
-                (0, 1285),
+                (103, 828),
+                (119, 848),
+                (119, 883),
+                (81, 897),
+                (81, 1136),
+                (131, 1159),
+                (131, 1206),
+                (0, 1206),
             ],
             steel,
         )
@@ -239,17 +251,17 @@ def camera():
             (1184, 116, 56, ebony),
             (1271, 137, 35, nickel),
         ]:
-            roundel("Collar", (0, 0, z - 1600), r, h, m, 4)
+            roundel("Collar", (0, 0, z - 1521 + (0 if z < 400 else -79)), r, h, m, 4)
         ring((0, 0, -556), 275, 15, ebony)
         for i in range(3):
 
             def foot():
                 rod((0, 0, -542), (262, 0, -556), 13, nickel)
-                box("Dolly", (226, 0, -1460), (424, 116, 75), blue, 22)
+                box("Dolly", (226, 0, -1381), (424, 116, 75), blue, 22)
                 for s in S:
-                    box("Fork", (391, 36 * s, -1509), (71, 10, 89), nickel, 6)
-                rod((391, -32, -1541), (391, 32, -1541), 59, rubber)
-                rod((391, -46, -1541), (391, 46, -1541), 21, steel)
+                    box("Fork", (391, 36 * s, -1430), (71, 10, 89), nickel, 6)
+                rod((391, -32, -1462), (391, 32, -1462), 59, rubber)
+                rod((391, -46, -1462), (391, 46, -1462), 21, steel)
 
             pivot("Truck", (0, 0, 0), foot, i * tau / 3)
         box("Tilt head", (0, 0, -279), (286, 315, 102), blue, 16)
@@ -261,10 +273,10 @@ def camera():
                     (x, 525, -182),
                     (x - 66, 405, -594),
                     (-114, 129, -781),
-                    (-136, 92, -1511),
-                    (-263, 289, -1590),
-                    (-304, 933, -1590),
-                    (-554, 1631, -1590),
+                    (-136, 92, -1432),
+                    (-263, 289, -1511),
+                    (-304, 933, -1511),
+                    (-554, 1631, -1511),
                 ],
                 9 if i else 15,
                 rubber,
@@ -283,7 +295,8 @@ def camera():
             154,
         )
 
-    pivot("Dolly camera", (-655, 350, 1600), carriage, 1.151)
+    # Retract the lift with the fork, tyres and steelwork still on the floor.
+    pivot("Dolly camera", (-510, 5, 1521), carriage, 1.421)
 
 
 def screen():
@@ -317,11 +330,11 @@ def screen():
                 box("Side vent", (524 * s, 17 + 8 * i, 12), (2, 4, 524), rubber, 1)
             for z in (-355, 355):
                 screw((473 * s, -87, z), 6, True)
-            rod((330 * s, 0, -411), (330 * s, 0, -1543), 40, nickel)
+            rod((330 * s, 0, -411), (330 * s, 0, -1673), 40, nickel)
             roundel("Mount", (330 * s, 0, -464), 58, 140, ebony, 6)
-            box("Runner", (330 * s, 0, -1570), (130, 760, 60), steel, 19)
+            box("Runner", (330 * s, 0, -1700), (130, 760, 60), steel, 19)
 
-    pivot("Studio monitor", (660, -220, 1690), monitor, -0.933)
+    pivot("Studio monitor", (632, -60, 1592), monitor, -0.933).scale = (0.916, 0.916, 0.92)
 
 
 def studio():
@@ -524,12 +537,37 @@ def toggle_position(row, col):
     return PANEL + V(((col - 3.5) * PITCH, (row - 1.5) * 62, 10))
 
 
+def throw_wear(row):
+    # The bats pivot about Y. Both thumb prints and tool drag follow X.
+    m = texture("#8b8b94", 0.26, 0.37, (1, 15, 3), 0.000031, 0.74)
+    p = Patina(m)
+    l = p.l
+    # One folded distance field for the row. Offset the noise between strips.
+    v = p.node("VectorMath", operation="ADD")
+    p.set(v.inputs[0], p.xyz)
+    p.set(v.inputs[1], (97 * row, 13 * row, 0))
+    oil = p.noise(0.117, (0.48, 1, 1), v.outputs[0])
+    drag = p.noise(0.44, (0.19, 1.35, 1), v.outputs[0])
+    x = l("PINGPONG", p.x, PITCH / 2)
+    touch = l("MULTIPLY", p.band(x, 15, 13), p.band(p.y, 9, 12))
+    intensity = (
+        l("MULTIPLY_ADD", l("LESS_THAN", l("ABSOLUTE", p.x), 191), 0.93, 0.22) if row < 3 else 0.21
+    )
+    scuff = l("MULTIPLY", l("MULTIPLY", touch, intensity), l("ADD", oil, drag))
+    smear = l("MULTIPLY", scuff, p.mask(oil, 0.38, 5))
+    p.tint("#ada5a2", l("MULTIPLY", scuff, 0.75))
+    p.tint("#51403a", l("MULTIPLY", smear, 0.43))
+    p.set(
+        p.bs.inputs["Roughness"], l("MULTIPLY_ADD", smear, -0.19, l("MULTIPLY_ADD", scuff, 0.16, 0.37))
+    )
+    return m
+
+
 def panel():
     x, y, z = PANEL
     box("Console", (x, y, z - 482), (589, 338, 902), cream, 27)
     for h, d, m in [(-56, 25, coral), (-39, 10, nickel), (-23, 22, ebony), (-12, 8, steel)]:
         box("Skirt", (x, y, z + h), (612, 338, d), m, 4)
-    top = texture("#8b8b94", 0.26, 0.37, (1, 15, 3), 0.000031, 0.74)
     plate = texture("#c5b8a8", 0.25, 0.34, (1, 7, 1), 0.000033, 0.67)
     scratch = paint("#c6bdbc", 0.46, 0.72)
     for i in S:
@@ -548,7 +586,7 @@ def panel():
             )
     for row in range(ROWS):
         a, b, c = toggle_position(row, 0)
-        box("Brushed steel", (x, b - 9, z - 4), (550, 61.3, 8), top, 1.8)
+        box("Brushed steel", (x, b - 9, z - 4), (550, 61.3, 8), throw_wear(row), 1.8)
         for s in S:
             for j in S:
                 screw((x + 260 * s, b - 8 + j * 21, z + 0.7))
@@ -596,16 +634,18 @@ def panel():
             )
             for s in S:
                 roundel("Rivet", (x1 + s * 20.6, y1 - 26, z + 1), 1.18, 0.87, nickel, 0.41)
-            for j in range(R.choice((3, 6, 13, 24, 29))):
-                a = U(-0.75, 0.72) + R.choice([0, pi])
-                d = U(12, 23)
+            if row < 3 and 0 < col < 7 and R.random() < 0.61:
+                offset = U(-9, 9)
+                sign = R.choice(S)
+                start = U(11, 16)
+                span = U(4, 10)
                 cord(
-                    "Scuff",
+                    "Slide mark",
                     [
-                        (x1 + (d + t) * cos(a), y1 + (d + t) * sin(a) + 0.2 * sin(t), z + 0.03)
-                        for t in range(R.randint(3, 8))
+                        (x1 + sign * (start + span * t / 4), y1 + offset + 0.16 * sin(t), z + 0.018)
+                        for t in range(5)
                     ],
-                    U(0.048, 0.167),
+                    U(0.056, 0.119),
                     R.choice([blue, scratch]),
                 )
     for s in S:
@@ -1024,31 +1064,119 @@ def balustrade(iron):
         )
 
 
-def stair(i, mat):
-    x, z = -900 - 306 * (i - 1), -190 * i
+def paving(c):
+    m = limestone(c)
+    p = Patina(m)
+    l = p.l
+    seam = l("ADD", p.band(p.x, -21, 81), p.band(p.z, -189, 52))
+    edge = l("MAXIMUM", p.band(p.y, 0, 493), p.band(p.y, -3000, 232))
+    damp = l(
+        "MINIMUM",
+        1,
+        l(
+            "MULTIPLY",
+            l("ADD", edge, l("MULTIPLY", seam, 0.57)),
+            l("MULTIPLY_ADD", p.noise(0.013), 1.8, 0.03),
+        ),
+    )
+    p.tint("#362423", damp)
+    p.set(p.bs.inputs["Roughness"], l("MULTIPLY_ADD", damp, -0.35, 0.59))
+    return m
 
-    # Dished nosing and two lanes worn into each step.
-    def tread(u, v):
-        y = -3000 + 3000 * v
-        wear = exp(-(((v - 0.34) / 0.16) ** 2)) + 0.83 * exp(-(((v - 0.67) / 0.12) ** 2))
-        chip = sum(h * exp(-(((v - b) / w) ** 2)) for h, b, w in damage)
+
+def stair(i, stones, mortar):
+    x, z = -900 - 306 * (i - 1), -190 * i
+    # Extrude whole slabs along the width of the stair. The curve of the
+    # top flows into the softened bullnose, then returns under the lip.
+    profile = [
+        (-303, -202),
+        (-303, -91),
+        (-304, -78),
+        (-307, -72),
+        (-316, -70),
+        (-323, -67),
+        (-327, -61),
+        (-328, -42),
+        (-327, -27),
+        (-324, -17),
+        (-318, -9),
+        (-310, -4),
+        (-298, -1),
+        (-281, 0),
+        (-255, 0),
+        (-211, 0),
+        (-166, 0),
+        (-100, 0),
+        (-48, 0),
+        (0, 0),
+    ]
+    centre = -1466 + U(-117, 103)
+    depth = U(21, 31)
+
+    def point(j, y):
+        dx, h = profile[j]
+        hollow = exp(-(((y - centre) / 584) ** 2))
+        soft = hollow * min(1, max(0, (h + 92) / 48))
         return (
-            x - 345 + 349 * u + (6 * wear + chip) * (1 - u) ** 6,
+            dx + soft * 9 * (dx / -328) ** 4,
             y,
-            z - (1 - u) ** 2 * (16 * wear + chip * 0.59) + 1.3 * sin(v * 39 + i) * sin(2.2 * u + 0.57),
+            h
+            - depth * soft * (dx / -328) ** 1.71
+            + 0.94 * sin(y * 0.014 + i)
+            + 0.45 * cos(y * 0.023 + dx * 0.032),
         )
 
-    damage = [(U(3, 23), U(0.03, 0.97), U(0.003, 0.022)) for j in range(17)]
-    o = surface("Worn nosing", mat, 8, 187, tread, thickness=68)
-    k.bevel(o, 8)
-    box("Riser", (x - 151, -1490, z - 144), (305, 2980, 196), mat, 9)
-    box("Kerb", (x - 150, -2985, z - 20), (304, 159, 310), mat, 14)
-    for j in range(8):
-        y = U(-2720, -150)
-        x1 = x + U(-296, -3)
-        if j < 4:
-            y = U(-116, -36)
-        ball("Grit", (x1, y, z + 2), (U(2, 11), U(3, 9), U(3, 8)), oil)
+    seams = [-2960, U(-2320, -1840), U(-1190, -691), 7]
+    box("Bedding", (x - 148, -1470, z - 117), (292, 2947, 164), mortar, 3)
+    for a, b in zip(seams, seams[1:]):
+        ys = [a + 3, a + 6] + [a + 11 + (b - a - 22) * j / 38 for j in range(39)] + [b - 6, b - 3]
+
+        def course(u, v):
+            y = ys[round(v * (len(ys) - 1))]
+            j = round(u * (len(profile) - 1))
+            dx, y, h = point(j, y)
+            chamfer = max(0, 8 - min(b - y, y - a))
+            return (dx + chamfer * 0.64, y, h - chamfer * 0.6)
+
+        o = surface("Tread and riser", R.choice(stones), len(profile) - 1, len(ys) - 1, course)
+        o.location = (x, 0, z)
+    box("Kerb", (x - 150, -2985, z - 20), (304, 159, 310), stones[0], 14)
+    if i in (3, 8, 11, 15, 19):
+        y = U(-2281, -687)
+        pts = []
+        for j in reversed(range(3, len(profile))):
+            y += U(-16, 22)
+            dx, _, h = point(j, y)
+            pts.append((x + dx - 0.45, y, z + h + 0.54))
+        cord("Hairline fault", pts, 1.35, mortar)
+    for j in range(7):
+        y = U(-201, -31) if j < 5 else U(-2819, -2381)
+        ball("Grit", (x + U(-293, -49), y, z + 1), (U(2, 8), U(3, 7), U(2, 6)), oil)
+
+
+def night(world):
+    # Haze from the town below the crest. Only the camera sees this sky,
+    # leaving the indirect light on the pasted paper and print unchanged.
+    sh = g.Shader(world)
+    l = sh.math
+    d = sh.node("TexCoord").outputs["Normal"]
+    split = sh.node("SeparateXYZ")
+    sh.set(split.inputs[0], d)
+    n = sh.node("TexNoise")
+    sh.set(n.inputs[0], d)
+    sh.set(n.inputs["Scale"], 3.7)
+    glow = l("MULTIPLY_ADD", n.outputs[0], 0.28, l("MULTIPLY_ADD", split.outputs[2], 1.94, 1.108))
+    ramp = sh.node("ValToRGB")
+    sh.set(ramp.inputs[0], glow)
+    ramp.color_ramp.elements[0].color = k.lin("#221423")
+    ramp.color_ramp.elements[1].color = k.lin("#be6c48")
+    for at, c in [(0.34, "#49223b"), (0.67, "#7d3b40")]:
+        ramp.color_ramp.elements.new(at).color = k.lin(c)
+    mix = sh.node("MixRGB")
+    sh.set(mix.inputs[0], sh.node("LightPath").outputs["Is Camera Ray"])
+    sh.set(mix.inputs[1], k.lin("#321932"))
+    sh.set(mix.inputs[2], ramp.outputs[0])
+    sh.set(sh.tree.nodes["Background"].inputs[0], mix.outputs[0])
 
 
 def steps():
@@ -1056,6 +1184,21 @@ def steps():
     stone = [limestone(c) for c in ("#aa8068", "#947360", "#b79b84", "#95796a", "#9f8272")]
     mat = stone[2]
     box("Pointing", (0, 235, 90), (23000, 451, 12000), stone[1])
+    for m in stone:
+        p = Patina(m)
+        v = p.node("NewGeometry").outputs["Position"]
+        pos = p.node("SeparateXYZ")
+        p.set(pos.inputs[0], v)
+        x, y, z = pos.outputs
+        level = p.l("MINIMUM", 0, p.l("MULTIPLY_ADD", x, 0.621, 0.559))
+        tide = p.l("ADD", p.l("SUBTRACT", level, z), p.l("MULTIPLY", 0.56, p.noise(5, (3, 1, 1), v)))
+        damp = p.l(
+            "MULTIPLY",
+            p.l("LESS_THAN", p.l("ABSOLUTE", y), 0.41),
+            p.l("MAXIMUM", 0, p.l("MINIMUM", 1, p.mask(tide, -0.075, 2.8))),
+        )
+        p.tint("#50332a", damp)
+        p.set(p.bs.inputs["Roughness"], p.l("MULTIPLY_ADD", damp, -0.32, 0.63))
     blocks = g.Masonry()
     for j in range(-16, 18):
         for i in range(-9, 13):
@@ -1080,8 +1223,10 @@ def steps():
             rod((x + i * 59, -153, z0 + 570), (x + i * 59, -153, 3923), 27, mat)
     for h, w in [(3460, 140), (3559, 172), (4150, 427), (4310, 551)]:
         box("String course", (0, -w / 2, h), (19500, w, 113), mat, 12)
+    slabs = [paving(c) for c in ("#b79a81", "#9d8371", "#a98876", "#998473", "#c1a88f")]
+    mortar = texture("#362821", 0.03, 0.79, depth=0.002)
     for i in range(24):
-        stair(i + 1, R.choice(stone))
+        stair(i + 1, slabs, mortar)
     for i in range(5):
         for j in range(4):
             box("Flag", (-452 + i * 905, -373 - j * 748, -79), (899, 739, 158), R.choice(stone), 6)
@@ -1233,8 +1378,71 @@ def velvet(c):
     m = texture(c, 0.36, 0.73, (3, 2, 0.72), 0.00019, 0, 0.21)
     p = Patina(m)
     p.tint("#34202a", p.mask(p.noise(0.016, (1, 0.9, 0.24)), 0.5, 1.4))
-    p.set(p.bs.inputs["Sheen Tint"], k.lin("#d98b8d"))
+    l = p.l
+    crush = p.noise(0.013, (1.3, 1.7, 0.64))
+    dust = l("MULTIPLY", p.band(p.z, 0, 171), p.noise(0.044))
+    p.tint("#936758", l("MULTIPLY", dust, 0.87))
+    p.tint("#7e3d46", p.mask(crush, 0.597, 1.9))
+    p.set(p.bs.inputs["Sheen Tint"], k.lin("#d99296"))
+    p.set(p.bs.inputs["Sheen Weight"], l("MULTIPLY_ADD", crush, -0.49, 0.55))
+    p.set(p.bs.inputs["Sheen Roughness"], l("MULTIPLY_ADD", crush, 0.61, 0.24))
+    p.relief(p.noise(0.185, (2, 2, 0.15)), 0.00033)
     return m
+
+
+def jamb(s):
+    # Carved water leaves over bole, between two mouldings. The raised
+    # centres take the polish. The leaf metal is thinnest at hand height.
+    gilt = texture("#dc9e42", 0.092, 0.29, (1, 2, 4), 0.0001, 0.87)
+    bole = texture("#6e281d", 0.022, 0.65, (2, 1, 2), 0.00024)
+    p = Patina(gilt)
+    l = p.l
+    pos = p.node("SeparateXYZ")
+    p.set(pos.inputs[0], p.node("NewGeometry").outputs["Position"])
+    contact = l("MULTIPLY", p.band(pos.outputs[2], 1.046, 0.57), 0.105)
+    wear = l("ADD", l("MULTIPLY_ADD", p.noise(0.008), 0.35, p.noise(0.081, (1.6, 1, 0.7))), contact)
+    chips = l("MAXIMUM", 0, l("MINIMUM", 1, p.mask(wear, 0.881, 24)))
+    p.tint("#873122", chips)
+    p.set(p.bs.inputs["Roughness"], l("MULTIPLY_ADD", chips, 0.3, 0.29))
+    p.set(p.bs.inputs["Metallic"], l("MULTIPLY_ADD", chips, -0.81, 0.91))
+    p.relief(wear, 0.00049)
+    x = 626 * s
+    box("Bole", (x, 336, 1875), (162, 151, 3750), bole, 7)
+    for dx, w, y, depth, m in [
+        (-76, 9, 255, 30, gilt),
+        (-65, 12, 261, 25, gilt),
+        (-44, 25, 247, 50, gilt),
+        (-18, 7, 249, 30, gilt),
+        (23, 87, 261, 12, bole),
+        (68, 11, 245, 44, gilt),
+        (76, 6, 236, 29, gilt),
+    ]:
+        box("Rebate", (x + s * dx, y, 1875), (w, depth, 3748), m, min(4, w * 0.38))
+    for dx, r in [(-76, 6), (-46, 18), (-26, 4), (-9, 4), (63, 8)]:
+        rod((x + s * dx, 225, 0), (x + s * dx, 225, 3750), r, gilt)
+    for j in range(19):
+        z = 81 + j * 126
+        for hand in S:
+
+            def leaf(u, v):
+                f = 2 * u - 1
+                w = 15 * sin(pi * v) ** 0.78
+                centre = 16 + 11 * sin(pi * (v - 0.2))
+                xx = x + s * (23 + hand * (centre + f * w - 13 * v * v))
+                zz = z + 151 * v + 8 * f * sin(v * pi)
+                yy = (
+                    255
+                    - (16 + 21 * (1 - v)) * sin(pi * v) ** 0.74 * (1 - 0.61 * abs(f) ** 0.75)
+                    - 4 * cos(5 * f) * sin(pi * v)
+                )
+                return xx, yy, zz
+
+            surface("Water leaf", gilt, 18, 30, leaf, thickness=2)
+            cord("Midrib", [leaf(0.5, k / 33) for k in range(1, 33)], 1.9, gilt)
+        if j % 2 == 0:
+            for h, w, d in [(0, 183, 166), (19, 199, 185), (36, 190, 177)]:
+                if j in (0, 2):
+                    box("Base rail", (x, 301, z + h), (w, d, 19), gilt, 5)
 
 
 def house():
@@ -1261,6 +1469,7 @@ def house():
 
     surface("Velvet grand drape", plum, 684, 80, curtain, thickness=5)
     for s in S:
+        jamb(s)
         x = 771 * s
         for i in range(8):
             rod((x + i * s * 30, 544, 0), (x + i * s * 30, 544, 3600), 21, gold)
@@ -1358,46 +1567,56 @@ def house():
     )
     for z, r in ((27, 137), (79, 57), (181, 36), (618, 39), (717, 59), (742, 43)):
         roundel("Gilding", (0, 0, z), r, 9, gold, 3)
-    roundel("Table", (0, 0, 808), 278, 35, wood, 8)
+    roundel("Table", (0, 0, 809), 247, 31, wood, 8)
     damask = velvet("#881a36")
 
+    def ripple(a, v):
+        phase = (
+            13 * a
+            + 0.64 * sin(4 * a + 0.41)
+            + 0.32 * sin(9 * a + v)
+            + 0.16 * cos(2 * a - 2 * v)
+            + 0.22 * sin(7 * a - 2 * v)
+        )
+        gather = sin(phase) + 0.26 * sin(2 * phase + 0.55) + 0.1 * cos(3 * phase - 0.31)
+        return gather * (1 + 0.21 * sin(3 * a + v) + 0.11 * cos(5 * a - 0.56 * v)) + 0.22 * cos(
+            19 * a + 0.3 + v
+        )
+
     def cascade(a, v):
-        t = 15 * a
-        p = t + 0.47 * sin(7 * a + v) + 0.32 * sin(4 * a + 0.5) + 0.21 * sin(17 * a)
-        fold = sin(p) + 0.31 * sin(2 * p + 0.21) + 0.11 * cos(3 * p)
-        r = 292 + (6 + v * 24) * v**0.56 * fold - 17 * v + 5 * sin(7 * a) * v
-        z = TABLE - 8 - 155 * v + v**3 * (6 * sin(4 * a + 0.9) - 4 * cos(p * 0.93) * sin(a * 2))
+        fold = ripple(a, v)
+        # Gravity draws the folds down immediately beyond the overhang.
+        # The corners of a square cloth would hang further than its sides.
+        r = 276 + 28 * sin(v * 1.7) + 17 * v**3 + (7 + 23 * (1 - exp(-7 * v)) + 18 * v) * fold
+        z = TABLE - 7 - 740 * v + v * v * (12 * sin(4 * a + 0.76) + 7 * cos(3 * a) - 4 * fold)
         return V((r * cos(a), r * sin(a), z))
 
     def cloth(u, v):
-        a = u * tau
-        if v < 0.5:
-            r = 584 * v
-            return (
-                r * cos(a),
-                r * sin(a),
-                TABLE
-                - 8 * (v * 2) ** 46
-                + (0.14 * sin(9 * a) + 0.84 * cos(11 * a + 0.44)) * (2 * v) ** 4,
-            )
-        return cascade(a, 2 * v - 1)
+        a = tau * u
+        t = 4 * v
+        if t <= 1:
+            fold = ripple(a, 0)
+            r = 276 * t + 7 * fold * t**7
+            z = TABLE - 7 * t**74 + 3.68 * fold * t**10 + 1.26 * cos(3 * a + 0.1) * t**5
+            return (r * cos(a), r * sin(a), z)
+        return cascade(a, ((t - 1) / 3) ** 1.54)
 
-    surface("Baize", damask, 436, 68, cloth, True, 2)
-    for v in (0.83, 0.86, 0.97, 1):
+    surface("Falling damask", damask, 435, 140, cloth, True, 1.5)
+    for v, d in ((0.958, 1), (0.965, 1.6), (0.992, 1.4), (1, 2.65)):
         cord(
             "Braid",
             [
-                cascade(tau * i / 640, v) + V((2 * cos(tau * i / 640), 2 * sin(tau * i / 640), 0))
-                for i in range(640)
+                cascade(tau * i / 880, v) + V((2 * cos(tau * i / 880), 2 * sin(tau * i / 880), 0))
+                for i in range(880)
             ],
-            1.6,
+            d,
             gold,
             True,
         )
     # Bunched and twisted bullion, each pair independently cut.
     for i in range(358):
         a = tau * i / 358
-        h = U(46, 56)
+        h = U(57, 62)
         p = cascade(a, 1)
         for sign in S:
 
@@ -1415,25 +1634,53 @@ def house():
             o.data.bevel_resolution = 0
 
 
+def brim_height(a, v):
+    return (
+        BRIM
+        + (11 * v**2 + 13 * v**5) * cos(a) ** 4
+        - (8 * v**1.44 + 2 * v**3) * sin(a) ** 4
+        + 1.8 * sin(2 * a) * v
+    )
+
+
 def hat():
-    plush = texture("#19151c", 0.82, 0.54, (1.4, 1, 0.27), 0.000076, 0.08, 0.25)
+    # Directional silk nap. Long highlights disappear over the rubbed
+    # places at the quarter points and where the crown has buckled.
+    plush = texture("#110e12", 0.92, 0.37, (1.3, 1.3, 0.17), 0.000055, 0.14, 0.38)
     p = Patina(plush)
-    p.tint("#62525a", p.mask(p.noise(0.026, (1.7, 1, 0.44)), 0.56, 2.2))
-    p.set(p.bs.inputs["Sheen Tint"], k.lin("#97818a"))
-    p.set(p.bs.inputs["Sheen Weight"], p.l("MULTIPLY", 0.46, p.noise(0.043, (1, 1, 0.23))))
-    silk = texture("#3e0e1e", 0.37, 0.37, (1, 2, 1), 0.000033, 0, 0.16)
-    band = texture("#372935", 0.85, 0.39, (1, 1, 6), 0.000053, 0.06)
-    leather = texture("#311f1b", 0.34, 0.41, depth=0.000082)
-    trim = paint("#120e11", 0.32, 0.15)
+    l = p.l
+    lay = p.noise(0.08, (1.5, 1.5, 0.16))
+    grip = l("MULTIPLY", p.band(l("ABSOLUTE", p.x), 72, 38), p.band(p.z, TABLE + 78, 58))
+    thumb = l("MULTIPLY", grip, l("MULTIPLY_ADD", lay, 1.7, 0.25))
+    p.tint("#3e3035", l("MULTIPLY", thumb, 0.71))
+    p.tint("#30252c", p.mask(lay, 0.55, 1.3))
+    p.set(p.bs.inputs["Roughness"], l("MULTIPLY_ADD", thumb, 0.21, 0.31))
+    p.set(p.bs.inputs["Sheen Tint"], k.lin("#cbbabe"))
+    p.set(p.bs.inputs["Sheen Weight"], l("MULTIPLY_ADD", thumb, -0.37, 0.54))
+    p.set(p.bs.inputs["Sheen Roughness"], 0.49)
+    p.set(p.bs.inputs["Anisotropic"], 0.68)
+    p.set(p.bs.inputs["Tangent"], (0, 0, 1))
+    p.set(p.bs.inputs["Specular IOR Level"], 0.74)
+    silk = texture("#e6c390", 0.46, 0.31, (2, 2, 0.27), 0.000025, 0.11, 0.31)
+    p = Patina(silk)
+    p.tint("#955c3f", p.mask(p.noise(0.051, (1, 1, 1.5)), 0.582, 3))
+    p.tint("#74492a", p.mask(p.noise(0.24), 0.62, 2))
+    band = texture("#2c1924", 0.71, 0.56, (0.3, 0.3, 3.7), 0.000048, 0.11, 0.09)
+    p = Patina(band)
+    rib = p.l("SINE", p.l("MULTIPLY", p.z, 7.6))
+    p.relief(rib, 0.000078)
+    p.tint("#51373f", p.l("MULTIPLY", rib, 0.61))
+    leather = texture("#311f1b", 0.34, 0.52, depth=0.000082)
+    trim = paint("#140f16", 0.41, 0.15)
 
     def shell(a, v):
         r = 99 + 6 * (1 - v) ** 3 - 7 * sin(v * pi)
         dent = (
-            exp(-(((cos(a) + 0.46) / 0.33) ** 2) - ((v - 0.29 - 0.15 * cos(a)) / 0.16) ** 2)
+            exp(-(((cos(a) + 0.54) / 0.31) ** 2) - ((v - 0.40 - 0.22 * cos(a)) / 0.115) ** 2)
             if sin(a) < 0
             else 0
         )
-        r -= 20 * dent
+        r -= 24 * dent
         return V((0.945 * r * cos(a), 1.087 * r * sin(a), TABLE + v * 161))
 
     felt = surface("Silk plush", plush, 192, 68, lambda u, v: shell(tau * u, v), True, 2.3)
@@ -1444,23 +1691,35 @@ def hat():
     def brim(a, v):
         w = 0.945 * 99 + 57 * v
         h = 1.087 * 99 + 58 * v
-        return V(
-            (w * cos(a), h * sin(a), BRIM - v * v * (18 * cos(a) ** 4 - 4 * sin(a) ** 2) + 3.6 * v**5)
-        )
+        return V((w * cos(a), h * sin(a), brim_height(a, v)))
 
-    surface("Turned brim", plush, 208, 27, lambda u, v: brim(tau * u, v), True, 4.4)
-    for v in (0.953, 0.99, 1):
-        cord(
-            "Bound edge",
-            [brim(tau * i / 208, v) - V((0, 0, 1.4)) for i in range(208)],
-            2.65 if v == 1 else 1.22,
-            band,
-            True,
+    surface("Turned brim", plush, 224, 35, lambda u, v: brim(tau * u, v), True, -4)
+
+    def binding(u, v):
+        a = u * tau
+        w, d = interpolate(
+            [
+                (0.898, 0.18),
+                (0.907, 0.64),
+                (0.973, 0.67),
+                (1, 0),
+                (1.034, -1.4),
+                (1.04, -3.2),
+                (1.015, -4.3),
+                (0.975, -4.8),
+                (0.91, -4.5),
+            ],
+            v,
         )
+        return brim(a, min(1, w)) + V((max(w - 1, 0) * 57 * cos(a), max(w - 1, 0) * 58 * sin(a), d))
+
+    surface("Bound ribbon", band, 224, 38, binding, True, 0.41)
+    for t in (0.13, 0.48, 0.88):
+        cord("Binding welt", [binding(i / 224, t) for i in range(224)], 0.57, trim, True)
     for name, m, t, b in [
-        ("Ribbed silk band", band, 0.759, 0.96),
-        ("Sweatband", leather, 0.72, 1.006),
-        ("Lining", silk, 0.01, 0.721),
+        ("Ribbed silk band", band, 0.713, 0.984),
+        ("Sweatband", leather, 0.615, 0.908),
+        ("Lining", silk, 0.025, 1.014),
     ]:
 
         def face(u, v):
@@ -1471,21 +1730,36 @@ def hat():
                 if m == band
                 else -4.6
                 if m == leather
-                else -8.1 + 1.65 * sin(22 * a + 3 * v) * (1 - v**4)
+                else -9.1 + (1.43 + 1.16 * sin(a * 7)) * sin(26 * a + 2 * v) * (1 - v**11)
             )
             return (q.x + dr * cos(a), q.y + dr * sin(a), q.z)
 
         surface(name, m, 192, 22, face, True, 1.1)
         for v in (0.015, 0.98):
             cord("Welting", [face(i / 192, v) for i in range(192)], 0.93, trim, True)
-    # A continuous folded welt encloses both raw edges of the gathered lining.
-    cord(
-        "Lining seam",
-        [shell(a, 0.721) - V((6 * cos(a), 6 * sin(a), 0)) for a in (tau * j / 192 for j in range(192))],
-        2.43,
-        leather,
-        True,
-    )
+    for i in range(2):
+        cord(
+            "Satin roll",
+            [
+                V(((87 + i * 4) * cos(a), (101 + i * 4) * sin(a), BRIM + 1.03))
+                for a in (tau * j / 256 for j in range(256))
+            ],
+            2.45,
+            silk,
+            True,
+        )
+    for j in range(43):
+        a = tau * j / 43
+        cord(
+            "Petersham",
+            [
+                shell(b, 0.719 + j * 0.0061) + V((2.05 * cos(b), 2.05 * sin(b), 0))
+                for b in (tau * k / 144 for k in range(144))
+            ],
+            0.31,
+            band,
+            True,
+        )
     roundel("Crown pad", (0, 0, TABLE + 2), 100, 4, silk, 2)
     for i in range(115):
         a = tau * i / 115
@@ -1501,17 +1775,21 @@ def hat():
 
             def point(u, v):
                 return (
-                    s * (6 + 31 * u),
-                    4 * u * u - 6 * sin(u * pi) + 3.6 * sin(v * 3 * pi + u),
-                    (v - 0.5) * (22 + 11 * u) + s * 4 * u,
+                    s * (5 + 37 * u),
+                    5 * u * u - 3 * sin(u * pi) + 1.95 * sin(v * 3 * pi + u),
+                    (v - 0.5) * (27 + 8 * u) + s * 4 * u,
                 )
 
             surface("Ribbon", band, 26, 24, point, thickness=1.2)
-        box("Keeper", (0, -2, 0), (16, 12, 30), band, 4)
+        for v in (0.037, 0.972):
+            cord("Fold", [point(i / 34, v) for i in range(35)], 0.53, trim)
+        box("Keeper", (0, -2, 0), (15, 9, 35), band, 2)
+        for i in S:
+            rod((6 * i, -6, -16), (6 * i, -6, 16), 0.48, trim)
 
-    pivot("Side bow", (65, -72, BRIM - 23), bow, 0.71)
+    pivot("Side bow", (62, -84, BRIM - 29), bow, 0.71)
     paint_thread = paint("#937670", 0.58)
-    for v in (0.785, 0.906):
+    for v in (0.739, 0.959):
         for i in range(46):
             a = pi + pi * i / 46
             cord(
@@ -1522,21 +1800,39 @@ def hat():
             )
 
 
-def stage_lights():
-    o = light((-665, -495, 2220), 143, "#fffcf8", 112)
+def house_bounce(world):
+    # A warm reflection of the house in the gloss, shaped like a tall
+    # return wall. Leaves the shadow of the single spot undisturbed.
+    p = g.Shader(world)
+    l = p.math
+    n = p.node("TexCoord").outputs["Normal"]
+    dot = p.node("VectorMath", operation="DOT_PRODUCT")
+    p.set(dot.inputs[0], n)
+    p.set(dot.inputs[1], (-0.792, 0.581, -0.186))
+    wall = l("POWER", l("MAXIMUM", 0, dot.outputs["Value"]), 22)
+    rim = p.node("VectorMath", operation="DOT_PRODUCT")
+    p.set(rim.inputs[0], n)
+    p.set(rim.inputs[1], (-0.49, -0.823, -0.284))
+    return_light = l("POWER", l("MAXIMUM", 0, rim.outputs["Value"]), 14)
+    fill = l(
+        "MULTIPLY_ADD",
+        wall,
+        l("MULTIPLY_ADD", p.node("LightPath").outputs["Is Glossy Ray"], 66, 19),
+        0.61,
+    )
+    p.set(p.tree.nodes["Background"].inputs[1], l("MULTIPLY_ADD", return_light, 24, fill))
+
+
+def stage_lights(back=False):
+    # One warm follow spot, with a penumbra from the physical aperture.
+    src = (305, 702, 1580) if back else (-479, -958, 2415)
+    target = (0, 0, 1205) if back else (-60, -110, 1029)
+    o = light(src, 178 if back else 340, "#fff4e6", 87)
+    o.name = "Follow spot"
     o.data.type = "SPOT"
-    o.data.spot_size = 0.49
-    o.data.spot_blend = 0.61
-    o.rotation_euler = (V((0, 0, 1)) - o.location).to_track_quat("-Z", "Y").to_euler()
-    light((206, 365, 1418), 29, "#ffd8b4", 211, (0, 0, 1060), 134)
-    light((440, -810, 1362), 5, "#fff5f2", 570, (0, 0, 1050), 237)
-    light((-550, -364, 984), 2.3, "#ffe6ce", 144, (0, 0, 906), 294)
-    light((-641, -929, 1406), 4, "#ffe1bd", 275, (0, 0, 957), 480)
-    for s in S:
-        light((s * 459, 519, 50), 9, "#ff9871", 311, (s * 435, 991, 1371))
-    for s in S:
-        light((s * 660, -217, 1423), 11, "#ffcd87", 351, (s * 821, 471, 946))
-    light((-121, 594, 681), 1.7, "#ffb6a4", 211, (80, 1041, 1154))
+    o.data.spot_size = 0.55 if back else 0.342
+    o.data.spot_blend = 0.79
+    o.rotation_euler = (V(target) * 0.001 - o.location).to_track_quat("-Z", "Y").to_euler()
 
 
 def locks(name, points, radii, mat):
@@ -1607,7 +1903,7 @@ def coat(o, count, mat, flow):
 def plush_flow(x, y, z):
     import numpy as np
 
-    return (x * 0.0009, np.cos(x * 0.05) * 0.25, np.ones_like(z)), 1.36, 0.41
+    return (x * 0.0009, np.cos(x * 0.05) * 0.13, np.ones_like(z)), 1.86, 0.36
 
 
 def interpolate(rows, t):
@@ -1650,7 +1946,7 @@ def head_point(u, v):
     brow = exp(-(((y + 52) / 19) ** 2) - ((z - 153) / 6) ** 2)
     cheek = exp(-(((y + 38) / 26) ** 2) - ((z - 117) / 17) ** 2)
     pads = exp(-(((y + 99) / 13) ** 2) - ((z - 109) / 9) ** 2)
-    x += cos(a) * (7.6 * cheek - 4.55 * orbit + 5.3 * brow + 7.1 * pads)
+    x += cos(a) * (7.6 * cheek - 6.5 * orbit + 6.15 * brow + 7.1 * pads)
     y += 3.7 * exp(-((x / 2.3) ** 2) - ((y + 110) / 8) ** 2 - ((z - 107) / 7) ** 2)
     # Cleave the very short coat on either side of the philtrum.
     y -= 3.4 * exp(-(((abs(x) - 9) / 6) ** 2) - ((y + 108) / 9) ** 2 - ((z - 108) / 8) ** 2)
@@ -1663,7 +1959,7 @@ def eye(s, coat_mat):
     axis = V((0.89 * s, -0.42, 0.15)).normalized()
     across = V((-axis.y, axis.x, 0)).normalized()
     up = axis.cross(across)
-    base = V((32.65 * s, -53, 141))
+    base = V((30.95 * s, -53, 141))
     rim = paint("#995851", 0.46)
     lid = paint("#e6bbaf", 0.47)
     red = paint("#ad4743", 0.195, 0.07)
@@ -1671,15 +1967,16 @@ def eye(s, coat_mat):
     iris = paint("#e68d76", 0.31)
     pupil = paint("#540e19", 0.135, 0.13)
     bs = pupil.node_tree.nodes["Principled BSDF"]
-    bs.inputs["Coat Weight"].default_value = 0.52
+    bs.inputs["Coat Weight"].default_value = 0.28
+    bs.inputs["Specular IOR Level"].default_value = 0.24
     bs.inputs["Coat Roughness"].default_value = 0.078
 
     def curve(a):
         return V(
             (
-                10.42 * cos(a),
-                6.84 * sin(a) * (1 - 0.025 * cos(2 * a)) + 0.94 * s * cos(a),
-                2.16 - 1.49 * cos(2 * a),
+                10.23 * cos(a),
+                6.26 * sin(a) * (1 - 0.12 * cos(2 * a)) + 0.94 * s * cos(a),
+                2.76 - 1.26 * cos(2 * a) + 0.75 * sin(a),
             )
         )
 
@@ -1704,12 +2001,12 @@ def eye(s, coat_mat):
                 U(0.029, 0.098),
                 R.choice([iris, blood]),
             )
-        ball("Fundus", (0, 0, 5.72), (5.16, 5.01, 0.77), pupil)
+        ball("Fundus", (0, 0, 4.83), (5.39, 5.16, 2.17), pupil)
         for t in (0, 1):
             cord(
                 "Lid edge",
                 [curve(tau * i / 96) + V((0, 0, t * 0.43)) for i in range(96)],
-                1.33 - t * 0.86,
+                0.83 - t * 0.52,
                 lid if not t else rim,
                 True,
             )
@@ -1717,7 +2014,7 @@ def eye(s, coat_mat):
         def eyelid(u, v):
             a = tau * u
             q = curve(a)
-            return q + V((v * 4.3 * cos(a), v * 4.5 * sin(a), 1.49 * sin(v * pi) - v * 4.36))
+            return q + V((v * 6.7 * cos(a), v * 6.9 * sin(a), 2.2 * sin(v * pi) - v * 4.25))
 
         lid_skin = surface("Orbital ridge", coat_mat, 96, 9, eyelid, True)
         lid_skin.data.flip_normals()
@@ -1725,16 +2022,22 @@ def eye(s, coat_mat):
         import numpy as np
 
         coat(
-            lid_skin, 4600, coat_mat, lambda x, y, z: ((x * 0.11, y * 0.17, np.zeros_like(z)), 2, 0.79)
+            lid_skin,
+            6600,
+            coat_mat,
+            lambda x, y, z: ((x * 0.11, y * 0.17, np.zeros_like(z)), 2.3, 1.16),
         )
-        lash = paint("#b89885", 0.66)
-        for i in range(34):
-            a = U(0.27, 2.84)
+        lash = paint("#a78a79", 0.66)
+        for i in range(72):
+            a = U(0.22, 2.96)
             q = curve(a)
-            h = U(1, 4)
+            h = U(2, 4.2)
             cord(
                 "Lash",
-                [q + V((t * cos(a), h * t * t, 1.3 + t * h)) for t in (0, 0.28, 0.65, 1)],
+                [
+                    q + V((t * 1.9 * cos(a) + s * t, -0.48 * t + 0.69 * h * t * t, 0.77 + t * h))
+                    for t in (0, 0.28, 0.65, 1)
+                ],
                 0.064,
                 lash,
             )
@@ -1744,52 +2047,93 @@ def eye(s, coat_mat):
 
 def muzzle():
     skin = texture("#e69f97", 1.3, 0.61, depth=0.000032)
-    lining = paint("#b36660", 0.62)
-    coat_white = paint("#fff6ef", 0.48)
-    cleft = paint("#804745", 0.59)
-    nostril = paint("#5a2724", 0.76)
+    coat_white = paint("#fff6ef", 0.56)
+    cleft = paint("#734441", 0.68)
+    nostril = paint("#4b2523", 0.82)
+    fold = texture("#d28e85", 1.07, 0.66, depth=0.000019)
+
+    def pad(x, z):
+        # Convex, hairless pad set into the bridge. The midline stays
+        # attached to the top of the philtrum while the wings dilate.
+        return V((x, -114.73 + 0.058 * x * x + 0.091 * (z - 115.3) ** 2, z))
 
     def nose():
-        # The two slits taper into the cleft between the mobile lips.
-        def tip(q):
-            return V(
-                (s * (0.17 + 8.6 * q), -112.9 + 2.17 * q * q, 113.1 + 5.4 * q + 0.65 * sin(q * tau))
-            )
+        def skin_point(u, v):
+            x = 10.3 * (2 * u - 1)
+            z = 116 + 5.61 * (2 * v - 1)
+            return pad(x, z) + V((0, 1.05 * ((z - 115) / 6) ** 4, 0))
+
+        surface("Nose leather", skin, 65, 40, skin_point)
 
         for s in S:
 
-            def ala(u, v):
-                ridge = sin(pi * u) ** 0.75
-                d = v * 2 - 1
-                return tip(u) + V((-0.78 * d * s, 0.31 * d * d - 1.08 * ridge, 1.36 * d * ridge))
+            def slit(u, v, open_=0):
+                x = s * (0.07 + 8.1 * u)
+                thick = sin(pi * u) ** 0.84 * (0.28 + 0.22 * u + 0.89 * open_)
+                z = 112.7 + 5.15 * u - 0.39 * sin(tau * u) + thick * (2 * v - 1)
+                return pad(x, z) + V((0, -0.104, 0))
 
-            def slit(u, v):
-                d = sin(pi * u) ** 0.83
-                return tip(u) + V((0, -1.12 * d - 0.084, (2 * v - 1) * (0.38 + u) * d))
+            def ala(u, v, open_=0):
+                pt = slit(u, side, open_)
+                expand = v * (1.36 + 1.04 * u) * sin(pi * u) ** 0.73
+                pt = pad(pt.x, pt.z + (side * 2 - 1) * expand)
+                pt.y += 0.39 * v**3 - 0.11 - 0.42 * sin(pi * v) * sin(pi * u)
+                return pt
 
-            surface("Ala", lining, 38, 14, ala, thickness=0.32)
-            surface("Nostril", nostril, 38, 8, slit)
-
-            def bridge(u, v):
-                p = tip(u)
-                return p + V(
-                    (
-                        -s * 0.22 * v,
-                        -0.86 * sin(pi * u) + 6 * v**1.1 + 0.92 + 1.4 * u**2,
-                        0.97 * sin(pi * u) + v * (6.6 - 3.4 * u),
-                    )
-                )
-
-            surface("Bridge", skin, 40, 20, bridge, thickness=0.39)
-        path([(0, -110.4, 105), (0, -112.3, 109), (0, -113.4, 113)], 0.27, cleft)
+            for side in (-1, 0, 1):
+                shape = slit if side < 0 else ala
+                name = ("Nostril", "Lower rim", "Upper rim")[side + 1] + " " + str(s)
+                o = surface(name, nostril if side < 0 else fold, 44, 10, shape)
+                o.shape_key_add(name="Basis")
+                opened = o.shape_key_add(name="Open")
+                for i, v in enumerate(opened.data):
+                    v.co = shape((i % 45) / 44, (i // 45) / 10, 1)
+        path(
+            [(0, -111.65, 103), (0, -113.44, 108), (0, -114.25, 112.12), (0, -114.19, 113)],
+            0.32,
+            cleft,
+            2,
+        )
 
     pivot("Nares", (0, 0, 0), nose)
+    import numpy as np
+
     for s in S:
+
+        def lip(u, v):
+            a = u * tau
+            x, y, z, w, h = interpolate(
+                [
+                    (0.32, -110, 107, 0.04, 0.17),
+                    (1.36, -108.3, 107, 4.5, 5.3),
+                    (5, -107, 107, 6.6, 6.45),
+                    (10, -105, 106, 7.7, 7.3),
+                    (14, -102, 106, 5.7, 6.8),
+                    (19, -96, 107, 0.04, 0.05),
+                ],
+                v,
+            )
+            return s * x, y + cos(a) * w, z + sin(a) * h
+
+        o = surface("Upper lip " + str(s), coat_white, 56, 48, lip, True)
+        if s < 0:
+            o.data.flip_normals()
+            o.data.update()
+        coat(
+            o,
+            8100,
+            coat_white,
+            lambda x, y, z: (
+                (s * np.ones_like(x), 0.025 * (x - 9 * s), -0.42 * np.ones_like(x)),
+                2.37,
+                0.97,
+            ),
+        )
         path(
-            [(0, -109.6, 104), (3 * s, -109, 102), (8 * s, -106, 100), (12 * s, -104, 98)],
-            0.36,
+            [(0, -111.2, 103), (2 * s, -111.1, 101), (6 * s, -108.7, 99.5), (12 * s, -105, 99.2)],
+            0.31,
             cleft,
-            3,
+            2,
         )
         paths = []
         for i in range(25):
@@ -1832,24 +2176,29 @@ def rabbit():
     white = paint("#f7eee8", 0.71)
     fur = paint("#faf6f4", 0.63)
 
-    def animal():
+    def head():
         o = surface("Cheeks", white, 136, 116, head_point, True)
         o.data.flip_normals()
         o.data.update()
         coat(o, 269000, fur, brow_flow)
-        body = surface("Breast", white, 104, 82, trunk, True)
-        coat(body, 202000, fur, body_flow)
         for s in S:
             eye(s, white)
         muzzle()
         for s in S:
-            ear = pivot("Listening " + str(s), (18 * s, -3, 159), lambda: pinna(s, white, fur))
+            ear = pivot("Listening " + str(s), (18 * s, -3, 159), lambda: pinna(s, fur))
             ear.rotation_mode = "ZXY"
             ear.rotation_euler = (
                 -0.23 if s == 1 else -0.071,
                 s * (0.255 if s == 1 else 0.194),
                 s * 0.48,
             )
+
+    def animal():
+        body = surface("Breast", white, 104, 82, trunk, True)
+        coat(body, 215000, fur, body_flow)
+        for s in S:
+            foreleg(s, white, fur)
+        pivot("Low carriage", (0, -5, -11), head)
 
     pivot("Watchful", (0, 0, BRIM - 16), animal, -0.518)
 
@@ -1880,71 +2229,181 @@ def body_flow(x, y, z):
 def trunk(u, v):
     z, cy, r, d = interpolate(
         [
-            (-156, 5, 4, 12),
-            (-138, 10, 67, 74),
-            (-75, 11, 73, 76),
-            (-12, 12, 67, 73),
-            (32, 7, 63, 76),
-            (64, 8, 52, 67),
-            (90, 9, 41, 53),
-            (123, -3, 39, 43),
-            (146, -6, 30, 31),
-            (153, -9, 2, 3),
+            (-143, 4, 5, 12),
+            (-128, 9, 66, 72),
+            (-73, 8, 73, 74),
+            (-14, 8, 75, 80),
+            (23, 5, 75, 85),
+            (51, 5, 72, 84),
+            (74, 6, 62, 80),
+            (96, 8, 48, 62),
+            (115, 3, 42, 50),
+            (136, -1, 34, 35),
+            (154, -9, 1, 2),
         ],
         v,
     )
     a = tau * u
     x = r * cos(a)
     y = cy + d * sin(a)
-    shoulder = exp(-(((z - 36) / 33) ** 2) - ((abs(x) - 42) / 13) ** 2)
-    y -= 11 * shoulder * (sin(a) < 0) + 7 * exp(-(((z - 35) / 18) ** 2) - ((y + 58) / 21) ** 2)
-    x += 5 * cos(a) * shoulder
+    shoulder = exp(-(((z - 77) / 31) ** 2) - ((abs(x) - 46) / 15) ** 2)
+    dewlap = exp(-(((z - 70) / 19) ** 2) - ((y + 68) / 23) ** 2 - (x / 35) ** 2)
+    y -= 12 * shoulder * (sin(a) < 0) + 12 * dewlap
+    x += 4 * cos(a) * shoulder
+    z += 4 * shoulder
     return x, y, z
 
 
-def pinna(s, white, fur):
+def foreleg(s, white, fur):
+    import numpy as np
+    from math import atan2
+
+    def rest(x, y):
+        # Transform the paw into the hat frame to follow the raised sides.
+        X = x * cos(0.518) + y * sin(0.518)
+        Y = y * cos(0.518) - x * sin(0.518)
+        a = atan2(Y / 165, X / 150)
+        reach = ((X / 150) ** 2 + (Y / 165) ** 2) ** 0.5
+        return brim_height(a, max(0, min(1, 1 + (reach - 1) * 2.77))) - (BRIM - 16)
+
+    def profile(u, v):
+        a = tau * u
+        x, y, z, w, h = interpolate(
+            [
+                (43, -13, 70, 3, 4),
+                (46, -33, 58, 18, 23),
+                (46, -57, 48, 17, 20),
+                (45, -77, 43, 15.5, 17.5),
+                (47, -98, 37, 14, 16),
+                (43, -116, 30, 15, 12),
+                (41, -131, 28, 14, 11),
+                (41, -142, 26, 13.7, 9),
+                (41, -148, 24, 8, 5),
+                (41, -150, 23, 0.1, 0.1),
+            ],
+            v,
+        )
+        X = s * (x + w * cos(a))
+        t = max(0, min(1, (-y - 89) / 39))
+        y += (7 - s * 4) * t
+        gap = sum(exp(-(((X - s * 41 - offset) / 1.18) ** 2)) for offset in (-7, 0, 7))
+        tip = exp(-(((v - 0.845) / 0.105) ** 2))
+        y += tip * (gap * 3.6 + 0.021 * (X - s * 41) ** 2)
+        z += sin(a) * (h - 4.7 * gap * tip)
+        z += t * (rest(X, y) - 16)
+        return X, y, z
+
+    o = surface("Forepaw", white, 96, 75, profile, True)
+    if s < 0:
+        o.data.flip_normals()
+        o.data.update()
+
+    def flow(x, y, z):
+        guard = np.clip((y + 149) / 68, 0, 1)
+        return (
+            ((x - s * 41) * 0.027, -np.ones_like(z), -0.56 * np.ones_like(z)),
+            2.6 + 5.8 * guard,
+            1.12 + 1.85 * guard,
+        )
+
+    coat(o, 51200, fur, flow)
+    claw = texture("#e7c398", 0.41, 0.51, depth=0.000045)
+    for j in (-1.5, -0.5, 0.5, 1.5):
+        x = s * 41 + j * 6.6
+        y = -144 - 4 * s + 2.3 * j * j
+
+        def tip(u, v):
+            a = tau * u
+            h = (1 - v**1.62) * 1.33
+            return (x + h * cos(a), y + 11 * (1 - v), rest(x, y) + 5.5 - 3.4 * v * v + h * sin(a))
+
+        surface("Horn tip", claw, 21, 14, tip, True)
+
+
+def pinna(s, fur):
     import numpy as np
 
-    rose = texture("#dd8581", 0.5, 0.64, depth=0.000038)
-    capillary = paint("#bd5a68", 0.63)
-    p = Patina(rose)
-    p.set(p.bs.inputs["Emission Color"], k.lin("#ff7770"))
-    p.set(p.bs.inputs["Emission Strength"], 0.34)
-    p.tint("#fff4dc", p.mask(p.noise(0.039), 0.53, 1.7))
+    def ear_skin(c, w, t):
+        mat = texture(c, 0.43, 0.7, (1.6, 1, 0.58), 0.000061)
+        p = Patina(mat)
+        p.tint("#fff1da", p.mask(p.noise(0.039), 0.53, 1.4))
+        mix = p.node("MixShader")
+        light = p.node("BsdfTranslucent")
+        p.set(light.inputs["Color"], k.lin("#ff9e8c"))
+        p.set(mix.inputs[0], w)
+        p.set(mix.inputs[1], p.bs.outputs[0])
+        p.set(mix.inputs[2], light.outputs[0])
+        blend = p.node("MixShader")
+        p.set(blend.inputs[0], t)
+        p.set(blend.inputs[1], mix.outputs[0])
+        p.set(blend.inputs[2], p.node("BsdfTransparent").outputs[0])
+        p.set(p.tree.nodes["Material Output"].inputs[0], blend.outputs[0])
+        return mat
+
+    rose = ear_skin("#ed998c", 0.67, 0.045)
+    back = ear_skin("#fcdfd3", 0.23, 0.53)
+    capillary = paint("#a53b42", 0.63)
 
     def inner(q, t):
         z, w = interpolate(
-            [(0, 7), (13, 10), (36, 16), (68, 18.9), (100, 17), (122, 12), (131, 7), (134, 0.08)], t
+            [
+                (0, 8),
+                (13, 11),
+                (38, 16.2),
+                (69, 19.3),
+                (95, 17),
+                (116, 13),
+                (128, 8),
+                (133, 3.6),
+                (135, 0.08),
+            ],
+            t,
         )
-        a = z / 134
-        d = w * (0.46 + 0.13 * sin(a * pi))
-        return V((q * w + 2.9 * s * sin(pi * a), d * (0.45 - 1.19 * q * q) + a * a * 13, z))
-
-    def shape(u, v):
-        # Open, hollow concha with a rolled helix, continuous into the back.
-        a = u * tau
-        q = cos(a)
-        p = inner(q, v)
-        w = inner(1, v).x - inner(0, v).x
-        if sin(a) < 0:
-            p.y += 0.54 * w * (-sin(a)) ** 0.55
-        return p
-
-    o = surface("Pinna", white, 96, 106, shape, True)
-    o.data.flip_normals()
-    o.data.update()
-
-    def flow(x, y, z):
-        return (x * 0.054, y * 0.041, np.ones_like(z)), 2.86, 0.97
-
-    coat(o, 31000, fur, flow)
+        v = z / 135
+        # Cupped cartilage with a long asymmetric fold and a curled tip.
+        k = q * s
+        curl = w * (0.31 - 0.84 * k * k + 0.15 * k + 0.083 * sin(6 * k + v * 3))
+        ridge = 3.1 * exp(-(((k + 0.31 - 0.18 * v) / 0.14) ** 2)) * sin(pi * v) ** 0.5
+        return V((q * w + s * (3.9 * sin(pi * v) + 4 * v**3), curl - ridge + v * v * 19 - 9 * v**7, z))
 
     def channel(q, t):
-        w = 0.73 * (sin(t * pi) ** 0.25)
-        a = 0.10 + 0.81 * t
-        return inner(q * w, a) - V((0, 0.68, 0))
+        w = 0.74 * sin(t * pi) ** 0.36
+        return inner(q * w, 0.086 + 0.839 * t)
 
-    surface("Translucent pinna", rose, 50, 65, lambda u, v: channel(2 * u - 1, v))
+    surface("Bare concha", rose, 56, 84, lambda u, v: channel(2 * u - 1, v) - V((0, 0.18, 0)))
+
+    def section(u, v):
+        a = tau * u
+        q = cos(a)
+        pt = inner(q, v)
+        thick = (2.4 + 8.6 * (1 - v) ** 3 + 3.55 * q * q) * min(1, (1 - v) * 33)
+        pt.y += thick * max(0, sin(a)) ** 0.47
+        pt.y -= 3.12 * exp(-(((abs(q) - 0.885) / 0.098) ** 2)) * sin(v * pi) ** 0.43 * (sin(a) < 0)
+        return pt
+
+    # The rim rolls over and returns to the back. Remove central front
+    # faces to expose bare skin, keeping the short coat off the membrane.
+    n, h = 128, 120
+    pts = [section(j / n, i / h) for i in range(h + 1) for j in range(n)]
+    faces = []
+    for i in range(h):
+        t = ((i + 0.5) / h - 0.086) / 0.839
+        edge = 0.71 * sin(pi * t) ** 0.36 if 0 < t < 1 else 0
+        for j in range(n):
+            if j >= n // 2 and abs(cos(tau * (j + 0.5) / n)) < edge:
+                continue
+            left = i * n + j
+            m = i * n + (j + 1) % n
+            faces.append((left, m, m + n, left + n))
+    o = g.mesh("Rolled pinna", (0, 0, 0), back, pts, faces, smooth=True)
+
+    def flow(x, y, z):
+        a = z / 135
+        edge = np.clip((np.abs(x - s * (3.9 * np.sin(np.pi * a) + 4 * a**3)) - 7) * 0.13 + 0.3, 0, 1)
+        return (x * 0.044, y * 0.026, np.ones_like(z)), 1.6 + 2.1 * edge, 0.64 + 0.88 * edge
+
+    coat(o, 36200, fur, flow)
+
     for k1 in range(3):
 
         def mid(t):
@@ -1955,7 +2414,7 @@ def pinna(s, white, fur):
             )
 
         def vein(q, t):
-            return channel(q, t) - V((0, 0.19, 0))
+            return channel(max(-0.94, min(0.94, q)), t) - V((0, 0.29, 0))
 
         def fork(start, end, w):
             side = R.choice(S)
@@ -1978,5 +2437,3 @@ def pinna(s, white, fur):
             0.18 if k1 == 1 else 0.097,
             capillary,
         )
-    for q in S:
-        cord("Helix", [inner(q * 0.91, j / 86) - V((0, 0.14, 0)) for j in range(6, 81)], 0.87, white)

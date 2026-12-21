@@ -13,7 +13,7 @@ import sr_kit as k
 import gr_rivals as rv
 
 LENGTH = {"27": 93, "28": 90, "30": 98, "31": 49}
-TILT, CLICKS, LAST_CLICK = 38, 48, 82
+TILT, APPROACH, SETTLE, CLICKS, LAST_CLICK = 34, 38, 47, 48, 82
 WRITE, UNDERLINE = 42, 74
 GRAND, HEAD = 61, 87
 TWITCH, EAR = (10, 30), 39
@@ -32,6 +32,9 @@ GROUPS = {
     "r_poster": "Steps Bill",
     "r_hat": "Hat House",
     "r_rabbit": "House Hat Rabbit",
+    "r_ears": "House Hat Rabbit",
+    "r_paws": "House Hat Rabbit",
+    "wide": "House Hat Rabbit",
 }
 O = bpy.data.objects
 
@@ -47,15 +50,29 @@ def camera(view, f):
         return k.camera(view, pos + V(direction).normalized() * width * lens / 36000, pos, lens, stop)
 
     if view == "27":
-        push = ease(f, 1, TILT)
-        tilt = ease(f, TILT, CLICKS) ** 0.68
-        eye = V((130, -3590 + 321 * push, 2050)).lerp(V((-80, -1388, 1464)), tilt)
-        target = V((48, 60, 1708 + 2 * push)).lerp(rv.PANEL + V((111, -57, 67)), tilt)
-        target.x -= 84 * ease(f, CLICKS, CLICKS + 10)
-        track = ease(f, CLICKS, 93)
-        target += V((-23, 117, 12)) * track
-        eye += V((-214, 73, -51)) * track
-        return k.camera(view, 0.001 * eye, 0.001 * target, 43 + tilt * 5.5, 10)
+
+        def pose(t):
+            push = ease(t, 1, TILT)
+            # Remap the eased move to allow for the rapidly shortening
+            # eye-to-target distance. Keep both tracks straight.
+            u = ease(t, TILT, SETTLE)
+            tilt = 1.67 * u / (1 + 0.67 * u)
+            eye = V((476, -3200 + 165 * push, 2080)).lerp(V((-80, -1388, 1464)), tilt)
+            target = V((-9, 60, 1617 + 2 * push)).lerp(rv.PANEL + V((111, -57, 67)), tilt)
+            target.x -= 84 * ease(t, CLICKS, CLICKS + 10)
+            track = ease(t, CLICKS, 93)
+            target += V((-23, 117, 12)) * track
+            eye += V((-214, 73, -51)) * track
+            return 0.001 * eye, 0.001 * target, 43 + tilt * 5.5
+
+        cam = k.camera(view, *pose(f), 10)
+        for t in (f - 1, f + 1, f):
+            p, q, _ = pose(t)
+            cam.location = p
+            cam.rotation_euler = (q - p).to_track_quat("-Z", "Y").to_euler()
+            for key in ("location", "rotation_euler"):
+                cam.keyframe_insert(key, frame=t)
+        return cam
     if view == "28":
         t = ease(f, 14, 44)
         u = ease(f, 42, 82)
@@ -77,11 +94,16 @@ def camera(view, f):
         return aim((-12, -5, 949 + 135 * t), 1369 - 588 * t, (0.103, -1, 0.129 + t * 0.016), 73, 6.3)
     return aim(
         *{
-            "r_camera": ((-640, 300, 1580), 1560, (0.45, -1, 0.26)),
+            "r_camera": ((-562, 5, 1581), 1710, (0.36, -1, 0.26)),
             "r_hand": ((-130, -697, 1008), 456, (-0.91, -1, 0.72), 62, 17),
             "r_steps": ((-2750, -1432, -980), 3800, (-1, -0.044, 0.46), 39, 13),
-            "r_hat": ((0, 0, 922), 610, (0.34, -1, 0.434), 68, 13),
-            "r_rabbit": ((-25, -35, 1102), 258, (0.15, -1, 0.095), 74, 20),
+            "r_hat": ((0, 0, 922), 555, (-0.083, -1, 0.21), 68, 13),
+            "r_rabbit": ((-28, -40, 1091), 258, (0.15, -1, 0.095), 74, 20),
+            "muzzle": ((-57, -98, 1077), 95, (-0.52, -1, 0.04), 80, 20),
+            "r_paws": ((-55, -102, 1014), 229, (-0.39, -1, 0.42), 75, 19),
+            "r_ears": ((0, 11, 1196), 279, (-0.435, -1, 0.12), 88, 16),
+            "trim": ((627, 239, 946), 371, (-0.245, -1, 0.14), 67, 16),
+            "wide": ((0, 0, 647), 2670, (0.115, -1, 0.085), 60, 12),
             "buck": ((0, 0, 1127), 704, (0.07, -1, 0.175), 68, 12),
             "table": ((0, 0, 766), 952, (-0.13, -1, 0.31), 58, 8),
             "r_poster": ((0, -21, 1550), 2065, (-0.085, -1, 0.035), 52, 10),
@@ -126,7 +148,7 @@ def key_machine():
                     p.z += 23 * sin(pi * (t - 0.5)) ** 2
             key_wrist(p, mid + t)
     start = state(0, -0.5)[2]
-    key_wrist(start + V((32, 0, 43)), TILT)
+    key_wrist(start + V((32, 0, 43)), APPROACH)
     key_wrist(start + V((3, 0, 20)), CLICKS - 3)
 
 
@@ -194,15 +216,27 @@ def setup(view, scene):
     scene.world.color = (0.24, 0.23, 0.25)
     scene.view_settings.view_transform = "Standard"
     scene.view_settings.exposure = -2.48
-    if view in ("31", "r_hat", "r_rabbit", "buck", "table"):
+    if view in (
+        "31",
+        "r_hat",
+        "r_rabbit",
+        "r_paws",
+        "r_ears",
+        "buck",
+        "table",
+        "wide",
+        "trim",
+        "muzzle",
+    ):
         scene.world.use_nodes = True
-        scene.world.node_tree.nodes["Background"].inputs[0].default_value = k.lin("#291721")
+        scene.world.node_tree.nodes["Background"].inputs[0].default_value = k.lin("#765e58")
         scene.view_settings.exposure = -1.28
-        rv.stage_lights()
+        rv.house_bounce(scene.world)
+        rv.stage_lights(view == "r_ears")
         return
     if view in ("30", "r_steps", "r_poster", "door"):
         scene.world.use_nodes = True
-        scene.world.node_tree.nodes["Background"].inputs[0].default_value = k.lin("#321932")
+        rv.night(scene.world)
         scene.view_settings.exposure = -1.07
         rv.hill_light()
         return
@@ -221,13 +255,17 @@ def setup(view, scene):
 
 
 def action(view, f):
-    if view == "31":
+    if view in ("31", "muzzle", "r_rabbit"):
         twitch = sum(
             exp(-(((f - a) / 1.12) ** 2)) - 0.29 * exp(-(((f - a - 1.7) / 1.25) ** 2)) for a in TWITCH
         )
         O["Nares"].location = (0, -twitch * 0.72, 2.78 * twitch)
         for s in (-1, 1):
             O["Vibrissae " + str(s)].location.z = 1.28 * twitch
+            for name in ("Nostril ", "Lower rim ", "Upper rim "):
+                O[name + str(s)].data.shape_keys.key_blocks["Open"].value = max(0, 0.14 + 0.84 * twitch)
+            for name in ("Upper lip ", "Groom Upper lip "):
+                O[name + str(s)].location.z = 0.53 * twitch
         ear = O["Listening 1"]
         turn = ease(f, EAR - 2, EAR + 3) - 0.11 * ease(f, EAR + 3, EAR + 7)
         ear.rotation_euler = (-0.23 - 0.186 * turn, 0.255 + 0.183 * turn, 0.48 + 1.43 * turn)
@@ -274,7 +312,10 @@ def render(opts):
     cy.samples = int(opts.get("spp", 64))
     cy.use_denoising = True
     cy.denoiser = "OPENIMAGEDENOISE"
+    # Resolve the sparse transmitted light between guard hairs in the backlit study.
     cy.use_adaptive_sampling = True
+    if view == "r_ears":
+        cy.denoising_input_passes = "RGB_ALBEDO"
     cy.adaptive_threshold = 0.05
     cy.adaptive_min_samples = min(8, cy.samples)
     cy.max_bounces = 6

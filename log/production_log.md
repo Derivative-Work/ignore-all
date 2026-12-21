@@ -543,3 +543,34 @@ Human interventions 6.
   - The hat is smooth like leather, its brim a flat saucer, with no dent; the hill's stage is evenly lit, its table a padded drum.
   - The steps' wear reads as chunks cut from the treads, and the sky is flat. The rival's camera reads small beside its monitor.
 - Sent back to Codex as `m3_07b`.
+
+## 30. 2026-12-20 — M3: the rivals, second pass: fixes (Codex, CPU), and its stills at 1080p (GPU: Blender)
+
+- **Brief:** `log/prompts/codex/m3_07b_rivals_fixes.md`, with a crop of the panel, a strip of 27's tilt, and the first pass's 31/39,
+  `r_rabbit` and 30/1 attached (now in `archive/m3/rivals_r1/`). The rivals' session, resumed at Extra High; about 30 minutes. Report:
+  `log/codex/m3_07b_rivals_fixes_answer.md`.
+- **Made:** changes to `blender/lib/gr_rivals.py` and `blender/rivals.py`. The library has 643,444 polygons (1.73 million faces evaluated,
+  796,262 hair curves) and builds in 6.1 s. 23 stills at 1280x720 and 64 samples in `assets/gen/blender/m3/rivals/`, with two new close-ups,
+  `r_ears` and `r_paws` (3.6 minutes on the CPU); every frame at 640x360 in `scratch/rv/motion2/` (6.8 minutes); peak RSS 2.8 GB.
+- **Code read:** no new network, subprocess or file writes.
+- **Checks on the motion:** in 27 the tilt now eases from 34 to 47 (frame-to-frame change at most about 39/255, from 51). Single pale mint
+  pixels in five frames of 27 and 28 at 640x360 and 16 samples are noise on the chrome; none of the 1080p stills has any green. No blue in the
+  hill's set; at most four flash transitions in any 24 frames.
+- **Stills:** `scratch/run_rivals_1080.sh` (now with `r_ears` and `r_paws`) as `m3_rivals2_1080` → `assets/gen/blender/m3/rivals_1080/`:
+  29 at 1920x1080 and 256 samples, 2.2 to 5.9 s each. The first pass's moved to `archive/m3/rivals_1080_r1/`. Peak 4.2 GB of VRAM; lowest
+  29.3 GB of RAM available, peak swap 3.8 GB; GPU 6.2 Wh, peak 411 W; UPS 14.4 Wh, peak 558 W; 153 s. Sheets: `review/m3/rivals_shots.jpg`,
+  `rivals_closeups.jpg`.
+- **Motion,** with the edit's sound: `review/m3/rivals_27to28.mp4` and `review/m3/rivals_30to31.mp4`, from `scratch/rv/motion2/`; the first
+  pass's clips moved to `archive/m3/rivals_r1/`.
+- **Right:**
+  - The panel's ray-burst scratches are gone: the wear is a dull polish and grease along each switch's throw, heavier on the working ones.
+  - The rabbit sits low in the hat, the shoulders filling the opening and the furred forepaws on the brim; the ears have thickness, rims of
+    fur and pink veins against the spot; the eyes are set in lids.
+  - The hat has a curled, bound brim, a band with a bow, the dent, and an ivory satin lining.
+  - One follow spot: the table, hat and rabbit in a pool of light, the curtain falling into dark; carved gilt at the proscenium; the cloth falls
+    to the floor.
+  - The steps wear in smooth hollows with joints and cracks; the sky has depth; the camera is bigger and has its hood.
+- **Left:**
+  - Close up, the rabbit's nose is now a smooth pink bulb, more a rat's than a rabbit's, and the head has narrowed towards a rodent's.
+  - The panel's wear is in dark smudges a little like soot; the cloth's fringe is out of frame in 31.
+- Shown to the human.

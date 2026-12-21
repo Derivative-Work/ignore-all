@@ -1,0 +1,524 @@
+{
+  "name": "m3_rivals2_1080",
+  "run": {
+    "window": [
+      "2026-12-20T21:28:04-05:00",
+      "2026-12-20T21:30:37-05:00"
+    ],
+    "seconds": 153.0,
+    "gpu": {
+      "energy_wh": 6.221,
+      "samples": 154,
+      "peak_power_w": 411.35,
+      "mean_power_w": 145.6,
+      "peak_mem_mib": 4316.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 14.434,
+      "samples": 80,
+      "failed_samples": 0,
+      "peak_power_w": 558.0,
+      "mean_power_w": 339.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-20T21:28:07-05:00",
+        "2026-12-20T21:28:20-05:00"
+      ],
+      "seconds": 13.0,
+      "gpu": {
+        "energy_wh": 0.495,
+        "samples": 13,
+        "peak_power_w": 340.99,
+        "mean_power_w": 145.7,
+        "peak_mem_mib": 4050.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 1.115,
+        "samples": 11,
+        "failed_samples": 0,
+        "peak_power_w": 531.0,
+        "mean_power_w": 327.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=27 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:28:20-05:00",
+        "2026-12-20T21:28:30-05:00"
+      ],
+      "seconds": 10.0,
+      "gpu": {
+        "energy_wh": 0.361,
+        "samples": 10,
+        "peak_power_w": 313.12,
+        "mean_power_w": 143.9,
+        "peak_mem_mib": 4044.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 0.92,
+        "samples": 7,
+        "failed_samples": 0,
+        "peak_power_w": 531.0,
+        "mean_power_w": 378.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=28 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:28:30-05:00",
+        "2026-12-20T21:28:44-05:00"
+      ],
+      "seconds": 14.0,
+      "gpu": {
+        "energy_wh": 0.693,
+        "samples": 14,
+        "peak_power_w": 388.47,
+        "mean_power_w": 194.5,
+        "peak_mem_mib": 4178.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 1.445,
+        "samples": 6,
+        "failed_samples": 0,
+        "peak_power_w": 513.0,
+        "mean_power_w": 406.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=30 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:28:44-05:00",
+        "2026-12-20T21:28:58-05:00"
+      ],
+      "seconds": 14.0,
+      "gpu": {
+        "energy_wh": 0.505,
+        "samples": 14,
+        "peak_power_w": 330.14,
+        "mean_power_w": 143.5,
+        "peak_mem_mib": 4316.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 1.051,
+        "samples": 6,
+        "failed_samples": 0,
+        "peak_power_w": 459.0,
+        "mean_power_w": 360.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=31 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:28:58-05:00",
+        "2026-12-20T21:29:08-05:00"
+      ],
+      "seconds": 10.0,
+      "gpu": {
+        "energy_wh": 0.394,
+        "samples": 10,
+        "peak_power_w": 366.73,
+        "mean_power_w": 164.5,
+        "peak_mem_mib": 4316.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.864,
+        "samples": 6,
+        "failed_samples": 0,
+        "peak_power_w": 558.0,
+        "mean_power_w": 381.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=27 picks=38,64 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:29:08-05:00",
+        "2026-12-20T21:29:13-05:00"
+      ],
+      "seconds": 5.0,
+      "gpu": {
+        "energy_wh": 0.141,
+        "samples": 5,
+        "peak_power_w": 304.1,
+        "mean_power_w": 146.5,
+        "peak_mem_mib": 4048.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.168,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 387.0,
+        "mean_power_w": 306.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=28 picks=74 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:29:13-05:00",
+        "2026-12-20T21:29:21-05:00"
+      ],
+      "seconds": 8.0,
+      "gpu": {
+        "energy_wh": 0.343,
+        "samples": 8,
+        "peak_power_w": 394.85,
+        "mean_power_w": 168.8,
+        "peak_mem_mib": 4174.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.508,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 522.0,
+        "mean_power_w": 369.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=30 picks=87 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:29:21-05:00",
+        "2026-12-20T21:29:31-05:00"
+      ],
+      "seconds": 10.0,
+      "gpu": {
+        "energy_wh": 0.319,
+        "samples": 10,
+        "peak_power_w": 266.95,
+        "mean_power_w": 126.7,
+        "peak_mem_mib": 4316.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 0.78,
+        "samples": 5,
+        "failed_samples": 0,
+        "peak_power_w": 414.0,
+        "mean_power_w": 331.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=31 picks=10,30 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:29:31-05:00",
+        "2026-12-20T21:29:35-05:00"
+      ],
+      "seconds": 4.0,
+      "gpu": {
+        "energy_wh": 0.09,
+        "samples": 4,
+        "peak_power_w": 253.37,
+        "mean_power_w": 123.7,
+        "peak_mem_mib": 4026.0,
+        "peak_util_pct": 69.0
+      },
+      "ups": {
+        "energy_wh": 0.184,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 450.0,
+        "mean_power_w": 333.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=r_camera res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:29:35-05:00",
+        "2026-12-20T21:29:39-05:00"
+      ],
+      "seconds": 4.0,
+      "gpu": {
+        "energy_wh": 0.075,
+        "samples": 4,
+        "peak_power_w": 139.73,
+        "mean_power_w": 96.6,
+        "peak_mem_mib": 4026.0,
+        "peak_util_pct": 7.0
+      },
+      "ups": {
+        "energy_wh": 0.298,
+        "samples": 3,
+        "failed_samples": 0,
+        "peak_power_w": 387.0,
+        "mean_power_w": 330.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=r_hand res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:29:39-05:00",
+        "2026-12-20T21:29:44-05:00"
+      ],
+      "seconds": 5.0,
+      "gpu": {
+        "energy_wh": 0.155,
+        "samples": 5,
+        "peak_power_w": 305.36,
+        "mean_power_w": 131.8,
+        "peak_mem_mib": 4028.0,
+        "peak_util_pct": 94.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 1,
+        "failed_samples": 0,
+        "peak_power_w": 495.0,
+        "mean_power_w": 495.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=r_panel res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:29:44-05:00",
+        "2026-12-20T21:29:48-05:00"
+      ],
+      "seconds": 4.0,
+      "gpu": {
+        "energy_wh": 0.087,
+        "samples": 4,
+        "peak_power_w": 176.81,
+        "mean_power_w": 111.4,
+        "peak_mem_mib": 4026.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 0.186,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 315.0,
+        "mean_power_w": 270.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=r_recorder res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:29:48-05:00",
+        "2026-12-20T21:29:53-05:00"
+      ],
+      "seconds": 5.0,
+      "gpu": {
+        "energy_wh": 0.135,
+        "samples": 5,
+        "peak_power_w": 252.21,
+        "mean_power_w": 115.4,
+        "peak_mem_mib": 4028.0,
+        "peak_util_pct": 40.0
+      },
+      "ups": {
+        "energy_wh": 0.307,
+        "samples": 3,
+        "failed_samples": 0,
+        "peak_power_w": 450.0,
+        "mean_power_w": 345.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=r_notepad res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:29:53-05:00",
+        "2026-12-20T21:29:58-05:00"
+      ],
+      "seconds": 5.0,
+      "gpu": {
+        "energy_wh": 0.121,
+        "samples": 5,
+        "peak_power_w": 233.07,
+        "mean_power_w": 118.3,
+        "peak_mem_mib": 4116.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 0.257,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 540.0,
+        "mean_power_w": 373.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=r_steps res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:29:58-05:00",
+        "2026-12-20T21:30:06-05:00"
+      ],
+      "seconds": 8.0,
+      "gpu": {
+        "energy_wh": 0.358,
+        "samples": 8,
+        "peak_power_w": 405.7,
+        "mean_power_w": 173.6,
+        "peak_mem_mib": 4174.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.56,
+        "samples": 3,
+        "failed_samples": 0,
+        "peak_power_w": 432.0,
+        "mean_power_w": 342.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=r_poster res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:30:06-05:00",
+        "2026-12-20T21:30:11-05:00"
+      ],
+      "seconds": 5.0,
+      "gpu": {
+        "energy_wh": 0.104,
+        "samples": 5,
+        "peak_power_w": 148.72,
+        "mean_power_w": 98.9,
+        "peak_mem_mib": 4182.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 0.343,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 387.0,
+        "mean_power_w": 301.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=r_hat res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:30:11-05:00",
+        "2026-12-20T21:30:20-05:00"
+      ],
+      "seconds": 9.0,
+      "gpu": {
+        "energy_wh": 0.439,
+        "samples": 9,
+        "peak_power_w": 411.35,
+        "mean_power_w": 185.6,
+        "peak_mem_mib": 4314.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 0.679,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 495.0,
+        "mean_power_w": 315.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=r_rabbit res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:30:20-05:00",
+        "2026-12-20T21:30:26-05:00"
+      ],
+      "seconds": 6.0,
+      "gpu": {
+        "energy_wh": 0.167,
+        "samples": 6,
+        "peak_power_w": 359.76,
+        "mean_power_w": 137.3,
+        "peak_mem_mib": 4290.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 0.22,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 297.0,
+        "mean_power_w": 265.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=r_ears res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    },
+    {
+      "window": [
+        "2026-12-20T21:30:26-05:00",
+        "2026-12-20T21:30:34-05:00"
+      ],
+      "seconds": 8.0,
+      "gpu": {
+        "energy_wh": 0.348,
+        "samples": 8,
+        "peak_power_w": 397.23,
+        "mean_power_w": 185.4,
+        "peak_mem_mib": 4314.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 0.551,
+        "samples": 5,
+        "failed_samples": 0,
+        "peak_power_w": 549.0,
+        "mean_power_w": 340.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=r_paws res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080"
+    }
+  ]
+}
