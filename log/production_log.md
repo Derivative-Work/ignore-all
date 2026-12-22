@@ -1189,3 +1189,22 @@ Human interventions 6.
   switch, rendered both ways for the human.
 - **Configs:** `config/signs.json` `bar_tabs`: the orders are now "1 mail", "1 bank" and "1 group chat", with no prices (decisions 29).
   `config/seeds.json` gains `tv_static` (100), `band` (100) and `sfx` (100 to 102) (decisions 29 to 31).
+
+## 57. 2026-12-22 — The film-reel sounds on the bookends (human interventions 22; decisions 31)
+
+- **Ran:** `.venv/bin/python -I scripts/sfx_reel.py pick a audition` (CPU, seconds) → `audio/sfx/trial/reel_open_{a,b,c}.wav`,
+  `reel_close_{a,b,c}.wav`, take a copied to `audio/sfx/reel_open.wav` and `reel_close.wav`, and `review/m4/reel_sounds.wav`. Then
+  `.venv/bin/python -I scripts/timing_map.py` and `.venv/bin/python -I scripts/audio_edit.py` → `timing/map.json`,
+  `edit/audio_edl.md`, `edit/audio/ignore-all-edit-{nofallback,unfiltered}.wav`. The labelled audition `review/m4/reel_sounds.mp4`
+  was made from the wav with ffmpeg (slates in `scratch/reel_aud/`).
+- **The sounds:** noise only, struck or shaped as Chapter One's (its `shape()` and struck burst copied, named in the header); seeds
+  `sfx` 100 to 102. The opening has the switch at 0.3 s, then the claw coming up to 24 pulls a second (time constant 0.42 s in take a;
+  25 pulls counted in 4 to 5 s), with the fan's rush and the gate's hiss pulsing with it. It is 8 s long and fades over its last 3 s,
+  under the take's first bars. The closing is 2 s from the cut: the projector at speed, the film's tail out of the gate at 0.12 s,
+  slaps on the take-up reel at 0.22, 0.42, 0.61 and 0.86 s, the switch off at 0.62 s and the run-down, silent from 1.85 s. Spectral
+  flatness is 0.10 to 0.41; no third-octave holds more than 7.6% of the energy, so nothing is pitched.
+- **In the edit** (`config/edl.json` `sounds`; `timing_map.py` regained Chapter One's added-sounds section, for shot anchors): open
+  at shot 1 with +2 dB and close at shot 56 with +4 dB. The edit's gain is still +1.9 dB (−14.5 LUFS, true peak −1.0 dBTP). The
+  card's 5 s measure −25.5 LUFS, against −16.6 for the take's first 4 s. The black after the cut measures −23.9, against −19.0 for
+  the 2 s before it. The voice still stops mid-word, and the edit stays 8,895 frames.
+- **For the human's ear:** the three takes, alone and in place. Take a stays in the edit until the human picks.

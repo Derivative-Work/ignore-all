@@ -7,7 +7,7 @@ here is in both where it has both, in seconds and in 24 fps frames.
 
 Inputs: timing/words.json (scripts/align_lyrics.py: every sung word), timing/bars.json (scripts/bars.py: the pulse and
 the estimated bar lines), config/shots.json (the brief's shots and inserts, each with the anchor where it ends on this
-take, and cues inside it), config/edl.json (segments and added sounds).
+take, and cues inside it), config/edl.json (segments and added sounds: scripts/sfx_reel.py's, placed by shot).
 Cuts are snapped to frames; shots are contiguous. A line the edit cuts is marked "cut_in_edit" and ends at the cut.
 From Chapter One's scripts/timing_map.py (after Sitting On It's and Sugar Push's; same author, MIT), without its bells.
 CPU, under a second. Usage: .venv/bin/python -I scripts/timing_map.py
@@ -134,7 +134,21 @@ def main():
     tail = seg["tail"]
     tail["dur"] = round(total - tail["edit_start"], 4)
     tail["edit_end"] = total
-    assert not EDL["sounds"], "added sounds: bring Chapter One's section 3 back"
+
+    # 3a. Added sounds (Chapter One's section 3, with the shot anchors only).
+    by_id = {s["id"]: s for s in shots}
+    sounds = []
+    for s in EDL["sounds"]:
+        a = s["at"]
+        t0 = by_id[a["shot"]]["start"] + a.get("offset_s", 0.0)
+        dur = s["dur_s"]
+        shot = next(x["id"] for x in shots if x["start"] - 1e-6 <= t0 < x["end"])
+        r = {"id": s["id"], "source": s["file"], "edit_start": round(t0, 4), "dur": round(dur, 4), "frame": frame(t0),
+             "in_shot": shot, "gain_db": s.get("gain_db", 0)}
+        for k in ("fade_in_s", "fade_out_s", "why"):
+            if k in s:
+                r[k] = s[k]
+        sounds.append(r)
 
     # 3. Lyrics, sections and the grid in edit time.
     lines, off = [], song["edit_start"] - song["song_from"]
@@ -168,7 +182,7 @@ def main():
         "master": {"path": CFG["master"], "sha256": sha256(master), "duration": round(duration, 3)},
         "fps": FPS, "duration": total, "frames": shots[-1]["end_frame"],
         "segments": segs, "dropped": EDL["dropped"], "sections": sections, "shots": shots, "held": SHOTCFG["held"],
-        "sounds": [], "lines": lines,
+        "sounds": sounds, "lines": lines,
         "grid": {"_doc": BARS["_doc"], "pulse_median_s": BARS["pulse_median_s"], "passages": BARS["passages"],
                  "bars": bars, "pulses_edit_s": [round(to_edit(p), 3) for p in PULSES if p <= song["song_to"]]},
     }
@@ -186,7 +200,14 @@ def main():
         fd = ", ".join(f"{k.split('_')[1]} {s[k]} ms" for k in ("fade_in_ms", "fade_out_ms") if s.get(k)) or "—"
         md.append(f"| `{s['id']}` | {tc(s['edit_start'])}–{tc(s['edit_end'])} | {st} | {s['dur']:.2f} | {fd} | {s['why']} |")
     md += ["", "Dropped: " + "; ".join(f"song {d['song_s'][0]:.3f}–{d['song_s'][1]:.2f} s, {d['why']}" for d in EDL["dropped"]) + ".",
-           "", "## Shots", "", "Type: B Blender set · P probe · G generated performer · K code · R real footage. Cues inside a shot are indented.", "",
+           "", "## Added sounds", "", "Made in code (`scripts/sfx_reel.py`; decisions 31), laid on the edit after the post-filter by "
+           "`scripts/audio_edit.py`.", "", "| Sound | Source | Edit time | Frame | Length (s) | In shot | Gain (dB) | Fades | Why |",
+           "| --- | --- | --- | --- | --- | --- | --- | --- | --- |"]
+    for s in sounds:
+        fd = ", ".join(f"{k.split('_')[1]} {s[k]} s" for k in ("fade_in_s", "fade_out_s") if s.get(k)) or "—"
+        md.append(f"| `{s['id']}` | `audio/sfx/{s['source']}.wav` | {tc(s['edit_start'])} | {s['frame']} | {s['dur']:.2f} | "
+                  f"{s['in_shot']} | {s['gain_db']} | {fd} | {s.get('why', '')} |")
+    md += ["", "## Shots", "", "Type: B Blender set · P probe · G generated performer · K code · R real footage. Cues inside a shot are indented.", "",
            "| Shot | Type | Edit time | Frames | Length (s) | Song time | What | Note |", "| --- | --- | --- | --- | --- | --- | --- | --- |"]
     for s in shots:
         so = "—" if s["song_start"] is None or s["song_end"] is None else f"{s['song_start']:.2f}–{s['song_end']:.2f}"
@@ -198,7 +219,7 @@ def main():
     (ROOT / "edit").mkdir(exist_ok=True)
     (ROOT / "edit/audio_edl.md").write_text("\n".join(md) + "\n")
 
-    print(f"edit {tc(total)} ({shots[-1]['end_frame']} frames), {len(shots)} shots, {len(lines)} lines")
+    print(f"edit {tc(total)} ({shots[-1]['end_frame']} frames), {len(shots)} shots, {len(sounds)} sounds, {len(lines)} lines")
     for s in sections:
         print(f"  {s['name']:14s} {tc(s['start'])}-{tc(s['end'])}  shots {s['first_shot']}-{s['last_shot']}")
     for s in shots:

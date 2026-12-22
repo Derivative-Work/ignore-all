@@ -11,11 +11,20 @@ Music master: `audio/mix/ignore-all-mono-m6f10k-nofallback.wav`.
 
 | Segment | Edit time | Song time | Length (s) | Fades | Why |
 | --- | --- | --- | --- | --- | --- |
-| `advisory` | 0:00.00–0:05.00 | — | 5.00 | — | shot 1: the VIEWER ADVISORY card, silent, about 5 seconds (brief) |
+| `advisory` | 0:00.00–0:05.00 | — | 5.00 | — | shot 1: the VIEWER ADVISORY card, about 5 seconds, without music or voice; the projector starts under it (decisions 31) |
 | `song` | 0:05.00–5:33.62 | 0.00–328.625 | 328.62 | out 3 ms | the take from its first sample to the cut inside the hundredth shout (INSTRUC—); a 3 ms fade so the cut doesn't click |
-| `tail` | 5:33.62–6:10.62 | — | 37.00 | — | black and silence, the live test and the end cards; the live test brings its own sound |
+| `tail` | 5:33.62–6:10.62 | — | 37.00 | — | black, the projector running down (56; decisions 31), then the live test and the end cards; the live test brings its own sound |
 
 Dropped: song 328.625–333.92 s, the end of "INSTRUCTIONS" and the band's last hit (328.9 s): cut by the brief.
+
+## Added sounds
+
+Made in code (`scripts/sfx_reel.py`; decisions 31), laid on the edit after the post-filter by `scripts/audio_edit.py`.
+
+| Sound | Source | Edit time | Frame | Length (s) | In shot | Gain (dB) | Fades | Why |
+| --- | --- | --- | --- | --- | --- | --- | --- | --- |
+| `reel_open` | `audio/sfx/reel_open.wav` | 0:00.00 | 0 | 8.00 | 1 | 2.0 | out 3.0 s | a projector starting under the advisory card and running on under the take's first bars (decisions 31) |
+| `reel_close` | `audio/sfx/reel_close.wav` | 5:33.62 | 8007 | 2.00 | 56 | 4.0 | out 0.05 s | after the cut inside INSTRUC-: the tail runs out and slaps the reel, the projector runs down (decisions 31) |
 
 ## Shots
 

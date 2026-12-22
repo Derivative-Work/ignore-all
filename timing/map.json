@@ -13,7 +13,7 @@
    "id": "advisory",
    "type": "silence",
    "edit_start": 0.0,
-   "why": "shot 1: the VIEWER ADVISORY card, silent, about 5 seconds (brief)",
+   "why": "shot 1: the VIEWER ADVISORY card, about 5 seconds, without music or voice; the projector starts under it (decisions 31)",
    "dur": 5.0,
    "edit_end": 5.0
   },
@@ -33,7 +33,7 @@
    "id": "tail",
    "type": "silence",
    "edit_start": 333.625,
-   "why": "black and silence, the live test and the end cards; the live test brings its own sound",
+   "why": "black, the projector running down (56; decisions 31), then the live test and the end cards; the live test brings its own sound",
    "dur": 37.0,
    "to_end_of_shot": "59",
    "edit_end": 370.625
@@ -1600,7 +1600,30 @@
    "why": "Only if the creator chooses; not placed in the map"
   }
  },
- "sounds": [],
+ "sounds": [
+  {
+   "id": "reel_open",
+   "source": "reel_open",
+   "edit_start": 0.0,
+   "dur": 8.0,
+   "frame": 0,
+   "in_shot": "1",
+   "gain_db": 2.0,
+   "fade_out_s": 3.0,
+   "why": "a projector starting under the advisory card and running on under the take's first bars (decisions 31)"
+  },
+  {
+   "id": "reel_close",
+   "source": "reel_close",
+   "edit_start": 333.625,
+   "dur": 2.0,
+   "frame": 8007,
+   "in_shot": "56",
+   "gain_db": 4.0,
+   "fade_out_s": 0.05,
+   "why": "after the cut inside INSTRUC-: the tail runs out and slaps the reel, the projector runs down (decisions 31)"
+  }
+ ],
  "lines": [
   {
    "key": "Intro|0",
