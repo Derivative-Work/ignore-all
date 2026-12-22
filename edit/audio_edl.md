@@ -32,8 +32,8 @@ Type: B Blender set · P probe · G generated performer · K code · R real foot
 | 7 | G | 0:22.50–0:27.04 | 540–649 | 4.54 | 17.50–22.04 | She leads the probe to a stool under the spotlight: "Aren't we all, darling." |  |
 | 8 | G | 0:27.04–0:34.42 | 649–826 | 7.38 | 22.04–29.42 | Medium on the Hypnotist singing; a marionette on a side table |  |
 | 9 | B | 0:34.42–0:41.62 | 826–999 | 7.21 | 29.42–36.62 | She whispers to the marionette; it writes on a card beside a bowl of tangerines |  |
-| 9a | B | 0:41.62–0:52.29 | 999–1255 | 10.67 | 36.62–47.29 | The marionette writes on a card beside a bowl of tangerines (the second half of shot 9, held through its own line) | Insert proposed at M1: shot 9's two beats sit 7 s apart in the take |
-| 10 | B | 0:52.29–0:57.42 | 1255–1378 | 5.12 | 47.29–52.42 | Its strings go slack and it folds to its knees |  |
+| 9a | B | 0:41.62–0:53.42 | 999–1282 | 11.79 | 36.62–48.42 | The marionette writes on a card beside a bowl of tangerines (the second half of shot 9, held through its own line) | Insert proposed at M1: shot 9's two beats sit 7 s apart in the take |
+| 10 | B | 0:53.42–0:57.42 | 1282–1378 | 4.00 | 48.42–52.42 | Its strings go slack and it folds to its knees |  |
 | 11 | B | 0:57.42–1:00.33 | 1378–1448 | 2.92 | 52.42–55.33 | A stagehand nails a board marked FIXED over a trapdoor |  |
 | 12 | G | 1:00.33–1:05.12 | 1448–1563 | 4.79 | 55.33–60.12 | The board creaks up by itself; she steps over it, smiling |  |
 | 13 | B | 1:05.12–1:11.25 | 1563–1710 | 6.12 | 60.12–66.25 | Her booking ledger, every line reading AGENT |  |

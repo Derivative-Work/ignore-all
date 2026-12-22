@@ -81,6 +81,11 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     in.
 32. **The blacklight card's injection** (decisions 24), for M6 or the release: should the description or the VIEWER ADVISORY mention
     it, and should the brief's guardrail be reworded to match? Nothing waits on it now.
+33. **Shot 5's screen** (decisions 25; human interventions 16): the prompt under the probe's picture: a. "> Hold our table and enjoy
+    the show." b. "> Find us two seats for Monday's new act." c. no words, an empty prompt? The cable goes in either way.
+34. **Shot 20's TV** (decisions 25): a. your screen: MAIL, BANK, GROUP CHAT, drawn; b. the probe looking out; c. the act on TV;
+    d. an invented test pattern?
+35. **Shot 35's moves** (decisions 25): a. pivot, not travel; b. restage closer; c. cut on the snaps (35a, 35b); d. one locked wide?
 
 ## The brief's own open items, for the agent to check
 

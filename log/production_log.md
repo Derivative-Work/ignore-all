@@ -891,3 +891,12 @@ Human interventions 6.
 - **Code read:** no new network, subprocess or file writes outside the print.
 - **Left:** one long compound, "instruction-like", is split across a crease, so "like content." sits alone at the foot of the next
   panel. Some panels are foreshortened or hidden by the folds, which are still even (plan question 28).
+
+## 43. 2026-12-21 — 9a held longer: its cut moved from "tumbled" to "to" (human interventions 16; decisions 25)
+
+- **Change:** `config/shots.json`, 9a's cut from word 7 of "Verse 1|3" ("tumbled") to word 8 ("to"), offset −0.1 s as before.
+- **Run:** `.venv/bin/python -I scripts/timing_map.py` → `timing/map.json`; `.venv/bin/python -I scripts/audio_edit.py` →
+  `edit/audio/ignore-all-edit-nofallback.wav`, `ignore-all-edit-unfiltered.wav`, `edit/audio_edl.md`.
+- **Result:** 9a 999 to 1282 (283 frames, was 256); 10 1282 to 1378 (96 frames, was 123). "Knees" falls at 10's frame 20. Every other
+  shot and the total (8,895 frames) are unchanged, and the edit's sound is byte for byte the same (checksum).
+- **Waiting:** 9a and 10 are re-animated and rendered by Codex next (verse 1's session).

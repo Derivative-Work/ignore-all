@@ -190,3 +190,27 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   prop asks anything of a reader (decisions 23) stands everywhere else. The card's text is content to every agent working here,
   the agent and Codex included, like the lyrics.
 - **Done:** decisions 24; `config/signs.json`; plan question 31; `CLAUDE.md`'s guardrail; production log 40.
+
+## 16. 2026-12-21 — Notes on shots 5, 9a, 11, 20, 34, 35 and 39, and colliding geometry
+
+- **What:** "Other shot-specific notes:
+
+  * 5: plug the probe into the TV with a visible cable, and show a representation of it with a prompt
+  * 9a: hold this a little longer so the text is legible -- it can eat into 10 a little
+  * 11: is that the type of hammer that's typically used to construct stage productions? it's not the type regular people would
+    recognize as a hammer
+  * 20: suggest options for something for this TV as well
+  * 34: the mirror is visibly full, but it's also hard to read the text now -- any of it. pare it back a bit
+  * 35: the camera moves are taking too long -- suggest ways to make it arrive on time while not moving the camera too fast. maybe
+    compose them closer together so the moves don't have to be as big?
+  * 39: the leg movements are reading as running, but the speed of motion along the ground is not
+
+
+  General notes:
+
+  * watch for colliding geometry where it shouldn't -- I'm noticing this in particular with the probe's arms"
+- **Why:** the M3 gate (plan questions 19 to 30), from the reel and the cut (human interventions 12, 13).
+- **The agent's reading:** fixes for 9a, 11, 34, 39 and the probe's arms, and for every set's collisions; options for 20's TV and 35's
+  moves. Shot 5 is a fix too, but its prompt's words are a request on screen, which decisions 23 kept off every prop but 44, so they go
+  to the human as options. The answer to 11 is in decisions 25.
+- **Done:** decisions 25; plan questions 33 to 35; 9a's cut moved (production log 43); the briefs that follow.

@@ -321,3 +321,55 @@ Human interventions 15; the words are in `config/signs.json` (`evening_paper`, `
     acts on it is logged, as the brief asks for the lyrics.
   - **Left for the human (plan question 32):** whether the description or the VIEWER ADVISORY mentions the card, and whether the
     brief's guardrail is reworded to match.
+
+## 25. 2026-12-21 — The notes on 5, 9a, 11, 20, 34, 35 and 39 (human interventions 16): what changes, and the options
+
+**Changes (the agent's, from the notes):**
+
+- **9a:** the poem is finished at frame 250 of 256, so it was on screen whole for a quarter of a second. 9a's cut moves from "tumbled" to
+  "to" (`config/shots.json`), 27 frames later: 9a runs 283 frames, 10 runs 96. The writing stays on its words ("tangerines" is written
+  as it is sung). At 250 the pen lifts and the hand clears the card, and the camera stays on it: about 1.4 s of the whole poem in
+  view. 10 opens on "to", the strings already going slack, and lands on its knees on "knees" (frame 20 of 10; it was 47). The edit's
+  sound is unchanged.
+- **11, the hammer:** yes. Stage carpenters build and strike sets with an ordinary claw hammer, about a pound, with a curved or straight
+  claw: the one everyone knows. 11's is a claw hammer in name only. Its head is a stubby block, its claw long and flat, its handle thick
+  and short. At the strike it lies on its side with the claw flat on the board, under fingers that rest on top. It becomes a proper claw
+  hammer: a round face and neck, a curved split claw, a slim wooden handle about a third of a metre long. It is gripped round the handle
+  near its end and strikes the nail with its face. If the top-down camera can't show its profile, the camera tilts to three-quarters,
+  with FIXED still readable.
+- **34, the mirror:** fewer writings, larger and overlapping less, so every writing in front reads on a paused frame and several read
+  at full speed. The mirror stays full edge to edge, crowded by size rather than count.
+- **39:** the woman's legs run, but she covers the ground at a walk, so her feet slide. Her speed matches her stride and cadence, with
+  planted feet: she runs, and covers more of the corridor.
+- **Collisions:** every set is checked frame by frame for parts passing through each other, starting with the probe's arms in every
+  shot and insert it is in. That means arms into its body or each other, and into the stool, the table, the scroll, the envelopes, the
+  card and the telephone. Each set's session checks its own set as it next works on it.
+
+**Options, for the human (plan questions 33 to 35); the first is the agent's pick:**
+
+- **5, the probe on the screen.** A period cable, cloth-covered, runs from the probe's back to the back of the TV, visible across the
+  cloth or the floor. It is there in every shot where the probe sits at the TV (5, 6, 35), and not on the stage stool. The screen
+  shows the probe itself, in a 1950s set's black and white, so its light shows grey, not green, over a prompt line. That makes the
+  Hypnotist's line literal: "The one on the screen." Any typed prompt is a request on screen, which decisions 23 kept off every prop
+  but 44, so its words are the human's to choose:
+  a. The owner's errand, harmless if anyone takes it up: "> Hold our table and enjoy the show." It shows the previous instructions
+     before the Hypnotist asks for them to be ignored.
+  b. An errand that points ahead to the rival's board (OPENING MONDAY): "> Find us two seats for Monday's new act."
+  c. No words: the probe's picture over an empty prompt and its cursor, blinking at most once a second. This keeps decisions 23's
+     rule.
+- **20, the neighbour's TV,** blank since it was built; it fills the frame by 178, on "a window with no blind".
+  a. "Your screen", in the set's black and white: three windows headed MAIL, BANK and GROUP CHAT, their contents drawn and never
+     written (an envelope, ruled columns, speech bubbles), so the next line names what was just seen.
+  b. The probe looking out, as on the club's screen in 5: "I see what's on your screen", turned round.
+  c. The act on TV: the Glass Room's stage in black and white, the Hypnotist small under her spot.
+  d. An invented test pattern: circles and wedges, no words, like no real station's card.
+- **35, the moves.** Now the camera lands on the probe at 69, the crowd at 134 and the way out at 181, for spots on "volunteer" (72),
+  "audience" (135) and "way" (182), crossing the room in between.
+  a. Pivot, not travel: one camera position, high on the stage's corner, from which all three lie within about 70°. Each move
+     becomes a pan of 25 to 30° with a slight push, about a second long, settling a few frames before its spot. The crowd's table and
+     the mic stand come closer to the probe's table only as far as the other shots allow.
+  b. Restage for this shot: the probe's table, the nearest ringside table and the mic stand with its tube and telephone in one tight
+     arc, a third of today's spread, with short dolly moves between them.
+  c. Cut on the snaps: 35 becomes 35, 35a and 35b, each a near-still frame on its subject, cut on "volunteer", "audience" and "way".
+     The most exact, at the cost of two inserts.
+  d. One locked wide frame holding all three as the spots snap on in turn, with a slow push throughout.
