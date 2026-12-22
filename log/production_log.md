@@ -1111,3 +1111,30 @@ Human interventions 6.
 - **Code read:** `check_backstage.py` reads the scene and writes its JSON only to the folder it is given; no network or
   subprocess calls.
 - **Manifest:** `scripts/manifest.sh`, 1,666 files, for entries 50 to 52.
+
+## 53. 2026-12-22 — M3: every still changed in entries 45–52 at 1080p on the GPU, and before-and-after sheets of the seven places and the shot notes
+
+- **Command:** `scratch/run_m3_1080_r4.sh`, 04:35 to 05:11, at 1920x1080 and 256 samples: the sets' 1080 scripts
+  (`scratch/run_hotel_1080.sh`, with 39's frame 61 added; `run_hotel_props_1080.sh`; `run_club_probe_1080.sh`;
+  `run_club_exit_1080.sh`; `run_verse1_1080c.sh`, with 9a's 253, 254 and 265 added; `run_backstage_1080b.sh`), then 28's stills
+  (`blender/rivals.py`), 35, c_wayout and c_crowd (`blender/club_inserts.py`) and the club's views (`blender/glass_room.py shot=5
+  views=5,6,d_tv,d_owner,d_owner_side,3,4,wide`). Log: `scratch/m3_1080_r4.log`.
+- **Before:** whole folders moved to the archive: `hotel_1080` to `archive/m3/hotel_1080_r2/`, `club_probe_1080` to
+  `club_probe_1080_r2/`, `verse1_1080` to `verse1_1080_r3/`, `backstage_1080` to `backstage_1080_r1/`; `club_exit_1080` was
+  already in `club_exit_1080_r1/`, identical, from before entry 49's run. Copied whole: `club_inserts_1080_r1/`, `club_1080_r1/`;
+  `rivals_1080_r2/` already held 28's five.
+- **Missed, then redone:** the renderers skip a still that exists, so in the three sets copied rather than moved (28's three cue
+  stills, 35's nine, the club's ten views) nothing was drawn again; the club stage drew 23 W on average and 0.4 GB of video memory.
+  The agent checked those 22 stills against their archive copies (`cmp`), took them out of the live folders and rendered them with
+  `scratch/run_m3_1080_r4b.sh` (05:14 to 05:20; log `scratch/m3_1080_r4b.log`). A rerun of the club stage alone, which showed the
+  skipping (`scratch/m3_r4_club_1080b.log`), drew nothing.
+- **Made:** 242 stills in `assets/gen/blender/m3/*_1080/`: hotel 67, club probe 62, verse 1 41, backstage 31 (with 18's masks),
+  club exit 15, the inserts 11, the club 10, rivals 5; and six regression stills in `scratch/m3rev/ht_regress/` and `ce_regress/`.
+  Eleven power runs (`log/render_logs/m3_r4_*` and `m3_r4b_1080_*`): GPU 71.2 Wh, UPS 197.4 Wh; lowest available RAM 23.6 GB,
+  peak video memory 6.0 GB; a few UPS readings dropped in five runs.
+- **Green** (`scratch/m3rev/still_green.py`, the test of `ce_check.py` on each still): none in the hotel, verse 1 or the rivals;
+  in the backstage only the LED in 17 and 19; in the club, the probe shots, the exit and 35 only the probe's LED and the light it
+  throws on the paper, as in the archived stills (p_envelope 697,451 px against 699,072; 32's 15,324 against 15,325).
+- **Sheets:** `scripts/m3_after.py`, the archived 1080 still beside the new one, crops at 1:1 where they fit:
+  `review/m3/text_places_after.jpg` (the seven places, decisions 24) and `review/m3/notes_after.jpg` (5, 11, 20 and 34). Every
+  place now reads as words; only the evening paper's body type is too small to read in its frame.
