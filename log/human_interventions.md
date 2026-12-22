@@ -214,3 +214,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   moves. Shot 5 is a fix too, but its prompt's words are a request on screen, which decisions 23 kept off every prop but 44, so they go
   to the human as options. The answer to 11 is in decisions 25.
 - **Done:** decisions 25; plan questions 33 to 35; 9a's cut moved (production log 43); the briefs that follow.
+
+## 17. 2026-12-21 — Shot 5's prompt, shot 20's TV, shot 35's moves
+
+- **What:** "shot 5: a / shot 20: c -- show the hypnotist singing inside / shot 35: b"
+- **Why:** plan questions 33 to 35 (decisions 25).
+- **The agent's reading:** 5's screen shows the probe over the prompt "> Hold our table and enjoy the show.", with the cable to the TV.
+  20's TV shows the act: the Hypnotist singing at her microphone, in the set's black and white. 35 is restaged for itself, with the
+  probe's table, the nearest ringside table and the mic stand with its tube and telephone in one tight arc and short moves between them.
+- **Done:** decisions 26; `config/signs.json` (`club_tv`); plan questions 33 to 35; production log 44; the briefs that follow.

@@ -373,3 +373,20 @@ Human interventions 15; the words are in `config/signs.json` (`evening_paper`, `
   c. Cut on the snaps: 35 becomes 35, 35a and 35b, each a near-still frame on its subject, cut on "volunteer", "audience" and "way".
      The most exact, at the cost of two inserts.
   d. One locked wide frame holding all three as the spots snap on in turn, with a slow push throughout.
+
+## 26. 2026-12-21 — Shot 5's screen, shot 20's TV and shot 35's moves (the human's picks)
+
+Human interventions 17; the options are in decisions 25.
+
+- **5 (a):** the club's TV shows the probe in black and white, its light grey, over the owner's prompt "> Hold our table and enjoy the
+  show." (`club_tv` in `config/signs.json`). A cloth-covered cable runs from the probe's back to the back of the TV wherever the probe
+  sits at it (5, 6 and 35); on the stage stool it has none. The prompt is a request on screen, chosen by the human: a harmless
+  errand, the previous instructions the Hypnotist asks to have ignored.
+- **20 (c):** the neighbour's TV shows the act: the Hypnotist singing at her microphone. The picture is M2's approved lip-sync test
+  of shot 8 (`assets/gen/lipsync/longcat/shot8_720p_gated_s100.mp4`, s100), in the set's black and white with a period set's glow
+  and scan. It is the same face, jacket and stage, and needs no new generation. She is singing across the alley with the sound
+  unheard, while the Volunteer sings "Now I see what's on your screen". The clip is 163 frames at 25 fps (6.5 s), enough for the
+  frames where the TV is in view. If M4 makes a better broadcast take, it can replace it.
+- **35 (b):** restaged for this shot only: the probe's table, the nearest ringside table and the mic stand with its pneumatic tube
+  and telephone in one tight arc, about a third of today's spread, with short moves between them. Each move settles before its
+  spot snaps on, at "volunteer" (72), "audience" (135) and "way" (182). The other shots keep the room as it is.

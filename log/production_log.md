@@ -900,3 +900,10 @@ Human interventions 6.
 - **Result:** 9a 999 to 1282 (283 frames, was 256); 10 1282 to 1378 (96 frames, was 123). "Knees" falls at 10's frame 20. Every other
   shot and the total (8,895 frames) are unchanged, and the edit's sound is byte for byte the same (checksum).
 - **Waiting:** 9a and 10 are re-animated and rendered by Codex next (verse 1's session).
+
+## 44. 2026-12-21 — The picture for 20's TV, and 5's prompt in the signs file (human interventions 17; decisions 26)
+
+- **The TV's picture:** `ffmpeg -i assets/gen/lipsync/longcat/shot8_720p_gated_s100.mp4 -q:v 2 -start_number 1
+  assets/gen/blender/lib/tv_hypnotist/%04d.jpg` → 163 frames, 1280x720, 25 fps in the source (12 MB). It is M2's approved
+  lip-sync test of shot 8 (production log 14), unchanged; the set turns it black and white.
+- **Signs:** `club_tv` in `config/signs.json`, the prompt under the probe's picture on the club's TV in 5, 6 and 35.
