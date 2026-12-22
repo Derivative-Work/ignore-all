@@ -1447,7 +1447,7 @@ def hairbrush():
     pivot("Hairbrush", (0.438, -0.471, TOP), brush, -0.411)
 
 
-def towel():
+def towel(fitted=False):
     linen = texture("#ebd6b9", 187, 0.847, (1, 1, 2), 0.00091, pile=0.41)
     stripe = texture("#8f2b32", 219, 0.799, depth=0.00054, pile=0.29)
     g.weave(linen, 0.00165, 0.00026)
@@ -1456,20 +1456,25 @@ def towel():
     for j in range(2):
 
         def terry(u, v, d=0):
+            # On the second night let the upper leaf follow the folds
+            # underneath it. Stop short of the hem of the longer leaf.
+            if fitted and j:
+                v = 0.037 + v * 0.825
+            offset = 0 if fitted else j
             phase = 18 * u + 0.817 * sin(23 * u + 2 * v) + 2.5 * sin(v * 5 + u) + 1.44
             f = sin(phase) + 0.43 * cos(37 * u + 6 * v) + 0.19 * cos(67 * u - 2 * v)
             k = min(1, max(0, (v - 0.46) / 0.13))
             a = pi / 2 * k
             gath = max(0, (v - 0.59) / 0.41)
-            spread = (1 - 0.139 * sin(4 * v + 0.41)) * (1 - j * 0.076)
-            x = 1.067 + (u - 0.5) * 0.372 * spread + 0.032 * sin(v * 6.76 + 1.1 * u) + 0.017 * j
+            spread = (1 - 0.139 * sin(4 * v + 0.41)) * (1 - offset * 0.076)
+            x = 1.067 + (u - 0.5) * 0.372 * spread + 0.032 * sin(v * 6.76 + 1.1 * u) + 0.017 * offset
             drop = (
                 0.278
                 + 0.077 * (u - 0.51)
                 + 0.037 * sin(5 * u + 0.91)
                 + 0.012 * cos(13 * u + 0.317)
                 + 0.013 * f
-                - 0.042 * j
+                - 0.042 * offset
             )
             h = (
                 min(1, 12 * v)
@@ -1482,18 +1487,18 @@ def towel():
             fold = (
                 0.067
                 + h
-                + (0.006 + 0.007 * k) * j
+                + ((0.009 + 0.01 * k) * j if fitted else (0.006 + 0.007 * k) * j)
                 + d
                 + (0.006 + 0.023 * gath) * f * k
                 + 0.038 * gath
             )
             y = (
                 -0.612
-                + (0.389 + 0.053 * cos(5 * u) + j * 0.023) * max(0, 1 - v / 0.46)
+                + (0.389 + 0.053 * cos(5 * u) + offset * 0.023) * max(0, 1 - v / 0.46)
                 - fold * sin(a)
             )
             z = TOP - 0.063 + fold * cos(a) - gath * drop
-            return (x, y, z)
+            return (x, y - 0.007 if fitted else y, z + 0.0018 if fitted else z)
 
         surface("Turkish towel", linen, 142, 132, terry, thickness=-0.0047)
         for v, width in [(0.866, 0.016), (0.894, 0.006), (0.835, 0.005)]:
@@ -1648,6 +1653,7 @@ def coat():
     from gr_props import chair
 
     chair()
+    first_piece = len(g.current.objects)
     wool = texture("#292639", 243, 0.779, (1.7, 1, 1.1), 0.00041, pile=0.202)
     g.weave(wool, 0.00153, 0.00021)
     felt = texture("#383345", 282, 0.674, depth=0.00032, pile=0.327)
@@ -1797,9 +1803,81 @@ def coat():
         disk((x, y - 0.007, z), 0.01, 0.001, shell)
         for a in [-0.0032, 0.0032]:
             disk((x + a, y - 0.008, z), 0.0014, 0.002, coal)
+    for o in list(g.current.objects)[first_piece:]:
+        o["coat"] = True
     lamp(
         (-0.305, -1.279, 1.109), 32, "#d4deff", 0.783, (0, -0.3, 0.811), True
     ).light_linking.receiver_collection = g.current
+
+
+def fit_vanity():
+    """Clear the visible and reflected props for 34. The original dressing
+    of the table and rail is retained in the library for the earlier shot."""
+    objs = bpy.data.objects
+    if "Towel 34" not in objs:
+        return
+    for number in (16, 34):
+        for piece in objs[f"Towel {number}"].children:
+            piece.hide_render = number != 34
+    # Give each hanging costume its own space on the rail.
+    coats = sorted(
+        (
+            o
+            for o in (objs["Costume rack"].children if "Costume rack" in objs else ())
+            if o.name.startswith("Wardrobe")
+        ),
+        key=lambda o: o.location.x,
+    )
+    for garment, x in zip(coats, [-0.682, -0.501, -0.325, -0.146, 0.034, 0.209, 0.388, 0.584]):
+        garment.location.x = x
+        garment.delta_scale.y = 0.82
+    # Seat the table props at the polish. The thin cases touch the wood.
+    tissue = 0
+    for o in sorted(objs["Dressing table"].children, key=lambda ob: ob.name):
+        name = o.name.split(".")[0]
+        if name == "Blotted tissue":
+            o.delta_location = (
+                *[(0, 0), (-0.014, -0.044), (-0.01, 0), (0.015, -0.009), (0, 0)][tissue],
+                0.00026,
+            )
+            tissue += 1
+        elif name == "Stick" or name == "Bakelite lid" or name == "Cold coffee":
+            o.delta_location.z = 0.000035
+        elif name == "Powder puff":
+            o.delta_scale.z = 0.84
+    for o in objs["Chair and coat"].children:
+        if o.get("coat"):
+            o.delta_location.z = 0.029
+    for o in objs["Hairbrush"].children:
+        if o.name.startswith("Grip"):
+            o.delta_location.z = 0.0071
+    # A grip is just over 5 cm long. Keep its original yaw and find the
+    # nearest clear spot on the dressing table, including the two curved tips.
+    placed = []
+    for pin in sorted(
+        (o for o in objs["Dressing table"].children if o.name.startswith("Grip")),
+        key=lambda o: o.name,
+    ):
+        a = pin.rotation_euler.z
+        for j in range(401):
+            r = 0.0042 * sqrt(j)
+            x = pin.location.x + r * cos(j * 2.4)
+            y = pin.location.y + r * sin(j * 2.4)
+            pts = [
+                (x + t * 0.0033 * cos(a) - 0.002 * sin(a), y + t * 0.0033 * sin(a) + 0.002 * cos(a))
+                for t in range(17)
+            ]
+            if all(
+                -0.281 < xx < 0.034
+                and -0.608 < yy < -0.393
+                and all((xx - px) ** 2 + (yy - py) ** 2 > 0.008**2 for px, py in placed)
+                for xx, yy in pts
+            ):
+                pin.location = (x, y, TOP + 0.00096)
+                placed.extend(pts)
+                break
+        else:
+            raise ValueError(f"No free space for {pin.name}")
 
 
 def vanity():
@@ -1808,7 +1886,12 @@ def vanity():
     water()
     hairbrush()
     vanities()
-    towel()
+    before = R.getstate()
+    pivot("Towel 16", (0, 0, 0), towel)
+    R.setstate(before)
+    folded = pivot("Towel 34", (0, 0, 0), lambda: towel(True))
+    for piece in folded.children:
+        piece.hide_render = True
 
     def turn_wig():
         start = len(g.current.objects)
@@ -2034,7 +2117,7 @@ def blind():
 
     def drum():
         roller_marks()
-        for x, r, d, m in [(0, 0.041, 1.824, linen), (0, 0.013, 2.046, steel)]:
+        for x, r, d, m in [(0, 0.041, 1.824, linen), (0, 0.013, 1.9399, steel)]:
             ob = roundel("Spring barrel", (x, 0, 0), r, d, m, 0.0015)
             ob.rotation_euler.y = pi / 2
         for s in [-1, 1]:
@@ -2043,7 +2126,7 @@ def blind():
                     (0.917, 0.044, 0.014, brass),
                     (0.926, 0.039, 0.006, gold),
                     (0.938, 0.029, 0.019, walnut),
-                    (0.963, 0.028, 0.018, brass),
+                    (0.961, 0.028, 0.016, brass),
                 ]
             ):
                 roundel("Collar", (x * s, 0, 0), r, d, m, 0.002).rotation_euler.y = pi / 2
@@ -2102,10 +2185,19 @@ def blind():
         ),
     )
 
+    def takeoff(x, v):
+        # Clear the ratchet at the ends and follow the cylindrical roll
+        # at the middle, even with only a handspan of blind left down.
+        end = min(1, max(0, (abs(x) - 0.796) / 0.041))
+        return (0.003 + 0.011 * end) * min(1, v / 0.78) ** 4
+
     def fabric(u, v):
         return (
             1.824 * (u - 0.5),
-            0.0021 * sin(17 * u + v) * cos(7 * v) + 0.0019 * sin(61 * u + sin(11 * v)) * (1 - v),
+            # Tangent takeoff on the window side clears the turning ratchet.
+            takeoff(1.824 * (u - 0.5), v)
+            + 0.0021 * (1 - v) * sin(17 * u + v) * cos(7 * v)
+            + 0.0019 * sin(61 * u + sin(11 * v)) * (1 - v),
             v - 1,
         )
 
@@ -2113,7 +2205,12 @@ def blind():
     sheet.location = (0, -0.263, ROLLER)
     sheet.scale.z = ROLLER - DOWN
     for x in [-0.907, 0.907]:
-        cord("Selvedge", [(x, -0.002, -1), (x, -0.002, 0)], 0.0013, ivory).parent = sheet
+        cord(
+            "Selvedge",
+            [(x, -0.002 + takeoff(x, i / 53), i / 53 - 1) for i in range(54)],
+            0.0013,
+            ivory,
+        ).parent = sheet
 
     def hem():
         box("Batten", (0, -0.012, 0), (1.839, 0.022, 0.044), oat, 0.005)
@@ -2284,6 +2381,66 @@ def standard():
 TV = (0.234, 3.562, -0.011)
 
 
+BROADCAST = LIB.parent / "tv_hypnotist"
+
+
+def phosphor():
+    # Project onto the club cabinet's actual curved tube. Centre-cut the
+    # widescreen broadcast to the aperture, keeping square picture pixels.
+    m = paint("#c6dcff", 0.235, 0, 3.47)
+    m.name = "Evening broadcast"
+    p = Patina(m)
+    l = p.l
+    p.set(p.base, k.lin("#192236"))
+    p.set(p.bs.inputs["Coat Weight"], 0.19)
+    p.set(p.bs.inputs["Coat Roughness"], 0.16)
+    x = l("ADD", p.x, 0.037)
+    z = l("SUBTRACT", p.z, 0.946)
+    radial = l("ADD", l("MULTIPLY", l("MULTIPLY", x, x), 33), l("MULTIPLY", l("MULTIPLY", z, z), 52))
+    curve = l("MULTIPLY_ADD", radial, 0.021, 0.981)
+    u = l("MULTIPLY_ADD", l("MULTIPLY", x, curve), -9 / (16 * 0.271), 0.5)
+    v = l("MULTIPLY_ADD", l("MULTIPLY", z, curve), 1 / 0.271, 0.5)
+    pos = p.node("CombineXYZ")
+    p.set(pos.inputs[0], u)
+    p.set(pos.inputs[1], v)
+    # Small broad halo carried only by this tube. Multiple taps of the
+    # same frame, in picture space, so the bloom cannot leak onto the room.
+    image = bpy.data.images.load(str(BROADCAST / "0001.jpg"))
+
+    def sample(dx=0, dy=0):
+        node = p.node("TexImage", image=image, extension="EXTEND", label="Broadcast")
+        xy = pos.outputs[0]
+        if dx or dy:
+            offset = p.node("VectorMath", operation="ADD")
+            p.set(offset.inputs[0], xy)
+            p.set(offset.inputs[1], (dx / 1280, dy / 720, 0))
+            xy = offset.outputs[0]
+        p.set(node.inputs[0], xy)
+        bw = p.node("RGBToBW")
+        p.set(bw.inputs[0], node.outputs[0])
+        return bw.outputs[0]
+
+    level = l("MULTIPLY", sample(), 0.865)
+    for i in range(12):
+        a = i * 2.4
+        r = 1.8 + 0.997 * i
+        level = l("MULTIPLY_ADD", sample(r * cos(a), r * sin(a)), 0.135 / 12, level)
+    shoulder = l("POWER", level, 0.77)
+    picture = l("MULTIPLY_ADD", shoulder, 2.939, 0.059)
+    edge = l("MULTIPLY_ADD", l("MULTIPLY", radial, radial), -0.091, 1)
+    # Fade subpixel line contrast during the long view to avoid aliasing.
+    gain = p.node("Value", name="Scan contrast")
+    gain.outputs[0].default_value = 0.081
+    scan = l("MULTIPLY_ADD", l("COSINE", l("MULTIPLY", v, tau * 208)), gain.outputs[0], 0.921)
+    light = l("MULTIPLY", l("MULTIPLY", picture, edge), scan)
+    on = p.node("MixRGB", name="Programme")
+    p.set(on.inputs[0], 0.0)
+    p.set(on.inputs[1], (3.47, 3.47, 3.47, 1))
+    p.set(on.inputs[2], light)
+    p.set(p.bs.inputs["Emission Strength"], on.outputs[0])
+    return m
+
+
 def television():
     from gr_props import television as cabinet
 
@@ -2292,10 +2449,7 @@ def television():
     tv.scale = (1.35,) * 3
     for ob in list(g.current.objects)[start:]:
         if ob.name.startswith("Phosphor"):
-            ob.active_material = paint("#c6dcff", 0.28, 0, 3.47)
-            ob.active_material.node_tree.nodes["Principled BSDF"].inputs[0].default_value = k.lin(
-                "#26375c"
-            )
+            ob.active_material = phosphor()
         if ob.name.startswith("Mains"):
             ob.hide_render = True
 
@@ -2402,7 +2556,7 @@ def apartment():
         for v in [0.083, 0.094]:
             cord("Lower hem", [curtain(i / 152, v) for i in range(153)], 0.0031, brass)
     sitting_room()
-    pivot("Easy chair", (-0.756, 3.743, 0.277), armchair, 0.113)
+    pivot("Easy chair", (-0.792, 3.743, 0.277), armchair, 0.113)
     pivot("Standard lamp", (0.867, 3.89, 0.267), standard)
     television()
     lamp((-0.52, 2.86, 2.561), 65, "#ffce96", 1.359, (0, 3.718, 1.21))
@@ -3380,6 +3534,7 @@ def antimacassar(back):
             0.214
             + 0.037 * f
             + 0.114 * (1 - cos(a))
+            + 0.017 * min(a / pi, 1) ** 2
             + 0.008 * sin(36 * u + 5 * v)
             - 0.292 * (w - 0.5) ** 2,
             z
@@ -3422,7 +3577,14 @@ def newspaper():
     box("End table", (0, 0, 0.618), (0.429, 0.332, 0.053), wood, 0.023)
     box("Edge inlay", (0, 0, 0.621), (0.432, 0.335, 0.006), brass, 0.0026)
     page = texture("#e6d8b7", 185, 0.79)
-    grey = texture("#9e9281", 257, 0.754)
+    printed = page.copy()
+    ink = Patina(printed)
+    plate = ink.node(
+        "TexImage", extension="EXTEND", image=bpy.data.images.load(str(LIB.with_name("evening.png")))
+    )
+    plate.image.colorspace_settings.name = "Non-Color"
+    plate.image.pack()
+    ink.tint("#1c1517", plate.outputs[0])
 
     def fold(u, v):
         return (
@@ -3434,26 +3596,55 @@ def newspaper():
             - 0.081 * max(0, (v - 0.76) * 4.166) ** 1.461,
         )
 
-    for j in range(7):
-        surface("Folded newsprint", page, 38, 44, fold, thickness=-0.0017).location = (
-            U(-0.003, 0.003) if j < 6 else 0,
-            U(-0.002, 0.002) if j < 6 else 0,
-            j * 0.003 - 0.018,
+    # The stack compresses over the rounded edge, then the leaves splay
+    # again. Constrain thickness along the same fold rather than sliding
+    # the lower leaves forwards through the face of the newspaper.
+    for j in range(6):
+        depth = 6 - j
+        dx, dy = U(-0.003, 0.003), U(-0.002, 0.002)
+
+        def under(u, v):
+            x, y, z = fold(u, v)
+            bend = exp(-(((v - 0.868 - 0.066 * (u - 0.5)) / 0.091) ** 4))
+            stack = 0.003 * depth
+            gap = stack + bend * (0.00265 + 0.00047 * (depth - 1) - stack)
+            flat = max(0, 1 - 1.38 * v)
+            return (x + dx * flat, y + dy * flat, z - gap)
+
+        surface("Folded newsprint", page, 76, 200, under, thickness=-0.000172)
+
+    # A short front flap on the long backing sheet. Follow the actual paper
+    # distance around its lip and back up inside the fold, so the type on the
+    # return stays in register with the visible tops of all four columns.
+    rows = [j / 200 for j in range(201)]
+    path = [V(fold(0.5, v)) for v in rows]
+    turn = 12
+    last = 200 + turn + 14
+
+    def outside(u, t):
+        j = round(t * last)
+        if j <= 200:
+            return fold(u, rows[j])
+        a = min(1, (j - 200) / turn) * pi
+        v = rows[200 - max(0, j - 200 - turn)]
+        x, y, z = fold(u, v)
+        return (
+            x,
+            y + 0.00051 * (1 - cos(a)) - 0.00036 * sin(a),
+            z - 0.00036 * (1 - cos(a)) - 0.00051 * sin(a),
         )
-    for i in range(4):
-        u = 0.047 + i * 0.233
-        for v, l in [(0.094, 0.311), (0.436, 0.531)]:
-            surface(
-                "Grey column", grey, 5, 34, lambda a, b: fold(u + a * 0.201, v + b * l)
-            ).location.z = 0.0011
-        for j in range(28):
-            v = 0.127 + 0.0281 * j
-            cord(
-                "Ink tone",
-                [(x, y, z + 0.00149) for x, y, z in (fold(u + t * 0.024, v) for t in range(9))],
-                0.00059,
-                page,
-            )
+
+    path.extend(V(outside(0.5, j / last)) for j in range(201, last + 1))
+    distances = [0]
+    for a, b in zip(path, path[1:]):
+        distances.append(distances[-1] + (a - b).length)
+    width = 76
+    paper = surface("Front page", printed, width, last, outside, thickness=-0.00012)
+    mesh = paper.data
+    uv = mesh.uv_layers.new(name="Press")
+    for loop in mesh.loops:
+        row, col = divmod(loop.vertex_index, width + 1)
+        uv.data[loop.index].uv = (col / width, 1 - (distances[row] - distances[146]) / 0.165)
     x, y = 0.147, -0.012
     lathe(
         "Pressed glass ashtray",
@@ -3605,10 +3796,18 @@ def foxing(m):
     p.tint("#1b161e", p.mask(bloom, 2.032, 12.3))
     dirt = p.mask(p.noise(436), 0.692, 0.654)
     p.tint("#b89a8d", dirt)
-    p.set(
-        p.bs.inputs["Roughness"],
-        l("ADD", 0.028, l("ADD", l("MAXIMUM", 0, dirt), l("MAXIMUM", 0, p.mask(bloom, 1.84, 1.57)))),
+    finish = l(
+        "ADD", 0.028, l("ADD", l("MAXIMUM", 0, dirt), l("MAXIMUM", 0, p.mask(bloom, 1.84, 1.57)))
     )
+    # The haze left by previous wipes reduces reflected contrast. Bypass
+    # both adjustments for the original mirror.
+    density = p.node("MixRGB", name="Silver density", blend_type="MULTIPLY")
+    p.set(density.inputs[0], 0)
+    p.set(density.inputs[1], p.base.links[0].from_socket)
+    p.set(density.inputs[2], (0.39, 0.48, 0.56, 1))
+    p.set(p.base, density.outputs[0])
+    finish.node.name = "Silver roughness"
+    p.set(p.bs.inputs["Roughness"], finish)
 
 
 def residue(wood):

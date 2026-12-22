@@ -14,11 +14,11 @@ VIEWS = {
     "17": [1, 18, 39, 55, 78, 86, 95, 118],
     "18": [1, 9, 14, 20, 30, 38, 48, 60],
     "19": [1, 21, 40, 56, 67, 75, 88, 102],
-    "20": [1, 74, 75, 77, 78, 85, 110, 178],
+    "20": [1, 75, 77, 78, 110, 130, 160, 178],
     "34": [1, 31, 61, 98, 133, 165, 201, 231],
 }
 STUDIES = {
-    "b_mirror": "Mirror with nine inscriptions",
+    "b_mirror": "Ten fresh inscriptions over nine wiped ones",
     "b_lipstick": "Lipstick on glass",
     "b_vanity": "The shared dressing table",
     "b_corridor": "Behind the flats",
@@ -71,7 +71,10 @@ def sheet(path, frames, columns, w):
 
 def motion(shot):
     frames = VIEWS[shot]
-    files = [MOTION / f"{shot}_{f:03}.png" for f in range(1, frames[-1] + 1)]
+    folder = {"20": MOTION.with_name("motion_tv"), "34": MOTION.with_name("motion_34")}.get(
+        shot, MOTION
+    )
+    files = [folder / f"{shot}_{f:03}.png" for f in range(1, frames[-1] + 1)]
     prev = None
     peak = delta = 0
     means = []
@@ -106,18 +109,26 @@ def motion(shot):
 def contact():
     files = []
     for shot in VIEWS:
-        trio = sorted(FINAL.glob(shot + "_???.png"))
-        assert len(trio) == 3
-        files.extend(trio)
-    files.extend(FINAL / f"{name}.png" for name in STUDIES)
-    assert len(files) == 33
+        stills = sorted(FINAL.glob(shot + "_???.png"))
+        assert len(stills) == (5 if shot == "20" else 3)
+        files.extend(stills)
+    for name in STUDIES:
+        image = FINAL / f"{name}.png"
+        # These two contextual views also see the television. Refresh their
+        # panels without replacing the earlier approved window studies.
+        if name in ("b_blind", "b_view"):
+            panel = ROOT / "scratch/bs/words/panels" / image.name
+            if panel.exists() and panel.stat().st_mtime > image.stat().st_mtime:
+                image = panel
+        files.append(image)
+    assert len(files) == 35
     for mask in ("18_001_mask", "18_020_mask", "18_048_mask"):
         with Image.open(FINAL / f"{mask}.png") as m:
             assert m.mode == "L" and m.size == (1280, 720)
     for path in files:
         with Image.open(path) as im:
             assert im.size == (1280, 720)
-    sheet(REVIEW / "backstage.jpg", files, 3, 640)
+    sheet(REVIEW / "backstage.jpg", files, 5, 528)
 
 
 if __name__ == "__main__":

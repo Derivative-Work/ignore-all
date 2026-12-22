@@ -928,3 +928,34 @@ Human interventions 6.
 - **Code read:** `build_rivals.py` runs the repository's own Python on `gr_clerk.py` to draw the writing, as it already did for the
   plate; no network or other new calls.
 - **Left:** nothing found; the writing follows the pad's ruled lines in perspective (`scratch/rv/words/crops/28_090.png`).
+
+## 46. 2026-12-22 — M3: backstage: the evening paper in 20, its TV, the mirror in 34 pared back, and collisions (Codex, CPU; decisions 24–26, 28)
+
+- **Brief:** `log/prompts/codex/m3_16_backstage_paper.md`, with `review/m3/text_places.jpg` attached, resuming the backstage session
+  (`01a29561-c5da-78a3-8d17-daf53541c1d0`) at Extra High, first in `scratch/codex/run_m3_16to19.sh`; 23:42 to 00:23 (40 minutes),
+  95.3M input tokens (94.1M cached), 173k output. Report verbatim: `log/codex/m3_16_backstage_paper_answer.md`; its own notes in
+  `scratch/bs/words/report.md`.
+- **Before:** the 1280 stills copied whole to `archive/m3/backstage_r2/`.
+- **Made:** a new `blender/lib/gr_evening.py` letters `evening_paper` into `assets/gen/blender/lib/evening.png`: masthead and
+  headline, and all seven paragraphs of the Concept in four columns, 46 of 49 lines on the exposed face. `blender/lib/gr_rouge.py`
+  pares 34's mirror to ten fresh writings over nine wiped ones (from 80 in all); 16's texture is byte-identical. 20's TV shows the
+  `tv_hypnotist` frames in black and white with a cool phosphor tint, bloom and scan lines, source frame
+  `1 + floor(((f − 65) × 25 + 12) / 24)` from 65 behind the blind (78 → 15, 130 → 69, 178 → 119; no loop). Also
+  `blender/lib/gr_backstage.py`, `blender/backstage.py`, `blender/build_backstage.py`, `blender/backstage_sheet.py`. Ten stills at
+  1280x720 and 64 samples in `assets/gen/blender/m3/backstage/` (221 s): 20 at 1, 78, 130, 160, 178; 34 at 1, 201, 231;
+  `b_neighbour`, `b_mirror`. Both shots in full at 640x360 (963 s): `scratch/bs/motion_tv/`, `scratch/bs/motion_34/`. Peak RSS
+  4.35 GB. Remade: `review/m3/backstage.jpg`, `backstage_20.jpg`, `backstage_34.jpg`.
+- **Legibility (Codex's measure, 1080p):** the paper's smallest capitals 18.0 px in the masthead and 14.6 px in the headline; the
+  mirror's smallest letters about 20 px (17 px where a stroke breaks).
+- **Collisions:** the paper's leaves, the chair arm against the TV stand (the chair moved 36 mm left), the lace throw, the blind's
+  hardware; in 34 the towel, the coat, the costumes and the tabletop props. All 409 frames of 20 and 34 and both close-ups pass
+  Codex's check, which allows built joints and cannot certify every fibre.
+- **Checked by the agent:** in `scratch/bs/words/b_neighbour.png` THE NIGHT EDITION and NEW ACT OPENS MONDAY read; the body is
+  small type there, as planned. In `34_231.png` every writing on the mirror reads, the large one across the middle first. The strip of
+  20 shows her singing on the TV from 110 to 178, in grey with no green. Two frames Codex rendered again matched their sequences pixel
+  for pixel.
+- **Code read:** `build_backstage.py` runs the repository's own Python on `gr_evening.py` and `gr_rouge.py` to letter the prints,
+  as it already did for the mirror; no network or other new calls.
+- **Left:** the probe in 17 and 19 still uses the kit's shoulders, which sit inside the shell; the club's fix (entry 49) is not
+  in this set, and this run checked only 20 and 34. That goes to Codex in
+  `log/prompts/codex/m3_22_backstage_probe.md`.

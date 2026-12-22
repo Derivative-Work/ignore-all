@@ -1,6 +1,7 @@
 """Build the backstage library. preview=Door shot=b_plate isolates one assembly."""
 
 import os, sys, time, traceback
+from subprocess import run
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -18,12 +19,18 @@ def main():
     scene.render.threads_mode = "FIXED"
     scene.render.threads = 16
     b.finishes()
-    if "preview" not in opts or "Mirror" in opts["preview"]:
-        from subprocess import run
-
-        src = g.k.ROOT / "blender/lib/gr_rouge.py"
-        inputs = [src, g.k.ROOT / "config/signs.json", g.k.ROOT / "config/seeds.json"]
-        targets = [b.LIB.with_name(f"rouge{n}.png") for n in (16, 34)]
+    for part, script, files in (
+        ("Neighbour", "gr_evening", ["evening.png"]),
+        ("Mirror", "gr_rouge", ["rouge16.png", "rouge34.png"]),
+    ):
+        if "preview" in opts and part not in opts["preview"].split(","):
+            continue
+        src = g.k.ROOT / f"blender/lib/{script}.py"
+        signs = g.k.ROOT / "config/signs.json"
+        spec = b.SIGNS["evening_paper" if part == "Neighbour" else "mirror_lipstick"]
+        inputs = [src, signs, g.k.ROOT / "config/seeds.json"]
+        inputs.extend(g.k.ROOT / "remotion/public/fonts" / name for name in spec["fonts"])
+        targets = [b.LIB.with_name(file) for file in files]
         b.LIB.parent.mkdir(parents=True, exist_ok=True)
         if opts.get("renew") == "1" or any(
             not t.exists() or t.stat().st_mtime < max(p.stat().st_mtime for p in inputs)

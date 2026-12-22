@@ -151,13 +151,53 @@ def passage(view):
     k.bloom(bpy.context.scene, threshold=3.1, size=0.26, mix=0.21)
 
 
+# Leave the closing still smile out of the broadcast. The blind is opaque
+# before the first source frame, so no earlier material is required.
+TV_START = 65
+
+
+def broadcast(frame, width, study=False):
+    source = 1 + ((frame - TV_START) * 25 + 12) // 24
+    if not 1 <= source <= 163:
+        raise ValueError("Broadcast outside take")
+    nodes = O["Phosphor"].active_material.node_tree.nodes
+    picture = bpy.data.images.load(str(b.BROADCAST / f"{source:04}.jpg"), check_existing=True)
+    nodes["Programme"].inputs[0].default_value = 1.0
+    old = None
+    for node in nodes:
+        if node.label == "Broadcast":
+            old = node.image
+            node.image = picture
+    if old and old != picture and not old.users:
+        bpy.data.images.remove(old)
+    nodes["Scan contrast"].outputs[0].default_value = (
+        0.0 if study else 0.081 * ease(width * (0.16 + 0.3 * ease(frame, UP, 178)), 315, 840)
+    )
+    print("Broadcast", frame, source, flush=True)
+
+
 def action(view, f):
+    if "Phosphor" in O and view in WINDOW_VIEWS:
+        if view == "20" and f < TV_START:
+            O["Phosphor"].active_material.node_tree.nodes["Programme"].inputs[0].default_value = 0.0
+        else:
+            broadcast(
+                f if view == "20" else 178,
+                bpy.context.scene.render.resolution_x,
+                view == "b_neighbour",
+            )
     if "Holland" in O:
         raised = view in WINDOW_VIEWS and view not in ("cord", "closed")
         spring(f if view == "20" else SETTLE if raised else 1)
     if "Rouge 16" in O:
-        O["Rouge 16"].hide_render = view == "34"
-        O["Rouge 34"].hide_render = view != "34"
+        crowded = view in ("34", "b_mirror")
+        O["Rouge 16"].hide_render = crowded
+        O["Rouge 34"].hide_render = not crowded
+        # Leave the foxing and dust mask in place. A film on the silver
+        # between the fresh strokes softens the reflected screen behind them.
+        nodes = O["Silvered glass"].active_material.node_tree.nodes
+        nodes["Silver roughness"].inputs[0].default_value = 0.109 if crowded else 0.028
+        nodes["Silver density"].inputs[0].default_value = float(crowded)
     if view in ("17", "18", "19"):
         a = 0
         if view == "18":
@@ -369,6 +409,8 @@ def camera(view, f):
 
 def render(opts):
     view = opts["shot"]
+    if view in ("34", "b_mirror"):
+        b.fit_vanity()
     scene = bpy.context.scene
     scene.world = bpy.data.worlds.new("Backstage bounce")
     scene.world.color = (0.16, 0.11, 0.13)
@@ -383,6 +425,12 @@ def render(opts):
     r.use_persistent_data = True
     r.resolution_x, r.resolution_y = map(int, opts.get("res", "1280x720").split("x"))
     r.resolution_percentage = 100
+    if "border" in opts:
+        # Pixel edges in the full frame, origin at top left. No lens changes.
+        x, y, right, bottom = map(int, opts["border"].split(","))
+        r.use_border = r.use_crop_to_border = True
+        r.border_min_x, r.border_max_x = x / r.resolution_x, right / r.resolution_x
+        r.border_min_y, r.border_max_y = 1 - bottom / r.resolution_y, 1 - y / r.resolution_y
     r.fps = 24
     r.image_settings.file_format = "PNG"
     r.image_settings.color_mode = "RGB"

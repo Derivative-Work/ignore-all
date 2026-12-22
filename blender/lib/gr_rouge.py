@@ -31,13 +31,28 @@ FIRST = [
 ]
 
 
+# Leave the lower left cards and the one tucked at right uncovered.
+FRESH = [
+    (597, 125, 1110, 6, 2, 0, 1, 0),
+    (1749, 102, 1078, -3, 1, 2, 8, 0),
+    (536, 307, 975, -4, 0, 1, 4, 0),
+    (1618, 272, 1136, 4, 6, 0, 2, 0),
+    (1170, 498, 2110, 2, 3, 0, 1, 0),
+    (517, 691, 671, 8, 4, 2, 8, 2),
+    (1227, 724, 680, -8, 1, 1, 4, 2),
+    (1936, 687, 715, 9, 2, 0, 1, 2),
+    (838, 921, 948, -6, 5, 0, 4, 0),
+    (1821, 913, 973, 5, 2, 1, 8, 0),
+]
+
+
 def noise(shape, x, y):
     h, w = shape
     seed = rng.normal(size=(max(2, round(h / y)), max(2, round(w / x)))).astype("f")
     return nd.zoom(seed, (h / len(seed), w / seed.shape[1]), order=1)
 
 
-def write(page, x, y, width, angle, hand, case, ink, br, age=0):
+def write(page, x, y, width, angle, hand, case, ink, br, age=0, fresh=False):
     # Re-cut each baseline. Even repetitions by one hand aren't rubber stamps.
     text = SPEC["lines"][case]
     if br:
@@ -50,6 +65,8 @@ def write(page, x, y, width, angle, hand, case, ink, br, age=0):
     font = ImageFont.truetype(path, size)
     draw = ImageDraw.Draw(Image.new("L", (1, 1)))
     stroke = max(1, round(size * ([0.019, 0.001, 0.005, 0.004, 0.017, 0.012, 0.009][hand])))
+    if fresh and hand in (5, 6):
+        stroke += 3
     fmt = dict(
         font=font,
         spacing=round(-size * [0.39, 0.18, 0.28, 0.28, 0.015, 0.07, 0.32][hand]),
@@ -126,45 +143,14 @@ def main():
     for args in FIRST:
         write(page, *args)
     page.save(DEST / "rouge16.png", compress_level=2)
-    page.putalpha(page.getchannel("A").point(lambda a: a * 0.54))
-    for layer in range(3):
-        for j in range(6):
-            for i in range(3):
-                x = 365 + i * 801 + U(-112, 112)
-                y = 47 + j * 186 + U(-41, 41)
-                write(
-                    page,
-                    x,
-                    y,
-                    U(678, 1050),
-                    U(-18, 19),
-                    int(rng.integers(7)),
-                    int(rng.integers(3)),
-                    int(rng.integers(9)),
-                    0,
-                    layer < 2,
-                )
-    for j in range(11):
-        write(
-            page,
-            [382, 1168, 1961][j % 3] + U(-71, 71),
-            [88, 311, 536, 791][j // 3] + U(-59, 59),
-            U(716, 951),
-            U(-20, 21),
-            [4, 1, 2, 0, 3, 6, 5][j % 7],
-            j % 3,
-            (j + 2) % 9,
-            2 if j in (1, 3, 5, 8) else 0,
-        )
-    for args in [
-        (88, 425, 415, 72, 1, 1, 4, 0),
-        (1373, 530, 1030, 9, 3, 0, 1, 0),
-        (674, 552, 951, -14, 2, 0, 6, 0),
-        (2074, 590, 689, 26, 4, 2, 7, 0),
-        (1612, 904, 1280, 2, 1, 2, 0, 0),
-        (1858, 205, 847, -4, 0, 0, 8, 0),
-    ]:
-        write(page, *args)
+    # The original nine hands survive under the new inscriptions, picked
+    # up and streaked by a sleeve. Do not add any more background text.
+    page = Image.new("RGBA", (W, H))
+    for args in FIRST:
+        write(page, *args, age=1)
+    page.putalpha(page.getchannel("A").point(lambda a: a * 0.48))
+    for args in FRESH:
+        write(page, *args, fresh=True)
     page.save(DEST / "rouge34.png", compress_level=2)
 
 
