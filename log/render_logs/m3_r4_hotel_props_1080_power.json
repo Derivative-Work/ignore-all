@@ -1,0 +1,498 @@
+{
+  "name": "m3_r4_hotel_props_1080",
+  "run": {
+    "window": [
+      "2026-12-22T04:42:03-05:00",
+      "2026-12-22T04:45:07-05:00"
+    ],
+    "seconds": 183.7,
+    "gpu": {
+      "energy_wh": 5.208,
+      "samples": 184,
+      "peak_power_w": 357.69,
+      "mean_power_w": 102.1,
+      "peak_mem_mib": 4193.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 15.261,
+      "samples": 88,
+      "failed_samples": 0,
+      "peak_power_w": 531.0,
+      "mean_power_w": 308.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T04:42:06-05:00",
+        "2026-12-22T04:42:28-05:00"
+      ],
+      "seconds": 22.0,
+      "gpu": {
+        "energy_wh": 0.871,
+        "samples": 22,
+        "peak_power_w": 357.69,
+        "mean_power_w": 146.8,
+        "peak_mem_mib": 4191.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 2.091,
+        "samples": 11,
+        "failed_samples": 0,
+        "peak_power_w": 531.0,
+        "mean_power_w": 364.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=42 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:42:28-05:00",
+        "2026-12-22T04:42:40-05:00"
+      ],
+      "seconds": 12.0,
+      "gpu": {
+        "energy_wh": 0.449,
+        "samples": 12,
+        "peak_power_w": 279.85,
+        "mean_power_w": 150.8,
+        "peak_mem_mib": 4191.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 1.151,
+        "samples": 8,
+        "failed_samples": 0,
+        "peak_power_w": 495.0,
+        "mean_power_w": 385.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=43 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:42:40-05:00",
+        "2026-12-22T04:42:51-05:00"
+      ],
+      "seconds": 11.0,
+      "gpu": {
+        "energy_wh": 0.387,
+        "samples": 11,
+        "peak_power_w": 305.92,
+        "mean_power_w": 144.6,
+        "peak_mem_mib": 4039.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 0.717,
+        "samples": 5,
+        "failed_samples": 0,
+        "peak_power_w": 432.0,
+        "mean_power_w": 378.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=44 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:42:51-05:00",
+        "2026-12-22T04:43:00-05:00"
+      ],
+      "seconds": 9.0,
+      "gpu": {
+        "energy_wh": 0.228,
+        "samples": 9,
+        "peak_power_w": 204.96,
+        "mean_power_w": 105.9,
+        "peak_mem_mib": 4191.0,
+        "peak_util_pct": 35.0
+      },
+      "ups": {
+        "energy_wh": 0.577,
+        "samples": 5,
+        "failed_samples": 0,
+        "peak_power_w": 378.0,
+        "mean_power_w": 320.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=42 picks=110,126 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:43:00-05:00",
+        "2026-12-22T04:43:07-05:00"
+      ],
+      "seconds": 7.0,
+      "gpu": {
+        "energy_wh": 0.23,
+        "samples": 7,
+        "peak_power_w": 274.35,
+        "mean_power_w": 144.3,
+        "peak_mem_mib": 4061.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 0.445,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 441.0,
+        "mean_power_w": 339.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=43 picks=22,42 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:43:07-05:00",
+        "2026-12-22T04:43:16-05:00"
+      ],
+      "seconds": 9.0,
+      "gpu": {
+        "energy_wh": 0.288,
+        "samples": 9,
+        "peak_power_w": 266.55,
+        "mean_power_w": 135.2,
+        "peak_mem_mib": 4041.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 0.381,
+        "samples": 3,
+        "failed_samples": 0,
+        "peak_power_w": 378.0,
+        "mean_power_w": 351.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=44 picks=49,63,104 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:43:16-05:00",
+        "2026-12-22T04:43:22-05:00"
+      ],
+      "seconds": 6.0,
+      "gpu": {
+        "energy_wh": 0.182,
+        "samples": 6,
+        "peak_power_w": 312.34,
+        "mean_power_w": 129.5,
+        "peak_mem_mib": 4067.0,
+        "peak_util_pct": 95.0
+      },
+      "ups": {
+        "energy_wh": 0.466,
+        "samples": 3,
+        "failed_samples": 0,
+        "peak_power_w": 504.0,
+        "mean_power_w": 399.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=h_register res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:43:22-05:00",
+        "2026-12-22T04:43:28-05:00"
+      ],
+      "seconds": 6.0,
+      "gpu": {
+        "energy_wh": 0.19,
+        "samples": 6,
+        "peak_power_w": 351.52,
+        "mean_power_w": 135.7,
+        "peak_mem_mib": 4067.0,
+        "peak_util_pct": 96.0
+      },
+      "ups": {
+        "energy_wh": 0.154,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 513.0,
+        "mean_power_w": 373.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=h_receipt res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:43:28-05:00",
+        "2026-12-22T04:43:32-05:00"
+      ],
+      "seconds": 4.0,
+      "gpu": {
+        "energy_wh": 0.075,
+        "samples": 4,
+        "peak_power_w": 205.24,
+        "mean_power_w": 104.2,
+        "peak_mem_mib": 4143.0,
+        "peak_util_pct": 91.0
+      },
+      "ups": {
+        "energy_wh": 0.161,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 396.0,
+        "mean_power_w": 292.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=h_tickets res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:43:32-05:00",
+        "2026-12-22T04:43:37-05:00"
+      ],
+      "seconds": 5.0,
+      "gpu": {
+        "energy_wh": 0.094,
+        "samples": 5,
+        "peak_power_w": 152.36,
+        "mean_power_w": 92.5,
+        "peak_mem_mib": 4143.0,
+        "peak_util_pct": 15.0
+      },
+      "ups": {
+        "energy_wh": 0.314,
+        "samples": 3,
+        "failed_samples": 0,
+        "peak_power_w": 369.0,
+        "mean_power_w": 339.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=h_punch res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:43:37-05:00",
+        "2026-12-22T04:43:42-05:00"
+      ],
+      "seconds": 5.0,
+      "gpu": {
+        "energy_wh": 0.117,
+        "samples": 5,
+        "peak_power_w": 158.43,
+        "mean_power_w": 105.7,
+        "peak_mem_mib": 4061.0,
+        "peak_util_pct": 95.0
+      },
+      "ups": {
+        "energy_wh": 0.186,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 432.0,
+        "mean_power_w": 337.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=h_clock res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:43:42-05:00",
+        "2026-12-22T04:43:46-05:00"
+      ],
+      "seconds": 4.0,
+      "gpu": {
+        "energy_wh": 0.081,
+        "samples": 4,
+        "peak_power_w": 254.96,
+        "mean_power_w": 116.2,
+        "peak_mem_mib": 4061.0,
+        "peak_util_pct": 16.0
+      },
+      "ups": {
+        "energy_wh": 0.0,
+        "samples": 1,
+        "failed_samples": 0,
+        "peak_power_w": 216.0,
+        "mean_power_w": 216.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=h_timecard res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:43:46-05:00",
+        "2026-12-22T04:43:51-05:00"
+      ],
+      "seconds": 5.0,
+      "gpu": {
+        "energy_wh": 0.109,
+        "samples": 5,
+        "peak_power_w": 212.79,
+        "mean_power_w": 109.2,
+        "peak_mem_mib": 4061.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.461,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 459.0,
+        "mean_power_w": 418.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=h_blacklight res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/hotel_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T04:43:51-05:00",
+        "2026-12-22T04:43:56-05:00"
+      ],
+      "seconds": 5.0,
+      "gpu": {
+        "energy_wh": 0.109,
+        "samples": 5,
+        "peak_power_w": 166.56,
+        "mean_power_w": 104.2,
+        "peak_mem_mib": 4135.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.398,
+        "samples": 5,
+        "failed_samples": 0,
+        "peak_power_w": 378.0,
+        "mean_power_w": 329.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=13 picks=89 res=1920x1080 spp=256 device=gpu out=scratch/m3rev/ht_regress"
+    },
+    {
+      "window": [
+        "2026-12-22T04:43:56-05:00",
+        "2026-12-22T04:44:07-05:00"
+      ],
+      "seconds": 11.0,
+      "gpu": {
+        "energy_wh": 0.216,
+        "samples": 11,
+        "peak_power_w": 260.99,
+        "mean_power_w": 81.4,
+        "peak_mem_mib": 4147.0,
+        "peak_util_pct": 95.0
+      },
+      "ups": {
+        "energy_wh": 0.522,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 432.0,
+        "mean_power_w": 258.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=21 picks=72 res=1920x1080 spp=256 device=gpu out=scratch/m3rev/ht_regress"
+    },
+    {
+      "window": [
+        "2026-12-22T04:44:07-05:00",
+        "2026-12-22T04:44:18-05:00"
+      ],
+      "seconds": 11.0,
+      "gpu": {
+        "energy_wh": 0.186,
+        "samples": 11,
+        "peak_power_w": 264.29,
+        "mean_power_w": 76.9,
+        "peak_mem_mib": 4191.0,
+        "peak_util_pct": 37.0
+      },
+      "ups": {
+        "energy_wh": 0.49,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 261.0,
+        "mean_power_w": 220.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=38 picks=192 res=1920x1080 spp=256 device=gpu out=scratch/m3rev/ht_regress"
+    },
+    {
+      "window": [
+        "2026-12-22T04:44:18-05:00",
+        "2026-12-22T04:44:56-05:00"
+      ],
+      "seconds": 38.0,
+      "gpu": {
+        "energy_wh": 0.418,
+        "samples": 38,
+        "peak_power_w": 345.41,
+        "mean_power_w": 45.3,
+        "peak_mem_mib": 4193.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 1.785,
+        "samples": 17,
+        "failed_samples": 0,
+        "peak_power_w": 387.0,
+        "mean_power_w": 199.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=39 picks=68 res=1920x1080 spp=256 device=gpu out=scratch/m3rev/ht_regress"
+    },
+    {
+      "window": [
+        "2026-12-22T04:44:56-05:00",
+        "2026-12-22T04:45:02-05:00"
+      ],
+      "seconds": 6.0,
+      "gpu": {
+        "energy_wh": 0.113,
+        "samples": 6,
+        "peak_power_w": 187.25,
+        "mean_power_w": 92.0,
+        "peak_mem_mib": 4193.0,
+        "peak_util_pct": 33.0
+      },
+      "ups": {
+        "energy_wh": 0.412,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 396.0,
+        "mean_power_w": 292.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=h_slots res=1920x1080 spp=256 device=gpu out=scratch/m3rev/ht_regress"
+    }
+  ]
+}

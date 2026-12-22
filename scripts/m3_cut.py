@@ -33,8 +33,15 @@ SEG = ["-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420
 MAP = json.load(open(ROOT / "timing/map.json"))
 NAME = {"B": "Blender set", "P": "Probe (Blender)", "G": "Generated performer", "K": "Code", "R": "Real footage"}
 
-# The newest motion previews of each set (production log 22 to 36), in the order they are searched.
-MOTION = [("scratch/street_motion4", "M3 preview, 960x540"), ("scratch/club3_motion", "M3 preview, 960x540"),
+# The newest motion previews of each set (production log 22 to 36, then 41 to 49 and their follow-ups), in the order
+# they are searched: the first folder with a shot's frame 1 is used. scratch/v1/motion_r4 joins 9a's frames 1 to 199
+# from scratch/v1/motion (the writing is unchanged there) to its new 200 to 283, with the new 10 and 11.
+MOTION = [("scratch/m3motion_r4", "M3 preview, 640x360 (GPU)"), ("scratch/v1/motion_r4", "M3 preview (Codex), 640x360"),
+          ("scratch/ht/motion_lens", "M3 preview (Codex), 640x360"), ("scratch/ht/motion_words", "M3 preview (Codex), 640x360"),
+          ("scratch/rv/motion_words", "M3 preview (Codex), 640x360"), ("scratch/bs/motion_tv", "M3 preview (Codex), 640x360"),
+          ("scratch/bs/motion_34", "M3 preview (Codex), 640x360"), ("scratch/ci/motion35", "M3 preview (Codex), 640x360"),
+          ("scratch/bs/arms/motion", "M3 preview (Codex), 640x360"),
+          ("scratch/street_motion4", "M3 preview, 960x540"), ("scratch/club3_motion", "M3 preview, 960x540"),
           ("scratch/v1/motion", "M3 preview (Codex), 640x360"), ("scratch/bs/motion2", "M3 preview (Codex), 640x360"),
           ("scratch/rv/motion2", "M3 preview (Codex), 640x360"), ("scratch/ht/motion", "M3 preview (Codex), 640x360"),
           ("scratch/cp/motion", "M3 preview (Codex), 640x360"),

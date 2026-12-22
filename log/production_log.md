@@ -1138,3 +1138,28 @@ Human interventions 6.
 - **Sheets:** `scripts/m3_after.py`, the archived 1080 still beside the new one, crops at 1:1 where they fit:
   `review/m3/text_places_after.jpg` (the seven places, decisions 24) and `review/m3/notes_after.jpg` (5, 11, 20 and 34). Every
   place now reads as words; only the evening paper's body type is too small to read in its frame.
+
+## 54. 2026-12-22 — M3: the changed shots in motion on the GPU, and the continuous cut made again (GPU: Blender)
+
+- **Motion:** `scratch/run_m3_motion_r4.sh` as `m3_r4_motion`, 05:20 to 06:27 (66 minutes), at 640x360 and 16 samples, into
+  `scratch/m3motion_r4/`: hotel 21, 38 and 42; the probe's 6, 22, 24, 40, 41, 45, 46, 48 and 53; the exit 32; 2,116 frames, the
+  shots whose words or probe arms changed in entries 41, 42, 45 and 49 and whose previews were older. 17 and 19 were taken out
+  of the run: Codex had rendered them with the new arms (entry 52). Peak 8.5 GB RSS, 6.0 GB video memory; GPU 104.6 Wh, peak
+  117 W; UPS 296.2 Wh, peak 360 W. Log: `scratch/m3_motion_r4.log`.
+- **Verse 1's frames:** `scratch/v1/motion_r4/`, links only: 9a 1–199 from `scratch/v1/motion/`, 9a 200–283 from
+  `scratch/v1/motion_lift/` (entry 51), 10 and 11 from `scratch/v1/motion_fixes/` (entry 48).
+- **Checks** (`scratch/m3rev/r4_check.py`, `ce_check.py` for any shot): no green in 21, 38, 42, 39 or 9a; in the probe's shots,
+  32, 17 and 19 green only on the probe and the light it throws. At most five flash transitions in any 24 frames (38, as the card
+  falls, as in entry 41's preview), against a limit of six; 9a four, at the lift. Looked at: a frame of each shot; the words read,
+  and the arms leave the shell at its sides.
+- **The cut:** the old `review/m3/m3_cut.mp4` and `m3_cut_720p.mp4` moved to `archive/m3/cut_r1/`. `scripts/m3_cut.py` now looks
+  first in the new folders (`scratch/m3motion_r4/`, `scratch/v1/motion_r4/`, `scratch/ht/motion_lens/`, the Codex runs' word and
+  TV folders, `scratch/ci/motion35/`, `scratch/bs/arms/motion/`) and uses the new `club_1080/5.png`. `.venv/bin/python -I
+  scripts/m3_cut.py` → `review/m3/m3_cut.mp4` (8,895 frames, video and audio both 370.625 s, 139 MB, 15 chapters; 1 min 28 s) and
+  `review/m3/m3_cut.txt`. 9a now runs its 283 frames and 10 its 96. Sampled frames of 9a (251, 254), 10, 11, 17, 19, 22, 39 and 40
+  match the new previews (mean difference 2.3–6.1 of 255), and 9a and 39 are far from the old ones (20.8–30.1).
+- **To send:** two-pass HEVC at 1280x720 and 500 kbps, `-tag:v hvc1`, AAC at 128 kbps, the chapters kept →
+  `review/m3/m3_cut_720p.mp4` (27.4 MiB; 1 min 30 s).
+- **Not made again:** the motion of verse 1's 8, 9, 12 and 52, the hotel's 13, 37 and 43 and the backstage's 16 and 18 predates
+  the collision fixes of entries 46–48 and 52 (small moves of props and cloth), and 35's preview is Codex's from entry 49.
+- **Manifest:** `scripts/manifest.sh`, 1,928 files, for entries 53 and 54.

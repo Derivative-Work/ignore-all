@@ -1,0 +1,498 @@
+{
+  "name": "m3_r4_verse1_1080",
+  "run": {
+    "window": [
+      "2026-12-22T05:01:30-05:00",
+      "2026-12-22T05:05:16-05:00"
+    ],
+    "seconds": 226.1,
+    "gpu": {
+      "energy_wh": 6.612,
+      "samples": 227,
+      "peak_power_w": 310.11,
+      "mean_power_w": 104.9,
+      "peak_mem_mib": 4543.0,
+      "peak_util_pct": 98.0
+    },
+    "ups": {
+      "energy_wh": 18.883,
+      "samples": 133,
+      "failed_samples": 0,
+      "peak_power_w": 441.0,
+      "mean_power_w": 298.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T05:01:33-05:00",
+        "2026-12-22T05:01:49-05:00"
+      ],
+      "seconds": 16.0,
+      "gpu": {
+        "energy_wh": 0.35,
+        "samples": 16,
+        "peak_power_w": 207.83,
+        "mean_power_w": 85.3,
+        "peak_mem_mib": 4453.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 1.229,
+        "samples": 15,
+        "failed_samples": 0,
+        "peak_power_w": 414.0,
+        "mean_power_w": 273.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=8 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:01:49-05:00",
+        "2026-12-22T05:02:02-05:00"
+      ],
+      "seconds": 13.0,
+      "gpu": {
+        "energy_wh": 0.346,
+        "samples": 13,
+        "peak_power_w": 199.03,
+        "mean_power_w": 107.7,
+        "peak_mem_mib": 4453.0,
+        "peak_util_pct": 92.0
+      },
+      "ups": {
+        "energy_wh": 0.733,
+        "samples": 6,
+        "failed_samples": 0,
+        "peak_power_w": 414.0,
+        "mean_power_w": 295.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=9 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:02:02-05:00",
+        "2026-12-22T05:02:19-05:00"
+      ],
+      "seconds": 17.0,
+      "gpu": {
+        "energy_wh": 0.517,
+        "samples": 17,
+        "peak_power_w": 222.9,
+        "mean_power_w": 115.8,
+        "peak_mem_mib": 4543.0,
+        "peak_util_pct": 96.0
+      },
+      "ups": {
+        "energy_wh": 1.331,
+        "samples": 10,
+        "failed_samples": 0,
+        "peak_power_w": 414.0,
+        "mean_power_w": 309.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=9a picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:02:19-05:00",
+        "2026-12-22T05:02:34-05:00"
+      ],
+      "seconds": 15.0,
+      "gpu": {
+        "energy_wh": 0.393,
+        "samples": 15,
+        "peak_power_w": 213.51,
+        "mean_power_w": 104.1,
+        "peak_mem_mib": 4543.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 1.144,
+        "samples": 10,
+        "failed_samples": 0,
+        "peak_power_w": 405.0,
+        "mean_power_w": 292.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=10 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:02:34-05:00",
+        "2026-12-22T05:02:47-05:00"
+      ],
+      "seconds": 13.0,
+      "gpu": {
+        "energy_wh": 0.349,
+        "samples": 13,
+        "peak_power_w": 191.71,
+        "mean_power_w": 107.4,
+        "peak_mem_mib": 4193.0,
+        "peak_util_pct": 57.0
+      },
+      "ups": {
+        "energy_wh": 0.973,
+        "samples": 8,
+        "failed_samples": 0,
+        "peak_power_w": 396.0,
+        "mean_power_w": 306.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=11 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:02:47-05:00",
+        "2026-12-22T05:03:00-05:00"
+      ],
+      "seconds": 13.0,
+      "gpu": {
+        "energy_wh": 0.359,
+        "samples": 13,
+        "peak_power_w": 204.59,
+        "mean_power_w": 109.8,
+        "peak_mem_mib": 4183.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.993,
+        "samples": 8,
+        "failed_samples": 0,
+        "peak_power_w": 423.0,
+        "mean_power_w": 329.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=12 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:03:00-05:00",
+        "2026-12-22T05:03:13-05:00"
+      ],
+      "seconds": 13.0,
+      "gpu": {
+        "energy_wh": 0.354,
+        "samples": 13,
+        "peak_power_w": 226.35,
+        "mean_power_w": 109.0,
+        "peak_mem_mib": 4365.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 1.046,
+        "samples": 8,
+        "failed_samples": 0,
+        "peak_power_w": 441.0,
+        "mean_power_w": 333.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=52 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:03:13-05:00",
+        "2026-12-22T05:03:56-05:00"
+      ],
+      "seconds": 43.0,
+      "gpu": {
+        "energy_wh": 1.587,
+        "samples": 43,
+        "peak_power_w": 303.02,
+        "mean_power_w": 136.4,
+        "peak_mem_mib": 4543.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 4.026,
+        "samples": 24,
+        "failed_samples": 0,
+        "peak_power_w": 441.0,
+        "mean_power_w": 350.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=9a picks=58,100,150,188,213,227,250,253,254,265 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:03:56-05:00",
+        "2026-12-22T05:04:03-05:00"
+      ],
+      "seconds": 7.0,
+      "gpu": {
+        "energy_wh": 0.125,
+        "samples": 7,
+        "peak_power_w": 141.84,
+        "mean_power_w": 83.4,
+        "peak_mem_mib": 4543.0,
+        "peak_util_pct": 93.0
+      },
+      "ups": {
+        "energy_wh": 0.348,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 378.0,
+        "mean_power_w": 272.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=p_face res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:04:03-05:00",
+        "2026-12-22T05:04:11-05:00"
+      ],
+      "seconds": 8.0,
+      "gpu": {
+        "energy_wh": 0.157,
+        "samples": 8,
+        "peak_power_w": 258.61,
+        "mean_power_w": 93.6,
+        "peak_mem_mib": 4361.0,
+        "peak_util_pct": 34.0
+      },
+      "ups": {
+        "energy_wh": 0.546,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 396.0,
+        "mean_power_w": 301.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=p_ear res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:04:11-05:00",
+        "2026-12-22T05:04:18-05:00"
+      ],
+      "seconds": 7.0,
+      "gpu": {
+        "energy_wh": 0.129,
+        "samples": 7,
+        "peak_power_w": 213.19,
+        "mean_power_w": 87.9,
+        "peak_mem_mib": 4473.0,
+        "peak_util_pct": 94.0
+      },
+      "ups": {
+        "energy_wh": 0.367,
+        "samples": 3,
+        "failed_samples": 0,
+        "peak_power_w": 396.0,
+        "mean_power_w": 300.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=p_hands res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:04:18-05:00",
+        "2026-12-22T05:04:26-05:00"
+      ],
+      "seconds": 8.0,
+      "gpu": {
+        "energy_wh": 0.16,
+        "samples": 8,
+        "peak_power_w": 206.37,
+        "mean_power_w": 93.9,
+        "peak_mem_mib": 4473.0,
+        "peak_util_pct": 45.0
+      },
+      "ups": {
+        "energy_wh": 0.592,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 432.0,
+        "mean_power_w": 326.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=p_suit res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:04:26-05:00",
+        "2026-12-22T05:04:33-05:00"
+      ],
+      "seconds": 7.0,
+      "gpu": {
+        "energy_wh": 0.118,
+        "samples": 7,
+        "peak_power_w": 151.77,
+        "mean_power_w": 77.9,
+        "peak_mem_mib": 4361.0,
+        "peak_util_pct": 0.0
+      },
+      "ups": {
+        "energy_wh": 0.27,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 387.0,
+        "mean_power_w": 256.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=p_bar res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:04:33-05:00",
+        "2026-12-22T05:04:41-05:00"
+      ],
+      "seconds": 8.0,
+      "gpu": {
+        "energy_wh": 0.186,
+        "samples": 8,
+        "peak_power_w": 310.11,
+        "mean_power_w": 108.7,
+        "peak_mem_mib": 4361.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.312,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 387.0,
+        "mean_power_w": 285.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=p_tangerines res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:04:41-05:00",
+        "2026-12-22T05:04:49-05:00"
+      ],
+      "seconds": 8.0,
+      "gpu": {
+        "energy_wh": 0.208,
+        "samples": 8,
+        "peak_power_w": 287.37,
+        "mean_power_w": 117.3,
+        "peak_mem_mib": 4361.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.378,
+        "samples": 3,
+        "failed_samples": 0,
+        "peak_power_w": 396.0,
+        "mean_power_w": 267.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=p_segments res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:04:49-05:00",
+        "2026-12-22T05:04:58-05:00"
+      ],
+      "seconds": 9.0,
+      "gpu": {
+        "energy_wh": 0.188,
+        "samples": 9,
+        "peak_power_w": 196.79,
+        "mean_power_w": 90.9,
+        "peak_mem_mib": 4541.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.496,
+        "samples": 5,
+        "failed_samples": 0,
+        "peak_power_w": 369.0,
+        "mean_power_w": 255.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=p_card res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:04:58-05:00",
+        "2026-12-22T05:05:05-05:00"
+      ],
+      "seconds": 7.0,
+      "gpu": {
+        "energy_wh": 0.13,
+        "samples": 7,
+        "peak_power_w": 195.19,
+        "mean_power_w": 86.9,
+        "peak_mem_mib": 4191.0,
+        "peak_util_pct": 41.0
+      },
+      "ups": {
+        "energy_wh": 0.324,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 342.0,
+        "mean_power_w": 249.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=p_board res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T05:05:05-05:00",
+        "2026-12-22T05:05:11-05:00"
+      ],
+      "seconds": 6.0,
+      "gpu": {
+        "energy_wh": 0.113,
+        "samples": 6,
+        "peak_power_w": 173.84,
+        "mean_power_w": 89.4,
+        "peak_mem_mib": 4119.0,
+        "peak_util_pct": 77.0
+      },
+      "ups": {
+        "energy_wh": 0.314,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 333.0,
+        "mean_power_w": 267.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/verse1.py -- shot=p_trap res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/verse1_1080"
+    }
+  ]
+}

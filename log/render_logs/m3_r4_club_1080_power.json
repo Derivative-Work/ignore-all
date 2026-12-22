@@ -1,0 +1,56 @@
+{
+  "name": "m3_r4_club_1080",
+  "run": {
+    "window": [
+      "2026-12-22T04:59:26-05:00",
+      "2026-12-22T05:01:29-05:00"
+    ],
+    "seconds": 123.0,
+    "gpu": {
+      "energy_wh": 0.804,
+      "samples": 124,
+      "peak_power_w": 63.52,
+      "mean_power_w": 23.5,
+      "peak_mem_mib": 432.0,
+      "peak_util_pct": 46.0
+    },
+    "ups": {
+      "energy_wh": 5.489,
+      "samples": 121,
+      "failed_samples": 2,
+      "peak_power_w": 252.0,
+      "mean_power_w": 156.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T04:59:29-05:00",
+        "2026-12-22T05:01:25-05:00"
+      ],
+      "seconds": 116.0,
+      "gpu": {
+        "energy_wh": 0.75,
+        "samples": 116,
+        "peak_power_w": 63.52,
+        "mean_power_w": 23.6,
+        "peak_mem_mib": 432.0,
+        "peak_util_pct": 46.0
+      },
+      "ups": {
+        "energy_wh": 4.837,
+        "samples": 115,
+        "failed_samples": 2,
+        "peak_power_w": 252.0,
+        "mean_power_w": 156.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=5 views=5,6,d_tv,d_owner,d_owner_side,3,4,wide res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_1080"
+    }
+  ]
+}

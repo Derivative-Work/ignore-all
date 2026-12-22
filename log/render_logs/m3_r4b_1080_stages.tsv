@@ -1,0 +1,5 @@
+start	end	stage
+2026-12-22T05:14:14-05:00	2026-12-22T05:14:25-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/rivals.py -- shot=28 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/rivals_1080
+2026-12-22T05:14:25-05:00	2026-12-22T05:15:18-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_inserts.py -- shot=35 picks=cues res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_inserts_1080
+2026-12-22T05:15:18-05:00	2026-12-22T05:15:34-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_inserts.py -- shot=35 picks=30,111,160,195 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_inserts_1080
+2026-12-22T05:15:34-05:00	2026-12-22T05:20:43-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=5 views=5,6,d_tv,d_owner,d_owner_side,3,4,wide res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_1080
