@@ -479,10 +479,12 @@ def hall_camera(view, f):
         return aim((-475, -11010, 775), 3010, (-0.35, -1, 0.076), 36, 8)
     if view == "h_corridor":
         return k.camera("Passage", (0.23, -19.8, 1.49), (0, -4.9, 1.32), 32, 11)
-    t = ease(f, 3, 82)
-    eye = V((-0.19, -31.69 + 2.7 * t, 1.54 + 0.32 * t))
-    target = V((0.085 + 0.21 * t, 0.13, 1.37 - 0.12 * t))
-    return k.camera("Down the corridor", eye, target, 66 + 27 * t, 11)
+    # Let the runner pull away at 1.7 m/s. The door frames travel past
+    # the lens at a steady speed. Finish the rise as the letters spill.
+    rise = ease(f, 1, POUR + 7)
+    eye = V((0.025, -21.42 + 2.5 * (f - 1) / 24, 1.09 + 0.61 * rise))
+    target = V((0.11, 0.13, 0.48 + 0.7 * rise))
+    return k.camera("Down the corridor", eye, target, 40, 11)
 
 
 MAIL_ITEMS = []

@@ -1044,3 +1044,23 @@ Human interventions 6.
   `scratch/ci/bvh/`. `club_tv.py` takes the prompt from `config/signs.json`.
 - **Left:** Codex notes that the prompt is small in the 720p plate, and that 35's tighter frame shows one occupied table, so the room
   reads smaller.
+
+## 50. 2026-12-22 — M3: hotel: 39 on a fixed 40 mm lens, so the runner pulls away (Codex, CPU; decisions 25)
+
+- **Brief:** `log/prompts/codex/m3_20_hotel_lens.md`, with `review/m3/hotel_39.jpg` attached, resuming the hotel session
+  (`01a29673-c88f-7e30-9463-f7c5d6a52bd7`) at Extra High, first in `scratch/codex/run_m3_20to22.sh`; 03:27 to 03:39 (12 minutes),
+  96.8M input tokens (95.6M cached), 180k output. Report verbatim: `log/codex/m3_20_hotel_lens_answer.md`.
+- **Before:** the 1280 stills copied whole to `archive/m3/hotel_r3/`.
+- **Made:** in `blender/hotel.py`, 39's camera (`hall_camera`) drops the 66–93 mm zoom for a fixed 40 mm lens, nearer and wider
+  (the brief's option b): it tracks from y −21.42 to −12.36 m at 2.5 m/s, rising from 1.09 to 1.70 m by the spill, so the runner
+  (4.2 m/s) pulls away at 1.7 m/s. Her height on screen by Codex's measure, at 640x360: 194, 139, 111 and 92 px at 1, 30, 60 and
+  88, so 47% at the end against the brief's 55% (before: 108, 92, 95 and 82). She passes 1.2 doors a second on each side, six
+  doorways before the lobby. Codex tried a fixed 78 mm lens too: she shrank enough, but the doors barely moved. The run, the
+  cascade (54–68), the lettering, `h_corridor` and `h_woman` are unchanged. The five 39 stills at 1280x720 and 64 samples
+  (65 s); 39 in full at 640x360 in `scratch/ht/motion_lens/` (88 frames, 218 s); two playback clips, `scratch/ht/lens/39_take.mp4`
+  and `39_compare.mp4`. Peak RAM 3.3 GB. Remade: `review/m3/hotel_39.jpg`, `hotel.jpg`. Codex checked all 88 frames for
+  collisions and strobing.
+- **Checked by the agent:** the strip shows her at about half the frame's height at 1 and small against the desk at 88, with the
+  doors sliding past on both sides; the mail still pours from the slots at 62, and they are empty by 68. Only the five 39 stills
+  differ from the archive.
+- **Code read:** a camera change only; no new calls.
