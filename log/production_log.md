@@ -1351,3 +1351,37 @@ Human interventions 6.
 - **Short of it (Codex):** the audience reuses ten figure builds, and some gestures are stiff. The seated cloth is sculpted, not
   pressed. The cup is mostly hidden behind the owner as he walks. The falling card is small in 40's wider frame. In 45 the stool
   takes away the probe's usual lift as it sings; the iris and the LED still follow the voice.
+
+## 66. 2026-12-22 — The band plays (Codex; decisions 30 and 32; human interventions 21 and 23)
+
+- **Brief:** `log/prompts/codex/m3_27_club_band.md`, resuming the club's session (`01a29384-19cd-7e71-9fef-b3f4d2929f79`) at Extra
+  High; answer `log/codex/m3_27_club_band_answer.md`. 10:25 to 14:00; 285.1M input tokens (281.6M cached), 456k output (103k
+  reasoning). Peak RSS 10.0 GB, on the CPU. The chain (`scratch/codex/run_m3_23to27.sh`) ended here, all five runs exit 0.
+- **Code:** `blender/lib/gr_band.py` (620 lines) poses the five players, their instruments and the pedals from
+  `timing/music_map.json` at any edit frame, with planted feet, hands on the sticks, mallets, brushes and valves, weighting by the
+  beat, and rests where a stem is silent. Its solver, beat weighting and grips are adapted from
+  `all-systems-operational/blender/perf.py`, `perf_band.py` and `perf_grips.py` (MIT, the series' own), with the notice in the
+  header; the sibling was read, not written (nothing in it is newer than the run). `glass_room.py` and the three other club renderers
+  call it, and the M4 shot IDs resolve to their edit frames. Tools: `band_test.py`, `band_check.py`, `band_visibility.py`,
+  `band_report.py`, `band_sheets.py`. Seed `band` (100). No network or subprocess calls.
+- **Where it is seen** (ray tests over 57 shots and views, `scratch/band/check/visibility.json`): the whole band in 3 (1–69); all but
+  the trumpet in 4 (1–81); the edge of the trumpeter in 41 (30–34, 43); all five in 48, cropped as the camera closes on the
+  teleprinter; and the stills `wide`, `plan`, `d_band`, `d_bass`, `d_mic`, `d_curtain`, `d_setting` and `p_band`, now posed at edit
+  1878, in the chorus. No band in 22, 24, 25, 32, 35, 40, 45, 46, 49, 53, 54 or 55. 7, 14, 15, 15a, 23, 33, 36, 47 and 51 get it in
+  M4's plates.
+- **Output:** 740 frames of motion at 640x360 and 16 samples in `scratch/band/motion/` (3, 4, 41, 48, and `d_band_chorus`, edit 1710 to
+  1949); 480 frames of each player alone (`scratch/band/test_*`); 21 stills in `assets/gen/blender/m3/club/` and `club_probe/`
+  (before: `archive/m3/club_r3`, `club_probe_r4`); sheets `review/m3/club_band.jpg`, `band_vibes.jpg`, `band_bongos.jpg`,
+  `band_bass.jpg`, `band_drums.jpg`, `band_trumpet.jpg`, and `club.jpg`, `club_probe.jpg`, `club_probe_41.jpg`,
+  `club_probe_48.jpg` refreshed.
+- **Codex's checks** (`scratch/band/check/`): 5,042 hits, none missed, at most 0 frames late; the largest gap at a contact 1.1 mm (the
+  snare's brush), within 2 mm; the hi-hat pedal on all 230 of its beats; no hand through an instrument in 44,475 player-frames;
+  planted feet still to 0.0004 mm; the band stops together at 29 full rests without drifting; a frame posed after a random seek is the
+  same pose.
+- **The agent's checks:** the trumpet goes up on its phrases and down in its rests (1862, then 1867 to 1880 and 1905), and the drummer's
+  arms follow the accents. Green only where the probe is: in 3 a few pixels of its LED, moving across the frame with the camera
+  (0 to 26 px, gone after 55), and in 41 and 48 as before. Flash transitions in any 24 frames: 3 at most (3 and 48), 0 in 4 and in the
+  chorus close-up, against a limit of 6; the chorus clip's mean change between frames is 0.2 to 0.4.
+- **Short of it (Codex):** the trumpet's valves are fingered plausibly, not from pitches, which the map does not have. The drummer
+  shares close ride and snare accents between his hands. The hi-hat's pedal moves and its cymbals do not. The vibes' damper bar does
+  not move. The silhouettes' edges flicker on fast strokes; nothing in the chorus passed the flash test's threshold.

@@ -18,6 +18,7 @@ sys.path[:0] = [str(Path(__file__).parent / p) for p in ("lib", "ep", ".")]
 import bpy
 import gr_kit as g
 import sr_kit as k
+import gr_band
 from mathutils import Vector as V
 
 LENGTH = {"25": 125, "35": 211, "49": 90, "54": 300, "55": 112}
@@ -308,6 +309,7 @@ def render(opts):
         cy.device = "GPU"
     start = time.monotonic()
     setup(view, scene)
+    ensemble = gr_band.from_stage()
     bpy.context.view_layer.update()
     print("Built", view, round(time.monotonic() - start, 2), "s")
     print(scene.statistics(bpy.context.view_layer), flush=True)
@@ -321,6 +323,7 @@ def render(opts):
             continue
         start = time.monotonic()
         scene.frame_set(f)
+        gr_band.perform(ensemble, view, f)
         cam = camera(view, f)
         path.parent.mkdir(parents=True, exist_ok=True)
         r.filepath = str(path)

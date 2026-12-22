@@ -1,6 +1,7 @@
 """The Glass Room, M3. Metres, audience faces +Y. out is a directory or single still PNG.
 Prepare the closed-circuit picture with club_tv.py in Blender and then project Python.
 For a crane strip use shot=3 picks=1,11,20,30,35,48,58,69.
+For a concert run with the full set use shot=d_band edits=1710:1949.
 """
 
 import os, sys, traceback, json, time
@@ -12,6 +13,7 @@ from mathutils import Vector
 sys.dont_write_bytecode = True
 sys.path.insert(0, str(Path(__file__).resolve().parent / "lib"))
 import sr_kit as k
+import gr_band
 
 import gr_kit as kit
 import gr_street as street
@@ -239,7 +241,7 @@ def house():
     light((6.8, 2, 2.7), "rim", 380, 3, (0, 1, 1))
     interior = set(bpy.context.scene.objects)
     place("Window", (6.916, 2, 0), -pi / 2)
-    if shot == "d_tv_static":
+    if shot in ("3", "4", "d_band", "d_tv_static"):
         # Retain the street in reflections without expanding every object
         # into the close-up scene's view layer.
         with bpy.data.libraries.load(str(street.library)) as (_, data):
@@ -517,7 +519,7 @@ def camera(frame):
     )
 
 
-def main():
+def main(inspect=None):
     global led, sing, shot, wood, wine, gold, navy, black, chrome
     opts = dict(arg.split("=", 1) for arg in sys.argv[sys.argv.index("--") + 1 :])
     shot = opts["shot"]
@@ -574,12 +576,20 @@ def main():
     reflectors = [card.location.copy() for card in cards]
     overhead = house()
     valance, front_line = stage()
+    ensemble = gr_band.from_stage()
     overhead.append(valance)
     beam = lighting()
     bpy.context.view_layer.update()
     print(scene.statistics(bpy.context.view_layer), flush=True)
-    scene.frame_end = street.LENGTH.get(shot, 1)
-    first, last = map(int, opts.get("frames", f"1:{scene.frame_end}").split(":"))
+    # Room inserts keep the one-frame default for a single plate. The
+    # explicit local frame range is valid for any shot, including 4.
+    concert = "edits" in opts
+    if concert and (shot != "d_band" or "views" in opts):
+        raise ValueError("Use edits with the d_band camera")
+    scene.frame_end = gr_band.MUSIC["n_frames"] - 1 if concert else gr_band.LENGTH.get(shot, 1)
+    default_end = scene.frame_end if "picks" in opts else street.LENGTH.get(shot, 1)
+    requested = opts["edits"] if concert else opts.get("frames", f"1:{default_end}")
+    first, last = map(int, requested.split(":"))
     out = Path(opts["out"]).resolve()
     if not 1 <= first <= last <= scene.frame_end or (first != last and out.suffix == ".png"):
         raise ValueError("Check frame range and output directory")
@@ -593,6 +603,12 @@ def main():
             (view, frame)
             for view in opts["views"].split(",")
             for frame in ((1, 35, 69) if view == "3" else (1,))
+        ]
+    if inspect:
+        views = [
+            (v, n)
+            for v in dict.fromkeys(name for name, _ in views)
+            for n in range(1, gr_band.LENGTH.get(v, 1) + 1)
         ]
     # Record only sources that originally reflected. The bar and window
     # sources stay flagged in every view, including after a reverse shot.
@@ -654,19 +670,32 @@ def main():
         # Look toward the stage on the crane and toward the receiver on the reverse.
         head.rotation_euler.y = radians(-51 if shot in ("3", "wide", "plan") else 32)
         scene.frame_set(f)
-        camera(f)
-        path = (
-            out
-            if out.suffix == ".png"
-            else out / (f"{shot}_{f:03}.png" if shot in ("3", "41") else shot + ".png")
-        )
+        if concert:
+            ensemble.pose(f)
+        else:
+            gr_band.perform(ensemble, shot, f)
+        cam = camera(f)
+        if inspect:
+            for obj in overhead:
+                obj.hide_viewport = obj.hide_render
+            for obj in front_line:
+                obj.hide_viewport = obj.hide_render
+            inspect(shot, f, cam, ensemble, [beam])
+            bpy.data.cameras.remove(cam.data, do_unlink=True)
+            continue
+        numbered = shot in ("3", "41") or "frames" in opts or "picks" in opts or concert
+        base = "chorus" if concert else shot
+        filename = f"{base}_{f:03}.png" if numbered else f"{base}.png"
+        path = out if out.suffix == ".png" else out / filename
         if (first != last or "views" in opts) and path.exists():
+            bpy.data.cameras.remove(cam.data, do_unlink=True)
             print("Existing", path)
             continue
         path.parent.mkdir(parents=True, exist_ok=True)
         r.filepath = str(path)
         t = time.monotonic()
         bpy.ops.render.render(write_still=True)
+        bpy.data.cameras.remove(cam.data, do_unlink=True)
         print("Rendered", path, round(time.monotonic() - t, 2), "s", flush=True)
 
 
