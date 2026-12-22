@@ -62,6 +62,12 @@ def velvet():
             g.attach(o.copy())
 
 
+def return_wing():
+    # The pull-back looks down the side of the riser into the wings.
+    box("Wing return", (3.87,4.94,1.94), (.095,4.8,3.9), g.velvet, .02)
+    box("Wing deck", (3.38,4.8,.402), (1.06,3.55,.089), g.wood, .003)
+
+
 def spot(target=SEAT):
     p = V(target)
     for name, offset, power, size, role in (
@@ -146,28 +152,30 @@ def look_at_screen(owner):
 
 
 def owner_table():
-    stock(DINING + " Deck VIP TV Stool")
+    stock("Deck VIP TV Stool Drop Chair Wings")
     with bpy.data.libraries.load(str(g.library)) as (_, data):
         data.collections = ["Owner reverse"]
-    stalls()
-    box("Rear wall", (0, -6, 2.25), (14, 0.12, 4.5), club.navy)
-    box("Side wall", (-7, 0, 2.25), (0.12, 12, 4.5), club.navy)
-    place("VIP", VIP)
-    place("TV", VIP, -0.52)
-    place("Chair", VOLUNTEER, -0.79)
-    place("Chair", (-0.69, 1.32, 0), 1.32)
-    place("Owner reverse", (-0.69, 1.32, 0), -1.54)
-    look_at_screen(bpy.data.collections["Owner reverse"])
+    # Turn the whole place setting towards the stage. His shoulder, receiver
+    # and the distant singer form three separate planes in the reverse.
+    place("VIP", VIP, -2.25)
+    place("TV", VIP, -2.77)
+    chair = V(VIP) + Matrix.Rotation(-2.25,3,"Z") @ V((.71,-.14,0))
+    place("Chair", chair, 1.32-2.25)
+    place("Owner reverse", chair, -1.54-2.25)
+    rig = next(o for o in bpy.data.collections["Owner reverse"].all_objects if o.type=="ARMATURE")
+    head = rig.pose.bones["mixamorig:Head"]
+    head.rotation_mode = "XYZ"
+    head.rotation_euler.y = .41
     place("Deck", O)
-    place("Stool", (0.84, 3.27, 0.45))
-    place("Coffee", (-4.32, 1.25, 0), 0.3)
-    place("Chair", (-3.55, 0.87, 0), 1.31)
-    place("Chair", (-5.14, 0.82, 0), -1.18)
-    for s in (-1, 1):
-        for x in (2.36, 5.31):
-            p = (x * s, -3.82, 0.24)
-            place("Booth", p)
-            place("Table", p, s * x)
+    place("Stool", (.84,3.27,.45))
+    velvet()
+    place("Wings", O)
+    box("Apron backing", (0,6.43,1.91), (18,.07,3.82), g.velvet)
+    box("Wing return", (4.2,4.7,1.91), (.09,3.4,3.82), g.velvet)
+    for part in bpy.data.collections["Deck"].objects:
+        if part.name.startswith("Gaffer"):
+            part.hide_render = True
+    box("Floor", (0,0,-.045), (10,6,.09), g.wood)
     player()
     spot()
     for p, target, role, w, d in (
@@ -178,13 +186,12 @@ def owner_table():
         club.light(p, role, w, d, target).visible_glossy = False
 
 
-def towards_house(turn, t):
-    # Cross in profile, then hold an eyeline to the television.
+def over_shoulder(turn, push, drift):
     rig = bpy.data.objects["probe"]
-    rig.rotation_euler = (-0.08 + 0.32 * turn, 0, 2.28 - 3.13 * turn)
-    p = SEAT + V((0.4 - 0.16 * t, 1.28 + 0.088 * t, 0.41 - 0.092 * t))
-    target = SEAT + V((-0.28 - 0.065 * t, -0.073, -0.02))
-    return k.camera("To the house", p, target, 39 - 2 * t, 16, 1.61)
+    rig.rotation_euler = (-.04 + .135*turn, 0, .43 - 1.17*turn)
+    eye = V((-2.48 - .08*push + .06*drift, -.43 + .21*push - .16*drift, 1.55 + .05*drift))
+    target = V((-.06 + .11*push - .09*drift, 3.27, .86 + .047*push + .021*drift))
+    return k.camera("Across his shoulder", eye, target, 41 + 5*push - 3*drift, 32, 3.5)
 
 
 def paper(role="cream"):
@@ -405,25 +412,41 @@ RUN = PANELS * 24
 ACROSS = 24
 
 
+# Distance down the strip in mm at each pinch, with a slight bias across
+# the sheet. The same material lines drive the print and the hinges.
+CREASE = (0, 82, 142, 234, 307, 376, 471, 535, 613, 683, 770)
+SKEW = (0, -9, 6, 11, -5, -2, 8, -10, 5, -7, 0)
+
+
+def stock_position(i, v):
+    return (CREASE[i] + SKEW[i]*(v-.5)) * .001
+
+
 def folds(progress):
-    # Work from the centre out, preserving the length between creases. The
-    # flattened strip has a slight roll memory along each otherwise flat page.
-    stations = [V(O)]
-    for i in range(PANELS):
-        t = ease(progress, 0.045 * abs(4.5 - i), 0.68 + 0.065 * abs(4.5 - i))
-        angle = (-1) ** i * (0.12 + 1.19 * t) + 0.07 * sin(i * 1.7) * (1 - t)
-        stations.append(stations[-1] + 0.077 * V((cos(angle), sin(angle), 0)))
-
+    rows = {}
     def point(u, v):
+        if v not in rows:
+            row = [V(O)]
+            for i in range(PANELS):
+                delay = abs(i-4.5)*.046
+                t = ease(progress, delay, .66 + delay + .083*sin(i*4))
+                angle = (-1)**i * (.12 + (1.16 + .092*cos(i*2.2))*t)
+                angle += .064*sin(i*1.7) + .031*cos(i*2.1)*(v-.5)
+                width = stock_position(i+1, v) - stock_position(i, v)
+                row.append(row[-1] + width*V((cos(angle),sin(angle),0)))
+            rows[v] = row
+        row = rows[v]
         x = u * PANELS
-        i = min(int(x), PANELS - 1)
-        h = x - i
-        p = stations[i].lerp(stations[i + 1], h) - stations[-1] * 0.5
-        curl = (1 - progress) * (0.034 * sin(u * tau + v * 0.71) + 0.006 * sin(pi * h))
-        sag = 0.013 * sin(pi * u) + 0.011 * sin(u * tau + progress * 7)
-        p += V((-0.051 * progress, -0.327 + curl + 0.036 * (v - 0.5), -0.086 + 0.204 * (v - 0.5) - sag))
+        i = min(int(x), PANELS-1)
+        h = x-i
+        p = row[i].lerp(row[i+1], h) - row[-1]*.5
+        curl = (1-progress)*(.034*sin(u*tau+v*.71) + .006*sin(pi*h))
+        sag = .013*sin(pi*u)+.011*sin(u*tau+progress*7)
+        # Fold the upper far corner towards the audience.
+        dog = max(0, .029 - (1-u)*.87 - (1-v)*.204)
+        p += V((-.051*progress - .72*dog, -.327-.082*ease(progress,.23,.82)+curl+.036*(v-.5)-.62*dog,
+                -.086+.204*(v-.5)-sag-.73*dog))
         return p
-
     return point
 
 
@@ -436,11 +459,19 @@ def paperwork(view):
     place("Deck", O)
     place("Stool", (0.84, 3.27, 0.45))
     velvet()
+    return_wing()
     player()
     spot()
     # The unfolded sheet matches the master edge to edge. Keep its UVs
     # attached to the same creases as digest() moves the vertices.
     strip = sheet("Continuous paper", print_stock("probe_scroll.png"), RUN, ACROSS, folds(0), 0.00033)
+    uv = strip.data.uv_layers.active
+    for loop in strip.data.loops:
+        j, n = divmod(loop.vertex_index, RUN+1)
+        i = min(n//24, PANELS-1)
+        t = n/24-i
+        v = j/ACROSS
+        uv.data[loop.index].uv = (((1-t)*stock_position(i,v)+t*stock_position(i+1,v))/.77, v)
     strip.location = SEAT
     rule = confirm_card()
     club.light((0.37, 2.78, 1.7), "ivory", 16, 0.51, (0.32, 3.3, 0.45)).visible_glossy = False
@@ -460,12 +491,12 @@ def digest(view, sing, progress, drop, tilt):
         reach(side, SEAT + tip, sing, tangent, normal, opening=.0024)
     # Card rides with the left pocket. Its lower edge escapes first, then the slip
     # tips onto its back in the draught. Follow it with the camera, never with the lens.
-    tuck = point(0, 0.35) + V((0, 0.092, 0))
+    tuck = point(0, 0.35) + V((0, 0.115, 0))
     start = SEAT + tuck
     end = SEAT + V((-0.474, 0.127, 0.451 - SEAT.z))
     glide = sin(drop * pi / 2)
     rule.location = (
-        start.x + 0.079 + glide * (end.x - start.x - 0.079),
+        start.x + .108 + glide * (end.x - start.x - .108),
         start.y + (end.y - start.y) * ease(drop, 0.41, 1),
         start.z + (end.z - start.z) * drop**1.53,
     )
@@ -478,9 +509,11 @@ def digest(view, sing, progress, drop, tilt):
         return k.camera(view, end + V((-0.171, -0.524, 0.692)), end, 88, 9)
     if view == "p_scroll":
         return k.camera(view, SEAT + V((0.32, -1.22, 0.146)), SEAT + V((-0.029, -0.28, -0.102)), 44, 8)
-    p = SEAT + V((-0.52 - 0.121 * tilt, -1.95 + 1.16 * tilt, 0.263 - 0.212 * tilt))
-    target = SEAT + V((-0.043 - 0.396 * tilt, -0.18 + 0.286 * tilt, -0.012 - 0.897 * tilt))
-    return k.camera(view, p, target, 50 + 41 * tilt, 13)
+    # Widen before the release. Both the singer and the fallen card
+    # remain in frame through the end of the line.
+    eye = SEAT + V((-.52 - .39*tilt, -1.95 - .37*tilt, .263 + .82*tilt))
+    target = SEAT + V((-.043 - .142*tilt, -.18 + .13*tilt, -.012 - .308*tilt))
+    return k.camera(view, eye, target, 50 - 10*tilt, 13)
 
 
 # The brass receiver, in the station's local coordinates from shot 35.
@@ -611,11 +644,11 @@ def canister():
 
 
 def tube_set(view):
-    global cartridge, cap, folder
-    stock("Drop Deck")
+    global cartridge, cap, folder, valve
+    stock("Drop Deck Stool")
     place("Deck", O)
     velvet()
-    box("Return velvet", (0, 5.89, 0.774), (7, 0.11, 1.54), g.velvet, 0.04)
+    box("Return velvet", (0, 6.41, 0.774), (7, 0.11, 1.54), g.velvet, 0.04)
     with group("Receiver") as station:
         tube()
         # Keep the original bell and its rolled rim. The fixed dummy becomes
@@ -664,7 +697,20 @@ def tube_set(view):
     place("Receiver", STATION, -0.31)
     cartridge, cap = canister()
     folder = file_wallet()
-    player(at_station((-0.335, -0.322, 1.105)))
+    # The carrier trips the valve as its lower rim clears the catch.
+    valve = k.empty("Trip lever", at_station((.166,0,1.05)))
+    valve.rotation_euler.z = -.31
+    for label in ("Lever", "Grip", "Palm rest"):
+        part = station.objects[label]
+        station.objects.unlink(part)
+        g.attach(part)
+        part.parent = valve
+        part.location -= V((.166,0,1.05))
+    foot = at_station((-.392,-.31,0))
+    stool = place("Stool", foot, -.31)
+    # Wind the piano stool up to the centre of the loading port.
+    stool.scale.z = .905 / .726
+    player(foot + V((0,0,1.105)))
     spot(at_station((-0.1, -0.33, 1.22)))
     club.light(
         at_station((0.097, -0.714, 0.847)), "ivory", 10, 0.252, at_station((0, -0.341, 1.071))
@@ -674,16 +720,16 @@ def tube_set(view):
     ).visible_glossy = False
 
 
-def dispatch(view, sing, insert, shut, push, flight, rise, release):
-    # Camera follows the glass along the vertical run. The Volunteer holds
-    # the same gaze at the open throat, including while the camera looks up.
+def dispatch(view, sing, insert, shut, push, flight, rise, release, trip, regret):
+    valve.rotation_euler.x = 1.2*trip
     rig = bpy.data.objects["probe"]
-    rig.location = at_station((-.373 + .006 * release, -.322 + .029 * shut + .19 * release, 1.105))
     rig.rotation_euler = (
-        0.388 - 0.146 * shut,
-        0,
-        1.185 + .13 * insert + .107 * push - .167 * release,
+        .34 - .25*shut - .14*release + .51*regret,
+        -.045*regret,
+        1.185 + .13*insert + .107*push - .167*release - .34*regret,
     )
+    # Keep the sphere planted even during the long sustained vowel.
+    rig.location = at_station((-.392, -.31, 1.105)) - rig.rotation_euler.to_matrix() @ V((0,0,.06*sing))
     snout = BORE + THROAT @ TIP * (0.272 - 0.075 * push)
     base = snout.lerp(V((0, 0, 1.03)), ease(flight, 0, 0.32)) + TIP * 0.99 * ease(flight, 0.24, 1)
     axis = PLATE @ Matrix.Rotation(1.73 * (1 - ease(flight, 0.135, 0.36)), 3, "X")
@@ -718,9 +764,9 @@ def dispatch(view, sing, insert, shut, push, flight, rise, release):
         )
     if view == "p_tube":
         return k.camera(view, at_station((-0.24, -1.24, 1.41)), at_station((0, -0.025, 1.346)), 34, 10)
-    p = V((0.294, -1.571, 1.553 - 0.12 * rise))
-    target.z += 0.188 * rise
-    return k.camera(view, at_station(p), at_station(target), 46 - 6 * rise, 13)
+    p = V((.305, -1.865, 1.55 - .15*rise))
+    target.z += .261*rise - .074 - .014*regret
+    return k.camera(view, at_station(p), at_station(target), 41 - 5 * rise, 13)
 
 
 def printer_stand(iron):
@@ -766,24 +812,26 @@ def keyboard(iron):
     box("Escutcheon", (0, -0.154, 0.783), (0.568, 0.181, 0.024), g.brass, 0.01)
     box("Felt", (0, -0.154, 0.79), (0.558, 0.17, 0.02), g.dark, 0.008)
     cap = paper("cream")
-    for row in range(4):
-        for i in range(12 - row % 2):
-            x = (i - 5.5 + 0.5 * (row % 2)) * 0.043
-            y = -0.195 + 0.036 * row
-            z = 0.824 + 0.012 * row
-            rod((x, y, 0.792), (x, y, z), 0.005, g.chrome, "Key stem")
-            roundel("Key rim", (x, y, z), 0.016, 0.013, g.brass, 0.0027)
-            roundel(
-                "Key top", (x, y, z + 0.005), 0.014, 0.009, g.red if i == 0 and row == 2 else cap, 0.003
-            )
-    for x in (-0.089, 0.089):
-        roundel("Space lever", (x, -0.23, 0.804), 0.004, 0.038, g.chrome)
-    box("Space", (0, -0.23, 0.818), (0.242, 0.024, 0.019), cap, 0.008)
-    for s in (-1, 1):
-        for j in range(3):
-            x = s * (0.153 + 0.043 * j)
-            roundel("Shift key", (x, -0.23, 0.813), 0.016, 0.022, iron, 0.004)
-            ring((x, -0.23, 0.821), 0.014, 0.0014, g.brass)
+    # Three staggered banks of letters. The two long shift keys select
+    # letters and figures. The isolated red key is the line break.
+    for row, widths in enumerate(((1.5, *[1]*7, 1.5), (1.25, *[1]*9, 1.25), (1,)*10)):
+        pitch = .043
+        x = -.5*sum(widths)*pitch
+        for i, width in enumerate(widths):
+            centre = x + width*pitch*.5
+            x += pitch*width
+            y = -.182+.043*row
+            z = .82+.011*row
+            special = width>1
+            rod((centre,y,.79),(centre,y,z),.005,g.chrome,"Key stem")
+            box("Skirt", (centre,y,z), (width*pitch-.003,.039,.019), g.dark,.005)
+            box("Key top", (centre,y,z+.009), (width*pitch-.006,.034,.015),
+                iron if special else cap,.005)
+    for x in (-.241,.241):
+        box("Service key", (x,-.18,.828),(.047,.036,.027),g.red if x<0 else iron,.006)
+    box("Space", (0,-.226,.818),(.285,.034,.024),cap,.006)
+    for x in (-.199,.199):
+        box("Return", (x,-.226,.818),(.075,.034,.024),iron,.006)
 
 
 def cabinet(iron):
@@ -835,14 +883,44 @@ def cabinet(iron):
         box("Rack", ((i - 38.5) * 0.0063, -0.046, 0.962), (0.0029, 0.004, 0.007), g.brass, 0.0005)
 
 
+def hood(iron):
+    # Sloping cast cover. A broad open window leaves the slug rack and
+    # the current line visible. The top seam parts for the continuous web.
+    for s in (-1,1):
+        x = s*.307
+        box("Cover cheek",(x,.041,1.017),(.086,.315,.214),iron,.026)
+        box("Brass margin", (s*.263,-.119,1.026),(.005,.008,.163),g.brass,.002)
+        for j in range(7):
+            box("Vent slot",(x,-.118,1.035+.008*j),(.041,.006,.0038),g.dark,.0016)
+        for z in (.962,1.095):
+            front_pin(x,-.122,z,.005)
+    box("Paper well", (0,.114,1.032),(.584,.192,.188),iron,.02)
+    box("Printer hood",(0,-.023,.927),(.646,.242,.064),iron,.021)
+    box("Window lip",(0,-.145,.953),(.559,.012,.009),g.brass,.004)
+    box("Web guide", (0,.014,1.107),(.542,.03,.036),g.dark,.008)
+    rod((-.27,-.001,1.115),(.27,-.001,1.115),.006,g.chrome,"Paper guide")
+    for x in (-.25,.25):
+        rod((x,-.061,1.02),(x,-.046,1.124),.006,g.brass,"Spring guide")
+    for i in range(9):
+        box("Heat louvre",(.349,.046+.014*i,1.037),(.006,.009,.081),g.dark,.003)
+
+
 def feed(iron):
-    # A roll behind the carriage, with exposed fluted paper advance knobs.
-    rod((-0.22, 0.174, 0.965), (0.22, 0.174, 0.965), 0.063, paper(), "Stock roll")
-    rod((-0.297, 0.174, 0.965), (0.297, 0.174, 0.965), 0.012, g.chrome, "Roll spindle")
-    for s in (-1, 1):
-        rod((s * 0.258, 0.154, 0.914), (s * 0.258, 0.175, 0.969), 0.021, iron)
-        for r in (0.061, 0.058, 0.047, 0.041):
-            ring((s * 0.221, 0.174, 0.965), r, 0.00072, g.wood).rotation_euler.y = pi / 2
+    # Rear of the roll stays inside the open-topped hood. The leading
+    # edge peels forward and descends to the platen inside the housing.
+    centre = V((0,.121,1.172))
+    radius = .089
+    for side in (-1,1):
+        x = side*.267
+        box("Roll bearing", (x,.115,1.137),(.042,.116,.16),iron,.018)
+        for r in (.088,.084,.081,.071,.057,.052,.031):
+            ring((side*.238,.121,1.172),r,.00072,g.wood).rotation_euler.y = pi/2
+    rod(centre-V((.237,0,0)),centre+V((.237,0,0)),radius,paper(),"Supply roll")
+    rod(centre-V((.311,0,0)),centre+V((.311,0,0)),.014,g.brass,"Stock arbor")
+    for side in (-1,1):
+        rod((side*.305,.121,1.172),(side*.319,.121,1.172),.029,g.dark,"Retainer")
+    surface("Feed length",paper(),12,28,lambda u,v: ((u-.5)*.474,
+            .032-.012*v*v, 1.172-.105*v),thickness=.0005)
     with group("Feed"):
         rod((-0.293, 0, 0), (0.293, 0, 0), 0.036, g.dark, "Rubber platen")
         rod((-0.359, 0, 0), (0.359, 0, 0), 0.011, g.chrome, "Feed shaft")
@@ -870,6 +948,20 @@ WIRE = V((1.53, 3.264, 0.45))
 ADVANCE = 0.474 / 1560
 
 
+def tractor_margins(stock):
+    """Round holes on half-inch centres, cut through both faces of the web."""
+    sh = g.Shader(stock)
+    uv = sh.node("SeparateXYZ")
+    sh.set(uv.inputs[0],sh.node("TexCoord").outputs["UV"])
+    edge = sh.math("ABSOLUTE", sh.math("SUBTRACT", uv.outputs[0], .5))
+    dx = sh.math("SUBTRACT", sh.math("MULTIPLY",edge,.474),.229)
+    pitch = sh.math("FRACT",sh.math("MULTIPLY",uv.outputs[1],23))
+    dz = sh.math("MULTIPLY",sh.math("SUBTRACT",pitch,.5),.0127)
+    radius = sh.math("ADD",sh.math("MULTIPLY",dx,dx),sh.math("MULTIPLY",dz,dz))
+    sh.set(sh.tree.nodes["Principled BSDF"].inputs["Alpha"],
+           sh.math("GREATER_THAN",radius,.00285**2))
+
+
 def dispatch_desk(view):
     global page, clock, platen, carriage, hammer
     if view in ("p_teletype", "p_paper"):
@@ -880,6 +972,8 @@ def dispatch_desk(view):
     else:
         stock("Stool Deck Drop Wings Bass Bongos Kit Horn Vibes Mic Side Valance")
         valance, front = club.stage()
+        if view != 'p_band':
+            return_wing()
         valance.hide_render = True
         for o in front:
             o.hide_render = o.name != "Stool" or view == "p_band"
@@ -900,6 +994,7 @@ def dispatch_desk(view):
         iron.node_tree.nodes["Bump"].inputs["Distance"].default_value = 0.000071
         printer_stand(iron)
         cabinet(iron)
+        hood(iron)
         keyboard(iron)
         feed(iron)
     place("Page printer", WIRE)
@@ -907,6 +1002,7 @@ def dispatch_desk(view):
     carriage = place("Carriage", WIRE + V((0, -0.067, 0.965)))
     hammer = place("Impression", O, parent=carriage)
     stock_roll, clock, _ = printed("wire")
+    tractor_margins(stock_roll)
 
     # The fresh paper unrolls just in front of the platen. The unused length
     # travels inside the cover while the stock roll sits behind the head.
@@ -937,7 +1033,7 @@ def impression(f):
         row += feed
     clock.default_value = (f + 0.5) / 255
     paper_z = 1.026 - (960 - 146 - 103 * row) * ADVANCE
-    page.location = WIRE + V((0, -0.052, paper_z))
+    page.location = WIRE + V((0, -0.062, paper_z))
     platen.rotation_euler.x = -row * 103 * ADVANCE / 0.036
     carriage.location.x = WIRE.x + ADVANCE * (120 + 60 * x - 780)
     hammer.rotation_euler.x = 0.1 - 0.95 * ease(f, on - 1, on) * (1 - ease(f, on, on + 2))
@@ -950,10 +1046,10 @@ def teletype(view, f, move):
     rig = bpy.data.objects["probe"]
     rig.rotation_euler = (0.117, 0, 0.219)
     if view == "p_teletype":
-        return k.camera(view, WIRE + V((0.67, -1.48, 1.49)), WIRE + V((0, 0, 0.823)), 39, 12)
+        return k.camera(view, WIRE + V((.855, -1.64, 1.68)), WIRE + V((0, 0, .987)), 44, 12)
     if view == "p_paper":
         return k.camera(view, WIRE + V((0.022, -0.975, 1.183)), WIRE + V((0, -0.024, 1.136)), 54, 10)
-    start = SEAT + V((0.025, -2.415, 0.119))
-    finish = WIRE + V((-0.093, -1.393, 1.226))
-    target = (SEAT + V((0.31, 0, 0.046))).lerp(WIRE + V((-0.018, 0, 1.112)), move)
+    start = SEAT + V((1.631, -2.398, .711))
+    finish = WIRE + V((-.175, -1.428, 1.249))
+    target = (SEAT + V((0.346, 0, 0.034))).lerp(WIRE + V((-0.018, 0, 1.112)), move)
     return k.camera(view, start.lerp(finish, move), target, 38 + 23 * move, 9)

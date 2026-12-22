@@ -188,6 +188,7 @@ def bridge_camera(view, f):
 
 
 def camera(view, f):
+    sets.room.tv.tune(view, f)
     if view in ("35", "c_crowd", "c_wayout"):
         return bridge_camera(view, f)
     if view in ("54", "55", "test_tote", "c_tote", "c_flap"):
@@ -203,7 +204,7 @@ def camera(view, f):
         t = ease(f, 1, 300) if view == "54" else 1 + ease(f, 1, 112)
         return k.camera(
             view,
-            p + V((-0.943 + 0.294 * t, -5.081 + 0.381 * t, -1.58 + 0.135 * t)),
+            p + V((-0.943 + 0.294 * t, -5.081 + 0.381 * t, -1.76 + 0.092 * t)),
             p + V((0, 0, -0.125 + 0.075 * t)),
             55 + 4 * t,
             7,
@@ -217,9 +218,9 @@ def camera(view, f):
         if view == "c_cards":
             return k.camera(view, (-0.116, 2.59, 1.206), (0.115, 1.464, 0.822), 55, 10)
         t = (f - 1) / 124
-        x = 1.78 - 3.31 * (0.39 * t + 0.61 * ease(f, 8, 137))
+        x = 1.927 - 3.84 * (0.39 * t + 0.61 * ease(f, 8, 137))
         y = 1.34 + 0.175 * t
-        return k.camera(view, (x + 0.34 - 0.73 * t, y + 1.995, 1.55), (x, y, 0.813), 48, 5.6)
+        return k.camera(view, (x + 0.34 - 0.73 * t, y + 1.995, 1.55), (x, y, .897), 39, 5.6)
     if view == "test_phone":
         return k.camera(view, (0.307, -0.713, 1.256), (0, 0, 0.917), 57)
     if view == "test_tube":
@@ -232,9 +233,9 @@ def camera(view, f):
         t = (f - 1) / 89
         return k.camera(
             view,
-            (-0.565 - t * 0.073, 3.01 - 0.19 * t, 2.006 - 0.148 * t),
-            (-0.937 - 0.026 * t, 1.396 + 0.061 * t, 0.755),
-            43,
+            (-1.531 - .084*t, 2.881 - .14*t, 1.529 - .045*t),
+            (-.762 - .053*t, 1.51 + .051*t, .716),
+            46 + 4*t,
             9,
         )
     if view == "test_group":

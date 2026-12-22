@@ -1309,3 +1309,12 @@ Human interventions 6.
 - **Checks:** no green in the 24 rivals stills. The sandbox refused one of Codex's shell commands (a loop that removed old stills
   with `rm -f` before rendering). Codex rendered them another way, and the seven files are new.
 - **Short of it:** the first twitch is slight at preview size (Codex).
+
+## 64. 2026-12-22 — The club's fixes: the TV's static, the inserts, the probe's shots, 32 (Codex; decisions 29)
+
+- **Brief:** `log/prompts/codex/m3_26_club_fixes.md`, resuming the club's session (`01a29384-19cd-7e71-9fef-b3f4d2929f79`) at Extra
+  High; answer `log/codex/m3_26_club_fixes_answer.md`. 08:18 to 10:25; 228.6M input tokens (225.5M cached), 386k output (81k
+  reasoning). On the CPU.
+- **Committed as it landed,** before the band run (same session, started 10:25) edits the same scripts. The chain then archived the
+  club's folders again (`archive/m3/club_r3`, `club_probe_r4`, `club_inserts_r3`, `club_exit_r2`) as they stood after this run.
+  The review of this run is entry 65.

@@ -1,5 +1,7 @@
 """Ringside closed circuit. Local coordinates are metres from the table pedestal."""
 from math import sin, cos, tau
+import json
+import numpy as np
 import bpy
 from mathutils import Vector as V, Matrix
 from mathutils.geometry import interpolate_bezier
@@ -38,6 +40,67 @@ def picture():
     shader.set(glass.inputs["Specular IOR Level"], .13)
     face.active_material = screen
     return face
+
+
+SNOW_SEED = json.loads((k.ROOT / "config/seeds.json").read_text())["tv_static"]
+COLS, ROWS = 768, 600
+
+
+def connected(shot):
+    number = str(shot)
+    if number.isdecimal():
+        return int(number) <= 6 or number == "35"
+    return number in ("d_tv", "d_owner", "d_owner_side", "wide", "plan", "c_crowd", "c_wayout")
+
+
+def snow(frame):
+    # Two sizes of grain. Limit the beam current to the same integrated
+    # luminance on each field, independent of the random sample or seek order.
+    rng = np.random.default_rng([SNOW_SEED, frame])
+    grain = rng.random((ROWS//2, COLS//2), dtype=np.float32)
+    grain = grain.repeat(2,0).repeat(2,1)
+    fine = rng.random((ROWS//6,COLS//6), dtype=np.float32)
+    grain = .72*grain + .28*fine.repeat(6,0).repeat(6,1)
+    y, x = np.ogrid[-1:1:complex(ROWS), -1:1:complex(COLS)]
+    corners = 1 - .19*(x*x + y*y)**2/3
+    beam = .94 + .06*np.cos(np.pi*234*y)
+    # Soft scatter into neighbouring grains on the inside of the glass.
+    field = .86*grain**3 + .035
+    field += sum(np.roll(field, n, axis=a) for n in (-3,3) for a in (0,1))*.045
+    field *= corners*beam
+    field *= .080 / field.mean()
+    return field
+
+
+def tune(shot, frame, link=None):
+    """One selector for the club and plates. Call after posing, before rendering."""
+    if "TV" not in bpy.data.collections:
+        return
+    live = connected(shot)
+    if link:
+        link.visible(live)
+    if live:
+        return
+    face = next(o for o in bpy.data.collections["TV"].objects if o.name.startswith("Phosphor"))
+    screen = bpy.data.materials.get("Grey snow")
+    if screen is None:
+        screen = picture().active_material
+        screen.name = "Grey snow"
+    face.active_material = screen
+    texture = next(n for n in screen.node_tree.nodes if n.type == "TEX_IMAGE")
+    # Cycles with persistent data reuses the previous buffer if we only
+    # update pixels in place. Swap the source before recycling its storage.
+    old = texture.image
+    image = bpy.data.images.new(f"Detuned raster {frame}", COLS, ROWS, float_buffer=True)
+    image.colorspace_settings.name = "Non-Color"
+    pixels = np.ones((ROWS, COLS, 4), np.float32)
+    pixels[:, :, :3] = snow(frame)[:, :, None]
+    image.pixels.foreach_set(pixels.ravel())
+    image.update()
+    texture.image = image
+    screen.update_tag()
+    if old and old.name.startswith("Detuned raster") and not old.users:
+        bpy.data.images.remove(old)
 
 
 def connector(name, metal, bakelite):

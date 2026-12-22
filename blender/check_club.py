@@ -26,7 +26,7 @@ def build(view):
     bpy.ops.wm.read_factory_settings(use_empty=True)
     g.materials()
     # The prop modules import the material instances at module load.
-    for module in ("gr_club_exit", "gr_club_probe", "gr_club_inserts", "gr_people", "gr_props"):
+    for module in ("gr_club_exit", "gr_club_probe", "gr_club_inserts", "gr_people", "gr_props", "gr_club_evening"):
         sys.modules.pop(module, None)
     import gr_club_exit
     import gr_club_probe
@@ -54,6 +54,9 @@ def build(view):
     else:
         driver = probe
     driver.setup(view, scene)
+    # A camera has no contact surfaces. Avoid unlinking it and invalidating
+    # the static band and furniture dependency graph on every frame.
+    driver.k.camera = lambda *a, **kw: None
     return scene, lambda f: driver.camera(view, f), driver.LENGTH[view]
 
 
@@ -175,6 +178,76 @@ def mates(a, b):
                for p,q in ((a,b),(b,a)))
 
 
+def audience_pairs(graph, view):
+    """Dressed figures against neighbours and furniture. A seated figure
+    compresses its own cushion. Keep these contacts in the report separately
+    from contacts with the timber, table, dishes, lamps and other guests.
+    """
+    people, fixtures = [], []
+    for inst in graph.object_instances:
+        obj = inst.object
+        if obj.type not in ("MESH", "CURVE") or obj.hide_render:
+            continue
+        if inst.is_instance and inst.parent.original == obj.original:
+            continue
+        mount = inst.parent.original if inst.is_instance else None
+        guest = mount and mount.get("audience")
+        coat = view=="32" and obj.name.startswith(("Travelling worsted", "Oxford"))
+        if view=="32" and not inst.is_instance and obj.name.startswith("Human."):
+            coat = True
+        carried = view=="32" and obj.parent and obj.parent.name=="Cup and saucer"
+        tabletop = view=="25" and not mount and .705 < inst.matrix_world.translation.z < 1.04
+        if not (guest or coat or carried or tabletop or (mount and mount.name.startswith((
+                "Chair","Booth","Table","Coffee","Supper","Small party","Linen",
+                "VIP","TV","Bistro","Damask","Name ","Reservation","Counter","Pushed back","Absent setting","Cleared cover")))):
+            continue
+        part = Collider(inst)
+        chair = view=="49" and mount and mount.name.startswith("Pushed back")
+        part.actor = "Owner" if coat else mount.name if (guest or chair) else None
+        part.carried = bool(carried)
+        part.static = not (view=="32" and (guest or coat or carried or
+                           (mount and mount == leave.stage.chair)))
+        part.flexible = bool(guest or coat)
+        part.update(graph)
+        if part.actor:
+            people.append(part)
+        else:
+            fixtures.append(part)
+
+    def near(a,b):
+        # Include the full path of the travelling figure, and motion of
+        # heads, hands and jackets in 32. Other shots have fixed poses.
+        if view!="32":
+            return intersects(a.box,b.box)
+        if a.actor=="Owner" or b.carried or b.actor=="Owner":
+            return all(lo < high and hi > low for (lo,hi),(low,high) in zip(
+                b.box if a.actor=="Owner" else a.box, [(-1.6,.56),(-2.6,2.1),(-.1,2.)]))
+        return all(lo < high+.33 and hi > low-.33
+                   for (lo,hi),(low,high) in zip(a.box,b.box))
+
+    pairs = [(a,b) for i,a in enumerate(people) for b in people[:i]+fixtures
+             if a.actor!=b.actor and near(a,b)]
+    print("Patrons", len({p.actor for p in people}), "candidate pairs", len(pairs), flush=True)
+    return pairs
+
+
+def check_audience(view, graph, pairs):
+    if view=="32":
+        for obj in {p for pair in pairs for p in pair if not p.static}:
+            if obj.mount and obj.actor:
+                # Shape keys and the attached garments deform. The guest
+                # instance is stationary but the child's bone isn't.
+                obj.offset = obj.object.evaluated_get(graph).matrix_world.copy()
+            obj.update(graph)
+    result = {}
+    for a,b in pairs:
+        if intersects(a.box,b.box):
+            hits = a.mesh(graph).overlap(b.mesh(graph))
+            if hits:
+                result[a.name+" | "+b.name] = len(hits)
+    return result
+
+
 def inspect(view, out, picks):
     start = time.monotonic()
     scene, animate, length = build(view)
@@ -182,12 +255,14 @@ def inspect(view, out, picks):
     result = {}
     pairs = None
     rig = bpy.data.objects.get("probe")
+    patrons = None
+    include_house = view in ("25","32","35","49","54","55")
     for f in picks or range(1, length+1):
-        if not rig:
+        if not rig and not include_house:
             assert "Signal lead" not in bpy.data.objects
             result[f] = None
             continue
-        fixed = view.startswith("plate") or view == "35"
+        fixed = view.startswith('plate') or (include_house and view!='32')
         if not fixed:
             scene.frame_set(f)
         # Plates and 35 have one rigid sitting pose. Retain the same evaluated
@@ -196,6 +271,17 @@ def inspect(view, out, picks):
         if pairs is None or not fixed:
             cam = animate(f)
             graph = bpy.context.evaluated_depsgraph_get()
+        hits = {}
+        if include_house:
+            if patrons is None:
+                patrons = audience_pairs(graph, view)
+            hits = check_audience(view,graph,patrons)
+        if not rig:
+            result[f] = hits
+            if cam:
+                bpy.data.cameras.remove(cam.data, do_unlink=True)
+            pairs = []
+            continue
         if pairs is None:
             objects = list(parts(graph, rig.location))
             active = [o for o in objects if o.group != "set"]
@@ -212,7 +298,6 @@ def inspect(view, out, picks):
         box = [(min(a.box[j][0] for a in active), max(a.box[j][1] for a in active)) for j in range(3)]
         near = [b for b in site if intersects(box,b.box)]
         candidates = pairs + [(a,b) for a in active for b in near if not mates(a,b)]
-        hits = {}
         for a,b in candidates:
             if intersects(a.box, b.box):
                 overlap = a.mesh(graph).overlap(b.mesh(graph))

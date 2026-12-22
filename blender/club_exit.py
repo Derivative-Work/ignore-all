@@ -17,7 +17,7 @@ SHOTS = {s["id"]: s for s in MAP["shots"]}
 VOICE = json.loads((k.ROOT / "timing/voice.json").read_text())
 
 LENGTH = {"32": SHOTS["32"]["frames"]}
-CUES = {"32": [1, 6, 18, 30, 40, 60, 86]}
+CUES = {"32": [1, 6, 18, 30, 40, 47, 60, 86]}
 DETAIL = {"e_rise": 18, "e_walk": 72, "e_jacket": 60, "e_table": 86}
 
 

@@ -7,8 +7,8 @@ from PIL import Image, ImageDraw, ImageFont
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = ROOT / "review/m3"
 DETAILS = ("e_rise", "e_jacket", "e_walk", "e_table")
-STILLS = (1, 6, 18, 30, 40, 60, 86)
-STRIP = (1, 6, 18, 30, 40, 47, 60, 86)
+STILLS = (1, 6, 18, 30, 40, 47, 60, 86)
+STRIP = STILLS
 
 
 def print_sheet(rows, name, width, dimensions):
@@ -32,7 +32,7 @@ def print_sheet(rows, name, width, dimensions):
 
 
 def motion():
-    directory = ROOT / "scratch/ce/exit_motion"
+    directory = ROOT / "scratch/cp/motion_fix/32"
     frames = [directory / f"32_{i:03}.png" for i in range(1, 87)]
     previous = None
     changes = []

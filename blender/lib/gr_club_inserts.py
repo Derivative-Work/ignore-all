@@ -8,6 +8,7 @@ import sr_kit as k
 import gr_kit as g
 from gr_kit import box, roundel, lathe, rod, ball, ring, surface, cord, place
 import gr_people as people
+import gr_club_evening as evening
 import gr_props as props
 import figlib as pose
 import glass_room as room
@@ -75,11 +76,13 @@ GUESTS = {
     "Aside": (7, "royal", 0.19, -33, "aside"),
     "Applaud": (6, "midnight", 0.035, 17, "clap"),
     "Look": (43, "oxblood", 0.08, 31, "chin"),
+    "Watch": (1, "oxblood", .122, 11, "clap"),
+    "Answer": (44, "ink", .098, -11, "bid"),
     "Lean": (36, "plum", 0.215, -35, "aside"),
 }
 
 
-def guest(name):
+def guest(name, featured=False):
     number, role, pitch, turn, gesture = GUESTS[name]
     with group(name) as c:
         rig = people.player(number, True, True)
@@ -87,6 +90,14 @@ def guest(name):
         size = 0.59 / people.joint(rig, "LeftUpLeg").z
         rig.scale *= size
         rig.location *= size
+        # The drum-player pose tucks the ankles under the seat frame.
+        # Sit forward with feet together and shins nearly vertical.
+        rig.location.z += .026
+        for s, prefix in ((1,"Left"), (-1,"Right")):
+            pose.aim(rig, prefix+"UpLeg", (s*.033,-1,-.128))
+            pose.aim(rig, prefix+"Leg", (-s*.041,-.021,-1))
+            pose.aim(rig, prefix+"Foot", (s*.16,-1,-.3))
+        evening.plant_shoes(rig, c)
         pose.aim(rig, "Spine1", (0, -pitch, 1))
         pose.aim(rig, "Head", (0, 0.08, 1))
         pose.bend(rig, "Head", turn, "Y")
@@ -115,9 +126,9 @@ def guest(name):
                 if pb.name.startswith(pose.P + prefix + "Hand") and pb.name != pose.P + prefix + "Hand":
                     pb.rotation_euler = (0, 0, 0)
             palm = (
-                s * 0.143,
-                -0.443,
-                {"Toast": 0.779, "Listen": 0.782, "Call": 0.785, "Aside": 0.785}.get(name, 0.78),
+                s * .113,
+                -.396,
+                .824 if gesture=="drink" else .816,
             )
             direction = (s * 0.08, -1, -0.133)
             across = (s, 0, 0)
@@ -136,7 +147,7 @@ def guest(name):
                 palm = (s * 0.318, -0.251, head.z + (0.235 if gesture == "raise" else 0.044))
                 direction = (0.17 * s, -0.36, 1)
                 across = (s, -0.47, 0)
-                curl = 3
+                curl = 68
             elif gesture == "clap":
                 palm = (s * 0.041, -0.398, head.z - 0.13 + 0.021 * s)
                 direction = (-s * 0.14, -0.74, 1)
@@ -151,14 +162,19 @@ def guest(name):
             people.roll_palm(rig, s, across)
             if gesture == "drink" and s == 1:
                 props.coupe(p.x - 0.028, p.y - 0.013, p.z - 0.027, 0.116)
+        evening.dress(rig, c, number, featured)
 
 
 def seat(name, p, yaw, booth=False):
     if name not in bpy.data.collections:
         guest(name)
     if not booth:
-        place("Chair", p, yaw + pi)
-    place(name, (p[0], p[1], p[2] - (0.042 if booth else 0)), yaw)
+        # Sit on the front half. Leave air between shins and nail heads.
+        place("Chair", V(p)+V((-.047*sin(yaw),.047*cos(yaw),0)), yaw + pi)
+    patron = place(name, p, yaw)
+    if booth:
+        patron.scale.z = (.616 - .042) / .616
+    patron["audience"] = name
 
 
 def preview_guests():
@@ -240,18 +256,42 @@ def card(index):
         t = 2 * v - 1
         x = (0.5 - u) * 0.248
         bow = 0.003 * sin(index + u * 3.3) + 0.0022 * sin(4 * u + v * 5)
+        # Round corners of the two standing feet and put a kink through
+        # the card at the centre table. Keep the feet flush with the linen.
+        d = max(0, .006-.248*min(u,1-u))
+        edge = max(0, .006-.123*(1-abs(t)))
+        corner = max(0, 1-.006/max(.0001,(d*d+edge*edge)**.5))
+        x -= d*corner*(1 if u<.5 else -1)
+        curl = max(0, .041-.248*u-.13*abs(t))
+        bow += (.29 if index==2 else .055)*curl
+        bow += .0013*cos(21*u+index)*max(0,1-abs(t)*11)
         return (
             x,
-            -t * 0.052 + bow,
-            0.113 * (1 - (t * t + 0.00012) ** 0.5) + 0.001 + 0.002 * cos(5 * u + index) * (1 - t * t),
+            -t * .052 + bow,
+            edge*corner + .113*(1 - (t*t + .00016)**.5) - (.17 if index==2 else .012)*curl + 0.001 + 0.002 * cos(5 * u + index) * (1 - t * t),
         )
 
-    shell = surface("Book fold", paper, 38, 64, tent, thickness=0.00068)
+    # Finger oil on the edge and a narrow discolouration at the score.
+    sh = g.Shader(paper)
+    uv = sh.node("TexCoord").outputs["UV"]
+    split = sh.node("SeparateXYZ")
+    sh.set(split.inputs[0], uv)
+    distance = sh.distance(uv, (.085 if index%2==0 else .92, .28+.06*sin(index), 0))
+    oval = sh.fade(sh.math("MULTIPLY", 10, distance))
+    ridge = sh.math("SINE", sh.math("MULTIPLY", 1400, distance))
+    thumb = sh.math("MULTIPLY", oval, sh.math("ADD", .235, sh.math("MULTIPLY", .103, ridge)))
+    score = sh.math("ABSOLUTE", sh.math("SUBTRACT", split.outputs[1], .98))
+    stain = sh.node("MixRGB")
+    sh.set(stain.inputs[0],sh.math("ADD",thumb,sh.math("MULTIPLY",.26,sh.fade(sh.math("MULTIPLY",37,score)))))
+    sh.set(stain.inputs[1],sh.tree.nodes["Color Ramp"].outputs[0])
+    sh.set(stain.inputs[2],k.col("walnut"))
+    sh.set(sh.tree.nodes["Principled BSDF"].inputs[0],stain.outputs[0])
+    shell = surface("Book fold", paper, 112, 96, tent, thickness=.00068)
     shell.data.materials.append(imprint(paper, f"guest{index}", "midnight"))
     for f in shell.data.polygons:
-        if f.index < 38 * 32:
+        if f.index < 112 * 48:
             f.material_index = 1
-    map_print(shell, lambda i: ((i % 39) / 38, (i // 39) / 32))
+    map_print(shell, lambda i: ((i % 113) / 112, (i // 113) / 48))
     # Two-key ruled border, blind impression inside a narrow bronze filet.
     for d, r, m in [(0.006, 0.00053, g.brass), (0.0085, 0.00025, g.wood)]:
         path = []
@@ -276,7 +316,7 @@ def card_pair(i):
     for j in range(2):
         with group(f"Name {2 * i + j}"):
             card(2 * i + j)
-    x = 1.64 - 1.52 * i
+    x = 1.99 - 1.87 * i
     y = 1.25 + 0.09 * i
     place("Reservation", (x, y, 0))
     place(("Bistro", "Linen", "Damask")[i], (x, y, 0))
@@ -308,7 +348,48 @@ def dim_practicals(level):
                 n.inputs["Strength"].default_value *= level
 
 
-def stalls():
+def booth_place(p, a):
+    return (p[0]+.745*sin(a),p[1]-.745*cos(a),p[2])
+
+
+def booth_table(name,p,yaw):
+    # Leave space for the fall of the dresses between cushion and linen.
+    table = place(name, (p[0],p[1]+.39,p[2]), yaw)
+    table.scale.xy = (.72,.72)
+
+
+def house_party(tote=False,bridge=False):
+    """The six seats reserved for the names are kept free. Fill the flanks
+    and two tiers of booths, allowing room for full skirts."""
+    rows = [
+        ("Watch","Listen"),("Lean","Look"),("Call","Bid"),("Answer","Aside"),
+        ("Listen","Call"),("Toast","Applaud"),("Look","Lean"),("Bid","Watch"),
+    ]
+    for i, names in enumerate(rows):
+        x = (-5.31,-2.36,2.36,5.31)[i%4]
+        y,z = (-1.29,.12) if i<4 else (-3.82,.24)
+        # The camera looks up from the right terrace in the tote shots.
+        if tote and i==2:
+            continue
+        p = (x,y,z)
+        place("Booth",p)
+        booth_table("Coffee" if i%2 else "Table",p,.33*i)
+        for a,name in zip((-.647,.647),names):
+            seat(name,booth_place(p,a),pi+.41*a,True)
+    for s, names in ((-1,("Listen","Toast","Call")), (1,("Look","Applaud","Answer"))):
+        x,y = (3.495,.49) if tote and s==1 else ((3.66 if bridge else 4.31)*s,1.25)
+        if not bridge and not tote and s<0:
+            x -= .55  # two chair backs, braid and nail-head clearance at the last place card
+        place("Table",(x,y,0))
+        angles = (-.68,.42,1.92) if tote and s==1 else (-1.38,.21,1.64)
+        if tote and s<0:
+            angles = (-1.57,0,1.57,pi)
+            names = (*names,"Applaud")
+        for a,name in zip(angles, names):
+            seat(name,(x+1.071*sin(a),y-1.071*cos(a),0),pi+a*.89)
+
+
+def stalls(occupied=False, exit_house=False):
     room.parquet()
     carpet = room.carpet()
     box("Aisle", (0, -2.68, 0.003), (1.99, 6.5, 0.006), carpet, 0.002)
@@ -319,10 +400,13 @@ def stalls():
             box("Nosing", (s * 3.95, y + 1.25, z - 0.02), (5.9, 0.02, 0.035), g.brass, 0.004)
         for y in (-5, -3, -1, 1, 3, 5):
             place("Bay", (s * 6.94, y, 0), -s * pi / 2)
-        for x in (2.36, 5.31):
+        for x in (() if occupied else (2.36, 5.31)):
             p = (s * x, -1.29, 0.12)
             place("Booth", p)
-            place("Coffee" if s > 0 else "Table", p, -s * x)
+            if exit_house:
+                booth_table("Table",p,-s*x)
+            else:
+                place("Coffee" if s > 0 else "Table", p, -s * x)
     for x in (-6, -4, -2, 0, 2, 4, 6):
         place("Bay", (x, -5.934, 0), pi)
 
@@ -333,11 +417,15 @@ DINING = "Bay Booth Party Table Coffee Chair Linen Damask Bistro"
 def reservations():
     stock(DINING)
     dim_practicals(0.103)
-    stalls()
+    stalls(occupied=True)
+    house_party()
     spots = []
     for i in range(3):
         p = card_pair(i)
         x, y, z = p
+        # One companion at the end of each table. The two named chairs
+        # still read as vacant when the pinspots come up.
+        seat(("Applaud","Aside","Watch")[i],(x-1.058,y-.07,0),1.82)
         k.area_light("Pool on chairs", (x - 0.31, y - 0.88, 1.9), (x, y, 0.9), 12, 0.77, "key")
         for side in (-1, 1):
             focus = (x + side * 0.164, y, 0.799)
@@ -755,10 +843,7 @@ def coffee_mark():
 
 def coffee_table():
     coffee_mark()
-    glass = next(o for o in bpy.data.collections["TV"].objects if o.name.startswith("Phosphor"))
-    tube = glass.active_material.node_tree.nodes["Principled BSDF"]
-    tube.inputs["Emission Strength"].default_value = 0.42
-    tube.inputs["Base Color"].default_value = k.col("walnut")
+    from gr_club_exit import CHAIR_END, CHAIR_ANGLE
     with group("Absent setting"):
         props.pedestal()
         place("Linen", O)
@@ -777,7 +862,7 @@ def coffee_table():
     with group("Pushed back"):
         place("Chair", O)
         props.napkin(0.025, 0.019, 0.512, 1.78)
-    place("Pushed back", (-0.536, 1.218, 0), 1.17)
+    place("Pushed back", CHAIR_END, CHAIR_ANGLE)
 
 
 BOARD = (3.911, 2.89, 2.686)
@@ -829,6 +914,17 @@ def flap(old, new, stock):
         for s, digit in ((-1, old), (1, new)):
             if digit != " ":
                 m = imprint(stock, "wheel" + digit, "ivory")
+                # Matte neutral print under the hood. Keep a little
+                # diffuse shading so the falling leaves still turn in light.
+                sh = g.Shader(m)
+                shader = sh.tree.nodes["Principled BSDF"]
+                ink = shader.inputs[0].links[0].from_socket
+                level = sh.node("RGBToBW")
+                sh.set(level.inputs[0],ink)
+                sh.set(shader.inputs[0], sh.math("MULTIPLY",.065,level.outputs[0]))
+                sh.set(shader.inputs["Emission Color"],level.outputs[0])
+                shader.inputs["Emission Strength"].default_value = 2.12
+                shader.inputs["Specular IOR Level"].default_value = .014
                 face = surface(
                     "Stoved enamel",
                     m,
@@ -928,7 +1024,7 @@ def board_case():
 
 
 def tote(trial=False):
-    stock("Wings Drop Chair Table")
+    stock("Wings Drop Chair Table Booth Coffee")
     dim_practicals(0.025)
     with group("Counter"):
         board_case()
@@ -941,16 +1037,14 @@ def tote(trial=False):
                 g.attach(o.copy()).scale.z = 1.35
         # Looking from the aisle past the last table. The hood and stripes
         # of light are forward of the guests, leaving only their profiles.
-        seat("Look", (2.971, -0.224, 0), pi - 0.27)
-        seat("Listen", (3.741, -0.519, 0), pi + 0.38)
-        place("Table", (3.495, 0.292, 0))
-        place("Chair", (4.153, 0.466, 0), 1.219)
+        house_party(tote=True)
     x, y, z = BOARD
     k.area_light("Hood", (x, y - 0.288, z + 0.294), BOARD, 5.7, 1.12, "ivory", size_y=0.045)
     k.area_light("Rail", (x - 1.91, y - 1.76, z + 0.97), BOARD, 86, 0.57, "key", size_y=1.97)
     k.area_light("Silk", (x + 2.17, y - 1.569, z - 0.76), BOARD, 62, 0.38, "rim", size_y=1.44)
     k.area_light("Velvet", (x + 0.75, 2.9, 1.65), (x, 3.6, 2.72), 36, 1.33, "lipstick")
-    leaf = g.finish("shadow", 143, 0.675, 0.035)
+    leaf = g.finish("shadow", 143, .93, 0)
+    leaf.node_tree.nodes["Principled BSDF"].inputs["Specular IOR Level"].default_value = .015
     leaf.node_tree.nodes["Bump"].inputs["Distance"].default_value = 0.000076
     return leaf
 
@@ -1004,13 +1098,18 @@ def volunteer():
 
 
 def bridge():
-    stock("TV Deck Drop Wings Mic Chair Linen Damask")
+    stock("TV Deck Drop Wings Mic Chair Linen Damask Booth Table Coffee Bay")
     dim_practicals(.003)
-    room.parquet()
+    stalls(occupied=True)
+    # Fit the four near costumes before the other seats instance them.
+    for name in ("Watch", "Listen", "Toast", "Call"):
+        guest(name, featured=True)
+    house_party(bridge=True)
     occupied_table((.75, 1.23, 0))
-    seat("Toast", (.078, 1.018, 0), 1.38)
-    seat("Listen", (.54, 1.938, 0), .32)
-    seat("Call", (1.42, 1.358, 0), -1.073)
+    seat("Toast", (-.234, .931, 0), 1.38)
+    seat("Listen", (.362, 2.131, 0), .32)
+    seat("Call", (1.839, 1.468, 0), -1.073)
+    seat("Watch", (1.154,.285,0), pi+.57)
     place("TV", BRIDGE_TABLE, BRIDGE_YAW - .52)
     with group("Cleared cover"):
         props.pedestal()

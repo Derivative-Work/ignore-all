@@ -22,6 +22,7 @@ labels = [
     "d_band",
     "d_owner",
     "d_tv",
+    "d_tv_static",
     "d_wall",
     "d_ceiling",
     "d_window",
@@ -31,11 +32,11 @@ labels = [
     "d_foot",
     "d_setting",
 ]
-sheet = Image.new("RGB", (4 * 496, 6 * 310), "#160b0c")
+sheet = Image.new("RGB", (5 * 496, 5 * 310), "#160b0c")
 draw = ImageDraw.Draw(sheet)
 font = ImageFont.truetype("DejaVuSans.ttf", 16)
 for i, name in enumerate(labels):
-    x, y = i % 4 * 496, i // 4 * 310
+    x, y = i % 5 * 496, i // 5 * 310
     with Image.open(source / (name + ".png")) as image:
         assert image.size == (1280, 720)
         sheet.paste(image.resize((480, 270), Image.Resampling.LANCZOS), (x + 8, y + 32))

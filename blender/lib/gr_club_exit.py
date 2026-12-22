@@ -8,12 +8,13 @@ import gr_kit as g
 import sr_kit as k
 from figlib import P
 from gr_kit import place, box
-from gr_club_inserts import seat, VIP, VOLUNTEER, O, DINING, stock, stalls, coffee_mark
+from gr_club_inserts import booth_place, booth_table, seat, VIP, VOLUNTEER, O, DINING, stock, stalls, coffee_mark
 import gr_club_probe as stage
 import glass_room as club
 
 PUSH, RISE, TAKE, LIFT, GRIP = 4, 6, 7, 15, 17
 CHAIR_STOP, PIVOT, UP, SHOUT, ALL = 24, 25, 30, 40, 47
+PREVIOUS, INSTRUCTIONS = 95, 129
 SIDES = ((1, "Left"), (-1, "Right"))
 Z = V((0, 0, 1))
 FORWARD = V((0, -1, 0))
@@ -217,9 +218,9 @@ class Owner:
         lift = ease(f, LIFT, UP)
         release = ease(f, GRIP, UP + 4)
         turn = yaw(-1.54).to_quaternion().slerp(self.chest.to_quaternion(), lift).to_matrix()
-        turn = yaw(turn.to_euler().z - 1.056 * ease(f, 20, 33))
+        turn = yaw(turn.to_euler().z + .79 * ease(f, 21, 35))
         travel = self.root + self.chest @ V(
-            (-0.354 - 0.15 * ease(f, 22, 33), -0.31 + 0.15 * ease(f, 22, 33) + 0.039 * self.beat, 0.119)
+            (-.354 + .249 * ease(f, 20, 34), -.354 + .012 * self.beat, .119)
         )
         travel.z = self.root.z + 0.124
         drink = CUP.lerp(travel, lift)
@@ -312,7 +313,7 @@ class Owner:
             point.x += 0.025 * swing * (1 if side == "Left" else -1)
             if start == PIVOT:
                 # Draw the trailing foot in under the hips during the turn.
-                point.x += 0.112 * swing**2
+                point.x += 0.045 * swing**2
             roll = 0.55 * ease(f, start - 3, start + 0.85) * (1 - ease(u, 0.2, 0.78)) - 0.16 * sin(
                 pi * ease(u, 0.63, 1)
             )
@@ -363,15 +364,15 @@ class Owner:
 FOOTFALLS = {
     "Left": (
         (0, 0, -1.018, 1.225, -1.314),
-        (17, 25, -0.559, 0.973, 0.094),
-        (41, 51, -0.168, 0.038, 0.201),
-        (65, 75, -0.038, -1.135, 0.133),
+        (17, 25, -.621, 1.127, -.082),
+        (41, 51, -.215, .35, 0.201),
+        (65, 75, -.063, -.806, 0.133),
     ),
     "Right": (
         (0, 0, -0.892, 1.418, -1.496),
-        (PIVOT, 39, -0.494, 0.609, 0.048),
-        (53, 63, -0.265, -0.546, -0.046),
-        (77, 87, -0.186, -1.748, -0.077),
+        (PIVOT, 39, -.607, .926, .135),
+        (53, 63, -.306, -.223, -0.046),
+        (77, 87, -.197, -1.422, -0.077),
     ),
 }
 
@@ -383,12 +384,12 @@ def route(f):
         (4, -0.748, 1.32, 0, 0),
         (11, -0.592, 1.32, 0, 0),
         (21, -0.649, 1.292, 0, -0.01),
-        (28, -0.631, 1.194, 0.014, -0.028),
-        (39, -0.464, 0.791, 0.022, -0.033),
-        (51, -0.302, 0.318, 0.008, -0.0485),
-        (63, -0.216, -0.254, 0.006, -0.0488),
-        (75, -0.15, -0.845, 0.003, -0.05),
-        (87, -0.106, -1.442, 0.004, -0.05),
+        (28, -.679, 1.206, .006, -.014),
+        (39, -.555, 1.052, .019, -.024),
+        (51, -.339, .63, .011, -.0485),
+        (63, -.248, .068, 0.006, -0.0488),
+        (75, -.171, -.517, 0.003, -0.05),
+        (87, -.118, -1.116, 0.004, -0.05),
     )
     for a, b in zip(keys, keys[1:]):
         if a[0] <= f <= b[0]:
@@ -462,6 +463,7 @@ def build(view):
 
 
 def animate(view, f, led, sing):
+    club.tv.tune("32", f)
     probe["led"], probe["sing"] = led, sing
     probe.update_tag()
     for guest in guests:
@@ -633,13 +635,15 @@ class Tailoring:
                 (1.17, -0.79, 0.116, 0.013, 0.008),
             ):
                 line = h + u * (slope + 0.17 * tension) - u * u + 0.012 * s + 0.007 * sin(h * 55) * s
+                line += .013*np.sin(22*u+h*43+s) + .011*swing*np.sin(13*u+s)
                 across += (
-                    tension * depth * fold(z - line, w + 0.033 * abs(u)) * bell((u - 0.041) / length)
+                    tension * depth * (1+.28*sin(h*97+s))
+                    * fold(z-line, w+.053*abs(u)) * bell((u-.041)/(length*(1+.34*sin(h*97-s))))
                 )
         for h, slope, depth in ((0.918, -0.25, 0.011), (0.977, 0.16, 0.014), (1.032, 0.25, 0.008)):
             across += (
                 depth
-                * (0.35 + 0.73 * bend)
+                * (.28 + .64 * bend) * bell((x + .09*sin(h*113))/.173)
                 * fold(z - h - (slope + 0.086 * swing) * x + 0.013 * np.sin(18 * x + h * 35), 0.017)
             )
         relief = across * self.back + 0.53 * self.pad
@@ -660,7 +664,9 @@ class Tailoring:
                 (0.063, -0.24, 0.006),
             ):
                 relief += (
-                    d * pinch * amount * mask * fold(along - h - side * slope + 3 * side**2, 0.012)
+                    d * pinch * amount * mask
+                    * fold(along-h-side*slope+3*side**2+.011*np.sin(side*37+h*71+s),
+                           .016+.005*sin(h*72-s))
                 )
             # Back of the knee and the soft break over the shoe.
             ankle, knee, hip = [owner.pose[key + n].translation for n in ("Foot", "Leg", "UpLeg")]
@@ -714,11 +720,18 @@ class Tailoring:
 
 class Guest:
     def __init__(self, name, p, angle, delay):
-        angle *= 0.74
+        angle *= .41
         seat(name, p, pi + angle, True)
         collection = bpy.data.collections[name]
         rig = next(o for o in collection.all_objects if o.type == "ARMATURE")
         bones = rig.pose.bones
+        if name == "Call":
+            # Read as a point at the act, even in the soft background.
+            # The other three fingers keep the existing closed grip.
+            for joint, angle in enumerate((.04, .072, .058), 1):
+                bones[P + f"RightHandIndex{joint}"].rotation_euler.x = angle
+            for joint in (2, 3):
+                bones[P + f"RightHandThumb{joint}"].rotation_euler.x = .72
         self.delay = delay
         self.vowel = open_jaw(collection)
         # Everyone faces the microphone. Keep the line of sight independent
@@ -739,11 +752,7 @@ class Guest:
             self.actions.append((joint, basis, axes, amount))
 
         remember("Spine1", 0.081 + 0.007 * delay)
-        remember("Head", -0.142)
-        if name == "Bid":
-            remember("LeftArm", -0.77)
-        if name == "Call":
-            remember("RightArm", -0.96)
+        remember("Head", -.29)
         for part in collection.objects:
             if part.name.startswith("Pearl"):
                 pos = part.matrix_world.copy()
@@ -758,33 +767,33 @@ class Guest:
 
     def shout(self, f):
         t = f - self.delay
-        attack = (
-            ease(t, SHOUT - 5, SHOUT + 2)
-            + 0.19 * ease(t, ALL - 2, ALL + 1)
-            - 0.28 * ease(t, ALL + 4, ALL + 13)
-        )
-        # Two group attacks, then carry the second vowel over the cut.
-        self.vowel.value = 0.77 * ease(t, SHOUT - 2, SHOUT + 1) * (
-            1 - ease(t, SHOUT + 3, ALL - 1)
-        ) + ease(t, ALL - 2, ALL + 1) * (1 - 0.29 * ease(t, ALL + 6, ALL + 15))
+        # Word starts drive separate jaw and neck envelopes. The last two
+        # fall beyond this cut, so there is no anticipation of them here.
+        attack = self.vowel.value = 0.
+        for onset, hold in ((SHOUT,3), (ALL,14), (PREVIOUS,9), (INSTRUCTIONS,12)):
+            attack += ease(t,onset-4,onset+1)*(1-.86*ease(t,onset+hold,onset+hold+6))
+            vowel = ease(t,onset-2,onset+1)*(1-ease(t,onset+hold,onset+hold+3))
+            self.vowel.value = max(self.vowel.value,vowel)
         for joint, basis, axes, amount in self.actions:
-            angle = amount * (attack if abs(amount) < 0.5 else attack - 1)
+            angle = amount * attack
             joint.matrix_basis = basis @ (axes.inverted() @ pitch(angle) @ axes).to_4x4()
 
 
 def audience():
     people = []
-    for row, names in enumerate((("Call", "Look", "Applaud"), ("Listen", "Bid", "Aside"))):
-        for i, name in enumerate(names):
-            a = (i - 1) * 0.83
-            p = (-2.36 + 0.78 * sin(a), (-1.29, -3.82)[row] - 0.78 * cos(a), 0.12 * (1 + row))
-            people.append(Guest(name, p, a, (0, 1, -1)[i] + row))
+    for row, (centre,names) in enumerate((
+        ((-2.36,-1.29,.12),("Call","Look")),
+        ((-2.36,-3.82,.24),("Listen","Bid")),
+        ((-5.31,-1.29,.12),("Applaud","Aside")),
+    )):
+        for a,name in zip((-.647,.647),names):
+            people.append(Guest(name,booth_place(centre,a),a,row+int(a>0)-1))
     return people
 
 
 def house():
     # Reverse angle and house practicals from 22.
-    stalls()
+    stalls(exit_house=True)
     box("Rear wall", (0, -6, 2.25), (14, 0.12, 4.5), club.navy)
     box("Side wall", (-7, 0, 2.25), (0.12, 12, 4.5), club.navy)
     place("Deck", O)
@@ -796,7 +805,7 @@ def house():
         for x in (2.36, 5.31):
             p = (x * s, -3.82, 0.24)
             place("Booth", p)
-            place("Table", p, s * x)
+            booth_table("Table", p, s * x)
     place("Bar", (4.08, -5.573, 0), pi)
     for p, target, role, power, size in (
         ((-2.0, -2.4, 3.7), (-3, -1, 0), "key", 170, 4),
@@ -858,7 +867,7 @@ def open_jaw(collection):
         w[below], w[above] = 1, 0
         w = 0.41 * w + 0.59 * np.bincount(i, weights=w[j], minlength=len(w)) / count
     axis = np.array([0.0, front + 0.095, split + 0.036])
-    rotation = np.array(pitch(0.182))
+    rotation = np.array(pitch(.341))
     target = points + w[:, None] * ((points - axis) @ (rotation.T - np.eye(3)))
     key.data.foreach_set("co", target.astype(np.float32).ravel())
     return key

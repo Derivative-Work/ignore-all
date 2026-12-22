@@ -239,7 +239,14 @@ def house():
     light((6.8, 2, 2.7), "rim", 380, 3, (0, 1, 1))
     interior = set(bpy.context.scene.objects)
     place("Window", (6.916, 2, 0), -pi / 2)
-    street.load()
+    if shot == "d_tv_static":
+        # Retain the street in reflections without expanding every object
+        # into the close-up scene's view layer.
+        with bpy.data.libraries.load(str(street.library)) as (_, data):
+            data.collections = ["Avenue"]
+        kit.place("Avenue", (0,0,0))
+    else:
+        street.load()
     light((6.8, 2, 2.7), "rim", 160, 3, (0, 1, 1))
     return [ceiling] + [obj for obj in bpy.context.scene.objects if obj not in interior]
 
@@ -411,7 +418,7 @@ def audience():
     probe.rotation_euler = (-0.32, 0, 2.35)
     signal = tv.Link(probe, (-1.4, 1.46, 0))
     signal.pose(sing, 0)
-    signal.visible(shot != "41")
+    tv.tune(shot, 1, signal)
     light((-2.94, 1.69, 1.32), "rim", 16, 0.65, probe.location)
     light((-1.52, 1.68, 1.34), "key", 10, 0.42, probe.location)
     return cards
@@ -496,6 +503,7 @@ def camera(frame):
             "d_setting": ((2.025, 0.587, 1.142), (1.623, 1.227, 0.909), 30),
             "d_band": ((0, -0.05, 2.421), (0, 4.94, 1.587), 28),
             "d_owner": ((0.175, 1.795, 1.514), (-0.698, 1.32, 1.136), 34),
+            "d_tv_static": ((-0.951, 2.45, 1.203), (-1.4, 1.46, 0.947), 42),
             "d_tv": ((-0.951, 2.45, 1.203), (-1.4, 1.46, 0.947), 42),
             "d_wall": ((-3.55, 1.87, 1.67), (-6.91, 0.756, 1.427), 24),
             "d_ceiling": ((0.3, -3.17, 1.62), (0, -0.66, 4.475), 35),
@@ -610,7 +618,7 @@ def main():
             probe["led"] = led
         probe.update_tag()
         stage_view = shot == "41"
-        signal.visible(not stage_view)
+        tv.tune(shot, f, signal)
         near_arm.data = stage_finish if stage_view else house_finish
         street.animate(shot, f, opts.get("rival", "lit" if stage_view else "dark"))
         if stage_view:
@@ -623,18 +631,21 @@ def main():
             probe.location, probe.rotation_euler = seat
             for card, position in zip(cards, reflectors):
                 card.location = position
+        seated = tv.connected(shot)
+        for part in [probe, *probe.children_recursive]:
+            part.hide_render = not (seated or stage_view)
         reverse = shot in ("5", "6", "41")
         for source in sources:
             source.visible_glossy = not reverse and shot != "d_window"
         for card in cards:
-            card.hide_render = not reverse
+            card.hide_render = not reverse or not (seated or stage_view)
         beam.hide_render = shot in ("plan", "4", "5", "6", "41")
         for obj in overhead:
             obj.hide_render = shot == "plan"
         for obj in front_line:
             obj.hide_render = shot in ("d_band", "d_bass")
         # On the reverse cut he reaches out from the cabinet toward the cup.
-        pose = "Owner reverse" if shot in ("5", "6", "d_owner", "d_owner_side", "d_tv") else "Owner"
+        pose = "Owner reverse" if shot in ("5", "6", "d_owner", "d_owner_side", "d_tv", "d_tv_static") else "Owner"
         owner = bpy.data.collections[pose]
         bpy.data.objects["Owner"].instance_collection = owner
         rig = next(o for o in owner.all_objects if o.type == "ARMATURE")

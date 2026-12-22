@@ -14,7 +14,7 @@ frames = {
     24: [1, 15, 31, 42, 59, 68, 71, 128],
     40: [1, 45, 79, 128, 149, 157, 165, 192],
     41: [1, 12, 24, 38, 51, 64, 79, 94],
-    45: [1, 8, 15, 21, 23, 26, 30, 171],
+    45: [1, 12, 25, 36, 43, 51, 58, 145],
     46: [1, 4, 12, 30, 39, 46, 52, 63],
     48: [1, 30, 81, 92, 140, 176, 230, 256],
     53: [1, 2, 3, 4, 6, 10, 18, 25],
@@ -45,7 +45,13 @@ def sheet(paths, name, w=480, n=4):
 
 if __name__ == "__main__":
     for s, picks in frames.items():
-        paths = [motion / f"{s}_{f:03}.png" for f in range(1, picks[-1] + 1)]
+        take = root / "scratch/cp/motion_fix" / str(s)
+        if not take.exists():
+            take = motion
+        if s == 41 and (take / "41_094.png").exists():
+            sheet([take / f"41_{f:03}.png" for f in picks], "club_probe_41.jpg")
+            continue
+        paths = [take / f"{s}_{f:03}.png" for f in range(1, picks[-1] + 1)]
         if not paths[-1].exists():
             continue
         sheet([paths[i - 1] for i in picks], f"club_probe_{s}.jpg")

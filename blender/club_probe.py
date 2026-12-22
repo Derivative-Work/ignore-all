@@ -21,8 +21,9 @@ SHOTS = {s["id"]: s for s in MAP["shots"]}
 VOICE = json.loads((k.ROOT / "timing/voice.json").read_text())
 SOMEONE, PERSON, SCREEN, WHATEVER = 35, 5, 51, 189
 CAR, EXCHANGE_START, EXCHANGE_END, IS, SILENCE, LOWER = 31, 36, 48, 68, 71, 89
-FALL, LAND, OFF, DIM, THIRD = 149, 165, 23, 30, 52
-SENT, FILES = 15, 29
+OPEN_FRAME, FALL, LAND, DIM, THIRD = 105, 149, 165, 30, 52
+HELD_NOTE, CARRIER_IN, LEVER, WHOOSH, GONE = 3, 25, 36, 43, 58
+THAT, WERENT, MINE = 61, 67, 89
 SOURCE, MICROPHONE, PROCEED, NO, STOP = 92, 140, 230, 4, 10
 CUES = {
     "6": [SOMEONE],
@@ -30,7 +31,7 @@ CUES = {
     "24": [CAR, IS, SILENCE, LOWER],
     "40": [FALL, LAND],
     "41": [51],
-    "45": [SENT, OFF, FILES],
+    "45": [HELD_NOTE, CARRIER_IN, LEVER, WHOOSH, GONE, THAT, WERENT, MINE],
     "46": [DIM, THIRD],
     "48": [SOURCE, MICROPHONE, PROCEED],
     "53": [NO],
@@ -42,7 +43,7 @@ DETAIL = {
     "p_scroll": ("40", 85),
     "p_card": ("40", LAND),
     "p_folder": ("45", 2),
-    "p_tube": ("45", 28),
+    "p_tube": ("45", WHOOSH + 8),
     "p_teletype": ("48", MICROPHONE),
     "p_paper": ("48", 246),
     "p_band": ("48", 1),
@@ -117,6 +118,7 @@ def setup(view, scene):
 def camera(view, f):
     shot, f = DETAIL.get(view, (view, f))
     sing, led = drive(shot, f)
+    stage.club.tv.tune(shot, f)
     if shot in ("46", "53"):
         return stage.macro(view, sing, f)
     if shot in ("6", "41"):
@@ -128,7 +130,7 @@ def camera(view, f):
             stage.club.signal.pose(sing, turn)
         return stage.club.camera(f)
     if shot == "22":
-        return stage.towards_house(ease(f, PERSON, SCREEN), ease(f, 1, LENGTH["22"]))
+        return stage.over_shoulder(ease(f, PERSON, SCREEN), ease(f, 1, WHATEVER), ease(f, WHATEVER, LENGTH["22"]))
     if shot == "24":
         return stage.mind_reading(
             view,
@@ -146,19 +148,20 @@ def camera(view, f):
             sing,
             progress,
             max(0, min(1, (f - FALL) / (LAND - FALL))),
-            ease(f, FALL + 1, LAND + 1),
+            ease(f, OPEN_FRAME, FALL + 6),
         )
     if shot == "45":
-        flight = max(0, min(1, (f - OFF + 1) / 10))
+        flight = max(0, min(1, (f - WHOOSH + 1) / (GONE - WHOOSH + 1)))
         return stage.dispatch(
-            view,
-            sing,
-            ease(f, 1, 14),
-            ease(f, 13, 18),
-            ease(f, 18, OFF - 1),
+            view, sing,
+            ease(f, HELD_NOTE - 1, CARRIER_IN),
+            ease(f, CARRIER_IN - 2, LEVER - 2),
+            ease(f, LEVER - 2, WHOOSH - 1),
             flight,
-            ease(f, OFF - 2, OFF + 6) * (1 - ease(f, OFF + 12, OFF + 41)),
-            ease(f, OFF - 1, OFF + 6),
+            ease(f, LEVER, WHOOSH + 10) * (1 - ease(f, GONE, MINE)),
+            ease(f, WHOOSH - 1, WHOOSH + 12),
+            ease(f, LEVER, WHOOSH) * (1 - ease(f, GONE, WERENT)),
+            .32 * ease(f, THAT, WERENT + 4) + .68 * ease(f, WERENT, MINE + 15),
         )
     if shot == "48":
         return stage.teletype(view, f, ease(f, 19, PROCEED))

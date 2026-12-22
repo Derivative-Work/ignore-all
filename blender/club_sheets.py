@@ -7,7 +7,7 @@ from pathlib import Path
 root = Path(__file__).resolve().parents[1]
 out = root / "review/m3"
 stills = root / "assets/gen/blender/m3/club_inserts"
-motion = root / "scratch/cp/motion"
+motion = root / "scratch/ci/motion_fix"
 frames = {
     25: [1, 25, 49, 72, 73, 88, 108, 125],
     35: [1, 71, 72, 111, 135, 169, 182, 211],
@@ -41,7 +41,11 @@ def sheet(paths, name, w=480, n=4):
 
 if __name__ == "__main__":
     for s, picks in frames.items():
-        paths = [motion / f"{s}_{f:03}.png" for f in range(1, picks[-1] + 1)]
+        take = motion / str(s)
+        if s == 35:
+            sheet([take / f"35_{f:03}.png" for f in picks], "club_inserts_35.jpg")
+            continue
+        paths = [take / f"{s}_{f:03}.png" for f in range(1, picks[-1] + 1)]
         if not paths[-1].exists():
             continue
         sheet([paths[i - 1] for i in picks], f"club_inserts_{s}.jpg")
@@ -57,9 +61,9 @@ if __name__ == "__main__":
         print(s, len(paths), sorted(jumps, reverse=True)[:6])
     prints = []
     for shot, details in (
-        (25, ("cards", "crowd")),
-        (35, ()),
-        (49, ("ring", "wayout")),
+        (25, ("cards",)),
+        (35, ("crowd", "wayout")),
+        (49, ("ring",)),
         (54, ()),
         (55, ("tote", "flap")),
     ):
