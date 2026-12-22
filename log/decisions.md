@@ -401,3 +401,9 @@ Human interventions 17; the options are in decisions 25.
   on. Synced to that, her mouth moves to his words in his voice while the set is still small. It is at rest once the TV is large.
 - **For the human (plan question 36):** her mouth on the Volunteer's line as heard; or her own nearest line, unheard, across the
   alley; and whether the push should reach the TV sooner, so she is large while the line is sung.
+
+## 28. 2026-12-21 — Decisions 27 withdrawn: 20's TV stays as decisions 26 has it (human interventions 19)
+
+Nothing is sung in 20 once the TV is large, so there is no line to sync to there. The TV shows M2's shot 8 lip-sync test as decided
+in decisions 26: her mouth moves in the frames where the TV fills the picture (about 130 to 178), across the alley with its sound
+unheard. M4 makes no take for it.

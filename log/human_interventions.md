@@ -234,3 +234,11 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   screen, a window with no blind" (frames 3 to 144). Nothing is sung from 145 to 178, where the TV fills the frame. That is put to the
   human (plan question 36).
 - **Done:** decisions 27; plan (M4, question 36); the backstage brief (m3_16) makes the screen's picture one input for M4 to replace.
+
+## 19. 2026-12-21 — 20's TV as first planned
+
+- **What:** "oh never mind, there is no singing at that moment, leave it the way you had it planned before"
+- **Why:** plan question 36: nothing is sung in 20 once the TV is large (decisions 27).
+- **The agent's reading:** decisions 27 is withdrawn. M2's lip-sync test of shot 8 is 20's TV picture, not a stand-in, with her
+  singing in the frames where the TV fills the picture (decisions 26); there is no M4 take for it.
+- **Done:** decisions 28; plan (M4, question 36); the backstage brief (m3_16) as it was.
