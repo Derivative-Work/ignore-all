@@ -301,3 +301,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   thing should be the music cutting out, then the reel (which should have already been audible at this point) then starts to run
   out itself"
 - **Done:** decisions 33; production log 60.
+
+## 25. 2026-12-22 — The band reads as robotic; Codex on the GPU, still sandboxed
+
+- **What (verbatim):** "Now that I see it in motion, their movements and models seem robotic, even from the silhouette. Yes, I know
+  this is inherited from the people kit -- see about improving it anyway (up to and potentially including replacing it). Also see
+  if you can get Codex to be able to use the GPU without disabling its sandbox -- it should have a tool that lets it call outside
+  commands with verification"
+- **Seen in:** `review/m3/band_sync.mp4` (production log 66).
+- **Done:** decisions 34 and 35; production log 67 on.

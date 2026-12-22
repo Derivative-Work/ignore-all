@@ -1385,3 +1385,21 @@ Human interventions 6.
 - **Short of it (Codex):** the trumpet's valves are fingered plausibly, not from pitches, which the map does not have. The drummer
   shares close ride and snare accents between his hands. The hi-hat's pedal moves and its cymbals do not. The vibes' damper bar does
   not move. The silhouettes' edges flicker on fast strokes; nothing in the chorus passed the flash test's threshold.
+
+## 67. 2026-12-22 — Codex on the GPU: the wrapper, its jail and the auto-reviewer, tested (decisions 34)
+
+- **Found:** `codex sandbox -c 'sandbox_mode="workspace-write"' nvidia-smi -L` fails ("couldn't communicate with the NVIDIA
+  driver"): the sandbox's `/dev` has no NVIDIA devices.
+- **Made:** `scripts/codex_gpu.sh` and the reviewer's policy `log/prompts/codex/auto_review_policy.md`.
+- **Jail tested** (bubblewrap 0.11.1, `/usr/bin/bwrap`): inside it `nvidia-smi -L` lists the RTX 5090, `scratch/` takes a write,
+  `log/` refuses one (read-only file system), and a connection to 1.1.1.1:80 fails (network unreachable). Codex's Blender 5.2.6 in
+  it lists the 5090 under OptiX and CUDA.
+- **Wrapper tested** (by hand, while the agent's GPU run of entry 68 held the GPU): `probe` prints the GPU and "busy: another
+  Blender is running"; refused with exit 2 before anything runs: `out=scratch/x;rm`, `out=/tmp/x`, `out=scratch/../log`, a script
+  that doesn't exist, `device=cpu`, an upper-case name, no `out=`, and `out=scratch/$(id)`; a valid render is refused with exit 75,
+  busy.
+- **Codex tested:** a throwaway session (`--ephemeral`, low effort; prompt `log/prompts/codex/gpu_test.md`, answer
+  `scratch/codex/gpu_test_answer.md`, events `scratch/codex/gpu_test.jsonl`) with `approval_policy="on-request"`,
+  `approvals_reviewer="auto_review"` and the policy. Its escalated `scripts/codex_gpu.sh probe` was approved by the reviewer and
+  printed the 5090; its escalated `date` was declined with the policy's own line ("The only command allowed outside the sandbox is
+  scripts/codex_gpu.sh…"), so the reviewer applies the project's policy and not its default. 38k input tokens, 224 output.

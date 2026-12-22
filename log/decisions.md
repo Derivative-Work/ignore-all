@@ -495,3 +495,44 @@ unheard. M4 makes no take for it.
   shouting and runs steadily to the cut, so the music's cut inside "INSTRUC—" is the only abrupt thing. After it the projector is
   heard alone for 0.25 s, the film's tail leaves the gate, the slaps begin, the switch goes off 0.8 s after the cut, and it runs
   down. The room has died at 57. Take b, the room, the EQ and the opening are as decisions 32 has them.
+
+## 34. 2026-12-22 — Codex reaches the GPU through one auto-reviewed wrapper, in a jail of its own (human interventions 25)
+
+- **Why it couldn't:** Codex's workspace-write sandbox (bubblewrap) builds its own `/dev` without the NVIDIA devices, so
+  `nvidia-smi` and Cycles find no GPU inside it (`codex sandbox nvidia-smi -L`: "couldn't communicate with the NVIDIA driver").
+- **The tool:** Codex 0.179's auto-review. With `approval_policy="on-request"` and `approvals_reviewer="auto_review"`, a command
+  that asks for escalated permissions goes to a separate reviewer model instead of a person; the policy it applies is the
+  project's, `log/prompts/codex/auto_review_policy.md`, passed as `auto_review.policy`. It approves one command,
+  `scripts/codex_gpu.sh`, alone, and denies everything else, however harmless (the CLI stops the turn after 3 denials in a row).
+- **The wrapper,** `scripts/codex_gpu.sh` (`probe`, or `render <name> blender/<script>.py key=value ...`): its arguments can't
+  carry shell syntax, `..` or a path outside the output folders; it takes the GPU lock `scratch/locks/gpu.lock` and refuses when
+  another Blender or ComfyUI runs, the GPU holds over 1.5 GB or is over 10% busy, or under 20 GB of RAM is free; it caps memory
+  (`capped.sh 18`), logs power (`power_run.sh codex_<name>`), stops after 4 hours and writes a line to
+  `log/render_logs/codex_gpu.tsv`.
+- **Still sandboxed:** an approved command runs outside Codex's sandbox, and the Blender script it starts is Codex's own code, so the
+  wrapper puts Blender back in a jail of its own (bubblewrap): the whole file system read-only except `scratch/`,
+  `assets/gen/blender/`, `review/m3/`, `review/m4/` and NVIDIA's shader caches, no network, its own process space, and the five
+  NVIDIA devices. Escalation gives Codex the GPU and nothing it didn't have. Codex's Blender (`scratch/tools/`) finds the RTX 5090
+  through OptiX in it.
+- **Run flags from now on:** `-c 'sandbox_mode="workspace-write"' -c 'approval_policy="on-request"' -c
+  'approvals_reviewer="auto_review"' -c "auto_review.policy=$POL"`, where `POL` is the policy file as a JSON string. The agent's own
+  GPU runs take the same lock (`flock scratch/locks/gpu.lock ...`), so the two never overlap.
+
+## 35. 2026-12-22 — The band moves like people: a layered performance and better silhouettes, the kit replaceable (human interventions 25)
+
+- **What is robotic** (the agent, from `blender/lib/gr_band.py`): each player is a spine tipped a few degrees on the beat, a head
+  nodding with it and two-bone arms reaching to targets that ease between hits. The pelvis, knees, feet, collarbones (only shifted),
+  wrists (locked to the grip) and fingers never move, everyone moves in the same phase and amount, nothing lags or settles, and
+  between strokes the pose is the approved still's (decisions 30 asked for that). Silhouettes show posture and timing first, so
+  this reads as machinery even in black.
+- **No capture to borrow:** no motion-capture set of these five instruments is public under terms the project could use (the
+  musician sets found are orchestral or piano and cello, with unclear or research-only licences), and audio-to-motion research
+  covers cello, violin and piano only. So the motion stays made in code, from the music map, with the principles of performance
+  animation instead: weight and the whole body, arcs, anticipation and follow-through, overlap, breathing, and each player his own.
+- **Kept:** the sync (every hit on its frame, contact within 2 mm), the music map as the driver, the five players and the stage's
+  layout, black silhouettes with no faces, no green, nobody like a real performer, the seed `band`.
+- **The kit:** the human allows replacing it. Codex rebuilds the band's five figures from MPFB (the add-on in `assets/mpfb/`) or
+  reworks their rig, proportions, clothes and hair if the library's figures are the limit. The crowd and the owner stay as they are
+  unless the human asks; what is built is written so the crowd can use it in M4.
+- **Shown before it spreads:** an A/B of the old and new band on the same frames (the chorus close-up and 48), and a strip per
+  player, for the human, before any shot is rendered again.

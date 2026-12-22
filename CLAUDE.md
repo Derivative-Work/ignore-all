@@ -61,7 +61,11 @@ milestone status and open questions in `docs/plan.md`. Then read the latest entr
   under the same rules as everyone: the memory plan below (Blender through `scripts/capped.sh`), no push, no writes to
   other projects. Run it as decisions 10 and 14 say: `codex exec -s workspace-write --ignore-user-config
   -m gpt-6.3-astra -c 'model_reasoning_effort="xhigh"'` (Extra High, human interventions 9), with its own Blender
-  in `scratch/tools/` on the CPU; the agent runs the GPU renders outside. The club is `blender/glass_room.py`. **Geometry is
+  in `scratch/tools/`. For the GPU it asks to run `scripts/codex_gpu.sh` outside its sandbox, and an auto-reviewer approves
+  that and nothing else; the wrapper jails Blender again with the GPU and no network (decisions 34): add `-c
+  'approval_policy="on-request"' -c 'approvals_reviewer="auto_review"' -c "auto_review.policy=$POL"` (`POL`: the JSON string
+  of `log/prompts/codex/auto_review_policy.md`). The agent's own GPU runs take `scratch/locks/gpu.lock` too, so they never
+  overlap. The club is `blender/glass_room.py`. **Geometry is
   to be richly detailed** (human interventions 7): the bar for every set and prop is in decisions 11. People are posed from
   the series' figure library (`assets/figures/`, `blender/ep/`), never built from primitives. Log its prompts verbatim in `log/prompts/`, and check what lands before each commit.
 - **Licence:** the series default, MIT code (`LICENSE`) and CC BY-NC-SA 4.0 video and assets (`LICENSE-media.md`),
