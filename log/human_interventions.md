@@ -223,3 +223,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   20's TV shows the act: the Hypnotist singing at her microphone, in the set's black and white. 35 is restaged for itself, with the
   probe's table, the nearest ringside table and the mic stand with its tube and telephone in one tight arc and short moves between them.
 - **Done:** decisions 26; `config/signs.json` (`club_tv`); plan questions 33 to 35; production log 44; the briefs that follow.
+
+## 18. 2026-12-21 — 20's TV, sung in sync at M4
+
+- **What:** "make it so that shot 20 will be replaced by a shot where the hypnotist is singing the actual lines that are audible at that
+  time at the appropriate milestone"
+- **Why:** decisions 26 put M2's lip-sync test of shot 8 on 20's TV; its mouth follows another line.
+- **The agent's reading:** at M4, with the generated performers, a take is made for 20's TV of the Hypnotist lip-synced to what is
+  heard in 20, and it replaces the stand-in. What is heard there is the Volunteer's line, in his voice, "Now I see what's on your
+  screen, a window with no blind" (frames 3 to 144). Nothing is sung from 145 to 178, where the TV fills the frame. That is put to the
+  human (plan question 36).
+- **Done:** decisions 27; plan (M4, question 36); the backstage brief (m3_16) makes the screen's picture one input for M4 to replace.

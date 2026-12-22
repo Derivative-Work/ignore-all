@@ -390,3 +390,14 @@ Human interventions 17; the options are in decisions 25.
 - **35 (b):** restaged for this shot only: the probe's table, the nearest ringside table and the mic stand with its pneumatic tube
   and telephone in one tight arc, about a third of today's spread, with short moves between them. Each move settles before its
   spot snaps on, at "volunteer" (72), "audience" (135) and "way" (182). The other shots keep the room as it is.
+
+## 27. 2026-12-21 — 20's TV gets its own lip-synced take at M4 (human interventions 18)
+
+- **At M4:** a take of the Hypnotist for 20's TV, framed as a broadcast of the act at her microphone, from the approved face (s100)
+  and lip-synced (LongCat-Video-Avatar 1.6, as in M2's test) to what is heard in 20. It goes onto the screen in Blender, through a
+  single input the backstage set keeps for it, and replaces M2's shot 8 test, which stands in until then.
+- **What is heard in 20:** the Volunteer, a man's voice: "Now I see what's on your screen, a window with no blind" (frames 3 to 144 of
+  178). The blind snaps up at 75 to 78, and the camera pushes in from 78 until the TV fills the frame at 178; nothing is sung from 145
+  on. Synced to that, her mouth moves to his words in his voice while the set is still small. It is at rest once the TV is large.
+- **For the human (plan question 36):** her mouth on the Volunteer's line as heard; or her own nearest line, unheard, across the
+  alley; and whether the push should reach the TV sooner, so she is large while the line is sung.
