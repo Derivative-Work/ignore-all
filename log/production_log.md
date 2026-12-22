@@ -1403,3 +1403,29 @@ Human interventions 6.
   `approvals_reviewer="auto_review"` and the policy. Its escalated `scripts/codex_gpu.sh probe` was approved by the reviewer and
   printed the 5090; its escalated `date` was declined with the policy's own line ("The only command allowed outside the sandbox is
   scripts/codex_gpu.sh…"), so the reviewer applies the project's policy and not its default. 38k input tokens, 224 output.
+
+## 68. 2026-12-22 — The Codex chain's changes in motion on the GPU, the club's 1080 views, and the continuous cut again (GPU: Blender)
+
+- **Command:** `scratch/run_m3_motion_r5.sh` as `m3_r5_motion`, 14:03 to 15:16 (73 minutes), at 640x360 and 16 samples into
+  `scratch/m3motion_r5/`, of the shots the chain of entries 61 to 66 changed and did not render whole: 21 (the tabs), the
+  backstage's 16, 17, 18 (1 to 120, with its masks), 19, 20 and 34 (the mirror's edge, towel, coat, lipstick), the probe's 6, 24,
+  46 and 53 and the inserts' 35 (the dressed crowd, the TV). Then `blender/glass_room.py shot=5` at 1920x1080 and 256 samples, the
+  views 5, 6, `d_tv`, `d_tv_static`, `d_owner`, `d_owner_side`, 3, 4, `wide`, `d_band`, `d_bass`, `d_mic`, `d_curtain` and
+  `d_setting` into `assets/gen/blender/m3/club_1080/`, with the crowd dressed and the band posed at edit 1878; the 14 old ones moved
+  first to `archive/m3/club_1080_r2/`. Log `scratch/m3_motion_r5.log`.
+- **Made:** 1,832 frames and 15 stills. Power (`log/render_logs/m3_r5_motion_*`): GPU 132.0 Wh, peak 427 W; UPS 340.6 Wh, peak 603 W
+  (4 readings failed); lowest available RAM 23.5 GB, peak swap 5.1 GB, peak RSS 10.3 GB, peak video memory 5.5 GB. The probe's
+  24, 46 and 53 took 36, 17 and 8 s: the club's build from 6's stage was reused, about a quarter of a second a frame; their frames
+  are new (they differ from entry 54's).
+- **Checks** (`scratch/m3rev/r4_check.py`, `still_green.py`): no green in 21, 16, 18, 20 or 34; in 6, 17, 19, 24, 46 and 53 the
+  same green as their previews before (the probe's LED and its light, to the pixel), and in 35 the same as Codex's preview (596
+  against 595). Flash transitions in any 24 frames at most 4 (24), against 6. The 1080 stills: green in the same six as before,
+  within two pixels each.
+- **The cut:** `scripts/m3_cut.py` now takes the first folder with all of a shot's frames (else the first with its frame 1), in a
+  folder or a subfolder per shot, and looks first in `scratch/m3motion_r5/`, `scratch/band/motion/`, `scratch/cp/motion_fix/`,
+  `scratch/ci/motion_fix/`, `scratch/ho/motion42/`, `motion44/` and `scratch/rv/motion31/`. The old cut moved to
+  `archive/m3/cut_r2/`. `.venv/bin/python -I scripts/m3_cut.py` → `review/m3/m3_cut.mp4` (8,895 frames, video and audio 370.625
+  s, 142 MB, 15 chapters; 1 min 31 s) and `m3_cut.txt`; it carries the edit's sound with the reel sounds (entry 60). To send:
+  two-pass HEVC at 1280x720 and 500 kbps, `hvc1`, AAC 128 kbps, chapters kept → `review/m3/m3_cut_720p.mp4` (27.5 MiB).
+- **Before Codex's m3_28** (decisions 35): `assets/gen/blender/lib/` copied to `archive/m3/lib_r2/` (1.1 GB); the brief is
+  `log/prompts/codex/m3_28_band_life.md`, run by `scratch/codex/run_m3_28.sh` (from 15:21).

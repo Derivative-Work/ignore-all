@@ -33,10 +33,16 @@ SEG = ["-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420
 MAP = json.load(open(ROOT / "timing/map.json"))
 NAME = {"B": "Blender set", "P": "Probe (Blender)", "G": "Generated performer", "K": "Code", "R": "Real footage"}
 
-# The newest motion previews of each set (production log 22 to 36, then 41 to 49 and their follow-ups), in the order
-# they are searched: the first folder with a shot's frame 1 is used. scratch/v1/motion_r4 joins 9a's frames 1 to 199
-# from scratch/v1/motion (the writing is unchanged there) to its new 200 to 283, with the new 10 and 11.
-MOTION = [("scratch/m3motion_r4", "M3 preview, 640x360 (GPU)"), ("scratch/v1/motion_r4", "M3 preview (Codex), 640x360"),
+# The newest motion previews of each set (production log 22 to 36, then 41 to 49 and their follow-ups, then 61 to 67), in
+# the order they are searched: the first folder with all of a shot's frames is used, else the first with its frame 1. A
+# folder holds the frames itself or in a subfolder per shot (the Codex runs of entries 64 and 66). scratch/v1/motion_r4
+# joins 9a's frames 1 to 199 from scratch/v1/motion (the writing is unchanged there) to its new 200 to 283, with the new
+# 10 and 11.
+MOTION = [("scratch/m3motion_r5", "M3 preview, 640x360 (GPU)"), ("scratch/band/motion", "M3 preview (Codex), 640x360"),
+          ("scratch/cp/motion_fix", "M3 preview (Codex), 640x360"), ("scratch/ci/motion_fix", "M3 preview (Codex), 640x360"),
+          ("scratch/ho/motion42", "M3 preview (Codex), 640x360"), ("scratch/ho/motion44", "M3 preview (Codex), 640x360"),
+          ("scratch/rv/motion31", "M3 preview (Codex), 640x360"),
+          ("scratch/m3motion_r4", "M3 preview, 640x360 (GPU)"), ("scratch/v1/motion_r4", "M3 preview (Codex), 640x360"),
           ("scratch/ht/motion_lens", "M3 preview (Codex), 640x360"), ("scratch/ht/motion_words", "M3 preview (Codex), 640x360"),
           ("scratch/rv/motion_words", "M3 preview (Codex), 640x360"), ("scratch/bs/motion_tv", "M3 preview (Codex), 640x360"),
           ("scratch/bs/motion_34", "M3 preview (Codex), 640x360"), ("scratch/ci/motion35", "M3 preview (Codex), 640x360"),
@@ -139,6 +145,19 @@ def bar_png(path, left, right):
     im.save(path)
 
 
+def find_motion(i, n):
+    """The first folder with all n frames of shot i, else the first with its frame 1; frames in it or in a subfolder i."""
+    found = []
+    for d, label in MOTION:
+        for p in (ROOT / d, ROOT / d / i):
+            if (p / f"{i}_001.png").exists():
+                found.append((p, label, len(list(p.glob(f"{i}_[0-9][0-9][0-9].png")))))
+                break
+    whole = [f for f in found if f[2] >= n]
+    pick = (whole or found or [None])[0]
+    return pick and pick[:2]
+
+
 def main():
     WORK.mkdir(parents=True, exist_ok=True)
     segs, sources, chapters, section = [], [], [], None
@@ -147,7 +166,7 @@ def main():
         out = WORK / f"{s['start_frame']:05d}_{i}.mp4"
         over = WORK / f"{s['start_frame']:05d}_{i}_bar.png"
         kind = SPECIAL.get(i)
-        motion = next(((ROOT / d, label) for d, label in MOTION if (ROOT / d / f"{i}_001.png").exists()), None)
+        motion = find_motion(i, n)
         if kind and kind[0] == "look":
             bar_png(over, left_label(s), kind[2])
             framed(["-ss", f"{kind[1] / 24:.6f}", "-i", LOOK], n, over, out)
