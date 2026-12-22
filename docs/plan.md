@@ -96,10 +96,15 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 40. ~~The brief.~~ Accepted; `docs/brief.md` mirrored at rev 55 (human interventions 23).
 41. **The brief's row 48:** one suggestion waits in the doc: "The band plays on under it, each player only where his instrument is
     heard." (`sg_jcxsaegzyz`).
-42. **The band, v1 or v2:** the band reworked for the human's "robotic" (human interventions 25; decisions 35; production log 69):
+42. ~~The band, v1 or v2.~~ v2 (human interventions 26; decisions 36). Was: the band reworked for the human's "robotic" (human interventions 25; decisions 35; production log 69):
     a whole body in layers, settling, breathing, each player his own, and reworked rigs, clothes and hair. Seen side by side in
     `review/m3/band_ab.mp4` (the chorus, with the song), `band_v2_3.mp4`, `band_v2_48.mp4` and `club_band_v2.jpg`. Pick v1 or v2,
     or give notes; once picked, the band's shots are rendered again with it.
+
+43. **M4's staging** (decisions 37), started meanwhile: the crowd's shouts (14, 15a, 33, 51) built in Blender with the club's
+    guests rather than generated; the probe never touched (in 15b a tight Blender shot of her hand's pass turns its lens, as the human asked:
+    human interventions 27; in 7 it follows her; in 51 the watch is a Blender prop in her bare hand); 29 on the pavement reading the rival's bill across the street, 50 at the club's own poster
+    case by its door. Any of these can change at the gate.
 
 ## The brief's own open items, for the agent to check
 

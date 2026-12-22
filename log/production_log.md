@@ -1476,3 +1476,15 @@ Human interventions 6.
 - **Fixed:** `scripts/codex_gpu.sh` signals only the processes named `blender` of its own call, then waits for `power_run.sh` to
   close its logs, and writes "killed". Tested by stopping a 96-frame render after 20 s (`killtest3`): no Blender, no logger and no
   wrapper left, the power summary written, the GPU back to 429 MiB. None of Codex's three stopped calls left a logger running.
+
+## 71. 2026-12-22 — 15 split for 15b, her hand's pass (human interventions 27; decisions 38); the band v2 picked (decisions 36); M4's method (decisions 37)
+
+- **Changed:** `config/shots.json`: 15's cut from the line Chorus|3 (−0.1 s) to the word Chorus|2, 0 ("Whoever", −0.25 s), its
+  description without the probe's turn; a new insert 15b (B), cut at Chorus|3 (−0.1 s).
+- **Ran:** `.venv/bin/python -I scripts/timing_map.py` → `timing/map.json`, `edit/audio_edl.md`; `.venv/bin/python -I
+  scripts/audio_edit.py` → `edit/audio/` (the edit's sound unchanged: sha256 `161e6ab0…` before and after).
+- **Result:** 15 runs 88 frames from 1796 (74.833 to 78.5 s), 15b 155 frames from 1884 (78.5 to 84.958 s); 15a and everything
+  after are where they were; the edit stays 8,895 frames. `scripts/m3_cut.py` has a card for 15b until its frames exist.
+- **Also:** the human's pick of v2 (human interventions 26) and M4's method and staging (decisions 36 to 38; plan questions 42 struck
+  and 43 opened); Codex's first M4 brief written, `log/prompts/codex/m4_01_club_plates.md` (with 15b and her bare hand in 51), and
+  its runner `scratch/codex/run_m4_01.sh`, to start when the GPU run of entry 72 ends.

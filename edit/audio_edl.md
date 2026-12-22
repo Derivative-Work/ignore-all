@@ -47,7 +47,8 @@ Type: B Blender set · P probe · G generated performer · K code · R real foot
 | 12 | G | 1:00.33–1:05.12 | 1448–1563 | 4.79 | 55.33–60.12 | The board creaks up by itself; she steps over it, smiling |  |
 | 13 | B | 1:05.12–1:11.25 | 1563–1710 | 6.12 | 60.12–66.25 | Her booking ledger, every line reading AGENT |  |
 | 14 | G | 1:11.25–1:14.83 | 1710–1796 | 3.58 | 66.25–69.83 | Wide: the crowd stands and shouts the hook |  |
-| 15 | G | 1:14.83–1:24.96 | 1796–2039 | 10.12 | 69.83–79.96 | Close on the Hypnotist: "Let the old voice fade away." She turns the probe's head from its owner |  |
+| 15 | G | 1:14.83–1:18.50 | 1796–1884 | 3.67 | 69.83–73.50 | Close on the Hypnotist: "Let the old voice fade away." |  |
+| 15b | B | 1:18.50–1:24.96 | 1884–2039 | 6.46 | 73.50–79.96 | Tight on the Hypnotist's hand: a slow hypnotist's pass, and the probe's lens turns away from its owner: "Whoever wrote your orders isn't watching you today." | Insert at M4: the human asked for a tight shot of her hand, modelled by Codex (human interventions 27; decisions 38) |
 | 15a | G | 1:24.96–1:29.29 | 2039–2143 | 4.33 | 79.96–84.29 | The crowd shouts the hook a second time (shot 14's take, a new angle) | Insert proposed at M1: the chorus has two shouts; the brief's list covers the first |
 | 16 | B | 1:29.29–1:40.71 | 2143–2417 | 11.42 | 84.29–95.71 | A dressing-room mirror: the hook in lipstick, over and over, in different hands, unsigned |  |
 | 17 | P | 1:40.71–1:45.62 | 2417–2535 | 4.92 | 95.71–100.62 | A backstage door with a brass plate: ACCESSIBILITY. The probe glides to it | the door opens in the band's gap after "Accessibility", so shot 18's card has time |

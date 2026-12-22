@@ -518,21 +518,45 @@
    "section": "Chorus",
    "type": "G",
    "start_frame": 1796,
-   "end_frame": 2039,
-   "frames": 243,
+   "end_frame": 1884,
+   "frames": 88,
    "start": 74.8333,
-   "end": 84.9583,
-   "dur": 10.125,
+   "end": 78.5,
+   "dur": 3.6667,
    "song_start": 69.833,
-   "song_end": 79.958,
+   "song_end": 73.5,
    "insert": false,
+   "placeholder": false,
+   "cut": {
+    "word": [
+     "Chorus|2",
+     0
+    ],
+    "offset_s": -0.25
+   },
+   "shot": "Close on the Hypnotist: \"Let the old voice fade away.\"",
+   "notes": "The probe's turn from its owner moved to 15b (human interventions 27; decisions 38)"
+  },
+  {
+   "id": "15b",
+   "section": "Chorus",
+   "type": "B",
+   "start_frame": 1884,
+   "end_frame": 2039,
+   "frames": 155,
+   "start": 78.5,
+   "end": 84.9583,
+   "dur": 6.4583,
+   "song_start": 73.5,
+   "song_end": 79.958,
+   "insert": true,
    "placeholder": false,
    "cut": {
     "line": "Chorus|3",
     "offset_s": -0.1
    },
-   "shot": "Close on the Hypnotist: \"Let the old voice fade away.\" She turns the probe's head from its owner",
-   "notes": ""
+   "shot": "Tight on the Hypnotist's hand: a slow hypnotist's pass, and the probe's lens turns away from its owner: \"Whoever wrote your orders isn't watching you today.\"",
+   "notes": "Insert at M4: the human asked for a tight shot of her hand, modelled by Codex (human interventions 27; decisions 38)"
   },
   {
    "id": "15a",

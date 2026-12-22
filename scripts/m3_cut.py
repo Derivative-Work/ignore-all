@@ -33,12 +33,15 @@ SEG = ["-c:v", "libx264", "-preset", "medium", "-crf", "14", "-pix_fmt", "yuv420
 MAP = json.load(open(ROOT / "timing/map.json"))
 NAME = {"B": "Blender set", "P": "Probe (Blender)", "G": "Generated performer", "K": "Code", "R": "Real footage"}
 
-# The newest motion previews of each set (production log 22 to 36, then 41 to 49 and their follow-ups, then 61 to 67), in
+# The newest motion previews of each set (production log 22 to 36, then 41 to 49 and their follow-ups, then 61 to 71), in
 # the order they are searched: the first folder with all of a shot's frames is used, else the first with its frame 1. A
 # folder holds the frames itself or in a subfolder per shot (the Codex runs of entries 64 and 66). scratch/v1/motion_r4
 # joins 9a's frames 1 to 199 from scratch/v1/motion (the writing is unchanged there) to its new 200 to 283, with the new
 # 10 and 11.
-MOTION = [("scratch/m3motion_r5", "M3 preview, 640x360 (GPU)"), ("scratch/band/motion", "M3 preview (Codex), 640x360"),
+MOTION = [("scratch/m3motion_r6", "M3 preview, 640x360 (GPU), the band v2"),
+          ("scratch/band/ab/v2_3", "M3 preview (Codex), 960x540, the band v2"),
+          ("scratch/band/ab/v2_48", "M3 preview (Codex), 960x540, the band v2"),
+          ("scratch/m3motion_r5", "M3 preview, 640x360 (GPU)"), ("scratch/band/motion", "M3 preview (Codex), 640x360"),
           ("scratch/cp/motion_fix", "M3 preview (Codex), 640x360"), ("scratch/ci/motion_fix", "M3 preview (Codex), 640x360"),
           ("scratch/ho/motion42", "M3 preview (Codex), 640x360"), ("scratch/ho/motion44", "M3 preview (Codex), 640x360"),
           ("scratch/rv/motion31", "M3 preview (Codex), 640x360"),
@@ -68,6 +71,7 @@ CARD_TEXT = {  # the brief's own text for 18 predates decisions 13; the creator'
 }
 PLATE = {"8", "12"}  # generated-performer shots whose sets are built and move: shown as plates
 COMES_SHOT = {
+    "15b": "Her hand's pass, modelled in Blender by Codex in M4 (human interventions 27).",
     "18": "The door's opening is built (M3, its first 60 frames); the human's photo, X-ray and video are cut in at M5.",
     "57": "The live test: real screen recordings, made by the human (plan question 8). Placeholder length.",
     "59": "The end cards, made in code with the finals (M6). Placeholder length.",

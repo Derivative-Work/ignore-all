@@ -536,3 +536,47 @@ unheard. M4 makes no take for it.
   unless the human asks; what is built is written so the crowd can use it in M4.
 - **Shown before it spreads:** an A/B of the old and new band on the same frames (the chorus close-up and 48), and a strip per
   player, for the human, before any shot is rendered again.
+
+## 36. 2026-12-22 — The band is v2 (human interventions 26)
+
+- Every shot, view and plate where the band is seen uses `band=v2` (decisions 35; production log 69). v1 stays in the code as the
+  option it is, for the record. Until Codex makes v2 the scripts' default (with M4's plates), the agent passes `band=v2` in every
+  render.
+- Rendered again with v2: 4 and 41 in motion, the club's 1080 views with the band, and the probe's 1080 stills (which predated the
+  club's fixes too); 3 and 48 in motion are Codex's v2 renders at 960x540 (`scratch/band/ab/v2_3/`, `v2_48/`).
+
+## 37. 2026-12-22 — M4's method: the Hypnotist over moving plates, the crowd in Blender (agent; for the human at the M4 gate)
+
+- **Plates first** (Codex): every G shot gets its camera and a moving plate in its set, with the band v2 playing, the probe and
+  the crowd animated and every word from `config/signs.json`. The Hypnotist's shots have locked-off cameras: her takes come from a
+  still camera, so any push-in is done in the edit, at most 5%. Each plate comes with a stand-in pass: a figure from the library in
+  her costume's colours (ivory dinner jacket, black blouse and trousers, chestnut-red hair) on her marks and in her light, a
+  shadow pass for her on the floor, and her marks in pixels (feet, head, hands) per key frame.
+- **Her takes** (the agent, ComfyUI): a FLUX.2 [dev] still per shot from the stand-in frame with `hyp_a` as her reference, so
+  she stands where the plate needs her, at its scale and in its light; then LongCat-Video-Avatar 1.6 where she sings or speaks (4,
+  5, 7, 8, 15, 23, 47) and LTX-2.3 where she only acts (12, 29, 36, 50, 51's watch); four takes each, every prompt and seed
+  logged. A SAM 3.1 matte lays her over the moving plate, so the band and the probe stay in sync (decisions 30).
+- **No touching the probe:** a generated hand can't be made to meet a Blender probe on the frame. In 7 she beckons and the probe
+  follows her to the stool; in 15 a hypnotist's pass of her hand turns its lens from its owner, which reads as suggestion; in 51
+  the pocket watch is a Blender prop on its chain, swinging in time, held by a gloved hand at the frame's edge, so the probe's
+  iris can follow it exactly, and her face is cut in on its own.
+- **The crowd in Blender** (14, 15a, 33, 51's crowd), as the owner's exit was (decisions 22): the club's dressed guests stand
+  from their seats and shout the hook, with v2's body layers (`gr_motion.py`) and their jaws and mouths on the shout's words, so
+  the crowd is the same people as in 25, 35, 54 and 55. The brief has them generated; they stay G in the map until the human
+  decides.
+- **29 and 50 at the club's front** (the street set, `blender/street.py`): in 29 she stands on the pavement reading the rival's
+  bill under its marquee across the street through opera glasses, the bill's lines from `rival_poster`; in 50 she taps the
+  volunteer's poster in the Glass Room's own poster case by its door (`volunteer_poster`). Plain period frames, no marks.
+- **Plan question 43** asks the human about the crowd in Blender, the staging without touching, and 29 and 50.
+
+## 38. 2026-12-22 — 15 splits: her close-up, then 15b, her hand's pass, in Blender (human interventions 27)
+
+- **15** (G) keeps the brief's close-up on her singing "Let the old voice fade away." and now ends 0.25 s before "Whoever"
+  (`config/shots.json`: the word anchor Chorus|2, word 0): 88 frames from edit frame 1796.
+- **15b** (B, an insert; shot IDs don't change): tight on her hand making a slow hypnotist's pass before the probe's lens, which
+  follows it and turns away from its owner over "Whoever wrote your orders isn't watching you today.", 155 frames from 1884 to the
+  crowd's shout at 15a. Modelled and animated by Codex. The hand matches `hyp_a`: bare, fair, about forty-five, the ivory sleeve
+  and a black silk cuff. Being all Blender, the lens turns exactly with the hand.
+- **51's watch** is held by the same bare hand (not a gloved one, as decisions 37 had it): `hyp_a` wears no gloves.
+- `timing/map.json` and `edit/audio_edl.md` made again; the edit's sound is unchanged (the same hash) and the edit stays 8,895
+  frames. The brief's shot list (the Claude Doc) gets 15b as a suggestion with M4's other changes.

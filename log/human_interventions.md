@@ -310,3 +310,15 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   commands with verification"
 - **Seen in:** `review/m3/band_sync.mp4` (production log 66).
 - **Done:** decisions 34 and 35; production log 67 on.
+
+## 26. 2026-12-22 — The band is v2
+
+- **What (verbatim):** "v2 is much better, use that and keep going"
+- **Seen in:** `review/m3/band_ab.mp4`, `band_v2_3.mp4`, `band_v2_48.mp4`, `club_band_v2.jpg` (production log 69; plan question 42).
+- **Done:** decisions 36; production log 71 on.
+
+## 27. 2026-12-22 — 15's pass, a tight shot of her hand, modelled
+
+- **What (verbatim):** "15: get Codex to model a tight shot of the hypnotist's hand doing this"
+- **On:** decisions 37's staging of 15 (a hypnotist's pass of her hand turns the probe's lens from its owner).
+- **Done:** decisions 38; the insert 15b in `config/shots.json`; Codex's brief `m4_01_club_plates`.
