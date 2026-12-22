@@ -1,4 +1,4 @@
-"""Stage inserts. shot=9a frames=1:256 res=640x360 spp=16 device=cpu out=scratch/verse1"""
+"""Stage inserts. shot=9a frames=1:283 res=640x360 spp=16 device=cpu out=scratch/verse1"""
 
 import sys, os, time, traceback
 from pathlib import Path
@@ -13,10 +13,15 @@ import sr_kit as k
 import gr_puppet as p
 from gr_pen import WORDS, DIPS, THIRD_END, LAST, WORD_END, STOP
 
-LENGTH = {"8": 177, "9": 173, "9a": 256, "10": 123, "11": 70, "12": 115, "52": 62}
+LENGTH = {"8": 177, "9": 173, "9a": 283, "10": 96, "11": 70, "12": 115, "52": 62}
 LIFT, TURN, LISTEN = 40, 72, 83
 PLEASE, BOWL, BACK = 115, THIRD_END + 1, WORD_END
-DROP, SLIDE, RELEASE, KNEES, FOLD, BOW, REST = 3, 30, 39, 47, 60, 70, 90
+# Both sides of the cut share shot 10's time origin. Negative frames
+# are in the 9a insert. Tumbled is at 259, the last frame is time 0.
+TUMBLED, TO, ITS, KNEES = 259, 3, 12, 20
+DROP, SLIDE, RELEASE = TUMBLED - LENGTH["9a"], TO, ITS
+FOLD, BOW, REST = 33, 43, 63
+READ, CARD_STUDY = STOP + 1, 265
 STRIKES = (12, 24, 36)
 NAILS, FREE, CREAK, OPEN = 19, 45, 52, 75
 MOTES = 29
@@ -58,6 +63,8 @@ PEN_LIFTS = ((19, 62), (103, 149))
 CARD_TOP = V(p.CARD) + Z * (p.STOCK[2] / 2)
 REST_TIP = V((-18, -136, p.TABLE + 5.16))
 CLEAR_TIP = V((-54, -129, p.TABLE + 19))
+MARGIN = V((-49, -134, 242))
+PARKED = V((-88, -124, 255))
 trace = None
 
 
@@ -98,7 +105,7 @@ class Lettering:
         sh.set(bs.inputs["Coat Weight"], sh.math("MULTIPLY", wet, 0.23))
 
     def point(self, i):
-        return CARD_TOP + V((*self.path[i, :2], 0))
+        return CARD_TOP + V((*self.path[i, :2], 0.16))
 
     def letter(self, f):
         from bisect import bisect_left
@@ -126,7 +133,7 @@ def write(view, f):
     global trace
     if trace is None:
         trace = Lettering()
-    t = f if view != "10" else 256 + f
+    t = f if view != "10" else LENGTH["9a"] + f
     trace.clock.default_value = t
     if t <= WORDS:
         return REST_TIP.copy(), I
@@ -152,12 +159,109 @@ def write(view, f):
         tip = trace.letter(THIRD_END).lerp(CLEAR_TIP, u) + Z * 11 * sin(pi * u)
         return tip.lerp(trace.letter(LAST), ease(t, 210, LAST)), I
     if t > STOP:
-        u = ease(t, STOP, 256)
-        return trace.letter(STOP).lerp(CLEAR_TIP, u) + Z * 12 * sin(pi * u), I
+        u = ease(t, STOP, READ)
+        # Clear the paper on the first exposed frame after the stop,
+        # then let the nib decelerate beyond the left margin.
+        retreat = 1 - (1 - min(1, max(0, (t - READ) / (TUMBLED - READ)))) ** 3
+        return trace.letter(STOP).lerp(MARGIN.lerp(PARKED, retreat), u) + Z * 12 * sin(pi * u), I
     return trace.letter(t), I
 
 
+class Suit:
+    """Compress the wool on the inside of a bend, taking the seams with it.
+
+    Work from the library pattern. Each ball has two attachment planes.
+    In a flexed pose their bisector separates the adjacent fabric sections.
+    All measurements below are in the puppet workshop space.
+    """
+
+    def __init__(self):
+        import numpy as np
+
+        self.sections = {}
+        for o in bpy.data.collections["Marionette"].objects:
+            key = o.parent_bone
+            if not key.endswith(("sleeve", "forearm", "thigh", "shin")):
+                continue
+            if o.name.startswith(("Knuckle", "Pin washer", "Peened pin", "Screw cut")):
+                continue
+            if o.type == "MESH":
+                pts = o.data.vertices
+                dim = 3
+            elif o.type == "CURVE":
+                pts = o.data.splines[0].points
+                dim = 4
+            else:
+                continue
+            data = np.empty((len(pts), dim), dtype="float32")
+            pts.foreach_get("co", data.ravel())
+            m = M.Translation((0, 12, 0)) @ o.matrix_basis
+            matrix = np.array(m.to_3x3(), dtype="float32")
+            origin = np.array(m.translation, dtype="float32")
+            pattern = data[:, :3] @ matrix.T + origin
+            self.sections.setdefault(key, []).append(
+                (pts, data, pattern, origin, np.linalg.inv(matrix).T, o)
+            )
+        self.blanks = {
+            key: np.concatenate([row[2] for row in rows]) for key, rows in self.sections.items()
+        }
+
+    def fit(self, side, s, trunk, upper, lower, palm, leg, shin):
+        import numpy as np
+
+        def fold(q, normal, station, gap=0.65):
+            # A smooth stop at the joint, with room for the piped edge.
+            d = q @ np.array(normal, dtype="float32") - (station * normal.z + gap)
+            q += ((np.hypot(d, 1.4) - d) * 0.5)[:, None] * np.array(normal, dtype="float32")
+
+        for piece, r in [("sleeve", upper), ("forearm", lower), ("thigh", leg), ("shin", shin)]:
+            key = side + " " + piece
+            q = self.blanks[key].copy()
+            if piece == "sleeve":
+                fold(q, -(Z + r.transposed() @ lower @ Z).normalized(), 84)
+                # Press the sleeve cap against the side of the jacket.
+                mat = np.array(trunk.transposed() @ r, dtype="float32")
+                x, y, z = (q @ mat.T).T
+                # Leave the screw eye exposed when the elbow comes up.
+                radial = np.hypot(x - s * 5, y)
+                depth = z - 16.4 - 0.062 * np.maximum(0, radial - 9) ** 2
+                q -= 0.5 * (depth + np.hypot(depth, 1.0))[:, None] * mat[2]
+                x, y, z = (q @ mat.T).T
+                edge = np.interp(z, [-61, -22, 1, 9, 18, 23], [50, 54, 58, 53, 30, 17])
+                gutter = (edge + 2.3) * np.sqrt(np.maximum(0, 1 - (y / 37) ** 2))
+                q += np.maximum(0, gutter - 59 - s * x)[:, None] * s * mat[0]
+            if piece == "forearm":
+                fold(q, (Z + r.transposed() @ upper @ Z).normalized(), 0)
+                hand_axis = r.transposed() @ palm @ V((0, -1, 0))
+                fold(q, -(Z + hand_axis).normalized(), 83, 3 + 4 * (1 - hand_axis.z))
+            if piece == "thigh":
+                # The leg can run almost parallel to the hem. Compress
+                # vertically under the jacket and feather out past its edge.
+                mat = np.array(trunk.transposed() @ leg)
+                x, y, z = (q @ mat.T).T + np.array(trunk.transposed() @ V((s * 30, 0, 0)))[:, None]
+                d = np.maximum(0, np.hypot(x / 56, y / 36) - 1)
+                depth = z + 6.8 - 335 * d * d
+                q -= 0.5 * (depth + np.hypot(depth, 1.3))[:, None] * mat[2]
+                fold(q, -(Z + r.transposed() @ shin @ Z).normalized(), 117)
+            if piece == "shin":
+                fold(q, (Z + r.transposed() @ leg @ Z).normalized(), 0)
+            start = 0
+            for pts, data, pattern, origin, inverse, obj in self.sections[key]:
+                end = start + len(pattern)
+                data[:, :3] = (q[start:end] - origin) @ inverse
+                pts.foreach_set("co", data.ravel())
+                if obj.type == "MESH":
+                    obj.data.update()
+                start = end
+
+
+suit = None
+
+
 def pose(view, f):
+    global suit
+    if "Barrel" in OBJ and suit is None:
+        suit = Suit()
     rig = OBJ["Clerk"]
     bones = rig.pose.bones
     anchors = {}
@@ -175,28 +279,30 @@ def pose(view, f):
         second_end, down, rise, third = DIPS[1]
         roll_in = ease(f, up, title) - ease(f, second_end, down - 2)
         roll_in += ease(f, rise + 2, third) - ease(f, THIRD_END, 197)
-        roll_in += 0.263 * (ease(f, 210, LAST) - ease(f, STOP, 256))
+        roll_in += 0.263 * (ease(f, 210, LAST) - ease(f, STOP, READ))
         grip = rot(z=0.70 * roll_in) @ grip
-    fall = f if view == "10" else 0
+    fall = f if view == "10" else f - LENGTH["9a"] if view == "9a" else DROP - 1
     lift = ease(f, LIFT - 3, LIFT + 15) if view == "9" else 0
     turn = ease(f, TURN, LISTEN) if view == "9" else 0
     look = (ease(f, BOWL, BOWL + 13) - ease(f, BACK - 12, BACK)) if view == "9a" else 0
-    idle = sin((f - 1) * 0.096) if view != "10" else 0
+    idle = sin((f - 1) * 0.096) * (1 - ease(fall, DROP, DROP + 9))
     slip = ease(fall, DROP, SLIDE)
     drop = ease(fall, SLIDE, KNEES)
     fold = ease(fall, KNEES, FOLD)
     bow = ease(fall, FOLD - 2, BOW)
     settle = sin((fall - BOW) * 0.44) * (1 - ease(fall, BOW, REST)) if fall > BOW else 0
     # Pay out on the fly as he falls off the front left of the side table.
-    slide = V((-209 * slip - 65 * drop, -129 * slip - 95 * drop, -FLOOR_DROP * drop))
+    slide = V((-209 * slip - 65 * drop, -119 * slip**2.6 - 95 * drop, -FLOOR_DROP * drop))
     pull = ease(fall, DROP, DROP + 6)
     control = V((0, 0, 491 + idle * 1.7 - 39 * pull - 46 * fold)) + slide
     swing = rot(0.035 * idle - 0.091 * pull, -0.027 * idle + 0.16 * pull, 0.025 * idle)
     breath = sin((f - 1) * 0.071) if view == "8" else 0
     control += V((6.7 * breath, 0, 0))
     # Raise the cross and pay out silk as the lens cranes above the desk.
-    fly = 595 * ease(f, 23, 140) if view == "9a" else 0
+    fly = 595 * ease(f, 23, 140) * (1 - ease(fall, -11, 0)) if view == "9a" else 0
     control.z += fly
+    rail = V((0, 127 * ease(fall, -14, 0) * (1 - ease(fall, 1, 10)), 0))
+    control += rail
     bone("Control", control, swing)
     # The bar carries the pose controls. Pull the master through the fall
     # and pay out line independently at each guide. Re-evaluate without history.
@@ -211,23 +317,23 @@ def pose(view, f):
         master[name] = value
     master["nib"] = tip[:]
     for j, name in enumerate(("L wrist", "R wrist", "L sleeve", "R sleeve", "Head")):
-        master["slack " + name] = ease(fall, DROP + 3 * j, 15 + 3 * j)
+        master["slack " + name] = ease(fall, DROP + 3 * j, 4 + 2 * j)
     control = master.location.copy()
     swing = master.rotation_quaternion.to_matrix()
-    slide = control - V((6.7 * breath, 0, 491 + fly + idle * 1.7 - 39 * pull - 46 * fold))
+    slide = control - rail - V((6.7 * breath, 0, 491 + fly + idle * 1.7 - 39 * pull - 46 * fold))
 
     def hook(name):
         return control + swing @ (V(p.HOOKS[name]) - Z * 4)
 
     # The pitch and height of the cross also drive the shoulders and the pen lift.
     pitch = 0.062 + 0.21 * slip - 0.24 * drop + 0.94 * fold + 0.027 * settle - 0.18 * swing[2][1]
-    study = ease(f, 29, 145) - ease(f, 231, 256) if view == "9a" else 0
+    study = ease(f, 29, 145) - ease(f, STOP, TUMBLED + 2) if view == "9a" else 0
     pitch += 0.305 * study
     trunk = rot(pitch, -0.45 * slip + 0.46 * drop - 0.08 * study, -0.22 * slip + 0.35 * study)
     trunk = rot(y=-0.207 * study) @ trunk
-    hip = slide + V((-22 * study, 0, 159 - 25.7 * drop - 27.52 * fold + 1.3 * idle))
+    hip = slide + V((-22 * study, 0, 159 - 25.7 * drop - 117 * (1 - cos(0.70 * fold))))
     bone("Coat", hip, trunk)
-    neck = hip + trunk @ V((0, 0, 148))
+    neck = hip + trunk @ V((0, -10 * bow, 148 + 1.2 * (drop - fold) + 6 * bow))
     lift, turn, look, bow = (master[prop] for prop in ("lift", "turn", "look", "bow"))
     head = rot(
         0.27
@@ -248,49 +354,56 @@ def pose(view, f):
     for s, side in zip(p.SIDES, "LR"):
         thigh = hip + V((s * 30, 0, 0))
         # Knees tuck back under the hips, insteps trail after them.
-        theta = 1.333 - 1.333 * drop + 0.70 * fold
+        theta = 1.37 - 1.37 * drop + 0.70 * fold
         knee = thigh + 117 * V((0, -sin(theta), -cos(theta)))
         knee.z = max(knee.z, slide.z + 16.3)
         shin = rot((pi / 2 + 0.059) * drop)
         ankle = knee - shin @ Z * 110
-        bone(side + " thigh", thigh, axis(knee - thigh))
-        bone(side + " shin", knee, axis(ankle - knee))
-        bone(side + " shoe", ankle, rot(-0.05 - 2.73 * drop, 0, 0.19 * s))
+        leg = axis(knee - thigh)
+        bone(side + " thigh", thigh, leg)
+        shin = axis(ankle - knee)
+        bone(side + " shin", knee, shin)
+        bone(side + " shoe", ankle, rot(-0.05 + 2.54 * drop, 0, 0.19 * s))
         shoulder = hip + trunk @ V((s * 59, 0, 115))
         target = V(master["nib"]) - grip @ p.TIP if s < 0 else V((66, -65, 248))
         if s > 0 and view != "10":
-            target = V((58, -103, 247)).lerp(target, ease(f, 27, 53) if view == "9a" else 0)
+            target = V((58, -103, 248)).lerp(target, ease(f, 27, 53) if view == "9a" else 0)
+            if view == "9a":
+                target.y += 7 * ease(f, 240, READ)
         if view == "52":
-            target = V((-59, -112, 173)) if s < 0 else V((53, -96, 247))
-        loose = ease(fall, 6 if s < 0 else 10, 26 if s < 0 else 29)
-        hang = shoulder + V((s * (53 - 12 * fold), -61 + 15 * fold, -137))
-        hang.z = hang.z * (1 - fold) + (slide.z + (38 if s > 0 else 34)) * fold
+            target = V((-59, -112, 173)) if s < 0 else V((53, -96, 248))
+        loose = ease(fall, DROP + 3 if s < 0 else DROP + 7, -1 if s < 0 else 2)
+        splay = (30 if s > 0 else 0) * (1 - drop)
+        hang = shoulder + V((s * (53 - 12 * fold + splay), -61 + 15 * fold, -137))
+        hang.z = hang.z * (1 - fold) + (slide.z + (38.7 if s > 0 else 34.3)) * fold
         wrist = target.lerp(hang, loose)
-        # The free hand skims over the page before dropping beyond the rim.
-        # Keep the outside elbow high until its cuff has cleared the desk.
+        # Withdraw the supporting fingers upstage, behind the top edge
+        # of the paper. Lower the wrist only beyond the left desk edge.
         clear = 0
-        if fall and s > 0:
-            clear = ease(fall, 8, 16) * (1 - ease(fall, 22, 30))
+        if view in ("9a", "10") and s > 0:
+            lift_off = ease(fall, DROP - 2, DROP + 6)
+            clear = lift_off * (1 - ease(fall, -6, 4))
             skim = V(
                 (
-                    66 - 162 * ease(fall, 10, 23),
-                    -65 - 137 * ease(fall, 9, 22),
-                    247 + 39 * ease(fall, 9, 17) - 14 * ease(fall, 18, 22),
+                    66 + 19 * lift_off - 158 * ease(fall, -17, -4),
+                    -65 + 36 * lift_off - 25 * ease(fall, -11, -4),
+                    248 + 30 * lift_off,
                 )
             )
-            wrist = skim.lerp(hang, ease(fall, 21, 31))
-        if fall and s < 0:
-            wrist.z += 39 * ease(fall, 7, 13) * (1 - ease(fall, 13, 20))
+            wrist = target.lerp(skim, lift_off).lerp(hang, ease(fall, -5, 3))
+        if s < 0:
+            wrist.z += 21 * ease(fall, DROP + 2, DROP + 7) * (1 - ease(fall, DROP + 7, -7))
         delta = wrist - shoulder
         reach = min(166.6, delta.length)
         d = delta.normalized()
         wrist = shoulder + d * reach
-        support = 1 - ease(fall, 19, 29)
+        support = 1 - ease(fall, -8, 2)
         pole = V((s * 0.63, 0.28 + clear, -1 + support * (0.77 if s < 0 else 1.03) + 0.07 * clear))
         if view == "9a" and s > 0:
+            pole.z += 0.7 * clear
             pole = pole.lerp(V((0.78, 0.6, 0.39)), study)
         if view == "9a" and s < 0:
-            pole = pole.lerp(V((-0.91, 0.06, 0.2)), ease(f, 35, 68) - ease(f, 235, 256))
+            pole = pole.lerp(V((-0.91, 0.06, 0.2)), ease(f, 35, 68) - ease(f, STOP, TUMBLED))
         along = (reach**2 + 84**2 - 83**2) / (2 * reach)
         elbow = (
             shoulder
@@ -299,15 +412,23 @@ def pose(view, f):
         )
         sleeve = axis(elbow - shoulder)
         bone(side + " sleeve", shoulder, sleeve)
-        bone(side + " forearm", elbow, axis(wrist - elbow))
+        lower = axis(wrist - elbow)
+        bone(side + " forearm", elbow, lower)
         palm = rot(1.07 * loose + 0.21 * fold, 0, s * 0.24 * loose)
         if s < 0:
             palm = palm @ grip
         elif view == "9a" or view == "10":
-            palm = palm @ rot(z=-0.48 * (ease(f, 27, 53) if view == "9a" else 1 - ease(f, 4, 17)))
+            palm = palm @ rot(
+                z=-0.48 * ((ease(f, 27, 53) if view == "9a" else 1) - ease(fall, -21, -10))
+            )
+        if s < 0:
+            held_tip = wrist + palm @ p.TIP
+            shaft = palm @ p.PEN_AXIS
         bone(side + " wrist", wrist, palm)
+        if suit:
+            suit.fit(side, s, trunk, sleeve, lower, palm, leg, shin)
         anchors[side + " sleeve"] = hip + trunk @ V((s * 64, 0, 138))
-        anchors[side + " wrist"] = wrist + palm @ V((0, -9, 16.8))
+        anchors[side + " wrist"] = wrist + palm @ V((-7 if s < 0 else 0, -9, 16.8))
     for j, name in enumerate(("L wrist", "R wrist", "L sleeve", "R sleeve", "Head")):
         top = hook(name)
         bottom = anchors[name]
@@ -338,21 +459,22 @@ def pose(view, f):
     if "Barrel" in OBJ:
         barrel = OBJ["Barrel"]
         barrel.hide_render = view == "52"
-        release = ease(fall, 6, 17)
-        roll = ease(fall, 17, 32)
-        off = ease(fall, 17, 26)
-        tumble = ease(fall, 28, RELEASE + 4)
-        coast = ease(fall, RELEASE + 4, 82)
+        release = ease(fall, DROP + 7, DROP + 14)
+        roll = ease(fall, DROP + 11, SLIDE + 2)
+        off = ease(fall, DROP + 8, DROP + 17)
+        tumble = ease(fall, SLIDE - 2, RELEASE + 4)
+        coast = ease(fall, RELEASE + 4, 55)
         travel = V(
             (
-                -38 - 112 * roll - 110 * tumble - 196 * coast,
-                -209 - 47 * roll - 125 * tumble - 11 * coast,
-                233.2 - 230 * off - FLOOR_DROP * tumble + 12 * sin(pi * coast) * exp(-6 * coast),
+                -141 - 65 * roll - 60 * tumble - 196 * coast,
+                -241 - 8 * roll - 125 * tumble - 11 * coast,
+                232.5 - 229 * off - FLOOR_DROP * tumble + 12 * sin(pi * coast) * exp(-6 * coast),
             )
         )
-        tip = tip.lerp(travel, release)
-        tip.z += 31 * sin(pi * release)
-        delta = (grip @ p.PEN_AXIS).lerp(V((-0.12, -0.99, 0)), release).normalized()
+        # Slide axially out of the three fingers before tumbling free.
+        tip = (held_tip - shaft * (79 * ease(fall, DROP + 2, DROP + 7))).lerp(travel, release)
+        tip.z += 16 * sin(pi * release)
+        delta = shaft.lerp(V((-0.12, -0.99, 0)), release).normalized()
         place(
             barrel, tip, delta.to_track_quat("Z", "Y").to_matrix() @ rot(z=-28 * roll - 81 * coast)
         )
@@ -363,11 +485,24 @@ def pose(view, f):
         place(fruit, path, rot(0.14, (path.x - 67) / 24, 0.09))
 
 
+def support(angle):
+    # Lowest point of the rotated fruit, including the snapped stem.
+    import numpy as np
+
+    if not hasattr(support, "profile"):
+        parts = []
+        for o in bpy.data.collections["Roll"].objects:
+            if o.type == "MESH":
+                parts.extend(o.matrix_basis @ pt.co for pt in o.data.vertices)
+        support.profile = np.array(parts)
+    return -float((support.profile @ np.array(rot(0.14, angle, 0.09)[2])).min()) + 0.1
+
+
 def rolling(f):
     run = min(1, max(0, (f - ROLL) / (EDGE - ROLL)))
     over = min(1, max(0, (f - EDGE) / (TIP - EDGE))) ** 1.6
     slow = max(0, f - CUT)
-    radius = 20 + 4 * sin((128 * run**1.6) / 24) ** 2
+    radius = support((128 * run**1.6) / 24)
     x = 67 + 128 * run**1.6 + 35.5 * sin(pi * over / 2) + 11 * (1 - exp(-max(0, f - TIP) * 0.16))
     z = (
         230
@@ -478,12 +613,12 @@ def camera(view, f):
         # First bring the reservoir into view, then hold on face and card
         # for the glance. Follow the nib down for the final line.
         travel = ease(f, 18, 161)
-        closer = ease(f, 211, 256)
+        closer = ease(f, 211, STOP)
         angle = 0.328 + 0.915 * travel + 0.21 * closer
-        w = 603 - 276 * travel - 165 * closer
+        w = 603 - 276 * travel - 165 * closer - 9 * ease(f, STOP, LENGTH["9a"])
         aim = (
             V((66, -91, 291))
-            .lerp(V((4, -109 + 30 * ease(f, 142, 185), 301)), travel)
+            .lerp(V((4, -119 + 40 * ease(f, 142, 185), 301)), travel)
             .lerp(CARD_TOP, closer)
         )
         target = ORIGIN + aim * UNIT
@@ -498,7 +633,7 @@ def camera(view, f):
     target, w, direction, lens, stop = {
         "8": ((-193, -90, 433), 1860, (0.08, -1, 0.083), 56, 4),
         "9": ((-29, -18, 330), 338, (0.36, -1, 0.037), 76, 9),
-        "10": ((-8, -99, 266), 1220, (-0.31 - 0.41 * ease(f, 24, 55), -1, 0.19), 51, 12),
+        "10": ((-8, -99, 266), 1220, (-0.31 - 0.41 * ease(f, -3, 28), -1, 0.19), 51, 12),
         "52": (
             (124 + 70 * ease(f, 6, 43), -163, 251 - 60 * ease(f, 18, 48)),
             711 - 194 * ease(f, 6, 48),
@@ -507,21 +642,21 @@ def camera(view, f):
             11,
         ),
         "p_ear": ((-30, -4, 345), 46, (-1, -0.445, 0.028), 72, 42),
-        "p_segments": ((154, -198, 309), 85, (-0.16, -1, 0.43), 69, 32),
+        "p_segments": ((154, -198, 315.15), 85, (-0.16, -1, 0.43), 69, 32),
         "p_face": ((1, -21, 344), 185, (-0.33, -1, 0.015), 72, 14),
         "p_suit": ((0, -12, 224), 333, (-0.76, -1, 0.15), 67, 16),
         "p_hands": ((2, -121, 257), 233, (-0.37, -1, 0.62), 66, 25),
         "p_bar": ((0, -61, 467), 387, (0.31, -1, 0.37), 69, 20),
-        "p_tangerines": ((154, -158, 288), 269, (-0.16, -1, 0.42), 69, 18),
+        "p_tangerines": ((154, -158, 292), 286, (-0.16, -1, 0.42), 69, 18),
     }[view]
     if view == "10":
-        t = ease(f, 28, 49)
+        t = ease(f, 1, 22)
         target = (
-            -8 - 162 * ease(f, 6, 32) - 140 * t,
+            -8 - 162 * ease(f, -21, 5) - 140 * t,
             -99 - 174 * t,
-            266 - (FLOOR_DROP + 65) * t - 81 * ease(f, 50, 77),
+            266 - (FLOOR_DROP + 65) * t - 81 * ease(f, 23, 50),
         )
-        w -= 304 * ease(f, 43, 86) + 66 * ease(f, 39, 47)
+        w -= 304 * ease(f, 16, 59) + 66 * ease(f, RELEASE, KNEES)
     unit = 0.001 if view == "8" else UNIT
     target = ORIGIN + V(target) * unit
     pos = target + V(direction).normalized() * (w * unit * lens / 36)
@@ -535,7 +670,7 @@ def main():
     card = view == "p_card"
     if card:
         view = "9a"
-    length = 256 if view == "poem" else LENGTH.get(view, 1)
+    length = LENGTH["9a"] if view == "poem" else LENGTH.get(view, 1)
     out = Path(opts["out"]).resolve()
     first, last = map(int, opts.get("frames", f"1:{length}").split(":"))
     frames = range(first, last + 1)
@@ -548,7 +683,7 @@ def main():
     if not 1 <= min(frames) <= max(frames) <= length or (len(frames) > 1 and out.suffix == ".png"):
         raise ValueError("Invalid range or output directory")
     if card:
-        frames = [256]
+        frames = [CARD_STUDY]
     bpy.ops.wm.read_factory_settings(use_empty=True)
     OBJ = bpy.data.objects
     scene = bpy.context.scene
@@ -562,9 +697,7 @@ def main():
     r.threads_mode = "FIXED"
     r.threads = 16
     r.use_persistent_data = True
-    r.resolution_x, r.resolution_y = map(
-        int, opts.get("res", "1920x1080" if card else "1280x720").split("x")
-    )
+    r.resolution_x, r.resolution_y = map(int, opts.get("res", "1280x720").split("x"))
     r.resolution_percentage = 100
     r.fps = 24
     r.image_settings.file_format = "PNG"
@@ -745,25 +878,35 @@ def floor_scene(view):
     with bpy.data.libraries.load(str(p.LIB)) as (_, data):
         data.collections = (
             ["Plank"]
-            + ["Spike %d" % i for i in range(4)]
-            + (["Hammer", "Grip", "Brace"] if view == "11" else [])
+            + ["Spike %d" % i for i in range(len(p.NAIL_XY))]
+            + (["Hammer", "Grip", "Brace"] if view in ("11", "p_board") else [])
         )
     root = k.empty("Hatch scale", TRAP)
     root.scale = (0.001,) * 3
     plank = g.place("Plank", p.ZERO, parent=root)
     plank.name = "Pine"
-    for i in range(4):
+    for i in range(len(p.NAIL_XY)):
         g.place("Spike %d" % i, p.ZERO, parent=plank).name = "Nail %d" % i
-    if view == "11":
+    if view in ("11", "p_board"):
         mallet = g.place("Hammer", p.ZERO, parent=root)
-        mallet.name = "Claw"
-        g.place("Grip", (252, 103, 99), parent=mallet).name = "Striking hand"
-        g.place("Brace", (-425, 91, 57), parent=plank).name = "Holding hand"
+        mallet.name = "Hammer assembly"
+        g.place("Grip", p.GRASP, parent=mallet).name = "Striking hand"
+        g.place("Brace", (-425, 91, 63.5), parent=plank).name = "Holding hand"
         global sleeve_rest
         sleeve_rest = []
-        for o in bpy.data.collections["Grip"].objects:
+        for o in bpy.data.collections["Brace"].objects:
             if o.type == "MESH" and o.name.startswith("Rolled sleeve"):
-                sleeve_rest.extend((v, v.co.copy()) for v in o.data.vertices if v.co.y > 214)
+                for vert in o.data.vertices:
+                    amount = max(0, vert.co.y - 225)
+                    vert.co += V((0.06, -0.45, 0.83)) * amount
+        for o in bpy.data.collections["Grip"].objects:
+            if o.type == "MESH":
+                pts = o.data.vertices
+            elif o.type == "CURVE":
+                pts = o.data.splines[0].points
+            else:
+                continue
+            sleeve_rest.append((o, [(v, V(v.co[:3])) for v in pts if v.co.y > 0]))
     if view == "12":
         from random import Random
 
@@ -794,24 +937,32 @@ def swing_hammer(f, contact, seat):
     else:
         dt = f - STRIKES[-1]
         up = 0.236 * ease(dt, 0, 4) - 0.11 * ease(dt, 4, 9) + 0.68 * ease(dt, 9, 28)
-    # Flex about the elbow, then turn the hammer in the forearm.
-    # The forearm's longitudinal axis passes through wrist and elbow.
-    elbow = V((252, 103 + 247, 99))
-    flex = rot(-0.413 * up, 0, -0.146 * up)
-    roll = rot(0, 1.059 * up)
-    rotation = seat @ flex @ roll
-    place(OBJ["Claw"], contact + seat @ elbow - rotation @ elbow, rotation)
-    # Bend the cloth above the crook back up to the shoulder. Always
-    # work from the rest mesh, even if the requests are out of sequence.
-    direction = rotation.transposed() @ V((-0.07, 0.939, 0.336)) - V((0, 1, 0))
-    for vertex, rest in sleeve_rest:
-        bend = rest.y - 247
-        weight = max(0, bend) if abs(bend) > 33 else (bend + 33) ** 2 / 132
-        vertex.co = rest + direction * weight
-    sleeve_rest[0][0].id_data.update()
+    # Roll in the vertical plane through the selected spike. The elbow
+    # contributes to the lift without rocking the tool towards the lens.
+    flex = rot(-0.339 * up)
+    roll = rot(0, 1.185 * up)
+    rotation = seat @ roll
+    arm = V((0, 247, 0))
+    rise = -(flex @ arm).z
+    wrist = contact + seat @ (p.GRASP + rise * Z)
+    place(OBJ["Hammer assembly"], wrist - rotation @ p.GRASP, rotation)
+    # The palm stays locked on the haft. Bend the forearm from the wrist
+    # and turn the cloth at the elbow, including the rolled cuff stitching.
+    forearm = roll.transposed() @ flex @ roll
+    direction = rotation.transposed() @ V((-0.07, 0.664, 0.742)) - forearm @ V((0, 1, 0))
+    for obj, points in sleeve_rest:
+        for vertex, rest in points:
+            bend = rest.y - arm.y
+            weight = max(0, bend) if abs(bend) > 33 else (bend + 33) ** 2 / 132
+            co = rest.lerp(forearm @ rest, ease(rest.y, 0, 48)) + direction * weight
+            vertex.co = co if obj.type == "MESH" else (*co, 1)
+        if obj.type == "MESH":
+            obj.data.update()
 
 
 def hammer(view, f):
+    if view == "p_board":
+        view, f = "11", STRIKES[-1]
     raising = view == "12"
     t = f if raising else 0
     creak = ease(t, CREAK - 3, OPEN)
@@ -834,22 +985,34 @@ def hammer(view, f):
                 bounce += 8.9 * exp(-0.54 * dt) * abs(sin(1.19 * dt))
     # The heads of the two left-hand nails define one stationary axis.
     # Rotation around it also takes the board down onto its seat in 11.
-    hinge = V((p.NAIL_XY[0][0], 0, p.THICK + 2.15))
+    hinge = V((p.NAIL_XY[0][0], 0, p.THICK + 2.1))
     level = rot(z=0.014)
     angle = 35 * pi / 180 * creak + 0.065 * wobble + (0.0048 * rise + 0.001 * bounce)
     r = level @ rot(y=-angle)
-    pos = V((0, p.PLANK_Y, 4.17)) + level @ hinge - r @ hinge
+    pos = V((0, p.PLANK_Y, 5.5)) + level @ hinge - r @ hinge
     place(plank, pos, r)
     plank.hide_render = view == "p_trap"
+    contacts = []
     for i, (x, y) in enumerate(p.NAIL_XY):
-        pull = ease(t, NAILS + (3 if i == 2 else 0), FREE - (3 if i == 3 else 0)) if i >= 2 else 0
-        height = p.THICK + 2.15 + pull * (51 if i == 3 else 46) + (rise * 13.5 if i == 3 else 0)
         nail = OBJ["Nail %d" % i]
         nail.hide_render = view == "p_trap"
-        turn = rot(0.028 * i * pull, 0.066 * (i - 2) * pull, 0.17)
-        place(nail, (x, y, height), turn)
+        extra = 0.0
+        if i >= 2:
+            hit = STRIKES[i - 2]
+            # Separate nails on the right stile, left pair holds the pivot.
+            if view == "11":
+                extra = (23, 26, 25)[i - 2] * (1 - ease(f, hit - 1, hit))
+            if raising:
+                extra = (47, 49, 51)[i - 2] * ease(t, NAILS + 4 - i, FREE - i + 2)
+        place(nail, (x, y, p.THICK + 2.1 + extra), rot(z=0.17))
+        if i >= 2:
+            contacts.append(nail.location + Z * 2.09)
     if view == "11":
-        swing_hammer(f, pos + r @ (nail.location + Z * 2), r)
+        # Shift the elbow to the next spike on the backswing.
+        contact = contacts[0]
+        for j, hit in enumerate(STRIKES[:-1]):
+            contact = contact.lerp(contacts[j + 1], ease(f, hit + 2, hit + 8))
+        swing_hammer(f, pos + r @ contact, r)
     b = bpy.data.materials["Understage"].node_tree.nodes["Principled BSDF"]
     b.inputs["Emission Strength"].default_value = 4.38 * creak
     b.inputs["Base Color"].default_value = k.lin("#130b0f")
@@ -867,10 +1030,10 @@ def hammer(view, f):
 
 def floor_camera(view, f):
     target, w, d, lens, stop = {
-        "11": ((0.125, -0.124, 0.133), 1.71, (0.021, -1, 0.98), 59, 10),
+        "11": ((0.125, -0.14, 0.132), 1.62, (0.11, -1, 0.72), 62, 13),
         "12": ((0.0, -0.146, 0.25), 1.76, (-0.17, -1, 0.218), 57, 9),
         "p_trap": ((0, 0, 0.012), 1.91, (-0.31, -1, 1.49), 64, 18),
-        "p_board": ((0, -0.191, 0.034), 1.23, (0.08, -1, 1.35), 67, 14),
+        "p_board": ((0.119, -0.191, 0.067), 1.55, (-0.12, -1, 0.65), 76, 18),
     }[view]
     target = TRAP + V(target)
     return k.camera(view, target + V(d).normalized() * w * lens / 36, target, lens, stop)

@@ -982,3 +982,28 @@ Human interventions 6.
   her. In the old take that zoom almost exactly cancelled her shrinking with distance, which is why she seemed to run on the spot;
   now she shrinks by only about 1.3 times in 88 frames, so the ground may still read slow. The lens goes to Codex in
   `log/prompts/codex/m3_20_hotel_lens.md`.
+
+## 48. 2026-12-22 — M3: verse 1: 9a's poem held, 10 retimed to its 96 frames, 11's claw hammer, and collisions (Codex, CPU; decisions 25)
+
+- **Brief:** `log/prompts/codex/m3_18_verse1_fixes.md`, with `scratch/codex/m3_18_ref.jpg` attached, resuming the verse 1 session
+  (`01a29509-5ef5-7983-ab74-c1ca198f6cc6`) at Extra High, third in `scratch/codex/run_m3_16to19.sh`; 01:07 to 01:48 (41 minutes),
+  76.3M input tokens (75.3M cached), 154k output. Report verbatim: `log/codex/m3_18_verse1_fixes_answer.md`.
+- **Before:** the 1280 stills copied whole to `archive/m3/verse1_r1/`.
+- **Made:** `blender/verse1.py`, `blender/lib/gr_puppet.py`, `blender/verse1_sheet.py`. 9a (283 frames): the writing and its cues
+  unchanged to 250; the hand and pen are off the card from 251, so all five lines are whole and unshadowed from 251 to 283; the
+  camera drifts in; the strings start to slacken at 259 ("tumbled"). 10 (96 frames): the fall carries over the cut, its cues now
+  DROP −24 (9a's 259), SLIDE 3, RELEASE 12, KNEES 20, FOLD 33, BOW 43, REST 63. 11: a forged claw hammer, crowned round face, curved
+  split claw and a 33 cm oval hickory handle, gripped in the fist, striking three nails at 12, 24 and 36, the camera about 36°
+  above the boards. 34 stills at 1280x720 and 64 samples in `assets/gen/blender/m3/verse1/`; 9a, 10 and 11 in full at 640x360
+  (`scratch/v1/motion_fixes/`, 250 frames); 234 s for the stills and 373 s for the motion. Library 897,746 polygons; peak RAM
+  3.85 GB. Remade: `review/m3/verse1.jpg`, `verse1_9a.jpg`, `verse1_10.jpg`, `verse1_11.jpg`.
+- **Collisions:** 8 and 9's pen grip, suit folds, chair, shoes, desk legs and fruit; 9a's nib, wrist string, shoulder eyelet,
+  sleeves and inlay; 10's falling pen, limbs, collar, trousers and floor; 11's fingers, hammer and nails; 12's plank over the ring
+  and nails; 52's rolling fruit. All 976 frames of the set's shots pass Codex's check, which leaves out built joints and buried
+  fasteners.
+- **Checked by the agent:** 9a's card reads whole at 251, 259, 265 and 283 (`scratch/v1/words/card_265.png` at 1080p). 10 is
+  on its knees at 20 and bowed by 43. 11's hammer is the kind anyone would call a hammer, its face on each nail.
+- **Code read:** no network, subprocess or other new calls.
+- **Left:** the hand and pen are over the card at 250 and gone at 251, one frame later (`scratch/v1/motion_fixes/9a_250.png`,
+  `9a_251.png`): a jump at full speed. The agent's brief caused it by asking for the poem whole from 251. It goes back to Codex in
+  `log/prompts/codex/m3_21_verse1_lift.md`, with the lift spread over a few frames.

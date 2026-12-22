@@ -7,13 +7,14 @@ import numpy as np
 
 ROOT = Path(__file__).resolve().parents[1]
 MOTION = ROOT / "scratch/v1/motion"
+FIXES = ROOT / "scratch/v1/motion_fixes"
 FINAL = ROOT / "assets/gen/blender/m3/verse1"
 REVIEW = ROOT / "review/m3"
 VIEWS = {
     "8": [1, 25, 50, 77, 89, 117, 152, 177],
     "9": [1, 40, 48, 57, 72, 79, 83, 173],
-    "9a": [1, 32, 61, 146, 188, 204, 227, 256],
-    "10": [1, 10, 30, 39, 47, 60, 70, 123],
+    "9a": [200, 215, 227, 250, 251, 259, 265, 283],
+    "10": [1, 3, 12, 20, 33, 43, 63, 96],
     "11": [1, 12, 19, 24, 31, 36, 46, 70],
     "12": [1, 19, 38, 52, 59, 70, 85, 115],
     "52": [1, 6, 19, 29, 38, 41, 48, 62],
@@ -40,7 +41,8 @@ def sheet(path, frames, columns, w):
 
 def motion(shot):
     frames = VIEWS[shot]
-    files = [MOTION / f"{shot}_{f:03}.png" for f in range(1, frames[-1] + 1)]
+    src = FIXES if shot in ("9a", "10", "11") else MOTION
+    files = [src / f"{shot}_{f:03}.png" for f in range(frames[0], frames[-1] + 1)]
     prev = None
     peak = delta = 0
     means = []
@@ -63,18 +65,33 @@ def motion(shot):
         % (min(means), max(means), delta, peak * 100),
     )
     out = REVIEW if shot not in ("8", "9") else MOTION.parent
-    sheet(out / f"verse1_{shot}.jpg", [files[i - 1] for i in frames], 4, 540)
+    sheet(out / f"verse1_{shot}.jpg", [files[i - frames[0]] for i in frames], 4, 540)
 
 
 def contact():
     shots = []
-    studies = ("bar", "face", "hands", "suit", "board", "trap", "tangerines")
-    for name, study in zip(VIEWS, studies, strict=True):
+    # Seven rows of cues plus the three related material studies.
+    studies = {
+        "8": ("bar",),
+        "9": ("face",),
+        "9a": (),
+        "10": ("suit",),
+        "11": (),
+        "12": ("trap",),
+        "52": ("tangerines",),
+    }
+    for name, extras in studies.items():
         files = sorted(FINAL.glob(name + "_*.png"))
-        assert len(files) == 3, (name, len(files))
-        shots.extend(files)
-        shots.append(FINAL / f"p_{study}.png")
-    shots.extend(FINAL / f"p_{study}.png" for study in ("ear", "segments", "card"))
+        assert len(files) == {"9a": 4, "11": 5}.get(name, 3), (name, len(files))
+        if name == "11":
+            shots.extend(files[:4])
+            shots.extend(
+                [files[4], FINAL / "p_board.png", FINAL / "p_hands.png", FINAL / "p_card.png"]
+            )
+        else:
+            shots.extend(files)
+        shots.extend(FINAL / f"p_{study}.png" for study in extras)
+    shots.extend(FINAL / f"p_{study}.png" for study in ("ear", "segments"))
     sheet(REVIEW / "verse1.jpg", shots, 4, 640)
 
 

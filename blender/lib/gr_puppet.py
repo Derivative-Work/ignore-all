@@ -618,7 +618,7 @@ def pen():
     linework("Slit", lambda t: nib(0.5, t * 0.54), 0.12, ink)
 
 
-def digit(points, r, wood, nail, lateral=(1, 0, 0)):
+def digit(points, r, wood, nail, lateral=(1, 0, 0), writing=False):
     # Sweep a section along the three bones. Transport the grain with
     # the bend and cut the nail into the last phalanx.
     rows = [(i, *p) for i, p in enumerate(points)]
@@ -659,7 +659,15 @@ def digit(points, r, wood, nail, lateral=(1, 0, 0)):
         h = cos(a)
         if h > 0:
             h -= 0.115 * exp(-(((t - 2.58) / 0.36) ** 4)) * h**2
-        return org + size(t) * (sin(a) * w + h * n)
+        pt = org + size(t) * (sin(a) * w + h * n)
+        if writing:
+            # Seat the three pads around the actual turned barrel.
+            along = (pt - TIP).dot(PEN_AXIS)
+            radial = pt - TIP - along * PEN_AXIS
+            radius = 3.34
+            if radial.length < radius:
+                pt += radial.normalized() * (radius - radial.length)
+        return pt
 
     o = surface("Phalanges", wood, 32, 72, lambda u, v: finger(-u, v), True)
     attr = o.data.attributes.new("Lime grain", "FLOAT_VECTOR", "POINT")
@@ -720,7 +728,7 @@ def hand(s):
 
     surface("Metacarpals", palm, 72, 38, back, True)
     oval("Thenar pad", (-s * 8, -12, -1), (6.5, 8.4, 5.66), palm)
-    eyelet((0, -9, 14), 2.9)
+    eyelet((-7 if s < 0 else 0, -9, 14), 2.9)
     if s < 0:
         paths = [
             [
@@ -753,8 +761,8 @@ def hand(s):
             )
         thumb = [(-10, -9, 1), (-15.2, -15, -1), (-18.48, -20.69, -5), (-19.78, -25.5, -11.2)]
     for pts, r in zip(paths, [2.55, 2.63, 2.42, 2.16]):
-        digit(pts, r, wood, nail)
-    digit(thumb, 3.16, wood, nail, (0.42, 0, s))
+        digit(pts, r, wood, nail, writing=s < 0)
+    digit(thumb, 3.16, wood, nail, (0.42, 0, s), writing=s < 0)
 
 
 TIP = V((34, -36, -24))
@@ -832,7 +840,7 @@ def bar():
 TABLE = 230
 CARD = (20, -121, TABLE + 0.58)
 STOCK = (124, 56, 1.16)
-POT = (-11, -171, TABLE)
+POT = (-13, -181, TABLE)
 DESK = (100, -156, 0)
 BOWL = (154, -158, TABLE)
 SIDE = (210, -8, 0)
@@ -872,11 +880,11 @@ def furniture():
     for z, r in [(25, 21), (58, 20), (179, 22), (188, 20)]:
         ring((0, 0, z), r, 1.8, brass)
     for i in range(3):
-        a = 2.35 + tau * i / 3
+        a = 1.66 + tau * i / 3
 
         def leg(u, v):
             r = 18 + v * 93
-            h = 29 - 21 * v**2 + 6 * sin(pi * v)
+            h = 29 - 19.8 * v**2 + 6 * sin(pi * v)
             w = 9 + 5 * v + 4 * v**12
             return (
                 r * cos(a) - w * sin(a) * cos(tau * u),
@@ -887,7 +895,7 @@ def furniture():
         surface("Cabriole", walnut, 32, 40, leg, True)
         oval("Slipper foot", (107 * cos(a), 107 * sin(a), 9), (16, 16, 9), walnut)
         ring((107 * cos(a), 107 * sin(a), 6), 14.5, 1, brass)
-    lathe(
+    top = lathe(
         "Burr walnut",
         ZERO,
         [
@@ -902,16 +910,30 @@ def furniture():
             (142.4, 226),
             (140, 229),
             (135, 230),
+            (131.64, 230),
+            (130.36, 230),
+            (126.64, 230),
+            (125.36, 230),
             (0, 230),
         ],
         walnut,
         224,
     )
-    for z, r in [(216, 132), (223, 143), (229.7, 131), (229.7, 126)]:
+    # The two strings are let flush into the walnut, under the card.
+    top.data.materials.append(brass)
+    for face in top.data.polygons:
+        if face.index // 224 in (11, 13):
+            face.material_index = 1
+    for z, r in [(216, 132), (223, 143)]:
         ring((0, 0, z), r, 0.76, brass)
     for i in range(48):
         a = rng.uniform(0, tau)
-        r = rng.uniform(99, 136)
+        r = rng.uniform(99, 134)
+        # Keep raised traces of polish off the footprint of the stock,
+        # foot of the inkwell and the path of the rolling mandarin.
+        x, y = r * cos(a) + DESK[0], r * sin(a) + DESK[1]
+        if x < 84 and (-151 < y < -91 or (x + 10) ** 2 + (y + 181) ** 2 < 20**2) or y < -250:
+            continue
         linework(
             "Polish scratch",
             lambda t: (r * cos(a) + t * 7, r * sin(a) + t * 1.8, 230),
@@ -922,12 +944,12 @@ def furniture():
         )
     mount("Writing table", before, DESK)
     # Bentwood back, pegged apron and turned stretchers.
-    box("Seat rail", (0, 0, 122), (134, 105, 13), walnut, 5)
-    box("Seat pad", (0, 0, 131), (130, 101, 13), leather, 6)
+    box("Seat rail", (0, 0, 110), (134, 105, 13), walnut, 5)
+    box("Seat pad", (0, 0, 119), (130, 101, 13), leather, 6)
     cord(
         "Piping",
         g.rounded_path(
-            [(x, y, 131) for x, y in [(-65, -50), (65, -50), (65, 50), (-65, 50)]], 11, True
+            [(x, y, 119) for x, y in [(-65, -50), (65, -50), (65, 50), (-65, 50)]], 11, True
         ),
         0.95,
         worn,
@@ -952,13 +974,13 @@ def furniture():
                     (7, 90),
                     (8, 94),
                     (7, 101),
-                    (7, 119),
-                    (0, 119),
+                    (7, 108),
+                    (0, 108),
                 ],
                 walnut,
             )
         rod((s * 54, -42, 44), (s * 54, 42, 44), 4.1, walnut, "Stretcher")
-        rod((s * 54, 40, 121), (s * 55, 63, 270), 7, walnut, "Bent stile", 5)
+        rod((s * 54, 40, 110), (s * 55, 63, 270), 7, walnut, "Bent stile", 5)
         oval("Cap", (s * 55, 63, 270), (7, 7, 7), worn)
     for z in [193, 246]:
         box("Comb", (0, 41 + 0.15 * (z - 121), z), (111, 9, 23), walnut, 4)
@@ -992,10 +1014,16 @@ def inkpot():
         glass,
         16,
     )
-    lathe("Ink reservoir", loc, [(0, 3.98), (13.1, 3.98), (13.1, 13), (12, 12.6), (0, 12.6)], ink)
+    lathe(
+        "Ink reservoir",
+        loc,
+        [(0, 4.01), (12.99, 4.01), (12.99, 13), (12, 12.6), (0, 12.6)],
+        ink,
+        16,
+    )
     ring((loc[0], loc[1], TABLE + 24), 8.8, 1.3, brass)
     roundel(
-        "Pot lid", (loc[0] + 19, loc[1], TABLE + 24), 10, 3, brass, 0.78
+        "Pot lid", (loc[0] + 13, loc[1] - 15, TABLE + 24), 10, 3, brass, 0.78
     ).rotation_euler.y = -0.48
 
 
@@ -1304,7 +1332,10 @@ def bowl():
             p = (29.2 * cos(a), 29.2 * sin(a), 73.8)
         else:
             p = (-1.5, 2, 106.5)
-        o = mount("Clementine", before, p)
+        # Individual seat heights measured against the fluted bowl and
+        # neighbouring skins, including the lifted flap on fruit six.
+        dz = (-1.5, -3.1, -0.6, 1.1, 2.0, 1.3, 6.15, 8.45)[i]
+        o = mount("Clementine", before, V(p) + V((0, 0, dz)))
         o.rotation_euler = (
             (0.32 * sin(i * 8) + 0.31, -0.48 * cos(i * 5), i * 1.47)
             if i != 6
@@ -1375,8 +1406,8 @@ def armature():
     return rig
 
 
-NAIL_XY = [(-521, 43), (-521, -59), (446, 61), (456, -53)]
-PLANK_Y = -191
+NAIL_XY = [(-521, 43), (-521, -59), (446, 61), (485, 4), (456, -53)]
+PLANK_Y = -162
 THICK = 36
 
 
@@ -1459,14 +1490,26 @@ def plank():
                     9,
                     True,
                 )
-    for x, y in NAIL_XY + [(-499, -42), (382, -81), (-411, 66), (514, 44)]:
+    # Cut the shank passages before easing their edges. The old nail
+    # holes get residual bruising, with no decals over the live bores.
+    bpy.context.view_layer.objects.active = blank
+    for x, y in NAIL_XY:
+        tool = box("Drift", (x, y, 18), (8.25, 6.65, 45), steel, 0, 0.17)
+        cut = blank.modifiers.new("Cut nail hole", "BOOLEAN")
+        cut.object = tool
+        cut.operation = "DIFFERENCE"
+        cut.solver = "EXACT"
+        blank.modifiers.move(len(blank.modifiers) - 1, 0)
+        bpy.ops.object.modifier_apply(modifier=cut.name)
+        bpy.data.objects.remove(tool, do_unlink=True)
+    for x, y in [(-499, -42), (382, -81), (-411, 66), (514, 44)]:
         oval("Bruise", (x, y, 36), (6.5, 5.2, 0.49), grain)
         box("Cut hole", (x, y, 36.5), (6.3, 4.4, 0.31), ink, 0.13, 0.17)
         linework("Split", lambda t: (x - 28 * t, y + 1.6 * sin(t * 6), 36.06), 0.49, tea, 10, True)
 
 
 def nail(i):
-    bend = (0.18, -0.052, 0.108, 0.004)[i]
+    bend = (0.039, -0.033, 0.028, -0.041, 0.025)[i]
 
     def point(u, v):
         x, y = [(-1, -1), (1, -1), (1, 1), (-1, 1)][round(u * 4) % 4]
@@ -1488,73 +1531,156 @@ def nail(i):
         oval("Strike scar", (rng.uniform(-5, 5), rng.uniform(-3, 3), 2), (0.97, 0.63, 0.08), brass)
 
 
+# The face origin and the haft axis are shared with the strike and fist.
+HAFT_Z = 64
+GRASP = V((245, 94, HAFT_Z + 26))
+
+
 def claw_hammer():
-    # Face at local zero. Shank follows X through the eye.
-    iron = finish("Forged iron", "#27222a", "#796a65", 0.21, (1, 1, 4), 0.32, 0.72, 0.34)
-    handle = finish("Hickory", "#71331b", "#d99751", 0.042, (1, 8, 11), 0.37, height=0.32)
+    # Rounded poll and ground face, forged eye and bright dressed bevels.
+    iron = finish("Forged iron", "#211e21", "#685954", 0.17, (1, 1, 3), 0.38, 0.74, 0.13)
+    grind = finish("Draw filed steel", "#70655c", "#d8c9b1", 0.37, (1, 2, 9), 0.275, 0.86, 0.051)
+    handle = finish("Hickory", "#64301a", "#e1a359", 0.036, (0.52, 10, 12), 0.34, height=0.13)
     lathe(
-        "Striking face",
+        "Crowned face",
         ZERO,
         [
             (0, 0),
-            (13, 0),
-            (15, 1.8),
+            (4, 0.046),
+            (8, 0.19),
+            (12, 0.43),
+            (14, 0.65),
+            (15.5, 2),
+            (15.65, 3.4),
+            (15.5, 12),
             (15, 13),
-            (14, 16),
-            (10, 23),
-            (10, 31),
-            (16, 43),
-            (17, 54),
-            (0, 54),
+            (13.5, 14),
+            (0, 14),
+        ],
+        grind,
+        96,
+    )
+    lathe(
+        "Bell neck",
+        ZERO,
+        [
+            (0, 13),
+            (14.9, 13),
+            (14.2, 14),
+            (11.4, 17),
+            (9.45, 21),
+            (9.2, 25),
+            (9.7, 30),
+            (11.2, 34),
+            (14.6, 39),
+            (15, 43),
+            (0, 43),
         ],
         iron,
-        84,
+        80,
     )
-    box("Cheek", (0, 0, 62), (47, 34, 56), iron, 6.2)
-    for s in SIDES:
+    ring((0, 0, 12.4), 15.07, 0.46, grind)
 
-        def claw(u, v):
-            a = u * tau
+    # A forged drift tapers across the cheeks toward the root of the claw.
+    def section(u, v):
+        z = 35 + v * 54
+        rx, ry, c = profile(
+            [
+                (35, 10.5, 10.6, 0),
+                (43, 16.5, 12, -0.8),
+                (52, 20.5, 13, -1),
+                (65, 22.6, 13.8, 0),
+                (75, 21, 13.4, -1),
+                (83, 17, 13, -3.7),
+                (89, 12, 12.5, -5),
+            ],
+            z,
+        )
+
+        def rounded(t):
+            return (1 if t >= 0 else -1) * abs(t) ** 0.46
+
+        return c + rx * rounded(cos(tau * u)), ry * rounded(sin(tau * u)), z
+
+    surface("Forged eye", iron, 96, 64, section, True)
+    # Two swept prongs share the root. Their inside edges open into a V.
+    for side in SIDES:
+
+        def horn(u, v):
+            a = 1.88 * v
+            x = -6 + 42 * (1 - cos(a))
+            z = 81 + 54 * sin(a)
+            gap = 0.02 + 4.55 * max(0, (v - 0.42) / 0.58) ** 1.3
+            width = 13.1 + 2.6 * v
+            b = tau * u
+
+            def soft(t):
+                return (1 if t >= 0 else -1) * abs(t) ** 0.36
+
+            h = (13.3 * (1 - v) ** 1.22 + 1.18) * soft(cos(b))
             return (
-                -16 - 68 * v + cos(a) * 9 * (1 - v),
-                s * (8 + 3 * v) + sin(a) * (8.4 - 3 * v),
-                70 + 37 * v - 21 * v**3 + cos(a) * 6,
+                x + cos(a) * h,
+                side * (width + gap) / 2 + (width - gap) * 0.5 * soft(sin(b)),
+                z - sin(a) * h,
             )
 
-        surface("Split claw", iron, 40, 56, claw, True, 1)
+        tine = surface("Claw", iron, 56, 80, horn, True)
+        tine.data.materials.append(grind)
+        for face in tine.data.polygons:
+            if face.index // 56 >= 76 or (
+                face.index // 56 > 41 and abs((face.index % 56) - 28) < 6
+            ):
+                face.material_index = 1
+        # Cap the narrow pulling tips.
+        import bmesh
+
+        bm = bmesh.new()
+        bm.from_mesh(tine.data)
+        bmesh.ops.holes_fill(bm, edges=[e for e in bm.edges if e.is_boundary], sides=56)
+        bm.to_mesh(tine.data)
+        bm.free()
+    # One-piece oval handle. The throat narrows below the eye,
+    # straightens through the palm and swells at the butt.
     rows = [
-        (-25, 12, 15),
-        (0, 13, 17),
-        (37, 11, 15),
-        (99, 10, 14),
-        (185, 13, 17),
-        (240, 15, 18),
-        (286, 15, 17),
-        (317, 18, 21),
-        (328, 17, 20),
-        (333, 1, 1),
+        (-23.7, 0, 0),
+        (-23, 8.25, 11),
+        (-19, 9, 12),
+        (20, 10.6, 13.6),
+        (31, 10.8, 14.5),
+        (62, 8.3, 11.8),
+        (109, 7.9, 10.5),
+        (168, 9.35, 11.65),
+        (200, 10, 12),
+        (292, 10, 12),
+        (317, 12, 15),
+        (327, 13.55, 17.7),
+        (331, 13.1, 17),
+        (333, 10, 13),
+        (334, 0, 0),
     ]
 
     def haft(u, v):
-        x = -25 + 358 * v
+        x = -23.7 + 357.7 * v
         w, h = profile(rows, x)
-        return x, w * cos(tau * u), 63 + h * sin(tau * u) + 3 * sin(5 * v)
+        return (
+            x,
+            w * cos(tau * u),
+            HAFT_Z + h * sin(tau * u) + 1.85 * sin(pi * min(1, max(0, (x - 40) / 149))) ** 2,
+        )
 
-    surface("Worn haft", handle, 72, 94, haft, True)
+    surface("Hickory haft", handle, 80, 190, haft, True)
     for i in range(35):
         a = rng.random()
-        t = rng.uniform(0.17, 0.95)
+        t = rng.uniform(0.19, 0.93)
         linework(
-            "Gouge",
-            lambda u: haft(a + 0.007 * sin(4 * u), t + 0.05 * u),
-            0.44,
+            "Haft scar",
+            lambda u: haft(a + 0.003 * sin(4 * u), t + 0.032 * u),
+            0.16,
             worn if i % 3 else walnut,
             8,
             True,
         )
-    for j in range(4):
-        ring((29 + j * 3.2, 0, 65), 14.4, 1.91, line).rotation_euler.y = pi / 2
-    box("Wedge", (-25, 0, 63), (2.2, 18, 4.4), steel, 1.2)
+    box("Wedge", (-23.48, 0, HAFT_Z), (1.5, 14, 2.8), grind, 0.54)
 
 
 def rolled_sleeve():
@@ -1602,7 +1728,11 @@ def forearms():
         figlib.arm(rig, s, (s * 0.35, -0.8, -0.46), (0, -1, 0), (0, -1, 0))
         roll_palm(rig, s, (s, 0, 0))
         for j, finger in enumerate(("Index", "Middle", "Ring", "Pinky")):
-            angles = (0.96, 2.01, 2.86) if grip else (0.07 + j * 0.041, 0.2, 0.08)
+            angles = (
+                ((0.77, 1.84, 2.57) if j == 3 else (0.96, 2.01, 2.86))
+                if grip
+                else (0.07 + j * 0.041, 0.2, 0.08)
+            )
             for l, bend in enumerate(angles):
                 figlib.aim(
                     rig,
@@ -1610,7 +1740,7 @@ def forearms():
                     (0.023 * s * (j - 1), -cos(bend), -sin(bend)),
                 )
         for l, vec in enumerate(
-            [(-s * 0.43, -1, -0.64), (0.27 * s, -1, -0.38), (0.62 * s, -0.78, 0.1)]
+            [(-s * 0.66, -0.86, -0.83), (-0.02, -1, -0.86), (0.79, -0.8, -0.13)]
             if grip
             else [(-s * 0.63, -1, -0.1), (-s * 0.22, -1, -0.1), (0, -1, 0)]
         ):
@@ -1628,6 +1758,20 @@ def forearms():
             if v.co.y > 222 or v.co.y < -241 or abs(v.co.x) > 101 or abs(v.co.z) > 91
         ]
         bmesh.ops.delete(bm, geom=bad, context="VERTS")
+        # Fit the pads to the oval, leaving room for the skin subdivision.
+        if grip:
+            for vert in bm.verts:
+                extend = max(0, min(1, (vert.co.x - 10) / 11)) * max(
+                    0, min(1, (-vert.co.y - 48) / 35)
+                )
+                vert.co.y -= 15 * extend
+                vert.co.z -= 3 * extend
+                x, y, z = vert.co + GRASP
+                h = z - HAFT_Z
+                d = ((y / 10.5) ** 2 + (h / 12.55) ** 2) ** 0.5
+                if d < 1.14:
+                    vert.co.y = y * 1.14 / max(0.001, d) - GRASP.y
+                    vert.co.z = h * 1.14 / max(0.001, d) - 26
         print("Forearm span", min(v.co.y for v in bm.verts), max(v.co.y for v in bm.verts))
         data = bpy.data.meshes.new(prefix + " arm")
         bm.to_mesh(data)
@@ -1656,7 +1800,7 @@ def stage_props():
     for name, builder in [("Plank", plank), ("Hammer", claw_hammer)]:
         result.append(g.group(name))
         builder()
-    for j in range(4):
+    for j in range(len(NAIL_XY)):
         result.append(g.group("Spike %d" % j))
         nail(j)
     result.extend(forearms())
