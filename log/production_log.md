@@ -1467,3 +1467,12 @@ Human interventions 6.
 - **For the human:** `review/m3/band_ab.mp4` (the agent's: v1 left, v2 right, the chorus with the edit's sound, 10 s),
   `band_v2_3.mp4` and `band_v2_48.mp4` (Codex's, with their shots' sound), `club_band_v2.jpg` and the strips
   `band_<player>_v2.jpg`; plan question 42.
+
+## 70. 2026-12-22 — The wrapper's stop, fixed
+
+- **Found:** entry 69's stop test left the power loggers of its call running (`nvidia-smi -l 1` and `scripts/ups_log.py`, the GPU
+  log still growing after the commit): the stop matched the call by its command line, which `power_run.sh`'s holds too, so it
+  killed `power_run.sh` before it could close its loggers. The agent stopped the two (its own test's) by their ids.
+- **Fixed:** `scripts/codex_gpu.sh` signals only the processes named `blender` of its own call, then waits for `power_run.sh` to
+  close its logs, and writes "killed". Tested by stopping a 96-frame render after 20 s (`killtest3`): no Blender, no logger and no
+  wrapper left, the power summary written, the GPU back to 429 MiB. None of Codex's three stopped calls left a logger running.

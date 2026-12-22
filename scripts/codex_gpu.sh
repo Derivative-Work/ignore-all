@@ -81,15 +81,26 @@ start=$(date -Is)
 line() { printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$start" "$1" "$2" "$name" "$script" "${args[*]}" >> "$TSV"; }
 # A line when the call starts, so a call that is killed outright is still on record; another when it ends.
 line - started
-# Signalled (Codex stopping its own command): stop this call's Blender too, whose session capped.sh detaches, and say so.
+# Signalled (Codex stopping its own command): stop this call's Blender, whose session capped.sh detaches, and only it
+# (power_run.sh's command line holds the same words, and killing it would leave its loggers running: production log 69);
+# power_run.sh then closes its logs, and the call is written down as killed.
+blenders() {
+  local p
+  for p in $(pgrep -f -- "--python $script -- ${args[*]}"); do
+    [ "$(cat /proc/"$p"/comm 2>/dev/null)" = blender ] && echo "$p"
+  done
+}
 stop() {
-  pkill -TERM -f -- "--python $script -- ${args[*]}"; sleep 3; pkill -KILL -f -- "--python $script -- ${args[*]}"
+  trap '' TERM INT HUP
+  kill -TERM $(blenders) 2>/dev/null; sleep 3; kill -KILL $(blenders) 2>/dev/null
+  wait "$run"
   line "$(date -Is)" killed; exit 143
 }
 trap stop TERM INT HUP
 scripts/power_run.sh "codex_$name" \
   "scripts/capped.sh 18 timeout 4h $(jail) $BLENDER -b --factory-startup -setaudio None --python $script -- ${args[*]}" </dev/null &
-wait $!
+run=$!
+wait "$run"
 status=$?
 line "$(date -Is)" "$status"
 exit $status
