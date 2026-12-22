@@ -473,3 +473,18 @@ unheard. M4 makes no take for it.
   slowing, over 56's two seconds of black; then silence until the live test's own sound. The voice still stops mid-word.
 - **For the human's ear:** three takes of each, heard alone and in place; the first goes in the edit until the human picks. The agent
   can't hear them.
+
+## 32. 2026-12-22 — Take b, further off; the band plays wherever it is heard; 29's poster is the launch's claims (human interventions 23)
+
+- **The reel sounds (plan question 37):** take b, the lighter, older machine, heard from further off. It gets a room (a synthetic
+  impulse response: decaying noise, seeded from `sfx`) mixed wetter than dry, its top rolled off and its lows thinned, and it is
+  quieter. At the end it no longer starts on the cut. The cut lands on silence, and the projector fades in under the black, then the
+  tail slaps and the run-down follow, all inside 56's two seconds. The opening is unchanged in its order of events.
+- **48's band (plan question 38):** each player plays wherever his stem is heard, 48 included, and nobody freezes. The brief's row 48
+  ("The band freezes mid-gesture on one held chord") is reworded to match, as a suggestion in the doc.
+- **29's poster (plan question 39):** option a, the launch's own claims as a period bill, under the rival's approved marquee words:
+  "SEES YOUR WHOLE SCREEN, LIVE!", "300 CLICKS A MINUTE!", "TAKES ORDERS BY VOICE!", "KEEPS NO TAPE!" and "JUST NOTES, IF SOMETHING
+  LOOKS AMISS". Each is on a fact card: V3 (live video of the desktop; 300 clicks a minute; no video kept, notes if a check flags a
+  concern) and V2 with TechCrunch's "voice-controlled" (by voice). The poster doesn't name the product or the company and carries no
+  mark (CLAUDE.md), and none of its lines mentions her, which is the joke.
+- **The brief (plan question 40):** the human accepted the eight suggestions; `docs/brief.md` is mirrored.

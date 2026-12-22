@@ -9,14 +9,19 @@ pitched, each sound struck or broken into grains as the machine makes it. Seeds 
   coming up to speed, the intermittent's claw clattering faster until it runs at 24 pulls a second; the film's hiss
   through the gate and the fan's rush, pulsing with the claw. Steady from about 2 s; it fades in the edit
   (config/edl.json) after the take comes in at 5 s.
-- reel_close (shot 56, the two seconds of black after the cut inside "INSTRUC-"): the projector, heard alone at full
-  speed the moment the voice stops; the film's tail runs out of the gate and slaps the take-up reel on every turn; the
-  switch goes off and everything runs down, the slaps slowing with it, silent before 57.
-Takes: a (the first, in the edit until the human picks), b (a lighter, older machine: thinner clatter, more hiss) and
-c (a heavier booth machine: lower, duller, slower run-up and run-down). Each -> audio/sfx/trial/<sound>_<take>.wav (48 kHz
-mono, 24-bit); `pick <take>` copies a take to audio/sfx/<sound>.wav. With `audition`, review/m4/reel_sounds.wav: each
-take alone, then each in place in the edit (the sound and the take's first 6 s, the take's last 4 s and the sound).
-Usage: .venv/bin/python -I scripts/sfx_reel.py [pick a|b|c] [audition]
+- reel_close (shot 56, the two seconds of black after the cut inside "INSTRUC-"): the cut lands on silence and the
+  projector fades in under the black (human interventions 23), already at speed; the film's tail runs out of the gate
+  and slaps the take-up reel on every turn; the switch goes off and everything runs down, the slaps slowing with it, and
+  the room's tail has died before 57.
+- Heard from across the room (human interventions 23; decisions 32): every take is put in a small hall (an impulse
+  response of decaying noise, its highs dying faster than its lows, seeded from "sfx"), wetter than dry, with its top
+  rolled off and its lows thinned. Version 1 (archive/m4/sfx_reel_v1/) was dry, and its closing started on the cut.
+Takes: a (a booth projector), b (a lighter, older machine: thinner clatter, more hiss; the human's pick) and c (a heavier
+machine: lower, duller, slower run-up and run-down). Each -> audio/sfx/trial/<sound>_<take>.wav (48 kHz mono, 24-bit);
+`pick <take>` copies a take to audio/sfx/<sound>.wav. With `audition [takes]`, review/m4/reel_sounds.wav: each take named
+(all three by default) alone, then in place in the edit (the sound and the take's first 6 s; the take's last 4 s and the
+sound).
+Usage: .venv/bin/python -I scripts/sfx_reel.py [pick a|b|c] [audition [b]]
 """
 import json
 import shutil
@@ -33,6 +38,10 @@ TAKES = "abc"
 TRIAL = ROOT / "audio/sfx/trial"
 DUR = {"reel_open": 8.0, "reel_close": 2.0}
 PEAK = {"reel_open": -12.0, "reel_close": -9.0}
+# The room: decay times (s) of its lows and highs, the pre-delay, the wet and dry levels, and the overall band.
+ROOM = dict(rt_lo=0.75, rt_hi=0.35, split=1800, predelay=0.014, wet=0.8, dry=0.42, lo=170, hi=2600)
+# The closing (s from the cut): the fade-in's end, the tail out of the gate, the switch off.
+CLOSE_FADE, CLOSE_TAIL, CLOSE_OFF = 0.6, 0.5, 0.92
 # (weight of the claw's click, its low knock, hiss, fan; claw click band; run-up and run-down time constants)
 MACHINE = {
     "a": dict(click=1.0, knock=0.8, hiss=0.22, fan=0.35, band=(900, 7000), up=0.42, down=0.38),
@@ -133,10 +142,10 @@ def reel_open(take):
 
 def reel_close(take):
     mk = Maker("reel_close", take)
-    tail_out, off = 0.12, 0.62
+    tail_out, off = CLOSE_TAIL, CLOSE_OFF
     u = np.clip(mk.t - off, 0, None)
-    speed = np.where(mk.t < off, 1.0, np.exp(-u / mk.m["down"]))
-    speed = np.where(speed < 0.04, 0.0, speed)
+    speed = np.where(mk.t < off, 1.0, np.exp(-u / (0.8 * mk.m["down"])))
+    speed = np.where(speed < 0.06, 0.0, speed)
     gate = np.where(mk.t < tail_out, 1.0, 0.0)
     mk.claw(speed, gate)
     mk.bed(speed, gate)
@@ -152,10 +161,38 @@ def reel_close(take):
         mk.hit(at, 0.006, 350, 5000, amp=2.6 * lvl)            # the film's end striking
         mk.hit(at + 0.009, 0.012, 200, 2500, tilt=-1, amp=1.4 * lvl)  # and flapping against the arm
     mk.switch(off, 0.8)
+    # The cut lands on silence: the running projector fades in under the black.
+    mk.y *= np.where(mk.t < CLOSE_FADE, np.sin(0.5 * np.pi * np.clip(mk.t / CLOSE_FADE, 0, 1)) ** 2, 1.0)
     return mk.out("reel_close")
 
 
 MAKE = {"reel_open": reel_open, "reel_close": reel_close}
+
+
+def distant(y, name, take):
+    """From across the room: a small hall's impulse response (decaying noise, the highs dying faster), mixed wetter than
+    dry after a short pre-delay, then the top rolled off and the lows thinned. The same length as y; the tail is cut by
+    the sound's own end (the closing's events are over by 1.6 s, and its room has died by 2 s)."""
+    from scipy.signal import fftconvolve
+    rng = np.random.default_rng([SEEDS[TAKES.index(take)], list(DUR).index(name), 7])
+    r = ROOM
+    n = int(1.6 * SR)
+    t = np.arange(n) / SR
+    noise = rng.standard_normal(n)
+    lo_part = shape(noise, None, r["split"]) * np.exp(-6.91 * t / r["rt_lo"])
+    hi_part = shape(noise, r["split"], None) * np.exp(-6.91 * t / r["rt_hi"])
+    ir = (lo_part + hi_part) * np.minimum(1, t / 0.004)
+    for d, g in ((0.007, 0.5), (0.011, 0.35), (0.019, 0.3), (0.026, 0.22)):  # early reflections off the booth walls
+        ir[int(d * SR)] += g * np.abs(ir).max()
+    ir /= np.sqrt(np.sum(ir ** 2))
+    wet = fftconvolve(y, ir)[:len(y)]
+    k = int(r["predelay"] * SR)
+    wet = np.concatenate([np.zeros(k), wet[:-k]])
+    out = r["dry"] * y / (np.sqrt(np.mean(y ** 2)) + 1e-12) + r["wet"] * wet / (np.sqrt(np.mean(wet ** 2)) + 1e-12)
+    out = shape(out, r["lo"], r["hi"])
+    f = int(0.08 * SR)
+    out[-f:] *= np.cos(np.linspace(0, np.pi / 2, f)) ** 2
+    return out / np.abs(out).max() * 10 ** (PEAK[name] / 20)
 
 
 def flatness(y):
@@ -170,7 +207,7 @@ def flatness(y):
     return float(np.exp(np.mean(np.log(X + 1e-20))) / np.mean(X)), float(top), float(X[near].sum() / X.sum())
 
 
-def audition():
+def audition(takes=TAKES):
     """Each take alone, then in place: the opening with the take's first 6 s after 5 s of the card, the closing after
     the take's last 4 s before the cut. Levels as in the edit (config/edl.json gains; the edit's own gain left out)."""
     edl = json.load(open(ROOT / "config/edl.json"))
@@ -181,7 +218,7 @@ def audition():
     cut = next(s["to"]["song_s"] for s in edl["segments"] if s["id"] == "song")
     gap = np.zeros(int(1.2 * SR))
     parts = []
-    for take in TAKES:
+    for take in takes:
         for name in DUR:
             y, _ = sf.read(str(TRIAL / f"{name}_{take}.wav"), dtype="float64")
             y = y * 10 ** (gains.get(name, 0) / 20)
@@ -201,14 +238,14 @@ def audition():
     out = ROOT / "review/m4/reel_sounds.wav"
     out.parent.mkdir(parents=True, exist_ok=True)
     sf.write(str(out), np.concatenate(parts), SR, subtype="PCM_24")
-    print(out, "order: for each take a, b, c: the opening alone, in place; the closing alone, in place")
+    print(out, f"order: for each take ({', '.join(takes)}): the opening alone, in place; the closing alone, in place")
 
 
 def main():
     TRIAL.mkdir(parents=True, exist_ok=True)
     for name, make in MAKE.items():
         for take in TAKES:
-            y = make(take)
+            y = distant(make(take), name, take)
             path = TRIAL / f"{name}_{take}.wav"
             sf.write(str(path), y, SR, subtype="PCM_24")
             fl, top, near = flatness(y)
@@ -220,7 +257,8 @@ def main():
             shutil.copyfile(TRIAL / f"{name}_{take}.wav", ROOT / f"audio/sfx/{name}.wav")
             print("picked", name, take)
     if "audition" in sys.argv:
-        audition()
+        rest = sys.argv[sys.argv.index("audition") + 1:]
+        audition(rest[0] if rest and set(rest[0]) <= set(TAKES) else TAKES)
 
 
 if __name__ == "__main__":

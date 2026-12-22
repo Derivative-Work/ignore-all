@@ -285,3 +285,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   the hundredth shout, the projector runs down and the film's tail slaps on the reel over 56's black. The shout is still cut
   mid-word, and nothing of the word goes on.
 - **Done:** decisions 31; the sounds and the edit's audio that follow.
+
+## 23. 2026-12-22 — The reel take, 48's band, 29's poster and the brief (plan questions 37 to 40)
+
+- **What (verbatim):** "1. go with take b, but make it more distant (reverb and EQ) and at the end make it fade in rather than
+  starting it immediately / 2. band playing wherever it is audibile / 3. a: use Skydive's own claims / 4. changes are good, I
+  accepted the suggestions"
+- **Heard by:** the human, from `review/m4/reel_sounds.mp4`; the agent can't hear.
+- **Done:** decisions 32; the band brief (`log/prompts/codex/m3_27_club_band.md`) changed before its run began; the reel sounds made
+  again; `config/signs.json` `rival_poster`; `docs/brief.md` mirrored.

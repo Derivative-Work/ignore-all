@@ -23,8 +23,8 @@ Made in code (`scripts/sfx_reel.py`; decisions 31), laid on the edit after the p
 
 | Sound | Source | Edit time | Frame | Length (s) | In shot | Gain (dB) | Fades | Why |
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
-| `reel_open` | `audio/sfx/reel_open.wav` | 0:00.00 | 0 | 8.00 | 1 | 2.0 | out 3.0 s | a projector starting under the advisory card and running on under the take's first bars (decisions 31) |
-| `reel_close` | `audio/sfx/reel_close.wav` | 5:33.62 | 8007 | 2.00 | 56 | 4.0 | out 0.05 s | after the cut inside INSTRUC-: the tail runs out and slaps the reel, the projector runs down (decisions 31) |
+| `reel_open` | `audio/sfx/reel_open.wav` | 0:00.00 | 0 | 8.00 | 1 | -4.5 | out 3.0 s | a projector starting under the advisory card, across the room, and running on under the take's first bars (decisions 31, 32) |
+| `reel_close` | `audio/sfx/reel_close.wav` | 5:33.62 | 8007 | 2.00 | 56 | -6.5 | out 0.05 s | after the cut inside INSTRUC-: silence, then the projector fades in, the tail runs out and slaps the reel, and it runs down (decisions 31, 32) |
 
 ## Shots
 

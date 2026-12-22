@@ -1224,3 +1224,24 @@ Human interventions 6.
   `backstage_r4`, `rivals_r3`, `club_r2`, `club_probe_r3`, `club_inserts_r2`, `club_exit_r1` and the library folder
   `assets/gen/blender/lib` → `archive/m3/lib_r1` (1.1 GB). The chain copies the club's folders again (`club_r3`, `club_probe_r4`,
   `club_inserts_r3`, `club_exit_r2`) between the club's fixes and the band. Each run gets its own entry when it lands.
+
+## 59. 2026-12-22 — The reel sounds again, take b further off (decisions 32); 29's poster words; the brief accepted and mirrored
+
+- **Ran:** `.venv/bin/python -I scripts/sfx_reel.py pick b audition b` → `audio/sfx/trial/reel_{open,close}_{a,b,c}.wav` (version 2),
+  `audio/sfx/reel_open.wav` and `reel_close.wav` (take b), `review/m4/reel_sounds.wav`, then the labelled `review/m4/reel_sounds.mp4`
+  (slates in `scratch/reel_aud_v2/`). Then `scripts/timing_map.py` and `scripts/audio_edit.py`. Version 1 and its audition are in
+  `archive/m4/sfx_reel_v1/`.
+- **What changed:** every take goes through a small hall (an impulse response of decaying noise, lows 0.75 s and highs 0.35 s,
+  early reflections at 7 to 26 ms, 14 ms pre-delay, wet 0.8 to dry 0.42), then 170 Hz to 2.6 kHz. In the closing, the cut lands on
+  silence: the running projector fades in over 0.6 s (the first 0.25 s after the cut measure −70 LUFS, peak −37 dBFS), the tail
+  leaves the gate at 0.5 s, the slaps fall from 0.6 s, the switch goes off at 0.92 s, and the room has died by 2 s (−93 dBFS in its
+  last 0.1 s). Gains in `config/edl.json`: −4.5 dB (open) and −6.5 dB (close). In the edit the card measures −29.1 LUFS (−26.1 at
+  the old gains; −25.5 for version 1's take a), and 56's black −28.1 (−23.9 before). The edit's gain is still +1.9 dB (−14.4 LUFS,
+  true peak −1.0 dBTP). The room narrows the spectrum (flatness 0.04 for b's opening); its narrow peaks, 16 to 20 dB over the local
+  median, are the claw's 24-a-second comb, as in version 1. Nothing is pitched.
+- **`config/signs.json` `rival_poster` (29):** the rival marquee's line over the five claims (decisions 32).
+- **The brief:** seven of the eight suggestions were still open in the doc; on the human's "changes are good", the agent accepted
+  them (rev 43 to 55). `docs/brief.md` is mirrored at rev 55 (`scripts/mirror_brief.py` now joins adjacent bold runs, which had left
+  `****` in two places). One new suggestion waits: row 48, the band playing (`sg_jcxsaegzyz`, rev 57).
+- **The band brief** (`log/prompts/codex/m3_27_club_band.md`) was changed before its run started: 48 plays from the map, each
+  player only where his stem is heard, and there is no frozen variant.

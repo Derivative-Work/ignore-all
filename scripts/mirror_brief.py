@@ -32,6 +32,7 @@ x = re.sub(r"<cell[^>]*>\s*(<paragraph[^>]*>)?", " ", x).replace("</cell>", " |"
 x = re.sub(r"<codeBlock[^>]*>", "\n\n```\n", x).replace("</codeBlock>", "\n```\n")
 x = re.sub(r"<blockquote[^>]*>", "\n\n> ", x)
 x = re.sub(r"<paragraph[^>]*>", "\n\n", x)
+x = re.sub(r"</bold></text><text[^>]*><bold>", "", x)  # adjacent bold runs (an accepted suggestion inside bold) are one
 x = re.sub(r"</?bold>", "**", x)
 x = re.sub(r"</?code>", "`", x)
 x = re.sub(r"<date[^>]*value='([^']*)'[^>]*/>", r"\1", x)
