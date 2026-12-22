@@ -7,6 +7,7 @@ from random import Random
 import bpy
 from mathutils import Vector as V
 import gr_kit as g
+import gr_clerk as clerk
 from gr_kit import ball, box, rod, roundel, cord, ring, surface, lathe, solid, rounded_path, face_frame
 import sr_kit as k
 from gr_backstage import paint, texture, Patina, lamp, pivot
@@ -424,6 +425,190 @@ def finger(points, r):
         )
 
 
+def pencil_seat(i):
+    """Three opposing flats on the lacquered hexagon, at staggered heights."""
+    from mathutils import Euler
+
+    height, angle = {0: (56, 150), 1: (38, 30), 4: (58, 270)}[i]
+    angle *= pi / 180
+    orientation = Euler(TIP_ANGLE).to_matrix()
+    n = orientation @ V((cos(angle), sin(angle), 0))
+    p = V(TIP_ORIGIN) + orientation @ V((0, 0, height)) + n * (4.51 * cos(pi / 6) + 0.002)
+    return p, n
+
+
+WRIST_PORTS = ((0, 85), (22, 86), (43, 85), (64, 82), (-4, 58))
+
+
+def writing_digit(i, points, r):
+    """Fixed grip of the writing hand. Use the same hinge centres, but stop
+    links at their bearings and run both tendons over the back of the digit."""
+    from mathutils import Matrix
+
+    joints = list(map(V, points))
+    clamped = i in (0, 1, 4)
+    if clamped:
+        seat, n = pencil_seat(i)
+        joints[0] = seat + n * 10
+    directions = [(b - a).normalized() for a, b in zip(joints, joints[1:])]
+    normals = [V((-d.z, 0, d.x)).normalized() for d in directions]
+    radii = [(6.1 if clamped else r * 0.94)] + [r * (0.84 + 0.09 * j) for j in range(3)]
+    for j, (a, b) in enumerate(zip(joints, joints[1:])):
+        d = directions[j]
+        side = normals[j].cross(d)
+        rot = Matrix((-normals[j], side, d)).transposed()
+        # Cut both ends perpendicular to the hinge radius, regardless of
+        # lateral splay. Leave the full pin and both its caps unobstructed.
+        scale = V((d.x, 0, d.z)).length
+        clearance = (radii[j + 1] * 1.02 + 0.003) / scale
+        length = (b - a).length - clearance
+        inset = (radii[j] * 1.02 + 0.003) / scale if j else radii[0] * 0.87
+        center = a + d * ((length + inset) * 0.5)
+        h = length - inset
+        w = r * (0.78 + 0.065 * j)
+
+        def link():
+            def bar(name, loc, dims, m, bevel):
+                o = box(name, loc, dims, m, bevel)
+                for v in o.data.vertices:
+                    v.co.z += (loc[1] + v.co.y) * d.y / scale
+
+            bar("Flexor", (0, 0, 0), (1.24 * w, 1.28 * w, h), blue, min(1.55, h * 0.18))
+            for side_sign in S:
+                bar(
+                    "Cheek",
+                    (0, side_sign * 0.803 * w, 0),
+                    (1.14 * w, 0.33 * w, h * 0.93),
+                    brass,
+                    min(0.92, h * 0.1),
+                )
+                bar(
+                    "Lightening slot",
+                    (0.06 * w, side_sign * 0.982 * w, 0),
+                    (0.25 * w, 0.21, h * 0.56),
+                    oil,
+                    0.08,
+                )
+            for z in ((0 if j == 0 and i in (1, 3) else -0.24 * h), 0.24 * h):
+                thin = i == 1 and j == 0 and z == 0
+                bar(
+                    "Tendon keeper",
+                    ((-0.655 if thin else -0.74) * w, 0, z),
+                    ((0.14 if thin else 0.29) * w, 1.11 * w, min(2, h * 0.25)),
+                    nickel,
+                    0.32,
+                )
+
+        pivot("Phalanx", center, link).rotation_euler = rot.to_euler()
+    for j in range(1, 4):
+        knuckle(joints[j], radii[j])
+    if clamped:
+        o = lathe(
+            "Vulcanised pad",
+            seat,
+            [(0, 0), (1.75, 0), (2.1, 0.3), (4.85, 1.63), (5.61, 3.2), (5.61, 4.4), (0, 4.4)],
+            rubber,
+        )
+        o.rotation_euler = n.to_track_quat("Z", "Y").to_euler()
+        o = lathe(
+            "Terminal shoe",
+            seat,
+            [
+                (0, 4.4),
+                (5.72, 4.4),
+                (6.69, 5.3),
+                (7, 8),
+                (7, 11),
+                (6, 13.8),
+                (4.4, 15.6),
+                (2, 16.6),
+                (0, 16.85),
+            ],
+            brass,
+        )
+        o.rotation_euler = n.to_track_quat("Z", "Y").to_euler()
+    else:
+        ball("Terminal shoe", joints[0], (r * 0.98, r * 0.97, r * 1.23), brass)
+        lathe(
+            "Vulcanised pad",
+            joints[0],
+            [
+                (0, -1.46 * r),
+                (0.4 * r, -1.39 * r),
+                (0.64 * r, -1.22 * r),
+                (0.79 * r, -0.97 * r),
+                (0.79 * r, -0.69 * r),
+                (0, -0.69 * r),
+            ],
+            rubber,
+        )
+
+    # Each pair terminates in its own lane on the wrist block. The thumb
+    # feed returns beneath the palm, clear of the index piston.
+    a = joints[-1]
+    port_y, port_z = WRIST_PORTS[i]
+    b = V((160, port_y, port_z))
+    d = (b - a).normalized()
+    out = V((-d.z, 0, d.x)).normalized()
+    # The piston rod is seated square against the outside of the last
+    # knuckle. Its opposite end plugs into the brass socket at x=157.
+    root = a + d * (radii[-1] * 1.02 + 0.003) / V((d.x, 0, d.z)).length
+    b = b - d * (2 / d.x)
+    shaft = rod(root, b, r * 0.71, blue)
+    # Face the rod normal to the tangent plane at each end.
+    R = shaft.rotation_euler.to_matrix()
+    for v in shaft.data.vertices:
+        axis = V((d.x, 0, d.z)) if v.co.z < 0 else V((1, 0, 0))
+        v.co.z -= axis.dot(R @ V((v.co.x, v.co.y, 0))) / axis.dot(d)
+    rod(root.lerp(b, 0.15), root.lerp(b, 0.79), r * 1.025, brass)
+    for t in (0.18, 0.681, 0.75):
+        rod(root.lerp(b, t), root.lerp(b, t + 0.026), r * 1.09, nickel)
+
+    normals.append(out)
+    # Clear the middle shoe and the folded little finger before passing
+    # the first keeper. Mirror the whole path for the two sides.
+    for side in (-2, 2):
+        anchor = joints[0] + normals[0] * (5.75 if i in (1, 3) else 5)
+        if i == 1:
+            anchor += n * 6.45
+        if i in (2, 3):
+            anchor.z += 3.8
+        wire = [
+            anchor,
+            joints[0]
+            + normals[0] * (r + (3.5 if i in (1, 3) else 1.7))
+            + directions[0] * 2.4
+            + (n * 7.7 if i == 1 else V((0, 0, 5.9 if i == 3 else 0))),
+        ]
+        for j in range(1, 4):
+            a0, a1 = normals[j - 1 : j + 1]
+            lift = radii[j] + 2.55
+            wire.append(joints[j] + (a0 + a1) * (lift / (1 + a0.dot(a1))))
+        wire.extend([a.lerp(b, 0.46) + out * (r + 6), V((158.7, port_y, port_z + 12))])
+        path([p + V((0, side, 0)) for p in wire], 0.78, nickel, 4, "Piano wire")
+
+
+def writing_yoke():
+    # Solid manifold with individual intake collars for the five pistons.
+    box("Conduit", (165, 32, 87), (10, 84, 34), blue, 3)
+    box("Opposition", (165, 2, 58.75), (10, 30, 22.5), blue, 3)
+    for y, z in WRIST_PORTS:
+        rod((157, y, z), (160, y, z), 8.5, brass)
+        rod((158, y, z + 12), (160, y, z + 12), 3.25, steel)
+    for i in range(3):
+        y = 23 + 9 * i
+        rod((165, y, 103), (165, y, 111), 3.74, brass)
+        rod((318, y, 105.5), (318, y, 111), 3.74, brass)
+        path(
+            [(165, y, 111), (165, y, 131), (219, y, 155), (262, y, 155), (318, y, 124), (318, y, 111)],
+            2.6,
+            rubber,
+            12,
+            "Cable",
+        )
+    box("Strain relief", (318, 32, 101), (13, 30, 9), blue, 3)
+
+
 def manipulator(pen):
     wrist = V((189, 32, 89))
     fingers = [
@@ -435,13 +620,16 @@ def manipulator(pen):
     ]
     if pen:
         fingers[:3] = [
-            [(14, 1, 48), (16, 2, 69), (42, 0, 88), (85, 0, 75)],
+            [(14, 1, 48), (16, 2, 73), (42, 0, 88), (85, 0, 75)],
             [(26, 12, 34), (35, 20, 46), (51, 22, 73), (87, 23, 84)],
             [(52, 40, 24), (43, 42, 42), (56, 45, 72), (94, 45, 83)],
         ]
-        fingers[4] = [(27, -12, 43), (54, -27, 32), (98, -29, 49), (135, -10, 66)]
+        fingers[4] = [(27, -12, 43), (54, -27, 32), (98, -29, 49), (128, -20, 62)]
     for i, points in enumerate(fingers):
         r = (8, 8, 7.6, 6.8, 9.5)[i]
+        if pen:
+            writing_digit(i, points, r)
+            continue
         finger(points, r)
         a = V(points[-1])
         b = wrist + V((-14, (-23, 0, 14, 24, -25)[i], 0))
@@ -462,11 +650,14 @@ def manipulator(pen):
                 10,
                 "Extensor",
             )
-    path(
-        [(97, -3, 69), (135, -8, 59), (165, 10, 69), (188, 31, 79), (169, 54, 71), (116, 74, 68)],
-        6,
-        blue,
-    )
+    if pen:
+        writing_yoke()
+    else:
+        path(
+            [(97, -3, 69), (135, -8, 59), (165, 10, 69), (188, 31, 79), (169, 54, 71), (116, 74, 68)],
+            6,
+            blue,
+        )
     knuckle(wrist, 19)
     for s in S:
         box("Wrist fork", (209, 32 + 20 * s, 89), (47, 8, 26), brass, 3)
@@ -481,6 +672,8 @@ def manipulator(pen):
         rod((x - d / 2, 32, 89), (x + d / 2, 32, 89), r, m)
     for x in range(253, 281, 6):
         rod((x, 32, 89), (x + 2, 32, 89), 24, brass)
+    if pen:
+        return
     for i in range(3):
         path(
             [
@@ -836,7 +1029,7 @@ def recorder():
 
 
 def leaf(x, y):
-    curl = max(0, (abs(x) - 52) / 38) ** 3
+    curl = max(0, (abs(x) - 75) / 15) ** 3
     corner = max(0, (x - y - 147) / 61) ** 3
     return (
         x,
@@ -845,37 +1038,28 @@ def leaf(x, y):
     )
 
 
-def shorthand(r, x, y, w):
-    # Joined hooks, backtracks and shallow cuts. There is no alphabet.
-    a = r.uniform(-1, 1)
-    freq = r.uniform(0.66, 2.24)
-    sweep = r.choice(S)
-    return [
-        leaf(
-            x + w * t + 2.8 * sin(t * freq * tau + 0.8) * sin(pi * t),
-            y
-            + 2.3 * sin(t * freq * pi + a)
-            + sweep * (t**3 * 2.6 - 1)
-            + 1.6 * cos(3 * t * pi + a)
-            + 1.4 * sin(12 * t) * t,
-        )
-        for t in [i / 56 for i in range(57)]
-    ]
+# The nib, printed ruling and writing all use the actual top face. Keep the
+# stroke area flat, with the dog-ear and curl outside its contact patch.
+TIP_ANGLE = (0.25, 0.541, 0)
+TIP_ORIGIN = (-4, 12, 0)
+TIP_RADIUS = clerk.TIP_RADIUS
 
 
-def new_line():
-    r = Random(g.seed)
-    return [shorthand(r, x, -28, w) for x, w in [(-74, 12), (-58, 19), (-35, 8), (-23, 16)]] + [
-        [leaf(-60 + 36 * i / 56, -34 + 0.41 * sin(i / 23)) for i in range(57)]
-    ]
+def paper_stock():
+    stock = texture("#d1c6b4", 1.67, 0.73, depth=0.000039)
+    sh = Patina(stock)
+    l = sh.math
+    across = l("ABSOLUTE", l("SUBTRACT", l("ABSOLUTE", sh.x), 0.61))
+    along = l("PINGPONG", l("SUBTRACT", sh.y, clerk.TOP), clerk.PITCH / 2)
+    sh.tint("#97796c", l("MULTIPLY", l("LESS_THAN", along, 0.162), l("LESS_THAN", sh.y, clerk.TOP + 1)))
+    sh.tint("#dd8268", l("LESS_THAN", across, 0.178))
+    return stock
 
 
 def pad():
     def build():
         stock = texture("#d1c6b4", 1.67, 0.73, depth=0.000039)
         edge = texture("#d9bf9c", 0.35, 0.77, (1, 1, 18), 0.000047)
-        ink = paint("#4c393d", 0.7)
-        ruling = paint("#926f66", 0.83)
         box("Pressboard", (0, 0, -11), (183, 239, 2), coral, 0.64)
         box("Block", (0, 0, -6.2), (179, 234, 8), edge, 1.2)
         for i in range(8):
@@ -887,16 +1071,12 @@ def pad():
             surface("Turned pages", stock, 32, 40, page, thickness=0.17)
         surface(
             "Top leaf",
-            stock,
-            84,
-            96,
+            paper_stock(),
+            120,
+            156,
             lambda u, v: leaf((u - 0.5) * 180, (v - 0.5) * 234),
             thickness=0.19,
         )
-        for x in (-0.61, 0.61):
-            cord("Centre rule", [leaf(x, i) for i in range(-117, 118, 2)], 0.19, coral)
-        for i in range(19):
-            cord("Steno rule", [leaf(x, 91 - i * 11) for x in range(-90, 91, 2)], 0.161, ruling)
         for i in range(18):
             x = -81 + i * 9.5
             roundel("Punch", leaf(x, 108), 2.16, 0.21, oil, 0.09)
@@ -909,17 +1089,6 @@ def pad():
             0.78,
             nickel,
         )
-        for i in range(11):
-            for x in (-77, 9):
-                stop = x + U(47, 70)
-                if i in (4, 7) and x > 0:
-                    continue
-                while x < stop - 6:
-                    w = min(stop - x, U(8, 21))
-                    cord("Graphite", shorthand(R, x, 95 - i * 11, w), U(0.27, 0.51), ink)
-                    x += w + U(2.8, 6.1)
-        for i, line in enumerate(new_line()):
-            cord(f"Minute {i}", line, 0.43 if i < 4 else 0.52, ink)
 
     pivot("Notebook", PAD, build)
 
@@ -927,8 +1096,22 @@ def pad():
 def pencil():
     cedar = texture("#c78a57", 1.2, 0.62, (3, 3, 0.1), 0.000042)
     lead = paint("#261b21", 0.48, 0.24)
-    lathe("Point", (0, 0, 0), [(0.17, 0), (0.39, 0.31), (0.94, 4), (1, 7)], lead, 24)
-    lathe("Knife cut", (0, 0, 0), [(0.89, 3.7), (1.13, 4), (3.95, 16), (3.98, 19)], cedar, 12)
+    # A graphite stub worn flat at this writing angle. The foot is parallel
+    # to the paper, including its leading edge, even though the shaft tilts.
+    from mathutils import Euler
+
+    inv = Euler(TIP_ANGLE).to_matrix().transposed()
+
+    def nib(u, v):
+        a = tau * u
+        r, z = [(0.0001, 0), (TIP_RADIUS, 0), (1.64, 0.17), (1.69, 0.52), (1.72, 3.88), (1.72, 5)][
+            round(v * 5)
+        ]
+        p = V((r * cos(a), r * sin(a), z))
+        return inv @ p if v < 0.7 else p
+
+    surface("Point", lead, 64, 5, nib, True)
+    lathe("Knife cut", (0, 0, 0), [(1.72, 3.88), (1.8, 4), (3.95, 16), (3.98, 19)], cedar, 12)
     solid(
         "Lacquer",
         (0, 0, 47),
@@ -939,7 +1122,7 @@ def pencil():
     )
     for i in range(24):
         a = R.randrange(6) * pi / 3
-        z = U(17, 75)
+        z = R.choice((U(20, 32), U(65, 71)))
         cord(
             "Chipped edge",
             [(4.38 * cos(a), 4.38 * sin(a), z + d) for d in (0, U(0.6, 3.9))],
@@ -947,7 +1130,7 @@ def pencil():
             cedar,
         )
     roundel("Crimp", (0, 0, 80), 4.56, 10, brass, 0.44)
-    for z in (76, 77, 78, 82, 84):
+    for z in (78.6, 79.6, 80.6, 82, 84):
         ring((0, 0, z), 4.54, 0.23, nickel)
     roundel("Eraser", (0, 0, 86), 4.27, 6, texture("#a7483b", 1.4, 0.86), 1.43)
 
@@ -955,7 +1138,7 @@ def pencil():
 def pen_hand():
     def grip():
         manipulator(True)
-        pivot("Stub", (-4, 12, 0), pencil).rotation_euler = (0.25, 0.541, 0)
+        pivot("Stub", TIP_ORIGIN, pencil).rotation_euler = TIP_ANGLE
 
     pivot("Writer", PAD + V((-69, -28, 6)), grip)
 

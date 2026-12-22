@@ -13,6 +13,7 @@ Frame numbers are within the shot, at 24 fps. The Hypnotist sings "It (2) keeps 
 - **Legible at full speed:** the words are large on the page and read as the shot plays, not only on pause. Check at **1920x1080**, with a render border, at 1, 42 and 90 and in `r_notepad`: lowercase letters at least 12 px tall where the page is uncovered. The hand may cover some of the line as it writes, but never all of the first line at once.
 - **Nothing else** on the page: no shorthand, scribbles or marks other than the ruled lines and the two lines of writing. Earlier pages that show at the edges are blank.
 - Keep the camera, the hand's rig and the cues as they are; only the hand's writing path changes. Don't change any other shot.
+- **Nothing passes through anything.** The human is watching for colliding geometry. Check every frame of 28 for parts that pass into each other: the fingers, joints and cables of the hand into each other or into the pencil, the pencil's point below the paper or lifting off it while it writes, the hand into the pad. Report what you found and fixed.
 
 **No green anywhere except the probe's LED.** No real logos, marks or trade dress (a name in written text is a mention, as decisions 24 allows). No four-pointed sparkles, asterisks or ray bursts. Nothing goes bright and dark more than three times in a second.
 

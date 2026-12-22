@@ -907,3 +907,24 @@ Human interventions 6.
   assets/gen/blender/lib/tv_hypnotist/%04d.jpg` → 163 frames, 1280x720, 25 fps in the source (12 MB). It is M2's approved
   lip-sync test of shot 8 (production log 14), unchanged; the set turns it black and white.
 - **Signs:** `club_tv` in `config/signs.json`, the prompt under the probe's picture on the club's TV in 5, 6 and 35.
+
+## 45. 2026-12-21 — M3: the clerk's notepad in 28 written in words, and its hand's collisions (Codex, CPU; decisions 24, 25)
+
+- **Brief:** `log/prompts/codex/m3_15_rivals_notepad.md` (with a collision check added from human interventions 16 before it ran),
+  with `review/m3/text_places.jpg` attached, resuming the rivals' session (`01a29633-fef9-7b70-b71b-dbe9a4b70541`) at Extra High with
+  `scratch/codex/run_m3_15.sh`; about 15 minutes, 45.1M input tokens (44.3M cached), 110k output. Report verbatim:
+  `log/codex/m3_15_rivals_notepad_answer.md`.
+- **Before:** 28's stills and `r_notepad` copied to `archive/m3/rivals_r2/` and `archive/m3/rivals_1080_r2/`.
+- **Made:** the shorthand gives way to `clerk_notepad` in pencil: a new `blender/lib/gr_clerk.py` draws the writing and the pencil's
+  path; `blender/lib/gr_rivals.py`, `blender/rivals.py`, `blender/build_rivals.py`. Stills at 1280x720 and 64 samples: 28 at 1, 42,
+  74 and 90 and `r_notepad`, in `assets/gen/blender/m3/rivals/` (23 s); all 90 frames at 640x360 (78 s). Peak RSS 2.6 GB. Remade:
+  `review/m3/rivals_28.jpg`, `rivals.jpg`.
+- **Timing:** the quotation is on the page at 1; "Nothing" is written 42 to 66, "amiss" 68 to 84, the full stop 85 to 86.
+- **Legibility (Codex's measure, 1080p):** smallest lowercase 17 px at 1, 27 at 42, 33 at 90, 28 in `r_notepad`.
+- **Collisions:** the pencil grip, overlapping actuator sleeves and crossing tendons were corrected; all 90 frames pass Codex's
+  clearance check, and the graphite stays within the pencil's tip.
+- **Checked by the agent:** the strip reads word for word, the first line from 1 and "Nothing amiss." on "amiss". The hand covers part
+  of the quotation from 38 to 66 but never its first word.
+- **Code read:** `build_rivals.py` runs the repository's own Python on `gr_clerk.py` to draw the writing, as it already did for the
+  plate; no network or other new calls.
+- **Left:** nothing found; the writing follows the pad's ruled lines in perspective (`scratch/rv/words/crops/28_090.png`).

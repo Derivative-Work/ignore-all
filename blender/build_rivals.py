@@ -150,6 +150,10 @@ def main():
         import subprocess
 
         subprocess.run([str(g.k.ROOT / ".venv/bin/python"), "-B", __file__, "--plate"], check=True)
+    if "preview" not in opts or "Pad" in opts["preview"]:
+        import subprocess
+
+        subprocess.run([str(g.k.ROOT / ".venv/bin/python"), "-B", rv.clerk.__file__], check=True)
     assets = []
     for name in opts.get("preview", ",".join(rv.PARTS)).split(","):
         rv.R.seed(g.seed)

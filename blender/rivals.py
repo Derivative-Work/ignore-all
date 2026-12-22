@@ -14,7 +14,7 @@ import gr_rivals as rv
 
 LENGTH = {"27": 93, "28": 90, "30": 98, "31": 49}
 TILT, APPROACH, SETTLE, CLICKS, LAST_CLICK = 34, 38, 47, 48, 82
-WRITE, UNDERLINE = 42, 74
+APPROACH_PAGE, WRITE, CLEAR_PAGE = 23, rv.clerk.WRITE, 90
 GRAND, HEAD = 61, 87
 TWITCH, EAR = (10, 30), 39
 CUES = {"27": CLICKS, "28": WRITE, "30": GRAND, "31": EAR}
@@ -163,41 +163,75 @@ def key_wrist(p, f):
     yoke.keyframe_insert("location", index=1, frame=f)
 
 
-STROKES = [(WRITE, 46), (47, 54), (55, 59), (60, 67), (UNDERLINE, 81)]
+class Clerk:
+    """Read the font mask and pencil path from the same subframe clock."""
 
+    def __init__(self):
+        import numpy as np
 
-def paper(f):
-    for i, (a, b) in enumerate(STROKES):
-        line = O[f"Minute {i}"]
-        line.hide_render = f < a
-        line.data.bevel_factor_mapping_end = "RESOLUTION"
-        line.data.bevel_factor_end = max(0, min(1, (f - a) / (b - a)))
+        c = rv.clerk
+        with np.load(c.CACHE) as data:
+            self.path = data["path"]
+            self.times = self.path[:, 2].tolist()
+            self.lifts = set(data["starts"])
+            pixels = np.zeros((c.H * c.W, 4), dtype="f")
+            pixels[:, 3] = 1
+            pixels[data["offset"], 0] = data["strength"]
+            pixels[data["offset"], 1] = data["when"] / 128
+        im = bpy.data.images.new("Clerk graphite", width=c.W, height=c.H, float_buffer=True)
+        im.colorspace_settings.name = "Non-Color"
+        im.pixels.foreach_set(pixels.ravel())
+        im.update()
+        sh = rv.Patina(O["Top leaf"].active_material)
+        uv = sh.node("VectorMath", operation="MULTIPLY_ADD")
+        sh.set(uv.inputs[0], sh.xyz)
+        sh.set(uv.inputs[1], (1 / 180, 1 / 234, 0))
+        sh.set(uv.inputs[2], (0.5, 0.5, 0))
+        tex = sh.node("TexImage", image=im, extension="CLIP", interpolation="Closest")
+        sh.set(tex.inputs[0], uv.outputs[0])
+        ink = sh.node("SeparateXYZ")
+        sh.set(ink.inputs[0], tex.outputs[0])
+        self.clock = sh.node("Value").outputs[0]
+        visited = sh.math("LESS_THAN", ink.outputs[1], self.clock)
+        sh.tint("#271e26", sh.math("MULTIPLY", ink.outputs[0], visited))
+
+    def paper(self, f):
+        self.clock.default_value = (f + 0.00001) / 128
+
+    def point(self, t):
+        from bisect import bisect_right
+
+        def at(i):
+            return V(rv.leaf(*self.path[i, :2]))
+
+        if t < WRITE:
+            u = ease(t, APPROACH_PAGE, WRITE)
+            return V((32, -69, 13)).lerp(at(0), u) + V((0, 0, 9 * sin(pi * u) ** 2))
+        if t >= rv.clerk.STOP:
+            return at(-1) + V((21, -7, 15)) * ease(t, rv.clerk.STOP, CLEAR_PAGE)
+        j = bisect_right(self.times, t)
+        a, b = self.times[j - 1 : j + 1]
+        if j in self.lifts:
+            u = ease(t, a, b)
+            return at(j - 1).lerp(at(j), u) + V((0, 0, min(4, 3 * (b - a)) * sin(pi * u) ** 2))
+        return at(j - 1).lerp(at(j), (t - a) / (b - a))
+
+    def place(self, t):
+        O["Writer"].location = rv.PAD + self.point(t) - V(rv.TIP_ORIGIN)
+
+    def keys(self):
+        # Include the ends of even the very short strokes and every lift.
+        o = O["Writer"]
+        frames = {j / 48 for j in range(APPROACH_PAGE * 48, CLEAR_PAGE * 48 + 1)}
+        frames.update(round(t, 5) for span in rv.clerk.SPANS for t in span)
+        for t in sorted(frames):
+            self.place(t)
+            o.keyframe_insert("location", frame=t)
+        o.cycles.motion_steps = 4
 
 
 def write_keys():
-    lines = rv.new_line()
-
-    def point(t):
-        last = V(lines[0][0]) + V((30, 26, 19))
-        prev = 23
-        for line, (a, b) in zip(lines, STROKES):
-            if t < a:
-                u = ease(t, prev, a)
-                p = last.lerp(V(line[0]), u)
-                p.z += sin(pi * u) * min(10, 2 * (a - prev))
-                return p
-            if t < b:
-                j = (t - a) / (b - a) * (len(line) - 1)
-                return V(line[int(j)]).lerp(V(line[int(j) + 1]), j % 1)
-            last = V(line[-1])
-            prev = b
-        return last + V((12, 3, 13)) * ease(t, 81, 89)
-
-    for j in range(22 * 4, 91 * 4):
-        f = j / 4
-        o = O["Writer"]
-        o.location = rv.PAD + point(f) + V((4, -12, 0))
-        o.keyframe_insert("location", frame=f)
+    clerk.keys()
     for s in (-1, 1):
         o = O["Reel " + str(s)]
         for f in range(0, 92):
@@ -212,6 +246,7 @@ def light_desk():
 
 
 def setup(view, scene):
+    global clerk
     scene.world = bpy.data.worlds.new("Studio bounce")
     scene.world.color = (0.24, 0.23, 0.25)
     scene.view_settings.view_transform = "Standard"
@@ -244,6 +279,8 @@ def setup(view, scene):
         light_desk()
     else:
         rv.studio_light()
+    if view in ("28", "r_notepad"):
+        clerk = Clerk()
     if view == "28":
         write_keys()
         scene.render.use_motion_blur = True
@@ -275,10 +312,10 @@ def action(view, f):
             0.52 + 0.39 * sin(0.218 * t + 0.47) + 0.085 * sin(0.42 * t + 0.54)
         )
     if view == "28":
-        paper(f)
-    if view == "r_notepad" and "Minute 0" in O:
-        for i in range(5):
-            O[f"Minute {i}"].hide_render = True
+        clerk.paper(f)
+    if view == "r_notepad":
+        clerk.paper(CLEAR_PAGE)
+        clerk.place(CLEAR_PAGE)
 
 
 def render(opts):
