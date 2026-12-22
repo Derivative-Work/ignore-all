@@ -904,7 +904,7 @@ def wax(number):
     pressure = tex.outputs["Alpha"]
     relief = sh.node("Bump")
     sh.set(relief.inputs["Height"], pressure)
-    sh.set(relief.inputs["Distance"], 0.00045)
+    sh.set(relief.inputs["Distance"], 0.00019)
     sh.set(relief.inputs["Strength"], 0.62)
     sh.set(bs.inputs["Normal"], relief.outputs[0])
     sh.set(bs.inputs["Coat Normal"], relief.outputs[0])
@@ -922,13 +922,33 @@ def wax(number):
 
 def mirror():
     box("Backboard", (0, 0.045, CENTRE), (2.599, 0.061, 1.301), shell, 0.012)
-    silver = edge(
-        texture("#f4e9e2", 151, 0.026, (1, 1, 1), 0.000002, 1), 2.34, 1.04, "#211522", 0.007, 0.051
-    )
+    silver = texture("#fbf4eb", 151, 0.026, (1, 1, 1), 0.000002, 1)
     for e, a in zip(silver.node_tree.nodes["Color Ramp"].color_ramp.elements, [0.976, 1.015]):
         e.color = (*[v * a for v in k.lin("#fbf4eb")[:3]], 1)
-    box("Silvered glass", (0, 0.009, CENTRE), (2.34, 0.008, 1.04), silver, 0.003)
-    tarnish = [paint(c, 0.64, 0.38) for c in ["#584137", "#7d6551", "#4a2d28"]]
+    # Ground glass with a shallow facet, eased at each end of the cut.
+    rings = [(0.012, 0.005), (0.011, 0.00509), (0.0018, 0.0071), (0.0005, 0.00761), (0, 0.0083)]
+    corners = [(-1, -1), (1, -1), (1, 1), (-1, 1)]
+    points = [(sx * (1.17 - r), y, sz * (0.52 - r)) for r, y in rings for sx, sz in corners]
+    faces = [(0, 1, 2, 3)]
+    for i in range(0, len(points) - 4, 4):
+        for j in range(4):
+            a, b = i + j, i + (j + 1) % 4
+            faces.append((a, a + 4, b + 4, b))
+    pane = g.mesh("Silvered glass", (0, 0, CENTRE), silver, points, faces)
+    # The arris scatters light along the inside of the bevel.
+    pane.data.materials.append(paint("#f4e1cd", 0.25, 0.57, 1.73))
+    for facet in pane.data.polygons[1:5]:
+        facet.material_index = 1
+    # The backing shows through pinholes in the silver. Its diffuse fill
+    # represents daylight scattered inside the glass, even under the lip.
+    backing = texture("#9d8670", 26, 0.92, (1, 2, 13))
+    p = Patina(backing)
+    p.tint("#76554a", p.mask(p.noise(17, (1, 1, 18)), 0.44, 4))
+    p.set(p.bs.inputs["Emission Color"], p.base.links[0].from_socket)
+    p.set(p.bs.inputs["Emission Strength"], 4.1)
+    backing.cycles.emission_sampling = "NONE"
+    box("Silver backing", (0, 0.013, CENTRE), (2.34, 0.002, 1.04), backing)
+    tarnish = [paint(c, 0.58, 0.18) for c in ["#ad9c91", "#c9bcae", "#897669"]]
     for j in range(405):
         x, z = U(-1.165, 1.165), U(-0.51, 0.51)
         d = 0.004 + R.expovariate(94)
@@ -938,7 +958,7 @@ def mirror():
             x = R.choice([-1, 1]) * (1.17 - d)
         if x > 0.65 and z < -0.18:
             continue
-        chip(x, 0.00489, CENTRE + z, U(0.0005, 0.0047), U(0.0003, 0.0031), R.choice(tarnish))
+        chip(x, 0.00489, CENTRE + z, U(0.0003, 0.0018), U(0.0002, 0.0013), R.choice(tarnish))
     foxing(silver)
     face_frame(0, 0, CENTRE, 2.474, 1.174, 0.134, ivory, 0.076)
     for w, h, m, r in [
@@ -1477,78 +1497,110 @@ def hairbrush():
     pivot("Hairbrush", (0.438, -0.471, TOP), brush, -0.411)
 
 
-def towel(fitted=False):
-    linen = texture("#ebd6b9", 187, 0.847, (1, 1, 2), 0.00091, pile=0.41)
-    stripe = texture("#8f2b32", 219, 0.799, depth=0.00054, pile=0.29)
-    g.weave(linen, 0.00165, 0.00026)
-    # Two unequal leaves over a round nosing. Small air pockets on the
-    # horizontal section turn into deep flutes hanging free of the drawers.
-    for j in range(2):
+RAIL = (1.064, -0.764, 0.749)
 
-        def terry(u, v, d=0):
-            # On the second night let the upper leaf follow the folds
-            # underneath it. Stop short of the hem of the longer leaf.
-            if fitted and j:
-                v = 0.037 + v * 0.825
-            offset = 0 if fitted else j
-            phase = 18 * u + 0.817 * sin(23 * u + 2 * v) + 2.5 * sin(v * 5 + u) + 1.44
-            f = sin(phase) + 0.43 * cos(37 * u + 6 * v) + 0.19 * cos(67 * u - 2 * v)
-            k = min(1, max(0, (v - 0.46) / 0.13))
-            a = pi / 2 * k
-            gath = max(0, (v - 0.59) / 0.41)
-            spread = (1 - 0.139 * sin(4 * v + 0.41)) * (1 - offset * 0.076)
-            x = 1.067 + (u - 0.5) * 0.372 * spread + 0.032 * sin(v * 6.76 + 1.1 * u) + 0.017 * offset
-            drop = (
-                0.278
-                + 0.077 * (u - 0.51)
-                + 0.037 * sin(5 * u + 0.91)
-                + 0.012 * cos(13 * u + 0.317)
-                + 0.013 * f
-                - 0.042 * offset
-            )
-            h = (
-                min(1, 12 * v)
-                * (1 - k)
-                * (
-                    0.006 * (f + 1.54)
-                    + 0.022 * exp(-(((v - 0.24 - 0.166 * u) * 12) ** 2)) * (1 + cos(11 * u + 6 * v))
-                )
-            )
-            fold = (
-                0.067
-                + h
-                + ((0.009 + 0.01 * k) * j if fitted else (0.006 + 0.007 * k) * j)
-                + d
-                + (0.006 + 0.023 * gath) * f * k
-                + 0.038 * gath
-            )
-            y = (
-                -0.612
-                + (0.389 + 0.053 * cos(5 * u) + offset * 0.023) * max(0, 1 - v / 0.46)
-                - fold * sin(a)
-            )
-            z = TOP - 0.063 + fold * cos(a) - gath * drop
-            return (x, y - 0.007 if fitted else y, z + 0.0018 if fitted else z)
 
-        surface("Turkish towel", linen, 142, 132, terry, thickness=-0.0047)
-        for v, width in [(0.866, 0.016), (0.894, 0.006), (0.835, 0.005)]:
-            surface("Woven stripe", stripe, 142, 6, lambda x, y: terry(x, v + width * y, 0.00058))
-        for v in [0.807, 0.923, 0.982, 1]:
-            cord("Herringbone hem", [terry(i / 181, v, 0.00055) for i in range(182)], 0.00206, linen)
-        for i in range(117):
-            x, y, z = terry(i / 117, 1)
-            h = U(0.005, 0.012)
-            cord(
-                "Selvedge loop",
-                [
-                    (x, y, z),
-                    (x + U(-0.004, 0.002), y + 0.002, z - h),
-                    (x + 0.003, y, z - h * 0.96),
-                    (x + 0.0026, y, z),
-                ],
-                0.00064,
-                linen,
+def towel_rail():
+    x, y, z = RAIL
+    rod((x - 0.233, y, z), (x + 0.233, y, z), 0.011, brass, "Towel bar")
+    for side in (-1, 1):
+        xx = x + 0.223 * side
+        disk((xx, -0.646, z), 0.024, 0.007, brass, 0.002)
+        disk((xx, -0.652, z), 0.016, 0.006, gold, 0.002)
+        rod((xx, -0.655, z), (xx, y, z), 0.009, brass, top=0.007)
+        ball("Rail elbow", (xx, y, z), (0.016,) * 3, brass)
+        for r, b, dx in [(0.0114, 0.0016, 0.02), (0.0111, 0.001, 0.025)]:
+            ring((xx - dx * side, y, z), r, b, gold).rotation_euler.y = pi / 2
+
+
+def towel():
+    # One continuous bath loop weave. The two hems are at different
+    # heights. The damp pile is flattened in the border and on the bar.
+    cotton = texture("#f4e6d7", 367, 0.92, (1.7, 1, 1.1), 0.0018, pile=0.38)
+    p = Patina(cotton)
+    nap = p.noise(432, (1.47, 1, 1))
+    p.tint("#ae9383", p.mask(nap, 0.53, 2.3))
+    p.relief(nap, 0.0018, 0.89)
+    band = texture("#952436", 193, 0.76, depth=0.00022, pile=0.13)
+    hem = texture("#e4cdb6", 220, 0.83, depth=0.00026, pile=0.18)
+    for mat in (hem, band):
+        g.weave(mat, 0.0018, 0.00046)
+    # Crosswise rows every 2 mm with a finer sampling around the turn.
+    n, front, arc, back = 180, 180, 40, 217
+    h = front + arc + back
+
+    def cloth(u, j, extra=0):
+        a = pi * min(1, max(0, (j - front) / arc))
+        rear = j > front + arc
+        t = max(0, front - j, j - front - arc)
+        f = t / (back if rear else front)
+        inset = min(j, h - j)
+        # Two deep pleats pull in towards the middle as the ends hang.
+        phase = u + 0.024 * f * sin(4 * u + 3 * f) + 0.023 * rear * f
+        valley = exp(-(((phase - 0.285) / 0.073) ** 2))
+        crest = exp(-(((phase - 0.634) / 0.11) ** 2))
+        fold = (
+            0.019 * valley
+            - 0.018 * crest
+            + 0.009 * sin(17 * phase + 2.6 * f)
+            + 0.0045 * sin(32 * u + 1.39 * f)
+        )
+        drop = t * 0.002 + f * ((u - 0.53) * (-0.015 if rear else 0.022) + 0.0013 * cos(6 * phase))
+        fold *= (1 - exp(-f * 5)) * (0.64 if rear else 1) * (1 - 0.34 * f**3)
+        lift = 0.0016 * (1 + cos(19 * u + 0.74)) * exp(-(((u - 0.27) / 0.32) ** 2))
+        r = 0.0141 + lift + extra
+        if inset <= 6:
+            r += 0.001
+        elif 14 <= inset <= 31:
+            r -= 0.00082
+        x = (u - 0.5) * (0.371 - 0.037 * f) + 0.007 * f - 0.006 * f * sin(4 * phase + 2 * f)
+        y = -(r + f * 0.006) * cos(a) + fold
+        z = r * sin(a) - drop
+        return x, y, z
+
+    obj = surface("Cotton terry", cotton, n, h, lambda u, v: cloth(u, v * h), thickness=0.005)
+    obj.modifiers["Backing"].offset = 0
+    obj.data.materials.append(hem)
+    obj.data.materials.append(band)
+    for face in obj.data.polygons:
+        j, i = divmod(face.index, n)
+        end = min(j, h - 1 - j)
+        if min(i, n - 1 - i) < 2 or end < 6:
+            face.material_index = 1
+        elif 14 <= end < 31:
+            face.material_index = 2 if 18 <= end < 27 or end in (15, 29) else 1
+    for j in (1, 5, 14, 31, h - 31, h - 14, h - 5, h - 1):
+        cord("Hem stitching", [cloth(i / n, j, 0.00245) for i in range(n + 1)], 0.00058, hem)
+    for u in (0, 1):
+        cord("Bound selvedge", [cloth(u, j) for j in range(h + 1)], 0.00262, hem)
+    # Loose loops of yarn stand proud of the nap, particularly at the
+    # edges. Batch the fibres into one curve to keep the scene light.
+    rng = Random(g.seed)
+    loops = bpy.data.curves.new("Pile loops", "CURVE")
+    loops.dimensions = "3D"
+    loops.bevel_depth = 0.00022
+    loops.bevel_resolution = 0
+    loops.materials.append(cotton)
+    for i in range(6400):
+        u = rng.uniform(0.015, 0.985)
+        j = rng.uniform(6, front + arc)
+        if 13 < j < 32:
+            continue
+        height = rng.uniform(0.003, 0.0041)
+        curl = rng.uniform(-0.003, 0.003)
+        line = loops.splines.new("POLY")
+        line.points.add(4)
+        for idx, point in enumerate(line.points):
+            a = idx * pi / 4
+            point.co = (
+                *cloth(
+                    u + curl * sin(a) + 0.0014 * cos(a),
+                    j + 0.37 * cos(a),
+                    0.002 + (height - 0.002) * sin(a),
+                ),
+                1,
             )
+    g.attach(bpy.data.objects.new("Uncut pile", loops))
 
 
 def wig():
@@ -1684,155 +1736,290 @@ def coat():
 
     chair()
     first_piece = len(g.current.objects)
-    wool = texture("#292639", 243, 0.779, (1.7, 1, 1.1), 0.00041, pile=0.202)
-    g.weave(wool, 0.00153, 0.00021)
-    felt = texture("#383345", 282, 0.674, depth=0.00032, pile=0.327)
-    satin = texture("#643549", 112, 0.358, (1, 1, 0.13), 0.00009, 0.093, pile=0.12)
-    stitch = paint("#70616b", 0.783)
-    horn = texture("#392023", 89, 0.294, (8, 1, 1))
 
-    def fall(u, v):
-        x = 2 * u - 1
-        turn = pi * min(1, max(0, (v - 0.641) / 0.19))
-        p = 22 * u + 1.54 * sin(12 * u + 2.73 * v) + cos(4.54 * v + 21 * u)
-        gathers = (
-            0.016 * sin(p) + 0.009 * cos(38 * u + 1.44 * sin(v * 5)) + 0.006 * cos(67 * u - 5 * v)
+    def tweed(c):
+        m = texture(c, 276, 0.79, (1.7, 1, 1.1), 0.00048, pile=0.18)
+        g.weave(m, 0.0022, 0.00037)
+        p = Patina(m)
+        nap = p.noise(473, (1, 1, 0.72))
+        p.tint("#5b241c", p.mask(nap, 0.50, 3.7))
+        p.tint("#e4a66e", p.mask(nap, 0.599, 4.2))
+        p.relief(nap, 0.0008, 0.64)
+        return m
+
+    wool = tweed("#b66736")
+    felt = tweed("#a4532f")
+    satin = texture("#71243a", 155, 0.442, (1, 1, 0.26), 0.00008, 0.097, pile=0.14)
+    stitch = paint("#e69d64", 0.77)
+    piping = paint("#72351e", 0.77)
+    horn = texture("#3e1c20", 93, 0.255, (11, 1, 1))
+
+    def panel(x, v, d=0):
+        # v measures the drop from the shoulder. Negative values carry
+        # the back over the rounded crest, nearly to the seat cushion.
+        a = pi * max(0, min(1, -v / 0.31))
+        t = max(0, v, -v - 0.31)
+        front = max(v, 0)
+        hip = exp(-(((v - 0.58) / 0.32) ** 2))
+        side = x * (0.249 + 0.056 * t**1.43 - 0.009 * hip)
+        lean = -0.013 + 0.029 * t + 0.011 * sin(6 * t + 1.48) - 0.01 * sin(a)
+        p = 11 * x + 3 * t + 0.8 * sin(9 * x + 4 * t)
+        ease = 0.014 * sin(p) + 0.008 * sin(22 * x + 3 * t) + 0.004 * sin(31 * x - 4 * t)
+        # Longer hanging flutes below the waist, short bias creases
+        # where the weight pulls at the armholes.
+        tension = exp(-(((v - 0.216) / 0.2) ** 2)) * x * x
+        ripple = 0.012 * tension * sin(39 * v - 9 * abs(x) + x) + 0.005 * sin(50 * v - 6 * x) * hip
+        folds = ease * (0.38 + 0.76 * t) + ripple + 0.011 * sin(7 * x - 2 * t) * t
+        r = 0.116 + folds + d + 0.018 * t + 0.012 * sin(3 * x + 2 * t) * hip
+        y = -0.237 - r * cos(a) - 0.06 * max(0, -v - 0.31) * (1 + 0.31 * sin(p))
+        z = (
+            0.959
+            + sin(a) * (0.050 + 0.56 * folds + d)
+            - 0.69 * t
+            + 0.049 * front * x
+            - 0.027 * abs(x) ** 9 * (1 - 0.861 * sin(a))
+            - 0.013 * sin(3 * x + 5 * t) * t
+            + ease * front**3
         )
-        y = -0.241 - 0.115 * cos(turn) + gathers * (1 - v) ** 0.51
-        y -= 0.027 * max(0, 1 - v * 1.52) * cos(11 * u + 3 * v)
-        z = 0.295 + 1.096 * min(0.641, v) + 0.047 * sin(turn) - max(0, v - 0.831) * 2.24
-        z += 0.012 * x - 0.083 * x**6 + 0.023 * gathers + 0.029 * sin(p) * (1 - v) ** 3
-        x = x * (0.315 - 0.072 * v) + 0.018 * sin(v * 8 + 1.32) + 0.022 * (1 - v)
-        return (x, y, z)
+        return V((side + lean, y, z))
 
-    surface("Overcoat", wool, 148, 127, fall, thickness=0.005)
-    for u in [0.008, 0.364, 0.994]:
-        cord("Felled seam", [fall(u, j / 147) for j in range(148)], 0.00188, felt)
-    for v in (0.008, 0.031, 0.983):
-        cord("Turned hem", [fall(i / 171, v) for i in range(172)], 0.00189, felt)
+    def line(name, fn, r, mat, n=90, loop=False):
+        return cord(name, [fn(i / n) for i in range(n + int(not loop))], r, mat, loop)
 
-    # The neck is pulled over the chair back and the lapels fall open.
-    def roll(u, v):
+    def layer(name, m, fn, n, h, thickness=0.003, wrap=False):
+        o = surface(name, m, n, h, fn, wrap, thickness)
+        o.modifiers["Backing"].offset = 0
+        return o
+
+    layer("Camel overcoat", wool, lambda u, v: panel(2 * u - 1, 1 - v * 1.81), 170, 204, 0.006)
+    for t in (0.99, 0.968, -0.804, -0.78):
+        line("Turned hem", lambda u: panel(2 * u - 1, t, 0.003), 0.0011, felt)
+    line("Centre back seam", lambda v: panel(0, -0.269 - v * 0.539, 0.003), 0.0014, piping)
+    line("Back yoke", lambda u: panel(2 * u - 1, -0.39 + 0.041 * cos(tau * u), 0.003), 0.0014, felt)
+    for s in [-1, 1]:
+        for x in (0.98, 0.55):
+            line(
+                "Shaped side seam",
+                lambda u: panel(
+                    s * (x + 0.028 * sin(7 * u)) if x < 0.9 else s * x, 1 - u * 1.81, 0.003
+                ),
+                0.0013,
+                felt,
+                150,
+            )
+        line(
+            "Shoulder seam",
+            lambda u: panel(s * (0.32 + 0.68 * u), -0.19 + 0.055 * u, 0.003),
+            0.0013,
+            piping,
+        )
+
+    # Open throat, with the centre pleat in the silk lining pulled over
+    # the chair back. The collar follows the same curved neck opening.
+    def opening(v):
+        return 0.387 * max(0, 1 - v / 0.493) ** 0.81
+
+    def inside(u, v):
+        x = 2 * u - 1
+        t = -0.236 * sqrt(max(0, 1 - x * x)) * (1 - v) + v * 0.488
+        fold = (
+            0.007
+            + 0.003 * sin(10 * x + 6 * v)
+            + 0.001 * cos(18 * x - 3 * v)
+            + 0.004 * exp(-(((x - 0.03) / 0.09) ** 2))
+        )
+        return panel(x * opening(max(0, v * 0.488)), t, 0.006 + fold * sin(pi * u))
+
+    layer("Wine silk yoke", satin, inside, 92, 96, 0.0018)
+    line("Box pleat", lambda v: inside(0.499, v), 0.001, leather)
+    line("Neck tape", lambda u: inside(u, 0), 0.002, piping)
+
+    def collar(u, v):
         a = pi * u
-        return (
-            -0.022 - (0.101 + v * 0.037) * cos(a),
-            -0.36 + (0.176 + 0.035 * v) * sin(a) - v * 0.018,
-            1.011 + 0.031 * sin(a) + 0.069 * v - 0.019 * v * cos(6 * u) + 0.005 * cos(19 * u + 2 * v),
+        t = -0.236 * sin(a)
+        base = panel(-0.386 * cos(a), t, 0.006)
+        roll = 0.015 * v + 0.006 * sin(pi * v)
+        return base + V(
+            (
+                -roll * cos(a),
+                roll * sin(a) - 0.028 * v * cos(a) ** 2,
+                (0.057 + 0.006 * cos(a) + 0.004 * sin(13 * u)) * v,
+            )
         )
 
-    surface("Stand collar", felt, 96, 29, roll, thickness=0.006)
-    for v in [0.079, 0.944]:
-        cord("Collar seam", [roll(i / 103, v) for i in range(104)], 0.00122, stitch)
+    layer("Collar stand", felt, collar, 104, 30, 0.0055)
 
-    def lining(u, v):
-        x = 2 * u - 1
-        turn = pi * min(1, v * 2)
-        t = max(0, v * 2 - 1)
-        width = 0.102 * (1 - t) ** 0.768
-        wrinkle = 0.006 * sin(16 * u + cos(10 * v)) + 0.004 * sin(31 * u + 5 * v)
-        top = V(roll(u, 0.193))
-        chest = V(
-            (-0.022 + width * x, -0.39 - 0.027 * t + wrinkle, 0.996 - 0.289 * t + wrinkle * (1 - t))
+    def turnover(u, v):
+        a = pi * u
+        return collar(u, 1) + V(
+            (
+                -cos(a) * (0.006 + 0.052 * v),
+                sin(a) * (0.005 + 0.058 * v) - 0.016 * v * cos(a) ** 2,
+                0.009 * sin(pi * v) - 0.052 * v,
+            )
         )
-        p = top.lerp(chest, min(1, 2 * v))
-        p.z += sin(turn) * (0.047 + wrinkle)
-        return p
 
-    surface("Satin lining", satin, 75, 83, lining, thickness=0.002)
-    cord("Collar join", [lining(i / 67, 0.019) for i in range(68)], 0.0011, felt)
-    cord(
-        "Hanging loop",
-        [
-            (-0.033 + 0.033 * t, -0.184 - 0.017 * sin(pi * t), 1.058 + 0.035 * sin(pi * t))
-            for t in (j / 35 for j in range(36))
-        ],
-        0.0038,
+    layer("Folded collar", wool, turnover, 112, 24, 0.005)
+    line("Collar edge", lambda u: turnover(u, 0.99), 0.0023, felt)
+    line("Collar welt", lambda u: turnover(u, 0.926) + V((0, 0, 0.002)), 0.00084, stitch)
+    line("Collar roll", lambda u: collar(u, 1), 0.003, felt)
+    line(
+        "Hanger loop",
+        lambda u: (
+            collar(0.421 + 0.122 * u, 0.69) + V((0, -0.022 * sin(pi * u), -0.021 * sin(pi * u)))
+        ),
+        0.0035,
         leather,
     )
-    for s in [-1, 1]:
 
-        def edge_points(points):
-            return [(-0.022 + s * x, y, z + 0.019 * s * x * 5) for x, y, z in points]
-
-        facing(
-            "Velvet collar",
-            (
-                edge_points([(0.103, -0.352, 1.018), (0.086, -0.379, 0.979), (0.078, -0.396, 0.947)]),
-                edge_points([(0.139, -0.378, 1.08), (0.166, -0.396, 1.008), (0.18, -0.409, 0.961)]),
-            ),
-            felt,
-            0.0046,
-            stitch,
-        )
-        facing(
-            "Notched lapel",
-            (
-                edge_points(
-                    [
-                        (0.085, -0.393, 0.97),
-                        (0.072, -0.405, 0.93),
-                        (0.035, -0.416, 0.841),
-                        (0.002, -0.416, 0.702),
-                    ]
-                ),
-                edge_points(
-                    [
-                        (0.129, -0.413, 0.941),
-                        (0.163, -0.421, 0.939),
-                        (0.101, -0.426, 0.829),
-                        (0.004, -0.418, 0.698),
-                    ]
-                ),
-            ),
-            felt,
-            0.0051,
-            stitch,
-        )
-
-        def sleeve(u, v):
-            a = tau * u + 0.279 * s * v
-            b = exp(-(((v - 0.521) / 0.174) ** 2))
-            crease = (
-                0.006 * sin(49 * v + 2.47 * sin(a + 1.42 * v) + s) + 0.003 * cos(74 * v + 2 * a)
-            ) * b
-            r = (
-                0.048 + 0.029 * v + 0.009 * sin(3 * a + 5 * v) + 0.006 * cos(7 * a + v) + crease
-            ) * min(1, (1 - v) * 9) ** 0.38
-            return (
-                s * (0.204 + 0.087 * sin(2.81 * v + 0.197 * s) + 0.041 * s * (1 - v))
-                + r * cos(a)
-                - 0.019,
-                -0.351
-                - 0.086 * (1 - v) ** 1.341
-                + 0.019 * sin(v * 4.6 + s * 1.31)
-                + 0.55 * r * sin(a),
-                0.324 + 0.704 * v + 0.037 * s * (1 - v) - 0.016 * cos(a) * (1 - v) ** 2,
+    # The buttons are dark horn with a recessed well, holes and thread.
+    def button(p, r, tangent):
+        start = len(g.current.objects)
+        x, y, z = p
+        disk((x, y - r * 0.19, z), r, r * 0.39, horn, r * 0.117)
+        ring((x, y - r * 0.39, z), r * 0.80, r * 0.095, horn).rotation_euler.x = pi / 2
+        for i in (-1, 1):
+            for j in (-1, 1):
+                disk(
+                    (x + r * 0.238 * i, y - r * 0.389, z + r * 0.238 * j), r * 0.121, r * 0.041, coal
+                )
+            rod(
+                (x - r * 0.238, y - r * 0.433, z + r * 0.238 * i),
+                (x + r * 0.238, y - r * 0.433, z + r * 0.238 * i),
+                r * 0.065,
+                piping,
             )
 
-        surface("Hanging sleeve", wool, 89, 107, sleeve, True, 0.0037)
-        surface(
-            "Silk cuff lining", satin, 89, 20, lambda u, v: sleeve(u, 0.104 * v), True, 0.004
-        ).location.z = -0.004
-        for v in [0.013, 0.089]:
-            cord("Cuff", [sleeve(i / 92, v) for i in range(92)], 0.0019, felt, True)
-        cord("Sleeve seam", [sleeve(0.737, j / 121) for j in range(122)], 0.00164, felt)
+        angle = tangent.to_2d().angle_signed(V((1, 0)))
+        for o in list(g.current.objects)[start:]:
+            offset = o.location - p
+            o.location = p + V(
+                (
+                    offset.x * cos(angle) - offset.y * sin(angle),
+                    offset.x * sin(angle) + offset.y * cos(angle),
+                    offset.z,
+                )
+            )
+            o.rotation_euler.z += angle
+
+    for s in (-1, 1):
+        # Each point meets the collar at the gorge. Raised roll along
+        # the inner edge, hand stitching set in from the outer edge.
+        def lapel(u, v):
+            t = (0.023 + 0.013 * s) * (1 - v) + (0.499 + 0.019 * s) * v
+            w = 0.39 * (1 - v) ** 0.87 * (1 + 0.20 * sin(pi * v))
+            x = s * (opening(t) - 0.034 + u * w)
+            turn = 0.013 + 0.019 * sin(pi * u) ** 1.3 + 0.008 * (1 - u)
+            return panel(x, t, 0.006 + (turn + 0.008 * s * u) * ((1 - v) ** 0.43)) + V(
+                (0, 0, 0.023 * u * (1 - v))
+            )
+
+        layer("Notched lapel", wool, lapel, 41, 74, 0.0058)
+        line("Lapel edge", lambda t: lapel(1, t), 0.0025, felt)
+        line("Roll line", lambda t: lapel(0, t), 0.0025, felt)
+        line("Pick stitching", lambda t: lapel(0.944, t * 0.85) + V((0, -0.0029, 0)), 0.00079, stitch)
+
+        def tip(u, v):
+            neck = 0 if s == -1 else 1
+            p = turnover(neck, u)
+            q = lapel(u * 0.791, 0) + V((0, -0.001, 0.001 + 0.031 * u**3))
+            return p.lerp(q, v) + V(
+                (s * 0.001 * sin(v * pi), -0.005 * sin(pi * v), 0.003 * sin(2 * pi * u))
+            )
+
+        layer("Collar point", felt, tip, 32, 36, 0.005)
+        line("Collar topstitch", lambda t: tip(0.94, t) + V((0, -0.0027, 0)), 0.00076, stitch)
+
+        # Inset pocket mouths, flaps and a welt following the body.
+        def flap(u, v):
+            t = 0.664 + 0.046 * s - 0.043 * u + 0.065 * v - 0.011 * v**3 * (2 * u - 1) ** 12
+            return panel(s * (0.244 + 0.491 * u), t, 0.009 + 0.005 * v + 0.005 * sin(pi * u))
+
+        layer("Flap pocket", wool, flap, 42, 18, 0.0048)
+        line("Pocket opening", lambda u: flap(u, 0), 0.0038, piping)
+        line("Pocket topstitch", lambda u: flap(u, 0.90) + V((0, -0.0024, 0)), 0.0007, stitch)
+        line(
+            "Front dart",
+            lambda v: panel(s * (0.42 + 0.048 * cos(5 * v)), 0.268 + 0.309 * v, 0.003),
+            0.00091,
+            piping,
+        )
+
+        def arm(u, v):
+            # A flat, empty sleeve bends inward at the elbow. The far
+            # sleeve hangs lower and the two wrists twist independently.
+            a = tau * u + s * 0.296 * v
+            elbow = exp(-(((v - 0.55) / 0.164) ** 2))
+            cap = min(1, max(0, v / 0.136))
+            crease = (
+                0.008 * sin((43 + 5 * s) * v + 4.1 * cos(a) + s)
+                + 0.0048 * cos(72 * v + 1.9 * sin(a + s))
+            ) * elbow
+            r = (
+                0.074 - 0.022 * v + 0.008 * cos(5 * a + 6 * v) + 0.009 * sin(3 * a + 2 * v) + crease
+            ) * sqrt(max(0.0004, 1 - (1 - cap) ** 2))
+            x = s * (0.208 + 0.064 * sin(3.16 * v) - 0.016 * v) - 0.008 + 0.047 * v * v
+            if s < 0:
+                x += 0.014 + 0.068 * v**2
+            y = -0.332 - 0.115 * (1 - exp(-v * 6.8)) - 0.041 * v + 0.002 * s + 0.008 * sin(6 * v + s)
+            z = (
+                1.005
+                - 0.664 * v
+                + 0.008 * s
+                + 0.018 * (1 - s) * v * v * (1 - v * 2)
+                + 0.02 * cos(a) * v**2
+            )
+            return V(
+                (x + r * cos(a), y + r * (0.54 - 0.23 * v) * sin(a), z + 0.013 * cos(a + s) * elbow)
+            )
+
+        layer("Draped sleeve", wool, arm, 89, 128, 0.004, True)
+        line("Sleeve head", lambda u: arm(u, 0.069), 0.0019, felt, 90, True)
+        line("Sleeve seam", lambda v: arm(0.751, v), 0.00165, felt, 135)
+        line("Sleeve vent", lambda v: arm(0.811, 1 - v * 0.181), 0.0021, piping)
+        for v in (0.932, 0.992):
+            line("Turned cuff", lambda u: arm(u, v), 0.0015, felt, 90, True)
+        layer(
+            "Cuff silk",
+            satin,
+            lambda u, v: arm(u, 1 - 0.025 * v) + V((0, 0, -0.003 * (1 - v))),
+            72,
+            6,
+            0.002,
+            True,
+        )
         for j in range(3):
-            x, y, z = sleeve(0.73, 0.028 + j * 0.028)
-            disk((x, y - 0.003, z), 0.007, 0.0031, horn)
+            v = 0.967 - j * 0.032
+            button(arm(0.78, v) + V((0, -0.0035, 0)), 0.008, arm(0.804, v) - arm(0.756, v))
 
-        def pocket(u, v):
-            x, y, z = fall(0.488 + s * (0.12 + 0.202 * u), 0.218 + 0.036 * u - 0.045 * v)
-            return x, y - 0.006 - 0.006 * v, z
+    # Bound lapel buttonhole and the welt across the breast pocket.
+    for u, m, r in [(0.594, piping, 0.0017), (0.568, stitch, 0.00058)]:
+        line(
+            "Lapel buttonhole",
+            lambda t: lapel(0.387 + t * 0.337, u * 0.134 - 0.029 * t) + V((0, -0.003, 0)),
+            r,
+            m,
+            22,
+        )
 
-        surface("Welt pocket", felt, 36, 12, pocket, thickness=0.002)
-        cord("Pocket stitch", [pocket(i / 43, 0.928) for i in range(44)], 0.00082, stitch)
-    cord("Placket", [fall(0.449, i / 125) for i in range(46)], 0.0034, felt)
-    for j in range(4):
-        x, y, z = fall(0.484, 0.344 - j * 0.082)
-        disk((x, y - 0.004, z), 0.0144, 0.006, horn, 0.002)
-        disk((x, y - 0.007, z), 0.01, 0.001, shell)
-        for a in [-0.0032, 0.0032]:
-            disk((x + a, y - 0.008, z), 0.0014, 0.002, coal)
+    def front_edge(u, v):
+        return panel(-0.101 + 0.186 * u, 0.48 + v * 0.516, 0.0058 + 0.003 * sin(pi * u))
+
+    layer("Button stand", wool, front_edge, 16, 83, 0.004)
+    line("Facing seam", lambda v: front_edge(0, v), 0.0018, felt)
+    for j in range(3):
+        v = 0.073 + 0.31 * j
+        button(
+            front_edge(0.56, v) + V((0, -0.0043, 0)),
+            0.0144,
+            front_edge(0.87, v) - front_edge(0.25, v),
+        )
+
+    def welt(u, v):
+        return panel(0.392 + 0.423 * u, 0.259 - 0.053 * u + 0.023 * v, 0.007 + 0.004 * (1 - v))
+
+    layer("Breast pocket", wool, welt, 33, 8, 0.0036)
+    line("Breast welt", lambda u: welt(u, 0), 0.0016, felt)
     for o in list(g.current.objects)[first_piece:]:
         o["coat"] = True
     lamp(
@@ -1843,11 +2030,8 @@ def coat():
 def fit_vanity(early=False):
     """Fit the visible and reflected props for the mirror cameras."""
     objs = bpy.data.objects
-    if "Towel 34" not in objs:
+    if "Dressing table" not in objs:
         return
-    for number in (16, 34):
-        for piece in objs[f"Towel {number}"].children:
-            piece.hide_render = number != 34
     # Give each hanging costume its own space on the rail.
     coats = sorted(
         (
@@ -1879,9 +2063,6 @@ def fit_vanity(early=False):
             o.delta_location.z = 0.000035
         elif name == "Powder puff":
             o.delta_scale.z = 0.84
-    for o in objs["Chair and coat"].children:
-        if o.get("coat"):
-            o.delta_location.z = 0.029
     for o in objs["Hairbrush"].children:
         if o.name.startswith("Grip"):
             o.delta_location.z = 0.0071
@@ -1920,12 +2101,12 @@ def vanity():
     water()
     hairbrush()
     vanities()
-    before = R.getstate()
-    pivot("Towel 16", (0, 0, 0), towel)
-    R.setstate(before)
-    folded = pivot("Towel 34", (0, 0, 0), lambda: towel(True))
-    for piece in folded.children:
-        piece.hide_render = True
+    towel_rail()
+    pivot("Hand towel", RAIL, towel)
+    # Keep the wig on its approved random stream after retiring two
+    # fringes with 117 loops apiece (two draws per loop).
+    for _ in range(2 * 117 * 2):
+        R.random()
 
     def turn_wig():
         start = len(g.current.objects)
@@ -3831,19 +4012,36 @@ def wax_surface(image, number, mat):
 def foxing(m):
     p = Patina(m)
     l = p.l
-    x = p.band(l("ABSOLUTE", p.x), 1.17, 0.069)
-    z = p.band(l("ABSOLUTE", p.z), 0.52, 0.056)
-    water = l("ADD", l("MAXIMUM", x, z), l("MULTIPLY", 0.413, l("MINIMUM", x, z)))
-    noise = p.noise(76)
-    bloom = l("ADD", l("ADD", water, l("MULTIPLY", 0.727, p.noise(13))), l("MULTIPLY", 1.39, noise))
-    p.tint("#b49571", p.mask(bloom, 1.845, 6.16))
-    p.tint("#422928", p.mask(bloom, 1.946, 9.78))
-    p.tint("#1b161e", p.mask(bloom, 2.032, 12.3))
+    # Water entered at the rebate, locally lifting the silver. Keep
+    # separate scales for the pale veil, the tide lines and bare patches.
+    x = p.band(l("ABSOLUTE", p.x), 1.17, 0.046)
+    z = p.band(l("ABSOLUTE", p.z), 0.52, 0.041)
+    edge = l("MAXIMUM", x, z)
+    wet = l("ADD", l("MULTIPLY", 0.28, l("MINIMUM", x, z)), edge)
+    field = l("ADD", p.noise(111), l("MULTIPLY", 0.66, p.noise(18)))
+    field = l("ADD", field, l("MULTIPLY", 0.33, p.noise(358)))
+    bloom = l("ADD", field, l("MULTIPLY", 0.364, wet))
+
+    def loss(t, slope):
+        return l(
+            "MULTIPLY",
+            l("MINIMUM", 1, l("MULTIPLY", 3, edge)),
+            l("MINIMUM", 1, l("MAXIMUM", 0, p.mask(bloom, t, slope))),
+        )
+
+    cloud = loss(1.30, 4.1)
+    bare = loss(1.435, 17)
+    p.tint("#c8b7a4", cloud)
+    p.tint("#9c8070", loss(1.392, 12))
+    p.set(p.bs.inputs["Metallic"], l("MULTIPLY_ADD", cloud, -0.68, 1))
+    mix = p.node("MixShader")
+    p.set(mix.inputs[0], bare)
+    p.set(mix.inputs[1], p.bs.outputs[0])
+    p.set(mix.inputs[2], p.node("BsdfTransparent").outputs[0])
+    p.set(p.tree.nodes["Material Output"].inputs[0], mix.outputs[0])
     dirt = p.mask(p.noise(436), 0.692, 0.654)
     p.tint("#b89a8d", dirt)
-    finish = l(
-        "ADD", 0.028, l("ADD", l("MAXIMUM", 0, dirt), l("MAXIMUM", 0, p.mask(bloom, 1.84, 1.57)))
-    )
+    finish = l("ADD", 0.028, l("ADD", l("MAXIMUM", 0, dirt), l("MULTIPLY", 0.42, cloud)))
     # The haze left by previous wipes reduces reflected contrast. Bypass
     # both adjustments for the original mirror.
     density = p.node("MixRGB", name="Silver density", blend_type="MULTIPLY")

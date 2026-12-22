@@ -84,11 +84,11 @@ def write(page, x, y, width, angle, hand, case, ink, br, age=0, fresh=False):
         4.7 * np.sin(u / 133 + U(0, 6))
         + 6 * np.sin(u / 327)
         + 2.1 * across
-        + 0.92 * noise(a.shape, 5, 6)
+        + 0.34 * noise(a.shape, 5, 6)
     )
-    u += 3.5 * noise(a.shape, 43, 157) + 0.65 * noise(a.shape, 4, 6) + U(-0.11, 0.11) * (v - h / 2)
+    u += 3.5 * noise(a.shape, 43, 157) + 0.28 * noise(a.shape, 4, 6) + U(-0.11, 0.11) * (v - h / 2)
     a = nd.map_coordinates(a, (v, u), order=1)
-    # Local tangent of the glyph. Drag broken filaments along the nib's travel,
+    # Local tangent of the glyph. Comb fine ridges along the nib's travel,
     # including around the bowls and up verticals.
     gy, gx = np.gradient(nd.gaussian_filter(a, 4))
     mag = np.hypot(gx, gy) + 0.0001
@@ -99,6 +99,10 @@ def write(page, x, y, width, angle, hand, case, ink, br, age=0, fresh=False):
         sum(nd.map_coordinates(fleck, (v + dy * j, u + dx * j), order=1) for j in range(-8, 9)) / 3
     )
 
+    # In a broad downstroke the gradient fades towards its axis. Suppress
+    # repeated samples of the same speck where there is no clear tangent.
+    grain *= 0.22 + 0.78 * np.hypot(dx, dy)
+
     # The stick rolls over as the pen changes direction. A local mixture of
     # tangents finds ends and bends even in connected script. Use the very
     # same draws as the first layout so no subsequent hand or line moves.
@@ -108,17 +112,27 @@ def write(page, x, y, width, angle, hand, case, ink, br, age=0, fresh=False):
     straight = np.hypot(blur(dx * dx - dy * dy), blur(2 * dx * dy))
     turn = np.clip((0.805 - straight) * 2.18, 0, 1)
     press = noise(a.shape, 48, 33)
-    jumps = noise(a.shape, 9, 12)
+    ridges = noise(a.shape, 9, 12)
     edge = 1 - nd.gaussian_filter(a, 2.65)
-    pressure = 0.735 + 0.225 * press + across * 0.117 + 0.34 * turn
-    deposit = pressure + 0.209 * grain + 0.068 * fleck - 0.56 * edge
-    skips = jumps + 0.34 * grain + edge * 0.986 - 0.42 * turn
-    drag = np.clip((deposit - 0.27) * 1.98, 0.03, 1)
-    # Threadlike gaps and dry crumbling margins, with a little wax displaced
-    # to the outside of a tight turn.
-    fringe = np.maximum(0, nd.maximum_filter(a, 5) - a)
-    a = a * drag * np.clip((1.844 - skips) * 2.58, 0, 1)
-    a += fringe * np.clip((grain + turn * 0.79 - 0.691) * 0.63, 0, 0.71)
+    # A narrowing tip leaves a thinner film. On a curve there's wax
+    # displaced outwards as the hand rolls the stick round the bend.
+    width = nd.gaussian_filter(a, 6)
+    point = np.clip((0.48 - width) * 2.6, 0, 1)
+    curl = turn * (1 - point)
+    deposit = (
+        0.83
+        + 0.105 * press
+        + 0.058 * across
+        + 0.23 * curl
+        + 0.095 * grain
+        + 0.033 * fleck
+        + 0.063 * ridges
+        - 0.19 * point
+        - 0.21 * edge
+    )
+    film = np.clip(deposit, 0.76 - 0.22 * point - 0.11 * edge, 1)
+    lip = np.maximum(0, nd.maximum_filter(a, 3) - a)
+    a = a * film + lip * curl * 0.38
     if age:
         # A sleeve picks up the old wax in a shallow arc and leaves streaks
         # where it turns back.
@@ -131,7 +145,7 @@ def write(page, x, y, width, angle, hand, case, ink, br, age=0, fresh=False):
         )
     rgba = np.zeros((h, w, 4), dtype="uint8")
     tint = np.array(list(bytes.fromhex(REDS[ink])))
-    gain = np.clip(1.116 - 0.21 * deposit + 0.162 * grain + 0.12 * edge, 0.58, 1.31)
+    gain = np.clip(1.13 - 0.16 * deposit + 0.075 * grain + 0.075 * edge, 0.81, 1.19)
     rgba[:, :, :3] = np.minimum(255, tint * gain[:, :, None])
     rgba[:, :, 3] = np.clip(a * (199 if age else 255), 0, 255)
     patch = Image.fromarray(rgba).rotate(angle, Image.Resampling.BICUBIC, expand=True)

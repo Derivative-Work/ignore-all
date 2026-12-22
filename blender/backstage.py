@@ -315,6 +315,9 @@ def camera(view, f):
         "34",
         "b_mirror",
         "b_lipstick",
+        "b_edge",
+        "b_towel",
+        "b_coat",
         "cards",
         "wig",
         "coat",
@@ -342,6 +345,9 @@ def camera(view, f):
         else:
             args = {
                 "b_lipstick": ((-0.051, -0.005, 1.683), 1.126, (0.116, -1, 0.058), 68, 8),
+                "b_edge": ((1.084, 0, 1.067), 0.485, (0.18, -1, 0.083), 55, 13),
+                "b_towel": ((1.068, -0.756, 0.539), 0.958, (0.18, -1, 0.08), 59, 11),
+                "b_coat": ((-0.486, -1.34, 0.66), 1.85, (0.48, -1, 0.39), 25, 11),
                 "b_table": ((0, -0.327, 0.805), 3.09, (0, -1, 1), 38, 13),
                 "handglass": ((-0.748, -0.484, 0.82), 0.55, (0.1, -1, 1.25), 51, 12),
                 "coffee": ((0.533, -0.272, 0.84), 0.35, (-0.18, -1, 0.854), 53, 12),
@@ -413,7 +419,10 @@ def camera(view, f):
 
 def prepare(view):
     """Shared scene dressing for the camera and the clearance sweep."""
-    if view in ("34", "b_mirror", "16", "b_lipstick") or view in TABLE_VIEWS:
+    if (
+        view in ("34", "b_mirror", "16", "b_lipstick", "b_edge", "b_towel", "b_coat", "cloth", "coat")
+        or view in TABLE_VIEWS
+    ):
         b.fit_vanity(early=view not in ("34", "b_mirror"))
     if view in ("17", "18", "19", "b_plate", "b_door", "b_corridor"):
         passage(view)

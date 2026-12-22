@@ -21,6 +21,9 @@ STUDIES = {
     "b_mirror": "Ten fresh inscriptions over nine wiped ones",
     "b_lipstick": "Lipstick on glass",
     "b_vanity": "The shared dressing table",
+    "b_edge": "The unsigned corner and the silver",
+    "b_coat": "Overcoat on the dressing chair",
+    "b_towel": "Terry towel and rail",
     "b_corridor": "Behind the flats",
     "b_door": "The door and ramp",
     "b_plate": "Engraved brass",
@@ -46,16 +49,21 @@ TITLES = {
 
 def sheet(path, frames, columns, w):
     h = w * 9 // 16
-    font = ImageFont.truetype(str(ROOT / "remotion/public/fonts/Inter-VF.ttf"), max(13, w // 32))
+    font = ImageFont.truetype(
+        str(ROOT / "remotion/public/fonts/Inter-VF.ttf"), min(20, max(13, w // 32))
+    )
+    header = 34 if w >= 960 else 32
     panel = Image.new(
-        "RGB", (w * columns, (h + 32) * ((len(frames) + columns - 1) // columns)), "#190f13"
+        "RGB", (w * columns, (h + header) * ((len(frames) + columns - 1) // columns)), "#190f13"
     )
     draw = ImageDraw.Draw(panel)
     for i, file in enumerate(frames):
         x = i % columns * w
-        y = i // columns * (h + 32)
+        if len(frames) - i <= len(frames) % columns:
+            x += (columns - len(frames) % columns) * w // 2
+        y = i // columns * (h + header)
         with Image.open(file) as image:
-            panel.paste(image.resize((w, h), Image.Resampling.LANCZOS), (x, y + 32))
+            panel.paste(image.resize((w, h), Image.Resampling.LANCZOS), (x, y + header))
         if file.stem in STUDIES:
             title = STUDIES[file.stem]
         else:
@@ -71,6 +79,17 @@ def sheet(path, frames, columns, w):
 
 def motion(shot):
     frames = VIEWS[shot]
+    # After the gate the mirror and cloth changes only need fresh strip
+    # frames. Do not calculate temporal changes between non-adjacent frames.
+    if shot in ("16", "34"):
+        folder = MOTION.parent / "gate/motion"
+        files = [folder / f"{shot}_{f:03}.png" for f in frames]
+        if all(file.exists() for file in files):
+            for file in files:
+                with Image.open(file) as im:
+                    assert im.size == (640, 360)
+            sheet(REVIEW / f"backstage_{shot}.jpg", files, 4, 540)
+            return
     folder = {
         "17": MOTION.parent / "arms/motion",
         "19": MOTION.parent / "arms/motion",
@@ -115,6 +134,8 @@ def contact():
         stills = sorted(FINAL.glob(shot + "_???.png"))
         assert len(stills) == (5 if shot == "20" else 3)
         files.extend(stills)
+    shots = list(files)
+    studies = []
     for name in STUDIES:
         image = FINAL / f"{name}.png"
         # These two contextual views also see the television. Refresh their
@@ -124,7 +145,9 @@ def contact():
             if panel.exists() and panel.stat().st_mtime > image.stat().st_mtime:
                 image = panel
         files.append(image)
-    assert len(files) == 35
+        if name.startswith("b_"):
+            studies.append(image)
+    assert len(files) == 38
     for mask in ("18_001_mask", "18_020_mask", "18_048_mask"):
         with Image.open(FINAL / f"{mask}.png") as m:
             assert m.mode == "L" and m.size == (1280, 720)
@@ -132,6 +155,8 @@ def contact():
         with Image.open(path) as im:
             assert im.size == (1280, 720)
     sheet(REVIEW / "backstage.jpg", files, 5, 528)
+    sheet(REVIEW / "backstage_shots.jpg", shots, 2, 960)
+    sheet(REVIEW / "backstage_closeups.jpg", studies, 2, 960)
 
 
 if __name__ == "__main__":

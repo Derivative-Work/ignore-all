@@ -1273,3 +1273,22 @@ Human interventions 6.
 - **Checks:** no green in the 72 hotel stills or in either motion. The most flash transitions in any 24 frames is 4 (42, frame 72)
   and 2 (44), against a limit of 6.
 - **Short of it:** the punched ticket enters the frame's edge about 123, before it is centred.
+
+## 62. 2026-12-22 — Backstage's fixes: the mirror's edge, the towel, the coat, the lipstick (Codex; decisions 29)
+
+- **Brief:** `log/prompts/codex/m3_24_backstage_fixes.md`, resuming the backstage session (`01a29561-c5da-78a3-8d17-daf53541c1d0`)
+  at Extra High; answer `log/codex/m3_24_backstage_fixes_answer.md`. 07:38 to 08:04; 131.7M input tokens (130.1M cached), 228k
+  output (40k reasoning). Peak RSS 4.4 GB, on the CPU.
+- **Changed:** `blender/backstage.py`, `backstage_sheet.py`, `lib/gr_backstage.py`, `lib/gr_rouge.py`; 13 stills in
+  `assets/gen/blender/m3/backstage/` and 4 textures in `assets/gen/blender/lib/` (old ones in `archive/m3/backstage_r4/` and
+  `archive/m3/lib_r1/`); sheets `review/m3/backstage.jpg`, `backstage_16.jpg`, `backstage_34.jpg`, `backstage_closeups.jpg` and
+  `backstage_shots.jpg`. No network or subprocess calls in the diff (one match on "socket" is a shader node's).
+- **Seen:** the mirror's edge where 16 holds on it (197 to 274) is now grey-brown desilvering in spots and veils, with the bright glass
+  between them, the wood showing through and a bevel catching the light, where it was a scorched black band. The towel is cream terry
+  with pile, a hem and two burgundy woven bands, on a brass rail. The coat is camel wool with a wine lining, a collar, lapels, pockets
+  and buttoned cuffs, draped off the chair back. The lipstick strokes are continuous, thinning at their ends and heavier at the
+  turns, in the same hands and layout.
+- **Checks:** `blender/check_backstage.py` found no contacts in 654 frames and five close-ups. Green shows in 17_001, 19_001 and
+  19_056 only: the probe's LED, as in the archive.
+- **Short of it:** the coat's upper sleeves are a little full (Codex). Its cloth is modelled, not simulated. The motion of 16 to 20
+  and 34 comes in the GPU pass after the club.
