@@ -66,29 +66,159 @@ def printing():
     card = Image.new("RGB", (2600, 936), "#fff1d2")
     card.paste("#231829", ((card.width - m.width) // 2, (card.height - m.height) // 2), m)
     card.save(directory / "hotel_card.png")
-    paper = Image.new("RGB", (1408, 7296), "#eadcc8")
-    d = ImageDraw.Draw(paper)
-    for y in range(42, 7272, 38):
-        if rng.random() < 0.064:
-            continue
-        x = 132 if rng.random() < 0.18 else 70
-        end = rng.randint(621, 1302) if rng.random() < 0.16 else 1320
-        while x < end:
-            w = rng.randint(27, 146)
-            d.line(
-                (x, y, min(x + w, end), y),
-                rng.choice(["#8c8687", "#9a918b", "#a49a96"]),
-                rng.randint(5, 9),
+
+
+def lettering(parts, main, signs, directory):
+    """Make the hotel paper props from the approved strings, in the project Python."""
+    import random
+
+    from PIL import Image, ImageChops, ImageDraw, ImageFilter, ImageFont
+
+    def font(file, size):
+        return ImageFont.truetype(str(ROOT / "remotion/public/fonts" / file), size)
+
+    def wrap(line, face, measure, hang=False):
+        rows = []
+        indent = "    " if hang and line.startswith("- ") else ""
+        row = ""
+        for word in line.split(" "):
+            joined = row + " " + word if row else word
+            if face.getlength(joined) > measure:
+                rows.append(row)
+                row = indent + word
+            else:
+                row = joined
+        rows.append(row)
+        if " ".join(r.lstrip() for r in rows) != line or any(face.getlength(r) > measure for r in rows):
+            raise ValueError("Copy does not fit the measure intact")
+        return rows
+
+    def ink(text, face):
+        l, t, r, b = face.getbbox(text)
+        m = Image.new("L", (r - l + 12, b - t + 12))
+        ImageDraw.Draw(m).text((6 - l, 6 - t), text, font=face, fill=255)
+        return m.crop(m.getbbox())
+
+    def ribbon(mask, rng, minimum, scale=5):
+        # Irregular pressure in a line of type plus fine, short fibres.
+        w, h = mask.size
+
+        def grain(x, y):
+            shape = max(1, w // x), max(1, h // y)
+            return Image.frombytes("L", shape, rng.randbytes(shape[0] * shape[1])).resize(
+                (w, h), Image.Resampling.BILINEAR
             )
-            x += w + rng.randint(9, 22)
-    paper.filter(ImageFilter.GaussianBlur(1.6)).save(directory / "hotel_type.png")
+
+        texture = Image.blend(grain(2, 2), grain(scale * 2, scale), 0.42)
+        return ImageChops.multiply(mask, texture.point(lambda v: min(255, minimum + v * 0.75)))
+
+    if "Spike" in parts:
+        s = signs["bar_tabs"]
+        hand, stamp = font(s["fonts"][0], 269), font(s["fonts"][1], 194)
+        rng = random.Random(main)
+        for i, order in enumerate(s["tabs"]):
+            # Printed blanks underneath the graphite. No pre-printed item numbers.
+            stock = Image.new("RGB", (1000, 1240), "#ffffff")
+            d = ImageDraw.Draw(stock)
+            d.rounded_rectangle((38, 46, 962, 1193), radius=21, outline="#c9977e", width=6)
+            d.line((60, 79, 940, 79), fill="#d8ada3", width=3)
+            for y in (357, 646, 901):
+                d.line((52, y, 946, y), fill="#b0a4ad", width=4)
+            for j, line in enumerate(order):
+                m = ink(line, hand)
+                m = m.resize((round(m.width * 0.92), m.height), Image.Resampling.LANCZOS)
+                m = m.filter(ImageFilter.MaxFilter(5))
+                m = ribbon(m, rng, 148).rotate(
+                    rng.uniform(-2.4, 2.4), Image.Resampling.BICUBIC, expand=True
+                )
+                x = range(107, 180) if j == 0 else range(405, 555) if j == 2 else range(76, 144)
+                x = min(rng.choice(x), 933 - m.width)
+                stock.paste("#302635", (x, (226, 492, 773)[j] - m.height // 2), m)
+            m = ink(s["stamp"], stamp)
+            ImageDraw.Draw(stock).line((85, 915, 915, 915), "#cd9896", 3)
+            mark = Image.new("L", (m.width + 76, m.height + 59))
+            mark.paste(m, (38, 29))
+            ImageDraw.Draw(mark).rounded_rectangle(
+                (6, 5, mark.width - 6, mark.height - 6), 11, outline=255, width=10
+            )
+            mark = ribbon(mark, rng, 99, 9).rotate(
+                (5.4, -4.3, 3.1)[i], Image.Resampling.BICUBIC, expand=True
+            )
+            stock.paste("#b01024", (110 + i * 58, 1048 - mark.height // 2), mark)
+            stock.save(directory / f"hotel_tab{i}.png")
+
+    if "Scroll" in parts:
+        s = signs["hotel_scroll"]
+        rng = random.Random(main)
+        # Six texels to a millimetre across the full 258 x 2428 mm strip.
+        stock = Image.new("RGB", (1548, 14568), "#f1e3ca")
+        face = font(s["font"], 58)
+        y, pitch = 84, 66
+        count = 0
+        for paragraph in s["paragraphs"]:
+            # The head has a wider margin for the card and its wire. The
+            # first three paragraphs end just before the first crease.
+            width = (800, 888, 942)[count] if count < 3 else 1386
+            left = 252 if count < 3 else 81
+            rows = wrap(paragraph, face, width, True)
+            if y + pitch * len(rows) > stock.height - 72:
+                break
+            for row in rows:
+                x = 12 + (round(face.getlength("- ")) if row.startswith(" ") else 0)
+                m = Image.new("L", (1418, pitch + 26))
+                ImageDraw.Draw(m).text((x, 17), row.lstrip(), font=face, fill=255)
+                stock.paste("#201927", (left - 12 + rng.randint(-1, 1), y - 13), ribbon(m, rng, 146))
+                y += pitch
+            y += pitch
+            count += 1
+        print("Scroll", count, "paragraphs. Last:", s["paragraphs"][count - 1], flush=True)
+        stock.save(directory / "hotel_type.png")
+
+    if "Till" in parts:
+        s = signs["register_receipt"]
+        rng = random.Random(main)
+        # Measured from the nip, with the type on the descending part of the curl.
+        bill = Image.new("RGB", (1280, 3872), "#fff3df")
+        face = font(s["font"], 135)
+        for j, (label, amount) in enumerate(s["lines"]):
+            y = 2755 + 213 * j
+            for text, edge in ((label, False), (amount, True)):
+                m = ribbon(ink(text, face), rng, 124)
+                bill.paste("#50324e", (1150 - m.width if edge else 130, y + rng.randint(-2, 2)), m)
+        bill.paste("#654961", (118, 3342), ribbon(Image.new("L", (1044, 9), 255), rng, 113))
+        m = ribbon(ink(s["foot"], face), rng, 129)
+        bill.paste("#50324e", ((1280 - m.width) // 2, 3460), m)
+        bill.save(directory / "hotel_receipt.png")
+
+    if "Ultraviolet" in parts:
+        s = signs["blacklight_card"]
+        # One fluorescent plate. The first two lines keep their exact measure.
+        # Set condensed Courier to compensate for the steep view down the table.
+        lines = s["lines"]
+        face = font(s["font"], 73)
+        rows = lines[:2] + wrap(lines[2], face, 1590)
+        if rows[:2] + [" ".join(rows[2:])] != lines:
+            raise ValueError("Card text changed")
+        mask = Image.new("L", (2160, 1296))
+        for j, line in enumerate(rows):
+            m = Image.new("L", (1986, 86))
+            ImageDraw.Draw(m).text((6, 60), line, font=face, anchor="ls", fill=255)
+            if m.getbbox()[2] >= m.width:
+                raise ValueError("Card text clipped")
+            m = m.resize((m.width, 146), Image.Resampling.LANCZOS)
+            mask.paste(m, (87, 116 + j * 195 + (0 if j == 0 else 52 if j == 1 else 104)))
+        # Keep counters clear. A faint penumbra surrounds each hard-edged strike.
+        halo = mask.filter(ImageFilter.GaussianBlur(12)).point(lambda v: v * 0.105)
+        ImageChops.lighter(mask.point(lambda v: v * 0.72), halo).save(
+            directory / "hotel_fluorescence.png"
+        )
 
 
 def plates(parts):
-    """Actual type only for the cloak checks and the recorder."""
+    """Print only the stock requested for this build."""
     import random
 
-    from PIL import Image, ImageDraw, ImageFilter, ImageFont
+    from PIL import Image, ImageDraw, ImageFont
 
     directory = ROOT / "assets/gen/blender/lib"
     directory.mkdir(parents=True, exist_ok=True)
@@ -99,34 +229,7 @@ def plates(parts):
     def face(spec, size):
         return ImageFont.truetype(str(ROOT / "remotion/public/fonts" / spec["font"]), size)
 
-    if "Till" in parts:
-        rng = random.Random(main)
-        receipt = Image.new("RGB", (720, 2200), "#fff1d9")
-        pen = ImageDraw.Draw(receipt)
-        for i in range(27):
-            y = 139 + i * 72
-            if i in (3, 21, 24):
-                pen.line((48, y, 670, y), "#908483", 4)
-                continue
-            for x, n in ((68, rng.randrange(4, 12)), (511, 5)):
-                if i in (22, 23) and x < 100:
-                    x += 145
-                    n = 5
-                for k in range(n):
-                    u = x + 30 * k
-                    for j in range(8):
-                        v = y + rng.randrange(-15, 16)
-                        pen.line(
-                            (
-                                u + rng.randrange(10),
-                                v,
-                                u + rng.randrange(11, 24),
-                                v + rng.randrange(-5, 6),
-                            ),
-                            rng.choice(["#746e74", "#928987", "#a79794"]),
-                            rng.randint(3, 7),
-                        )
-        receipt.filter(ImageFilter.GaussianBlur(1.8)).save(directory / "hotel_receipt.png")
+    lettering(parts, main, signs, directory)
 
     if "Tickets" in parts:
         checks = signs["ticket_roll"]
@@ -188,42 +291,6 @@ def plates(parts):
             sheet.paste(("#472364", "#531966")[index], (84 + index * 29, 248 + index * 312), mask)
             sheet.save(directory / f"hotel_punch{index}.png")
 
-    if "Ultraviolet" in parts:
-        # A mask of disconnected flecks in short groups. No typeface, words
-        # or source text even at full texture resolution.
-        from PIL import ImageChops
-
-        rng = random.Random(main)
-        mask = Image.new("L", (3200, 1920))
-        d = ImageDraw.Draw(mask)
-        for i in range(19):
-            y = 212 + 82 * i
-            x = 435 if i in (0, 7, 13) else 283
-            end = rng.randint(1350, 2260) if i in (5, 11, 18) else rng.randint(2690, 2960)
-            if i in (6, 12):
-                continue
-            while x < end:
-                span = rng.randrange(49, 214)
-                edge = min(x + span, end)
-                while x < edge:
-                    w = rng.randint(7, 18)
-                    baseline = y + rng.randint(-6, 5)
-                    for _ in range(rng.randrange(3, 7)):
-                        x0 = x + rng.randrange(w)
-                        v = baseline + rng.randint(-9, 8)
-                        x1 = x0 + rng.randint(1, 11)
-                        d.line(
-                            (x0, v, x1, v + rng.randint(-10, 10)),
-                            rng.randint(120, 255),
-                            rng.randint(3, 8),
-                        )
-                    x += w + rng.randint(2, 10)
-                x += rng.randint(27, 55)
-        soft = mask.filter(ImageFilter.GaussianBlur(12))
-        ImageChops.add(mask.filter(ImageFilter.GaussianBlur(1.75)), soft, scale=1.13).save(
-            directory / "hotel_fluorescence.png"
-        )
-
 
 def build():
     import bpy
@@ -236,7 +303,7 @@ def build():
     scene = bpy.context.scene
     scene.render.threads_mode, scene.render.threads = "FIXED", 16
     parts = opts.get("preview", opts.get("parts", ",".join(ht.PARTS))).split(",")
-    if set(parts) & {"Till", "Tickets", "Recorder", "Ultraviolet"}:
+    if set(parts) & {"Spike", "Scroll", "Till", "Tickets", "Recorder", "Ultraviolet"}:
         subprocess.run([str(ROOT / ".venv/bin/python"), "-B", __file__, "--plates", *parts], check=True)
     if set(parts) & {"Ledger", "Scroll"}:
         subprocess.run([str(ROOT / ".venv/bin/python"), "-B", __file__, "--ink"], check=True)

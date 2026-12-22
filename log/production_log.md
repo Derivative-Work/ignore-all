@@ -849,3 +849,27 @@ Human interventions 6.
   a line, and checked to load.
 - **Masthead check:** a web search for a newspaper called "The Night Edition" found none.
 - **Also:** `CLAUDE.md`'s guardrail on the blacklight card; plan questions 31 (answered) and 32 (new).
+
+## 41. 2026-12-21 — M3: the hotel's four places lettered: 21's tabs, 38's scroll, 42's receipt, 44's card (Codex, CPU; decisions 24)
+
+- **Brief:** `log/prompts/codex/m3_13_hotel_words.md`, with `review/m3/text_places.jpg` attached, resuming the hotel's session
+  (`01a29673-c88f-7e30-9463-f7c5d6a52bd7`) at Extra High with `scratch/codex/run_m3_13.sh`; about 21 minutes, 53.2M input tokens
+  (52.4M cached), 116k output. Report verbatim: `log/codex/m3_13_hotel_words_answer.md`.
+- **Before:** the stills it replaces, 21, 38, 42 and 44 and `h_spike`, `h_scroll`, `h_receipt`, `h_register` and `h_blacklight`, copied to
+  `archive/m3/hotel_r1/` (1280x720) and `archive/m3/hotel_1080_r1/` (1080p).
+- **Made:** the print masters in `blender/build_hotel.py`, read from `config/signs.json`, and the tabs and scroll in
+  `blender/lib/gr_hotel.py`. 33 stills at 1280x720 and 64 samples in `assets/gen/blender/m3/hotel/` (280 s on the CPU); 1080p border
+  crops of each place in `scratch/ht/words/` (56 s); 44 whole at 640x360 in `scratch/ht/motion_words/` (115 s). Peak RSS 2.7 GB.
+  Sheets remade: `review/m3/hotel.jpg`, `hotel_props_closeups.jpg`, `hotel_21.jpg`, `hotel_38.jpg`, `hotel_42.jpg`, `hotel_44.jpg`.
+- **Smallest letters at 1080p (Codex's measure):** tabs (21 at 212) 26.6 px lowercase; scroll (38 at 186) 9.4 px lowercase, 13.7 px
+  capitals; receipt (42 at 80) 21.4 px capitals; card 12.5 px lowercase at 76 (mid-frame) and 32.9 px at 142.
+- **Checked by the agent:** the crops in `scratch/ht/words/` read word for word. The scroll starts "I'll check how the other songs in
+  the project are set up..." and holds all 41 paragraphs. The receipt reads TRIES 100, HELD 99, THROUGH 1, AN EARLIER ME. The tabs read
+  as the three orders with OPEN, and all 168 tabs carry the orders in turn. The card reads the human's three lines exactly, the third
+  wrapped at spaces, with the straight quotes. No green in any still or frame (Codex's count); 44 changes light once, at 50, as before,
+  and frames 1 to 49 match the old blank card exactly.
+- **Code read:** no new network, subprocess or file writes outside the masters.
+- **Also:** two corrections to `config/signs.json` before the next runs: the notepad is in pencil, as the hand holds one; the paper's
+  masthead and headline read in the close-up `b_neighbour`, since in 20 the paper is small across the alley.
+- **Left:** 42 cuts to the cloakroom at 89, so its still at 133 shows the punched ticket, not the receipt (unchanged). The card is hard
+  to read at 640x360, though it clears the 1080p mark.

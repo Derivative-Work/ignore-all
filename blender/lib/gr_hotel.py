@@ -105,6 +105,14 @@ def print_stock(label):
     image = bpy.data.images.load(str(LIB.with_name("hotel_" + label + ".png")), check_existing=True)
     image.pack()
     sample = sh.node("TexImage", image=image)
+    if label == "receipt":
+        # The tip advances first. On the face curling towards the viewer
+        # print from the nip down to the free end, retaining left and right.
+        flip = sh.node("VectorMath", operation="MULTIPLY_ADD")
+        sh.set(flip.inputs[0], sh.node("TexCoord").outputs["UV"])
+        sh.set(flip.inputs[1], (1, -1, 1))
+        sh.set(flip.inputs[2], (0, 1, 0))
+        sh.set(sample.inputs[0], flip.outputs[0])
     sh.set(sh.base, sample.outputs[0])
     sh.tint("#b69164", sh.mask(sh.noise(0.13), 0.64, 1.5))
     return m
@@ -568,6 +576,49 @@ def patch():
 PARTS["Patch"] = (patch, PATCH)
 
 
+def tab_ink(base, index):
+    m = base.copy()
+    sh = Patina(m)
+    image = bpy.data.images.load(str(LIB.with_name(f"hotel_tab{index}.png")), check_existing=True)
+    if not image.packed_file:
+        image.pack()
+    ink = sh.node("TexImage", image=image, extension="EXTEND")
+    overlay = sh.node("MixRGB", blend_type="MULTIPLY")
+    sh.set(overlay.inputs[0], 1)
+    sh.set(overlay.inputs[1], sh.base.links[0].from_socket)
+    sh.set(overlay.inputs[2], ink.outputs[0])
+    sh.set(sh.base, overlay.outputs[0])
+    return m
+
+
+def open_checks(stock):
+    # The outer two are impaled through the unused counterfoils. The top
+    # check conceals the tails. All three sag onto the stack at the front.
+    for i, (start, width, front, depth, angle, z) in enumerate(
+        [
+            (-47, 94, -114, 119, -0.131, 304),
+            (-143, 157, -93, 117, -0.26, 300),
+            (-13, 156, -90, 115, -0.013, 297),
+        ]
+    ):
+        torn = [U(-1.45, 1.45) for _ in range(37)]
+
+        def point(
+            u, v, start=start, width=width, front=front, depth=depth, angle=angle, z=z, i=i, torn=torn
+        ):
+            x = start + width * u
+            y = front + depth * v + torn[round(u * 36)] * (1 - v) ** 50
+            drop = 0.43 * y - 0.00066 * x * x
+            dogear = (max(0, u - v - 0.79) * 5) ** 2 * (5 if i != 1 else -6)
+            lift = 1.41 * sin(6 * u + i) * cos(v * 5) + 0.8 * cos(10 * v + u * 4) + dogear
+            return (x * cos(angle) - y * sin(angle), x * sin(angle) + y * cos(angle), z + drop + lift)
+
+        o = uv_sheet("Open check " + str(i), stock[i], 36, 30, point, 0.42)
+        for loop in o.data.uv_layers.active.data:
+            x = start + width * loop.uv.x
+            loop.uv.x = (x - (-47, -143, 50)[i]) / (94, 93, 93)[i]
+
+
 def spike():
     import gr_house
 
@@ -656,12 +707,12 @@ def spike():
         finish(c, 0.34, 0.71, discolour="#b88452")
         for c in ("#e1bc8b", "#f7e2bc", "#ecd1ad", "#fff1d5", "#e4bdac")
     ]
-    pencil = paint("#625353", 0.82)
-    for j in range(168):
+    checks = [[tab_ink(base, i) for i in range(3)] for base in stocks]
+    for j in range(165):
         w = U(81, 102)
         d = U(132, 164)
-        z = 47 + 1.27 * j
-        a = U(-pi, pi) if j != 167 else 0.56
+        z = 47 + 1.27 * j + 31 * (j / 164) ** 9
+        a = U(-pi, pi)
         kx, ky = U(-14, 14), U(-31, 31)
         curl = U(-1, 1)
         t = U(1, 22)
@@ -681,20 +732,16 @@ def spike():
             return (
                 x * cos(a) - y * sin(a),
                 x * sin(a) + y * cos(a),
-                z + f * lift + crease - 2.5 * f + 0.8 * abs(sin(t + v * 5)),
+                z
+                + f * lift
+                + crease
+                - 2.5 * f
+                + 0.8 * abs(sin(t + v * 5))
+                + 0.38 * min(x * sin(a) + y * cos(a), 6) * (j / 164) ** 9,
             )
 
-        surface("Torn chit", R.choice(stocks), 24, 12, slip, False, 0.42)
-        if j % 4 == 2 or j >= 164:
-            for line in range(R.randint(3, 7)):
-                v = 0.18 + line * 0.114
-                pts = []
-                x = U(0.09, 0.24)
-                for i in range(R.randint(18, 29)):
-                    pts.append(V(slip(x, v + U(-0.024, 0.024))) + V((0, 0, 0.34)))
-                    x += U(0.009, 0.036)
-                cord("Pencil drag", pts, 0.33, pencil)
-        if j % 13 == 8 or j == 167:
+        uv_sheet("Torn chit", R.choice(checks)[(167 - j) % 3], 24, 12, slip, 0.42)
+        if j % 13 == 8:
 
             def corner(u, v):
                 p = V(slip(0.70 + 0.3 * u, v * 0.181 * (1 - u)))
@@ -702,6 +749,8 @@ def spike():
                 return p
 
             surface("Turned back", R.choice(stocks), 10, 8, corner, False, 0.31)
+
+    open_checks([checks[3][0], checks[2][1], checks[1][2]])
 
 
 PARTS["Spike"] = (spike, BAR)
@@ -2111,14 +2160,18 @@ SLIP_W, SLIP_H = 40, 76
 
 
 def till_paper():
-    uv_sheet(
+    # The print is on the outside of the curl. Leave the back unprinted
+    # while the leading edge is still pointing up out of the machine.
+    slip = uv_sheet(
         "Torn receipt",
-        print_stock("receipt"),
+        texture("#fff3df", 0.86, 0.79, depth=0.000049),
         SLIP_W,
         SLIP_H,
         lambda u, v: (-155 + 80 * (u - 0.5), 25, 339 + v * 2),
         0.16,
     )
+    slip.data.materials.append(print_stock("receipt"))
+    slip.modifiers["Backing"].material_offset = 1
 
 
 TICKET_PITCH = 38
@@ -2517,10 +2570,10 @@ def sensitised_stock():
     plate = bpy.data.images.load(str(LIB.with_name("hotel_fluorescence.png")), check_existing=True)
     plate.pack()
     plate.colorspace_settings.name = "Non-Color"
-    flecks = sh.node("TexImage", image=plate).outputs[0]
-    # One surface: the stock and the flecks reflect identically in ordinary light.
+    letters = sh.node("TexImage", image=plate).outputs[0]
+    # One surface: the stock and the letters reflect identically in ordinary light.
     gain = sh.node("Math", operation="MULTIPLY", name="Ink response")
-    sh.set(gain.inputs[0], flecks)
+    sh.set(gain.inputs[0], letters)
     sh.set(gain.inputs[1], 0)
     colour = sh.node("MixRGB", blend_type="ADD")
     sh.set(colour.inputs[0], 1)
