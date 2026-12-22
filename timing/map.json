@@ -1615,13 +1615,13 @@
   {
    "id": "reel_close",
    "source": "reel_close",
-   "edit_start": 333.625,
-   "dur": 2.0,
-   "frame": 8007,
-   "in_shot": "56",
+   "edit_start": 327.625,
+   "dur": 8.0,
+   "frame": 7863,
+   "in_shot": "54",
    "gain_db": -6.5,
    "fade_out_s": 0.05,
-   "why": "after the cut inside INSTRUC-: silence, then the projector fades in, the tail runs out and slaps the reel, and it runs down (decisions 31, 32)"
+   "why": "fading in under the last shouts, so it is already running when the music cuts out inside INSTRUC-; then the tail runs out and slaps the reel, and it runs down in 56's black (decisions 31 to 33)"
   }
  ],
  "lines": [

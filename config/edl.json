@@ -1,5 +1,5 @@
 {
- "_doc": "The audio edit list (brief: no music under the opening card, and the last shout cut mid-word to black; since decisions 31 a projector's sound on both). Edit time runs from the first frame of shot 1. The music is the take from its first sample, never stretched, after 5 s of silence. It ends inside \"INSTRUCTIONS\" of the hundredth shout: the voice's \"c\" closes at 328.62 s of song time and its \"sh\" starts at 328.67 s; 328.625 is the frame edge between them. Everything after is silence but for the projector running down in 56's black (decisions 31), until the live test's own sound. sounds: the film-reel sounds on the bookends (scripts/sfx_reel.py). masters: the post-filtered mono (scripts/postfilter.sh) and, for comparison, the fold it was made from. scripts/audio_edit.py folds either to exactly one signal in both channels (decisions 4). Written out for reading as edit/audio_edl.md by scripts/timing_map.py.",
+ "_doc": "The audio edit list (brief: no music under the opening card, and the last shout cut mid-word to black; since decisions 31 a projector's sound on both). Edit time runs from the first frame of shot 1. The music is the take from its first sample, never stretched, after 5 s of silence. It ends inside \"INSTRUCTIONS\" of the hundredth shout: the voice's \"c\" closes at 328.62 s of song time and its \"sh\" starts at 328.67 s; 328.625 is the frame edge between them. Everything after is silence but for the projector, faded in under the last shouts and running down in 56's black (decisions 31, 33), until the live test's own sound. sounds: the film-reel sounds on the bookends (scripts/sfx_reel.py). masters: the post-filtered mono (scripts/postfilter.sh) and, for comparison, the fold it was made from. scripts/audio_edit.py folds either to exactly one signal in both channels (decisions 4). Written out for reading as edit/audio_edl.md by scripts/timing_map.py.",
  "take": "audio/song/ignore-all-suno.wav",
  "masters": {
   "nofallback": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
@@ -57,12 +57,13 @@
    "id": "reel_close",
    "file": "reel_close",
    "at": {
-    "shot": "56"
+    "shot": "56",
+    "offset_s": -6.0
    },
-   "dur_s": 2.0,
+   "dur_s": 8.0,
    "fade_out_s": 0.05,
    "gain_db": -6.5,
-   "why": "after the cut inside INSTRUC-: silence, then the projector fades in, the tail runs out and slaps the reel, and it runs down (decisions 31, 32)"
+   "why": "fading in under the last shouts, so it is already running when the music cuts out inside INSTRUC-; then the tail runs out and slaps the reel, and it runs down in 56's black (decisions 31 to 33)"
   }
  ],
  "loudness": {

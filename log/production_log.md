@@ -1245,3 +1245,13 @@ Human interventions 6.
   `****` in two places). One new suggestion waits: row 48, the band playing (`sg_jcxsaegzyz`, rev 57).
 - **The band brief** (`log/prompts/codex/m3_27_club_band.md`) was changed before its run started: 48 plays from the map, each
   player only where his stem is heard, and there is no frozen variant.
+
+## 60. 2026-12-22 — The closing reel sound under the last shouts (decisions 33)
+
+- **Ran:** `.venv/bin/python -I scripts/sfx_reel.py pick b audition b`, `scripts/timing_map.py`, `scripts/audio_edit.py`; then
+  `review/m4/reel_sounds.mp4` (slates in `scratch/reel_aud_v3/`). Version 2 is in `archive/m4/sfx_reel_v2/`.
+- **The closing (8 s, from edit 327.625 s, frame 7863, in 54):** the room-treated file climbs −66 → −30 dBFS RMS in half-second
+  steps over its first 4 s, holds at −30 to the cut (6 s into it), and has its slaps at about −25 after it. In the edit, per 0.1 s
+  from the cut: −35.5, −36.3, −35.1 (the projector alone), then −32 to −28 for the slaps from 0.3 s, −36 to −47 through the run-down
+  to 1.5 s, and under −79 from 1.9 s. Under the music before the cut it adds nothing that shows in the loudness (−16.7 LUFS for
+  327.6 to 329.6 s and −18.8 for 331.6 to 333.6 s). The edit's gain and the opening are unchanged.

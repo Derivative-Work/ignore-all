@@ -294,3 +294,10 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Heard by:** the human, from `review/m4/reel_sounds.mp4`; the agent can't hear.
 - **Done:** decisions 32; the band brief (`log/prompts/codex/m3_27_club_band.md`) changed before its run began; the reel sounds made
   again; `config/signs.json` `rival_poster`; `docs/brief.md` mirrored.
+
+## 24. 2026-12-22 — The closing reel sound fades in with the music
+
+- **What (verbatim):** "reel sounds: for the end, make it fade in with the music so it's not coming in abruptly. the only abrupt
+  thing should be the music cutting out, then the reel (which should have already been audible at this point) then starts to run
+  out itself"
+- **Done:** decisions 33; production log 60.

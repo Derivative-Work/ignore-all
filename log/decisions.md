@@ -488,3 +488,10 @@ unheard. M4 makes no take for it.
   concern) and V2 with TechCrunch's "voice-controlled" (by voice). The poster doesn't name the product or the company and carries no
   mark (CLAUDE.md), and none of its lines mentions her, which is the joke.
 - **The brief (plan question 40):** the human accepted the eight suggestions; `docs/brief.md` is mirrored.
+
+## 33. 2026-12-22 — The closing reel sound runs under the last shouts (human interventions 24)
+
+- The closing starts 6 s before the cut (`config/edl.json`: shot 56, offset −6 s; it begins in 54). It fades in over 4 s under the
+  shouting and runs steadily to the cut, so the music's cut inside "INSTRUC—" is the only abrupt thing. After it the projector is
+  heard alone for 0.25 s, the film's tail leaves the gate, the slaps begin, the switch goes off 0.8 s after the cut, and it runs
+  down. The room has died at 57. Take b, the room, the EQ and the opening are as decisions 32 has them.
