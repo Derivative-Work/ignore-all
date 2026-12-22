@@ -1318,3 +1318,36 @@ Human interventions 6.
 - **Committed as it landed,** before the band run (same session, started 10:25) edits the same scripts. The chain then archived the
   club's folders again (`archive/m3/club_r3`, `club_probe_r4`, `club_inserts_r3`, `club_exit_r2`) as they stood after this run.
   The review of this run is entry 65.
+
+## 65. 2026-12-22 — The club's fixes, reviewed (production log 64)
+
+- **Output:** 75 stills at 1280x720 and 64 samples in `assets/gen/blender/m3/club/`, `club_probe/`, `club_inserts/` and `club_exit/`
+  (before: `archive/m3/club_r2`, `club_probe_r3`, `club_inserts_r2`, `club_exit_r1`). 1,688 frames of motion at 640x360 and 16 samples
+  in `scratch/cp/motion_fix/<shot>/` (22, 32, 40, 45, 48 whole; 41 as strip frames) and `scratch/ci/motion_fix/<shot>/` (25, 49, 54,
+  55 whole; 35 as strip frames). New: `blender/lib/gr_club_evening.py` (the guests' evening wear). Peak RSS 9.6 GB. No network or
+  subprocess calls in the diff.
+- **Seen:**
+  - The TV is one switch by shot: the probe's picture to 6, in 35 and in `d_tv`; moving grey snow elsewhere, with `d_tv_static`
+    added. The static's mean is held at 0.08 (linear) in every frame; rendered, the screen measures 81 to 86 in 22, 83 to 85 in 32
+    and 86 to 89 in 49 (0 to 255), with at most 1.9 between frames.
+  - 22 is over the owner's shoulder, so the probe's lens faces the camera while it sings and the owner shows the back of his head.
+    The camera stands at (−2.48, −0.43, 1.55) and its focal length runs 41, 46 and 43 mm at 1, 189 and 382.
+  - 25 has 25 guests, 35 has 26, and the tote shots have 21, in lapels, pocket squares, cocktail dresses, wraps, stoles and gloves.
+    The place cards are bent and soft-cornered. 49's chair is turned out, and the ring is larger in the frame. The tote board's
+    flaps are matte.
+  - 40's scroll has unequal panels, skewed creases and a dog-ear, and the camera pulls back so that the card's fall (from 149) and
+    the probe are in one picture.
+  - 45 is seated on its stool beside the tube station, retimed to 145 frames. The cues are the held note 3, the folder in 25, the
+    lever 36, the launch 43 and the carrier gone 58; the lens drops through 61, 67 and 89.
+  - 48's teletype is a hooded teleprinter on its stand, with the supply roll, perforated paper and a squared keyboard. The band
+    stands behind it in silhouette, unchanged here.
+  - In 32 the cup is carried close, the first step is short and the folds are less regular. The guests point, and their jaws open
+    on shape keys at the shout's words.
+- **Checks:** green shows only where the probe is: 22, 32, 40, 45 and 48 in motion; the same stills as before, plus the new picks of
+  the probe's shots. No green in 25, 49, 54 or 55. The most flash transitions in any 24 frames is 3 (48), against a limit of 6.
+  Overlap tests over 1,993 frames (`scratch/gate/contacts.txt`): 40's card met the lens and was moved out, and 25's table group was
+  moved 550 mm. What remains is seated guests on their seats and welts, the owner's hand on his saucer, and his jacket on the seat
+  as he rises (32, 1 to 13).
+- **Short of it (Codex):** the audience reuses ten figure builds, and some gestures are stiff. The seated cloth is sculpted, not
+  pressed. The cup is mostly hidden behind the owner as he walks. The falling card is small in 40's wider frame. In 45 the stool
+  takes away the probe's usual lift as it sings; the iris and the LED still follow the voice.
