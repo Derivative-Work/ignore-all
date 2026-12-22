@@ -1,5 +1,5 @@
 """The Volunteer on stage. Run club_probe_prints.py with project Python once.
-Needs club.blend, street.blend (41) and the two Hotel print masters (40).
+Needs club.blend, street.blend (41) and the Hotel's confirmation card (40).
 One shot per call through capped.sh, as for club_inserts.py.
 
 shot=24 picks=cues res=1280x720 spp=64 device=cpu out=assets/gen/blender/m3/club_probe

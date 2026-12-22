@@ -357,11 +357,11 @@ def mind_reading(view, f, sing, led, exchange, cut, lower):
     return k.camera(view, SEAT + V((-0.036, -1.36, 0.053)), SEAT + V((0, -0.267, 0.036)), 54, 10)
 
 
-def hotel_stock(kind):
-    """Use the approved Hotel print masters, including the tooth of the type."""
+def print_stock(master):
+    """The same stock for the probe's typescript and the hotel's card."""
     m = paper()
     s = g.Shader(m)
-    tex = s.node("TexImage", image=bpy.data.images.load(str(OUTPUT / ("hotel_" + kind + ".png"))))
+    tex = s.node("TexImage", image=bpy.data.images.load(str(OUTPUT / master)))
     s.set(s.tree.nodes["Principled BSDF"].inputs[0], tex.outputs[0])
     return m
 
@@ -376,7 +376,7 @@ def confirm_card():
             (0.17 * sin(x * 0.07 + y * 0.03) + 0.019 * d * d) / 1000,
         )
 
-    card = sheet("Confirmation", hotel_stock("card"), 96, 36, point, 0.00072)
+    card = sheet("Confirmation", print_stock("hotel_card.png"), 96, 36, point, 0.00072)
     card.modifiers.new("Cut edge", "BEVEL").width = 0.00014
     return card
 
@@ -419,10 +419,10 @@ def paperwork(view):
     velvet()
     player()
     spot()
-    strip = sheet("Continuous paper", hotel_stock("type"), RUN, ACROSS, folds(0), 0.00033)
+    # The unfolded sheet matches the master edge to edge. Keep its UVs
+    # attached to the same creases as digest() moves the vertices.
+    strip = sheet("Continuous paper", print_stock("probe_scroll.png"), RUN, ACROSS, folds(0), 0.00033)
     strip.location = SEAT
-    for uv in strip.data.uv_layers.active.data:
-        uv.uv = uv.uv.x * 3.4, uv.uv.y * 0.109
     rule = confirm_card()
     club.light((0.37, 2.78, 1.7), "ivory", 16, 0.51, (0.32, 3.3, 0.45)).visible_glossy = False
 

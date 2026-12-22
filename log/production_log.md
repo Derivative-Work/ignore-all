@@ -873,3 +873,21 @@ Human interventions 6.
   masthead and headline read in the close-up `b_neighbour`, since in 20 the paper is small across the alley.
 - **Left:** 42 cuts to the cloakroom at 89, so its still at 133 shows the punched ticket, not the receipt (unchanged). The card is hard
   to read at 640x360, though it clears the 1080p mark.
+
+## 42. 2026-12-21 — M3: the probe's own scroll in 40 lettered with Codex's words (Codex, CPU; decisions 24)
+
+- **Brief:** `log/prompts/codex/m3_14_probe_scroll.md`, with `review/m3/text_places.jpg` attached, resuming the club's session
+  (`01a29384-19cd-7e71-9fef-b3f4d2929f79`) at Extra High with `scratch/codex/run_m3_14.sh`; about 10 minutes, 128.9M input tokens
+  (126.9M cached), 261k output. Report verbatim: `log/codex/m3_14_probe_scroll_answer.md`.
+- **Before:** 40's stills and `p_scroll` copied to `archive/m3/club_probe_r1/` and `archive/m3/club_probe_1080_r1/`.
+- **Made:** the scroll's own print, `assets/gen/blender/lib/probe_scroll.png`, from `config/signs.json` in `blender/club_probe_prints.py`,
+  in place of the hotel's master (`blender/lib/gr_club_probe.py`, `blender/club_probe.py`). The text is set in columns, one to each
+  panel of the fold, so all 21 entries fit at a readable size. Stills at 1280x720 and 64 samples: 40 at 1, 149, 165 and 192, and
+  `p_scroll`, in `assets/gen/blender/m3/club_probe/` (4 to 7.4 s each on the CPU); 1080p crop `scratch/cp/words/p_scroll.png`. Peak RAM
+  2.1 GB. Remade: `review/m3/club_probe_40.jpg`, `club_probe.jpg`.
+- **Checked by the agent:** the crop reads word for word: Codex's first message whole on the first panel, then the sign-offs in order.
+  The smallest lowercase is 11 px at 1080p (Codex's measure). The camera, animation, LED and the falling card are unchanged. Codex
+  checked by checksum that the hotel's masters and other pictures are untouched.
+- **Code read:** no new network, subprocess or file writes outside the print.
+- **Left:** one long compound, "instruction-like", is split across a crease, so "like content." sits alone at the foot of the next
+  panel. Some panels are foreshortened or hidden by the folds, which are still even (plan question 28).
