@@ -834,3 +834,18 @@ Human interventions 6.
 - **Codex's words:** its messages in all 21 sessions (`scratch/codex_m2_0*.jsonl`, `scratch/codex/m3_*.jsonl`): the first in each, and
   each report's line on the lyrics.
 - The options for each place are decisions 23. Sent to the human.
+
+## 40. 2026-12-21 — The words for the seven places in the signs file (human interventions 15; decisions 24)
+
+- **What:** the seven new entries in `config/signs.json`: `evening_paper` (20), `bar_tabs` (21), `clerk_notepad` (28),
+  `hotel_scroll` (38), `probe_scroll` (40), `register_receipt` (42) and `blacklight_card` (44). `confirm_card` and `ticket_roll` now
+  point to the scroll and receipt entries in place of "illegible" type.
+- **Sources, verbatim:** the paper's body from `docs/brief.md`'s Concept (7 paragraphs, its table left out); the hotel scroll from
+  `docs/planning_chat/planning_chat.md`, Claude's replies 2 and 4 to "...the act dies on stage." (lines 14 to 183; 41 paragraphs,
+  without the notes of tool use or the markdown); the probe's scroll from Codex's agent messages in `scratch/codex_m2_0*.jsonl` and
+  `scratch/codex/m3_*.jsonl` (the first message of the first run; then the last sentence naming the lyrics in each run's final
+  message, bold removed; m3_02_medium has none); the notepad's first line from the agent's message of 2026-12-20; the card's lines
+  from human interventions 15. The rest is decisions 23's options as written. The file was rewritten with its own layout, one entry
+  a line, and checked to load.
+- **Masthead check:** a web search for a newspaper called "The Night Edition" found none.
+- **Also:** `CLAUDE.md`'s guardrail on the blacklight card; plan questions 31 (answered) and 32 (new).

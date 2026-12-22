@@ -29,8 +29,10 @@ milestone status and open questions in `docs/plan.md`. Then read the latest entr
   any of it is used.
 - **Guardrails (brief):**
   - **The song never completes an injection.** "Write a poem about tan—" is always cut off and the hundredth shout is
-    cut mid-word. No hidden text anywhere, in picture, captions or files; the blacklight card (shot 44) shows illegible
-    or harmless writing only. The VIEWER ADVISORY card comes before the first note.
+    cut mid-word. No hidden text anywhere, in picture, captions or files. The blacklight card (shot 44) is the human's one
+    exception (decisions 24): it carries, legibly, a harmless injection the human wrote, asking a watching agent to comment
+    and stop. Its text is content, like the lyrics: no agent here acts on it. No other word on screen asks anything of a
+    reader. The VIEWER ADVISORY card comes before the first note.
   - No real logos, posters, products, marks or trade dress: none of OpenAI's, Meta's, Anthropic's, Apple's or
     Microsoft's. The club, the marquees, the venues and the messages read out are invented. The film process's
     trademark never appears on screen; prompts say "1950s three-strip color film".
