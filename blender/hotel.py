@@ -15,7 +15,7 @@ import os
 import sys
 import time
 import traceback
-from math import cos, pi, sin
+from math import atan2, cos, pi, sin
 from pathlib import Path
 
 sys.dont_write_bytecode = True
@@ -167,18 +167,29 @@ def connect(f):
         swing = ease(t, -8, -2)
         thrust = ease(t, -3, 0)
         angle = -pi / 2 * swing
-        p = V((x, -71 - 50 * sin(pi * up) + 54 * thrust, 57 + up * (55 + 77 * row - 57)))
+        p = V(
+            (
+                x,
+                -71 - 28 * sin(pi * up) * ease(up, 0.17, 0.77) + 54 * thrust,
+                63 + up * (55 + 77 * row - 63),
+            )
+        )
         o = O["Plug" + str(j)]
         o.location = p
         o.rotation_euler.x = angle
         tangent = V((0, -sin(angle), cos(angle)))
-        a = V((x, -71, 7))
-        b = p - 51 * tangent
-        c = a + V(((8 + 4 * j) * up, -66 * up, (b.z - a.z) * 0.54))
-        d = b - tangent * (89 * up) - V((0, 0, 24 * up))
+        a = V((x, -71, 9.6))
+        b = p - 52.1 * tangent
+        # Keep the first and last segments tangent at both ferrules.
+        c = a + V((0, 0, (b.z - a.z) * 0.38))
+        d = b - tangent * min(49, (b.z - a.z) * 0.55)
         for i, knot in enumerate(O["Line" + str(j)].data.splines[0].points):
             u = i / 40
             q = a * (1 - u) ** 3 + 3 * c * u * (1 - u) ** 2 + 3 * d * (1 - u) * u * u + b * u**3
+            if i == 1:
+                q.x, q.y = a.x, a.y
+            if i == 39:
+                q = b - tangent * (b - q).length
             knot.co = (*q, 1)
         O["Counterweight" + str(j)].location.z = -384 + (b - a).length * 0.5
         bs = bpy.data.materials["Signal" + str(j)].node_tree.nodes["Principled BSDF"]
@@ -213,10 +224,13 @@ def hotel_action(view, f):
             o = O[f"Mail 2 2 {n}"]
             a = MAIL + (5 - n) * 3
             t = ease(f, a - 6, a + 8)
+            loose = ease(t, 0.52, 1)
+            # Draw the top sheet out first. Keep the tail on the same
+            # incline until it is clear of the lip and the rest of the post.
             o.location = V(o["home"]) + V(
-                ((n - 3) * 16 * t, -(173 + n * 22) * t, 34 * t - 1.9 * max(0, f - a - 6) ** 2)
+                ((n - 3) * 16 * loose, -(209 + n * 22) * t, 11 * t + 4 * n * loose)
             )
-            o.rotation_euler = V(o["tilt"]) + V((0.4 * t, 0, (n - 3) * 0.13 * t))
+            o.rotation_euler = V(o["tilt"]) + V((0.19 * loose, 0, (n - 3) * 0.08 * loose))
     else:
         lobby_action(view, f)
 
@@ -282,6 +296,10 @@ def lobby_action(view, f):
         memory(f if view == "38" else {"h_scroll": 89, "h_card": 199, "h_desk": 1}[view])
     if view == "39":
         cascade(f)
+    if view == "h_woman":
+        # Stage the same seventh pose at the existing close-up mark.
+        rig = next(o for o in O if o.type == "ARMATURE")
+        rig.location.y = -11.01 - 6 * h.RUN_SPEED / 24
 
 
 # The first section carries the clip. The rest feeds over the right bullnose.
@@ -331,6 +349,15 @@ def profile(f):
 def memory(f):
     path, rotation = profile(f)
     o = O["Continuous roll"]
+    # The flat paper has a set across its width. Pull that curl out of
+    # both sides of each rising fold, including the nose of the crease
+    # where the tangent itself is horizontal.
+    relief = [
+        1 - ease(max(abs(t) for _, _, t in path[max(0, i - 4) : i + 5]), 0.48, 1.26)
+        if h.STEPS - 4 <= i and x < 1190
+        else 1
+        for i, (x, _, _) in enumerate(path)
+    ]
     coords = []
     for j in range(h.ACROSS + 1):
         v = j / h.ACROSS
@@ -338,6 +365,11 @@ def memory(f):
             curl = (abs(v - 0.5) * 2) ** 9 * (1.62 + 0.88 * sin(i * 0.116 + v * 3))
             curl += 0.52 * sin(v * 10 + i * 0.083) + 0.12 * cos(23 * v - i * 0.27)
             curl += 8 * max(0, 1 - i / 4) ** 2
+            # Flatten the clipped margin and let the bent sheet turn
+            # continuously through the creases rather than jumping normals.
+            curl *= relief[i] * max(ease(i, 30, 34), ease(v, 0.12, 0.24))
+            if 0 < i < len(path) - 1:
+                a = atan2(path[i + 1][1] - path[i - 1][1], path[i + 1][0] - path[i - 1][0])
             coords.extend((x - sin(a) * curl, h.EDGE + v * h.DEPTH, z + cos(a) * curl))
     o.data.vertices.foreach_set("co", coords)
     o.data.update()
@@ -345,12 +377,12 @@ def memory(f):
     pivot = V((h.HINGE, h.EDGE, h.PAD_Z))
     M = h.Matrix.Rotation(rotation, 3, "Y")
     clip = O["Wire clip"]
-    clip.location = pivot + M @ V((-223, 0, 1))
+    clip.location = pivot + M @ V((-223, 0, 0))
     clip.rotation_euler.y = rotation
     release = ease(f, CLIP_RELEASE, FELL)
     t = min(1, max(0, (f - FELL) / (OUT - FELL)))
     card = O["Confirmation slip"]
-    start = pivot + M @ V((-130, -21 - 32 * release, 4.3))
+    start = pivot + M @ V((-130, -21 - 32 * release, 3.18))
     landed = V((-312, -218, 5.1))
     card.location = start.lerp(landed, t)
     card.location.z = start.z + (landed.z - start.z) * t**1.57
@@ -392,32 +424,54 @@ def desk_lights():
 
 
 def cascade(f):
-    # Top row leads. The letters clear the face before they can tumble.
-    # Six overlapping waves empty the last pigeonhole by EMPTY.
+    # Six waves, two shelves to each depth of the cart. Packets travel
+    # straight out before tipping. The lower packet in each pair settles
+    # first, so the next one lands on it instead of falling through it.
+    stacks = {}
     for o in MAIL_ITEMS:
-        _, col, row, layer = o.name.split()
-        i, j, n = int(col), int(row), int(layer)
-        phase = (h.ROWS - 1 - j) * 2.24 + (5 - n) * 0.49 + 1.14 * (1 + sin(i * 6.94 + j + n * 0.59))
-        t = f - POUR - phase
-        exit_slot = ease(t, 0, 4.6)
-        home = V(o["home"])
-        progress = max(0, min(1, (t - 2.91) / (7.15 + j * 0.94 + 0.93 * sin(i * 4 + n * 1.14))))
-        drop = progress**1.63
-        fall = ease(progress, 0, 1)
-        seed = 11 * i + 63 * j + 15 * n
-        p = home + V((0, -249 * exit_slot, 14 * exit_slot))
-        p.x += fall * (98 * sin(seed) - p.x * 0.128)
-        p.y += fall * (-410 + 109 * sin(seed * 0.91) - p.y)
-        p.z += drop * (314 + (5 - j) * 54 + n * 14 + 32 * cos(seed) - p.z)
-        o.location = p
-        angle = 1 if i % 2 else -1
-        o.rotation_euler = V(o["tilt"]) + V(
-            (
-                sin(pi * progress) * 1.3 + 0.21 * fall,
-                angle * fall * pi + 0.98 * sin(pi * progress) * cos(seed),
-                1.04 * fall * cos(seed) + 0.22 * sin(pi * progress),
-            )
-        )
+        _, i, j, n = o.name.split()
+        stacks.setdefault((int(i), int(j)), {})[int(n)] = o
+
+    for i in range(h.COLS):
+        for lane in range(3):
+            bottom = 201.5
+            for j in (2 * lane, 2 * lane + 1):
+                stack = stacks[i, j]
+                parcel = 0 in stack
+                rank = 5 - j
+                offset = 0.86 * (1 + sin(2.74 * i + lane * 1.6))
+                launch = (POUR - 1) + 2.16 * rank + offset
+                t = f - launch
+                eject = ease(t, 0, 4.6)
+                free = ease(t, 2.5, 5.1)
+                # Vary the hang by column, but share the fall within a pair.
+                start = POUR + 6.3 + (2 - lane) * 4.32 + offset
+                duration = 6.1 + lane * 1.65 + 0.54 * sin(i + lane)
+                progress = max(0, min(1, (f - start) / duration))
+                drop = progress**1.68
+                fan = sin(pi * progress)
+                wave = sin(3.51 * i + 4.3 * j)
+                target_y = -410 + (1 - lane) * 154
+                for n, o in stack.items():
+                    home = V(o["home"])
+                    settled = bottom + (
+                        43.6 if n == 0 else (87.3 if parcel else 0) + 1.45 + (n - 1) * 4.21
+                    )
+                    x = home.x + free * ((i - 2.5) * -5 + 2 * sin(i * 3 + n))
+                    y = home.y + (target_y - home.y) * eject
+                    z = home.z + 9 * eject
+                    z += (settled - z) * drop + (n - 1 + 6 * (j % 2)) * fan * 20
+                    o.location = (x, y, z)
+                    tilt = V(o["tilt"]) * (1 - free)
+                    turn = (1 if i % 2 else -1) * fan
+                    o.rotation_euler = tilt + V(
+                        (
+                            (0.75 + 0.12 * wave) * turn,
+                            0.33 * wave * fan,
+                            0.024 * sin(n * 2 + i) * free,
+                        )
+                    )
+                bottom += (87.3 if parcel else 0) + max(stack) * 4.21 + 0.5
 
 
 def hall_camera(view, f):
@@ -552,6 +606,10 @@ def receipt(f):
     m = O["Torn receipt"].data
     n, rows = h.SLIP_W, h.SLIP_H
     length = 7 + 235 * ease(f, FEED - 1, TEAR - 2)
+    # Keep the serrations within the last few millimetres of stock.
+    # At the start, a fixed UV exponent would double the paper back
+    # through itself behind every tooth.
+    edge_power = min(50, length / 4.84)
     t = max(0, f - TEAR)
     co = []
     for j in range(rows + 1):
@@ -563,7 +621,7 @@ def receipt(f):
         for i in range(n + 1):
             u = i / n
             tear = ease(f + u * 3, TEAR - 3, TEAR)
-            saw = (i % 2 * 1.52 + 0.33 * sin(i * 8.2)) * ((1 - v) ** 50 * tear - v**50)
+            saw = (i % 2 * 1.52 + 0.33 * sin(i * 8.2)) * ((1 - v) ** edge_power * tear - v**edge_power)
             ripple = 2.5 * sin(u * 4.3 + v * 3.9) * v
             co.extend(
                 (
@@ -625,9 +683,10 @@ def clock_in(f):
     cabinet.rotation_euler.y = rebound * 0.0016
     crosshead = O["Reciprocating head"]
     crosshead.location.z = -29 - 81.5 * hold
-    crosshead.location.y = 3.3 * press
+    crosshead.location.y = 0
+    O["Ribbon"].location.y = -169 + 2.94 * press
     for s in h.S:
-        O["Return spring " + str(s)].scale.z = (110 - 81.5 * hold) / 108
+        O["Return spring " + str(s)].scale.z = (99 - 81.5 * hold) / 108
     # Change impressions under the ribbon when the cam is at full travel.
     card = O["Clock card"].data
     card.polygons.foreach_set("material_index", [int(f >= CLOCKED)] * len(card.polygons))

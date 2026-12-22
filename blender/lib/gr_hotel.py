@@ -138,7 +138,7 @@ NU, NV = 84, 42
 
 
 def page(u, v):
-    z = 30.5 + 5.7 * sin(pi * u) - 12.3 * exp(-u * 21)
+    z = 30.5 + 5.7 * sin(pi * u) - 1.4 * exp(-u * 21)
     return (202 * u, (v - 0.5) * 264, z + u * (0.49 * sin(16 * v + 4 * u) + 0.21 * sin(39 * v + 7 * u)))
 
 
@@ -154,7 +154,10 @@ def leaf(t, reverse):
             if i:
                 x += 202 / NU * cos(a)
                 z += 202 / NU * sin(a)
-            yield (x, y, h + z + 0.53 + (-0.11 if reverse else 0.11) * cos(a))
+            # Separate recto and verso along the rotating normal, including
+            # when the page is upright and the z offset vanishes.
+            offset = -0.12 if reverse else 0.12
+            yield (x - offset * sin(a), y, h + z + 0.67 + 4.5 * flex + offset * cos(a))
 
 
 def turn(t):
@@ -188,7 +191,7 @@ def ledger():
                 (s * 105.5, 0, 12.45 + i * 0.502),
                 U(197, 199),
                 U(264, 269),
-                0.54,
+                0.49,
                 2,
                 paper if i % 6 else buff,
                 0.13,
@@ -200,7 +203,7 @@ def ledger():
 
         def shape(u, v, i=i):
             x, y, z = page(u, v)
-            return (-x if i == 0 else x, y, z)
+            return ((-1 if i == 0 else 1) * (x + 0.25), y, z)
 
         uv_sheet("Laid paper", print_stock("leaf" + str(i)), NU, NV, shape, 0.17, i == 0)
     for i in (0, 1):
@@ -219,7 +222,7 @@ def ledger():
         return (
             22 + 34 * v + 11 * u + 3 * sin(v * 5),
             -121 - 86 * v,
-            27.3 - 22.4 / (1 + exp(-25 * (v - 0.3))) + 1.8 * sin(v * 9 + 0.4 * u),
+            29.4 - 22.9 / (1 + exp(-38 * (v - 0.375))) + 0.54 * sin(v * 9 + 0.4 * u),
         )
 
     surface("Silk marker", wine, 8, 54, marker, False, 0.48)
@@ -375,11 +378,11 @@ def drawer():
             ring(p + V((0, 0, 33)), 33, 1.4, gold)
             for a in range(R.randint(1, 7)):
                 x, y = U(-8, 8), U(-7, 7)
-                q = p + V((x, y, 6 + 2.45 * a))
+                q = p + V((x * 0.35, y * 0.35, 6.52 + 2.89 * a))
                 m = steel if (i + j) % 2 else gold
                 roundel("Blank coin", q, 12, 2.35, m, 0.48)
                 ring(q + V((0, 0, 1.14)), 10.8, 0.4, m)
-    box("Partition", (0, 17, 38), (374, 7, 39), tray, 2)
+    box("Partition", (0, 20, 38), (370, 7, 39), tray, 2)
     for i in range(3):
         x = (i - 1) * 121
         box("Divider", (x - 60, 80, 41), (5, 119, 38), wood, 1.2)
@@ -396,9 +399,13 @@ def teller():
     box("Opposite wall", (0, 605, 46), (4500, 44, 1824), post, 5)
     for j in range(-5, 6):
         face_frame(j * 352, 570, 36, 308, 880, 26, brass)
-    box("Till housing", (0, 320, 57), (465, 401, 110), wood, 8)
-    face_frame(0, 116, 43, 441, 78, 12, brass)
-    box("Mouth", (0, 112, 41), (427, 9, 74), dark, 3)
+    # Open carcass, including clearance for the drawer face and the cash cups.
+    box("Till housing", (0, 320, 101), (465, 401, 22), wood, 6)
+    box("Rear stop", (0, 508, 46), (465, 22, 92), wood, 5)
+    for s in S:
+        box("Drawer guide", (s * 223, 320, 45), (18, 401, 90), wood, 3)
+        box("Jamb", (s * 220, 116, 44), (10, 12, 88), brass, 2)
+    box("Lintel", (0, 116, 84), (440, 12, 10), brass, 2)
     pivot("Pay out", (0, 267, 0), drawer)
     for s in S:
         for x in (254, 775):
@@ -492,7 +499,15 @@ def patch():
     texture_gum = texture("#d2b388", 0.32)
     lens = paint("#743a23", 0.2, 0.32)
     box("Cabinet", (0, 112, 158), (782, 184, 594), wood, 16)
-    box("Panel", (0, 6, 219), (726, 20, 433), bakelite, 6)
+    # Leave the working sockets open all the way to the rear of the panel.
+    edge = -363
+    for x, j in CIRCUITS:
+        z = 55 + 77 * j
+        box("Panel", ((edge + x - 7) / 2, 6, 219), (x - 7 - edge, 20, 433), bakelite)
+        for lo, hi in ((2.5, z - 7), (z + 7, 435.5)):
+            box("Panel", (x, 6, (lo + hi) / 2), (14, 20, hi - lo), bakelite)
+        edge = x + 7
+    box("Panel", ((edge + 363) / 2, 6, 219), (363 - edge, 20, 433), bakelite)
     slab((0, -103, -32), 794, 333, 64, 22, wood, 10)
     slab((0, -115, 0.5), 725, 221, 7, 14, bakelite, 2)
     for s in S:
@@ -510,11 +525,14 @@ def patch():
             stud(344 * s, -5, z + 14)
         for i in range(16):
             x = (i - 7.5) * 42
-            disc((x, -6, z), 13, 4, black, 1.4)
+            lathe(
+                "Jack flange", (x, -4, z), [(6.3, 0), (13, 0), (13, 3), (12, 4), (6.3, 4)], black, 32
+            ).rotation_euler.x = pi / 2
             lathe(
                 "Jack", (x, -8, z), [(12, 0), (12, 3), (10, 5), (8, 5), (6, 3), (6, -3)], brass, 24
             ).rotation_euler.x = pi / 2
-            disc((x, -8, z), 6, 1, ink)
+            if (x, j) not in CIRCUITS:
+                disc((x, -8, z), 6, 1, ink)
             disc((x, -8, z + 25), 9, 9, brass, 1.5)
             m = lens
             if (x, j) in CIRCUITS:
@@ -563,11 +581,16 @@ def patch():
                 roundel("Insulator", (0, 0, z), 5.12, 2, black, 0.32)
 
         idx = next((j for j, p in enumerate(CIRCUITS) if p[0] == x), None)
-        pivot("Resting plug" if idx is None else f"Plug{idx}", (x, -71, 57), plug)
+        pivot("Resting plug" if idx is None else f"Plug{idx}", (x, -71, 63), plug)
         if idx is not None:
-            cord("Line" + str(idx), [(x, -71, 7 + i * 0.1) for i in range(41)], 3.9, braid[i % 3])
-            roundel("Counterweight" + str(idx), (x, -71, -384), 12, 74, brass, 4)
-            rod((x, -71, -550), (x, -71, 7), 3.8, braid[i % 3])
+            cord("Line" + str(idx), [(x, -71, 9.55 + i * 0.035) for i in range(41)], 3.9, braid[i % 3])
+            lathe(
+                "Counterweight" + str(idx),
+                (x, -71, -384),
+                [(4, -37), (11, -37), (12, -34), (12, 34), (11, 37), (4, 37), (4, -37)],
+                brass,
+            )
+            rod((x, -71, -550), (x, -71, -64.1), 3.8, braid[i % 3])
     for s in S:
         for y in (-208, -29):
             stud(350 * s, y, 4, 4, False)
@@ -591,6 +614,40 @@ def tab_ink(base, index):
     return m
 
 
+def impale(name, mat, point, x0, y0, w, d, radius):
+    # Carry the original print UVs right to an octagonal tear in the paper.
+    # The square of four cells around the needle has no faces.
+    def knots(start, size, count):
+        return sorted(
+            [-radius, 0, radius]
+            + [
+                start + size * i / count
+                for i in range(count + 1)
+                if abs(start + size * i / count) > radius + 0.42
+            ]
+        )
+
+    xs = knots(x0, w, 24)
+    ys = knots(y0, d, 20)
+    cols = len(xs)
+    verts, faces, uv = [], [], []
+    for j, y in enumerate(ys):
+        for i, x in enumerate(xs):
+            factor = 0.707107 if abs(x) == abs(y) == radius else 1
+            u, v = (factor * x - x0) / w, (factor * y - y0) / d
+            uv.append((u, v))
+            verts.append(point(u, v))
+            idx = len(verts) - 1
+            if i and j and not (0 <= x <= radius and 0 <= y <= radius):
+                faces.append((idx - cols - 1, idx - cols, idx, idx - 1))
+    o = mesh(name, ZERO, mat, verts, faces, smooth=True)
+    layer = o.data.uv_layers.new()
+    for loop in o.data.loops:
+        layer.data[loop.index].uv = uv[loop.vertex_index]
+    o.modifiers.new("Backing", "SOLIDIFY").thickness = 0.42
+    return o
+
+
 def open_checks(stock):
     # The outer two are impaled through the unused counterfoils. The top
     # check conceals the tails. All three sag onto the stack at the front.
@@ -598,7 +655,7 @@ def open_checks(stock):
         [
             (-47, 94, -114, 119, -0.131, 304),
             (-143, 157, -93, 117, -0.26, 300),
-            (-13, 156, -90, 115, -0.013, 297),
+            (-13, 156, -90, 115, -0.013, 292),
         ]
     ):
         torn = [U(-1.45, 1.45) for _ in range(37)]
@@ -608,12 +665,12 @@ def open_checks(stock):
         ):
             x = start + width * u
             y = front + depth * v + torn[round(u * 36)] * (1 - v) ** 50
-            drop = 0.43 * y - 0.00066 * x * x
+            drop = 0.43 * (x * sin(angle) + y * cos(angle)) - 0.00066 * x * x
             dogear = (max(0, u - v - 0.79) * 5) ** 2 * (5 if i != 1 else -6)
             lift = 1.41 * sin(6 * u + i) * cos(v * 5) + 0.8 * cos(10 * v + u * 4) + dogear
             return (x * cos(angle) - y * sin(angle), x * sin(angle) + y * cos(angle), z + drop + lift)
 
-        o = uv_sheet("Open check " + str(i), stock[i], 36, 30, point, 0.42)
+        o = impale("Open check " + str(i), stock[i], point, start, front, width, depth, 3.93)
         for loop in o.data.uv_layers.active.data:
             x = start + width * loop.uv.x
             loop.uv.x = (x - (-47, -143, 50)[i]) / (94, 93, 93)[i]
@@ -656,11 +713,11 @@ def spike():
     g.weave(towelling, 0.83, 0.00021)
 
     def towel(u, v, j):
-        x = 145 + u * 156 + 22 * v + 6 * sin(3 * v + j) + 4 * sin(11 * v)
-        y = -191 + 291 * v - 36 * u + 3 * sin(9 * u + j)
+        x = 145 + u * 156 + 22 * v + 6 * sin(3 * v + j * 0.1) + 4 * sin(11 * v)
+        y = -191 + 291 * v - 36 * u + 3 * sin(9 * u + j * 0.1)
         z = (
-            7
-            + j * 4.1
+            9
+            + j * 7.5
             + 3 * sin(8 * u + v)
             + 1.7 * sin(21 * u + v * 4)
             + 5 * exp(-(((u + 0.2 * v - 0.74) * 19) ** 2))
@@ -674,7 +731,7 @@ def spike():
             if face.index % 68 in (4, 6, 7, 60, 61, 63):
                 face.material_index = 1
         for v in (0, 1):
-            cord("Rolled hem", [towel(i / 60, v, j) for i in range(61)], 2.6, towelling)
+            cord("Rolled hem", [towel(i / 60, v, j) for i in range(61)], 2.25, towelling)
     lathe(
         "Cast iron foot",
         ZERO,
@@ -711,7 +768,7 @@ def spike():
     for j in range(165):
         w = U(81, 102)
         d = U(132, 164)
-        z = 47 + 1.27 * j + 31 * (j / 164) ** 9
+        z = 51 + 1.327 * j + 14 * (j / 164) ** 6
         a = U(-pi, pi)
         kx, ky = U(-14, 14), U(-31, 31)
         curl = U(-1, 1)
@@ -721,34 +778,17 @@ def spike():
         def slip(u, v, w=w, d=d, kx=kx, ky=ky, tear=tear, t=t, curl=curl, j=j, a=a, z=z):
             x = (u - 0.5) * w + kx
             y = (v - 0.5) * d + ky + (tear[round(u * 24)] if v == 0 else 0)
-            f = (x * x + y * y) / 5200
-            lift = (
-                0.39 * sin(t + 9 * u + 3 * v)
-                + 0.35 * sin(5 * v + t * 0.4)
-                + 0.65 * curl
-                + 2.2 * sin(j * 0.12)
-            )
-            crease = max(0, u + v - 1.65) * 13 * curl
-            return (
-                x * cos(a) - y * sin(a),
-                x * sin(a) + y * cos(a),
-                z
-                + f * lift
-                + crease
-                - 2.5 * f
-                + 0.8 * abs(sin(t + v * 5))
-                + 0.38 * min(x * sin(a) + y * cos(a), 6) * (j / 164) ** 9,
-            )
+            # A common sag field keeps successive slips ordered even when
+            # the tears and local creases point in different directions.
+            X = x * cos(a) - y * sin(a)
+            Y = x * sin(a) + y * cos(a)
+            r = (X * X + Y * Y) / 5200
+            bend = 0.18 * sin(t + 9 * u + 3 * v) + 0.11 * curl
+            sag = r * (0.44 * sin(j * 0.136) - 2.85)
+            pitch = 0.51 * min(Y, 0) * (j / 164) ** 3
+            return X, Y, z + bend + sag + pitch
 
-        uv_sheet("Torn chit", R.choice(checks)[(167 - j) % 3], 24, 12, slip, 0.42)
-        if j % 13 == 8:
-
-            def corner(u, v):
-                p = V(slip(0.70 + 0.3 * u, v * 0.181 * (1 - u)))
-                p.z += 0.52 + v * 1.4
-                return p
-
-            surface("Turned back", R.choice(stocks), 10, 8, corner, False, 0.31)
+        impale("Torn chit", R.choice(checks)[(167 - j) % 3], slip, kx - w / 2, ky - d / 2, w, d, 4.65)
 
     open_checks([checks[3][0], checks[2][1], checks[1][2]])
 
@@ -872,32 +912,30 @@ def slots():
 
             lift = 0
             if parcel:
-                pivot(f"Mail {i} {j} 0", (x, 77, z + 51), packet, U(-0.09, 0.09))
-                lift = 83
-            a = U(0.21, 0.67) if not parcel else U(0.04, 0.13)
+                pivot(f"Mail {i} {j} 0", (x, 77, z + 54.9), packet, U(-0.016, 0.016))
+                lift = 87.85
+            a = U(0.19, 0.48) if not parcel else 0.0
             if (i, j) == (2, 2):
                 a = 0.37
-            # A sloping wedge props up the back of the correspondence.
-            if not parcel:
-                box("Sorting rest", (x, 105, z + 10 + 42 * sin(a)), (134, 28, 84 * sin(a)), post, 2)
             count = 5 if (i, j) == (2, 2) else R.randint(2, 5)
+            # Give each stack a common bearing plane. A stop under the rear
+            # edge supports the incline without poking through the first flap.
+            depth = U(111, 129)
+            y = 59
+            height = z + 12.4 + lift + depth * 0.5 * sin(a)
+            if not parcel:
+                top = height + 29 * sin(a) / cos(a) - 1.6
+                box("Sorting rest", (x, y + 39, (top + z + 10) / 2), (134, 20, top - z - 10), post, 2)
             for n in range(1, count + 1):
-                w, d = U(157, 203), U(112, 149)
+                w = U(162, 198)
                 m = R.choice(shades)
-
-                y = 68 + U(-3, 3) - n * 5
-                if (i, j) == (2, 2):
-                    a = 0.37
-                    y = 61 - n * 6
-                height = z + 13 + lift + (y - 4) * sin(a) / cos(a)
                 o = pivot(
                     f"Mail {i} {j} {n}",
-                    (x + U(-9, 9), y, height),
-                    lambda w=w, d=d, m=m: envelope(w, d, m),
-                    U(-0.1, 0.1),
+                    (x + U(-6, 6), y, height),
+                    lambda w=w, d=depth, m=m: envelope(w, d, m),
                 )
                 o.rotation_euler.x = a
-                lift += U(5.4, 7.3)
+                height += 4.34 / cos(a)
     for x in (-661, -214, 214, 661):
         box("Bracket", (x, 216, 802), (84, 112, 246), post, 5)
         rod((x, 192, 717), (x, -14, 893), 32, wood)
@@ -1464,7 +1502,7 @@ def scroll():
         n,
         ACROSS,
         lambda u, v: (HINGE - LEAD + u * (LEAD + 2 * PANEL * PAIRS), EDGE + v * DEPTH, PAD_Z),
-        0.32,
+        0.13,  # thin bond, thinner than the inside radius of a closed pleat
     )
     for item in roll.data.uv_layers.active.data:
         u = item.uv.x * (1 + PAIRS * 2)
@@ -1486,20 +1524,22 @@ def scroll():
     def clip():
         path(
             [
-                (-7, 9, 4),
-                (-7, 33, 4),
-                (7, 33, 4),
-                (7, -14, 4),
-                (6, -17, 2),
-                (-4, -17, -4),
-                (-6, -12, -5),
-                (-6, 24, -5),
-                (3, 24, -5),
-                (3, 1, -5),
+                (4, 8, 4.55),
+                (4, 33, 4.55),
+                (-11, 33, 4.55),
+                (-11, 1, 4.55),
+                (-19, -7, 4.55),
+                (-24, -7, 2.5),
+                (-24, -7, -1.72),
+                (-13, -7, -1.72),
+                (-9, 3, -1.72),
+                (-9, 25, -1.72),
+                (1, 25, -1.72),
+                (1, 1, -1.72),
             ],
-            1.26,
+            0.97,
             steel,
-            8,
+            2,
             "Folded wire",
         )
 
@@ -1621,13 +1661,14 @@ def cart():
 
 PARTS["Cart"] = (cart, CART)
 
-# Adapted from ep/gait.py. Each ankle is stationary for five frames of a
-# fourteen-frame cycle, with an airborne interval between supports.
-RUN_START = -11.72
-RUN_SPEED = 2.87
+# One full stride every fourteen frames, four planted samples per step.
+# Work in the armature's -Y space. Keep the last mark in front of the desk.
+RUN_LAST = 88
 PERIOD = 14
-STANCE = 4.65 / PERIOD
-DISTANCE = RUN_SPEED * PERIOD / 24
+DISTANCE = 2.45
+RUN_SPEED = DISTANCE * 24 / PERIOD
+RUN_START = -1.32 - RUN_SPEED * (RUN_LAST - 1) / 24
+STANCE = 3.22 / PERIOD
 
 
 def run_cycle(rig):
@@ -1653,12 +1694,12 @@ def run_cycle(rig):
         m.translation = head
         return m
 
-    for f in range(1, 89):
+    for f in range(1, RUN_LAST + 1):
         t = (f - 1) / PERIOD
         y = -t * DISTANCE
         step = cos(2 * tau * (t - STANCE * 0.5))
         sway = 0.021 * cos(tau * (t - STANCE * 0.5))
-        dh = V((sway, y, -0.071 - 0.031 * step))
+        dh = V((sway, y, -0.082 - 0.042 * step))
         current = {hip: Matrix.Translation(dh) @ rest[hip]}
         pelvis = rig.pose.bones[hip]
         pelvis.location = (rest[hip].inverted() @ current[hip]).translation
@@ -1669,16 +1710,22 @@ def run_cycle(rig):
             l1, l2 = [rig.data.bones[k].length for k in (up, lo)]
             H = rest[up].translation + dh
             A = rest[foot].translation.copy()
-            A.x = 0.051 * sign
+            A.x = 0.063 * sign
             A.z += 0.023
             A.y += y + DISTANCE * (phase - STANCE * 0.5)
             pitch = 0
             if phase > STANCE:
                 u = (phase - STANCE) / (1 - STANCE)
                 A.y -= DISTANCE * (0.5 - 0.5 * cos(pi * u))
-                A.z += (0.253 + 0.124 * cos(pi * u)) * sin(pi * u)
+                A.z += (0.202 + 0.098 * cos(pi * u)) * sin(pi * u)
                 pitch = 0.91 * sin(pi * u) ** 1.4 * (1 + 0.56 * cos(pi * u))
+            # Soften the reach before touchdown, keeping stance targets exact.
+            if phase > STANCE:
+                reach = sqrt(max(0, (l1 + l2 - 0.012) ** 2 - (A.x - H.x) ** 2 - (A.z - H.z) ** 2))
+                A.y = H.y + max(-reach, min(reach, A.y - H.y))
             d = A - H
+            if phase <= STANCE and d.length >= l1 + l2:
+                raise ValueError(f"Unreachable stance at {f}")
             length = min(d.length, l1 + l2 - 0.0001)
             v = d.normalized()
             a = (l1 * l1 - l2 * l2 + length**2) / (2 * length)
@@ -1701,6 +1748,10 @@ def run_cycle(rig):
                 m.translation = p
             else:
                 m = m @ base[name].to_matrix().to_4x4()
+            if suffix == "Head":
+                p = m.translation.copy()
+                m = Matrix.Rotation(0.045 * sin(2 * tau * t - 0.7), 4, "X") @ m
+                m.translation = p
             if suffix == "Spine2":
                 p = m.translation.copy()
                 m = Matrix.Rotation(0.114 * cos(tau * t + 0.65), 4, "Z") @ m
@@ -1710,7 +1761,7 @@ def run_cycle(rig):
         for side, s in (("Left", 1), ("Right", -1)):
             prefix = P + side
             theta = 0.17 + s * 0.812 * cos(tau * t + 0.61)
-            for suffix, angle, x in [("Arm", theta, s * 0.21), ("ForeArm", theta - 1.41, -s * 0.24)]:
+            for suffix, angle, x in [("Arm", theta, s * 0.315), ("ForeArm", theta - 1.41, s * 0.035)]:
                 name = prefix + suffix
                 parent = rig.pose.bones[name].parent.name
                 origin = current[parent] @ rest[parent].inverted() @ rest[name]
@@ -1719,6 +1770,78 @@ def run_cycle(rig):
             hand = prefix + "Hand"
             origin = current[name] @ rest[name].inverted() @ rest[hand]
             set_bone(hand, point(hand, origin.translation, direction), f)
+
+
+def running_skirt(rig, body, wool):
+    """Cut the hem to clear the posed calves. Bake once per stride in hip space."""
+    from gait import P
+
+    scene = bpy.context.scene
+    sections, around = 20, 64
+    shapes = []
+    for f in range(1, PERIOD + 1):
+        scene.frame_set(f)
+        dg = bpy.context.evaluated_depsgraph_get()
+        origin = rig.pose.bones[P + "Hips"].head.copy()
+        shape = []
+        # The body mask already omits the skin hidden under the suit.
+        calves = [
+            v.co - origin for v in body.evaluated_get(dg).data.vertices if v.co.z < origin.z - 0.018
+        ]
+        for j in range(sections + 1):
+            u = j / sections
+            z = -0.317 + u * 0.386
+            pts = [v for v in calves if abs(v.z - z) < 0.056]
+            # Rounded silhouette with ease at the knee and slack at the back.
+            front = min([-0.138] + [p.y - 0.076 for p in pts])
+            back = max([0.127] + [p.y + 0.06 for p in pts])
+            shape.append((front, back))
+        for _ in range(5):
+            shape = [
+                tuple(
+                    sum(p[k] for p in shape[max(0, i - 1) : i + 2]) / (2 if i in (0, sections) else 3)
+                    for k in range(2)
+                )
+                for i in range(sections + 1)
+            ]
+        shapes.append(shape)
+
+    def point(u, v, frame):
+        a = tau * u
+        hem = 1 - v
+        j = round(v * sections)
+        front, back = shapes[frame][j]
+        phase = tau * frame / PERIOD
+        wave = cos(8 * a + phase) * 0.009 * hem**2
+        width = 0.187 - 0.049 * v**1.6 + wave + 0.007 * cos(a + phase) * hem
+        depth = (back - front) * 0.5 + 0.038 * hem - 0.024 * v**3 + wave
+        y = (front + back) * 0.5 - 0.01
+        if v > 0.68:
+            # Leave room for the raised knee at the front while tucking
+            # the back under the jacket a little sooner.
+            waist = 0.68 + 0.034 * min(1, max(0, -2 * sin(a)))
+            taper = min(1, max(0, (v - waist) / (0.82 - waist)))
+            y = y * (1 - taper) - 0.008 * taper
+            depth = depth * (1 - taper) + 0.058 * taper
+            width = width * (1 - taper) + 0.101 * taper
+        z = -0.317 + v * 0.386 + hem**4 * (0.011 * cos(3 * a + phase) + 0.009 * sin(5 * a))
+        return V((width * cos(a), y + depth * sin(a) * (1.0 + 0.39 * cos(a) ** 2), z))
+
+    cloth = surface("Running skirt", wool, around, sections, lambda u, v: point(u, v, 0), True, 0.0016)
+    cloth.parent = rig
+    cloth.shape_key_add(name="Cut")
+    for i in range(PERIOD):
+        key = cloth.shape_key_add(name=f"Stride {i}")
+        for n, pt in enumerate(key.data):
+            pt.co = point(n % around / around, (n // around) / sections, i)
+        for f in range(i + 1, RUN_LAST + 1, PERIOD):
+            for offset in (-1, 0, 1):
+                key.value = float(offset == 0)
+                key.keyframe_insert("value", frame=f + offset)
+    for f in range(1, RUN_LAST + 1):
+        scene.frame_set(f)
+        cloth.location = rig.pose.bones[P + "Hips"].head
+        cloth.keyframe_insert("location", frame=f)
 
 
 def runner_figure():
@@ -1731,10 +1854,10 @@ def runner_figure():
     rig = next(o for o in figure.objects if o.type == "ARMATURE")
     rig.animation_data_clear()
     figlib.reset(rig)
-    figlib.curl_fingers(rig, 32, 11)
+    figlib.curl_fingers(rig, 41, 22)
     fabric = g.finish("oxblood", 291, 0.65, 0, (1, 1, 1.5), 0.12)
     g.weave(fabric, 0.00072, 0.00007)
-    for o in figure.objects:
+    for o in list(figure.objects):
         if o.type != "MESH":
             continue
         if "elegantsuit" in o.name:
@@ -1765,6 +1888,13 @@ def runner_figure():
                     poly.material_index = len(o.data.materials) - 2
                 if z > 1.252 and abs(x) < 0.125:
                     poly.material_index = len(o.data.materials) - 1
+            # Retain the jacket. A running skirt spans both legs instead of
+            # inheriting two independent thigh rotations at its centre seam.
+            hidden = o.vertex_groups.new(name="Walking skirt")
+            hidden.add(list(skirt_ids), 1, "REPLACE")
+            mask = o.modifiers.new("Replace skirt", "MASK")
+            mask.vertex_group = hidden.name
+            mask.invert_vertex_group = True
             fitted_belt(rig, o)
             sub = o.modifiers.new("Tailoring", "SUBSURF")
             sub.levels = sub.render_levels = 1
@@ -1772,7 +1902,7 @@ def runner_figure():
             for slot in o.material_slots:
                 slot.material = g.finish("ink", 92, 0.29)
             for sign, side in zip(S, ("Right", "Left")):
-                ids = [v.index for v in o.data.vertices if v.co.x * sign > 0 and v.co.z < 0.078]
+                ids = [v.index for v in o.data.vertices if v.co.x * sign > 0]
                 for group in o.vertex_groups:
                     group.remove(ids)
                 o.vertex_groups[figlib.P + side + "Foot"].add(ids, 1, "REPLACE")
@@ -1781,13 +1911,32 @@ def runner_figure():
                     v.co.z = 0.083 + (v.co.z - 0.083) * 0.21
         if "Delete.shoes03" in o.modifiers:
             o.modifiers.remove(o.modifiers["Delete.shoes03"])
+            # The library's walk mask stops just below the knee. Retain
+            # the whole knee joint as the hem swings up during flight.
+            suit_mask = o.modifiers["Delete.female_elegantsuit01"]
+            vg = o.vertex_groups[suit_mask.vertex_group]
+            knees = [v.index for v in o.data.vertices if v.co.z < 0.63]
+            if suit_mask.invert_vertex_group:
+                vg.remove(knees)
+            else:
+                vg.add(knees, 1, "REPLACE")
             hide = o.vertex_groups.new(name="Inside shoes")
-            hide.add([v.index for v in o.data.vertices if v.co.z < 0.048], 1, "REPLACE")
+            hide.add(
+                [
+                    v.index
+                    for v in o.data.vertices
+                    if v.co.z < 0.05 or (0.555 < v.co.z < 0.87 and abs(v.co.x) < 0.325)
+                ],
+                1,
+                "REPLACE",
+            )
+            body = o
             mask = o.modifiers.new("Inside shoes", "MASK")
             mask.vertex_group = hide.name
             mask.invert_vertex_group = True
     rig.location = (0, 0, 0)
     run_cycle(rig)
+    running_skirt(rig, body, skirt)
     rig.rotation_euler.z = pi
     rig.location = (-0.475, RUN_START, 0)
     scene = bpy.context.scene
@@ -1828,7 +1977,7 @@ def fitted_belt(rig, suit):
             # The jacket is convex at its waist.
             distances = [(p - V((0, -0.037, z))).dot(q) for p in pts]
             p = pts[distances.index(max(distances))]
-            return p + q * 0.004
+            return p + q * 0.009
 
         return place
 
@@ -2190,7 +2339,7 @@ def ticket_band():
 
     def point(x, y):
         z = (
-            0.57
+            0.83
             + 0.21 * cos(0.104 * x + 2)
             + 0.28 * sin(0.041 * x + y * 0.011)
             + 0.06 * cos(y * 0.21 + x * 0.076)
@@ -2326,13 +2475,16 @@ def spindle():
                 pi / 2
             )
     for s in S:
-        path([(-66, 49 * s, 31), (-34, 42 * s, 31), (-23, 42 * s, 10)], 5, gold, 7)
-    disc((-23, 0, 10), 9, 86, brass, 1)
-    disc((-23, 0, 10), 5, 96, steel, 0.8)
+        path([(-66, 49 * s, 31), (-34, 42 * s, 31), (-23, 42 * s, 10.95)], 5, gold, 7)
+    disc((-23, 0, 10.95), 9, 86, brass, 1)
+    disc((-23, 0, 10.95), 5, 96, steel, 0.8)
 
     def leader(u, v):
-        x = -132 + 113 * u
-        return (x, 68 * (v - 0.5), 0.67 + 44.5 * (1 - u**4) ** 3)
+        # Run tangent from the bottom of the spool, over the plinth lip
+        # and down under the feed roller to the edge of the first check.
+        x = -126 + 106.96 * u
+        t = max(0, min(1, (x + 77) / 56))
+        return x, 68 * (v - 0.5), 44.98 - 43.94 * t**2 * (3 - 2 * t)
 
     surface("Unwinding stock", paper, 48, 4, leader, False, 0.25)
 
@@ -2452,14 +2604,14 @@ def rack():
             z = 170 - j * 44
             y = -55 - j * 6
             if (x + j) % 7 not in (2, 4):
-                o = time_stock(m, "Blank card", (x + U(-3.3, 3.3), y, z + U(51, 66)))
-                o.rotation_euler.y = U(-0.04, 0.04)
+                o = time_stock(m, "Blank card", (x + U(-2, 2), y + 0.59, z + U(51, 66)))
+                o.rotation_euler.y = U(-0.03, 0.03)
                 for v in o.data.vertices:
-                    v.co.z = max(v.co.z, -78) + min(0, v.co.z + 78) * 0.035
-            fascia((x, y - 3, z), 140, 39, 4, 4, leather, 1)
-            box("Divider", (x, y - 5, z + 19), (141, 6, 4), brass, 1.6)
+                    v.co.z = v.co.z * 0.39
+            fascia((x, y - 2, z), 140, 39, 2.0, 4, leather, 1)
+            box("Divider", (x, y - 2.8, z + 19), (141, 2.2, 4), brass, 1.6)
             for s in S:
-                stud(x + 61 * s, y - 6, z + 4, 2.8)
+                stud(x + 66 * s, y - 4, z + 4, 1.9)
         for s in S:
             stud(x, -49, s * 253, 5, m=steel)
 
@@ -2470,10 +2622,12 @@ def strike():
     for s in S:
         x = 84 * s
         for r, t, m in [(11, 32, brass), (12, 17, ink), (13, 12, steel)]:
-            roundel("Slide", (x, -200, 0), r, t, m, 1.3)
+            # A bored sleeve around the guide. The carriage moves vertically.
+            a = t / 2
+            lathe("Slide", (x, -200, 0), [(7.4, -a), (r, -a), (r, a), (7.4, a), (7.4, -a)], m)
         for z in (-14, 14):
             ring((x, -200, z), 10, 1.9, gold)
-        box("Cross pin", (x, -187, 0), (12, 32, 11), brass, 3)
+        box("Cross pin", (x, -179, 0), (12, 24, 11), brass, 3)
     fascia((0, -182, 0), 181, 29, 19, 6, brass, 3, "Stamp carriage")
     fascia((0, -196, 0), 140, 25, 13, 6, ink, 3)
     fascia((0, -203, 0), 122, 21, 4, 5, steel, 1)
@@ -2519,9 +2673,10 @@ def recorder():
     fascia((0, -149, -123), 151, 192, 20, 15, black, 3)
     mould((0, -160, -123), 144, 188, 11, 2, steel)
     fascia((0, -160, -122), 132, 181, 4, 7, brass, 1.65)
-    fascia((0, -169, -220), 197, 101, 54, 17, hammered, 8)
-    fascia((0, -173, -171), 146, 7, 26, 2, brass, 1)
-    box("Card slot", (0, -167, -167.6), (128, 6, 1), black, 0.31)
+    fascia((0, -182, -220), 197, 101, 28, 13, hammered, 6)
+    # The card continues down the channel behind the locking door.
+    fascia((0, -176, -171), 146, 7, 19, 2, brass, 1)
+    box("Card slot", (0, -166.2, -167.6), (128, 2, 1), black, 0.31)
     mould((0, -196, -221), 177, 71, 9, 1.4, brass)
     for y, r, m in [(-197, 24, ink), (-203, 20, brass), (-207, 14, steel)]:
         disc((0, y, -222), r, 7, m, 2)
@@ -2537,10 +2692,10 @@ def recorder():
             roundel("Stop", (x, -200, z), 13, 24, brass, 2)
         roundel("Guide rod", (x, -200, -79), 6.9, 176, steel, 1)
         winding = [
-            (x + 9 * cos(i * tau / 24), -200 + 9 * sin(i * tau / 24), i / 336 * 108) for i in range(337)
+            (x + 9 * cos(i * tau / 24), -200 + 9 * sin(i * tau / 24), i / 240 * 108) for i in range(241)
         ]
         spring = cord("Return spring", winding, 1.4, steel)
-        spring.location.z = -156
+        spring.location.z = -146
         spring.name = "Return spring " + str(s)
         for z in (-154, -149):
             ring((x, -200, z), 10, 2, brass)
@@ -2669,8 +2824,8 @@ def tube_lamp():
 def ultraviolet():
     box("Back wall", (0, 854, 151), (3300, 80, 2390), wallpaper(), 3)
     pivot("Study panelling", (0, 813, -496), lambda: wainscot(0, 3270))
-    box("Parquet", (0, 0, -776), (3270, 2500, 22), wood)
-    pivot("Examination lamp", (0, 267, 0), tube_lamp)
+    box("Parquet", (0, 0, -776.15), (3270, 2500, 22), wood)
+    pivot("Examination lamp", (0, 267, 0.04), tube_lamp)
     sensitised_stock()
 
 

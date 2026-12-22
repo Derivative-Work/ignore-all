@@ -959,3 +959,26 @@ Human interventions 6.
 - **Left:** the probe in 17 and 19 still uses the kit's shoulders, which sit inside the shell; the club's fix (entry 49) is not
   in this set, and this run checked only 20 and 34. That goes to Codex in
   `log/prompts/codex/m3_22_backstage_probe.md`.
+
+## 47. 2026-12-22 — M3: hotel: 39's runner covers the ground her legs do, and collisions across the hotel (Codex, CPU; decisions 25)
+
+- **Brief:** `log/prompts/codex/m3_17_hotel_runner.md`, with `review/m3/hotel_39.jpg` attached, resuming the hotel session
+  (`01a29673-c88f-7e30-9463-f7c5d6a52bd7`) at Extra High, second in `scratch/codex/run_m3_16to19.sh`; 00:23 to 01:07 (44 minutes),
+  84.3M input tokens (83.3M cached), 163k output. Report verbatim: `log/codex/m3_17_hotel_runner_answer.md`.
+- **Before:** the 1280 stills copied whole to `archive/m3/hotel_r2/`.
+- **Made:** `blender/lib/gr_hotel.py`, `blender/hotel.py`. A stride every 14 frames at 205.7 steps a minute, as before, but 2.45 m
+  long against 1.674 m, so she runs at 4.20 m/s against 2.87 and covers 15.23 m against 10.40; she starts 4.8 m nearer the camera
+  and reaches the same mark at 88. Each foot is planted for four frames; the largest slide of a planted sole is 0.0033 mm
+  (`scratch/ht/runfix/stance.csv`). 61 stills at 1280x720 and 64 samples in `assets/gen/blender/m3/hotel/` (486 s); 39 in full at
+  640x360 (219 s): `scratch/ht/motion_run/`. Peak RAM 3.3 GB. Remade: `review/m3/hotel.jpg`, `hotel_39.jpg`.
+- **Collisions:** 13's turning page and leaves; 21's mail, drawer, coins, switchboard sockets and cords, tabs; 38's folds, clip,
+  card and blotter (the release still at 186, landing at 192); 39's skirt, belt, knees and the mail's paths (the slots empty by
+  68); 42's receipt, tickets and spindle; 43's card slot, guides and ribbon; 44's lamp on the floor. 37 needed nothing. All 15
+  lettering masters keep their checksums.
+- **Checked by the agent:** over one stride (15 to 29) the feet plant and push off in turn. Old and new strips side by side: the
+  runner's screen height went from about 85 px to 80 px in the old take, and from 107 px to 85 px in the new.
+- **Code read:** no network, subprocess or other new calls.
+- **Left:** the camera, which the brief kept, zooms from 66 to 93 mm over 3 to 82 while it dollies 2.7 m in, 15 m or more behind
+  her. In the old take that zoom almost exactly cancelled her shrinking with distance, which is why she seemed to run on the spot;
+  now she shrinks by only about 1.3 times in 88 frames, so the ground may still read slow. The lens goes to Codex in
+  `log/prompts/codex/m3_20_hotel_lens.md`.
