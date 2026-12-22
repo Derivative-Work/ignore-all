@@ -209,7 +209,7 @@ def main():
             what = label + ("" if have == n else f" ({have} of {n} frames, the last held)")
         else:
             cpng = WORK / f"{i}_card.png"
-            card(s, cpng, COMES_SHOT.get(i, COMES[t]))
+            card(s, cpng, COMES_SHOT.get(i) or COMES[t])
             ffmpeg("-loop", 1, "-framerate", 24, "-i", cpng, "-frames:v", n, *SEG, out)
             what = "a card: not built yet"
         got = frames_in(out)

@@ -1,0 +1,758 @@
+{
+  "name": "m3_band_v2",
+  "run": {
+    "window": [
+      "2026-12-22T18:04:19-05:00",
+      "2026-12-22T18:46:38-05:00"
+    ],
+    "seconds": 2538.6,
+    "gpu": {
+      "energy_wh": 66.063,
+      "samples": 2538,
+      "peak_power_w": 422.09,
+      "mean_power_w": 93.7,
+      "peak_mem_mib": 6159.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 183.911,
+      "samples": 2526,
+      "failed_samples": 13,
+      "peak_power_w": 585.0,
+      "mean_power_w": 240.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T18:04:22-05:00",
+        "2026-12-22T18:16:05-05:00"
+      ],
+      "seconds": 703.0,
+      "gpu": {
+        "energy_wh": 16.193,
+        "samples": 703,
+        "peak_power_w": 112.47,
+        "mean_power_w": 83.0,
+        "peak_mem_mib": 5387.0,
+        "peak_util_pct": 93.0
+      },
+      "ups": {
+        "energy_wh": 48.909,
+        "samples": 703,
+        "failed_samples": 0,
+        "peak_power_w": 342.0,
+        "mean_power_w": 250.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=4 frames=1:81 band=v2 res=640x360 spp=16 device=gpu out=scratch/m3motion_r6"
+    },
+    {
+      "window": [
+        "2026-12-22T18:16:05-05:00",
+        "2026-12-22T18:29:17-05:00"
+      ],
+      "seconds": 792.0,
+      "gpu": {
+        "energy_wh": 18.592,
+        "samples": 791,
+        "peak_power_w": 118.98,
+        "mean_power_w": 84.7,
+        "peak_mem_mib": 5963.0,
+        "peak_util_pct": 94.0
+      },
+      "ups": {
+        "energy_wh": 55.341,
+        "samples": 792,
+        "failed_samples": 0,
+        "peak_power_w": 342.0,
+        "mean_power_w": 251.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=41 frames=1:94 band=v2 res=640x360 spp=16 device=gpu out=scratch/m3motion_r6"
+    },
+    {
+      "window": [
+        "2026-12-22T18:29:17-05:00",
+        "2026-12-22T18:34:16-05:00"
+      ],
+      "seconds": 299.0,
+      "gpu": {
+        "energy_wh": 13.547,
+        "samples": 299,
+        "peak_power_w": 422.09,
+        "mean_power_w": 163.8,
+        "peak_mem_mib": 5957.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 25.564,
+        "samples": 202,
+        "failed_samples": 5,
+        "peak_power_w": 585.0,
+        "mean_power_w": 257.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/glass_room.py -- shot=5 views=3,4,wide,d_band,d_bass,d_mic,d_curtain,d_setting band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:34:16-05:00",
+        "2026-12-22T18:35:14-05:00"
+      ],
+      "seconds": 58.0,
+      "gpu": {
+        "energy_wh": 1.674,
+        "samples": 58,
+        "peak_power_w": 379.5,
+        "mean_power_w": 107.5,
+        "peak_mem_mib": 5593.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 3.749,
+        "samples": 24,
+        "failed_samples": 1,
+        "peak_power_w": 513.0,
+        "mean_power_w": 262.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=6 picks=cues band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:35:14-05:00",
+        "2026-12-22T18:35:41-05:00"
+      ],
+      "seconds": 27.0,
+      "gpu": {
+        "energy_wh": 0.819,
+        "samples": 27,
+        "peak_power_w": 264.52,
+        "mean_power_w": 116.3,
+        "peak_mem_mib": 4801.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 2.211,
+        "samples": 15,
+        "failed_samples": 0,
+        "peak_power_w": 468.0,
+        "mean_power_w": 337.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=22 picks=cues band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:35:41-05:00",
+        "2026-12-22T18:35:59-05:00"
+      ],
+      "seconds": 18.0,
+      "gpu": {
+        "energy_wh": 0.833,
+        "samples": 18,
+        "peak_power_w": 318.52,
+        "mean_power_w": 179.0,
+        "peak_mem_mib": 4285.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 1.956,
+        "samples": 12,
+        "failed_samples": 0,
+        "peak_power_w": 495.0,
+        "mean_power_w": 409.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=24 picks=cues band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:35:59-05:00",
+        "2026-12-22T18:36:16-05:00"
+      ],
+      "seconds": 17.0,
+      "gpu": {
+        "energy_wh": 0.493,
+        "samples": 17,
+        "peak_power_w": 250.21,
+        "mean_power_w": 112.5,
+        "peak_mem_mib": 4175.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 1.335,
+        "samples": 10,
+        "failed_samples": 0,
+        "peak_power_w": 396.0,
+        "mean_power_w": 308.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=40 picks=cues band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:36:16-05:00",
+        "2026-12-22T18:38:54-05:00"
+      ],
+      "seconds": 158.0,
+      "gpu": {
+        "energy_wh": 2.963,
+        "samples": 158,
+        "peak_power_w": 388.06,
+        "mean_power_w": 69.0,
+        "peak_mem_mib": 6159.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 9.701,
+        "samples": 75,
+        "failed_samples": 3,
+        "peak_power_w": 549.0,
+        "mean_power_w": 234.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=41 picks=cues band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:38:54-05:00",
+        "2026-12-22T18:39:32-05:00"
+      ],
+      "seconds": 38.0,
+      "gpu": {
+        "energy_wh": 1.397,
+        "samples": 38,
+        "peak_power_w": 269.35,
+        "mean_power_w": 135.4,
+        "peak_mem_mib": 6159.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 3.343,
+        "samples": 21,
+        "failed_samples": 0,
+        "peak_power_w": 450.0,
+        "mean_power_w": 351.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=45 picks=cues band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:39:32-05:00",
+        "2026-12-22T18:39:43-05:00"
+      ],
+      "seconds": 11.0,
+      "gpu": {
+        "energy_wh": 0.395,
+        "samples": 11,
+        "peak_power_w": 237.66,
+        "mean_power_w": 144.4,
+        "peak_mem_mib": 4049.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 1.123,
+        "samples": 7,
+        "failed_samples": 0,
+        "peak_power_w": 495.0,
+        "mean_power_w": 410.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=46 picks=cues band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:39:43-05:00",
+        "2026-12-22T18:40:29-05:00"
+      ],
+      "seconds": 46.0,
+      "gpu": {
+        "energy_wh": 1.152,
+        "samples": 46,
+        "peak_power_w": 308.28,
+        "mean_power_w": 94.5,
+        "peak_mem_mib": 4445.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 3.642,
+        "samples": 27,
+        "failed_samples": 0,
+        "peak_power_w": 540.0,
+        "mean_power_w": 289.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=48 picks=cues band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:40:29-05:00",
+        "2026-12-22T18:40:39-05:00"
+      ],
+      "seconds": 10.0,
+      "gpu": {
+        "energy_wh": 0.354,
+        "samples": 10,
+        "peak_power_w": 278.44,
+        "mean_power_w": 145.9,
+        "peak_mem_mib": 4445.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 0.748,
+        "samples": 5,
+        "failed_samples": 0,
+        "peak_power_w": 522.0,
+        "mean_power_w": 410.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=53 picks=cues band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:40:39-05:00",
+        "2026-12-22T18:41:26-05:00"
+      ],
+      "seconds": 47.0,
+      "gpu": {
+        "energy_wh": 1.12,
+        "samples": 47,
+        "peak_power_w": 371.69,
+        "mean_power_w": 89.9,
+        "peak_mem_mib": 4799.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 3.335,
+        "samples": 25,
+        "failed_samples": 0,
+        "peak_power_w": 540.0,
+        "mean_power_w": 257.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=6 picks=4,19 band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:41:26-05:00",
+        "2026-12-22T18:41:43-05:00"
+      ],
+      "seconds": 17.0,
+      "gpu": {
+        "energy_wh": 0.374,
+        "samples": 17,
+        "peak_power_w": 191.26,
+        "mean_power_w": 88.4,
+        "peak_mem_mib": 4799.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.969,
+        "samples": 8,
+        "failed_samples": 0,
+        "peak_power_w": 387.0,
+        "mean_power_w": 271.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=22 picks=99,295 band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:41:43-05:00",
+        "2026-12-22T18:41:53-05:00"
+      ],
+      "seconds": 10.0,
+      "gpu": {
+        "energy_wh": 0.38,
+        "samples": 10,
+        "peak_power_w": 322.1,
+        "mean_power_w": 156.5,
+        "peak_mem_mib": 4071.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.999,
+        "samples": 5,
+        "failed_samples": 0,
+        "peak_power_w": 531.0,
+        "mean_power_w": 423.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=24 picks=15,42,59 band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:41:53-05:00",
+        "2026-12-22T18:42:08-05:00"
+      ],
+      "seconds": 15.0,
+      "gpu": {
+        "energy_wh": 0.414,
+        "samples": 15,
+        "peak_power_w": 215.58,
+        "mean_power_w": 108.5,
+        "peak_mem_mib": 4175.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 1.17,
+        "samples": 10,
+        "failed_samples": 0,
+        "peak_power_w": 405.0,
+        "mean_power_w": 324.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=40 picks=79,128,157 band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:42:08-05:00",
+        "2026-12-22T18:44:26-05:00"
+      ],
+      "seconds": 138.0,
+      "gpu": {
+        "energy_wh": 1.65,
+        "samples": 138,
+        "peak_power_w": 382.38,
+        "mean_power_w": 43.7,
+        "peak_mem_mib": 6151.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 7.002,
+        "samples": 62,
+        "failed_samples": 4,
+        "peak_power_w": 531.0,
+        "mean_power_w": 185.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=41 picks=32 band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:44:26-05:00",
+        "2026-12-22T18:44:57-05:00"
+      ],
+      "seconds": 31.0,
+      "gpu": {
+        "energy_wh": 0.551,
+        "samples": 31,
+        "peak_power_w": 274.94,
+        "mean_power_w": 69.7,
+        "peak_mem_mib": 4441.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 1.979,
+        "samples": 15,
+        "failed_samples": 0,
+        "peak_power_w": 495.0,
+        "mean_power_w": 249.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=48 picks=81,176 band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:44:57-05:00",
+        "2026-12-22T18:45:02-05:00"
+      ],
+      "seconds": 5.0,
+      "gpu": {
+        "energy_wh": 0.107,
+        "samples": 5,
+        "peak_power_w": 266.36,
+        "mean_power_w": 112.4,
+        "peak_mem_mib": 4047.0,
+        "peak_util_pct": 2.0
+      },
+      "ups": {
+        "energy_wh": 0.248,
+        "samples": 2,
+        "failed_samples": 0,
+        "peak_power_w": 513.0,
+        "mean_power_w": 360.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=53 picks=10 band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:45:02-05:00",
+        "2026-12-22T18:45:08-05:00"
+      ],
+      "seconds": 6.0,
+      "gpu": {
+        "energy_wh": 0.144,
+        "samples": 6,
+        "peak_power_w": 249.23,
+        "mean_power_w": 114.6,
+        "peak_mem_mib": 4071.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 0.33,
+        "samples": 3,
+        "failed_samples": 0,
+        "peak_power_w": 450.0,
+        "mean_power_w": 312.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=p_envelope band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:45:08-05:00",
+        "2026-12-22T18:45:14-05:00"
+      ],
+      "seconds": 6.0,
+      "gpu": {
+        "energy_wh": 0.161,
+        "samples": 6,
+        "peak_power_w": 228.03,
+        "mean_power_w": 120.3,
+        "peak_mem_mib": 4071.0,
+        "peak_util_pct": 96.0
+      },
+      "ups": {
+        "energy_wh": 0.38,
+        "samples": 3,
+        "failed_samples": 0,
+        "peak_power_w": 396.0,
+        "mean_power_w": 333.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=p_note band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:45:14-05:00",
+        "2026-12-22T18:45:23-05:00"
+      ],
+      "seconds": 9.0,
+      "gpu": {
+        "energy_wh": 0.186,
+        "samples": 9,
+        "peak_power_w": 246.4,
+        "mean_power_w": 86.7,
+        "peak_mem_mib": 4173.0,
+        "peak_util_pct": 95.0
+      },
+      "ups": {
+        "energy_wh": 0.374,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 387.0,
+        "mean_power_w": 245.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=p_scroll band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:45:23-05:00",
+        "2026-12-22T18:45:31-05:00"
+      ],
+      "seconds": 8.0,
+      "gpu": {
+        "energy_wh": 0.128,
+        "samples": 8,
+        "peak_power_w": 160.24,
+        "mean_power_w": 73.2,
+        "peak_mem_mib": 4173.0,
+        "peak_util_pct": 38.0
+      },
+      "ups": {
+        "energy_wh": 0.183,
+        "samples": 3,
+        "failed_samples": 0,
+        "peak_power_w": 351.0,
+        "mean_power_w": 246.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=p_card band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:45:31-05:00",
+        "2026-12-22T18:45:40-05:00"
+      ],
+      "seconds": 9.0,
+      "gpu": {
+        "energy_wh": 0.159,
+        "samples": 9,
+        "peak_power_w": 251.57,
+        "mean_power_w": 82.4,
+        "peak_mem_mib": 4125.0,
+        "peak_util_pct": 31.0
+      },
+      "ups": {
+        "energy_wh": 0.419,
+        "samples": 5,
+        "failed_samples": 0,
+        "peak_power_w": 315.0,
+        "mean_power_w": 237.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=p_folder band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:45:40-05:00",
+        "2026-12-22T18:45:50-05:00"
+      ],
+      "seconds": 10.0,
+      "gpu": {
+        "energy_wh": 0.203,
+        "samples": 10,
+        "peak_power_w": 253.67,
+        "mean_power_w": 84.1,
+        "peak_mem_mib": 4125.0,
+        "peak_util_pct": 95.0
+      },
+      "ups": {
+        "energy_wh": 0.506,
+        "samples": 6,
+        "failed_samples": 0,
+        "peak_power_w": 378.0,
+        "mean_power_w": 246.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=p_tube band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:45:50-05:00",
+        "2026-12-22T18:45:59-05:00"
+      ],
+      "seconds": 9.0,
+      "gpu": {
+        "energy_wh": 0.18,
+        "samples": 9,
+        "peak_power_w": 222.96,
+        "mean_power_w": 89.4,
+        "peak_mem_mib": 4133.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 0.377,
+        "samples": 4,
+        "failed_samples": 0,
+        "peak_power_w": 351.0,
+        "mean_power_w": 263.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=p_teletype band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:45:59-05:00",
+        "2026-12-22T18:46:08-05:00"
+      ],
+      "seconds": 9.0,
+      "gpu": {
+        "energy_wh": 0.198,
+        "samples": 9,
+        "peak_power_w": 239.5,
+        "mean_power_w": 97.6,
+        "peak_mem_mib": 4133.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 0.489,
+        "samples": 5,
+        "failed_samples": 0,
+        "peak_power_w": 414.0,
+        "mean_power_w": 277.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=p_paper band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    },
+    {
+      "window": [
+        "2026-12-22T18:46:08-05:00",
+        "2026-12-22T18:46:34-05:00"
+      ],
+      "seconds": 26.0,
+      "gpu": {
+        "energy_wh": 0.355,
+        "samples": 26,
+        "peak_power_w": 246.97,
+        "mean_power_w": 55.6,
+        "peak_mem_mib": 4419.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 1.53,
+        "samples": 466,
+        "failed_samples": 0,
+        "peak_power_w": 486.0,
+        "mean_power_w": 179.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=p_band band=v2 res=1920x1080 spp=256 device=gpu out=assets/gen/blender/m3/club_probe_1080"
+    }
+  ]
+}

@@ -1,6 +1,6 @@
 0:00.00    1 K   120 f  M2's look test: the advisory card, in code
 0:05.00    2 B    79 f  M3 preview, 960x540
-0:08.29    3 B    69 f  M3 preview (Codex), 640x360
+0:08.29    3 B    69 f  M3 preview (Codex), 960x540, the band v2
 0:11.17    4 G    81 f  M2's look test: the approved lip-sync test, on M2's plate
 0:14.54    5 G   141 f  M3 plate, a still; the Hypnotist comes in M4
 0:20.42    6 P    50 f  M3 preview, 640x360 (GPU)
@@ -13,7 +13,8 @@
 1:00.33   12 G   115 f  M3 preview (Codex), 640x360: the plate; the Hypnotist comes in M4
 1:05.12   13 B   147 f  M3 preview (Codex), 640x360
 1:11.25   14 G    86 f  a card: not built yet
-1:14.83   15 G   243 f  a card: not built yet
+1:14.83   15 G    88 f  a card: not built yet
+1:18.50  15b B   155 f  a card: not built yet
 1:24.96  15a G   104 f  a card: not built yet
 1:29.29   16 B   274 f  M3 preview, 640x360 (GPU)
 1:40.71   17 P   118 f  M3 preview, 640x360 (GPU)
@@ -40,14 +41,14 @@
 3:37.54   38 B   205 f  M3 preview, 640x360 (GPU)
 3:46.08   39 B    88 f  M3 preview (Codex), 640x360
 3:49.75   40 P   192 f  M3 preview (Codex), 640x360
-3:57.75   41 P    94 f  M3 preview (Codex), 640x360
+3:57.75   41 P    94 f  M3 preview, 640x360 (GPU), the band v2
 4:01.67   42 B   252 f  M3 preview (Codex), 640x360
 4:12.17   43 B    60 f  M3 preview (Codex), 640x360
 4:14.67   44 B   168 f  M3 preview (Codex), 640x360
 4:21.67   45 P   145 f  M3 preview (Codex), 640x360
 4:27.71   46 P    63 f  M3 preview, 640x360 (GPU)
 4:30.33   47 G   130 f  a card: not built yet
-4:35.75   48 P   256 f  M3 preview (Codex), 640x360
+4:35.75   48 P   256 f  M3 preview (Codex), 960x540, the band v2
 4:46.42   49 B    90 f  M3 preview (Codex), 640x360
 4:50.17   50 G   106 f  a card: not built yet
 4:54.58   51 G   438 f  a card: not built yet

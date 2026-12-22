@@ -1488,3 +1488,23 @@ Human interventions 6.
 - **Also:** the human's pick of v2 (human interventions 26) and M4's method and staging (decisions 36 to 38; plan questions 42 struck
   and 43 opened); Codex's first M4 brief written, `log/prompts/codex/m4_01_club_plates.md` (with 15b and her bare hand in 51), and
   its runner `scratch/codex/run_m4_01.sh`, to start when the GPU run of entry 72 ends.
+
+## 72. 2026-12-22 — The band v2 wherever it is seen, on the GPU; the continuous cut again (decisions 36)
+
+- **Command:** `scratch/run_m3_band_v2.sh` as `m3_band_v2`, under the GPU lock, 18:04 to 18:46 (42 minutes): 4 (81 frames) and 41
+  (94) at 640x360 and 16 samples into `scratch/m3motion_r6/`; the club's views 3, 4, `wide`, `d_band`, `d_bass`, `d_mic`,
+  `d_curtain` and `d_setting` at 1920x1080 and 256 samples into `assets/gen/blender/m3/club_1080/`; and the probe's 1080 stills
+  whole again (the cue stills of 6, 22, 24, 40, 41, 45, 46, 48 and 53, the extra picks, 41's 32, and the nine `p_` views) into
+  `assets/gen/blender/m3/club_probe_1080/`, all with `band=v2`. Before: the ten club views moved to `archive/m3/club_1080_r3/`
+  and the probe's folder whole to `archive/m3/club_probe_1080_r3/` (62 stills, which also predated the club's fixes). Log
+  `scratch/m3_band_v2.log`; power `log/render_logs/m3_band_v2_*`: GPU 66.1 Wh, peak 422 W; UPS 183.9 Wh, peak 585 W (13 readings
+  failed); lowest RAM available 23.4 GB, peak video memory 6.2 GB.
+- **Checks:** no green in 4; in 41 the probe's LED as before (2,210 against 2,209 px); at most one flash transition in 24 frames.
+  The club's 1080 views: green only in 3 and `wide` (the probe, as before). The probe's 66 stills: green in 60, all the probe's
+  LED; the 13 not green before are new or reframed picks (45's new cues, 41's 32, and 40's 157 to 192, where the camera now pulls
+  back to keep the probe in shot).
+- **The cut:** `scripts/m3_cut.py` looks first in `scratch/m3motion_r6/` and Codex's v2 renders `scratch/band/ab/v2_3/` and
+  `v2_48/`; a card's default text is no longer looked up when the shot has its own (15b failed on it, as a B shot without frames).
+  The old cut moved to `archive/m3/cut_r3/`. → `review/m3/m3_cut.mp4` (8,895 frames, 141.7 MB): the band v2 in 3, 41 and 48, 15
+  at 88 frames and 15b as a card. The 720p copy: `review/m3/m3_cut_720p.mp4` (27.5 MiB).
+- **Then:** Codex's `m4_01_club_plates` started (`scratch/codex/run_m4_01.sh`, 18:50).
