@@ -86,6 +86,19 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 36. ~~20's TV at M4.~~ Withdrawn: nothing is sung there once the TV is large; it stays as decisions 26 has it (human
     interventions 19; decisions 28).
 
+**During M4** (before its gate):
+
+37. **The reel sounds on the bookends** (`review/m4/reel_sounds.mp4`; decisions 31): take a, b or c, or none of them? a is in
+    the edit until the human picks. a is a booth projector, b a lighter, older one and c a heavier one.
+38. **48's band:** frozen mid-gesture, as the brief and M3 had it, or playing, as the stems do? The bongos play through 48, and
+    the bass, the vibes and the drums come in by its frame 95 (production log 56). Codex renders it both ways (decisions 30).
+39. **29's poster:** what the rival's boasts say. a. The launch's own claims, each on a fact card: "SEES YOUR WHOLE SCREEN, LIVE!",
+    "300 CLICKS A MINUTE!", "TAKES ORDERS BY VOICE!", "KEEPS NO TAPE!" and "JUST NOTES, IF SOMETHING LOOKS AMISS". b. A barker's
+    boasts, with nothing of the launch: "FASTER THAN THOUGHT!", "NEVER SLEEPS!", "READS ANY ROOM!", "FORGETS NOTHING!" c. Totals only:
+    "300 A MINUTE" in large type and the rest small. None mentions her, which is the line.
+40. **The brief:** eight suggestions in the doc wait for the human: four on the blacklight card (decisions 29) and four on the reel
+    sounds (shot 1 and 56, and the lyrics' opening and closing brackets; decisions 31). `docs/brief.md` is mirrored once they are in.
+
 ## The brief's own open items, for the agent to check
 
 - What Claude's computer use requires on a Mac, and whether it limits which apps it sees (verse 2; before lock).

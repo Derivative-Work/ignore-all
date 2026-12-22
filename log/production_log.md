@@ -1208,3 +1208,19 @@ Human interventions 6.
   card's 5 s measure −25.5 LUFS, against −16.6 for the take's first 4 s. The black after the cut measures −23.9, against −19.0 for
   the 2 s before it. The voice still stops mid-word, and the edit stays 8,895 frames.
 - **For the human's ear:** the three takes, alone and in place. Take a stays in the edit until the human picks.
+
+## 58. 2026-12-22 — The brief's suggestions for the reel sounds; M4's words for 7 and 50; the M3 fixes and the band started (Codex)
+
+- **The brief (Claude Doc, rev 33 → 41):** four suggestions for the human, one per place where the brief calls the bookends silent:
+  the lyrics' opening bracket ("[Opening card — no music, a film projector starting up, …]", `sg_merbw1wn0z`), shot 1's row
+  (`sg_brm75azdbf`), the closing bracket ("[cut to black, the projector running down; …]", `sg_rhanajt8tc`) and shot 56's row ("The
+  film's tail slaps the reel as the projector runs down to silence", `sg_02z2sova37`). The four on the blacklight card (production log
+  55) still wait as well. `docs/brief.md` is mirrored once the human accepts them.
+- **`config/signs.json`:** `reserved_card` (7) and `volunteer_poster` (50), each in the brief's own words. 29's boasts wait for the
+  human (plan question 39).
+- **Codex, the M3 gate's fixes and the band (decisions 29 and 30):** five briefs, each in its own set's session at Extra High, run in
+  turn by `scratch/codex/run_m3_23to27.sh` (started 07:14): `log/prompts/codex/m3_23_hotel_fixes.md`, `m3_24_backstage_fixes.md`,
+  `m3_25_rivals_rabbit.md`, `m3_26_club_fixes.md` and `m3_27_club_band.md`. Archived first, as whole copies: `archive/m3/hotel_r4`,
+  `backstage_r4`, `rivals_r3`, `club_r2`, `club_probe_r3`, `club_inserts_r2`, `club_exit_r1` and the library folder
+  `assets/gen/blender/lib` → `archive/m3/lib_r1` (1.1 GB). The chain copies the club's folders again (`club_r3`, `club_probe_r4`,
+  `club_inserts_r3`, `club_exit_r2`) between the club's fixes and the band. Each run gets its own entry when it lands.
