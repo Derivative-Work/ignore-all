@@ -1255,3 +1255,21 @@ Human interventions 6.
   from the cut: −35.5, −36.3, −35.1 (the projector alone), then −32 to −28 for the slaps from 0.3 s, −36 to −47 through the run-down
   to 1.5 s, and under −79 from 1.9 s. Under the music before the cut it adds nothing that shows in the loudness (−16.7 LUFS for
   327.6 to 329.6 s and −18.8 for 331.6 to 333.6 s). The edit's gain and the opening are unchanged.
+
+## 61. 2026-12-22 — The hotel's fixes: 21's tabs, 42's roll and travel, 44 held to 168 frames (Codex; decisions 29)
+
+- **Brief:** `log/prompts/codex/m3_23_hotel_fixes.md`, resuming the hotel's session (`01a29673-c88f-7e30-9463-f7c5d6a52bd7`) at
+  Extra High; answer `log/codex/m3_23_hotel_fixes_answer.md`. 07:14 to 07:38; 110.6M input tokens (109.1M cached), 208k output
+  (44k reasoning). Peak RAM 2.5 GB, all on the CPU.
+- **Changed:** `blender/build_hotel.py`, `blender/hotel.py`, `blender/lib/gr_hotel.py`. 31 stills in
+  `assets/gen/blender/m3/hotel/` and 16 textures in `assets/gen/blender/lib/` (old ones in `archive/m3/hotel_r4/` and
+  `archive/m3/lib_r1/`). Motion: `scratch/ho/motion42/` (252) and `scratch/ho/motion44/` (168). Sheets: `review/m3/hotel.jpg`,
+  `hotel_21.jpg`, `hotel_42.jpg`, `hotel_44.jpg`, `hotel_props_shots.jpg`. No network or subprocess calls in the diff.
+- **Seen:** 21's top tabs read "Tbl 6 / 1 mail", "Rm 214 / 1 bank" and "Booth 3 / 1 group chat" in pencil over OPEN, with no prices.
+  "1 group chat" is the smallest line but reads at 212. 42's roll is a salmon ticket roll on a brass holder, numbered to the core,
+  with perforations. The receipt is cut at 80 and falls away by 86. The travel holds three or more numbers through 98 to 133 (Codex
+  measured the smallest digits at 73 px at 1080p), and the punched 099 is centred at 133. The hold drifts and curls to 252
+  (frame-to-frame change 1.1 to 1.6 levels, no freeze). 44's card stays lit and legible to 168, and its brightness is steady.
+- **Checks:** no green in the 72 hotel stills or in either motion. The most flash transitions in any 24 frames is 4 (42, frame 72)
+  and 2 (44), against a limit of 6.
+- **Short of it:** the punched ticket enters the frame's edge about 123, before it is centred.

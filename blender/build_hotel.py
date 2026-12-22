@@ -114,7 +114,7 @@ def lettering(parts, main, signs, directory):
 
     if "Spike" in parts:
         s = signs["bar_tabs"]
-        hand, stamp = font(s["fonts"][0], 269), font(s["fonts"][1], 194)
+        stamp = font(s["fonts"][1], 194)
         rng = random.Random(main)
         for i, order in enumerate(s["tabs"]):
             # Printed blanks underneath the graphite. No pre-printed item numbers.
@@ -122,18 +122,22 @@ def lettering(parts, main, signs, directory):
             d = ImageDraw.Draw(stock)
             d.rounded_rectangle((38, 46, 962, 1193), radius=21, outline="#c9977e", width=6)
             d.line((60, 79, 940, 79), fill="#d8ada3", width=3)
-            for y in (357, 646, 901):
+            rules = (386, 753)
+            for y in rules:
                 d.line((52, y, 946, y), fill="#b0a4ad", width=4)
-            for j, line in enumerate(order):
-                m = ink(line, hand)
-                m = m.resize((round(m.width * 0.92), m.height), Image.Resampling.LANCZOS)
-                m = m.filter(ImageFilter.MaxFilter(5))
+            for line, baseline in zip(order, rules, strict=True):
+                # Choose the point size at the natural aspect ratio. Keep
+                # the descenders of the long order below its pencil rule.
+                face = font(s["fonts"][0], 304)
+                width = face.getlength(line)
+                hand = font(s["fonts"][0], round(304 * min(1, 814 / width)))
+                descent = hand.getbbox(line, anchor="ls")[3]
+                m = ink(line, hand).filter(ImageFilter.MaxFilter(5))
                 m = ribbon(m, rng, 148).rotate(
                     rng.uniform(-2.4, 2.4), Image.Resampling.BICUBIC, expand=True
                 )
-                x = range(107, 180) if j == 0 else range(405, 555) if j == 2 else range(76, 144)
-                x = min(rng.choice(x), 933 - m.width)
-                stock.paste("#302635", (x, (226, 492, 773)[j] - m.height // 2), m)
+                x = min(rng.randint(107, 158), 923 - m.width)
+                stock.paste("#302635", (x, baseline - 14 + descent - m.height), m)
             m = ink(s["stamp"], stamp)
             ImageDraw.Draw(stock).line((85, 915, 915, 915), "#cd9896", 3)
             mark = Image.new("L", (m.width + 76, m.height + 59))
@@ -233,19 +237,29 @@ def plates(parts):
 
     if "Tickets" in parts:
         checks = signs["ticket_roll"]
-        atlas = Image.new("RGB", (3800, 6800), "#f4d7ac")
-        font = face(checks, 129)
+        salmon, border = "#ff9073", "#823046"
+        atlas = Image.new("RGB", (3800, 6800), salmon)
+        font = face(checks, 146)
         for i, line in enumerate(checks["numbers"]):
-            tile = Image.new("RGB", (380, 680), "#f8dbac")
+            tile = Image.new("RGB", (380, 680), salmon)
             pen = ImageDraw.Draw(tile)
-            for d, w in ((30, 5), (42, 2)):
-                pen.rounded_rectangle((d, d, 380 - d, 680 - d), 33, outline="#975744", width=w)
+            for inset, weight in ((24, 6), (38, 2)):
+                pen.rounded_rectangle(
+                    (inset, inset, 380 - inset, 680 - inset), 34, outline=border, width=weight
+                )
+            # Two-colour letterpress, with a clear field for the coat-check punch.
             for y in (331, 540):
-                pen.line((78, y, 302, y), "#965d49", 4)
-                for x in (78, 302):
-                    pen.ellipse((x - 6, y - 6, x + 6, y + 6), "#975744")
+                pen.line((68, y, 312, y), border, 4)
+                for x in (68, 312):
+                    pen.ellipse((x - 6, y - 6, x + 6, y + 6), border)
+            for y in (76, 601):
+                for j in range(12):
+                    x = 70 + j * 20
+                    pen.ellipse((x, y - 15, x + 20, y + 15), outline=border, width=2)
+                for sign in (-1, 1):
+                    pen.line((60, y + sign * 19, 320, y + sign * 19), border, 3)
             a, b, c, d = font.getbbox(line)
-            pen.text((190 - (a + c) / 2, 433 - (b + d) / 2), line, font=font, fill="#321831")
+            pen.text((190 - (a + c) / 2, 433 - (b + d) / 2), line, font=font, fill="#24152b")
             atlas.paste(tile, (380 * (i % 10), 680 * (i // 10)))
         atlas.save(directory / "hotel_tickets.png")
 

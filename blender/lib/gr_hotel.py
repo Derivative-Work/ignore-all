@@ -1,7 +1,7 @@
 """Hotel and inserts. All stock sizes in mm. Guest looks north (+Y)."""
 
 import json
-from math import cos, exp, pi, sin, sqrt, tau
+from math import asin, atan2, ceil, cos, exp, hypot, pi, sin, sqrt, tau
 from random import Random
 
 import bpy
@@ -2323,13 +2323,20 @@ def till_paper():
     slip.modifiers["Backing"].material_offset = 1
 
 
-TICKET_PITCH = 38
-PUNCHED = 99
-LAST_CHECK = (PUNCHED - 1) * TICKET_PITCH
+# Dimensions in mm, with the artwork in 38 x 68 design units.
+TICKET_PITCH, TICKET_WIDTH = 30, 46
+FIRST_FLAT, PUNCHED = 94, 99
+LAST_CHECK = (PUNCHED - FIRST_FLAT) * TICKET_PITCH
+REEL_X, REEL_Z, REEL_R = -126, 101, 48
+GUIDE_X, GUIDE_Z, GUIDE_R = -TICKET_PITCH / 2, 10.25, 9.19
+STEP = 0.54 / tau
+SPAN = hypot(GUIDE_X - REEL_X, REEL_Z - GUIDE_Z)
+CONTACT = atan2(REEL_Z - GUIDE_Z, GUIDE_X - REEL_X) + asin((REEL_R + GUIDE_R) / SPAN)
+LEAD = sqrt(SPAN**2 - (REEL_R + GUIDE_R) ** 2) + GUIDE_R * CONTACT
 
 
 def ticket_band():
-    """One sheet, shared vertices at the perforation bridges. UVs index a compositor's case of 100 faces."""
+    """One continuous strip, from 001 at the core to 100 on the counter."""
     from itertools import pairwise
 
     stock = print_stock("tickets")
@@ -2338,19 +2345,36 @@ def ticket_band():
     existing = {}
 
     def point(x, y):
+        # Measure along the paper from the underside of the guide.
+        s = (x + 19) * TICKET_PITCH / 38
+        y *= TICKET_WIDTH / 68
+        if s < -LEAD:
+            # Integrate r d(theta) on an Archimedean spiral to keep the pitch
+            # of the perforations constant as the reel fills up.
+            r = sqrt(REEL_R**2 + 2 * STEP * (s + LEAD))
+            a = CONTACT + (r - REEL_R) / STEP
+            return REEL_X + r * sin(a), y, REEL_Z + r * cos(a)
+        q = s + GUIDE_R * CONTACT
+        if q < 0:
+            return (
+                GUIDE_X - GUIDE_R * sin(CONTACT) + q * cos(CONTACT),
+                y,
+                GUIDE_Z - GUIDE_R * cos(CONTACT) - q * sin(CONTACT),
+            )
+        if s <= 0:
+            a = -s / GUIDE_R
+            return GUIDE_X - GUIDE_R * sin(a), y, GUIDE_Z - GUIDE_R * cos(a)
+        x = GUIDE_X + s
+        blend = min(1, s / 15) ** 2
         z = (
-            0.83
-            + 0.21 * cos(0.104 * x + 2)
+            0.21 * cos(0.104 * x + 2)
             + 0.28 * sin(0.041 * x + y * 0.011)
             + 0.06 * cos(y * 0.21 + x * 0.076)
-        )
-        z += (
-            0.51 * (y / 34) ** 8
-            + 0.25
+            + 0.51 * (2 * y / TICKET_WIDTH) ** 8
             + 0.91 * exp(-(((x - LAST_CHECK) / 42) ** 2))
-            + 3.7 * exp((x - 99.5 * TICKET_PITCH) / 8)
+            + 3.7 * exp((x - LAST_CHECK - 1.5 * TICKET_PITCH) / 8)
         )
-        return x, y + 2 * sin(x * 0.022) + 3 * sin(x * 0.007), z
+        return x, y + blend * (1.2 * sin(x * 0.022) + sin(x * 0.007)), GUIDE_Z - GUIDE_R + blend * z
 
     def poly(*pts):
         f = []
@@ -2360,13 +2384,26 @@ def ticket_band():
                 existing[x, y] = len(vertices)
                 vertices.append(point(x, y))
             f.append(existing[x, y])
-            coords.append(
-                ((index % 10 + 0.5 + u / TICKET_PITCH) / 10, (9 - index // 10 + 0.5 + v / 68) / 10)
-            )
+            coords.append(((index % 10 + 0.5 + u / 38) / 10, (9 - index // 10 + 0.5 + v / 68) / 10))
         faces.append(f)
 
-    def block(l, b, r, t):
-        poly((l, b), (r, b), (r, t), (l, t))
+    def block(left, b, right, t):
+        # Short chords keep each turn clear of its neighbour.
+        n = ceil((right - left) / 3)
+        for j in range(n):
+            x = left + (right - left) * j / n
+            end = left + (right - left) * (j + 1) / n
+            poly((x, b), (end, b), (end, t), (x, t))
+
+    def margin(s, b, t, near, far):
+        # Carry each slot wall right through the bridges, so solidifying
+        # the sheet makes no overlapping end caps at the perforations.
+        def edge(y, fraction):
+            outer = 19 - max(0, abs(y) - 32) * 1.45
+            return s * (15 + fraction * (outer - 15)), y
+
+        pts = [edge(b, near), edge(b, far), edge(t, far), edge(t, near)]
+        poly(*(pts if s == 1 else pts[::-1]))
 
     def ink_ring():
         def pt(u, v):
@@ -2378,24 +2415,18 @@ def ticket_band():
         surface("Vermilion punch ink", dye, 128, 2, pt, True)
 
     for index in range(len(SIGNS["ticket_roll"]["numbers"])):
-        mid = index * TICKET_PITCH
+        mid = (index + 1 - FIRST_FLAT) * 38
         # Each perforation is a real slot. The narrow uncut webs connect the two checks.
         ys = [-34, -32] + [-31.5 + d * 3.5 + offset for d in range(18) for offset in (0, 2.25)] + [32, 34]
         punch = index + 1 == PUNCHED
         # Keep the same cuts on either side of each perforation.
         ys = sorted(set(ys + [0] + [4 + i for i in range(21)]))
         for b, t in pairwise(ys):
+            gap = -31.5 <= b < 30 and ((b + 0.01 + 31.5) % 3.5) < 2.25
             for s in S:
-
-                def outer(y, s=s):
-                    return s * (19 - max(0, abs(y) - 32) * 1.45)
-
-                gap = -31.5 <= b < 30 and ((b + 0.01 + 31.5) % 3.5) < 2.25
+                margin(s, b, t, 0, 0.895)
                 if not gap or (index == 0 and s == -1) or (index == 99 and s == 1):
-                    pts = [(s * 15, b), (outer(b), b), (outer(t), t), (s * 15, t)]
-                    poly(*(pts if s == 1 else pts[::-1]))
-                else:
-                    block(min(s * 15, s * 18.58), b, max(s * 15, s * 18.58), t)
+                    margin(s, b, t, 0.895, 1)
             block(-15, b, -10, t)
             block(10, b, 15, t)
             if not punch:
@@ -2422,71 +2453,89 @@ def ticket_band():
     for d, p in zip(uv.data, coords):
         d.uv = p
     o.modifiers.new("Pasteboard", "SOLIDIFY").thickness = 0.29
+    o.shape_key_add(name="Freshly unreeled")
+    curl = o.shape_key_add(name="Lifting corner")
+    for v in curl.data:
+        x, y, _ = v.co
+        if x > LAST_CHECK + TICKET_PITCH:
+            t = (x - LAST_CHECK - TICKET_PITCH) / (0.5 * TICKET_PITCH)
+            lift = (0.65 - y / (2 * TICKET_WIDTH)) * t**2
+            v.co.z += 4.5 * lift
+            v.co.x -= 2.1 * lift
 
 
 def spindle():
     m = finish("#40202c", 0.034, 0.28, depth=0.000051, metal=0.45, discolour="#812532")
     for z, w, d, t, mat in [
-        (4, 142, 149, 8, black),
-        (10, 146, 152, 5, brass),
-        (18, 143, 144, 13, m),
-        (25, 136, 134, 4, gold),
+        (4, 142, 108, 8, black),
+        (10, 146, 111, 5, brass),
+        (18, 143, 106, 13, m),
+        (25, 136, 101, 4, gold),
     ]:
         slab((-123, 0, z), w, d, t, 16, mat, 1.9)
     for s in S:
-        y = s * 54
-        box("Anchor", (-126, y, 30), (117, 21, 9), brass, 4)
+        y = s * 37
+        box("Anchor", (REEL_X, y, 30), (117, 21, 9), brass, 4)
         for x in (-176, -76):
             stud(x, y, 36, 4, False, steel)
         for yy, w, mat in [(y, 1, m), (y + s * 5, 0.77, brass)]:
             shape = [
                 (-46, 0),
                 (46, 0),
-                (24, 25),
-                (19, 86),
-                (14, 97),
-                (7, 101),
-                (-7, 101),
-                (-14, 97),
-                (-19, 86),
-                (-25, 24),
+                (19, 24),
+                (14, 71),
+                (10, 80),
+                (6, 83),
+                (-6, 83),
+                (-10, 80),
+                (-14, 71),
+                (-19, 24),
             ]
             solid(
                 "Cast yoke",
-                (-126, yy, 32),
+                (REEL_X, yy, 32),
                 [(x * w, z * w) for x, z in shape],
                 9 if w == 1 else 3,
                 mat,
                 2,
             ).rotation_euler.x = pi / 2
         for rad, offset, d, mat in [
-            (19, 6, 7, brass),
-            (15, 10, 6, gold),
-            (10, 16, 9, steel),
+            (16, 6, 7, brass),
+            (13, 10, 6, gold),
+            (9, 16, 9, steel),
             (7, 23, 7, brass),
         ]:
-            disc((-126, y + s * offset, 114), rad, d, mat, 1.4)
-    stud(-126, -81, 114, 5, m=gold)
-    for r, d, mat in [(69, 68, paper), (27, 69, post), (18, 74, brass), (9, 125, steel)]:
-        disc((-126, 0, 114), r, d, mat, 1)
-    for s in S:
-        for i in range(39):
-            ring((-126, s * 34, 114), 28 + i + U(-0.29, 0.29), U(0.055, 0.26), brass).rotation_euler.x = (
-                pi / 2
-            )
-    for s in S:
-        path([(-66, 49 * s, 31), (-34, 42 * s, 31), (-23, 42 * s, 10.95)], 5, gold, 7)
-    disc((-23, 0, 10.95), 9, 86, brass, 1)
-    disc((-23, 0, 10.95), 5, 96, steel, 0.8)
+            disc((REEL_X, y + s * offset, REEL_Z), rad, d, mat, 1.4)
+        path([(-66, y, 31), (-29, 32 * s, 31), (GUIDE_X, 32 * s, GUIDE_Z)], 4, gold, 7)
+    stud(REEL_X, -64, REEL_Z, 5, m=gold)
+    disc((GUIDE_X, 0, GUIDE_Z), 9, 61, brass, 1)
+    disc((GUIDE_X, 0, GUIDE_Z), 5, 74, steel, 0.8)
 
-    def leader(u, v):
-        # Run tangent from the bottom of the spool, over the plinth lip
-        # and down under the feed roller to the edge of the first check.
-        x = -126 + 106.96 * u
-        t = max(0, min(1, (x + 77) / 56))
-        return x, 68 * (v - 0.5), 44.98 - 43.94 * t**2 * (3 - 2 * t)
-
-    surface("Unwinding stock", paper, 48, 4, leader, False, 0.25)
+    # Kraft tube with a stripe printed inside the bore and round both rims.
+    kraft = finish("#b47643", 0.95, 0.83, depth=0.00008, discolour="#804528")
+    band = finish("#531b33", 0.82, 0.64)
+    axis = (REEL_X, 0, REEL_Z)
+    outer = sqrt(REEL_R**2 + 2 * STEP * (LEAD - (FIRST_FLAT - 1) * TICKET_PITCH)) - 0.41
+    bore = outer - 6
+    lathe(
+        "Kraft core", axis, [(bore, -24), (outer, -24), (outer, 24), (bore, 24), (bore, -24)], kraft, 144
+    ).rotation_euler.x = pi / 2
+    for s in S:
+        for radius, w, mat in [
+            (bore + 0.63, 0.32, band),
+            (bore + 1.45, 3.3, band),
+            (bore + 5.16, 0.24, band),
+            (bore + 2, 0.25, ivory),
+        ]:
+            z = s * (24.04 if mat == band else 24.08)
+            lathe("Core print", axis, [(radius, z), (radius + w, z)], mat, 144).rotation_euler.x = pi / 2
+        lathe(
+            "Bore stripe", axis, [(bore - 0.04, s * 17), (bore - 0.04, s * 22)], band, 144
+        ).rotation_euler.x = pi / 2
+    disc(axis, bore, 18, post, 0.55)
+    disc(axis, 19, 21, brass, 0.8)
+    disc(axis, 11, 24, m, 0.6)
+    disc(axis, 6, 84, steel, 0.4)
 
 
 def cloakroom():
@@ -2511,7 +2560,7 @@ def cloakroom():
         for end, up in [(488, 238), (457, 109)]:
             path([(x, 620, 118), (x, 544, 114), (x, end, up - 26), (x, end, up)], 9, gold, 21)
             ball("Coat peg", (x, end, up), (14, 15, 15), brass)
-    pivot("Check bell", (156, 163, 0), service_bell).scale = (0.9,) * 3
+    pivot("Check bell", (0, 178, 0), service_bell).scale = (0.9,) * 3
     spindle()
     ticket_band()
 

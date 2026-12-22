@@ -11,6 +11,7 @@ All times are shot-local, one-based at 24 fps. Multiple frames resume by
 skipping existing PNGs. A single requested frame always renders again.
 """
 
+import json
 import os
 import sys
 import time
@@ -27,7 +28,8 @@ import sr_kit as k
 from gr_rivals import light
 from mathutils import Vector as V
 
-LENGTH = {"13": 147, "21": 212, "37": 84, "38": 205, "39": 88}
+SHOTS = {s["id"]: s for s in json.loads((k.ROOT / "timing/map.json").read_text())["shots"]}
+LENGTH = {n: SHOTS[n]["frames"] for n in ("13", "21", "37", "38", "39", "42", "43", "44")}
 BOOKED, SOLID, TURN, AGENTS = 20, 32, 74, 89
 MAIL, BANK, CHAT, TAB = 9, 38, 67, 102
 BANK_CUT, CHAT_CUT, TAB_CUT = 30, 54, 91
@@ -509,13 +511,13 @@ def hall_lights(view):
         light((1147, -9380, 2477), 203, "#ffe9cf", 1170, (-415, -11170, 975), 443)
 
 
-LENGTH.update({"42": 252, "43": 60, "44": 142})
-FEED, TEAR, CLOAKROOM, THROUGH = 58, 80, 89, 133
+FEED, TEAR, CLOAKROOM = 58, 80, 89
+ONE, HUNDRED, GOT, THROUGH, EARLIER = 98, 112, 123, 133, 161
 CLOCKED, STAMP_READ = 38, 48
 LIGHT_CHANGE, GLOW = 50, 76
 CUES.update({"42": THROUGH, "43": CLOCKED, "44": GLOW})
 INSERT_CUES = {
-    "42": [FEED, TEAR, CLOAKROOM, THROUGH],
+    "42": [FEED, TEAR, CLOAKROOM, ONE, HUNDRED, GOT, THROUGH, EARLIER],
     "43": [CLOCKED, STAMP_READ],
     "44": [LIGHT_CHANGE, GLOW],
 }
@@ -583,8 +585,8 @@ def insert_light(view):
         light(p + V((-73, -583, 316)), 12, "#ffedd6", 620, p, 311)
         light(p + V((1945, 128, 981)), 93, "#ffdebe", 3720, p + V((1883, 21, 0)), 374)
         q = p + V((h.LAST_CHECK, 0, 0))
-        light(q + V((-180, -311, 491)), 11, "#ffe3ce", 353, q, 173)
-        light(q + V((290, 377, 522)), 13, "#c1cdff", 395, q, 285)
+        light(q + V((-180, -311, 491)), 5, "#ffe3ce", 353, q, 173)
+        light(q + V((290, 377, 522)), 6, "#c1cdff", 395, q, 285)
     if "Till" in INSERTS[view]:
         p = V(h.TILL)
         light(p + V((-503, -491, 1023)), 32, "#ffe0b6", 594, p + V((0, 0, 294)), 277)
@@ -595,8 +597,11 @@ def insert_light(view):
 
 
 def insert_action(view, f):
+    if "Tickets" in INSERTS[view]:
+        curl = O["Continuous cloak checks"].data.shape_keys.key_blocks["Lifting corner"]
+        curl.value = ease(f, THROUGH, EARLIER)
     if "Till" in INSERTS[view]:
-        receipt({"h_register": 1, "h_receipt": TEAR - 2}.get(view, min(f, CLOAKROOM - 1)))
+        receipt({"h_register": 1, "h_receipt": TEAR}.get(view, min(f, CLOAKROOM - 1)))
     elif "Recorder" in INSERTS[view]:
         clock_in(f if view == "43" else (STAMP_READ if view == "h_timecard" else 1))
     elif "Ultraviolet" in INSERTS[view]:
@@ -622,14 +627,22 @@ def receipt(f):
         z = 339 + 80 * sin(theta)
         for i in range(n + 1):
             u = i / n
-            tear = ease(f + u * 3, TEAR - 3, TEAR)
+            # The right corner starts to lift two frames before the last
+            # tooth lets go. Clear the steel rollers before pulling forward.
+            phase = f - TEAR + 1.9 * u
+            # Local flex stays at the blade. Most of the sheet inclines
+            # as a unit, with the leading edge following the right hand side.
+            flex = (1 - v) ** 6
+            pull = ease(f + 0.72 * u, TEAR - 2.8, TEAR)
+            lift = (1 - flex) * pull + flex * ease(phase, -1, -0.32)
+            tear = (1 - flex) * pull + flex * ease(phase, -0.6, 0)
             saw = (i % 2 * 1.52 + 0.33 * sin(i * 8.2)) * ((1 - v) ** edge_power * tear - v**edge_power)
             ripple = 2.5 * sin(u * 4.3 + v * 3.9) * v
             co.extend(
                 (
                     -155 + 80 * (u - 0.5) - t * 1.9 + v * tear * 4,
                     y - ripple - saw * sin(theta) - tear * (15 + 14 * u) - t * (12 + v * 3),
-                    z + saw * cos(theta) + tear * (12 + 19 * u) + t * (3 + v * 5) - 2.23 * t * t,
+                    z + saw * cos(theta) + lift * (17 + 14 * u) + t * (3 + v * 5) - 2.23 * t * t,
                 )
             )
     m.vertices.foreach_set("co", co)
@@ -641,38 +654,36 @@ def receipt(f):
     m.update()
 
 
-def tracking(f):
-    # Slow enough over the last checks to bring the number and cut edge into focus.
-    u = ease(f, CLOAKROOM, THROUGH)
-    return u + u * u * (1 - u) * 0.85
-
-
 def ticket_camera(view, f):
     p = V(h.COATS)
     if view == "h_tickets":
-        return aim(p + V((25, 28, 63)), 674, (-0.29, -1, 0.61), 48, 13)
+        return aim(p + V((10, 18, 60)), 537, (0.51, -1, 0.75), 55, 14)
     if view == "h_punch":
-        return aim(p + V((h.LAST_CHECK, 0, 2)), 134, (0.04, -0.34, 1), 63, 18)
-    t = tracking(f)
-    zoom = ease(f, 104, THROUGH)
-    target = p + V((42 + (h.LAST_CHECK - 42) * t, 24 - 24 * t, 52 - 51 * ease(f, CLOAKROOM, 107)))
-    width = 693 * (0.205**zoom)
-    direction = V((-0.52, -1, 0.58)).lerp(V((0.025, -0.29, 1)), ease(f, CLOAKROOM + 5, THROUGH - 1))
-    cam = aim(target, width, direction, 51, 14)
-    # Integrate the tracking move over the shutter so the passing perforations
-    # don't strobe. No preroll or forward simulation to reconstruct velocity.
-    r = bpy.context.scene.render
-    r.use_motion_blur = CLOAKROOM < f < THROUGH
-    if r.use_motion_blur:
-        r.motion_blur_shutter = 0.06 + 0.27 * ease(f, 116, THROUGH - 1)
-        for offset in (-1, 0, 1):
-            travel = tracking(f + offset)
-            cam.location.x = (
-                target.x + (h.LAST_CHECK - 42) * (travel - t) + direction.normalized().x * width * 51 / 36
-            ) * 0.001
-            cam.keyframe_insert(data_path="location", frame=f + offset)
-        cam.location.x = (target.x + direction.normalized().x * width * 51 / 36) * 0.001
-    return cam
+        return aim(p + V((h.LAST_CHECK, 0, 2)), 101, (0.018, -0.34, 1), 63, 18)
+    # Count from 095. Ease into the last two numbers on "got", then
+    # brake to centre the punch on "through". Integrating the deceleration
+    # keeps the move continuous when rendering individual frames.
+    approach = 1 - ease(f, CLOAKROOM, ONE)
+    brake = (THROUGH - GOT) / 2
+    remaining = max(0, THROUGH - f)
+    if remaining < brake:
+        remaining = brake / 2 + remaining**2 / (2 * brake)
+    u = 1 - (remaining - brake / 2) / (THROUGH - ONE - brake / 2)
+    travel = 0.4 * u + 0.6 * max(0, u) ** 4.5
+    left = 4 * h.TICKET_PITCH * (1 - travel)
+    follow = ease(f, ONE, THROUGH)
+    hold = max(0, f - THROUGH) / (LENGTH["42"] - THROUGH)
+    target = p + V(
+        (
+            h.LAST_CHECK - left - 78 * approach + 1.5 * hold,
+            9 * approach - 3 + 3 * follow + hold,
+            2 + 69 * approach,
+        )
+    )
+    width = (147 - 33 * ease(f, ONE, GOT) - 13 * hold) * 2.56**approach
+    d = V((0.52, -1, 0.78)).lerp(V((-0.12, -0.81, 1)), 1 - approach)
+    d = d.lerp(V((0.012 + 0.021 * hold, -0.42 + 0.12 * hold, 1)), follow)
+    return aim(target, width, d, 55, 18)
 
 
 def clock_in(f):
@@ -731,7 +742,11 @@ def lamp_camera(view, f):
     if view == "h_blacklight":
         return aim(p + V((0, 71, 61)), 649, (-0.095, -1, 0.872), 56, 16)
     t = ease(f, -10, LIGHT_CHANGE)
-    u = ease(f, LIGHT_CHANGE, 134)
+    # Frame the copy during the reveal, then keep moving at reading pace
+    # up to the cut. The illumination is already constant from GLOW.
+    push = ease(f, LIGHT_CHANGE, 2 * GLOW - LIGHT_CHANGE)
+    drift = max(0, f - LIGHT_CHANGE) / (LENGTH["44"] - LIGHT_CHANGE)
+    u = 0.82 * push + 0.18 * drift
     a = V((-96, 101, 129)).lerp(V((-54, 80, 104)), t)
     target = a.lerp(V((4, -6, 5)), 1 - (1 - u) ** 1.66)
     d = V((0.17, -1, 0.86 + 0.16 * t)).lerp(V((0.021, -0.38, 1)), u)
