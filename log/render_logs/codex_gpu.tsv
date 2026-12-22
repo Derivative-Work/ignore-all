@@ -15,3 +15,5 @@
 2026-12-22T17:56:26-05:00	2026-12-22T17:56:47-05:00	0	killtest	blender/band_test.py	band=v2 part=vibes start=1852 count=8 out=scratch/gputest device=gpu
 2026-12-22T17:57:08-05:00	-	started	killtest2	blender/band_test.py	band=v2 part=vibes start=1852 count=96 out=scratch/gputest2 device=gpu
 2026-12-22T17:57:08-05:00	2026-12-22T17:57:31-05:00	killed	killtest2	blender/band_test.py	band=v2 part=vibes start=1852 count=96 out=scratch/gputest2 device=gpu
+2026-12-22T17:59:06-05:00	-	started	killtest3	blender/band_test.py	band=v2 part=vibes start=1852 count=96 out=scratch/gputest3 device=gpu
+2026-12-22T17:59:06-05:00	2026-12-22T17:59:31-05:00	killed	killtest3	blender/band_test.py	band=v2 part=vibes start=1852 count=96 out=scratch/gputest3 device=gpu
