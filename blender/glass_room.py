@@ -1,4 +1,7 @@
-"""The Glass Room, M3. Metres, audience faces +Y. out is a directory or single still PNG."""
+"""The Glass Room, M3. Metres, audience faces +Y. out is a directory or single still PNG.
+Prepare the closed-circuit picture with club_tv.py in Blender and then project Python.
+For a crane strip use shot=3 picks=1,11,20,30,35,48,58,69.
+"""
 
 import os, sys, traceback, json, time
 from pathlib import Path
@@ -12,6 +15,7 @@ import sr_kit as k
 
 import gr_kit as kit
 import gr_street as street
+import gr_club_tv as tv
 from gr_kit import material, box, ball, rod, place, Shader
 
 
@@ -322,6 +326,31 @@ def detail_probe():
             boss.parent = pin.parent
 
 
+def club_joints():
+    """Additional articulation only for the Glass Room, including its TV portrait."""
+    detail_probe()
+    root = bpy.data.objects["probe.body"]
+    r = k.PROBE_R
+    # Shoulder sockets sit outside the skin. The kit's inset pivots left the
+    # first part of each rod inside the sphere, even with both arms at rest.
+    for side, sign in (("l", -1), ("r", 1)):
+        shoulder = bpy.data.objects["probe.shoulder_" + side]
+        shoulder.location.x = sign * r * 1.082
+        shoulder.driver_remove("rotation_euler", 1)
+        shoulder.rotation_euler.y = -sign * .032
+        bearing = rod((sign * r * .978, 0, -.1*r), shoulder.location, .059*r, chrome, "Shoulder bearing")
+        bearing.parent = root
+        ball("Shoulder joint", (0,0,0), (.069*r,) * 3, black).parent = shoulder
+        elbow = bpy.data.objects["probe.elbow_" + side]
+        wrist = k.empty("Wrist " + side, (0,0,-.9*r), elbow)
+        rod((-.06*r,0,0), (.06*r,0,0), .033*r, chrome, "Jaw pin").parent = wrist
+        ball("Swivel pin", (0,0,0), (.04*r,) * 3, black).parent = wrist
+        for jaw in (-1, 1):
+            finger = bpy.data.objects[f"probe.finger_{side}{jaw}"]
+            finger.parent = wrist
+            finger.location.z = -.067 * r
+
+
 def stage_arm(original):
     """Keep a fine satin reflection of the overhead spot on the near rod."""
     arm = original.copy()
@@ -336,6 +365,7 @@ def stage_arm(original):
 
 
 def audience():
+    global signal
     settings = iter(("Coffee", "Table", "Party", "Cleared", "Table", "Cleared", "Coffee", "Party"))
     for s in (-1, 1):
         for x in (2.36, 5.31):
@@ -366,18 +396,22 @@ def audience():
     # Give this chair an independent material for the driven LED spill.
     chair = k.empty("Probe seat", (-2.29, 1.71, 0))
     chair.rotation_euler.z = -0.79
+    tv.set_back(chair)
     for source in bpy.data.collections["Chair"].objects:
         obj = k.link(source.copy())
         obj.parent = chair
         if source.name.startswith("Back"):
             obj.data = obj.data.copy()
             back = obj
-    probe = k.probe(loc=(-2.29, 1.71, 0.71), scale=0.2 / k.PROBE_R, led_role="standby", led=led)
+    probe = k.probe(loc=(-2.29, 1.71, tv.SEATED), scale=0.2 / k.PROBE_R, led_role="standby", led=led)
     probe["sing"] = sing
     cards = beacon(probe, back)
-    detail_probe()
+    club_joints()
     probe["arm_l"] = probe["arm_r"] = 0.44
     probe.rotation_euler = (-0.32, 0, 2.35)
+    signal = tv.Link(probe, (-1.4, 1.46, 0))
+    signal.pose(sing, 0)
+    signal.visible(shot != "41")
     light((-2.94, 1.69, 1.32), "rim", 16, 0.65, probe.location)
     light((-1.52, 1.68, 1.34), "key", 10, 0.42, probe.location)
     return cards
@@ -542,6 +576,10 @@ def main():
     if not 1 <= first <= last <= scene.frame_end or (first != last and out.suffix == ".png"):
         raise ValueError("Check frame range and output directory")
     views = [(shot, f) for f in range(first, last + 1)]
+    if "picks" in opts:
+        views = [(shot, int(f)) for f in opts["picks"].split(",")]
+        if any(not first <= f <= last for _, f in views):
+            raise ValueError("Pick outside the shot")
     if "views" in opts:
         views = [
             (view, frame)
@@ -558,13 +596,26 @@ def main():
     near_arm = bpy.data.objects["probe.upper_r"]
     house_finish = near_arm.data
     stage_finish = stage_arm(house_finish) if any(view == "41" for view, _ in views) else None
+    # The static plates are silent, including frame one of 6. Keep the
+    # explicit LED override for lighting tests and the driven performance
+    # in club_probe.py. Re-select the level on every batch view.
+    timeline = json.loads((k.ROOT / "timing/map.json").read_text())
+    first_sample = {s["id"]: s["start_frame"] for s in timeline["shots"]}
+    level = json.loads((k.ROOT / "timing/voice.json").read_text())["led"]
     for shot, f in views:
+        source_shot = "5" if shot in ("d_tv", "d_owner", "d_owner_side") else shot
+        if "led" not in opts and source_shot in ("3", "4", "5", "6"):
+            probe["led"] = level[first_sample[source_shot] + f - 1]
+        else:
+            probe["led"] = led
+        probe.update_tag()
         stage_view = shot == "41"
+        signal.visible(not stage_view)
         near_arm.data = stage_finish if stage_view else house_finish
         street.animate(shot, f, opts.get("rival", "lit" if stage_view else "dark"))
         if stage_view:
             # Seat centre at deck + 726 mm. Aim the kit lens back to stage left.
-            probe.location = (0.84, 3.27, 1.376)
+            probe.location = (0.84, 3.27, 1.3765)
             probe.rotation_euler = (-0.115, 0, -1.715)
             cards[0].location = (0.287, 2.81, 1.907)
             cards[1].location = (0.465, 3.802, 1.844)

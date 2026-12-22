@@ -125,6 +125,7 @@ def camera(view, f):
         if shot == "6":
             turn = ease(f, SOMEONE - 7, SOMEONE) * (1 - ease(f, SOMEONE + 4, 49))
             bpy.data.objects["probe"].rotation_euler = (-0.32 + 0.15 * turn, 0, 2.35 - 1.02 * turn)
+            stage.club.signal.pose(sing, turn)
         return stage.club.camera(f)
     if shot == "22":
         return stage.towards_house(ease(f, PERSON, SCREEN), ease(f, 1, LENGTH["22"]))

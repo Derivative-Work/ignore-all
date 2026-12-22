@@ -25,7 +25,7 @@ NOW, VOLUNTEER, AUDIENCE, EXIT, COFFEE = 73, 72, 135, 182, 64
 FIRST, REVOLUTION, HUNDRED = 2, 189, 8
 CUES = {
     "25": [NOW],
-    "35": [VOLUNTEER, AUDIENCE, EXIT],
+    "35": [30, VOLUNTEER, 111, AUDIENCE, 160, EXIT, 195],
     "49": [COFFEE],
     "54": [FIRST, REVOLUTION, REVOLUTION + 9],
     "55": [HUNDRED],
@@ -103,7 +103,10 @@ def setup(view, scene):
         )
         drums = [sets.wheel(i, s, finish) for i, s in enumerate(states)]
     elif view in ("35", "c_crowd", "c_wayout"):
-        global stage_lights
+        global stage_lights, bridge_start, bridge_voice
+        timeline = json.loads((k.ROOT / "timing/map.json").read_text())
+        bridge_start = next(s["start_frame"] for s in timeline["shots"] if s["id"] == "35")
+        bridge_voice = json.loads((k.ROOT / "timing/voice.json").read_text())
         stage_lights = sets.bridge()
     else:
         raise ValueError(view)
@@ -142,11 +145,25 @@ def wheels(carry, f):
             leaf.location.y = sets.BOARD[1] - 0.017 + 0.007 * int(t <= 0 or t >= 1)
 
 
+MOVE, SETTLE, RETURN = 24, 5, 187
+# Each mark holds until the next 24-frame move. A single short track
+# keeps foreground tables out of the lens during the changes of focus.
+ARC = ((-.31, -3.04, 2.53), (-.23, 1.75, .99), 30.5)
+ON_PROBE = ((-.84, -2.53, 1.99), (-1.158, 1.5, .815), 75)
+ON_PARTY = ((.01, -2.46, 1.94), (.751, 1.325, 1.047), 58)
+ON_STAND = ((-.29, -2.42, 2.57), (-.36, 2.865, 1.572), 83)
+
+
 def bridge_camera(view, f):
     cards, reflections, house, spots = stage_lights
     cue = {"c_crowd": AUDIENCE, "c_wayout": EXIT}.get(view, f)
+    # The Volunteer is silent through this verse, including all three snaps.
+    rig = bpy.data.objects["probe"]
+    rig["led"] = bridge_voice["led"][bridge_start + cue - 1]
+    rig["sing"] = bridge_voice["sing"][bridge_start + cue - 1]
+    rig.update_tag()
     for lamp, level in house:
-        lamp.data.energy = level * (1 - ease(cue, 1, 41))
+        lamp.data.energy = level * .019
     for (lamp, level), start in zip(spots, (VOLUNTEER, AUDIENCE, EXIT)):
         lamp.data.energy = level if cue >= start else 0
     for card in cards:
@@ -154,27 +171,20 @@ def bridge_camera(view, f):
     for o in reflections:
         o.hide_render = cue < EXIT
     if view == "c_crowd":
-        return k.camera(view, (1.782, -1.53, 1.679), (1.664, 1.343, 1.092), 43, 9)
+        return k.camera(view, (.84, -1.425, 1.686), (.734, 1.303, 1.083), 40, 9)
     if view == "c_wayout":
-        return k.camera(view, (0.042, 0.213, 2.028), (-0.261, 3.186, 1.582), 51, 10)
-    # Shot-local camera marks. Eases leave each noun steady in its pool.
-    marks = [
-        (1, (0.88, -4.69, 3.11), (0.788, 1.89, 1.135), 28),
-        (69, (-1.754, 0.192, 1.189), (-2.286, 1.69, 0.719), 52),
-        (89, (-1.765, 0.225, 1.161), (-2.286, 1.69, 0.719), 52.5),
-        (134, (2.786, -1.441, 1.798), (2.694, 1.37, 1.046), 21.2),
-        (148, (2.82, -1.43, 1.779), (2.717, 1.37, 1.05), 21.4),
-        (181, (-0.083, 0.447, 2.014), (-0.261, 3.224, 1.492), 43),
-        (184, (-0.083, 0.447, 2.014), (-0.261, 3.224, 1.492), 43),
-        (211, (0.82, -4.98, 3.316), (0.95, 1.922, 1.196), 28),
-    ]
-    for (a, p, q, lens), (b, r, s, end) in zip(marks, marks[1:]):
-        if a <= f <= b:
-            t = ease(f, a, b)
-            if a == 89:
-                # Ease the close foreground past the lens before crossing the unlit aisle.
-                t = t**1.54
-            return k.camera(view, V(p).lerp(V(r), t), V(q).lerp(V(s), t), lens + t * (end - lens), 9)
+        return k.camera(view, (-.42, .149, 2.084), (-.37, 2.84, 1.54), 47, 10)
+    p, q, lens = ARC
+    for end, (r, s, focal) in (
+        (VOLUNTEER - SETTLE, ON_PROBE),
+        (AUDIENCE - SETTLE, ON_PARTY),
+        (EXIT - SETTLE, ON_STAND),
+        (RETURN + MOVE, ARC),
+    ):
+        t = ease(f, end - MOVE, end)
+        p, q = V(p).lerp(V(r), t), V(q).lerp(V(s), t)
+        lens += (focal - lens) * t
+    return k.camera(view, p, q, lens, 9)
 
 
 def camera(view, f):

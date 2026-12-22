@@ -24,7 +24,7 @@ def player(pos=SEAT):
     dummy = box("Spill receiver", (0, 0, -1), (0.001,) * 3, g.dark)
     dummy.hide_render = True
     cards = club.beacon(rig, dummy)
-    club.detail_probe()
+    club.club_joints()
     for card, offset in zip(cards, ((-0.54, -0.38, 0.51), (0.46, -0.37, 0.57))):
         card.location = V(pos) + V(offset)
     # Same satin rods as the corridor. Smooth enough to fill the lens shot.
@@ -131,7 +131,7 @@ def approved(shot):
         arm = bpy.data.objects["probe.upper_r"]
         arm.data = club.stage_arm(arm.data)
         rig = bpy.data.objects["probe"]
-        rig.location = SEAT
+        rig.location = SEAT + V((0, 0, .0005))
         rig.rotation_euler = (-0.115, 0, -1.715)
         cards[0].location = (0.287, 2.81, 1.907)
         cards[1].location = (0.465, 3.802, 1.844)
@@ -295,31 +295,49 @@ def envelope(index):
     return root, clock, power, density
 
 
-def reach(side, world, sing):
-    """Two-link analytic IK in unscaled metres. Each palm is 16 mm past the forearm."""
-    rig = bpy.data.objects["probe"]
-    shoulder = bpy.data.objects["probe.shoulder_" + side]
-    elbow = bpy.data.objects["probe.elbow_" + side]
-    for part in (shoulder, elbow):
+def reach(side, point, sing, outward, normal, opening=.006, purchase=.009, guide=None):
+    """Seat the jaws on opposite faces. Point is on the edge of the work.
+    Work in metres in the singing body's frame, then restore kit units.
+    """
+    objects = bpy.data.objects
+    rig = objects["probe"]
+    shoulder = objects["probe.shoulder_" + side]
+    elbow = objects["probe.elbow_" + side]
+    wrist = objects["Wrist " + side]
+    for part in (shoulder, elbow, wrist):
         if part.animation_data:
             part.animation_data_clear()
         part.rotation_mode = "QUATERNION"
-    origin = shoulder.location * (0.2 / k.PROBE_R)
-    goal = rig.rotation_euler.to_matrix().transposed() @ (world - rig.location)
-    goal = Matrix.Rotation(0.16 * sing, 3, "X") @ (goal - V((0, 0, 0.06 * sing)))
-    arm = goal - origin
-    pole = V((0.85 if side == "r" else -0.85, 0.16, -0.67))
+
+    scale = k.PROBE_R / .2
+    body = rig.rotation_euler.to_matrix()
+    local = Matrix.Rotation(.16 * sing, 3, "X") @ body.transposed()
+    z = (local @ outward).normalized()
+    y = z.cross(local @ normal).normalized()
+    attitude = Matrix((y.cross(z), y, z)).transposed().to_quaternion()
+    grip = local @ (point - rig.location - body @ V((0, 0, .06 * sing)))
+    # 29.4 mm from hinge to tip. The narrow cuff stays outside the edge.
+    arm = grip + z * (.0294 - purchase) - shoulder.location / scale
     axis = arm.normalized()
-    d = min(0.4159, arm.length)
-    a = (d * d + 0.22**2 - 0.196**2) / (2 * d)
+    pole = V((.95 if side == "r" else -.95, .12, -.62))
+    if guide is not None:
+        pole = V(guide)
     bend = (pole - pole.dot(axis) * axis).normalized()
-    upper = axis * a + sqrt(max(0, 0.22**2 - a * a)) * bend
+    d = arm.length
+    # The sliding forearm can extend through its bearing at full stretch.
+    length = max(.18, d - .140)
+    a = (d*d + .22**2 - length**2) / (2*d)
+    upper = axis*a + sqrt(max(0, .22**2 - a*a)) * bend
+    lower = (arm - upper).to_track_quat("-Z", "Y")
     shoulder.rotation_quaternion = upper.to_track_quat("-Z", "Y")
-    elbow.rotation_quaternion = shoulder.rotation_quaternion.inverted() @ (arm - upper).to_track_quat(
-        "-Z", "Y"
-    )
-    if arm.length > 0.424:
-        print("Beyond reach", side, arm.length)
+    elbow.rotation_quaternion = shoulder.rotation_quaternion.inverted() @ lower
+    rod = objects["probe.fore_" + side]
+    rod.scale.z = length / .18
+    rod.location.z = -.5 * length * scale
+    wrist.location.z = -length * scale
+    wrist.rotation_quaternion = lower.inverted() @ attitude
+    for jaw in (-1, 1):
+        objects[f"probe.finger_{side}{jaw}"].location.x = jaw * (.0025 + opening/2) * scale
 
 
 def reading(view):
@@ -347,8 +365,9 @@ def mind_reading(view, f, sing, led, exchange, cut, lower):
             -side * (0.037 + 0.88 * down),
             side * (0.033 + 0.36 * down),
         )
-        grip = root.rotation_euler.to_matrix() @ V((side * 0.152, 0, -0.014))
-        reach("r" if i else "l", root.location + grip, sing)
+        rotation = root.rotation_euler.to_matrix()
+        edge = root.location + rotation @ V((side*.155, .0036, -.014))
+        reach("r" if i else "l", edge, sing, rotation.col[0]*side, rotation.col[1], .006)
         clock.default_value = (f + 0.5) / 255
         gain.default_value = glow * led * 6.1
         density.default_value = 0.015 + 0.945 * glow
@@ -435,7 +454,10 @@ def digest(view, sing, progress, drop, tilt):
     strip.data.vertices.foreach_set("co", verts)
     strip.data.update()
     for side, u in (("l", 0), ("r", 1)):
-        reach(side, SEAT + point(u, 0.64), sing)
+        tip = point(u, .64)
+        tangent = tip - point(.002 if u == 0 else .998, .64)
+        normal = tangent.cross(point(u, .66) - tip)
+        reach(side, SEAT + tip, sing, tangent, normal, opening=.0024)
     # Card rides with the left pocket. Its lower edge escapes first, then the slip
     # tips onto its back in the draught. Follow it with the camera, never with the lens.
     tuck = point(0, 0.35) + V((0, 0.092, 0))
@@ -656,11 +678,11 @@ def dispatch(view, sing, insert, shut, push, flight, rise, release):
     # Camera follows the glass along the vertical run. The Volunteer holds
     # the same gaze at the open throat, including while the camera looks up.
     rig = bpy.data.objects["probe"]
-    rig.location = at_station((-0.331 - 0.036 * release, -0.322 + 0.219 * release, 1.105))
+    rig.location = at_station((-.373 + .006 * release, -.322 + .029 * shut + .19 * release, 1.105))
     rig.rotation_euler = (
         0.388 - 0.146 * shut,
         0,
-        1.025 + 0.34 * insert + 0.131 * push - 0.161 * release,
+        1.185 + .13 * insert + .107 * push - .167 * release,
     )
     snout = BORE + THROAT @ TIP * (0.272 - 0.075 * push)
     base = snout.lerp(V((0, 0, 1.03)), ease(flight, 0, 0.32)) + TIP * 0.99 * ease(flight, 0.24, 1)
@@ -671,17 +693,24 @@ def dispatch(view, sing, insert, shut, push, flight, rise, release):
     wallet = axis @ Matrix.Rotation(-0.985 * (1 - insert), 3, "X")
     folder.rotation_euler = wallet.to_euler()
     folder.location = cartridge.location + axis @ TIP * (0.012 - 0.19 * insert)
-    edge = folder.location + wallet @ V((-0.036, 0.003, 0.142))
-    grip = at_station(snout) + PLATE @ THROAT @ (
-        cap.location + cap.rotation_euler.to_matrix() @ V((-0.033, 0.089, 0.023))
-    )
-    # Reach from the back edge of the wallet to the lid just before the file
-    # slides home. Let the return spring throw the latch.
-    hand = edge.lerp(grip, ease(insert, 0.67, 0.99))
-    hand = hand.lerp(at_station((-0.169, -0.46, 0.91)), release)
-    reach("l", hand, sing)
-    brace = at_station(snout + THROAT @ V((-0.064, 0.01, -0.036)))
-    reach("r", brace.lerp(at_station((-0.148, -0.165, 0.898)), release), sing)
+    # From the cut edge of the wallet to the outside of the felt rim.
+    # Pull the wrist clear before the spring lid closes on the folder.
+    outward = -PLATE.col[0]
+    edge = folder.location + wallet @ V((-.0466, -.0015, .142))
+    change = ease(insert, .43, .82)
+    lid = cap.rotation_euler.to_matrix()
+    rim = at_station(snout) + PLATE @ THROAT @ (cap.location + lid @ V((-.071, .064, .009)))
+    hand = edge.lerp(rim, change) + outward * (.032*sin(change*pi))
+    hand = hand.lerp(at_station((-.169, -.46, .91)), release)
+    reach("l", hand, sing, outward, wallet.col[1], .020, .005 - .006 * change)
+
+    # Brace on the brass band. Retract radially, clear of the bell lip,
+    # before lowering the arm beside the pedestal.
+    brace = at_station(snout + THROAT @ V((-.062, .034, -.010)))
+    brace += (outward*.016 + PLATE @ THROAT @ V((0,.043,.044))) * ease(push, .18, .98)
+    hand = brace.lerp(at_station((-.238, .137, .854)), release)
+    hand += PLATE @ V((.001, -.038, .006)) * sin(pi * min(1., release * 2))
+    reach("r", hand, sing, outward, PLATE @ THROAT.col[1], .011, -.0005, guide=(.88,.24,-.75))
     target = V((-0.139, -0.249, 1.104))
     if view == "p_folder":
         return k.camera(

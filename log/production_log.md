@@ -1007,3 +1007,40 @@ Human interventions 6.
 - **Left:** the hand and pen are over the card at 250 and gone at 251, one frame later (`scratch/v1/motion_fixes/9a_250.png`,
   `9a_251.png`): a jump at full speed. The agent's brief caused it by asking for the poem whole from 251. It goes back to Codex in
   `log/prompts/codex/m3_21_verse1_lift.md`, with the lift spread over a few frames.
+
+## 49. 2026-12-22 — M3: the club: 5's cable and screen, 35 drawn in tight, and the probe's arms out of its shell (Codex, CPU; decisions 25, 26)
+
+- **Brief:** `log/prompts/codex/m3_19_club_notes.md`, with `scratch/codex/m3_19_ref.jpg` attached, resuming the club session
+  (`01a29384-19cd-7e71-9fef-b3f4d2929f79`) at Extra High, last in `scratch/codex/run_m3_16to19.sh`; 01:48 to 03:20 (92 minutes),
+  174.4M input tokens (171.9M cached), 321k output. Report verbatim: `log/codex/m3_19_club_notes_answer.md`; the collision report
+  in `scratch/ci/bvh/contacts.md`.
+- **Before:** the 1280 stills of the club, the inserts and the probe shots copied whole to `archive/m3/club_r1/`,
+  `club_inserts_r1/` and `club_probe_r2/`. **The eleven 1280 stills of the owner's exit (`club_exit/`, shot 32 and its four
+  close-ups) were not:** the agent missed that the collision check would render them again. The same frames at 1080p
+  (`club_exit_1080/`, untouched; archived before it is rendered again), the old contact sheets in git and the code at 69aac53 still hold that
+  state; the old stills' hashes are in `MANIFEST.sha256` at 69aac53.
+- **Made:** a new `blender/club_tv.py` and `blender/lib/gr_club_tv.py` render the club TV's own picture
+  (`assets/gen/blender/lib/club_tv.png`, `club_portrait.png`): the kit's probe in black and white, with `club_tv`'s prompt
+  "> Hold our table and enjoy the show.", scan lines, bloom and dark corners; the shared `gr_props.television` is unchanged. A
+  two-conductor twisted cloth cord, 1.913 m long, runs from a socket on the probe's back to the set, its slack following the turn in
+  6. In `blender/glass_room.py` the shoulders now sit outside the shell (`club_joints()`), with a bearing and an articulated wrist
+  on each arm. 35 is restaged in one tight arc: the three spots span 1.59 m against 4.93; its moves of 0.91, 0.85 and 0.70 m run
+  43–67, 106–130 and 153–177 and are still for five frames before the spots at 72, 135 and 182; a 0.62 m return to all three
+  runs 187–211. The probe's grips in 24, 40 and 45 seat on the paper and the folder; its elbows clear the stools in 22 and 48.
+  Also `blender/club_probe.py`, `blender/club_inserts.py`, `blender/lib/gr_club_probe.py`, `blender/lib/gr_club_inserts.py`, and a
+  new checker `blender/check_club.py`. 79 stills at 1280x720 and 64 samples (19 minutes): 11 in `club/`, 11 in `club_exit/`, 11
+  in `club_inserts/`, 46 in `club_probe/`; 35 in full at 640x360 (`scratch/ci/motion35/`, 7 minutes). Peak RAM 9.6 GB. Remade:
+  `review/m3/club.jpg`, `club_exit.jpg`, `club_exit_32.jpg`, `club_inserts.jpg`, `club_inserts_35.jpg`, `club_probe.jpg` and the
+  probe shots' strips; new: `club_3.jpg`.
+- **Collisions:** mesh overlap tests (BVH) on every frame of 19 takes, 2,626 frames: before the fix the upper arms entered the
+  shell in every take with the probe; the shell met the seat and the cord met the linen in 3–6 and 35; the grips went through
+  the envelopes and notes in 24 and the scroll in 40; the arms met the folder, carrier, cap and bell in 45 and the stools in 22, 41
+  and 48. All 1,999 frames with the probe pass; 25, 49, 54 and 55 have none. Designed bearings and sockets are allowed.
+- **Checked by the agent:** at 1080p (`scratch/ci/screens/5.png`, `d_tv.png`) the prompt reads in full, under the probe's grey
+  portrait; the only green is the probe's own LED. The cord is plain from the probe's back to the set in 5 and 6. 35's strip shows
+  the probe and TV at 72, the guests at 135 and the telephone and microphone at 182, each framed close. The probe strips show the
+  arms leaving the shell at its sides.
+- **Code read:** no network or subprocess calls; `check_club.py` reads the scene and writes its JSON to the folder it is given,
+  `scratch/ci/bvh/`. `club_tv.py` takes the prompt from `config/signs.json`.
+- **Left:** Codex notes that the prompt is small in the 720p plate, and that 35's tighter frame shows one occupied table, so the room
+  reads smaller.

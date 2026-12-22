@@ -3,7 +3,7 @@
 from math import pi, sin, cos, tau
 from contextlib import contextmanager
 import bpy
-from mathutils import Vector as V
+from mathutils import Vector as V, Matrix
 import sr_kit as k
 import gr_kit as g
 from gr_kit import box, roundel, lathe, rod, ball, ring, surface, cord, place
@@ -672,14 +672,15 @@ def tube():
         )
 
 
-def exit_station():
+def exit_station(offset=O):
     with group("Push to send"):
         tube()
     with group("Trunk call"):
         exchange()
-    place("Mic", (-0.32, 3.18, 0.45))
-    place("Push to send", (0.22, 3.39, 0.45), -0.31)
-    place("Trunk call", (-0.81, 3.293, 0.45), 0.18)
+    mount = k.empty("Send station", offset)
+    place("Mic", (-0.32, 3.18, 0.45), parent=mount)
+    place("Push to send", (0.22, 3.39, 0.45), -0.31, mount)
+    place("Trunk call", (-0.81, 3.293, 0.45), 0.18, mount)
     cord(
         "Microphone lead",
         g.rounded_path(
@@ -694,7 +695,7 @@ def exit_station():
         ),
         0.005,
         g.dark,
-    )
+    ).parent = mount
 
 
 def coffee_mark():
@@ -972,63 +973,52 @@ def wheel(i, states, finish):
     return leaves
 
 
+# Just for the three pools. Rotate the complete ringside setting to show
+# the lens, socket and screen from the stalls.
+BRIDGE_TABLE = V((-1.73, 1.59, 0))
+BRIDGE_YAW = -2.95
+BRIDGE_SEAT = BRIDGE_TABLE + Matrix.Rotation(BRIDGE_YAW, 3, "Z") @ (V(VOLUNTEER) - V(VIP))
+
+
 def volunteer():
-    # The Volunteer faces the aisle for this shot.
-    x, y, _ = VOLUNTEER
-    chair = k.empty("Volunteer chair", VOLUNTEER)
-    chair.rotation_euler.z = -2.46
+    x, y, _ = BRIDGE_SEAT
+    chair = k.empty("Volunteer chair", BRIDGE_SEAT)
+    chair.rotation_euler.z = BRIDGE_YAW - .79
+    room.tv.set_back(chair)
     for source in bpy.data.collections["Chair"].objects:
         obj = k.link(source.copy())
         obj.parent = chair
         if source.name.startswith("Back"):
             obj.data = obj.data.copy()
             back = obj
-    probe = k.probe(loc=(x, y, 0.71), scale=0.2 / k.PROBE_R, led_role="standby", led=1.0)
+    probe = k.probe(loc=(x, y, room.tv.SEATED), scale=0.2 / k.PROBE_R, led_role="standby", led=1.0)
     probe["sing"] = 0.0
     cards = room.beacon(probe, back)
-    room.detail_probe()
+    room.club_joints()
     probe["arm_l"] = probe["arm_r"] = 0.44
-    probe.rotation_euler = (-0.248, 0, 0.684)
+    probe.rotation_euler = (-.32, 0, BRIDGE_YAW + 2.35)
+    room.tv.Link(probe, BRIDGE_TABLE, BRIDGE_YAW)
+    for card, delta in zip(cards, ((-.49, -.63, .61), (.61, -.51, .51))):
+        card.location = probe.location + V(delta)
     return cards
 
 
-def audience():
-    party()
-    place("Coffee", (-4.32, 1.25, 0))
-    seat("Applaud", (-5.056, 1.106, 0), 1.776)
-    seat("Lean", (-3.596, 1.067, 0), -1.782)
-    occupied_table((3.763, 1.045, 0), True)
-    seat("Aside", (3.094, 1.222, 0), 1.15)
-    seat("Applaud", (3.726, 1.778, 0), -0.065)
-    seat("Bid", (4.445, 1.159, 0), -1.34)
-    for s in (-1, 1):
-        for i, name in enumerate(("Bid", "Look", "Aside") if s < 0 else ("Lean", "Applaud", "Toast")):
-            a = (i - 1) * 0.83
-            p = (s * 2.36 + 0.78 * sin(a), -1.29 - 0.78 * cos(a), 0.12)
-            seat(name, p, pi + a, True)
-        for i, name in enumerate(("Listen", "Call") if s < 0 else ("Look", "Bid")):
-            a = (i - 0.5) * 1.19
-            seat(name, (s * 5.31 + 0.78 * sin(a), -1.29 - 0.78 * cos(a), 0.12), pi + a, True)
-
-
 def bridge():
-    stock(DINING + " TV Deck Drop Wings Mic")
-    dim_practicals(0.003)
-    stalls()
-    audience()
-    # Close the reveal below the right-hand bays for the low, wide pan.
-    # A black backing beyond the set should not change the bounce in the room.
-    flat = box("Stage right masking", (7.052, 3.5, 1.64), (0.045, 5.8, 3.28), room.navy, 0.007)
-    flat.visible_shadow = flat.visible_diffuse = flat.visible_glossy = flat.visible_transmission = False
-    place("TV", VIP, -0.52)
+    stock("TV Deck Drop Wings Mic Chair Linen Damask")
+    dim_practicals(.003)
+    room.parquet()
+    occupied_table((.75, 1.23, 0))
+    seat("Toast", (.078, 1.018, 0), 1.38)
+    seat("Listen", (.54, 1.938, 0), .32)
+    seat("Call", (1.42, 1.358, 0), -1.073)
+    place("TV", BRIDGE_TABLE, BRIDGE_YAW - .52)
     with group("Cleared cover"):
         props.pedestal()
         place("Damask", O)
-    place("Cleared cover", VIP)
-    place("Chair", (-0.69, 1.32, 0), 1.32)
+    place("Cleared cover", BRIDGE_TABLE, BRIDGE_YAW)
     for part in ("Deck", "Drop", "Wings"):
         place(part, O)
-    exit_station()
+    exit_station((-.07, -.405, 0))
     cards = volunteer()
     # House down, with a trace of blue on the backcloth, just enough to
     # keep motion readable between picks. No moving sources on the crowd.
@@ -1040,9 +1030,9 @@ def bridge():
     k.area_light("Exit spill", (-3, -1.75, 4), (0, 1.2, 0.42), 11, 4.1, "rim")
     spots = []
     for title, loc, aim, power, diameter in (
-        ("Volunteer", (-1.37, -0.38, 4.24), (-2.29, 1.71, 0.703), 1610, 17),
-        ("Audience", (2.268, -1.123, 4.414), (2.64, 1.273, 1.015), 1675, 61),
-        ("Exit", (-0.718, 0.135, 4.36), (-0.237, 3.38, 1.451), 2280, 31),
+        ("Volunteer", (-.44, -.39, 4.24), (-1.02, 1.46, .702), 1490, 20),
+        ("Audience", (.85, -1.24, 4.4), (.74, 1.2, 1.02), 1750, 34),
+        ("Exit", (-.77, -.11, 4.36), (-.373, 2.88, 1.456), 2060, 28),
     ):
         lamp = room.light(loc, "ivory", power, 0.087, aim, diameter)
         lamp.name = title
