@@ -1,5 +1,5 @@
 {
- "_doc": "Every random process reads its seed from here by name (CLAUDE.md). main: the hundredth try, where the song cuts out (decisions 3). An item with n takes uses the first n seeds of its list. remotion: named offsets from main (remotion/src/config.ts). Add each list when its stage comes: scripts/stills.py reads \"stills\" and scripts/clips.py \"m3_clips\" (four seeds each, counting on from main). sfx: the reel sounds (decisions 31), one seed a take.",
+ "_doc": "Every random process reads its seed from here by name (CLAUDE.md). main: the hundredth try, where the song cuts out (decisions 3). An item with n takes uses the first n seeds of its list. remotion: named offsets from main (remotion/src/config.ts). Add each list when its stage comes: scripts/stills.py reads \"stills\" and scripts/clips.py \"m3_clips\" (four seeds each, counting on from main). sfx: the reel sounds (decisions 31), one seed a take. tv_static: the club TV's snow (decisions 29). band: the band's small variations (decisions 30).",
  "main": 100,
  "stills": [
   100,
@@ -19,6 +19,8 @@
   100,
   101
  ],
+ "tv_static": 100,
+ "band": 100,
  "sfx": [
   100,
   101,

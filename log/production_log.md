@@ -1172,3 +1172,20 @@ Human interventions 6.
 - **Result:** 44 runs 168 frames instead of 142 (from 6112), so the lit card holds about 5.0 s instead of 3.9; 45 runs 145
   instead of 171, from 6280 (261.667 s), on the held "files" (261.77 to 264.06 s); the edit stays 8,895 frames. 44's motion and
   45's cues (SENT 15, OFF 23, FILES 29) are on the old lengths until Codex retimes them.
+
+## 56. 2026-12-22 — The music map, for the band (decisions 30); 21's tabs and the new seeds in the configs (decisions 29 to 31)
+
+- **Ran:** `.venv/bin/python -I scripts/music_map.py --plot` (CPU, 5 s) → `timing/music_map.json`, `review/m3/music_map.png`. The
+  script follows All Systems Operational's `scripts/music_map.py` (read in place, named in the header): band-limited onsets in 5 ms
+  windows and 0-1 envelopes, here on the five stems that are the brief's five players, with every value on the edit's 24 fps frames.
+- **Result:** vibes (Keyboard) 682 strikes, pitched MIDI 53 to 79 (5th to 95th percentile); bongos (Percussion) 1,214 hits, half on
+  the high drum and half on the low (split at the median brightness); bass 1,304 plucks, MIDI 35 to 46; drums 741 brush accents, 385
+  kicks and 776 cymbal hits; trumpet (Brass) 38 phrases with 154 notes, the first at 17.8 s of edit time and most in the choruses.
+  Frames with each stem up: vibes 3,611, bongos 6,172, bass 5,852, drums 5,329, trumpet 1,702 of 8,895. The bar grid is the
+  estimated one (`timing/bars.json`, 676 beats, 12 frames a beat); the drums' accents sit on it (median 34 ms off), the bass and the
+  vibes' strikes less so (116 to 120 ms): they play off the beat, so each player keys on its own hits, not on the grid.
+- **48:** the stems aren't silent there. The bongos play through it, the bass enters at about frame 46, and the vibes and the drums at
+  93 to 95. The brief has the band freeze mid-gesture, as M3 approved it. Codex's band brief keeps the freeze and makes it a
+  switch, rendered both ways for the human.
+- **Configs:** `config/signs.json` `bar_tabs`: the orders are now "1 mail", "1 bank" and "1 group chat", with no prices (decisions 29).
+  `config/seeds.json` gains `tv_static` (100), `band` (100) and `sfx` (100 to 102) (decisions 29 to 31).
