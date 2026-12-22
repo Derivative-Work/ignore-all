@@ -6,7 +6,7 @@
 # review/m4/ and NVIDIA's shader caches. Codex's own Blender (scratch/tools/), as on the CPU.
 # Before rendering it checks its arguments (no shell syntax can reach the command line), takes the GPU lock
 # (scratch/locks/gpu.lock, which the agent's own GPU runs take too), and refuses when the machine is busy: another
-# Blender or ComfyUI running, the GPU in use, or under 20 GB of RAM available (CLAUDE.md, memory plan). It caps memory
+# Blender or ComfyUI running, over 1.5 GB of video memory in use or a GPU process holding over 500 MiB, or under 20 GB of RAM available (CLAUDE.md, memory plan). It caps memory
 # (capped.sh 18), logs power and memory (power_run.sh, log/render_logs/codex_<name>_*), stops after 4 hours, and writes
 # one line per call to log/render_logs/codex_gpu.tsv.
 # Usage: scripts/codex_gpu.sh probe
@@ -34,10 +34,12 @@ jail() {
 busy() {
   pgrep -f "blender -b" >/dev/null && { echo "another Blender is running"; return 0; }
   pgrep -f "ComfyUI/main.py" >/dev/null && { echo "ComfyUI is running"; return 0; }
-  local used util avail
-  read -r used util < <(nvidia-smi --query-gpu=memory.used,utilization.gpu --format=csv,noheader,nounits | tr -d ,)
+  # Video memory, not utilisation: the desktop playing a video reads as 40% busy (production log 69).
+  local used big avail
+  used=$(nvidia-smi --query-gpu=memory.used --format=csv,noheader,nounits)
   [ "$used" -gt 1500 ] && { echo "the GPU holds ${used} MiB"; return 0; }
-  [ "$util" -gt 10 ] && { echo "the GPU is ${util}% busy"; return 0; }
+  big=$(nvidia-smi --query-compute-apps=pid,used_memory --format=csv,noheader,nounits | awk -F', ' '$2 > 500 {print $1}' | head -1)
+  [ -n "$big" ] && { echo "process $big holds over 500 MiB of video memory"; return 0; }
   avail=$(awk '/MemAvailable/ {print int($2/1048576)}' /proc/meminfo)
   [ "$avail" -lt 20 ] && { echo "only ${avail} GB of RAM available"; return 0; }
   return 1
@@ -76,8 +78,18 @@ flock -n 9 || die "busy: another GPU job holds $LOCK" 75
 if why=$(busy); then die "busy: $why" 75; fi
 
 start=$(date -Is)
+line() { printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$start" "$1" "$2" "$name" "$script" "${args[*]}" >> "$TSV"; }
+# A line when the call starts, so a call that is killed outright is still on record; another when it ends.
+line - started
+# Signalled (Codex stopping its own command): stop this call's Blender too, whose session capped.sh detaches, and say so.
+stop() {
+  pkill -TERM -f -- "--python $script -- ${args[*]}"; sleep 3; pkill -KILL -f -- "--python $script -- ${args[*]}"
+  line "$(date -Is)" killed; exit 143
+}
+trap stop TERM INT HUP
 scripts/power_run.sh "codex_$name" \
-  "scripts/capped.sh 18 timeout 4h $(jail) $BLENDER -b --factory-startup -setaudio None --python $script -- ${args[*]}" </dev/null
+  "scripts/capped.sh 18 timeout 4h $(jail) $BLENDER -b --factory-startup -setaudio None --python $script -- ${args[*]}" </dev/null &
+wait $!
 status=$?
-printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$start" "$(date -Is)" "$status" "$name" "$script" "${args[*]}" >> "$TSV"
+line "$(date -Is)" "$status"
 exit $status

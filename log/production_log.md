@@ -1429,3 +1429,41 @@ Human interventions 6.
   two-pass HEVC at 1280x720 and 500 kbps, `hvc1`, AAC 128 kbps, chapters kept → `review/m3/m3_cut_720p.mp4` (27.5 MiB).
 - **Before Codex's m3_28** (decisions 35): `assets/gen/blender/lib/` copied to `archive/m3/lib_r2/` (1.1 GB); the brief is
   `log/prompts/codex/m3_28_band_life.md`, run by `scratch/codex/run_m3_28.sh` (from 15:21).
+
+## 69. 2026-12-22 — The band reworked by Codex beside the old one, on the GPU through the wrapper (decisions 34 and 35)
+
+- **Brief:** `log/prompts/codex/m3_28_band_life.md`, resuming the club's session (`01a29384-19cd-7e71-9fef-b3f4d2929f79`) at Extra
+  High with `approval_policy="on-request"`, `approvals_reviewer="auto_review"` and the policy; image `review/m3/club_band.jpg`; run
+  by `scratch/codex/run_m3_28.sh`, 15:20 to 17:54; answer `log/codex/m3_28_band_life_answer.md`. 332.9M input tokens (329.0M
+  cached), 519k output (117k reasoning). The reviewer declined nothing; Codex asked for nothing but the wrapper.
+- **Code:** `blender/lib/gr_band_v2.py` (606 lines), `gr_motion.py` (136, body and settling controls meant for the crowd later) and
+  `gr_band_costume.py` (207, the rigs, clothes and hair reworked in new collections); `band_motion.py` (the v1-against-v2 report),
+  `band_comparison.py` (the review copies, by ffmpeg in Codex's sandbox); changes to `gr_band.py`, `band_check.py`,
+  `band_report.py`, `band_test.py` and the four club renderers, which take `band=v1|v2` with v1 the default. The library's
+  figures are kept; nothing in `assets/gen/blender/` changed. No network calls in the diff.
+- **The GPU, by Codex:** 16 calls of `scripts/codex_gpu.sh` (`log/render_logs/codex_gpu.tsv` and `codex_life_*`): tests of each player
+  over 96 frames (about 70 s each), the whole band, then the chorus of `d_band` (edit 1710 to 1949) at 960x540 and 32 samples with v1
+  (31 min 55 s) and with v2 (32 min 13 s), 3 (11 min) and 48 (13 min, in two calls) with v2, and the six stills of
+  `review/m3/club_band_v2.jpg`. Three calls Codex stopped itself (the trumpet and drums tests, 48's first) left power logs but no line;
+  nothing was left running. Peak 9.2 GB RSS, 5.4 GB video memory.
+- **The wrapper fixed:** it now writes a line when a call starts and, when signalled, stops its own Blender (whose session
+  `capped.sh` detaches) and writes "killed"; tested by stopping a 96-frame render after 20 s (seven processes gone in 8 s, the GPU
+  back to 429 MiB). The busy test was the GPU's utilisation, which the desktop playing a video raised to 15 and 40% and so refused
+  a render; it is now video memory: over 1.5 GB in use, or a GPU process holding over 500 MiB.
+- **What changed** (Codex): the pelvis travels 47 to 117 mm where it never moved (vibes 77, bongos 117, bass 68, drums 47, trumpet
+  63); the vibes player leads with his shoulders, steps into runs and lets the mallets rebound; the bongo player sways her hips off
+  the beat, cups her hands, and her skirt follows; the bassist rocks with the bass and releases each pluck; the drummer hunches,
+  rolls his shoulders and leans into accents; the trumpeter breathes before a phrase, raises the bell on it and lowers the horn by
+  his thigh between. Between repeated strokes the body varies more for all five (`scratch/band/v2/check/motion.md`).
+- **Checks:** Codex's: 5,042 hits, none missed or late, worst contact gap 1.1 mm; no hand through an instrument in 44,475
+  player-frames; feet still to 0.0095 mm; all 230 hi-hat beats; poses the same after a seek. The agent's: no green and no flash
+  transitions in v2's chorus; in 48 and 3 only the probe's LED, as in v1's previews at their size; at most 3 flash transitions in
+  any 24 frames.
+- **Seen:** the silhouettes now break the body's line: a hat on the drummer, a long flared skirt on the bongo player, the trumpeter
+  leaning back with the bell up, the bassist bent into the neck, the vibes player bent over the bars.
+- **Short of it (Codex):** the drummer's brim and the bongo player's skirt sometimes merge with the players beside them; fine finger
+  work is lost in the wide shots; the clothes follow by delayed deformation, not simulation; the trumpet's fingering is still
+  inferred from onsets.
+- **For the human:** `review/m3/band_ab.mp4` (the agent's: v1 left, v2 right, the chorus with the edit's sound, 10 s),
+  `band_v2_3.mp4` and `band_v2_48.mp4` (Codex's, with their shots' sound), `club_band_v2.jpg` and the strips
+  `band_<player>_v2.jpg`; plan question 42.

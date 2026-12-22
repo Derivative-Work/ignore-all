@@ -576,7 +576,7 @@ def main(inspect=None):
     reflectors = [card.location.copy() for card in cards]
     overhead = house()
     valance, front_line = stage()
-    ensemble = gr_band.from_stage()
+    ensemble = gr_band.from_stage(opts.get("band", "v1"))
     overhead.append(valance)
     beam = lighting()
     bpy.context.view_layer.update()

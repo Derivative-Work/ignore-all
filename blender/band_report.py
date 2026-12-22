@@ -110,7 +110,7 @@ def visibility():
     return summary
 
 
-def luminance():
+def luminance(directories=None, size=(640,360)):
     """Record abrupt luminance changes on the motions (linear Rec.709).
     Check both spatial extent and whole-frame change, without retiming hits.
     """
@@ -118,20 +118,30 @@ def luminance():
     from PIL import Image
     v=np.arange(256)/255
     lut=np.where(v<=.04045,v/12.92,((v+.055)/1.055)**2.4).astype(np.float32)
-    for directory in sorted((folder.parent/"motion").glob("*")):
+    if directories is None:
+        directories = sorted((folder.parent/"motion").glob("*"))
+    for directory in directories:
         prior=None
         rows=[]
         flashes=[]
         history=[]
         tiles=[]
+        highest=None
         for path in sorted(directory.glob("*.png")):
             with Image.open(path) as image:
-                assert image.size==(640,360)
+                assert image.size==size
                 pixels=lut[np.asarray(image.convert("RGB"))]
             y=pixels[:,:,0]*.2126+pixels[:,:,1]*.7152+pixels[:,:,2]*.0722
             # Compare regions as well as edge pixels. An arm passing
             # across velvet moves many individual edges at the music rate.
-            fields=y[:352].reshape(22,16,40,16).mean(axis=(1,3))
+            height,width=y.shape
+            # Preserve the bottom edge in the new 540p comparison passes.
+            if size==(640,360):
+                y_blocks=y[:352]
+            else:
+                y_blocks=np.pad(y,((0,-height%16),(0,-width%16)),mode="edge")
+            rows16,cols16=y_blocks.shape
+            fields=y_blocks.reshape(rows16//16,16,cols16//16,16).mean(axis=(1,3))
             if prior is not None:
                 delta=y-prior
                 change=fields-previous_fields
@@ -162,8 +172,17 @@ def luminance():
                 flashes.append(int((rolling>=8).sum()))
                 rows.append(dict(file=path.name,mean=float(y.mean()),
                     delta=float(abs(delta.mean())),area=float(active.mean()),repeating=flashes[-1],tiles=blocks))
+                if size==(960,540):
+                    # Retain the worst second for each pixel, regardless
+                    # of where that second starts in the shot.
+                    highest=rolling.copy() if highest is None else np.maximum(highest,rolling)
+                    rows[-1]["peak_pairs"]=int(rolling.max())//2
             prior=y
             previous_fields=fields
+        if highest is not None:
+            # White on black, one pixel per sample. This is a diagnostic
+            # mask over the entire duration, not a new production plate.
+            Image.fromarray(((highest>=8)*255).astype(np.uint8)).save(folder/("edges_"+directory.name+".png"))
         if rows:
             (folder/("light_"+directory.name+".json")).write_text(json.dumps(rows,indent=1))
             print(directory.name,len(rows)+1,max(r["delta"] for r in rows),max(r["area"] for r in rows),max(flashes))

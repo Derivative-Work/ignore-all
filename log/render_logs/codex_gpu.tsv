@@ -1,0 +1,17 @@
+2026-12-22T15:25:57-05:00	2026-12-22T15:27:12-05:00	0	life_vibes	blender/band_test.py	band=v2 part=vibes start=1852 count=96 out=scratch/band/v2/test_vibes device=gpu
+2026-12-22T15:32:39-05:00	2026-12-22T15:33:48-05:00	0	life_bongos	blender/band_test.py	band=v2 part=bongos start=1852 count=96 out=scratch/band/v2/test_bongos device=gpu
+2026-12-22T15:37:19-05:00	2026-12-22T15:38:30-05:00	0	life_bass	blender/band_test.py	band=v2 part=bass start=1852 count=96 out=scratch/band/v2/test_bass device=gpu
+2026-12-22T15:39:57-05:00	2026-12-22T15:41:10-05:00	0	life_drums_ride	blender/band_test.py	band=v2 part=drums start=1852 count=96 out=scratch/band/v2/test_drums device=gpu
+2026-12-22T15:42:34-05:00	2026-12-22T15:44:11-05:00	0	life_quintet	blender/band_test.py	band=v2 part=chorus start=1852 count=96 out=scratch/band/v2/test_ensemble device=gpu
+2026-12-22T16:12:48-05:00	2026-12-22T16:44:43-05:00	0	life_ab_v1	blender/glass_room.py	shot=d_band band=v1 edits=1710:1949 res=960x540 spp=32 out=scratch/band/ab/v1 device=gpu
+2026-12-22T16:44:51-05:00	2026-12-22T17:17:04-05:00	0	life_ab_v2	blender/glass_room.py	shot=d_band band=v2 edits=1710:1949 res=960x540 spp=32 out=scratch/band/ab/v2 device=gpu
+2026-12-22T17:29:23-05:00	2026-12-22T17:34:24-05:00	0	life_v2_48_b	blender/club_probe.py	shot=48 band=v2 frames=160:256 res=960x540 spp=32 out=scratch/band/ab/v2_48 device=gpu
+2026-12-22T17:34:44-05:00	2026-12-22T17:45:45-05:00	0	life_v2_3	blender/glass_room.py	shot=3 band=v2 frames=1:69 res=960x540 spp=32 out=scratch/band/ab/v2_3 device=gpu
+2026-12-22T17:46:03-05:00	2026-12-22T17:48:23-05:00	0	life_views_v1	blender/glass_room.py	shot=d_band views=d_band,d_bass band=v1 res=1280x720 spp=64 out=scratch/band/ab/stills/v1 device=gpu
+2026-12-22T17:48:28-05:00	2026-12-22T17:50:50-05:00	0	life_views_v2	blender/glass_room.py	shot=d_band views=d_band,d_bass band=v2 res=1280x720 spp=64 out=scratch/band/ab/stills/v2 device=gpu
+2026-12-22T17:50:56-05:00	2026-12-22T17:51:25-05:00	0	life_p_v1	blender/club_probe.py	shot=p_band band=v1 res=1280x720 spp=64 out=scratch/band/ab/stills/v1 device=gpu
+2026-12-22T17:51:31-05:00	2026-12-22T17:52:02-05:00	0	life_p_v2	blender/club_probe.py	shot=p_band band=v2 res=1280x720 spp=64 out=scratch/band/ab/stills/v2 device=gpu
+2026-12-22T17:56:26-05:00	-	started	killtest	blender/band_test.py	band=v2 part=vibes start=1852 count=8 out=scratch/gputest device=gpu
+2026-12-22T17:56:26-05:00	2026-12-22T17:56:47-05:00	0	killtest	blender/band_test.py	band=v2 part=vibes start=1852 count=8 out=scratch/gputest device=gpu
+2026-12-22T17:57:08-05:00	-	started	killtest2	blender/band_test.py	band=v2 part=vibes start=1852 count=96 out=scratch/gputest2 device=gpu
+2026-12-22T17:57:08-05:00	2026-12-22T17:57:31-05:00	killed	killtest2	blender/band_test.py	band=v2 part=vibes start=1852 count=96 out=scratch/gputest2 device=gpu

@@ -157,9 +157,11 @@ class Line:
 
 
 class Player:
+    collection_name = staticmethod(NAMES.__getitem__)
+
     def __init__(self, part):
         self.part = part
-        self.group = bpy.data.collections[NAMES[part]]
+        self.group = bpy.data.collections[self.collection_name(part)]
         self.objects = list(self.group.objects)
         self.rig = next(o for o in self.group.all_objects if o.type=="ARMATURE")
         self.bones = {b.name.split(":")[-1]: b for b in self.rig.pose.bones}
@@ -545,6 +547,9 @@ class Trumpet(Player):
         down=1-raised
         horn=self.nod @ T((0,-.045*down,-.236*down)) @ rotation(
             "X",.364*down-raised*(.046+self.env*.23),self.mouth)
+        self.articulate(f,horn)
+
+    def articulate(self,f,horn):
         prev,upcoming=self.line.pair(f)
         fingering=prev["mask"] if prev and span(self.part,f) else 0
         for o in self.objects:
@@ -605,12 +610,21 @@ def edit_frame(view, frame):
     return START[view]+frame-1 if view in START else CHORUS
 
 
-def from_stage():
+def ensemble(parts=None, version="v1"):
+    if version == "v1":
+        return Band(parts)
+    if version == "v2":
+        from gr_band_v2 import Performance
+        return Performance(parts)
+    raise ValueError("Select band=v1 or band=v2")
+
+
+def from_stage(version="v1"):
     """Only the full-stage builds place band collections in the shot."""
     mounted = {o.instance_collection.name for o in bpy.context.scene.objects
                if o.instance_collection and not o.hide_render}
     parts = [part for part,name in NAMES.items() if name in mounted]
-    return Band(parts) if parts else None
+    return ensemble(parts, version) if parts else None
 
 
 def perform(ensemble, view, frame):

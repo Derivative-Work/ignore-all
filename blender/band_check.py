@@ -122,7 +122,10 @@ class Geometry:
             ankle=rig.matrix_world @ rig.pose.bones[p.bones[foot].name].matrix
             before=p.origin[foot]
             anchor=getattr(p,"anchor",{}).get(side,V((0,0,0)))
-            values[side+" foot slide"]=(ankle @ anchor-before @ anchor).length
+            # The step target is absolute, so drift on the new foot mark is
+            # measured as strictly as on the original mark.
+            offset=V(p.metrics.get(side+" step",(0,0,0)))
+            values[side+" foot slide"]=(ankle @ anchor-before @ anchor-offset).length
             cache={}
             for o,obstacle,lo,hi in self.obstacles:
                 motion=p.held.get(o)
@@ -155,13 +158,46 @@ def main():
     with bpy.data.libraries.load(str(g.library)) as (_,data):
         data.collections=[band.NAMES[part]]
     g.place(band.NAMES[part],(0,0,0))
-    p=band.Band([part]).players[0]
+    p=band.ensemble([part],args.get("band","v1")).players[0]
+    if args.get("band")=="v2":
+        # Leave the skin with its original subdivision and masks. Updating
+        # coats or hair in the depsgraph cannot change the hand triangles.
+        for child in p.group.children:
+            for obj in list(child.objects):
+                if obj.type=="MESH" and not obj.name.split(".")[1].isdigit():
+                    child.objects.unlink(obj)
+        bpy.context.view_layer.update()
     check=Geometry(p)
     folder=Path(args.get("out","scratch/band/check"))
     folder.mkdir(exist_ok=True,parents=True)
     cache=folder/(part+".partial")
     samples={}
+    if args.get("refresh")=="footwork":
+        # Weight uses a symmetric 9-frame filter. Include the longest
+        # follow-through response as well as both planted approaches.
+        assert part=="vibes" and args.get("band")=="v2"
+        previous=json.loads((folder/"vibes.json").read_text())
+        assert len(previous)==band.MUSIC["n_frames"]
+        changed=set()
+        for key,row in previous.items():
+            j=int(key)
+            for side,(offset,height) in p.steps.items():
+                if row[side+" step"]!=[offset[j],0.,height[j]]:
+                    changed.update(range(max(0,j-10),min(len(previous),j+50)))
+        frames=sorted(changed)
+        samples={int(f):d for f,d in previous.items() if int(f) not in changed}
+        print("Rechecking footwork",len(changed),"frames")
+    if args.get("refresh")=="transfers":
+        # The added arc is multiplied by 4*r*(1-r) in brush(). At the
+        # endpoints, both the scored position and the fan angle are identical.
+        assert part=="drums" and args.get("band")=="v2"
+        previous=json.loads((folder/"drums.json").read_text())
+        frames=[int(f) for f,r in enumerate(p.transfer) if 0<r<1]
+        changed=set(frames)
+        samples={int(f):d for f,d in previous.items() if int(f) not in changed}
+        assert len(samples)+len(changed)==band.MUSIC["n_frames"]
     if args.get("refresh")=="holds":
+        assert args.get("band","v1")=="v1", "v2 breathes through holds"
         # Only the general rests changed. Re-evaluate their actual fixed
         # poses and retain the measured moving frames from the full pass.
         originals=json.loads((folder/(part+".json")).read_text())

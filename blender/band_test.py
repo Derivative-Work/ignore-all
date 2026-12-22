@@ -35,6 +35,15 @@ def main():
     r.use_persistent_data=True
     r.image_settings.color_mode="RGB"
     cy=scene.cycles
+    if args.get("device") == "gpu":
+        prefs = bpy.context.preferences.addons["cycles"].preferences
+        prefs.compute_device_type = "OPTIX"
+        prefs.refresh_devices()
+        for d in prefs.devices:
+            d.use = d.type == "OPTIX"
+        if not any(d.use for d in prefs.devices):
+            raise RuntimeError("OptiX unavailable")
+        cy.device = "GPU"
     cy.samples=16
     cy.use_adaptive_sampling=True
     cy.adaptive_min_samples=4
@@ -67,7 +76,7 @@ def main():
                 if m.type=="SUBSURF":
                     m.render_levels=1
     room.camera(1)
-    ensemble=band.Band(None if chorus else [part])
+    ensemble=band.ensemble(None if chorus else [part], args.get("band", "v1"))
     print("Built",time.monotonic()-start,flush=True)
     print(scene.statistics(bpy.context.view_layer))
     for f in range(first,first+length):

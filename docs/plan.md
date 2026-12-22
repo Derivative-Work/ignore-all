@@ -96,6 +96,10 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 40. ~~The brief.~~ Accepted; `docs/brief.md` mirrored at rev 55 (human interventions 23).
 41. **The brief's row 48:** one suggestion waits in the doc: "The band plays on under it, each player only where his instrument is
     heard." (`sg_jcxsaegzyz`).
+42. **The band, v1 or v2:** the band reworked for the human's "robotic" (human interventions 25; decisions 35; production log 69):
+    a whole body in layers, settling, breathing, each player his own, and reworked rigs, clothes and hair. Seen side by side in
+    `review/m3/band_ab.mp4` (the chorus, with the song), `band_v2_3.mp4`, `band_v2_48.mp4` and `club_band_v2.jpg`. Pick v1 or v2,
+    or give notes; once picked, the band's shots are rendered again with it.
 
 ## The brief's own open items, for the agent to check
 
