@@ -605,6 +605,33 @@ def rail():
     lamp((0.78, -0.692, 2.184), 23, "#ffe2bc", 0.742, (0.28, 0, 1.176), True)
 
 
+def fit_wardrobe(rack):
+    """Hang the eight looks clear of each other and the two end posts."""
+    outfits = sorted(
+        (o for o in rack.children if o.name.startswith("Wardrobe")), key=lambda o: o.location.x
+    )
+    for outfit, x in zip(outfits, (-0.658, -0.486, -0.313, -0.14, 0.035, 0.21, 0.388, 0.584)):
+        outfit.location.x = x
+        outfit.delta_scale.y = 0.8
+        # Bend the steel round the 36 mm bar in rack space. Compression of
+        # the hanging fabric mustn't also draw the neck through the bar.
+        angle = outfit.rotation_euler.z
+        for o in outfit.children:
+            kind = o.name.split(".")[0]
+            if kind not in ("Crook", "Hook"):
+                continue
+            knots = o.data.splines[0].points
+            for i, knot in enumerate(knots):
+                if kind == "Crook":
+                    u = max(0, (i - 1) / (len(knots) - 2))
+                    y = 0.028 * (3 - 2 * u) * u * u
+                    z = 1.698 + 0.062 * u if i else 1.631
+                else:
+                    a = pi * 1.15 * i / (len(knots) - 1)
+                    y, z = 0.028 * cos(a), 1.76 + 0.02186 * sin(a)
+                knot.co = (sin(angle) * y, cos(angle) * y / outfit.delta_scale.y, z, 1)
+
+
 def flats():
     canvas = texture("#967353", 81, 0.81, (1, 1, 3), 0.0007)
     g.weave(canvas, 0.0016, 0.00018)
@@ -833,16 +860,19 @@ def hall():
     for x in [-4.17, 0, 3.23]:
         lamp((x, -1.42, 2.93), 93, "#ffbd8a", 1.61, (x, -1.49, 0.61))
         lamp((x, -1.21, 2.557), 63, "#b3bfff", 1.57, (x, -2.53, 1.26))
-    pivot("Rack", (-3.4, -0.351, 0), rail, 0.021)
+    fit_wardrobe(pivot("Rack", (-3.4, -0.351, 0), rail, 0.021))
     backstage_tools()
     for i in range(197):
         x = U(-5.8, 6.73) if i % 2 else R.gauss(0, 0.405)
         y = -1.14 + R.choice([-1, 1]) * R.choice([0.447, 0.503]) if i % 2 else -0.64
+        # Mat the high loops beneath the door, preserving the random draw
+        # order and the untouched nap outside the swept arc.
+        pressed = (x - HINGE[0]) ** 2 + (y - HINGE[1]) ** 2 < 1.18**2
         cord(
             "Pulled yarn",
             [
                 (x, y, 0.009),
-                (x + 0.005, y + U(-0.009, 0.009), U(0.01, 0.013)),
+                (x + 0.005, y + U(-0.009, 0.009), U(0.0092, 0.0099) if pressed else U(0.01, 0.013)),
                 (x + U(0.007, 0.024), y - U(-0.002, 0.018), 0.008),
             ],
             U(0.00025, 0.00084),
@@ -1810,9 +1840,8 @@ def coat():
     ).light_linking.receiver_collection = g.current
 
 
-def fit_vanity():
-    """Clear the visible and reflected props for 34. The original dressing
-    of the table and rail is retained in the library for the earlier shot."""
+def fit_vanity(early=False):
+    """Fit the visible and reflected props for the mirror cameras."""
     objs = bpy.data.objects
     if "Towel 34" not in objs:
         return
@@ -1831,11 +1860,16 @@ def fit_vanity():
     for garment, x in zip(coats, [-0.682, -0.501, -0.325, -0.146, 0.034, 0.209, 0.388, 0.584]):
         garment.location.x = x
         garment.delta_scale.y = 0.82
+    if early and "Costume rack" in objs:
+        fit_wardrobe(objs["Costume rack"])
     # Seat the table props at the polish. The thin cases touch the wood.
     tissue = 0
     for o in sorted(objs["Dressing table"].children, key=lambda ob: ob.name):
         name = o.name.split(".")[0]
-        if name == "Blotted tissue":
+        if early and name in ("Plinth", "Pedestal"):
+            # Let the rear corners clear the base moulding.
+            o.delta_location.y = -0.004
+        elif name == "Blotted tissue":
             o.delta_location = (
                 *[(0, 0), (-0.014, -0.044), (-0.01, 0), (0.015, -0.009), (0, 0)][tissue],
                 0.00026,
@@ -2800,10 +2834,21 @@ class Courses:
                 else:
                     self.block(x + w / 2, y, centre, w - U(0.006, 0.011), size, k.lin(paint))
                 # The faces of the pointing are slightly below the fired clay.
-                self.mortar.add((x, y + U(0.014, 0.019), z + h / 2), (0.018, 0.017, h), colour)
+                # Terminate pointing flush at the reveal. A half joint
+                # projecting through the right jamb fouls the closed leaf.
+                edge = not self.wet and x == x1 == 0.565
+                self.mortar.add(
+                    (x + (0.0045 if edge else 0), y + U(0.014, 0.019), z + h / 2),
+                    (0.009 if edge else 0.018, 0.017, h),
+                    colour,
+                )
                 if not crack:
+                    # The bed over the lintel also ends at the opening.
+                    head = not self.wet and x1 == -0.565 and bottom == 2.2 and row == 0
                     self.mortar.add(
-                        (x + w / 2, y + U(0.014, 0.018), z), (w + 0.001, 0.016, 0.016), colour
+                        (x + w / 2, y + U(0.014, 0.018), z + (0.004 if head else 0)),
+                        (w + 0.001, 0.016, 0.008 if head else 0.016),
+                        colour,
                     )
                 x += w
             z += h

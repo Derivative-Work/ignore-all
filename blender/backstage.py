@@ -126,13 +126,17 @@ def passage(view):
     cards = club.beacon(rig, carrier)
     for o in cards:
         o.hide_render = True
-    club.detail_probe()
+    # Same outboard sockets, elbow hardware and pivoted jaws as the club.
+    # Build these before the threshold shader visits the rig in 19.
+    club.club_joints()
     for side in "lr":
         for segment in ("upper", "fore"):
             arm = O["probe." + segment + "_" + side]
             arm.data = club.stage_arm(arm.data)
         for j in (-1, 1):
-            O[f"probe.finger_{side}{j}"].active_material = b.paint("#483f42", 0.38, 0.66)
+            jaw = O[f"probe.finger_{side}{j}"]
+            jaw.active_material = g.material("walnut", 0.6, 0.34)
+            jaw.modifiers.new("Soft jaws", "BEVEL").width = 0.115
     for part in ("shell", "lens", "joint_r", "joint_l"):
         O["probe." + part].modifiers.new("Contour", "SUBSURF").render_levels = 1
     if view == "19":
@@ -407,10 +411,16 @@ def camera(view, f):
     )
 
 
+def prepare(view):
+    """Shared scene dressing for the camera and the clearance sweep."""
+    if view in ("34", "b_mirror", "16", "b_lipstick") or view in TABLE_VIEWS:
+        b.fit_vanity(early=view not in ("34", "b_mirror"))
+    if view in ("17", "18", "19", "b_plate", "b_door", "b_corridor"):
+        passage(view)
+
+
 def render(opts):
     view = opts["shot"]
-    if view in ("34", "b_mirror"):
-        b.fit_vanity()
     scene = bpy.context.scene
     scene.world = bpy.data.worlds.new("Backstage bounce")
     scene.world.color = (0.16, 0.11, 0.13)
@@ -471,8 +481,7 @@ def render(opts):
     out = Path(opts["out"]).resolve()
     if not 1 <= min(frames) <= max(frames) <= length or (len(frames) > 1 and out.suffix == ".png"):
         raise ValueError("Invalid frames or path")
-    if view in ("17", "18", "19", "b_plate", "b_door", "b_corridor"):
-        passage(view)
+    prepare(view)
     if view in TABLE_VIEWS and "White bounce" not in O:
         # Two small bounces off the lower surround for the cosmetics insert.
         for x, power in [(0.68, 1.7), (-0.23, 1.6)]:
@@ -541,23 +550,27 @@ def render(opts):
         bpy.data.cameras.remove(cam.data, do_unlink=True)
 
 
-def main():
+def load_set(view):
     global O
-    opts = dict(s.split("=", 1) for s in sys.argv[sys.argv.index("--") + 1 :])
     bpy.ops.wm.read_factory_settings(use_empty=True)
     O = bpy.data.objects
-    hall = opts["shot"] in HALL_VIEWS
+    hall = view in HALL_VIEWS
     groups = (
         ["Door", "Hall", "Flats"]
         if hall
         else [n for n in b.parts() if n not in ("Door", "Hall", "Flats")]
     )
-    if opts["shot"] in WINDOW_VIEWS:
+    if view in WINDOW_VIEWS:
         groups = ["Sash", "Blind", "Neighbour"]
     with bpy.data.libraries.load(str(b.LIB)) as (_, data):
         data.collections = groups
     for col in data.collections:
         bpy.context.scene.collection.children.link(col)
+
+
+def main():
+    opts = dict(s.split("=", 1) for s in sys.argv[sys.argv.index("--") + 1 :])
+    load_set(opts["shot"])
     render(opts)
 
 

@@ -1083,3 +1083,31 @@ Human interventions 6.
   that falls by the knee at the card's lower left from 265 is the approved tumble into 10 (frames from 259 are unchanged).
 - **Code read:** Codex edited in place with shell and Python commands, then ran the `ruff` formatter on `blender/verse1.py`; no
   new calls.
+
+## 52. 2026-12-22 — M3: backstage: the probe's arms out of its shell in 17 and 19, and collisions in 16–19 (Codex, CPU; decisions 25)
+
+- **Brief:** `log/prompts/codex/m3_22_backstage_probe.md`, with `review/m3/backstage_17.jpg` attached, resuming the backstage
+  session (`01a29561-c5da-78a3-8d17-daf53541c1d0`) at Extra High, last in `scratch/codex/run_m3_20to22.sh`; 03:53 to 04:32
+  (39 minutes), 116.9M input tokens (115.5M cached), 203k output. Report verbatim: `log/codex/m3_22_backstage_probe_answer.md`; the
+  clearance report in `scratch/bs/arms/report.md`.
+- **Before:** the 1280 stills copied whole to `archive/m3/backstage_r3/`.
+- **Made:** `blender/backstage.py` builds the probe with the club's `club_joints()`: shoulders outside the shell, bearings, wrists
+  and jaw pins; the least upper-arm clearance is 8.39 mm. In `blender/lib/gr_backstage.py` the rack's eight outfits are rehung
+  clear of each other and the end posts (`fit_wardrobe`), the vanity's plinth and pedestal clear the base moulding, the carpet's
+  loops are pressed down under the door's swing, and the pointing ends flush at the door's reveal. `blender/backstage_sheet.py`
+  reads 17 and 19's motion from `scratch/bs/arms/motion/`. A new checker, `blender/check_backstage.py` (mesh overlap tests on the
+  evaluated meshes, after `check_club.py`). The library `assets/gen/blender/lib/backstage.blend` is rebuilt. 20 stills differ from
+  the archive, at 1280x720 and 64 samples (377 s): 16, 17, 18_001, 18_020 (and its mask), 19, and the close-ups b_brick,
+  b_corridor, b_door, b_lipstick, b_plate, b_rack, b_table and b_vanity. 20, 34 and all the lettering are unchanged. 17 and 19 in
+  full at 640x360 in `scratch/bs/arms/motion/` (220 frames, 452 s). Peak RAM 4.1 GB. Remade: `review/m3/backstage.jpg`,
+  `backstage_17.jpg`, `backstage_19.jpg`.
+- **Collisions:** before the fix, 16's costumes, hangers, coat, towel, cosmetics and table base; 17's arms inside the shell, the
+  right arm through its seam, and mortar against the door; 18's mortar and raised carpet fibres against the swinging door; 19's
+  arms, shell seam and fibres. All 654 frames of 16–19 and the five close-ups now pass. The arm that seems to cross the bucket at
+  17/39 is 313 mm clear of it. The brief asked for the 1080p crop at 17/95, which shows only the plate; Codex gave 17/55 as well.
+- **Checked by the agent:** at 1080p (`scratch/bs/arms/17_055.png`) both arms leave the shell at its sides from their sockets,
+  clear of the seam; the strips of 17 and 19 show the same through the push and the fade. In the close-ups the rack, vanity,
+  lipstick and table move by a few pixels where they were refitted.
+- **Code read:** `check_backstage.py` reads the scene and writes its JSON only to the folder it is given; no network or
+  subprocess calls.
+- **Manifest:** `scripts/manifest.sh`, 1,666 files, for entries 50 to 52.

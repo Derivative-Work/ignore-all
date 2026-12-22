@@ -71,9 +71,12 @@ def sheet(path, frames, columns, w):
 
 def motion(shot):
     frames = VIEWS[shot]
-    folder = {"20": MOTION.with_name("motion_tv"), "34": MOTION.with_name("motion_34")}.get(
-        shot, MOTION
-    )
+    folder = {
+        "17": MOTION.parent / "arms/motion",
+        "19": MOTION.parent / "arms/motion",
+        "20": MOTION.with_name("motion_tv"),
+        "34": MOTION.with_name("motion_34"),
+    }.get(shot, MOTION)
     files = [folder / f"{shot}_{f:03}.png" for f in range(1, frames[-1] + 1)]
     prev = None
     peak = delta = 0
