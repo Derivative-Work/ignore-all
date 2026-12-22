@@ -2101,95 +2101,146 @@ def interpolate(rows, t):
     ]
 
 
-# Face points towards -Y. Nasal bones rise into the forehead, the lower jaw
-# tucks under the cheek arches and the occiput tapers towards the nape.
+# Transverse outlines from the jaw to the crown in 6 mm steps. The animal
+# faces -Y. Half breadth, front, widest station, back. Carry the cheekbone
+# well forward of the eye, then turn the forehead down onto a short bridge.
 SKULL = [
-    (-111, 0.4, 112, 113),
-    (-109, 10, 102, 121),
-    (-104, 18, 94, 130),
-    (-94, 22, 90, 140),
-    (-80, 22, 94, 149),
-    (-66, 31, 87, 161),
-    (-53, 37, 79, 169),
-    (-39, 41, 75, 175),
-    (-19, 43, 80, 179),
-    (0, 41, 94, 179),
-    (17, 35, 97, 172),
-    (30, 24, 115, 161),
-    (37, 0.2, 138, 139),
+    (0.2, -39, -38, -37),
+    (24, -71, -37, -5),
+    (35, -83, -31, 9),
+    (43, -88, -28, 19),
+    (48, -89, -26, 26),
+    (51, -91, -24, 31),
+    (52, -93, -23, 35),
+    (51, -94, -23, 37),
+    (49, -93, -23, 38),
+    (47, -90, -23, 39),
+    (46, -85, -23, 39),
+    (46, -80, -22, 38),
+    (46, -75, -21, 36),
+    (45, -71, -20, 33),
+    (43, -66, -19, 30),
+    (39, -60, -18, 26),
+    (32, -52, -17, 21),
+    (22, -41, -16, 11),
+    (0.2, -16, -15, -14),
 ]
 
 
+def lip_line(x):
+    return 102.5 - 2.4 * (1 - exp(-((x / 9.5) ** 2))) + 1.15 * (x / 18) ** 4
+
+
+def ala_height(t):
+    # Swept outer corner and the shallow return of each nasal wing.
+    return 115.15 + 4.4 * t - 0.46 * sin(tau * t) - 0.52 * t**9
+
+
+def face_depth(x, z, section=None):
+    """Shared surface for the short coat, nasal folds and whisker follicles."""
+    w, front, centre, _ = section or interpolate(SKULL, (z - 76) / 108)
+    q = x / w
+    y = centre + (front - centre) * max(0, 1 - q * q) ** 0.5
+    ax = abs(x)
+    # Two full pads, a short lip parting and a fold under the pads where
+    # the white chin rolls back. The bridge above the nares is furred.
+    pad = exp(-(((ax - 14) / 10.6) ** 2) - ((z - 111) / 10.0) ** 2)
+    lip = exp(-(((ax - 6) / 5.5) ** 2) - ((z - 107.5) / 5.6) ** 2)
+    cleft = exp(-((x / 1.61) ** 2) - ((z - 109.2) / 6.8) ** 4)
+    fold = exp(-((ax / 16) ** 4) - ((z - lip_line(x)) / 1.41) ** 2)
+    cheek = exp(-(((ax - 37) / 13) ** 2) - ((z - 113) / 18) ** 2)
+    nostril = 0
+    if ax < 11 and 109 < z < 126:
+        t = ax / 8
+        nostril = 1.13 * exp(-(((z - ala_height(t)) / 1.23) ** 2) - ((t - 0.58) / 0.43) ** 4)
+    chin = exp(-((x / 15) ** 2) - ((z - 94.2) / 6.9) ** 2)
+    return (
+        y - 9.66 * pad - 3.15 * lip + 1.42 * cleft + 1.68 * fold - 5.55 * cheek - 3.86 * chin + nostril
+    )
+
+
 def head_point(u, v):
-    y, r, lo, hi = interpolate(SKULL, v)
-    a = tau * u
-    z = lo + (hi - lo) * (0.5 + 0.5 * sin(a))
-    x = r * cos(a)
-    orbit = exp(-(((y + 53) / 14) ** 2) - ((z - 141) / 11) ** 2)
-    brow = exp(-(((y + 52) / 19) ** 2) - ((z - 153) / 6) ** 2)
-    cheek = exp(-(((y + 38) / 26) ** 2) - ((z - 117) / 17) ** 2)
-    pads = exp(-(((y + 99) / 13) ** 2) - ((z - 109) / 9) ** 2)
-    x += cos(a) * (7.6 * cheek - 6.5 * orbit + 6.15 * brow + 7.1 * pads)
-    y += 3.7 * exp(-((x / 2.3) ** 2) - ((y + 110) / 8) ** 2 - ((z - 107) / 7) ** 2)
-    # Cleave the very short coat on either side of the philtrum.
-    y -= 3.4 * exp(-(((abs(x) - 9) / 6) ** 2) - ((y + 108) / 9) ** 2 - ((z - 108) / 8) ** 2)
+    # More loops around the nose keep the philtrum continuous into the lip.
+    a = tau * (u - 0.5)
+    a -= 0.76 * sin(a)
+    z = 76 + 108 * v
+    section = interpolate(SKULL, v)
+    w, _, centre, back = section
+    x = w * sin(a)
+    if cos(a) < 0:
+        return x, centre - (back - centre) * cos(a), z
+    y = face_depth(x, z, section)
+    orbit = exp(-(((y + 51) / 15.4) ** 2) - ((z - 141) / 10.7) ** 2)
+    brow = exp(-(((y + 49) / 22) ** 2) - ((z - 154) / 11.2) ** 2)
+    temple = exp(-(((y + 48) / 18) ** 2) - ((z - 120) / 18) ** 2)
+    x += sin(a) * (2.58 * temple - 5.65 * orbit + 3.73 * brow)
     return x, y, z
 
 
 def eye(s, coat_mat):
     from mathutils import Matrix
 
-    axis = V((0.89 * s, -0.42, 0.15)).normalized()
+    axis = V((0.877 * s, -0.481, 0.112)).normalized()
     across = V((-axis.y, axis.x, 0)).normalized()
     up = axis.cross(across)
-    base = V((30.95 * s, -53, 141))
+    base = V((37.17 * s, -51, 141))
     rim = paint("#995851", 0.46)
     lid = paint("#e6bbaf", 0.47)
-    red = paint("#ad4743", 0.195, 0.07)
-    blood = paint("#7a1926", 0.24)
-    iris = paint("#e68d76", 0.31)
-    pupil = paint("#540e19", 0.135, 0.13)
-    bs = pupil.node_tree.nodes["Principled BSDF"]
-    bs.inputs["Coat Weight"].default_value = 0.28
-    bs.inputs["Specular IOR Level"].default_value = 0.24
-    bs.inputs["Coat Roughness"].default_value = 0.078
+    red = paint("#ae514e", 0.053)
+    blood = paint("#73242a", 0.22)
+    iris = paint("#d97869", 0.25)
+    # One continuous, wet cornea all the way to the lid. The iris, its
+    # darker limbus and the ruby pupil all share the same reflection.
+    cornea = Patina(red)
+    l = cornea.math
+    x = l("ADD", cornea.x, s * 0.41)
+    y = l("MULTIPLY_ADD", cornea.y, 1.06, 0.23)
+    radius = l("SQRT", l("ADD", l("MULTIPLY", x, x), l("MULTIPLY", y, y)))
+    cornea.tint("#81252c", cornea.mask(cornea.noise(1.04), 0.32, 2.15))
+    cornea.tint("#501722", cornea.mask(radius, 6.84, 0.78))
+    cornea.tint("#490e1c", cornea.mask(radius, 5.53, -1.44))
+    cornea.bs.inputs["Specular IOR Level"].default_value = 0.31
+
+    def dome(x, y):
+        # The cornea steepens where it meets the outer edge of the iris.
+        bulge = 1.23 / (1 + exp(1.58 * ((x * x + y * y) ** 0.5 - 6.42)))
+        return 6.54 + bulge - 0.0458 * x * x - 0.058 * y * y + 0.016 * s * x + 0.075 * y
 
     def curve(a):
         return V(
             (
                 10.23 * cos(a),
                 6.26 * sin(a) * (1 - 0.12 * cos(2 * a)) + 0.94 * s * cos(a),
-                2.76 - 1.26 * cos(2 * a) + 0.75 * sin(a),
+                2.58 - 1.18 * cos(2 * a) + 0.48 * sin(a),
             )
         )
 
     def eyeball():
         ball("Globe", (0, 0, -2.4), (9.86, 7.2, 8.3), blood)
-        lathe(
-            "Ruby iris",
-            (0, 0, 0),
-            [(8.24, 1.9), (7.6, 3.44), (6.4, 4.81), (4.1, 5.97), (0, 6.22)],
-            red,
-            72,
-        )
+
+        def glass(u, v):
+            q = curve(u * tau)
+            x, y = q.x * (1 - v), q.y * (1 - v)
+            return x, y, dome(x, y) + (q.z - dome(q.x, q.y)) * (1 - v) ** 5
+
+        surface("Cornea", red, 144, 54, glass, True)
         for j in range(116):
             a = tau * j / 116
             r = U(5.55, 7.62)
             cord(
                 "Iris fibre",
                 [
-                    (d * cos(a), d * sin(a), 6.01 - (d - 4.1) * 0.512 - max(0, d - 6.4) * 0.67)
-                    for d in (4.42, r)
+                    (d * cos(a), d * sin(a), dome(d * cos(a), d * sin(a)) - 0.02)
+                    for d in (5.03, 5.2 + (r - 5.2) * 0.33, 5.2 + (r - 5.2) * 0.67, r)
                 ],
-                U(0.029, 0.098),
+                U(0.018, 0.049),
                 R.choice([iris, blood]),
             )
-        ball("Fundus", (0, 0, 4.83), (5.39, 5.16, 2.17), pupil)
         for t in (0, 1):
             cord(
                 "Lid edge",
                 [curve(tau * i / 96) + V((0, 0, t * 0.43)) for i in range(96)],
-                0.83 - t * 0.52,
+                0.7 - t * 0.44,
                 lid if not t else rim,
                 True,
             )
@@ -2197,7 +2248,7 @@ def eye(s, coat_mat):
         def eyelid(u, v):
             a = tau * u
             q = curve(a)
-            return q + V((v * 6.7 * cos(a), v * 6.9 * sin(a), 2.2 * sin(v * pi) - v * 4.25))
+            return q + V((v * 9.1 * cos(a), v * 10.4 * sin(a), 1.24 * sin(v * pi) - v * 4.25))
 
         lid_skin = surface("Orbital ridge", coat_mat, 96, 9, eyelid, True)
         lid_skin.data.flip_normals()
@@ -2206,9 +2257,9 @@ def eye(s, coat_mat):
 
         coat(
             lid_skin,
-            6600,
+            8900,
             coat_mat,
-            lambda x, y, z: ((x * 0.11, y * 0.17, np.zeros_like(z)), 2.3, 1.16),
+            lambda x, y, z: ((x * 0.11, y * 0.17, np.zeros_like(z)), 1.78, 0.82),
         )
         lash = paint("#a78a79", 0.66)
         for i in range(72):
@@ -2225,125 +2276,128 @@ def eye(s, coat_mat):
                 lash,
             )
 
-    pivot("Eye", base, eyeball).rotation_euler = Matrix((across, up, axis)).transposed().to_euler()
+    socket = pivot("Eye", base, eyeball)
+    socket.rotation_euler = Matrix((across, up, axis)).transposed().to_euler()
+    socket.scale = (1.16, 1.12, 1.0)
 
 
 def muzzle():
-    skin = texture("#e69f97", 1.3, 0.61, depth=0.000032)
-    coat_white = paint("#fff6ef", 0.56)
-    cleft = paint("#734441", 0.68)
-    nostril = paint("#4b2523", 0.82)
-    fold = texture("#d28e85", 1.07, 0.66, depth=0.000019)
-
-    def pad(x, z):
-        # Convex, hairless pad set into the bridge. The midline stays
-        # attached to the top of the philtrum while the wings dilate.
-        return V((x, -114.73 + 0.058 * x * x + 0.091 * (z - 115.3) ** 2, z))
-
-    def nose():
-        def skin_point(u, v):
-            x = 10.3 * (2 * u - 1)
-            z = 116 + 5.61 * (2 * v - 1)
-            return pad(x, z) + V((0, 1.05 * ((z - 115) / 6) ** 4, 0))
-
-        surface("Nose leather", skin, 65, 40, skin_point)
-
-        for s in S:
-
-            def slit(u, v, open_=0):
-                x = s * (0.07 + 8.1 * u)
-                thick = sin(pi * u) ** 0.84 * (0.28 + 0.22 * u + 0.89 * open_)
-                z = 112.7 + 5.15 * u - 0.39 * sin(tau * u) + thick * (2 * v - 1)
-                return pad(x, z) + V((0, -0.104, 0))
-
-            def ala(u, v, open_=0):
-                pt = slit(u, side, open_)
-                expand = v * (1.36 + 1.04 * u) * sin(pi * u) ** 0.73
-                pt = pad(pt.x, pt.z + (side * 2 - 1) * expand)
-                pt.y += 0.39 * v**3 - 0.11 - 0.42 * sin(pi * v) * sin(pi * u)
-                return pt
-
-            for side in (-1, 0, 1):
-                shape = slit if side < 0 else ala
-                name = ("Nostril", "Lower rim", "Upper rim")[side + 1] + " " + str(s)
-                o = surface(name, nostril if side < 0 else fold, 44, 10, shape)
-                o.shape_key_add(name="Basis")
-                opened = o.shape_key_add(name="Open")
-                for i, v in enumerate(opened.data):
-                    v.co = shape((i % 45) / 44, (i // 45) / 10, 1)
-        path(
-            [(0, -111.65, 103), (0, -113.44, 108), (0, -114.25, 112.12), (0, -114.19, 113)],
-            0.32,
-            cleft,
-            2,
-        )
-
-    pivot("Nares", (0, 0, 0), nose)
     import numpy as np
 
+    shadow = paint("#7e4342", 0.76)
+    mucosa = texture("#c8837c", 1.45, 0.63, depth=0.000022)
+    fur = paint("#fff7f1", 0.63)
+    groove = paint("#a97971", 0.76)
+    hair = paint("#fff8ee", 0.41)
+
+    def skin(x, z, relief=0):
+        return x, face_depth(x, z) - relief, z
+
+    # Each slit turns up at its outside corner and sinks between narrow
+    # folds of bare skin on the furred bridge.
+    def slit(u, v, opening):
+        x = 0.024 + 8.0 * u
+        arch = sin(pi * u) ** 0.57
+        z = ala_height(u) + 0.11 * side * sin(pi * u)
+        depth = arch * (0.16 + 0.61 * u**1.35 + opening * (0.25 + 0.79 * u**1.5))
+        return x, z + (2 * v - 1) * depth
+
+    for side in S:
+        for strip, name in enumerate(("Nostril", "Lower rim", "Upper rim")):
+
+            def fold(u, v, opening=0):
+                x, z = slit(u, v if not strip else strip - 1, opening)
+                curve = sin(pi * u) ** 0.5
+                if strip:
+                    z += (-1 if strip == 1 else 1) * v * (0.52 + 0.55 * u) * curve
+                    relief = 0.42 + 0.34 * curve * sin(pi * v) - 0.54 * v**3
+                else:
+                    relief = 0.42 - 0.24 * curve * sin(pi * v)
+                return skin(side * x, z, relief)
+
+            o = surface(name + " " + str(side), mucosa if strip else shadow, 48, 9, fold)
+            if (side < 0) != (strip == 1):
+                o.data.flip_normals()
+                o.data.update()
+            o.shape_key_add(name="Basis")
+            opened = o.shape_key_add(name="Open")
+            for i, p in enumerate(opened.data):
+                p.co = fold(i % 49 / 48, (i // 49) / 9, 1)
+
+    def philtrum(u, v):
+        z = 102.1 + 13.21 * v
+        x = (2 * u - 1) * (0.119 + 0.28 * sin(pi * v) ** 0.55) + 0.089 * sin(tau * v)
+        return skin(x, z, 0.19 + 0.43 * sin(pi * v))
+
+    surface("Philtrum", groove, 8, 48, philtrum)
+
+    # Short underfur on the paired pads. Individual follicles lie in
+    # staggered rows; vibrissae leave each root on a forward tangent.
     for s in S:
 
-        def lip(u, v):
-            a = u * tau
-            x, y, z, w, h = interpolate(
-                [
-                    (0.32, -110, 107, 0.04, 0.17),
-                    (1.36, -108.3, 107, 4.5, 5.3),
-                    (5, -107, 107, 6.6, 6.45),
-                    (10, -105, 106, 7.7, 7.3),
-                    (14, -102, 106, 5.7, 6.8),
-                    (19, -96, 107, 0.04, 0.05),
-                ],
-                v,
-            )
-            return s * x, y + cos(a) * w, z + sin(a) * h
+        def corner(u, v):
+            x = s * 17 * u
+            z = lip_line(x) + (2 * v - 1) * 0.43 * (1 - u * u)
+            return skin(x, z, 0.27)
 
-        o = surface("Upper lip " + str(s), coat_white, 56, 48, lip, True)
+        o = surface("Lip crease " + str(s), groove, 48, 4, corner)
         if s < 0:
             o.data.flip_normals()
             o.data.update()
-        coat(
-            o,
-            8100,
-            coat_white,
-            lambda x, y, z: (
-                (s * np.ones_like(x), 0.025 * (x - 9 * s), -0.42 * np.ones_like(x)),
-                2.37,
-                0.97,
-            ),
-        )
-        path(
-            [(0, -111.2, 103), (2 * s, -111.1, 101), (6 * s, -108.7, 99.5), (12 * s, -105, 99.2)],
-            0.31,
-            cleft,
-            2,
-        )
-        paths = []
-        for i in range(25):
-            a = i / 24
-            x, y, z = U(13, 17), U(-104, -91), 101 + 16 * a + U(-2, 2)
-            dx = U(53, 84)
-            dy = U(-20, 24)
-            dz = (a - 0.45) * 54 + U(-7, 7)
-            paths.append(
+
+        rand = np.random.default_rng(R.getrandbits(52))
+        tufts = []
+        for x, z in rand.uniform((0.44, 100), (24, 122), (5900, 2)):
+            if x < 9.2 and abs(z - ala_height(x / 8)) < 0.74 + x * 0.165:
+                continue
+            if abs(z - lip_line(x)) < 0.8:
+                continue
+            x = float(x)
+            z = float(z)
+            dx = rand.uniform(0.74, 2.36) * min(1, x * 0.48)
+            dz = rand.uniform(-0.74, 0.29) + 0.62 * np.tanh((z - 114) * 0.23)
+            if x < 9.2:
+                if z > ala_height(x / 8):
+                    dx *= 0.28
+                    dz += 0.5
+                elif z > 113:
+                    dz -= 0.22
+            tufts.append(
                 [
-                    (s * (x + dx * t), y - 21 * t * (1 - t) + dy * t * t, z + dz * t - 10 * t * t)
-                    for t in [j / 11 for j in range(12)]
+                    skin(s * (x + dx * t), z + dz * t, 1.32 * t - 0.51 * t * t - 0.12)
+                    for t in (0, 0.48, 1)
                 ]
             )
-        locks(
-            "Vibrissae " + str(s),
-            paths,
-            [0.108 * (1 - j / 12) ** 0.88 for j in range(12)],
-            paint("#fff6ef", 0.42),
-        )
+        locks("Pad fur " + str(s), tufts, [0.055, 0.069, 0.009], fur)
+
+        paths = []
+        for i in range(25):
+            row, col = divmod(i, 5)
+            x = 10.4 + 3.82 * col + 1.2 * (row % 2) + U(-1.24, 1.24)
+            z = 103.4 + 3.65 * row - 0.32 * col + U(-0.81, 0.81)
+            y = face_depth(x, z) + 0.39
+            dx = U(44, 64) + col * 4.2
+            dy = U(-23, 9) + col * 4.4
+            dz = (row - 1.62) * 9.15 + U(-6.5, 6.5)
+            camber = U(4, 13)
+            paths.append(
+                [
+                    (
+                        s * (x + dx * t),
+                        y - 26 * t * (1 - t) + dy * t * t,
+                        z + dz * t - camber * t * t + 2.71 * sin(i * 4.4) * sin(pi * t),
+                    )
+                    for t in [j / 13 for j in range(14)]
+                ]
+            )
+        locks("Vibrissae " + str(s), paths, [0.129 * (1 - j / 14) ** 0.91 for j in range(14)], hair)
         locks(
             "Brow bristles",
             [
                 [
                     (
-                        s * (33 + (13 + 5 * sin(i * 1.7)) * t),
-                        -48 + i - (11 + 5 * cos(i * 2)) * t,
+                        s * (37 + (12 + 4 * sin(i * 1.7)) * t),
+                        -46 + i - (10 + 4 * cos(i * 2)) * t,
                         151 + (0.31 + i * 0.31) * 8 * t + 5 * sin(t * pi),
                     )
                     for t in (0, 0.3, 0.6, 0.9, 1)
@@ -2351,7 +2405,7 @@ def muzzle():
                 for i in range(6)
             ],
             [0.081, 0.073, 0.063, 0.035, 0.012],
-            coat_white,
+            fur,
         )
 
 
@@ -2360,10 +2414,8 @@ def rabbit():
     fur = paint("#faf6f4", 0.63)
 
     def head():
-        o = surface("Cheeks", white, 136, 116, head_point, True)
-        o.data.flip_normals()
-        o.data.update()
-        coat(o, 269000, fur, brow_flow)
+        o = surface("Cheeks", white, 264, 216, head_point, True)
+        coat(o, 322000, fur, brow_flow)
         for s in S:
             eye(s, white)
         muzzle()
@@ -2389,18 +2441,26 @@ def rabbit():
 def brow_flow(x, y, z):
     import numpy as np
 
-    one = np.ones_like(y)
-    short = np.exp(-(((y + 52) / 14) ** 2) - ((z - 141) / 13) ** 2)
-    grow = np.clip((y + 105) * 0.015, 0, 1)
-    # Taper the guard hairs at the orbital margin, including at the inner canthus.
-    d = ((y + 53) / 14) ** 2 + ((z - 141) / 10) ** 2
-    edge = np.clip((d - 0.73) * 1.2, 0.05, 1)
-    curl = np.tanh((z - 132) / 14) * 0.45
-    return (
-        (x * 0.016, one, curl + 0.17),
-        (1 - short * 0.77) * (3.3 + 5.25 * grow) * edge,
-        (1.35 + 2.3 * grow) * (1 - 0.66 * short) * edge,
+    # Hair runs up the bridge, outward across each cheek and under the jaw.
+    # Keep the fold between the lips and the skin at the nostrils clear.
+    ax = np.abs(x)
+    orbit = ((y + 51) / 16) ** 2 + ((z - 141) / 12) ** 2
+    edge = np.clip((orbit - 0.84) * 1.21, 0.04, 1)
+    guard = np.clip((y + 92) / 52, 0, 1)
+    near = np.exp(-((ax / 10) ** 6 + ((z - 115.2 - 0.55 * ax) / 3.25) ** 4)) * np.clip(
+        (-y - 75) / 10, 0, 1
     )
+    part = np.exp(-((x / 1.85) ** 2) - ((z - 109) / 6.1) ** 4) * np.clip((-y - 75) / 10, 0, 1)
+    outside = np.clip(1 - 0.93 * near - 0.97 * part, 0.06, 1) * edge
+    bridge = np.exp(-((x / 25) ** 2 + ((z - 133) / 22) ** 2))
+    outward = np.tanh(x * 0.23) * np.clip((-y - 52) / 29, 0, 1) * (1 - 0.8 * bridge)
+    flow = (x * 0.012 + outward, np.ones_like(x), 0.47 * np.tanh((z - 114) / 9) + 1.15 * bridge)
+    # Shorten the guard hairs at the opening before the whisker pads rise.
+    slit = np.abs(z - 115.2 - 0.55 * ax)
+    outside *= np.where((ax < 8.2) & (slit < 1.74) & (y < -85), 0.22, 1)
+    under = np.exp(-(((z - 94) / 6) ** 2) - (x / 16) ** 2) * np.clip((-y - 66) / 17, 0, 1)
+    outside *= 1 - 0.37 * under
+    return flow, (2.48 + 5.7 * guard) * outside, (1.17 + 2.51 * guard) * outside
 
 
 def body_flow(x, y, z):

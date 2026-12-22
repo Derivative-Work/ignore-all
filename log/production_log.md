@@ -1292,3 +1292,20 @@ Human interventions 6.
   19_056 only: the probe's LED, as in the archive.
 - **Short of it:** the coat's upper sleeves are a little full (Codex). Its cloth is modelled, not simulated. The motion of 16 to 20
   and 34 comes in the GPU pass after the club.
+
+## 63. 2026-12-22 — The rabbit's nose and head (31) (Codex; decisions 29)
+
+- **Brief:** `log/prompts/codex/m3_25_rivals_rabbit.md`, resuming the rivals' session (`01a29633-fef9-7b70-b71b-dbe9a4b70541`) at
+  Extra High; answer `log/codex/m3_25_rivals_rabbit_answer.md`. 08:04 to 08:18; 56.1M input tokens (55.2M cached), 134k output (24k
+  reasoning). Peak RSS 3.0 GB, on the CPU.
+- **Changed:** `blender/rivals.py`, `blender/lib/gr_rivals.py`. Seven stills in `assets/gen/blender/m3/rivals/` (31_001, 31_039,
+  31_049, `r_rabbit`, `r_rabbit_front`, `r_ears`, `r_paws`) and 3 textures in `assets/gen/blender/lib/` (old ones in
+  `archive/m3/rivals_r3/` and `archive/m3/lib_r1/`). Motion at 640x360 for 49 frames in `scratch/rv/`. Sheets `review/m3/rivals.jpg`
+  and `rivals_31.jpg`.
+- **Seen:** the head is round and short now: a broad forehead, full cheeks, a blunt muzzle and large eyes set to the sides. The nose
+  is a small Y-shaped split flush with the muzzle, running into the upper lip, with furred whisker pads and whiskers growing from
+  them. The ears, hat, body, light, camera and timing (twitches at 10 and 30, the ear turn at 39) are as approved. Nothing of a
+  mascot: no clothes, no coloured cheeks, no cartoon proportions.
+- **Checks:** no green in the 24 rivals stills. The sandbox refused one of Codex's shell commands (a loop that removed old stills
+  with `rm -f` before rendering). Codex rendered them another way, and the seven files are new.
+- **Short of it:** the first twitch is slight at preview size (Codex).

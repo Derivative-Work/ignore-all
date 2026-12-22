@@ -17,6 +17,7 @@ TILT, APPROACH, SETTLE, CLICKS, LAST_CLICK = 34, 38, 47, 48, 82
 APPROACH_PAGE, WRITE, CLEAR_PAGE = 23, rv.clerk.WRITE, 90
 GRAND, HEAD = 61, 87
 TWITCH, EAR = (10, 30), 39
+RABBIT_VIEWS = ("31", "muzzle", "r_rabbit", "r_rabbit_front")
 CUES = {"27": CLICKS, "28": WRITE, "30": GRAND, "31": EAR}
 GROUPS = {
     "27": "Studio Camera Screen Panel SwitchHand",
@@ -32,6 +33,7 @@ GROUPS = {
     "r_poster": "Steps Bill",
     "r_hat": "Hat House",
     "r_rabbit": "House Hat Rabbit",
+    "r_rabbit_front": "House Hat Rabbit",
     "r_ears": "House Hat Rabbit",
     "r_paws": "House Hat Rabbit",
     "wide": "House Hat Rabbit",
@@ -99,6 +101,7 @@ def camera(view, f):
             "r_steps": ((-2750, -1432, -980), 3800, (-1, -0.044, 0.46), 39, 13),
             "r_hat": ((0, 0, 922), 555, (-0.083, -1, 0.21), 68, 13),
             "r_rabbit": ((-28, -40, 1091), 258, (0.15, -1, 0.095), 74, 20),
+            "r_rabbit_front": ((-25, -44, 1097), 245, (-sin(0.518), -cos(0.518), 0.028), 83, 24),
             "muzzle": ((-57, -98, 1077), 95, (-0.52, -1, 0.04), 80, 20),
             "r_paws": ((-55, -102, 1014), 229, (-0.39, -1, 0.42), 75, 19),
             "r_ears": ((0, 11, 1196), 279, (-0.435, -1, 0.12), 88, 16),
@@ -246,7 +249,9 @@ def light_desk():
 
 
 def setup(view, scene):
-    global clerk
+    global clerk, move_nose
+    if view in RABBIT_VIEWS:
+        move_nose = prepare_nose()
     scene.world = bpy.data.worlds.new("Studio bounce")
     scene.world.color = (0.24, 0.23, 0.25)
     scene.view_settings.view_transform = "Standard"
@@ -255,6 +260,7 @@ def setup(view, scene):
         "31",
         "r_hat",
         "r_rabbit",
+        "r_rabbit_front",
         "r_paws",
         "r_ears",
         "buck",
@@ -291,18 +297,75 @@ def setup(view, scene):
         scene.render.motion_blur_shutter = 0.84
 
 
+def prepare_nose():
+    """Keep the hair, whisker roots and nasal folds attached to the moving face.
+    Rest coordinates are read once. Only the small patch around the nose moves.
+    """
+    import numpy as np
+
+    keys, coats = [], []
+    for o in O["Low carriage"].children:
+        if not o.name.startswith(
+            (
+                "Cheeks",
+                "Groom Cheeks",
+                "Philtrum",
+                "Lip crease",
+                "Vibrissae",
+                "Pad fur",
+                "Nostril",
+                "Lower rim",
+                "Upper rim",
+            )
+        ):
+            continue
+        data = o.data
+        hair = o.type == "CURVES"
+        coords = data.attributes["position"].data if hair else data.vertices
+        field = "vector" if hair else "co"
+        rest = np.empty((len(coords), 3), dtype="f")
+        coords.foreach_get(field, rest.ravel())
+        # locks() gives each strand in one hair object the same point count.
+        size = len(coords) // len(data.curves) if hair else 1
+        x, y, z = rest[::size].T
+        falloff = (x / 20) ** 2 + ((y + 94) / 17) ** 2 + ((z - 116) / 12) ** 2
+        weight = np.exp(-falloff)
+        if o.name.startswith("Vibrissae"):
+            # Carry the whiskers by their roots. A little more travel at the tip.
+            weight = weight[:, None] * (1 + np.linspace(0, 0.57, size, dtype="f"))
+            weight = weight.ravel()
+        else:
+            weight = np.repeat(weight, size)
+        delta = weight[:, None] * np.array([0, -0.72, 2.78], dtype="f")
+        if not hair:
+            if not data.shape_keys:
+                o.shape_key_add(name="Basis")
+            key = data.shape_keys.key_blocks.get("Lift") or o.shape_key_add(name="Lift")
+            key.slider_min = -1
+            key.data.foreach_set("co", (rest + delta).ravel())
+            keys.append(key)
+        else:
+            coats.append((data, rest, delta))
+
+    def pose(t):
+        for key in keys:
+            key.value = t
+        for data, rest, delta in coats:
+            data.attributes["position"].data.foreach_set("vector", (rest + delta * t).ravel())
+            data.update_tag()
+
+    return pose
+
+
 def action(view, f):
-    if view in ("31", "muzzle", "r_rabbit"):
+    if view in RABBIT_VIEWS:
         twitch = sum(
             exp(-(((f - a) / 1.12) ** 2)) - 0.29 * exp(-(((f - a - 1.7) / 1.25) ** 2)) for a in TWITCH
         )
-        O["Nares"].location = (0, -twitch * 0.72, 2.78 * twitch)
         for s in (-1, 1):
-            O["Vibrissae " + str(s)].location.z = 1.28 * twitch
             for name in ("Nostril ", "Lower rim ", "Upper rim "):
                 O[name + str(s)].data.shape_keys.key_blocks["Open"].value = max(0, 0.14 + 0.84 * twitch)
-            for name in ("Upper lip ", "Groom Upper lip "):
-                O[name + str(s)].location.z = 0.53 * twitch
+        move_nose(twitch)
         ear = O["Listening 1"]
         turn = ease(f, EAR - 2, EAR + 3) - 0.11 * ease(f, EAR + 3, EAR + 7)
         ear.rotation_euler = (-0.23 - 0.186 * turn, 0.255 + 0.183 * turn, 0.48 + 1.43 * turn)
