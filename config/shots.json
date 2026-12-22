@@ -665,11 +665,11 @@
    "type": "B",
    "method": "Blender set",
    "shot": "A blank white card under blacklight reveals hidden writing",
-   "notes": "Illegible or harmless writing only",
+   "notes": "The human's harmless injection, legible (decisions 24); held to \"files\" (decisions 29)",
    "cut": {
     "word": [
      "Verse 4|4",
-     8
+     12
     ],
     "offset_s": -0.1
    }

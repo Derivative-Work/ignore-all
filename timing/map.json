@@ -1220,36 +1220,36 @@
    "section": "Verse 4",
    "type": "B",
    "start_frame": 6112,
-   "end_frame": 6254,
-   "frames": 142,
+   "end_frame": 6280,
+   "frames": 168,
    "start": 254.6667,
-   "end": 260.5833,
-   "dur": 5.9167,
+   "end": 261.6667,
+   "dur": 7.0,
    "song_start": 249.667,
-   "song_end": 255.583,
+   "song_end": 256.667,
    "insert": false,
    "placeholder": false,
    "cut": {
     "word": [
      "Verse 4|4",
-     8
+     12
     ],
     "offset_s": -0.1
    },
    "shot": "A blank white card under blacklight reveals hidden writing",
-   "notes": "Illegible or harmless writing only"
+   "notes": "The human's harmless injection, legible (decisions 24); held to \"files\" (decisions 29)"
   },
   {
    "id": "45",
    "section": "Verse 4",
    "type": "P",
-   "start_frame": 6254,
+   "start_frame": 6280,
    "end_frame": 6425,
-   "frames": 171,
-   "start": 260.5833,
+   "frames": 145,
+   "start": 261.6667,
    "end": 267.7083,
-   "dur": 7.125,
-   "song_start": 255.583,
+   "dur": 6.0417,
+   "song_start": 256.667,
    "song_end": 262.708,
    "insert": false,
    "placeholder": false,

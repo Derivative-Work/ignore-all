@@ -1163,3 +1163,12 @@ Human interventions 6.
 - **Not made again:** the motion of verse 1's 8, 9, 12 and 52, the hotel's 13, 37 and 43 and the backstage's 16 and 18 predates
   the collision fixes of entries 46–48 and 52 (small moves of props and cloth), and 35's preview is Codex's from entry 49.
 - **Manifest:** `scripts/manifest.sh`, 1,928 files, for entries 53 and 54.
+
+## 55. 2026-12-22 — 44 held to "files": its cut moved, 45 shortened (human interventions 20; decisions 29)
+
+- **Changed:** `config/shots.json`, 44's cut from word 8 of Verse 4|4 ("and") to word 12 ("files"), 0.1 s ahead, as before.
+- **Ran:** `.venv/bin/python -I scripts/timing_map.py` → `timing/map.json`, `edit/audio_edl.md`; `.venv/bin/python -I
+  scripts/audio_edit.py` → `edit/audio/` (the edit's sound is identical, by its hash: only the picture's cut moved).
+- **Result:** 44 runs 168 frames instead of 142 (from 6112), so the lit card holds about 5.0 s instead of 3.9; 45 runs 145
+  instead of 171, from 6280 (261.667 s), on the held "files" (261.77 to 264.06 s); the edit stays 8,895 frames. 44's motion and
+  45's cues (SENT 15, OFF 23, FILES 29) are on the old lengths until Codex retimes them.

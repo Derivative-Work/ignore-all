@@ -76,8 +76,8 @@ Type: B Blender set · P probe · G generated performer · K code · R real foot
 | 41 | P | 3:57.75–4:01.67 | 5706–5800 | 3.92 | 232.75–236.67 | The probe sings from the stool; the rival marquee glows through the window behind |  |
 | 42 | B | 4:01.67–4:12.17 | 5800–6052 | 10.50 | 236.67–247.17 | A cash register prints a receipt; a roll of a hundred tickets, one punched red |  |
 | 43 | B | 4:12.17–4:14.67 | 6052–6112 | 2.50 | 247.17–249.67 | A time clock stamps a card |  |
-| 44 | B | 4:14.67–4:20.58 | 6112–6254 | 5.92 | 249.67–255.58 | A blank white card under blacklight reveals hidden writing |  |
-| 45 | P | 4:20.58–4:27.71 | 6254–6425 | 7.12 | 255.58–262.71 | The probe slides a folder into the pneumatic tube; whoosh |  |
+| 44 | B | 4:14.67–4:21.67 | 6112–6280 | 7.00 | 249.67–256.67 | A blank white card under blacklight reveals hidden writing |  |
+| 45 | P | 4:21.67–4:27.71 | 6280–6425 | 6.04 | 256.67–262.71 | The probe slides a folder into the pneumatic tube; whoosh |  |
 | 46 | P | 4:27.71–4:30.33 | 6425–6488 | 2.62 | 262.71–265.33 | Probe close-up, LED dims: "It was a demonstration. I still did it." |  |
 | 47 | G | 4:30.33–4:35.75 | 6488–6618 | 5.42 | 265.33–270.75 | The Hypnotist fans a deck of a hundred cards: "Then I'll ask a hundred times." |  |
 | 48 | P | 4:35.75–4:46.42 | 6618–6874 | 10.67 | 270.75–281.42 | The band freezes mid-gesture on one held chord. A teletype beside the probe types its notice as it speaks |  |
