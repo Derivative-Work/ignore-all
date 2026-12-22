@@ -1064,3 +1064,22 @@ Human interventions 6.
   doors sliding past on both sides; the mail still pours from the slots at 62, and they are empty by 68. Only the five 39 stills
   differ from the archive.
 - **Code read:** a camera change only; no new calls.
+
+## 51. 2026-12-22 — M3: verse 1: 9a's hand lifted off the card on its string (Codex, CPU; decisions 25)
+
+- **Brief:** `log/prompts/codex/m3_21_verse1_lift.md`, with `scratch/codex/m3_21_ref.png` (9a, frames 244–255) attached, resuming
+  the verse 1 session (`01a29509-5ef5-7983-ab74-c1ca198f6cc6`) at Extra High, second in `scratch/codex/run_m3_20to22.sh`; 03:39 to
+  03:53 (14 minutes), 89.4M input tokens (88.3M cached), 174k output. Report verbatim: `log/codex/m3_21_verse1_lift_answer.md`.
+- **Before:** the 1280 stills copied whole to `archive/m3/verse1_r2/`.
+- **Made:** `blender/verse1.py`, `blender/verse1_sheet.py`. The full stop still lands at 250; from 251 the string draws the hand and
+  pen up and out of the top of the frame by 256, the largest step 306 px at 1080p (the brief's limit 320). All five lines are whole
+  and unshadowed from 254 to 283 (30 frames, 1.25 s). Frames up to 250 and from 259 match the earlier preview pixel for pixel; 10
+  is unchanged. In the lift Codex cleared the sleeve from the head, the string from the pen and a raised seam from the shoulder
+  eyelet, checking every frame from 240 to 283 and samples between frames in the lift. Two new stills at 1280x720 and 64 samples,
+  `9a_253.png` and the first clear frame `9a_254.png` (44 s); the other four 9a stills render pixel for pixel as before. 9a 200–283
+  at 640x360 in `scratch/v1/motion_lift/` (84 frames, 130 s) and a 1080p check, `scratch/v1f/full/9a_254.png`. Peak RAM 4.0 GB.
+  Remade: `review/m3/verse1_9a.jpg` (16 frames, every frame from 249 to 257) and `verse1.jpg`.
+- **Checked by the agent:** the strip shows the hand rising over 251–255 and gone at 256, and the card whole from 254. The pen
+  that falls by the knee at the card's lower left from 265 is the approved tumble into 10 (frames from 259 are unchanged).
+- **Code read:** Codex edited in place with shell and Python commands, then ran the `ruff` formatter on `blender/verse1.py`; no
+  new calls.

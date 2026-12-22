@@ -21,7 +21,7 @@ PLEASE, BOWL, BACK = 115, THIRD_END + 1, WORD_END
 TUMBLED, TO, ITS, KNEES = 259, 3, 12, 20
 DROP, SLIDE, RELEASE = TUMBLED - LENGTH["9a"], TO, ITS
 FOLD, BOW, REST = 33, 43, 63
-READ, CARD_STUDY = STOP + 1, 265
+SUPPORT_CLEAR, PAGE_CLEAR, PEN_CLEAR, CARD_STUDY = STOP + 1, 254, 256, 265
 STRIKES = (12, 24, 36)
 NAILS, FREE, CREAK, OPEN = 19, 45, 52, 75
 MOTES = 29
@@ -63,8 +63,8 @@ PEN_LIFTS = ((19, 62), (103, 149))
 CARD_TOP = V(p.CARD) + Z * (p.STOCK[2] / 2)
 REST_TIP = V((-18, -136, p.TABLE + 5.16))
 CLEAR_TIP = V((-54, -129, p.TABLE + 19))
-MARGIN = V((-49, -134, 242))
 PARKED = V((-88, -124, 255))
+LAST_LINE_ROLL = 0.263
 trace = None
 
 
@@ -158,13 +158,49 @@ def write(view, f):
         u = ease(t, THIRD_END, 197)
         tip = trace.letter(THIRD_END).lerp(CLEAR_TIP, u) + Z * 11 * sin(pi * u)
         return tip.lerp(trace.letter(LAST), ease(t, 210, LAST)), I
+    if t >= TUMBLED:
+        return PARKED.copy(), I
     if t > STOP:
-        u = ease(t, STOP, READ)
-        # Clear the paper on the first exposed frame after the stop,
-        # then let the nib decelerate beyond the left margin.
-        retreat = 1 - (1 - min(1, max(0, (t - READ) / (TUMBLED - READ)))) ** 3
-        return trace.letter(STOP).lerp(MARGIN.lerp(PARKED, retreat), u) + Z * 12 * sin(pi * u), I
+        return withdraw(t)
+
     return trace.letter(t), I
+
+
+def withdraw(t):
+    # Lift by the wrist, keeping the point fixed in the wooden fingers.
+    # The elbow follows as the string takes up, then the wrist returns
+    # outside the field of view to the existing mark on "tumbled".
+    yaw_at_stop = 0.70 * LAST_LINE_ROLL
+    start = trace.letter(STOP) - rot(z=yaw_at_stop) @ p.TIP
+    end = PARKED - p.TIP
+    # Wrist positions in workshop space, then Euler angles in radians.
+    # Lead with height before pulling upstage. Roll the nib under the
+    # fingers to keep the far end of the pen clear of the wrist string.
+    keys = {
+        STOP: (*start, 0, 0, yaw_at_stop),
+        STOP + 1: (-2.5, -108, 265, 0.045, 0.02, 0.182),
+        STOP + 2: (-10, -95, 278, 0.137, 0.075, 0.17),
+        STOP + 3: (-21, -84, 284, 0.241, 0.146, 0.155),
+        PAGE_CLEAR: (-35, -71.5, 289, 0.393, 0.215, 0.154),
+        PAGE_CLEAR + 1: (-51.5, -63.5, 295, 0.456, 0.283, 0.115),
+        PEN_CLEAR: (-70, -58.8, 298, 0.56, 0.334, 0.08),
+        PEN_CLEAR + 1: (-89.5, -66.75, 294, 0.43, 0.3, 0.055),
+        PEN_CLEAR + 2: (-106.5, -79.5, 285, 0.19, 0.116, 0.022),
+        TUMBLED: (*end, 0, 0, 0),
+    }
+    # Interpolate between the marked frames, stopping at both ends.
+    i = int(t)
+    u = t - i
+
+    def sample(j):
+        a, b = keys[i][j], keys[i + 1][j]
+        m = (b - keys[i - 1][j]) * 0.5 if i > STOP else 0
+        n = (keys[i + 2][j] - a) * 0.5 if i + 2 <= TUMBLED else 0
+        return a + (b - a) * u * u * (3 - 2 * u) + u * (1 - u) * ((1 - u) * m - u * n)
+
+    x, y, z, tilt, turn, yaw = map(sample, range(6))
+    palm = rot(tilt, turn, yaw)
+    return V((x, y, z)) + palm @ p.TIP, palm
 
 
 class Suit:
@@ -206,7 +242,7 @@ class Suit:
             key: np.concatenate([row[2] for row in rows]) for key, rows in self.sections.items()
         }
 
-    def fit(self, side, s, trunk, upper, lower, palm, leg, shin):
+    def fit(self, side, s, trunk, upper, lower, palm, leg, shin, tension):
         import numpy as np
 
         def fold(q, normal, station, gap=0.65):
@@ -224,7 +260,11 @@ class Suit:
                 x, y, z = (q @ mat.T).T
                 # Leave the screw eye exposed when the elbow comes up.
                 radial = np.hypot(x - s * 5, y)
-                depth = z - 16.4 - 0.062 * np.maximum(0, radial - 9) ** 2
+                # The pull beds the shoulder hardware into the wool.
+                # Keep the raised seam underneath the eye, together
+                # with the fabric on either side of the screw.
+                bed = 1.6 * tension * np.exp(-((radial / 6) ** 2)) if tension else 0
+                depth = z - 16.4 + bed - 0.062 * np.maximum(0, radial - 9) ** 2
                 q -= 0.5 * (depth + np.hypot(depth, 1.0))[:, None] * mat[2]
                 x, y, z = (q @ mat.T).T
                 edge = np.interp(z, [-61, -22, 1, 9, 18, 23], [50, 54, 58, 53, 30, 17])
@@ -272,14 +312,14 @@ def pose(view, f):
         b.rotation_quaternion = r.to_quaternion()
 
     tip, grip = write(view, f)
-    if view == "9a":
+    if view == "9a" and f <= STOP:
         # Turn the wrist to clear the bowed head, then open the grip angle
         # on the last line so the fingers leave the new word visible.
         _, _, up, title = DIPS[0]
         second_end, down, rise, third = DIPS[1]
         roll_in = ease(f, up, title) - ease(f, second_end, down - 2)
         roll_in += ease(f, rise + 2, third) - ease(f, THIRD_END, 197)
-        roll_in += 0.263 * (ease(f, 210, LAST) - ease(f, STOP, READ))
+        roll_in += LAST_LINE_ROLL * ease(f, 210, LAST)
         grip = rot(z=0.70 * roll_in) @ grip
     fall = f if view == "10" else f - LENGTH["9a"] if view == "9a" else DROP - 1
     lift = ease(f, LIFT - 3, LIFT + 15) if view == "9" else 0
@@ -369,7 +409,7 @@ def pose(view, f):
         if s > 0 and view != "10":
             target = V((58, -103, 248)).lerp(target, ease(f, 27, 53) if view == "9a" else 0)
             if view == "9a":
-                target.y += 7 * ease(f, 240, READ)
+                target.y += 7 * ease(f, 240, SUPPORT_CLEAR)
         if view == "52":
             target = V((-59, -112, 173)) if s < 0 else V((53, -96, 248))
         loose = ease(fall, DROP + 3 if s < 0 else DROP + 7, -1 if s < 0 else 2)
@@ -402,8 +442,13 @@ def pose(view, f):
         if view == "9a" and s > 0:
             pole.z += 0.7 * clear
             pole = pole.lerp(V((0.78, 0.6, 0.39)), study)
+        tension = 0
         if view == "9a" and s < 0:
             pole = pole.lerp(V((-0.91, 0.06, 0.2)), ease(f, 35, 68) - ease(f, STOP, TUMBLED))
+            if STOP < f < TUMBLED:
+                # Keep the elbow below the cheek as the wrist comes up.
+                tension = sin(pi * (f - STOP) / (TUMBLED - STOP)) ** 2
+                pole.z -= 0.335 * tension
         along = (reach**2 + 84**2 - 83**2) / (2 * reach)
         elbow = (
             shoulder
@@ -426,7 +471,7 @@ def pose(view, f):
             shaft = palm @ p.PEN_AXIS
         bone(side + " wrist", wrist, palm)
         if suit:
-            suit.fit(side, s, trunk, sleeve, lower, palm, leg, shin)
+            suit.fit(side, s, trunk, sleeve, lower, palm, leg, shin, tension)
         anchors[side + " sleeve"] = hip + trunk @ V((s * 64, 0, 138))
         anchors[side + " wrist"] = wrist + palm @ V((-7 if s < 0 else 0, -9, 16.8))
     for j, name in enumerate(("L wrist", "R wrist", "L sleeve", "R sleeve", "Head")):

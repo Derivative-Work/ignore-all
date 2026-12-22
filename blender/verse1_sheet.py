@@ -8,12 +8,13 @@ import numpy as np
 ROOT = Path(__file__).resolve().parents[1]
 MOTION = ROOT / "scratch/v1/motion"
 FIXES = ROOT / "scratch/v1/motion_fixes"
+LIFT = ROOT / "scratch/v1/motion_lift"
 FINAL = ROOT / "assets/gen/blender/m3/verse1"
 REVIEW = ROOT / "review/m3"
 VIEWS = {
     "8": [1, 25, 50, 77, 89, 117, 152, 177],
     "9": [1, 40, 48, 57, 72, 79, 83, 173],
-    "9a": [200, 215, 227, 250, 251, 259, 265, 283],
+    "9a": [200, 215, 227, 249, 250, 251, 252, 253, 254, 255, 256, 257, 259, 265, 274, 283],
     "10": [1, 3, 12, 20, 33, 43, 63, 96],
     "11": [1, 12, 19, 24, 31, 36, 46, 70],
     "12": [1, 19, 38, 52, 59, 70, 85, 115],
@@ -41,7 +42,7 @@ def sheet(path, frames, columns, w):
 
 def motion(shot):
     frames = VIEWS[shot]
-    src = FIXES if shot in ("9a", "10", "11") else MOTION
+    src = {"9a": LIFT, "10": FIXES, "11": FIXES}.get(shot, MOTION)
     files = [src / f"{shot}_{f:03}.png" for f in range(frames[0], frames[-1] + 1)]
     prev = None
     peak = delta = 0
@@ -70,28 +71,22 @@ def motion(shot):
 
 def contact():
     shots = []
-    # Seven rows of cues plus the three related material studies.
+    # Keep the six writing cues and their two details together.
     studies = {
         "8": ("bar",),
         "9": ("face",),
-        "9a": (),
+        "9a": ("hands", "card"),
         "10": ("suit",),
         "11": (),
-        "12": ("trap",),
+        "12": (),
         "52": ("tangerines",),
     }
     for name, extras in studies.items():
         files = sorted(FINAL.glob(name + "_*.png"))
-        assert len(files) == {"9a": 4, "11": 5}.get(name, 3), (name, len(files))
-        if name == "11":
-            shots.extend(files[:4])
-            shots.extend(
-                [files[4], FINAL / "p_board.png", FINAL / "p_hands.png", FINAL / "p_card.png"]
-            )
-        else:
-            shots.extend(files)
+        assert len(files) == {"9a": 6, "11": 5}.get(name, 3), (name, len(files))
+        shots.extend(files)
         shots.extend(FINAL / f"p_{study}.png" for study in extras)
-    shots.extend(FINAL / f"p_{study}.png" for study in ("ear", "segments"))
+    shots.extend(FINAL / f"p_{study}.png" for study in ("board", "trap", "ear", "segments"))
     sheet(REVIEW / "verse1.jpg", shots, 4, 640)
 
 
