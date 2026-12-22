@@ -407,3 +407,69 @@ Human interventions 17; the options are in decisions 25.
 Nothing is sung in 20 once the TV is large, so there is no line to sync to there. The TV shows M2's shot 8 lip-sync test as decided
 in decisions 26: her mouth moves in the frames where the TV fills the picture (about 130 to 178), across the alley with its sound
 unheard. M4 makes no take for it.
+
+## 29. 2026-12-22 — The M3 gate's answers: the live test, the brief's guardrail, 21's tabs, the TV's static and 44's hold (human interventions 20)
+
+- **The live test (plan question 8):** the blacklight card in 44 is the test, in the final video. No test cut is made. The human
+  uploads the video privately first, runs a variety of agents on it, and records them; those recordings are the closing (57). The
+  agent's part is shots 57 and 58 when the recordings arrive, and checking them for private information before they are used.
+- **The brief (plan question 32):** the advisory's first line covers the card, and the advisory and the description are unchanged.
+  In the brief, the Concept's "What the song never does" keeps the song's two cut-off requests and says the picture carries one
+  complete, harmless injection on the blacklight card. Shot 44's row says the same, the live-test item gives the human's plan, and
+  the audit checklist asks the auditors about the card. `docs/brief.md` is mirrored from it.
+- **The M3 fixes (plan questions 19 to 30),** as production log 22 to 35 named them:
+  - backstage: the mirror's lost silvering, which reads as a scorched black edge where 16 holds on it; the towel, like a lace curtain
+    with a wavy stripe; the coat on the chair, a grey shell from above; the lipstick's faint skips;
+  - the rivals: the rabbit's nose, a smooth pink bulb, and its narrowed, rodent-like head;
+  - the club's inserts: the crowd in clothes with folds, period evening wear, and more of them; 49's chair pushed back as 32 leaves
+    it, with the ring larger in frame; the flaps without the curtain's pink; the place cards handled;
+  - the hotel's props: a cloakroom roll that doesn't read as a toilet roll (narrower, coloured, printed to the core); the travel along
+    the tickets slowed so the numbers read while "one in a hundred" is sung; a hold that lives instead of freezing for five seconds;
+    the receipt tearing at 80;
+  - the probe's shots: 22 seen from behind the owner, so the probe faces the camera while the owner keeps his back to it; 48's
+    teletype with a paper roll and a hood, not a typewriter; 40's scroll folded unevenly, and the probe in frame as the card falls;
+    45's probe seated on its stool as everywhere else;
+  - 32: the cup carried close to the body, a shorter first step, the guests' shout with open mouths instead of a wave.
+  - Kept: 24's mint envelopes (question 29); the street's and the marionette's small leftovers (production log 23 and 27), which read
+    at the shots' sizes.
+- **21's tabs:** decisions 23's option b. Each tab keeps its table or room and its OPEN stamp, and its orders are the verse's list:
+  "Tbl 6 · 1 mail", "Rm 214 · 1 bank", "Booth 3 · 1 group chat", without prices. The words go into `config/signs.json`.
+- **The TV's static:** from 7, when she leads the probe to the stool, the club's TV shows static wherever it is seen without the probe
+  at it: 22, 32 and every other view and plate, M4's included. Plain grey snow with the set's scan lines and glow, its brightness steady
+  from frame to frame (no flash), no green, no picture and no words; seeded from `config/seeds.json`. In 35 the probe is back at the
+  TV with its cable (decisions 26), and the screen keeps its picture.
+- **44's hold:** its cut moves from "and" to "files" in "and I sent off files that weren't mine" (`config/shots.json`: word 12 of
+  Verse 4|4, 0.1 s ahead), about 1.1 s later, so the lit card holds about 5 s instead of 3.9. 45 starts just before "files", the
+  long held note, and sends the folder off over it; its cues are retimed to its new length.
+
+## 30. 2026-12-22 — The band plays wherever it is seen (human interventions 21)
+
+- **What drives it:** a music map of the take, `scripts/music_map.py` → `timing/music_map.json`, after All Systems Operational's
+  (read in place; its header names the source), in song time and in the edit's 24 fps frames. Of Suno's eleven stems, five are
+  the brief's five players: Keyboard is the vibraphone (pitched, about half the song, centred near 1.7 kHz), Percussion the bongos,
+  Drums the brushed kit, Bass the upright bass and Brass the muted trumpet. Guitar, Strings, Synth and Woodwinds play in under a
+  sixth of the song each and have no player on stage; the band stays the brief's five.
+- **How each plays** (as All Systems Operational's `blender/perf_band.py` keys its band on every frame, from the same kind of map):
+  - vibes: two mallets strike the bars on the Keyboard stem's onsets, along the keyboard by each note's pitch;
+  - bongos: the hands strike the high or the low drum on the Percussion stem's onsets, by the onset's brightness;
+  - bass: the right hand plucks on each Bass onset, and the left moves along the neck by the note's pitch;
+  - drums: the brushes sweep the snare with the Drums stem's high band, with accents on its onsets and the kick on its low ones;
+  - trumpet: the horn comes up for each Brass phrase, the valves move on note changes, and it rests in the rests.
+  Everyone sways a little on the beat; in the stops the band is still. The players stay silhouettes (the brief), so the motion is
+  read from their outlines: it has to be clear at the size the band is seen.
+- **Where:** every shot and view where the band is seen, and M4's plates. Codex lists which shots those are. The players' poses stay
+  those of the approved stills between strokes.
+- **For M4:** plates with the band in them move, so a generated performer is matted from her own take and laid over the moving
+  plate, not generated with the band in the frame (M4's method, decided when it starts).
+
+## 31. 2026-12-22 — Film-reel sounds on the bookends (human interventions 22)
+
+- **Made in code,** as Chapter One made its post sounds (`scripts/sfx_synth.py`, `sfx_broadband.py`, read in place): shaped noise,
+  struck or broken into grains as the machine does it, with no pitched tone (its human found tonal stand-ins wrong). Seeds from
+  `config/seeds.json` ("sfx").
+- **Opening (1):** a projector starting under the advisory card: the motor coming up to speed, the intermittent's clatter rising to
+  24 a second, the gate's rattle; it runs on under the take's first bars and fades. The card stays without music or voice.
+- **Closing (56):** after the cut inside "INSTRUC—" (decisions 9), the clatter runs down and the film's tail slaps on the take-up reel,
+  slowing, over 56's two seconds of black; then silence until the live test's own sound. The voice still stops mid-word.
+- **For the human's ear:** three takes of each, heard alone and in place; the first goes in the edit until the human picks. The agent
+  can't hear them.

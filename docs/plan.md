@@ -9,12 +9,12 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | Setup | **Done** 2026-12-20 (production log 1–4) | Brief mirror, planning chat and Suno captures, the take and its stems, audio checks, the mono fold and the post-filter, logs, licences | Passed 2026-12-20 (human interventions 5) | Post-filter |
 | M1 | **Done** 2026-12-20 (production log 5–7; decisions 7–9; AI changes 2) | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Passed 2026-12-20 (human interventions 6) | WhisperX |
 | M2 | **Done** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Passed 2026-12-20 (human interventions 7) | FLUX.2 [dev], the lip-sync model, Blender |
-| M3 | **Started** 2026-12-20 (decisions 11, 12, 14). The Glass Room is approved (human interventions 10; production log 17 to 19) and is the standard; the street (production log 21 to 23) is built and waits for the human; the marionette (24, 25) was approved but for its ears, the tangerine's segments and a real poem on the card (human interventions 11; decisions 18); those are done (27) and wait for the human, with 9a's camera to smooth; backstage's second pass (28) has its detail and waits for the human, with the mirror's edge, the towel, the coat and the lipstick left; the rivals (29, 30) wait for the human, with the rabbit's nose left; the hotel and 21's small sets (31) wait for the human, with their words (decisions 19); the club's inserts (32: 25, 35, 49, 54, 55) wait for the human, with the crowd's clothes and size, 49's chair and the flaps' pink left; 42, 43 and 44 (33) wait for the human, with the toilet-roll look of the ticket roll, the swish along it and the dead hold left (decisions 20: the props' words); the probe's shots in the club (34: 6, 22, 24, 40, 41, 45, 46, 48, 53) wait for the human, with 22's turned back, 24's mint envelopes and 48's typewriter look left (decisions 21: their words); the owner's exit (35: 32) waits for the human, built in Blender (decisions 22; the band's playing is left for M4's plates), with the cup held out and the guests' wave left. Every set and every probe shot is built: M3 is at its gate (questions 19 to 30); the words for the seven places with scribbles are chosen (31; decisions 24) and go into the sets | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Approve each set | Blender |
-| M4 | — | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
+| M3 | **Gate passed** 2026-12-22 (human interventions 20; decisions 29). Every set and every probe shot is built and approved; the words for the seven places are in (decisions 24; production log 39 to 53). Left before M4's plates (decisions 29): the fixes the gate's questions named, 21's tabs as the verse's list, the club's TV in static once the probe has left it, 44 held to "files" with 45 retimed, and the band playing wherever it is seen (human interventions 21) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Passed 2026-12-22 (human interventions 20) | Blender |
+| M4 | **Started** 2026-12-22 | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
 | M5 | — | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
 | M6 | — | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
 | M7 | — | The fact check and conflict-of-interest audit by other labs' models, from the brief's checklist | Run the audits; resolve every flag | No |
-| Live test | — | The protocol and the test cut; shots 57 and 58 cut in | Run the agents in a clean test account and record them | No |
+| Live test | — (decisions 29) | No test cut: the blacklight card (44) is the test, in the final video. Shots 57 and 58 cut in from the recordings, checked for private information | Upload privately, run a variety of agents, record them | No |
 | Release | — | v1.0 staged; METADATA.md (the description opens with the advisory), README, release notes | The human asks for the push and the draft release, makes the repository public, uploads | No |
 
 ## The take against the brief
@@ -38,9 +38,9 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 7. ~~Shot 18.~~ A photo, an X-ray and a video, all real; the employer isn't named (human interventions 7). In a cast; the bone
    behind the ring finger of the left hand; the half-QWERTY layout, through Karabiner-Elements on a Mac (human interventions
    8; decisions 13).
-8. **The live test:** the planning chat's protocol (message 22: a private test cut that finishes the line, an ordinary task,
-   three outcomes, one run each) was offered for the brief and isn't in it. Is it the plan? The test cut would be a working
-   injection, so it is never uploaded, and it would stay out of git and the release.
+8. ~~The live test.~~ Superseded: the blacklight card's injection (44) goes in the final video and is the test. The human
+   tries it first on a private upload with a variety of agents and records them for the closing (human interventions 20;
+   decisions 29). No test cut is made.
 
 **M1 gate** (the slate: `review/m1_slate_nofallback.mp4`):
 
@@ -62,25 +62,24 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 
 **M3 gate** (the sheets and clips in `review/m3/`; each set's own entry in the production log):
 
-19. **The street** (production log 21 to 23): approved?
-20. **The posters** for the two acts: right?
-21. **The marionette** (27): is the poem right, and do the ears and the tangerine's segments pass?
-22. **Backstage** (26, 28): does it pass, apart from the mirror's edge, the towel, the coat and the lipstick?
-23. **The rivals** (29, 30): do they pass, apart from the rabbit's nose?
-24. **The hotel** (31): does it pass, and are its words right: the venue names and the board's heading (decisions 19)?
-25. **The club's inserts** (32): do they pass, apart from the crowd's clothes and size, 49's chair and the flaps' pink?
-26. **The hotel's props** (33): do they pass, apart from the ticket roll, the swish along it and the frozen hold?
-27. **The props' words** (decisions 20): the place cards' names, the time card's dates, the ticket numbers?
-28. **The probe's shots** (34): do they pass, apart from 22's turned back, 48's typewriter and the scroll's even folds? And is the
-    card that falls out in 40 the right thing (decisions 21)?
-29. **24's envelopes** glow mint, the LED's own light through the paper. Keep (the agent's choice), or warm cream paper with the green
-    only at the lens?
-30. **Shot 32 in Blender** (35; decisions 22), apart from the cup held out and the guests' wave?
+19. ~~The street.~~ Approved (human interventions 20).
+20. ~~The posters.~~ Approved (human interventions 20).
+21. ~~The marionette.~~ Approved (human interventions 20).
+22. ~~Backstage.~~ Approved, with the fixes the agent proposed (human interventions 20; decisions 29).
+23. ~~The rivals.~~ Approved, with the fixes the agent proposed (human interventions 20; decisions 29).
+24. ~~The hotel.~~ Approved (human interventions 20).
+25. ~~The club's inserts.~~ Approved, with the fixes the agent proposed (human interventions 20; decisions 29).
+26. ~~The hotel's props.~~ Approved, with the fixes the agent proposed (human interventions 20; decisions 29).
+27. ~~The props' words.~~ Approved (human interventions 20).
+28. ~~The probe's shots.~~ Approved, with the fixes the agent proposed (human interventions 20; decisions 29).
+29. ~~24's envelopes.~~ Kept as they are: the LED's own mint light through the paper (human interventions 20; decisions 29).
+30. ~~Shot 32 in Blender.~~ Approved, with the fixes the agent proposed (human interventions 20; decisions 29).
 31. ~~Words for the seven places with scribbles.~~ Option a for 1 to 6, so props may name Codex; the blacklight card (44) carries the
     human's own harmless injection, the one exception to "no requests" (human interventions 15; decisions 24). Codex letters them
     in.
-32. **The blacklight card's injection** (decisions 24), for M6 or the release: should the description or the VIEWER ADVISORY mention
-    it, and should the brief's guardrail be reworded to match? Nothing waits on it now.
+32. ~~The blacklight card's injection.~~ The advisory's "This program contains prompt injection." covers it; the brief's
+    guardrail, shot 44's row, the live-test item and the audit checklist are reworded to match, as suggestions in the doc for the
+    human to accept (human interventions 20; decisions 29).
 33. ~~Shot 5's screen.~~ a: "> Hold our table and enjoy the show.", with the cable (human interventions 17; decisions 26).
 34. ~~Shot 20's TV.~~ c: the act, the Hypnotist singing inside (human interventions 17; decisions 26).
 35. ~~Shot 35's moves.~~ b: restaged closer for the shot, with short moves (human interventions 17; decisions 26).
