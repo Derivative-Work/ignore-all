@@ -47,6 +47,8 @@ docs/planning_chat/planning_chat.html
 # Review stills (large): in the manifest; the contact sheets (review/*.jpg) stay in git
 review/**/*.png
 archive/**/*.png
+# Archived copies of generated assets (assets/gen is ignored): in the manifest
+archive/m3/lib_*/
 # Remotion build output
 out/
 remotion/public/gen/
