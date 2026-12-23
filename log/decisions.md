@@ -641,3 +641,15 @@ All of these are four takes a shot, as the plan's M4 row asks.
   been seen on stills, and a crowd must hold steady from frame to frame.
 - **The guardrails** hold for the generated people as for her: no green, nobody who resembles a real person, no text. Every
   take is checked before it is used.
+
+## 42. 2026-12-23 — The hybrid for every shot with people, after the hands are fixed (human interventions 32)
+
+- **Approved:** the hybrid (decisions 41) for every shot with people: the crowd (14, 15a, 33, 51's crowd cuts), the guests in
+  25, 35, 54 and 55, the owner from behind (5, 6, 22, 32 and wherever else), and her hand (5, 15b, 51's watch).
+- **First, the hands:** the redraw keeps Blender's silhouettes, so the figures' unnatural hand poses (clawed, splayed,
+  pinched fingers) carry into the generated people. Codex fixes the hand poses in the crowd's animation and the figures, and
+  her hand, then renders 51a's passes again; the agent runs the hybrid on 51a again to check that the hands now read as
+  natural.
+- **Then the rollout,** without a further gate if the hands pass the agent's check: Codex renders the darker light and the
+  passes for every shot with people, and fixes 50's plate (the stand-in's reflection in the poster's glass, production log
+  91); the agent makes each cut by the hybrid. The human sees the results at the M4 gate.

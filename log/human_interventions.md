@@ -358,3 +358,11 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **On:** the agent's question 1 after production log 90 (`review/m4/people_hybrid.jpg`): (a) the hybrid, starting with a
   motion test on 51; (b) a third Blender round; (c) Blender as it is, hidden by darker light and softer focus.
 - **Done:** decisions 41.
+
+## 32. 2026-12-23 — The hybrid rolled out, hands first
+
+- **What (verbatim):** "Yes, but before you do, have it fix the hands. They are in a very unnatural pose that carries through
+  into the generations."
+- **On:** the agent's question after production log 94: roll the hybrid out to every shot with people, starting with Codex's
+  passes (`review/m4/hybrid_51a_s101_full.mp4`).
+- **Done:** decisions 42.
