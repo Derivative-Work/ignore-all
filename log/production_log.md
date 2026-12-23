@@ -1979,3 +1979,29 @@ Human interventions 6.
   her hair drawn back. All four keep a fault of the plate: the poster's glass reflects the grey stand-in's hand as it taps
   (a pale shape over the poster from about frame 58 to 66, in `plates/50/motion/` itself). For Codex: render 50's plate with
   the stand-in hidden from reflections.
+
+## 92. 2026-12-23 — Codex m4_07: the house light of a show, the silhouettes, and the passes for the hybrid
+
+- **Run:** `bash scratch/codex/run_m4_07.sh` (the club session; prompt `log/prompts/codex/m4_07_house_light.md` with
+  `review/m4/people_hybrid.jpg`), 10:23–11:13, exit 0. Answer `log/codex/m4_07_house_light_answer.md`; report
+  `review/m4/house_dark.md`. The turn reports 470.1M input tokens (464.4M cached), 750k output.
+- **GPU through the wrapper:** 16 runs with power records (`log/render_logs/codex_hy_*`), 2,126 s, GPU 53.5 Wh, UPS 158.3 Wh.
+  10 ended 0 and 4 ended 1 (script errors Codex fixed). `hy_glove` ended 139, a Blender crash; `hy_profile` was stopped at
+  27 s (143, killed). `hy_gesture` ended 0 and the wrapper's cleanup then killed a leftover child. Each time the wrapper
+  freed the lock and left nothing running. The last call returned 143 after its render had finished; Codex checked the files.
+  Peak RAM 15.7 GiB, video memory 6.0 GiB.
+- **Code (new):** `blender/club_hybrid.py`, `hybrid_review.py`, `lib/gr_hybrid.py`, `lib/gr_hybrid_mattes.py`. Checked: no
+  subprocess, network or deletion calls; nothing written outside its folders.
+- **The house light** (decisions 41; sheet `review/m4/house_dark.jpg`, frames in `assets/gen/blender/m4/hybrid/look/`): the
+  sconces dimmed, the broad fill cut, warm pools from the table lamps, spill from the stage on the front rows; 14 / 32, 15a /
+  45, 33 / 43, 51 / 1, 51 / 295 and 35 / 135, before and after. The stage's light and cues are unchanged. The agent's view:
+  believable for a house during an act, and the guests nearest the camera still read.
+- **Silhouettes:** the eight close guests' profiles and hairlines reshaped to the references; the man in navy now has a close
+  crop with a hard part and silver temples, and the grey-haired man a brushed-back cut with a short nape. Fingers parted,
+  gloves, collars and lapels corrected; the blue dot on the ivory stole gone.
+- **Passes** (`assets/gen/blender/m4/hybrid/`): 51a, frames 1–61 (beauty 1920x1080, depth 1280x720 with `guides.json`
+  0.81–8.65 m, people and ids 1920x1080, `ids.json`: ten people, the close three as left51, moustache51 and shawl51); 14 / 32
+  (18 people) and 51b / 295 (4), single frames. Codex's checks: 252 images, masks and ids agree, lamps cut the masks. Sheet
+  `review/m4/hybrid_51a.jpg`. 9.0 s a beauty frame and 3.5 s for the three passes; Codex estimates 8.5 GPU hours for the 2,355
+  frames with people. No green in any beauty or look frame (`scratch/m3rev/still_green.py`).
+- **Next:** the hybrid's motion test on 51a (`scripts/m4_hybrid.py`).

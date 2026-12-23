@@ -171,3 +171,37 @@
 2026-12-23T09:23:29-05:00	2026-12-23T09:25:29-05:00	0	ref_seats	blender/people_look2.py	job=ref_seats views=51b,grey51,bob51 out=assets/gen/blender/m4/people_test2 device=gpu
 2026-12-23T09:25:39-05:00	-	started	ref_house	blender/people_look2.py	job=ref_house views=14,blue,glass,redstole,51,left51,moustache51,shawl51 out=assets/gen/blender/m4/people_test2 device=gpu
 2026-12-23T09:25:39-05:00	2026-12-23T09:28:45-05:00	0	ref_house	blender/people_look2.py	job=ref_house views=14,blue,glass,redstole,51,left51,moustache51,shawl51 out=assets/gen/blender/m4/people_test2 device=gpu
+2026-12-23T10:30:18-05:00	-	started	hy_lamps	blender/club_hybrid.py	job=hy_lamps views=51a,14,15a,33 width=976 spp=14 mode=beauty out=scratch/hybrid/hy_lamps device=gpu
+2026-12-23T10:30:18-05:00	2026-12-23T10:31:31-05:00	1	hy_lamps	blender/club_hybrid.py	job=hy_lamps views=51a,14,15a,33 width=976 spp=14 mode=beauty out=scratch/hybrid/hy_lamps device=gpu
+2026-12-23T10:31:43-05:00	-	started	hy_pool	blender/club_hybrid.py	job=hy_pool views=51a,14,15a,33 width=1024 spp=16 out=scratch/hybrid/hy_pool device=gpu
+2026-12-23T10:31:43-05:00	2026-12-23T10:33:35-05:00	0	hy_pool	blender/club_hybrid.py	job=hy_pool views=51a,14,15a,33 width=1024 spp=16 out=scratch/hybrid/hy_pool device=gpu
+2026-12-23T10:34:07-05:00	-	started	hy_rail	blender/club_hybrid.py	job=hy_rail views=51b out=scratch/hybrid/hy_rail device=gpu
+2026-12-23T10:34:07-05:00	2026-12-23T10:35:42-05:00	0	hy_rail	blender/club_hybrid.py	job=hy_rail views=51b out=scratch/hybrid/hy_rail device=gpu
+2026-12-23T10:36:35-05:00	-	started	hy_spot	blender/club_hybrid.py	job=hy_spot views=35 mode=beauty out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T10:36:35-05:00	2026-12-23T10:37:26-05:00	1	hy_spot	blender/club_hybrid.py	job=hy_spot views=35 mode=beauty out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T10:38:09-05:00	-	started	hy_house	blender/club_hybrid.py	job=hy_house views=51a,14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T10:38:09-05:00	2026-12-23T10:40:23-05:00	0	hy_house	blender/club_hybrid.py	job=hy_house views=51a,14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T10:41:11-05:00	-	started	hy_chorus	blender/club_hybrid.py	job=hy_chorus views=51a frames=1:61 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T10:41:11-05:00	2026-12-23T10:55:20-05:00	0	hy_chorus	blender/club_hybrid.py	job=hy_chorus views=51a frames=1:61 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T10:55:27-05:00	-	started	hy_front	blender/club_hybrid.py	job=hy_front views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T10:55:27-05:00	2026-12-23T10:57:25-05:00	0	hy_front	blender/club_hybrid.py	job=hy_front views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T10:57:35-05:00	-	started	hy_booth	blender/club_hybrid.py	job=hy_booth views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T10:57:35-05:00	2026-12-23T10:59:12-05:00	0	hy_booth	blender/club_hybrid.py	job=hy_booth views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T10:59:20-05:00	-	started	hy_glove	blender/club_hybrid.py	job=hy_glove views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T10:59:20-05:00	2026-12-23T11:00:33-05:00	139	hy_glove	blender/club_hybrid.py	job=hy_glove views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:00:45-05:00	-	started	hy_spotlight	blender/club_hybrid.py	job=hy_spotlight views=35 mode=beauty out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:00:45-05:00	2026-12-23T11:01:36-05:00	0	hy_spotlight	blender/club_hybrid.py	job=hy_spotlight views=35 mode=beauty out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:01:45-05:00	-	started	hy_ringside	blender/club_hybrid.py	job=hy_ringside views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:01:45-05:00	2026-12-23T11:03:43-05:00	0	hy_ringside	blender/club_hybrid.py	job=hy_ringside views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:03:51-05:00	-	started	hy_profile	blender/club_hybrid.py	job=hy_profile views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:03:51-05:00	2026-12-23T11:04:18-05:00	143	hy_profile	blender/club_hybrid.py	job=hy_profile views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:03:51-05:00	2026-12-23T11:04:18-05:00	killed	hy_profile	blender/club_hybrid.py	job=hy_profile views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:04:43-05:00	-	started	hy_taper	blender/club_hybrid.py	job=hy_taper views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:04:43-05:00	2026-12-23T11:05:48-05:00	1	hy_taper	blender/club_hybrid.py	job=hy_taper views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:06:03-05:00	-	started	hy_comb	blender/club_hybrid.py	job=hy_comb views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:06:03-05:00	2026-12-23T11:07:08-05:00	1	hy_comb	blender/club_hybrid.py	job=hy_comb views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:07:38-05:00	-	started	hy_nape	blender/club_hybrid.py	job=hy_nape views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:07:38-05:00	2026-12-23T11:09:13-05:00	0	hy_nape	blender/club_hybrid.py	job=hy_nape views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:09:22-05:00	-	started	hy_gesture	blender/club_hybrid.py	job=hy_gesture views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:09:22-05:00	2026-12-23T11:11:20-05:00	0	hy_gesture	blender/club_hybrid.py	job=hy_gesture views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T11:09:22-05:00	2026-12-23T11:11:20-05:00	killed	hy_gesture	blender/club_hybrid.py	job=hy_gesture views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
