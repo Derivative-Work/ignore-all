@@ -1805,3 +1805,23 @@ Human interventions 6.
   Codex). `m4vg_8a` was stopped by Codex's command time limit after 47 s: the wrapper of production log 82 stopped its Blender,
   wrote the end line (143) and the `killed` line and kept the power record, and the 24 frames it had written all decode; Codex
   resumed from 25 (`m4vg_8resume`, `m4vg_8b`, `m4vg_8c`). Production renders 443 s; peak video memory 3.9 GB.
+
+## 85. 2026-12-23 — 12 made with the depth guide; 8 and 12 matted and composited; the review video with all nine of her shots
+
+- **Command:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_guided_12 '.venv/bin/python -I scripts/m4_guided.py m4_12
+  --seeds 100,101' '.venv/bin/python -I scripts/m4_composite.py matte 8 12 --seeds 100,101'`: takes
+  `assets/gen/clips/m4_12/m4_12_s{100,101}.mp4` (121 frames, 44 s and 30 s; in `log/prompts/clips.md`, the prompt in
+  `log/prompts/clips/m4_12.txt`) and the SAM mattes of 8's two LongCat takes and 12's two (12–21 s each). 176 s, GPU 15.9 Wh, peak
+  580 W, video memory 31.9 GB, UPS 23.4 Wh (4 readings failed); RAM never under 26.7 GB available.
+- **Seen (`review/m4/guided_m4_12.jpg`):** the guide holds. In both takes the board rises on the plate's beat, her left foot crosses
+  at 70 and the right at 99, in black patent shoes, and the look is photographic. LTX's own board sometimes misspells its stencil;
+  it is thrown away with everything outside her matte, and the plate's board, lettered from `config/signs.json`, is the one seen.
+- **Composite:** `.venv/bin/python -I scripts/m4_composite.py comp 8 12 --seeds 100,101` → `assets/gen/m4/comp/m4_{8,12}_*/`;
+  sheet `review/m4/comp_m4_verse1.jpg` (12 at 52, 66, 70, 75, 84, 96, 99, 112; 8 at 30, 100, 160). Where the board passes in front
+  of her back foot (84) it covers it, because SAM left out what LTX's board hid. No green in any; at most one flash transition in
+  24 frames; her matte's area moves with her walk in 12 (0.85–1.20 of its median), with one jump over 8%, between 12 s100's first
+  two frames, where the take leaves the still; none in 8.
+- **For the gate:** 8's takes sing to the room and only glance toward the puppet at the end, where the plate turns her head; the
+  guided route could give the turn (the guides for 8 are made), but without lip sync.
+- **Working picks** (`config/picks.json` "takes"): 8 s100, 12 s101. **Review:** `review/m4/m4_her.mp4` made again with 8 and 12
+  (53.0 s, 9 shots; the first in `archive/m4/review_r1/`).
