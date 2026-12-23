@@ -1540,3 +1540,20 @@ Human interventions 6.
 - **Falls short:** 5's plate is frozen: nothing moves except one change near frame 40, not even the owner breathing. In 15b
   the palm passes so close before the lens at 87 that it reads almost as a touch. The stand-in's face, hair and tailoring are
   approximate, as asked (generation replaces her). 51's crowd beats wait for the next brief.
+
+## 74. 2026-12-22 — M4's generation prepared: her masks, the inpainted stills' recipes, the lip-sync configs (decisions 37)
+
+- **Masks:** `scripts/m4_masks.py` (new): where a plate's key frame with the stand-in differs from the clean one, keeping the part
+  that holds her head mark, inside a box round her marks (her image in the microphone's and the probe's chrome and her long
+  shadow are left out), grown 3% of the height and feathered. `.venv/bin/python -I scripts/m4_masks.py 4:1 7:1 15:1 23:1 36:1 47:1
+  51:155` → `assets/gen/stills/m4_masks/<shot>_<frame>.png` and `_check.jpg`; 4.8% (7) to 25.0% (51) of the frame.
+- **Stills:** `config/stills.json` stage `m4`, items `m4_4`, `m4_7`, `m4_15`, `m4_23`, `m4_36`, `m4_47`, `m4_51`: FLUX.2 [dev]
+  at 1280x720, from the stand-in key frame (`init`), redrawing only her mask (`denoise` 0.9), her face from `hyp_a` (image 1),
+  four takes each (seeds 100 to 103). The envelopes (23) and the deck (47) are drawn with her, blank.
+- **Lip sync:** `scripts/m4_lipsync_configs.py` (new) → `config/lipsync_m4_{4,15,23,47,51}.json` for `scripts/lipsync_test.py`:
+  M2's approved LongCat run (720p, gated), the clip the shot's span (51: frames 150 to 345, for its two face windows), the
+  mouth driven only by her words, so the crowd's shouts on the same stem stay silent. The still is take s100 until the human's
+  pick.
+- **Not yet:** 7 and 36 (and verse 1's 12) go to LTX-2.3; `scripts/clips.py` is Sitting On It's and needs its inputs and masks
+  made for these plates. 8 and 12 need stand-in plates from the verse-1 session; 5 shows only her arm (a Blender arm, like
+  15b's hand, is the agent's proposal). Nothing runs on the GPU until Codex's `m4_02` ends.

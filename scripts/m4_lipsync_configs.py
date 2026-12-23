@@ -1,0 +1,77 @@
+"""M4: one LongCat config per lip-synced shot of the Hypnotist (decisions 37), for scripts/lipsync_test.py, from
+timing/map.json (the shot's span, in song seconds) and timing/words.json (her words: "voice" spans where the gated lead
+stem drives the mouth; the crowd's shouts on the same stem stay silent). The model and the run are M2's approved ones
+(720p, gated; config/lipsync_shot8.json). "still" is the shot's picked M4 still (config/picks.json, item m4_<shot>);
+until it is picked, the config names take s100 and says so.
+Writes config/lipsync_m4_<shot>.json.
+Usage: .venv/bin/python -I scripts/m4_lipsync_configs.py
+"""
+import json
+from pathlib import Path
+
+BASE = json.load(open("config/lipsync_shot8.json"))
+MAP = {s["id"]: s for s in json.load(open("timing/map.json"))["shots"]}
+WORDS = json.load(open("timing/words.json"))["lines"]
+PICKS = json.load(open("config/picks.json"))["stills"]
+FPS, OFFSET = 24, 5.0  # edit time = song time + 5 s
+
+WHO = ("A woman of about forty-five with chestnut-red hair set in short waves, in an ivory dinner jacket with a black "
+       "satin shawl collar over a black silk blouse")
+ROOM = ("on the stage of a late-1950s supper club, a deep red velvet curtain behind her and the band in silhouette, out "
+        "of focus")
+SHOTS = {
+    # shot: (first and last frame of the shot to cover, prompt)
+    "4": ((1, 81), f"{WHO} stands in a warm spotlight beside a chrome microphone {ROOM}, and speaks to the audience, calm "
+                   "and amused. Medium shot, still camera."),
+    "15": ((1, 88), f"{WHO} stands in a warm spotlight {ROOM}, and sings softly and persuasively to someone just out of "
+                    "the picture, looking a little down. Close shot, still camera."),
+    "23": ((1, 47), f"{WHO} stands in a warm spotlight {ROOM}, holding a fan of sealed plain envelopes, and speaks "
+                    "invitingly, with a mischievous look. Medium shot, still camera."),
+    "47": ((1, 130), f"{WHO} stands in a warm spotlight {ROOM}, holding a deck of cards face-down, and fans the cards out "
+                     "as she speaks, teasing and determined. Medium shot, still camera."),
+    "51": ((150, 345), f"{WHO} stands in a warm spotlight {ROOM}, and sings intently, looking down at someone just "
+                       "before her with a hypnotist's steady gaze. Close shot, still camera."),
+}
+
+
+def song_time(shot, frame):
+    s = MAP[shot]
+    return round((s["start_frame"] + frame - 1) / FPS - OFFSET, 3)
+
+
+def main():
+    for shot, ((f0, f1), prompt) in SHOTS.items():
+        a, b = song_time(shot, f0), song_time(shot, f1 + 1)
+        spans, text = [], []
+        for line in WORDS:
+            if line["part"] != "hypnotist":
+                continue
+            for w in line["words"]:
+                if a - 0.05 <= w["start"] < b:
+                    s, e = max(a, w["start"] - 0.04), min(b, w["end"] + 0.06)
+                    if spans and s - spans[-1][1] < 0.35:
+                        spans[-1][1] = round(e, 3)
+                    else:
+                        spans.append([round(s, 3), round(e, 3)])
+                    text.append(w["w"])
+        item = f"m4_{shot}"
+        pick = PICKS.get(item)
+        cfg = {
+            "_doc": (f"M4, shot {shot} (scripts/m4_lipsync_configs.py; decisions 37): frames {f0} to {f1} of the shot, song "
+                     f"seconds {a} to {b}; voice = her words, so the crowd on the same stem is silent. "
+                     + ("" if pick else "The still is take s100 until the human's pick is in config/picks.json.")),
+            "lead_stem": BASE["lead_stem"],
+            "song": BASE["song"],
+            "clip": {"id": item, "line": " ".join(text), "start": a, "end": b, "voice": spans,
+                     "shot_frames": [f0, f1]},
+            "still": f"assets/gen/stills/{item}/{pick or item + '_s100'}.png",
+            "prompt": prompt,
+            "model": BASE["model"],
+            "runs": [r for r in BASE["runs"] if r["name"] == "720p_gated"],
+        }
+        Path(f"config/lipsync_{item}.json").write_text(json.dumps(cfg, indent=1, ensure_ascii=False) + "\n")
+        print(item, a, b, round(b - a, 2), "s", spans, "|", " ".join(text))
+
+
+if __name__ == "__main__":
+    main()
