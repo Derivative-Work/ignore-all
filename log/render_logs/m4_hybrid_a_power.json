@@ -1,0 +1,108 @@
+{
+  "name": "m4_hybrid_a",
+  "run": {
+    "window": [
+      "2026-12-23T11:14:19-05:00",
+      "2026-12-23T11:32:27-05:00"
+    ],
+    "seconds": 1088.4,
+    "gpu": {
+      "energy_wh": 157.11,
+      "samples": 1089,
+      "peak_power_w": 583.03,
+      "mean_power_w": 519.2,
+      "peak_mem_mib": 32048.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 209.891,
+      "samples": 1057,
+      "failed_samples": 4,
+      "peak_power_w": 765.0,
+      "mean_power_w": 707.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T11:14:29-05:00",
+        "2026-12-23T11:22:52-05:00"
+      ],
+      "seconds": 503.0,
+      "gpu": {
+        "energy_wh": 71.509,
+        "samples": 503,
+        "peak_power_w": 565.35,
+        "mean_power_w": 512.2,
+        "peak_mem_mib": 31092.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 96.503,
+        "samples": 503,
+        "failed_samples": 0,
+        "peak_power_w": 747.0,
+        "mean_power_w": 694.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py --stage hybrid"
+    },
+    {
+      "window": [
+        "2026-12-23T11:22:55-05:00",
+        "2026-12-23T11:31:45-05:00"
+      ],
+      "seconds": 530.0,
+      "gpu": {
+        "energy_wh": 82.464,
+        "samples": 530,
+        "peak_power_w": 583.03,
+        "mean_power_w": 560.3,
+        "peak_mem_mib": 32048.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 107.747,
+        "samples": 529,
+        "failed_samples": 2,
+        "peak_power_w": 765.0,
+        "mean_power_w": 737.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_29.json"
+    },
+    {
+      "window": [
+        "2026-12-23T11:31:48-05:00",
+        "2026-12-23T11:32:18-05:00"
+      ],
+      "seconds": 30.0,
+      "gpu": {
+        "energy_wh": 2.397,
+        "samples": 30,
+        "peak_power_w": 566.32,
+        "mean_power_w": 290.5,
+        "peak_mem_mib": 4710.0,
+        "peak_util_pct": 92.0
+      },
+      "ups": {
+        "energy_wh": 3.723,
+        "samples": 12,
+        "failed_samples": 0,
+        "peak_power_w": 765.0,
+        "mean_power_w": 471.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_composite.py matte 29 --seeds 100,101"
+    }
+  ]
+}

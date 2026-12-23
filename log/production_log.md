@@ -2005,3 +2005,30 @@ Human interventions 6.
   `review/m4/hybrid_51a.jpg`. 9.0 s a beauty frame and 3.5 s for the three passes; Codex estimates 8.5 GPU hours for the 2,355
   frames with people. No green in any beauty or look frame (`scratch/m3rev/still_green.py`).
 - **Next:** the hybrid's motion test on 51a (`scripts/m4_hybrid.py`).
+
+## 93. 2026-12-23 — The hybrid's motion test on 51a, and 29's lip sync from its LTX take
+
+- **Batch `m4_hybrid_a`:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_hybrid_a '.venv/bin/python -I
+  scripts/stills.py --stage hybrid' '.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config
+  config/lipsync_m4_29.json' '.venv/bin/python -I scripts/m4_composite.py matte 29 --seeds 100,101'`, after `scripts/m4_hybrid.py
+  prep 51a` (Codex's people mask of 51a / 1 grown 8 px, 52.8% of the frame → `assets/gen/stills/m4_masks/hyb_51a_001_people.png`).
+  1,088 s; GPU 157.1 Wh, peak 583 W, 31.2 GiB; UPS 209.9 Wh (4 failed readings); lowest free RAM 28.6 GB.
+- **51a's first frame** (`config/stills.json` hyb_51a: Codex's beauty frame, the people redrawn at denoise 0.75 on the three
+  guests' sheets, 4 takes → `assets/gen/stills/hyb_51a/`): s102 rejected (two heads on the woman in burgundy); s100's man on
+  the left smiles rather than shouts; s103 has a blur at the left edge. Pick s101. Green: at most 2 scattered pixels.
+- **Motion:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_hybrid_b '.venv/bin/python -I scripts/m4_guided.py
+  hyb_51a --seeds 100,101'` (`config/clips.json` guided.hyb_51a: the pick as first frame, Codex's depth as the IC-LoRA's guide,
+  65 frames; the entry's own camera and still sentences) → `assets/gen/clips/hyb_51a/hyb_51a_s{100,101}.mp4` (29 s and 15 s).
+  63 s; GPU 5.1 Wh; UPS 8.3 Wh.
+- **Composite:** `.venv/bin/python -I scripts/m4_hybrid.py comp 51a --seeds 100,101` (new; the take inside Codex's people mask
+  grown 8 px and feathered 6, Blender's room outside) → `assets/gen/m4/hybrid/51a/s{100,101}/`, `review/m4/hybrid_51a_s{100,101}.mp4`
+  (Blender | take | composite) and `_full.mp4` (full size, the edit's sound). `r4_check`: no green, no flashes.
+- **Result:** the motion holds. Across the 61 frames each guest stays the same person and follows Blender's poses (the arms rise
+  on the shout), and they read as photographed. Faults, all from the first frame: a shapeless bare-skin form where a guest
+  stands behind the man in navy; the back rows filled with brightly lit, smiling people, against the dark house; a red glow
+  on the woman's dress under the shawl. Next: two tiers from Codex's ids, the guests with references redrawn on their sheets,
+  everyone else only lightly, so the rows behind keep Blender's dark.
+- **29's lip sync** (production log 91): the two LongCat takes from frame 70 of the LTX composite `m4_29_s100` (263–266 s each),
+  their mattes, and `.venv/bin/python -I scripts/m4_composite.py comp 29 --seeds 100,101`. The same woman at the same size on
+  both sides of the view through the glasses; she turns to us and sings the line. `r4_check`: no green; at most 2 flash
+  transitions in 24 frames.

@@ -1,5 +1,5 @@
 {
- "_doc": "M4 (decisions 37): LTX-2.3 clips of the Hypnotist's action shots, where she is small in the frame and acts more than she speaks (scripts/clips.py, adapted from Sitting On It's; the model settings are that project's). 'comp' is her inpainted still's item in config/picks.json; 'crop' takes the still's 1280x720 to the model's 1280x704 (8 px off the top and the bottom; the composite puts it back at y 8). Mode 'free': the still is the first frame and the clip goes where the prompt goes. 'hold' (default): everything outside her mask ('hold_mask', from scripts/m4_masks.py, grown by 'hold_dilate' still px) is held to the still in every frame, so the room, the band and the probe can't drift or move: they come from the moving plate, under her matte. 'frames' is the shot's length rounded up to 8k+1. The distilled checkpoint runs at CFG 1, where the negative prompt has no effect (Sitting On It's production log 18). Seeds from config/seeds.json m4_clips. 'guided' (scripts/m4_guided.py, production log 83): takes steered by the stand-in's depth pass from Codex's scene through the union-control IC-LoRA, her picked still as the first frame; 'frames' is the take (8k+1, the guide padded with its last frame), 'shot_frames' the shot. m4_29 and m4_50 are guided too (decisions 39); 29's guide runs on the pavement camera through the opera glasses' cut, which the composite takes out.",
+ "_doc": "M4 (decisions 37): LTX-2.3 clips of the Hypnotist's action shots, where she is small in the frame and acts more than she speaks (scripts/clips.py, adapted from Sitting On It's; the model settings are that project's). 'comp' is her inpainted still's item in config/picks.json; 'crop' takes the still's 1280x720 to the model's 1280x704 (8 px off the top and the bottom; the composite puts it back at y 8). Mode 'free': the still is the first frame and the clip goes where the prompt goes. 'hold' (default): everything outside her mask ('hold_mask', from scripts/m4_masks.py, grown by 'hold_dilate' still px) is held to the still in every frame, so the room, the band and the probe can't drift or move: they come from the moving plate, under her matte. 'frames' is the shot's length rounded up to 8k+1. The distilled checkpoint runs at CFG 1, where the negative prompt has no effect (Sitting On It's production log 18). Seeds from config/seeds.json m4_clips. 'guided' (scripts/m4_guided.py, production log 83): takes steered by the stand-in's depth pass from Codex's scene through the union-control IC-LoRA, her picked still as the first frame; 'frames' is the take (8k+1, the guide padded with its last frame), 'shot_frames' the shot. m4_29 and m4_50 are guided too (decisions 39); 29's guide runs on the pavement camera through the opera glasses' cut, which the composite takes out. guided.hyb_*: the hybrid's motion (decisions 41): the redrawn first frame carried through the clip on Codex's depth; an entry's own camera and still_sentence replace the shared ones.",
  "model": {
   "ckpt": "ltx-2.3-22b-distilled-fp8.safetensors",
   "text_encoder": "gemma_3_12B_it_fp4_mixed.safetensors",
@@ -91,6 +91,20 @@
    "guide_strength": 1.0,
    "ic_strength": 1.0,
    "prompt": "Under a warm lamp at a theatre's front, beside a framed poster in a glass case on a dark brick wall, the woman with chestnut-red hair in short waves, in an ivory dinner jacket with a black satin shawl collar, a black silk blouse and black trousers stands half turned toward the poster and sings to us with a knowing look. She taps the poster's glass twice with one finger, then lowers her hand."
+  },
+  "hyb_51a": {
+   "comp": "hyb_51a",
+   "shot": "51a",
+   "frames": 65,
+   "shot_frames": 61,
+   "depth": "assets/gen/blender/m4/hybrid/51a/depth",
+   "mask": "assets/gen/blender/m4/hybrid/51a/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The guests are on their feet in the dim house light, lit by the small lamps on their tables, shouting together toward the stage with their arms raised: the young man on the left with light-brown hair in a charcoal suit, the Black man with greying temples and a moustache in a navy suit behind him, and the woman in a burgundy dress with an aubergine silk shawl on the right. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Everyone stays in their place; no one enters or leaves, and nothing passes in front of the camera."
   }
  }
 }

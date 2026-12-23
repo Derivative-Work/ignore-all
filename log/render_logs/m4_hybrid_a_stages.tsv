@@ -1,0 +1,4 @@
+start	end	stage
+2026-12-23T11:14:29-05:00	2026-12-23T11:22:52-05:00	.venv/bin/python -I scripts/stills.py --stage hybrid
+2026-12-23T11:22:55-05:00	2026-12-23T11:31:45-05:00	.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_29.json
+2026-12-23T11:31:48-05:00	2026-12-23T11:32:18-05:00	.venv/bin/python -I scripts/m4_composite.py matte 29 --seeds 100,101
