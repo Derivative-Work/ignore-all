@@ -395,3 +395,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   gesture (a hand held palm-out by a face with the elbow pinned; a forearm across the belly with the hand hanging limp; an
   arm held straight out sideways or flat over a lamp; hands hovering in front of the chest), held almost still for the
   whole shot. The rollout's frames of 15a show the same. Decisions 43.
+
+## 36. 2026-12-23 — 51a's arms approved; the rollout goes on
+
+- **What (verbatim):** "Much better, keep going"
+- **On:** `review/m4/hybrid_51a_s100_full.mp4` (production log 100): Codex m4_10's arms through the hybrid, with the shawl
+  drawn as Blender has it and a keyframe at frame 33 for her face.
+- **Done:** the gate of decisions 43 is passed. Codex m4_11 renders the hybrid's passes for every other shot with people,
+  with m4_10's arms, m4_09's warm skin and gloves, and 50's plate without the stand-in in reflections; the agent then makes
+  each clip by the hybrid, with keyframes where faces start hidden or a clip runs long (production log 100).
