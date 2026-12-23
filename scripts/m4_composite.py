@@ -8,8 +8,11 @@
 2. comp (CPU): for each frame of the shot the take covers, the plate's moving frame (960x540, scaled to 1280x720) under
    the take's frame at the same moment (LongCat is 25 fps, so frames are matched by time; LTX is 24 fps, 1280x704 at
    y 8; 12's take is steered by the stand-in's depth, scripts/m4_guided.py), through her matte, closed with its small holes filled, eroded 1 px and feathered. 51 is laid only into its face window (Codex's cut list); its other
-   frames are the plate as assembled for the cut (scripts/livetest_cut.py). → assets/gen/m4/comp/<take>/<shot>_NNN.png,
-   and review/m4/<take>_move.mp4 with the edit's sound over the shot.
+   frames are the plate as assembled for the cut (scripts/livetest_cut.py). 29 and 50 have both kinds of take
+   (decisions 39). 29 cuts to the opera glasses' view for frames 20-45 (Codex's cuts.json; plates/29/pov/motion), where
+   she isn't laid in; its LongCat take covers 46-101, and its frames 1-19 are the working LTX take's (config/picks.json
+   "takes", m4_29_open). → assets/gen/m4/comp/<take>/<shot>_NNN.png, and review/m4/<take>_move.mp4 with the edit's
+   sound over the shot.
 Usage: .venv/bin/python -I scripts/m4_composite.py matte|comp [shot ...] [--seeds 100,101]
 """
 import argparse
@@ -37,38 +40,45 @@ SOUND = ROOT / "edit/audio/ignore-all-edit-nofallback.wav"
 COMFY_INPUT = Path.home() / "ComfyUI/input"
 SAM3 = "sam3.1_multiplex_fp16.safetensors"
 W, H = 1280, 720
-PROPS = {"23": ["envelopes"], "47": ["playing cards"]}
-LTX = {"7", "12", "36"}
-LIPSYNC = {"4", "8", "15", "23", "47", "51"}
+PROPS = {"23": ["envelopes"], "29": ["binoculars"], "47": ["playing cards"]}
+LTX = {"7", "12", "29", "36", "50"}
+LIPSYNC = {"4", "8", "15", "23", "29", "47", "50", "51"}
 
 
 def takes(shot, seeds):
+    out = []
     if shot in LTX:
-        return [(CLIPS / f"m4_{shot}" / f"m4_{shot}_s{s}.mp4", s) for s in seeds]
-    return [(LONGCAT / f"m4_{shot}_720p_gated_s{s}.mp4", s) for s in seeds]
+        out += [(CLIPS / f"m4_{shot}" / f"m4_{shot}_s{s}.mp4", s) for s in seeds]
+    if shot in LIPSYNC:
+        out += [(LONGCAT / f"m4_{shot}_720p_gated_s{s}.mp4", s) for s in seeds]
+    return out
 
 
-def first_frame(shot):
-    if shot in LTX:
+def is_ltx(take):
+    return take.parent.parent == CLIPS
+
+
+def first_frame(shot, take):
+    if is_ltx(take):
         return 1
     return json.load(open(ROOT / f"config/lipsync_m4_{shot}.json"))["clip"].get("shot_frames", [1])[0]
 
 
-def take_index(shot, f):
+def take_index(shot, take, f):
     """The take's frame at shot frame f, by time."""
-    if shot in LTX:
+    if is_ltx(take):
         return f - 1
     clip = json.load(open(ROOT / f"config/lipsync_m4_{shot}.json"))["clip"]
     t = (MAP[shot]["start_frame"] + f - 1) / 24 - 5.0
     return round((t - clip["start"]) * 25)
 
 
-def head_mark(shot, f):
+def head_mark(shot, f, ltx):
     marks = json.load(open(PLATES / shot / "marks.json"))["frames"]
     near = min(marks.values(), key=lambda m: abs(m["frame"] - f))
     x, y = near["pixels"]["head"]
     x, y = x * W / 1920, y * H / 1080
-    return (x, y - 8) if shot in LTX else (x, y)
+    return (x, y - 8) if ltx else (x, y)
 
 
 def track_graph(video, prefix, words, n_obj=4):
@@ -108,7 +118,7 @@ def matte(shot, take, seed, n_obj=4):
                               for i, im in enumerate(ims)])
                 if m.any():
                     objs.append((j, m))
-    hx, hy = head_mark(shot, first_frame(shot))
+    hx, hy = head_mark(shot, first_frame(shot, take), is_ltx(take))
     women = [m for j, m in objs if j == 0]
     if not women:
         raise SystemExit(f"{take.name}: SAM found no woman")
@@ -156,24 +166,44 @@ def read_frames(video):
         out.append(im)
 
 
+def cut_plate(shot, f):
+    """The plate a shot frame is cut to, from Codex's cuts.json; the shot's own if it has none."""
+    path = PLATES / shot / "cuts.json"
+    if not path.exists():
+        return shot
+    return next(c["plate"] for c in json.load(open(path))["cuts"] if c["first"] <= f <= c["last"])
+
+
 def plate_frame(shot, f):
     if shot == "51":
         p = ROOT / "scratch/livetest/seq51" / f"51_{f:03d}.png"
+    elif cut_plate(shot, f) == "pov":
+        p = PLATES / shot / "pov/motion" / f"{shot}_{f:03d}.png"
     else:
         p = PLATES / shot / "motion" / f"{shot}_{f:03d}.png"
     return cv2.resize(cv2.imread(str(p)), (W, H), interpolation=cv2.INTER_CUBIC)
 
 
-def window(shot):
-    """The shot frames her take is laid into."""
+def window(shot, take):
+    """The shot frames her take is laid into: not where the shot cuts away to another plate."""
     n = MAP[shot]["frames"]
     if shot == "51":
         cuts = json.load(open(M4 / "51/cuts.json"))["cuts"]
         return [f for c in cuts if c["subject"] == "face" for f in range(c["first"], c["last"] + 1)]
-    if shot in LIPSYNC:
+    if is_ltx(take):
+        frames = range(1, n + 1)
+    else:
         f0, f1 = json.load(open(ROOT / f"config/lipsync_m4_{shot}.json"))["clip"]["shot_frames"]
-        return list(range(f0, f1 + 1))
-    return list(range(1, n + 1))
+        frames = range(f0, f1 + 1)
+    return [f for f in frames if cut_plate(shot, f) == shot]
+
+
+def opening(shot, take):
+    """29's LongCat takes start at 46: its frames 1-19 are the working LTX take's composite."""
+    if shot != "29" or is_ltx(take):
+        return None
+    pick = json.load(open(ROOT / "config/picks.json")).get("takes", {}).get("m4_29_open", "m4_29_s100")
+    return COMP / pick
 
 
 def comp(shot, take, seed):
@@ -181,13 +211,17 @@ def comp(shot, take, seed):
     frames = read_frames(take)
     out = COMP / take.stem
     out.mkdir(parents=True, exist_ok=True)
-    inside = set(window(shot))
+    inside, head = set(window(shot, take)), opening(shot, take)
     for f in range(1, MAP[shot]["frames"] + 1):
         base = plate_frame(shot, f)
-        k = take_index(shot, f)
+        if head and f < min(inside) and cut_plate(shot, f) == shot:
+            base = cv2.imread(str(head / f"{shot}_{f:03d}.png"))
+            if base is None:
+                raise SystemExit(f"{take.stem}: {head.name} is not composited yet")
+        k = take_index(shot, take, f)
         if f in inside and 0 <= k < min(len(frames), len(m)):
             im, a = frames[k], clean(m[k]).astype(np.uint8) * 255
-            if shot in LTX:  # 1280x704 at y 8 of the 1280x720 frame
+            if is_ltx(take):  # 1280x704 at y 8 of the 1280x720 frame
                 full_im, full_a = base.copy(), np.zeros((H, W), np.uint8)
                 full_im[8:712], full_a[8:712] = cv2.resize(im, (W, 704)), cv2.resize(a, (W, 704))
                 im, a = full_im, full_a

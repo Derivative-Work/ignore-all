@@ -580,3 +580,46 @@ unheard. M4 makes no take for it.
 - **51's watch** is held by the same bare hand (not a gloved one, as decisions 37 had it): `hyp_a` wears no gloves.
 - `timing/map.json` and `edit/audio_edl.md` made again; the edit's sound is unchanged (the same hash) and the edit stays 8,895
   frames. The brief's shot list (the Claude Doc) gets 15b as a suggestion with M4's other changes.
+
+## 39. 2026-12-23 — Which model makes her in each shot, as the plates turned out (agent; for the human at the M4 gate)
+
+Decisions 37 gave LongCat-Video-Avatar to the shots where she sings or speaks (4, 5, 7, 8, 15, 23, 47) and LTX-2.3 to those where
+she only acts (12, 29, 36, 50, 51's watch). The plates (production logs 73, 75, 81) show what each shot actually holds:
+
+- **7: LTX-2.3, not LongCat.** It's a wide: her head is about 25 px tall at 1280x720, so a lip sync wouldn't read. She says "Aren't
+  we all, darling" in the shot's first second and then beckons the probe to the stool, which is what the shot is about. LongCat
+  animates a face and can't be steered to a beckon. Made free from her still (production log 80) and, once Codex has made 7's
+  depth guide, also steered by the stand-in's beckon (`scripts/m4_guided.py`).
+- **12: LTX-2.3 steered by the stand-in's depth** (production logs 83 and 85): her step over the rising board lands on the plate's
+  timing only that way.
+- **29 and 50: both, two takes each way.** She sings through both ("And the poster never mentions me. Now, darling, how'd they
+  miss?"; "It's on your own poster: you work when they don't"), and both have action (the opera glasses; tapping the poster).
+  LTX steered by the stand-in's depth keeps the action, with a mouth that doesn't follow the words; LongCat keeps the words, with
+  the action left to the prompt. 50's face is three-quarters on to us throughout. 29 shows her back for frames 1–19 and the bill
+  through the glasses for 20–45 (Codex's cut list); her face turns to us from 46, on "Now, darling". So 29's LongCat take covers
+  46–101 from a still at 46, and its frames 1–19 come from the picked LTX take: the change of model falls on the cut from the
+  POV, where it can't be seen.
+- **5: no take of her.** Only her arm is in the frame, pointing from the top right. Like 15b's hand and 51's watch hand
+  (decisions 38), it can stay Blender, or the same steered route can make it photographic. For the gate.
+- **51's watch: Blender,** as decisions 38 has it. Her face cut is LongCat (production log 80).
+
+All of these are four takes a shot, as the plan's M4 row asks.
+
+## 40. 2026-12-23 — The people made photoreal in Blender, after a look test (human interventions 29)
+
+- **The clash:** her face is generated and photographic; the guests, the owner and her hand in 5, 15b and 51 are MakeHuman
+  figures from the series' library (`assets/figures/figures.blend`, built with MPFB), which have always looked CG. Beside her it
+  shows for the first time.
+- **The human's choice:** keep the people in Blender and model them to be photoreal. The crowd's timing, its shouts on the
+  words and its sameness from shot to shot (25, 35, 54, 55) stay as they are; the brief's generated crowd stays set aside
+  (decisions 37).
+- **Codex, look test first** (`m4_05`, the club session): the figures' skin, hair, eyes, faces, mouths and clothes reworked,
+  shown on a few guests in 14's shout and 51's opening frame, the owner from behind and her hand in 15b, at 1920x1080, beside
+  the figures as they are and beside the agent's test frames of the same people generated over the room (as a target, not a
+  source). The human judges the look before any shot is rendered again.
+- **Then, once approved:** every shot with people rendered again: the crowd (14, 15a, 33, 51), the guests elsewhere (25, 35, 54,
+  55 and any frame they're seen in), the owner (5, 6, 22, 32 and wherever else), and her hand (5, 15b, 51's watch).
+- **Shot 5's arm** waits for the approved look, so its old plate goes back in place for now. The depth guides for 7, 29 and 50
+  go ahead in the same run: they don't depend on the look.
+- **The film finish alone doesn't close the gap:** on a test frame it puts the crowd and her in one palette, but the crowd
+  still reads as CG (production log 86).

@@ -1,5 +1,5 @@
 {
- "_doc": "Every random process reads its seed from here by name (CLAUDE.md). main: the hundredth try, where the song cuts out (decisions 3). An item with n takes uses the first n seeds of its list. remotion: named offsets from main (remotion/src/config.ts). Add each list when its stage comes: scripts/stills.py reads \"stills\" and scripts/clips.py \"m3_clips\" (four seeds each, counting on from main). sfx: the reel sounds (decisions 31), one seed a take. tv_static: the club TV's snow (decisions 29). band: the band's small variations (decisions 30).",
+ "_doc": "Every random process reads its seed from here by name (CLAUDE.md). main: the hundredth try, where the song cuts out (decisions 3). An item with n takes uses the first n seeds of its list. remotion: named offsets from main (remotion/src/config.ts). Add each list when its stage comes: scripts/stills.py reads \"stills\" and scripts/clips.py \"m3_clips\" (four seeds each, counting on from main). sfx: the reel sounds (decisions 31), one seed a take. tv_static: the club TV's snow (decisions 29). band: the band's small variations (decisions 30). m4_lipsync: her LongCat takes at M4, four per shot as docs/plan.md's M4 row asks (production log 86); m4_clips the same for her LTX takes.",
  "main": 100,
  "stills": [
   100,
@@ -27,6 +27,12 @@
   102
  ],
  "m4_clips": [
+  100,
+  101,
+  102,
+  103
+ ],
+ "m4_lipsync": [
   100,
   101,
   102,

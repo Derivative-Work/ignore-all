@@ -1,5 +1,5 @@
 {
- "_doc": "M4 (decisions 37): LTX-2.3 clips of the Hypnotist's action shots, where she is small in the frame and acts more than she speaks (scripts/clips.py, adapted from Sitting On It's; the model settings are that project's). 'comp' is her inpainted still's item in config/picks.json; 'crop' takes the still's 1280x720 to the model's 1280x704 (8 px off the top and the bottom; the composite puts it back at y 8). Mode 'free': the still is the first frame and the clip goes where the prompt goes. 'hold' (default): everything outside her mask ('hold_mask', from scripts/m4_masks.py, grown by 'hold_dilate' still px) is held to the still in every frame, so the room, the band and the probe can't drift or move: they come from the moving plate, under her matte. 'frames' is the shot's length rounded up to 8k+1. The distilled checkpoint runs at CFG 1, where the negative prompt has no effect (Sitting On It's production log 18). Seeds from config/seeds.json m4_clips. 'guided' (scripts/m4_guided.py, production log 83): takes steered by the stand-in's depth pass from Codex's scene through the union-control IC-LoRA, her picked still as the first frame; 'frames' is the take (8k+1, the guide padded with its last frame), 'shot_frames' the shot.",
+ "_doc": "M4 (decisions 37): LTX-2.3 clips of the Hypnotist's action shots, where she is small in the frame and acts more than she speaks (scripts/clips.py, adapted from Sitting On It's; the model settings are that project's). 'comp' is her inpainted still's item in config/picks.json; 'crop' takes the still's 1280x720 to the model's 1280x704 (8 px off the top and the bottom; the composite puts it back at y 8). Mode 'free': the still is the first frame and the clip goes where the prompt goes. 'hold' (default): everything outside her mask ('hold_mask', from scripts/m4_masks.py, grown by 'hold_dilate' still px) is held to the still in every frame, so the room, the band and the probe can't drift or move: they come from the moving plate, under her matte. 'frames' is the shot's length rounded up to 8k+1. The distilled checkpoint runs at CFG 1, where the negative prompt has no effect (Sitting On It's production log 18). Seeds from config/seeds.json m4_clips. 'guided' (scripts/m4_guided.py, production log 83): takes steered by the stand-in's depth pass from Codex's scene through the union-control IC-LoRA, her picked still as the first frame; 'frames' is the take (8k+1, the guide padded with its last frame), 'shot_frames' the shot. m4_29 and m4_50 are guided too (decisions 39); 29's guide runs on the pavement camera through the opera glasses' cut, which the composite takes out.",
  "model": {
   "ckpt": "ltx-2.3-22b-distilled-fp8.safetensors",
   "text_encoder": "gemma_3_12B_it_fp4_mixed.safetensors",
@@ -67,6 +67,30 @@
    "guide_strength": 1.0,
    "ic_strength": 1.0,
    "prompt": "On the stage boards near the footlights, the woman with chestnut-red hair in short waves, in an ivory dinner jacket with a black satin shawl collar, a black silk blouse, black trousers and black patent court shoes, looks down at a wooden plank lying on the boards. The plank creaks up from the floor, and she steps over it, first her left foot, then her right, and looks back up as she walks on."
+  },
+  "m4_29": {
+   "comp": "m4_29",
+   "shot": "29",
+   "frames": 105,
+   "shot_frames": 101,
+   "depth": "assets/gen/blender/m4/plates/29/depth",
+   "mask": "assets/gen/blender/m4/plates/29/standin_mask",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "prompt": "At night on a wet city pavement across the street from a theatre's lit marquee, the woman with chestnut-red hair in short waves, in an ivory dinner jacket with a black satin shawl collar, a black silk blouse and black trousers, stands half turned away from us holding a small pair of brass opera glasses. She raises them to her eyes and reads something across the street through them, then lowers them, turns toward us and sings with a wry, puzzled look."
+  },
+  "m4_50": {
+   "comp": "m4_50",
+   "shot": "50",
+   "frames": 113,
+   "shot_frames": 106,
+   "depth": "assets/gen/blender/m4/plates/50/depth",
+   "mask": "assets/gen/blender/m4/plates/50/standin_mask",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "prompt": "Under a warm lamp at a theatre's front, beside a framed poster in a glass case on a dark brick wall, the woman with chestnut-red hair in short waves, in an ivory dinner jacket with a black satin shawl collar, a black silk blouse and black trousers stands half turned toward the poster and sings to us with a knowing look. She taps the poster's glass twice with one finger, then lowers her hand."
   }
  }
 }

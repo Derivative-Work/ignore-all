@@ -1,0 +1,56 @@
+{
+  "name": "m4_stills_v2",
+  "run": {
+    "window": [
+      "2026-12-23T06:26:48-05:00",
+      "2026-12-23T06:37:01-05:00"
+    ],
+    "seconds": 613.2,
+    "gpu": {
+      "energy_wh": 79.91,
+      "samples": 614,
+      "peak_power_w": 584.6,
+      "mean_power_w": 468.4,
+      "peak_mem_mib": 32052.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 117.157,
+      "samples": 449,
+      "failed_samples": 2,
+      "peak_power_w": 855.0,
+      "mean_power_w": 687.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T06:26:58-05:00",
+        "2026-12-23T06:36:53-05:00"
+      ],
+      "seconds": 595.0,
+      "gpu": {
+        "energy_wh": 79.435,
+        "samples": 595,
+        "peak_power_w": 584.6,
+        "mean_power_w": 481.0,
+        "peak_mem_mib": 32052.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 116.362,
+        "samples": 443,
+        "failed_samples": 1,
+        "peak_power_w": 855.0,
+        "mean_power_w": 693.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py --stage m4"
+    }
+  ]
+}

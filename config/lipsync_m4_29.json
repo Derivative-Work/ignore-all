@@ -1,0 +1,41 @@
+{
+ "_doc": "M4, shot 29 (scripts/m4_lipsync_configs.py; decisions 37): frames 46 to 101 of the shot, song seconds 169.667 to 172.0; voice = her words, so the crowd on the same stem is silent. ",
+ "lead_stem": "audio/stems/suno/0 Lead Vocals.wav",
+ "song": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
+ "clip": {
+  "id": "m4_29",
+  "line": "Now, darling, how'd they miss?",
+  "start": 169.667,
+  "end": 172.0,
+  "voice": [
+   [
+    169.667,
+    172.0
+   ]
+  ],
+  "shot_frames": [
+   46,
+   101
+  ]
+ },
+ "still": "assets/gen/stills/m4_29b/m4_29b_s100.png",
+ "prompt": "A woman of about forty-five with chestnut-red hair set in short waves, in an ivory dinner jacket with a black satin shawl collar over a black silk blouse stands at night on a wet city pavement across the street from a theatre's lit marquee, holding a small pair of brass opera glasses to her eyes; she lowers them, turns to us and sings with a wry, puzzled look. Medium shot, still camera.",
+ "model": {
+  "unet": "longcat-video-avatar/longcat_video_avatar_1.6_int8_convrot.safetensors",
+  "dmd_lora": "longcat-video-avatar/longcat_video_avatar_1.6_dmd_lora_bf16.safetensors",
+  "opsd_lora": "longcat-video-avatar/longcat_video_avatar_1.6_opsd_lora_bf16.safetensors",
+  "clip": "umt5_xxl_fp16.safetensors",
+  "vae": "wan_2.1_vae.safetensors",
+  "audio_encoder": "whisper_large_v3_encoder_fp16.safetensors"
+ },
+ "runs": [
+  {
+   "name": "720p_gated",
+   "size": [
+    1280,
+    720
+   ],
+   "gate": true
+  }
+ ]
+}

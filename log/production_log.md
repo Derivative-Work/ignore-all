@@ -1825,3 +1825,39 @@ Human interventions 6.
   guided route could give the turn (the guides for 8 are made), but without lip sync.
 - **Working picks** (`config/picks.json` "takes"): 8 s100, 12 s101. **Review:** `review/m4/m4_her.mp4` made again with 8 and 12
   (53.0 s, 9 shots; the first in `archive/m4/review_r1/`).
+
+## 86. 2026-12-23 — Four takes for each of her shots; 29 and 50's stills; look tests for the human's note on the crowd; Codex m4_05 started
+
+- **Takes three and four** (the plan's M4 row asks four a shot; `config/seeds.json` "m4_lipsync" recorded): `flock -n
+  scratch/locks/gpu.lock scripts/comfy_batch.sh m4_takes_b` with `scripts/lipsync_test.py --seeds 102,103 --config
+  config/lipsync_m4_<shot>.json` for 4, 8, 15, 23, 47 and 51, `scripts/clips.py m4_7 m4_36 --seeds 102,103`,
+  `scripts/m4_guided.py m4_12 --seeds 102,103` and `scripts/m4_composite.py matte --seeds 102,103` → 18 takes in
+  `assets/gen/lipsync/longcat/` and `assets/gen/clips/m4_{7,12,36}/`, with their mattes. 6,082 s; GPU 924.0 Wh, peak 583 W,
+  32.0 GB video memory; UPS 1,218.2 Wh (25 readings failed); RAM never under 25.4 GB available. Composited with `m4_composite.py
+  comp 4 7 8 12 15 23 36 47 51 --seeds 102,103`.
+- **Checks, all 36 composites:** green only inside the probe's box (the plate's, the same in every take of a shot) except **4
+  s102, rejected:** her teeth go pale mint (16 px) at frame 16. A looser sweep finds only a few pixels a frame, the same across a
+  shot's takes, so from the plates. Flash transitions at most one in 24 frames, except 51 (five, its plate's cuts).
+- **The review video** is now a 2x2 grid of each shot's four takes, the working pick top left, the rejected take labelled
+  (`scripts/m4_review.py`): `review/m4/m4_her.mp4`, 53.0 s, nine shots (the two-take version in `archive/m4/review_r2/`).
+- **29 and 50** (decisions 39): `scripts/m4_composite.py` now takes both kinds of take for a shot, leaves her out of 29's cut to
+  the opera glasses (20–45, from `plates/29/pov/motion`), and starts 29's LongCat take at 46 with frames 1–19 from the working
+  LTX take; the glasses are a prop of hers for SAM ("binoculars"). Configs: `config/lipsync_m4_{29,50}.json`
+  (`scripts/m4_lipsync_configs.py 29 50`), guided entries in `config/clips.json`. Stills: `scripts/comfy_batch.sh m4_stills_v2
+  '.venv/bin/python -I scripts/stills.py --stage m4'` → `assets/gen/stills/m4_{29,29b,50}/` (4 each; 613 s, GPU 79.9 Wh, UPS
+  117.2 Wh; RAM never under 30.2 GB). Picks s100 of each. Rejected: 29 s101 (no woman), 29b s101 (wrong scale), 50 s102 and s103
+  (no head). In 50's two usable takes she looks up, not at us; more seeds once the GPU is free.
+- **The human's note** (human interventions 29): her generated face beside the Blender crowd "feels very off". Tests made before
+  the human chose: the film finish (`npx remotion still LookStill … --props='{"src":…,"film":1}'` on 14 / 32 and two of her
+  composites, to `scratch/looktest/`) puts both in one palette but leaves the crowd CG. FLUX.2 redrawing the people over the
+  room: `scripts/m4_people_mask.py` (new; SAM 3.1 "person": 15 people in 14 / 32, 8 in 51 / 1) and `scripts/stills.py --stage
+  look` (`config/stills.json` look_*: the crowd in 14 and 51, the whole of 14, 15b's hand by a colour mask), batch
+  `m4_look_tests`, 392 s, GPU 50.1 Wh, UPS 71.7 Wh. The redraws read as photographs but change the people and their poses; SAM
+  missed the woman in blue in 14; one bodice in 51 came out teal. Sheets `review/m4/people_now.jpg` and
+  `people_generated.jpg` (`scripts/m4_people_sheet.py`, new). The human chose photoreal people in Blender (decisions 40).
+- **Shot 5's plate** was moved to `archive/m4/plates_5_r2/` for a new arm, then moved back when the arm was put off (decisions 40).
+- **Codex m4_05 started** 2026-12-23 06:52 (`scratch/codex/run_m4_05.sh`, the club session; prompt
+  `log/prompts/codex/m4_05_people_guides.md`, with `review/m4/people_now.jpg`): a look test of photoreal people, and the depth
+  guides for 7, 29 and 50. An earlier runner, queued behind the stills and held for the look tests, was stopped by its pid while
+  still waiting, before Codex started: the agent had rewritten the script under it.
+- **Also:** `scripts/m4_cut.py` (new, not yet run): the continuous cut for the M4 gate, each shot from the newest there is.

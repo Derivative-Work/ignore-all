@@ -3,10 +3,13 @@ timing/map.json (the shot's span, in song seconds) and timing/words.json (her wo
 stem drives the mouth; the crowd's shouts on the same stem stay silent). The model and the run are M2's approved ones
 (720p, gated; config/lipsync_shot8.json). "still" is the shot's picked M4 still (config/picks.json, item m4_<shot>);
 until it is picked, the config names take s100 and says so.
-Writes config/lipsync_m4_<shot>.json.
-Usage: .venv/bin/python -I scripts/m4_lipsync_configs.py
+29 and 50 are on the street (decisions 39): 29's take covers frames 46-101, from the still of its key frame 46 (item
+m4_29b), after the cut back from the opera glasses' view.
+Writes config/lipsync_m4_<shot>.json, for the shots named, or all.
+Usage: .venv/bin/python -I scripts/m4_lipsync_configs.py [shot ...]
 """
 import json
+import sys
 from pathlib import Path
 
 BASE = json.load(open("config/lipsync_shot8.json"))
@@ -34,7 +37,14 @@ SHOTS = {
                      "as she speaks, teasing and determined. Medium shot, still camera."),
     "51": ((150, 345), f"{WHO} stands in a warm spotlight {ROOM}, and sings intently, looking down at someone just "
                        "before her with a hypnotist's steady gaze. Close shot, still camera."),
+    "29": ((46, 101), f"{WHO} stands at night on a wet city pavement across the street from a theatre's lit marquee, "
+                      "holding a small pair of brass opera glasses to her eyes; she lowers them, turns to us and sings with "
+                      "a wry, puzzled look. Medium shot, still camera."),
+    "50": ((1, 106), f"{WHO} stands under a warm lamp at a theatre's front, beside a framed poster in a glass case on a "
+                     "dark brick wall, and sings to us with a knowing look, tapping the poster beside her twice with one "
+                     "finger, then lowering her hand. Medium shot, still camera."),
 }
+STILL = {"29": "m4_29b"}  # a shot whose take starts from another key frame's still
 
 
 def song_time(shot, frame):
@@ -44,6 +54,8 @@ def song_time(shot, frame):
 
 def main():
     for shot, ((f0, f1), prompt) in SHOTS.items():
+        if sys.argv[1:] and shot not in sys.argv[1:]:
+            continue
         a, b = song_time(shot, f0), song_time(shot, f1 + 1)
         spans, text = [], []
         for line in WORDS:
@@ -59,7 +71,8 @@ def main():
                         spans.append([round(s, 3), round(e, 3)])
                     text.append(w["w"])
         item = f"m4_{shot}"
-        pick = PICKS.get(item)
+        still = STILL.get(shot, item)
+        pick = PICKS.get(still)
         cfg = {
             "_doc": (f"M4, shot {shot} (scripts/m4_lipsync_configs.py; decisions 37): frames {f0} to {f1} of the shot, song "
                      f"seconds {a} to {b}; voice = her words, so the crowd on the same stem is silent. "
@@ -68,7 +81,7 @@ def main():
             "song": BASE["song"],
             "clip": {"id": item, "line": " ".join(text), "start": a, "end": b, "voice": spans,
                      "shot_frames": [f0, f1]},
-            "still": f"assets/gen/stills/{item}/{pick or item + '_s100'}.png",
+            "still": f"assets/gen/stills/{still}/{pick or still + '_s100'}.png",
             "prompt": prompt,
             "model": BASE["model"],
             "runs": [r for r in BASE["runs"] if r["name"] == "720p_gated"],

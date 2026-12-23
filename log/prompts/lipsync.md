@@ -21,3 +21,15 @@ Append-only: every take, kept or rejected. LongCat-Video-Avatar 1.6 through the 
 | m4_51_720p_gated_s101 | 295.79–303.96 (gated) | 101 | 1280×720 | `assets/gen/stills/m4_51/m4_51_s102.png` | `assets/gen/lipsync/longcat/m4_51_720p_gated_s101.mp4` | 747.8 | 2026-12-23T03:02:20-05:00 |
 | m4_8_720p_gated_s100 | 22.04–29.42 (gated) | 100 | 1280×720 | `assets/gen/stills/m4_8/m4_8_s103.png` | `assets/gen/lipsync/longcat/m4_8_720p_gated_s100.mp4` | 748.1 | 2026-12-23T04:13:23-05:00 |
 | m4_8_720p_gated_s101 | 22.04–29.42 (gated) | 101 | 1280×720 | `assets/gen/stills/m4_8/m4_8_s103.png` | `assets/gen/lipsync/longcat/m4_8_720p_gated_s101.mp4` | 743.0 | 2026-12-23T04:25:46-05:00 |
+| m4_4_720p_gated_s102 | 6.17–9.54 (gated) | 102 | 1280×720 | `assets/gen/stills/m4_4/m4_4_s100.png` | `assets/gen/lipsync/longcat/m4_4_720p_gated_s102.mp4` | 266.5 | 2026-12-23T04:50:01-05:00 |
+| m4_4_720p_gated_s103 | 6.17–9.54 (gated) | 103 | 1280×720 | `assets/gen/stills/m4_4/m4_4_s100.png` | `assets/gen/lipsync/longcat/m4_4_720p_gated_s103.mp4` | 260.3 | 2026-12-23T04:54:21-05:00 |
+| m4_8_720p_gated_s102 | 22.04–29.42 (gated) | 102 | 1280×720 | `assets/gen/stills/m4_8/m4_8_s103.png` | `assets/gen/lipsync/longcat/m4_8_720p_gated_s102.mp4` | 744.5 | 2026-12-23T05:06:49-05:00 |
+| m4_8_720p_gated_s103 | 22.04–29.42 (gated) | 103 | 1280×720 | `assets/gen/stills/m4_8/m4_8_s103.png` | `assets/gen/lipsync/longcat/m4_8_720p_gated_s103.mp4` | 741.8 | 2026-12-23T05:19:11-05:00 |
+| m4_15_720p_gated_s102 | 69.83–73.50 (gated) | 102 | 1280×720 | `assets/gen/stills/m4_15/m4_15_s102.png` | `assets/gen/lipsync/longcat/m4_15_720p_gated_s102.mp4` | 263.4 | 2026-12-23T05:23:38-05:00 |
+| m4_15_720p_gated_s103 | 69.83–73.50 (gated) | 103 | 1280×720 | `assets/gen/stills/m4_15/m4_15_s102.png` | `assets/gen/lipsync/longcat/m4_15_720p_gated_s103.mp4` | 259.3 | 2026-12-23T05:27:57-05:00 |
+| m4_23_720p_gated_s102 | 143.71–145.67 (gated) | 102 | 1280×720 | `assets/gen/stills/m4_23/m4_23_s100.png` | `assets/gen/lipsync/longcat/m4_23_720p_gated_s102.mp4` | 263.5 | 2026-12-23T05:32:24-05:00 |
+| m4_23_720p_gated_s103 | 143.71–145.67 (gated) | 103 | 1280×720 | `assets/gen/stills/m4_23/m4_23_s100.png` | `assets/gen/lipsync/longcat/m4_23_720p_gated_s103.mp4` | 259.1 | 2026-12-23T05:36:43-05:00 |
+| m4_47_720p_gated_s102 | 265.33–270.75 (gated) | 102 | 1280×720 | `assets/gen/stills/m4_47/m4_47_s101.png` | `assets/gen/lipsync/longcat/m4_47_720p_gated_s102.mp4` | 503.7 | 2026-12-23T05:45:10-05:00 |
+| m4_47_720p_gated_s103 | 265.33–270.75 (gated) | 103 | 1280×720 | `assets/gen/stills/m4_47/m4_47_s101.png` | `assets/gen/lipsync/longcat/m4_47_720p_gated_s103.mp4` | 501.7 | 2026-12-23T05:53:32-05:00 |
+| m4_51_720p_gated_s102 | 295.79–303.96 (gated) | 102 | 1280×720 | `assets/gen/stills/m4_51/m4_51_s102.png` | `assets/gen/lipsync/longcat/m4_51_720p_gated_s102.mp4` | 746.0 | 2026-12-23T06:06:01-05:00 |
+| m4_51_720p_gated_s103 | 295.79–303.96 (gated) | 103 | 1280×720 | `assets/gen/stills/m4_51/m4_51_s102.png` | `assets/gen/lipsync/longcat/m4_51_720p_gated_s103.mp4` | 742.1 | 2026-12-23T06:18:23-05:00 |

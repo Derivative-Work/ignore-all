@@ -10,3 +10,9 @@ Append-only: every clip, kept or rejected. LTX-2.3: `ltx-2.3-22b-distilled-fp8.s
 | m4_36 | 101 | 89 | `m4_36_s101.png`: first; negative v1; hall held | `assets/gen/clips/m4_36/m4_36_s101.mp4` | 17.1 | 2026-12-23T02:32:32-05:00 |
 | m4_12 | 100 | 121 | `m4_12_s101.png`: first (at 1.0); depth guide `assets/gen/blender/m4/plates/12/depth` (IC-LoRA at 1.0, guide at 1.0) | `assets/gen/clips/m4_12/m4_12_s100.mp4` | 43.7 | 2026-12-23T04:40:52-05:00 |
 | m4_12 | 101 | 121 | `m4_12_s101.png`: first (at 1.0); depth guide `assets/gen/blender/m4/plates/12/depth` (IC-LoRA at 1.0, guide at 1.0) | `assets/gen/clips/m4_12/m4_12_s101.mp4` | 30.2 | 2026-12-23T04:41:22-05:00 |
+| m4_7 | 102 | 113 | `m4_7_s101.png`: first; negative v1; hall held | `assets/gen/clips/m4_7/m4_7_s102.mp4` | 34.5 | 2026-12-23T06:19:01-05:00 |
+| m4_7 | 103 | 113 | `m4_7_s101.png`: first; negative v1; hall held | `assets/gen/clips/m4_7/m4_7_s103.mp4` | 22.1 | 2026-12-23T06:19:23-05:00 |
+| m4_36 | 102 | 89 | `m4_36_s101.png`: first; negative v1; hall held | `assets/gen/clips/m4_36/m4_36_s102.mp4` | 22.1 | 2026-12-23T06:19:45-05:00 |
+| m4_36 | 103 | 89 | `m4_36_s101.png`: first; negative v1; hall held | `assets/gen/clips/m4_36/m4_36_s103.mp4` | 17.1 | 2026-12-23T06:20:02-05:00 |
+| m4_12 | 102 | 121 | `m4_12_s101.png`: first (at 1.0); depth guide `assets/gen/blender/m4/plates/12/depth` (IC-LoRA at 1.0, guide at 1.0) | `assets/gen/clips/m4_12/m4_12_s102.mp4` | 40.5 | 2026-12-23T06:20:46-05:00 |
+| m4_12 | 103 | 121 | `m4_12_s101.png`: first (at 1.0); depth guide `assets/gen/blender/m4/plates/12/depth` (IC-LoRA at 1.0, guide at 1.0) | `assets/gen/clips/m4_12/m4_12_s103.mp4` | 30.1 | 2026-12-23T06:21:16-05:00 |

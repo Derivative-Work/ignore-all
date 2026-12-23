@@ -1,5 +1,5 @@
 {
- "_doc": "FLUX.2 [dev] stills (scripts/stills.py). Prompt = subject + style. Every surface is prompted blank: every word on screen comes from code. No artist, band, film or performer is named. No green anywhere: green is the Volunteer's LED. Stage 'faces' (M2): four invented candidates for the Hypnotist, for the human to pick from and to check against real performers; no top hat, no white tie. Stage 'shot4' (M2): the lip-sync test's still. Its references are the Blender plate (blender/glass_room.py shot=4) and the working pick of the face: image 1 and image 2 in the prompt. Stage 'refs' (M3, decisions 11): pictures of each set and prop for the modeller to look at, for the level of detail; never in the film. Those over a block-out take its render as image 1. Stage 'm4' (decisions 37): the Hypnotist on each plate, inpainted: it starts from the plate's key frame with the stand-in and redraws only her mask (scripts/m4_masks.py: where the stand-in differs from the clean frame), with her picked face as image 1, so she stands where the plate needs her, at its scale and in its light. m4_8 and m4_12 (production log 83): her verse-1 shots on Codex's plates of production log 81; 12's mask is the tight one Codex advised, so the FIXED stencil stays outside it.",
+ "_doc": "FLUX.2 [dev] stills (scripts/stills.py). Prompt = subject + style. Every surface is prompted blank: every word on screen comes from code. No artist, band, film or performer is named. No green anywhere: green is the Volunteer's LED. Stage 'faces' (M2): four invented candidates for the Hypnotist, for the human to pick from and to check against real performers; no top hat, no white tie. Stage 'shot4' (M2): the lip-sync test's still. Its references are the Blender plate (blender/glass_room.py shot=4) and the working pick of the face: image 1 and image 2 in the prompt. Stage 'refs' (M3, decisions 11): pictures of each set and prop for the modeller to look at, for the level of detail; never in the film. Those over a block-out take its render as image 1. Stage 'm4' (decisions 37): the Hypnotist on each plate, inpainted: it starts from the plate's key frame with the stand-in and redraws only her mask (scripts/m4_masks.py: where the stand-in differs from the clean frame), with her picked face as image 1, so she stands where the plate needs her, at its scale and in its light. m4_8 and m4_12 (production log 83): her verse-1 shots on Codex's plates of production log 81; 12's mask is the tight one Codex advised, so the FIXED stencil stays outside it. m4_29, m4_29b (29's key 46, for its LongCat take from the cut after the POV) and m4_50: decisions 39. look_*: M4's look tests for the human's note that her generated face and the Blender crowd don't sit together (production log 86): the crowd's people redrawn over the Blender room (look_crowd_*, with a SAM people mask, scripts/m4_people_mask.py), and the whole Blender frame redrawn (look_room_14). look_hand_15b: 15b's arm and hand redrawn the same way (its mask by colour, production log 86).",
  "model": {
   "unet": "flux2_dev_fp8mixed.safetensors",
   "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
@@ -359,6 +359,105 @@
    "init": "assets/gen/blender/m4/plates/12/12_001_standin.png",
    "mask": "assets/gen/stills/m4_masks/12_001.png",
    "subject": "Seen from above at three-quarters on the stage boards near the footlights, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers and black patent court shoes, her whole figure, standing still just behind a plank lying on the boards and looking down at it, her lips closed"
+  },
+  "m4_29": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "init": "assets/gen/blender/m4/plates/29/29_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/29_001.png",
+   "subject": "At night on a wet city pavement across the street from a theatre's lit marquee, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, seen from behind at three-quarters from the waist up, holding a small pair of brass opera glasses at her waist and looking across the street, her lips closed"
+  },
+  "m4_29b": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "init": "assets/gen/blender/m4/plates/29/29_046_standin.png",
+   "mask": "assets/gen/stills/m4_masks/29_046.png",
+   "subject": "At night on a wet city pavement across the street from a theatre's lit marquee, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, seen in profile from the waist up, holding a small pair of brass opera glasses to her eyes and looking across the street through them, her mouth and chin visible below them, her lips closed"
+  },
+  "m4_50": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "init": "assets/gen/blender/m4/plates/50/50_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/50_001.png",
+   "subject": "At a theatre's front under a warm lamp, beside a framed poster case on a dark brick wall, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, a medium shot from the hips up, half turned toward the poster with her right hand lowered beside it, her face toward us with a knowing look, her lips closed, about to sing"
+  },
+  "look_crowd_14": {
+   "stage": "look",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "init": "assets/gen/blender/m4/14/14_032.png",
+   "mask": "assets/gen/stills/m4_masks/14_032_people.png",
+   "denoise": 0.85,
+   "subject": "Inside a late-1950s supper club with deep blue quilted walls, brass lamps and red velvet banquettes, the same guests in the same places and the same poses, real men and women of many ages and backgrounds in period evening clothes, dark suits and ties, cocktail dresses and stoles, on their feet and shouting together toward the stage with their mouths open and their arms raised, natural faces and hands, a real crowd photographed in the room"
+  },
+  "look_crowd_51": {
+   "stage": "look",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "init": "assets/gen/blender/m4/51/51_001.png",
+   "mask": "assets/gen/stills/m4_masks/51_001_people.png",
+   "denoise": 0.85,
+   "subject": "Inside a late-1950s supper club with deep blue quilted walls, brass lamps and red velvet banquettes, the same guests in the same places and the same poses, real men and women of many ages and backgrounds in period evening clothes, dark suits and ties, cocktail dresses and stoles, on their feet and shouting together toward the stage with their mouths open and their arms raised, natural faces and hands, a real crowd photographed in the room"
+  },
+  "look_room_14": {
+   "stage": "look",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "init": "assets/gen/blender/m4/14/14_032.png",
+   "denoise": 0.6,
+   "subject": "Inside a late-1950s supper club with deep blue quilted walls, brass lamps and red velvet banquettes, the same guests in the same places and the same poses, real men and women of many ages and backgrounds in period evening clothes, dark suits and ties, cocktail dresses and stoles, on their feet and shouting together toward the stage with their mouths open and their arms raised, natural faces and hands, a real crowd photographed in the room"
+  },
+  "look_hand_15b": {
+   "stage": "look",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "init": "assets/gen/blender/m4/plates/15b/15b_050.png",
+   "mask": "assets/gen/stills/m4_masks/15b_050_hand.png",
+   "denoise": 0.85,
+   "subject": "In a dark supper club before a red velvet curtain, close on a woman's bare, fair hand of about forty-five with red period nails, fingers spread in a slow hypnotist's pass, the ivory sleeve of a dinner jacket with three small black buttons and a black silk cuff at the wrist, a real hand photographed close"
   }
  }
 }

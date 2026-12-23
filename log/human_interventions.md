@@ -332,3 +332,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **On:** Codex's `m4_02` run, then in progress; the generation of her takes, prepared (production log 74) and not started.
 - **Done:** `scripts/livetest_cut.py` → `edit/livetest/ignore-all-livetest.mp4` and `.en.srt`; 44 rendered at 1920x1080 so
   the blacklight card reads (production log entries after 74).
+
+## 29. 2026-12-23 — The crowd beside her looks CG: the people made photoreal in Blender
+
+- **What (verbatim):** "hm something about the combination of having a generated hypnotist and rendered audience feels very
+  off", then "Let's see about modeling the audience to be more photorealistic -- the people kit has *always* looked CG, and
+  this is the first video where that actually looks out of place"
+- **On:** the M4 review video with her nine shots (production log 85), and the crowd's shots from Codex (14, 15a, 33, 51).
+- **Done:** decisions 40. The agent had begun test frames of the other ways (the crowd generated over the room, the film finish
+  on both; production log 86); they stay as references. Codex's queued run `m4_05` was rewritten to start with a look test of
+  photoreal people.
