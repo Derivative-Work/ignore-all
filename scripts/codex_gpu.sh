@@ -81,26 +81,41 @@ start=$(date -Is)
 line() { printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$start" "$1" "$2" "$name" "$script" "${args[*]}" >> "$TSV"; }
 # A line when the call starts, so a call that is killed outright is still on record; another when it ends.
 line - started
-# Signalled (Codex stopping its own command): stop this call's Blender, whose session capped.sh detaches, and only it
-# (power_run.sh's command line holds the same words, and killing it would leave its loggers running: production log 69);
-# power_run.sh then closes its logs, and the call is written down as killed.
+# The run (power_run.sh's logging, capped.sh, the jailed Blender) and its end line go in a session of their own, so a
+# signal to Codex's command can't reach them: in production log 81 Codex's time limit took the wrapper and the power
+# loggers down while the Blender (detached by capped.sh) rendered on for ten minutes unrecorded. The session's output goes
+# to scratch/codex_gpu/<name>.log, which this script follows for Codex. It inherits the GPU lock (fd 9), so the lock is
+# held until the Blender is done, whatever happens to this script.
+mkdir -p scratch/codex_gpu
+OUTLOG=scratch/codex_gpu/$name.log
+cmd="scripts/capped.sh 18 timeout 4h $(jail) $BLENDER -b --factory-startup -setaudio None --python $script -- ${args[*]}"
+: > "$OUTLOG"
+setsid bash -c 'scripts/power_run.sh "$1" "$2" </dev/null >> "$3" 2>&1; s=$?
+  printf "%s\t%s\t%s\t%s\n" "$4" "$(date -Is)" "$s" "$5" >> "$6"; exit "$s"' _ \
+  "codex_$name" "$cmd" "$OUTLOG" "$start" "$name"$'\t'"$script"$'\t'"${args[*]}" "$TSV" &
+run=$!
+tail -n +1 -f --pid="$run" "$OUTLOG" &
+tailer=$!
+# Signalled (Codex stopping its own command): stop this call's Blender, found below the run's session in the process
+# tree (not by its command line, which missed it in production log 81), and only it; the run then closes its logs and
+# writes its end line, and the call is also written down as killed.
+descendants() { local c; for c in $(pgrep -P "$1"); do echo "$c"; descendants "$c"; done; }
 blenders() {
   local p
-  for p in $(pgrep -f -- "--python $script -- ${args[*]}"); do
+  for p in $(descendants "$run"); do
     [ "$(cat /proc/"$p"/comm 2>/dev/null)" = blender ] && echo "$p"
   done
 }
 stop() {
   trap '' TERM INT HUP
-  kill -TERM $(blenders) 2>/dev/null; sleep 3; kill -KILL $(blenders) 2>/dev/null
-  wait "$run"
-  line "$(date -Is)" killed; exit 143
+  local b; b=$(blenders)
+  [ -n "$b" ] && { kill -TERM $b 2>/dev/null; sleep 3; kill -KILL $b 2>/dev/null; }
+  wait "$run"; kill "$tailer" 2>/dev/null
+  printf '%s\t%s\t%s\t%s\t%s\t%s\n' "$start" "$(date -Is)" killed "$name" "$script" "${args[*]}" >> "$TSV"
+  exit 143
 }
 trap stop TERM INT HUP
-scripts/power_run.sh "codex_$name" \
-  "scripts/capped.sh 18 timeout 4h $(jail) $BLENDER -b --factory-startup -setaudio None --python $script -- ${args[*]}" </dev/null &
-run=$!
 wait "$run"
 status=$?
-line "$(date -Is)" "$status"
+wait "$tailer" 2>/dev/null
 exit $status

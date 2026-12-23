@@ -1735,3 +1735,21 @@ Human interventions 6.
   shots to the end (8 in 393 s, 12 in 357 s, the last frame at 03:33:13), and Codex's next call came after it. So about ten
   minutes of that render have no power record.
 - **To do:** the wrapper's power loggers and end line should survive a kill of Codex's command (next entry).
+
+## 82. 2026-12-23 — The GPU wrapper's run and logs survive Codex stopping its command
+
+- **Why:** in production log 81 Codex's command time limit took down `scripts/codex_gpu.sh` and `scripts/power_run.sh` (no end line,
+  no `killed` line, no `_power.json`), while the Blender, which `scripts/capped.sh` starts in its own session, rendered on for ten
+  minutes with no record. The wrapper's trap looked for that Blender by its command line and didn't find it (why is not known:
+  the process was the original one); Codex's record says only "exit 143".
+- **Change** (`scripts/codex_gpu.sh`, the end of the script): the run, `power_run.sh` with the capped and jailed Blender, and the
+  call's end line in `log/render_logs/codex_gpu.tsv` now go in a session of their own (`setsid`), which a signal to Codex's
+  command can't reach; the output goes to `scratch/codex_gpu/<name>.log`, which the wrapper follows for Codex (`tail --pid`). On
+  TERM the wrapper finds this call's Blender below the run in the process tree, stops it, waits for the run to close its logs,
+  and adds the `killed` line. The run inherits the GPU lock, so the lock is held until the Blender is done whatever happens to
+  the wrapper. The checks before a run, the jail and the cap are unchanged; so is the auto-reviewer's policy.
+- **Tests** with `blender/wrapper_test.py` (new, the agent's: no scene, a line a second): a normal call (`wtest_ok`) ends 0 with
+  both lines and its power record; TERM to the wrapper's process group after 6 s (`wtest_term`) stops the Blender, writes the
+  end line (143), the `killed` line and the power record, frees the lock and leaves nothing running; KILL to the group after 6 s
+  (`wtest_kill`) leaves the Blender to finish all 12 s with the lock held, and the end line (0) and the power record are still
+  written. Logs `log/render_logs/codex_wtest_*`.
