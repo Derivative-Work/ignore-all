@@ -2125,3 +2125,19 @@ Human interventions 6.
   `hybrid_review.py`, `lib/gr_club_inserts.py`, `lib/gr_hybrid_mattes.py`, `lib/gr_seated_hands.py`. Checked: no subprocess,
   network or file deletion; nothing written outside its folders.
 - **The agent's sheet of the arm faults:** `review/m4/arms_now.jpg` (`scratch/m4rev/arms_now.py`).
+
+## 98. 2026-12-23 — Gesture references for the crowd's arms
+
+- **Why:** human interventions 35; decisions 43. Photographic references for Codex to pose the arms against, as the face
+  references were (production log 88).
+- **Config:** nine items `gesture_*` in `config/stills.json` (stage `gestures`, style `ref`, 1920x1080, 2 takes): one person in
+  1950s evening clothes holding a gesture, from the front and in three-quarter view. Cupped hands, a raised fist, clapping,
+  pointing, a toast, both arms up, seated and shouting, and two at-ease poses.
+- **Run:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_gestures '.venv/bin/python -I scripts/stills.py --stage
+  gestures'` → `assets/gen/stills/gesture_<k>/gesture_<k>_s10{0,1}.png`; 1,040 s, GPU 141.2 Wh, UPS 200.6 Wh, lowest free RAM
+  31.9 GB.
+- **Picks** (`config/picks.json`): s100 for all but `seated` (s101, the hand cupped beside the open mouth). In `point` and
+  `toast` only the front view keeps the gesture. s101 of `fist` and `both` have small marks in the bottom corners and were
+  not picked. Green: 2–52 px of scattered noise per image; these are references for Codex, never in the picture.
+- **Next:** Codex m4_10 (`log/prompts/codex/m4_10_arms.md`, with `review/m4/arms_now.jpg`): the arms posed again as whole
+  gestures moving on the beat, 51a's passes only.

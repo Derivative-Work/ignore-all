@@ -1,5 +1,5 @@
 {
- "_doc": "FLUX.2 [dev] stills (scripts/stills.py). Prompt = subject + style. Every surface is prompted blank: every word on screen comes from code. No artist, band, film or performer is named. No green anywhere: green is the Volunteer's LED. Stage 'faces' (M2): four invented candidates for the Hypnotist, for the human to pick from and to check against real performers; no top hat, no white tie. Stage 'shot4' (M2): the lip-sync test's still. Its references are the Blender plate (blender/glass_room.py shot=4) and the working pick of the face: image 1 and image 2 in the prompt. Stage 'refs' (M3, decisions 11): pictures of each set and prop for the modeller to look at, for the level of detail; never in the film. Those over a block-out take its render as image 1. Stage 'm4' (decisions 37): the Hypnotist on each plate, inpainted: it starts from the plate's key frame with the stand-in and redraws only her mask (scripts/m4_masks.py: where the stand-in differs from the clean frame), with her picked face as image 1, so she stands where the plate needs her, at its scale and in its light. m4_8 and m4_12 (production log 83): her verse-1 shots on Codex's plates of production log 81; 12's mask is the tight one Codex advised, so the FIXED stencil stays outside it. m4_29, m4_29b (29's key 46, for its LongCat take from the cut after the POV) and m4_50: decisions 39. look_*: M4's look tests for the human's note that her generated face and the Blender crowd don't sit together (production log 86): the crowd's people redrawn over the Blender room (look_crowd_*, with a SAM people mask, scripts/m4_people_mask.py), and the whole Blender frame redrawn (look_room_14). look_hand_15b: 15b's arm and hand redrawn the same way (its mask by colour, production log 86). guest_*: references for Codex to model the guests seen close against (the human's suggestion; decisions 40), invented people: a front, three-quarter and profile sheet in even light (style 'ref'), then the same person shouting in the club's light with the sheet's pick as reference; the owner only from behind. look2_*: a test of a hybrid for the people (production log 89): Codex's m4_06 frame keeps the room, the staging and the poses, and FLUX.2 redraws only the people (SAM's mask of that frame), each close guest conditioned on their reference sheet. hyb_*: the hybrid's first frames (decisions 41; scripts/m4_hybrid.py): Codex's beauty frame under the house light of a show, only the people redrawn (Codex's exact people mask, grown), the close guests on their reference sheets. hyb_*_far: the hybrid's second tier (production log 94): everyone without a reference, redrawn lightly over the first tier's pick so the rows behind keep Blender's dark.",
+ "_doc": "FLUX.2 [dev] stills (scripts/stills.py). Prompt = subject + style. Every surface is prompted blank: every word on screen comes from code. No artist, band, film or performer is named. No green anywhere: green is the Volunteer's LED. Stage 'faces' (M2): four invented candidates for the Hypnotist, for the human to pick from and to check against real performers; no top hat, no white tie. Stage 'shot4' (M2): the lip-sync test's still. Its references are the Blender plate (blender/glass_room.py shot=4) and the working pick of the face: image 1 and image 2 in the prompt. Stage 'refs' (M3, decisions 11): pictures of each set and prop for the modeller to look at, for the level of detail; never in the film. Those over a block-out take its render as image 1. Stage 'm4' (decisions 37): the Hypnotist on each plate, inpainted: it starts from the plate's key frame with the stand-in and redraws only her mask (scripts/m4_masks.py: where the stand-in differs from the clean frame), with her picked face as image 1, so she stands where the plate needs her, at its scale and in its light. m4_8 and m4_12 (production log 83): her verse-1 shots on Codex's plates of production log 81; 12's mask is the tight one Codex advised, so the FIXED stencil stays outside it. m4_29, m4_29b (29's key 46, for its LongCat take from the cut after the POV) and m4_50: decisions 39. look_*: M4's look tests for the human's note that her generated face and the Blender crowd don't sit together (production log 86): the crowd's people redrawn over the Blender room (look_crowd_*, with a SAM people mask, scripts/m4_people_mask.py), and the whole Blender frame redrawn (look_room_14). look_hand_15b: 15b's arm and hand redrawn the same way (its mask by colour, production log 86). guest_*: references for Codex to model the guests seen close against (the human's suggestion; decisions 40), invented people: a front, three-quarter and profile sheet in even light (style 'ref'), then the same person shouting in the club's light with the sheet's pick as reference; the owner only from behind. look2_*: a test of a hybrid for the people (production log 89): Codex's m4_06 frame keeps the room, the staging and the poses, and FLUX.2 redraws only the people (SAM's mask of that frame), each close guest conditioned on their reference sheet. hyb_*: the hybrid's first frames (decisions 41; scripts/m4_hybrid.py): Codex's beauty frame under the house light of a show, only the people redrawn (Codex's exact people mask, grown), the close guests on their reference sheets. hyb_*_far: the hybrid's second tier (production log 94): everyone without a reference, redrawn lightly over the first tier's pick so the rows behind keep Blender's dark. gesture_*: pose references for the crowd's arms (human interventions 35), stage gestures.",
  "model": {
   "unet": "flux2_dev_fp8mixed.safetensors",
   "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
@@ -788,6 +788,105 @@
    "mask": "assets/gen/stills/m4_masks/hyb_51a_001_far.png",
    "denoise": 0.55,
    "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth"
+  },
+  "gesture_cup": {
+   "stage": "gestures",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "for": "Codex m4_10: a pose reference for the crowd's arms and hands (human interventions 35)",
+   "subject": "A photographic reference of one fictional person for a 3D animator, the same pose shown twice side by side at the same size, full length from head to feet: facing the camera, and in three-quarter view turned to the left; a man of about forty with short dark hair, in a charcoal single-breasted 1950s suit, white shirt and dark tie; standing, shouting with all his might: both hands cupped round his open mouth, fingers together, elbows out and down in front of his chest. The shoulders, elbows, wrists and hands clearly visible, nothing cropped"
+  },
+  "gesture_fist": {
+   "stage": "gestures",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "for": "Codex m4_10: a pose reference for the crowd's arms and hands (human interventions 35)",
+   "subject": "A photographic reference of one fictional person for a 3D animator, the same pose shown twice side by side at the same size, full length from head to feet: facing the camera, and in three-quarter view turned to the left; a man of about forty with short dark hair, in a charcoal single-breasted 1950s suit, white shirt and dark tie; standing, cheering: his right arm thrust straight up above his head with the fist closed, the elbow nearly straight; his left hand on his hip. The shoulders, elbows, wrists and hands clearly visible, nothing cropped"
+  },
+  "gesture_clap": {
+   "stage": "gestures",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "for": "Codex m4_10: a pose reference for the crowd's arms and hands (human interventions 35)",
+   "subject": "A photographic reference of one fictional person for a 3D animator, the same pose shown twice side by side at the same size, full length from head to feet: facing the camera, and in three-quarter view turned to the left; a woman of about thirty-five with dark hair set in short waves, in a long-sleeved dark-red 1950s evening dress; standing, laughing and clapping: both hands meeting in front of her chest at chin height, fingers together, elbows down close to her sides. The shoulders, elbows, wrists and hands clearly visible, nothing cropped"
+  },
+  "gesture_point": {
+   "stage": "gestures",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "for": "Codex m4_10: a pose reference for the crowd's arms and hands (human interventions 35)",
+   "subject": "A photographic reference of one fictional person for a 3D animator, the same pose shown twice side by side at the same size, full length from head to feet: facing the camera, and in three-quarter view turned to the left; a woman of about thirty-five with dark hair set in short waves, in a long-sleeved dark-red 1950s evening dress; standing, laughing: her right arm stretched out forward and a little upward, pointing with the index finger; her left hand pressed flat to her chest. The shoulders, elbows, wrists and hands clearly visible, nothing cropped"
+  },
+  "gesture_toast": {
+   "stage": "gestures",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "for": "Codex m4_10: a pose reference for the crowd's arms and hands (human interventions 35)",
+   "subject": "A photographic reference of one fictional person for a 3D animator, the same pose shown twice side by side at the same size, full length from head to feet: facing the camera, and in three-quarter view turned to the left; a man of about forty with short dark hair, in a charcoal single-breasted 1950s suit, white shirt and dark tie; standing, cheering: his right hand raises a cocktail glass high above his head in a toast, the elbow nearly straight; his left hand rests on the back of a chair. The shoulders, elbows, wrists and hands clearly visible, nothing cropped"
+  },
+  "gesture_both": {
+   "stage": "gestures",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "for": "Codex m4_10: a pose reference for the crowd's arms and hands (human interventions 35)",
+   "subject": "A photographic reference of one fictional person for a 3D animator, the same pose shown twice side by side at the same size, full length from head to feet: facing the camera, and in three-quarter view turned to the left; a woman of about thirty-five with dark hair set in short waves, in a long-sleeved dark-red 1950s evening dress; standing, cheering: both arms raised high above her head in a V, the hands open, fingers loosely together. The shoulders, elbows, wrists and hands clearly visible, nothing cropped"
+  },
+  "gesture_seated": {
+   "stage": "gestures",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "for": "Codex m4_10: a pose reference for the crowd's arms and hands (human interventions 35)",
+   "subject": "A photographic reference of one fictional person for a 3D animator, the same pose shown twice side by side at the same size, full length from head to feet: facing the camera, and in three-quarter view turned to the left; a man of about forty with short dark hair, in a charcoal single-breasted 1950s suit, white shirt and dark tie; seated at a small round table with a white cloth, leaning forward: his left forearm resting on the tablecloth, his right hand held beside his open mouth as he shouts. The shoulders, elbows, wrists and hands clearly visible, nothing cropped"
+  },
+  "gesture_rest_m": {
+   "stage": "gestures",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "for": "Codex m4_10: a pose reference for the crowd's arms and hands (human interventions 35)",
+   "subject": "A photographic reference of one fictional person for a 3D animator, the same pose shown twice side by side at the same size, full length from head to feet: facing the camera, and in three-quarter view turned to the left; a man of about forty with short dark hair, in a charcoal single-breasted 1950s suit, white shirt and dark tie; standing at ease, watching: his left hand in his trouser pocket, his right arm hanging relaxed at his side, the fingers gently curled. The shoulders, elbows, wrists and hands clearly visible, nothing cropped"
+  },
+  "gesture_rest_w": {
+   "stage": "gestures",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 2,
+   "for": "Codex m4_10: a pose reference for the crowd's arms and hands (human interventions 35)",
+   "subject": "A photographic reference of one fictional person for a 3D animator, the same pose shown twice side by side at the same size, full length from head to feet: facing the camera, and in three-quarter view turned to the left; a woman of about thirty-five with dark hair set in short waves, in a long-sleeved dark-red 1950s evening dress; standing at ease, watching: her hands loosely clasped in front of her at the waist, one hand resting in the other, holding a small evening purse. The shoulders, elbows, wrists and hands clearly visible, nothing cropped"
   }
  }
 }

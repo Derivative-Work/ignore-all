@@ -177,3 +177,21 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | hyb_51a_far (from hyb_51a, denoise 0.55) (mask assets/gen/stills/m4_masks/hyb_51a_001_far.png) | 100 | 1920×1080 | `assets/gen/stills/hyb_51a_far/hyb_51a_far_s100.png` | 38.1 | 2026-12-23T12:51:35-05:00 |
 | hyb_51a_far (from hyb_51a, denoise 0.55) (mask assets/gen/stills/m4_masks/hyb_51a_001_far.png) | 101 | 1920×1080 | `assets/gen/stills/hyb_51a_far/hyb_51a_far_s101.png` | 30.1 | 2026-12-23T12:52:05-05:00 |
 | hyb_51a_far (from hyb_51a, denoise 0.55) (mask assets/gen/stills/m4_masks/hyb_51a_001_far.png) | 102 | 1920×1080 | `assets/gen/stills/hyb_51a_far/hyb_51a_far_s102.png` | 30.1 | 2026-12-23T12:52:35-05:00 |
+| gesture_cup | 100 | 1920×1080 | `assets/gen/stills/gesture_cup/gesture_cup_s100.png` | 62.1 | 2026-12-23T13:39:54-05:00 |
+| gesture_cup | 101 | 1920×1080 | `assets/gen/stills/gesture_cup/gesture_cup_s101.png` | 55.1 | 2026-12-23T13:40:49-05:00 |
+| gesture_fist | 100 | 1920×1080 | `assets/gen/stills/gesture_fist/gesture_fist_s100.png` | 58.1 | 2026-12-23T13:41:47-05:00 |
+| gesture_fist | 101 | 1920×1080 | `assets/gen/stills/gesture_fist/gesture_fist_s101.png` | 55.1 | 2026-12-23T13:42:42-05:00 |
+| gesture_clap | 100 | 1920×1080 | `assets/gen/stills/gesture_clap/gesture_clap_s100.png` | 58.1 | 2026-12-23T13:43:40-05:00 |
+| gesture_clap | 101 | 1920×1080 | `assets/gen/stills/gesture_clap/gesture_clap_s101.png` | 55.1 | 2026-12-23T13:44:35-05:00 |
+| gesture_point | 100 | 1920×1080 | `assets/gen/stills/gesture_point/gesture_point_s100.png` | 58.1 | 2026-12-23T13:45:33-05:00 |
+| gesture_point | 101 | 1920×1080 | `assets/gen/stills/gesture_point/gesture_point_s101.png` | 55.1 | 2026-12-23T13:46:28-05:00 |
+| gesture_toast | 100 | 1920×1080 | `assets/gen/stills/gesture_toast/gesture_toast_s100.png` | 58.1 | 2026-12-23T13:47:27-05:00 |
+| gesture_toast | 101 | 1920×1080 | `assets/gen/stills/gesture_toast/gesture_toast_s101.png` | 55.3 | 2026-12-23T13:48:22-05:00 |
+| gesture_both | 100 | 1920×1080 | `assets/gen/stills/gesture_both/gesture_both_s100.png` | 58.1 | 2026-12-23T13:49:20-05:00 |
+| gesture_both | 101 | 1920×1080 | `assets/gen/stills/gesture_both/gesture_both_s101.png` | 55.1 | 2026-12-23T13:50:15-05:00 |
+| gesture_seated | 100 | 1920×1080 | `assets/gen/stills/gesture_seated/gesture_seated_s100.png` | 58.1 | 2026-12-23T13:51:13-05:00 |
+| gesture_seated | 101 | 1920×1080 | `assets/gen/stills/gesture_seated/gesture_seated_s101.png` | 55.1 | 2026-12-23T13:52:08-05:00 |
+| gesture_rest_m | 100 | 1920×1080 | `assets/gen/stills/gesture_rest_m/gesture_rest_m_s100.png` | 58.1 | 2026-12-23T13:53:06-05:00 |
+| gesture_rest_m | 101 | 1920×1080 | `assets/gen/stills/gesture_rest_m/gesture_rest_m_s101.png` | 55.2 | 2026-12-23T13:54:01-05:00 |
+| gesture_rest_w | 100 | 1920×1080 | `assets/gen/stills/gesture_rest_w/gesture_rest_w_s100.png` | 58.1 | 2026-12-23T13:55:00-05:00 |
+| gesture_rest_w | 101 | 1920×1080 | `assets/gen/stills/gesture_rest_w/gesture_rest_w_s101.png` | 55.1 | 2026-12-23T13:55:55-05:00 |

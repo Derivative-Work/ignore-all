@@ -33,7 +33,16 @@
   "guest_grey51_shout": "guest_grey51_shout_s101",
   "guest_bob51_shout": "guest_bob51_shout_s101",
   "hyb_51a": "hyb_51a_s100",
-  "hyb_51a_far": "hyb_51a_far_s102"
+  "hyb_51a_far": "hyb_51a_far_s102",
+  "gesture_cup": "gesture_cup_s100",
+  "gesture_fist": "gesture_fist_s100",
+  "gesture_clap": "gesture_clap_s100",
+  "gesture_point": "gesture_point_s100",
+  "gesture_toast": "gesture_toast_s100",
+  "gesture_both": "gesture_both_s100",
+  "gesture_seated": "gesture_seated_s101",
+  "gesture_rest_m": "gesture_rest_m_s100",
+  "gesture_rest_w": "gesture_rest_w_s100"
  },
  "takes": {
   "m4_4": "m4_4_720p_gated_s100",
