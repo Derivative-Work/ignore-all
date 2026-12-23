@@ -1,0 +1,46 @@
+{
+ "_doc": "M4 (decisions 37): LTX-2.3 clips of the Hypnotist's action shots, where she is small in the frame and acts more than she speaks (scripts/clips.py, adapted from Sitting On It's; the model settings are that project's). 'comp' is her inpainted still's item in config/picks.json; 'crop' takes the still's 1280x720 to the model's 1280x704 (8 px off the top and the bottom; the composite puts it back at y 8). Mode 'free': the still is the first frame and the clip goes where the prompt goes. 'hold' (default): everything outside her mask ('hold_mask', from scripts/m4_masks.py, grown by 'hold_dilate' still px) is held to the still in every frame, so the room, the band and the probe can't drift or move: they come from the moving plate, under her matte. 'frames' is the shot's length rounded up to 8k+1. The distilled checkpoint runs at CFG 1, where the negative prompt has no effect (Sitting On It's production log 18). Seeds from config/seeds.json m4_clips.",
+ "model": {
+  "ckpt": "ltx-2.3-22b-distilled-fp8.safetensors",
+  "text_encoder": "gemma_3_12B_it_fp4_mixed.safetensors",
+  "steps": 8,
+  "cfg": 1.0,
+  "sampler": "euler_ancestral",
+  "scheduler": "linear_quadratic"
+ },
+ "size": [1280, 704],
+ "fps": 24,
+ "crop": [0, 8, 1280, 712],
+ "camera": "A static, locked-off shot from a tripod in a late-1950s supper club, photographed on 1950s three-strip color film, no camera movement, no zoom, no pan. ",
+ "negatives": {
+  "v1": "camera movement, zoom, pan, shaky camera, cut, cartoon, video game, CGI, text, letters, numbers, logo, watermark, sign, brand, distorted faces, deformed hands, extra limbs, morphing, flicker, people entering or leaving, new characters, green"
+ },
+ "negative_default": "v1",
+ "still_sentence": "Only the woman moves; no one enters or leaves, and nothing passes in front of the camera.",
+ "stay_sentence": "She stays where she is on the stage.",
+ "hold_dilate": 60,
+ "hold_default": true,
+ "audio_source": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
+ "clips": {
+  "m4_7": {
+   "comp": "m4_7",
+   "shots": ["7"],
+   "frames": 113,
+   "mode": "free",
+   "hold_mask": "assets/gen/stills/m4_masks/7_001.png",
+   "prompt": "On the stage, the woman with chestnut-red hair in an ivory dinner jacket, black silk blouse and black trousers stands by the chrome microphone. She turns her head toward the ringside table, says a few words with an amused smile, and beckons slowly with one hand, curling her fingers toward herself twice, then lowers her hand and waits.",
+   "still": true,
+   "stay": true
+  },
+  "m4_36": {
+   "comp": "m4_36",
+   "shots": ["36"],
+   "frames": 89,
+   "mode": "free",
+   "hold_mask": "assets/gen/stills/m4_masks/36_001.png",
+   "prompt": "On the hazy stage, the woman with chestnut-red hair in an ivory dinner jacket and black trousers stands at the chrome microphone and speaks to the room. She lifts one hand and taps the top of the microphone twice with a fingertip, then lowers her hand and smiles.",
+   "still": true,
+   "stay": true
+  }
+ }
+}

@@ -1,0 +1,222 @@
+"""M4 (decisions 37): the Hypnotist's takes laid over Codex's moving plates.
+
+1. matte (inside scripts/comfy_batch.sh): SAM 3.1 (ComfyUI's SAM3_VideoTrack; the graph after Twelve Months'
+   scripts/lipsync_faces.py, same author, MIT) tracks "woman" through each take, and the props she holds (23's envelopes,
+   47's cards). Her object is the one under her head mark (the plate's marks.json at the shot's first frame of the take);
+   a prop is hers if it touches her (grown 12 px) in the first frames. → <take>_matte.npz beside the take: bool [frame,
+   h, w], bit-packed.
+2. comp (CPU): for each frame of the shot the take covers, the plate's moving frame (960x540, scaled to 1280x720) under
+   the take's frame at the same moment (LongCat is 25 fps, so frames are matched by time; LTX is 24 fps, 1280x704 at
+   y 8), through her matte, closed with its small holes filled, eroded 1 px and feathered. 51 is laid only into its face window (Codex's cut list); its other
+   frames are the plate as assembled for the cut (scripts/livetest_cut.py). → assets/gen/m4/comp/<take>/<shot>_NNN.png,
+   and review/m4/<take>_move.mp4 with the edit's sound over the shot.
+Usage: .venv/bin/python -I scripts/m4_composite.py matte|comp [shot ...] [--seeds 100,101]
+"""
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+import tempfile
+from pathlib import Path
+
+import cv2
+import numpy as np
+from PIL import Image
+from scipy import ndimage
+
+sys.path.insert(0, str(Path(__file__).parent))
+import comfy_client as cc  # noqa: E402
+
+ROOT = Path(__file__).resolve().parents[1]
+MAP = {s["id"]: s for s in json.load(open(ROOT / "timing/map.json"))["shots"]}
+PLATES, M4 = ROOT / "assets/gen/blender/m4/plates", ROOT / "assets/gen/blender/m4"
+LONGCAT, CLIPS = ROOT / "assets/gen/lipsync/longcat", ROOT / "assets/gen/clips"
+COMP = ROOT / "assets/gen/m4/comp"
+SOUND = ROOT / "edit/audio/ignore-all-edit-nofallback.wav"
+COMFY_INPUT = Path.home() / "ComfyUI/input"
+SAM3 = "sam3.1_multiplex_fp16.safetensors"
+W, H = 1280, 720
+PROPS = {"23": ["envelopes"], "47": ["playing cards"]}
+LTX = {"7", "36"}
+LIPSYNC = {"4", "15", "23", "47", "51"}
+
+
+def takes(shot, seeds):
+    if shot in LTX:
+        return [(CLIPS / f"m4_{shot}" / f"m4_{shot}_s{s}.mp4", s) for s in seeds]
+    return [(LONGCAT / f"m4_{shot}_720p_gated_s{s}.mp4", s) for s in seeds]
+
+
+def first_frame(shot):
+    if shot in LTX:
+        return 1
+    return json.load(open(ROOT / f"config/lipsync_m4_{shot}.json"))["clip"].get("shot_frames", [1])[0]
+
+
+def take_index(shot, f):
+    """The take's frame at shot frame f, by time."""
+    if shot in LTX:
+        return f - 1
+    clip = json.load(open(ROOT / f"config/lipsync_m4_{shot}.json"))["clip"]
+    t = (MAP[shot]["start_frame"] + f - 1) / 24 - 5.0
+    return round((t - clip["start"]) * 25)
+
+
+def head_mark(shot, f):
+    marks = json.load(open(PLATES / shot / "marks.json"))["frames"]
+    near = min(marks.values(), key=lambda m: abs(m["frame"] - f))
+    x, y = near["pixels"]["head"]
+    x, y = x * W / 1920, y * H / 1080
+    return (x, y - 8) if shot in LTX else (x, y)
+
+
+def track_graph(video, prefix, words, n_obj=4):
+    g = {"ckpt": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": SAM3}},
+         "load": {"class_type": "LoadVideo", "inputs": {"file": video}},
+         "parts": {"class_type": "GetVideoComponents", "inputs": {"video": ["load", 0]}}}
+    for j, word in enumerate(words):
+        g[f"text{j}"] = {"class_type": "CLIPTextEncode", "inputs": {"text": word, "clip": ["ckpt", 1]}}
+        g[f"track{j}"] = {"class_type": "SAM3_VideoTrack",
+                          "inputs": {"images": ["parts", 0], "model": ["ckpt", 0], "conditioning": [f"text{j}", 0],
+                                     "detection_threshold": 0.5, "max_objects": n_obj, "detect_interval": 1}}
+        for k in range(n_obj):
+            g[f"m{j}_{k}"] = {"class_type": "SAM3_TrackToMask",
+                              "inputs": {"track_data": [f"track{j}", 0], "object_indices": str(k)}}
+            g[f"i{j}_{k}"] = {"class_type": "MaskToImage", "inputs": {"mask": [f"m{j}_{k}", 0]}}
+            g[f"s{j}_{k}"] = {"class_type": "SaveImage", "inputs": {"images": [f"i{j}_{k}", 0],
+                                                                    "filename_prefix": f"{prefix}_w{j}_o{k}"}}
+    return g
+
+
+def matte(shot, take, seed, n_obj=4):
+    dest = take.with_name(take.stem + "_matte.npz")
+    if dest.exists():
+        return dest
+    words = ["woman"] + PROPS.get(shot, [])
+    name = f"ignore-all_m4matte_{take.name}"
+    shutil.copyfile(take, COMFY_INPUT / name)
+    outputs, secs = cc.run(track_graph(name, f"ignore-all/m4matte/{take.stem}", words, n_obj), timeout=3600)
+    objs = []
+    with tempfile.TemporaryDirectory() as tmp:
+        for j in range(len(words)):
+            for k in range(n_obj):
+                ims = outputs.get(f"s{j}_{k}", {}).get("images", [])
+                if not ims:
+                    continue
+                m = np.stack([np.asarray(Image.open(cc.download(im, Path(tmp) / f"{j}_{k}_{i}.png")).convert("L")) > 127
+                              for i, im in enumerate(ims)])
+                if m.any():
+                    objs.append((j, m))
+    hx, hy = head_mark(shot, first_frame(shot))
+    women = [m for j, m in objs if j == 0]
+    if not women:
+        raise SystemExit(f"{take.name}: SAM found no woman")
+
+    def dist(m):  # distance from her head mark to the object's nearest pixel in its first frames
+        ys, xs = np.nonzero(m[:5].any(0))
+        return np.min((xs - hx) ** 2 + (ys - hy) ** 2) if len(xs) else 1e18
+    her = min(women, key=dist).copy()
+    grown = ndimage.binary_dilation(her[:10].any(0), iterations=12)
+    held = [m for j, m in objs if j > 0 and (m[:10].any(0) & grown).any()]
+    for m in held:
+        n = min(len(her), len(m))
+        her[:n] |= m[:n]
+    np.savez_compressed(dest, masks=np.packbits(her, axis=-1), shape=np.array(her.shape))
+    print(f"matte {take.name}: {her.shape}, {len(women)} woman object(s), {len(held)} prop(s) of hers ({secs:.1f} s)",
+          flush=True)
+    return dest
+
+
+def load_matte(path):
+    z = np.load(path)
+    return np.unpackbits(z["masks"], axis=-1)[..., : z["shape"][-1]].astype(bool)
+
+
+def clean(a, close=11, hole=1500):
+    """One frame's matte closed (an 11 px disc) and its holes under 1,500 px filled: SAM's prop masks and hers left
+    ragged gaps between them, through which the plate's black band showed round 23's envelopes and 47's cards
+    (production log 80). Bigger holes (an arm on a hip) stay open to the plate."""
+    c = cv2.morphologyEx(a.astype(np.uint8), cv2.MORPH_CLOSE,
+                         cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (close, close))).astype(bool)
+    holes = ndimage.binary_fill_holes(c) & ~c
+    lab, n = ndimage.label(holes)
+    if n:
+        sizes = ndimage.sum(holes, lab, range(1, n + 1))
+        c |= np.isin(lab, 1 + np.flatnonzero(sizes < hole))
+    return c
+
+
+def read_frames(video):
+    cap, out = cv2.VideoCapture(str(video)), []
+    while True:
+        ok, im = cap.read()
+        if not ok:
+            return out
+        out.append(im)
+
+
+def plate_frame(shot, f):
+    if shot == "51":
+        p = ROOT / "scratch/livetest/seq51" / f"51_{f:03d}.png"
+    else:
+        p = PLATES / shot / "motion" / f"{shot}_{f:03d}.png"
+    return cv2.resize(cv2.imread(str(p)), (W, H), interpolation=cv2.INTER_CUBIC)
+
+
+def window(shot):
+    """The shot frames her take is laid into."""
+    n = MAP[shot]["frames"]
+    if shot == "51":
+        cuts = json.load(open(M4 / "51/cuts.json"))["cuts"]
+        return [f for c in cuts if c["subject"] == "face" for f in range(c["first"], c["last"] + 1)]
+    if shot in LIPSYNC:
+        f0, f1 = json.load(open(ROOT / f"config/lipsync_m4_{shot}.json"))["clip"]["shot_frames"]
+        return list(range(f0, f1 + 1))
+    return list(range(1, n + 1))
+
+
+def comp(shot, take, seed):
+    m = load_matte(take.with_name(take.stem + "_matte.npz"))
+    frames = read_frames(take)
+    out = COMP / take.stem
+    out.mkdir(parents=True, exist_ok=True)
+    inside = set(window(shot))
+    for f in range(1, MAP[shot]["frames"] + 1):
+        base = plate_frame(shot, f)
+        k = take_index(shot, f)
+        if f in inside and 0 <= k < min(len(frames), len(m)):
+            im, a = frames[k], clean(m[k]).astype(np.uint8) * 255
+            if shot in LTX:  # 1280x704 at y 8 of the 1280x720 frame
+                full_im, full_a = base.copy(), np.zeros((H, W), np.uint8)
+                full_im[8:712], full_a[8:712] = cv2.resize(im, (W, 704)), cv2.resize(a, (W, 704))
+                im, a = full_im, full_a
+            a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3), np.uint8)), (0, 0), 1.5).astype(np.float32)[..., None] / 255
+            base = (base * (1 - a) + im.astype(np.float32) * a).astype(np.uint8)
+        cv2.imwrite(str(out / f"{shot}_{f:03d}.png"), base)
+    s = MAP[shot]
+    review = ROOT / f"review/m4/{take.stem}_move.mp4"
+    subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-i", str(out / f"{shot}_%03d.png"),
+                    "-ss", f"{s['start_frame'] / 24:.6f}", "-t", f"{s['frames'] / 24:.6f}", "-i", str(SOUND),
+                    "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
+                    "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(review)], check=True)
+    print(f"comp {take.stem}: {out} ({len(inside)} frames laid), {review}", flush=True)
+
+
+def main():
+    ap = argparse.ArgumentParser()
+    ap.add_argument("step", choices=["matte", "comp"])
+    ap.add_argument("shots", nargs="*", default=sorted(LIPSYNC | LTX, key=lambda x: int(x)))
+    ap.add_argument("--seeds", default="100,101")
+    a = ap.parse_args()
+    seeds = [int(s) for s in a.seeds.split(",")]
+    for shot in a.shots:
+        for take, seed in takes(shot, seeds):
+            if not take.exists():
+                print(f"no take {take.name}", flush=True)
+                continue
+            (matte if a.step == "matte" else comp)(shot, take, seed)
+
+
+if __name__ == "__main__":
+    main()

@@ -1,5 +1,5 @@
 {
- "_doc": "stills: item -> take. hyp_a is the human's pick for the Hypnotist (human interventions 7; the take s100 is the one in the approved lip-sync test). shot4_hyp s100 is the still under the approved lip-sync take. m4_*: the agent's working picks of M4's inpainted stills (production log 78), so that her lip sync and action can go ahead; the human picks at the M4 gate, and a change re-runs what was made from the take.",
+ "_doc": "stills: item -> take. hyp_a is the human's pick for the Hypnotist (human interventions 7; the take s100 is the one in the approved lip-sync test). shot4_hyp s100 is the still under the approved lip-sync take. m4_*: the agent's working picks of M4's inpainted stills (production log 78), so that her lip sync and action can go ahead; the human picks at the M4 gate, and a change re-runs what was made from the take. takes: the animated take of each of her M4 shots (LongCat m4_<shot>_720p_gated_s<seed>, LTX m4_<shot>_s<seed>), the agent's working picks (production log 80) until the human picks at the M4 gate; scripts/m4_review.py puts the pick on the left.",
  "stills": {
   "hyp_a": "hyp_a_s100",
   "shot4_hyp": "shot4_hyp_s100",
@@ -10,5 +10,14 @@
   "m4_36": "m4_36_s101",
   "m4_47": "m4_47_s101",
   "m4_51": "m4_51_s102"
+ },
+ "takes": {
+  "m4_4": "m4_4_720p_gated_s100",
+  "m4_7": "m4_7_s101",
+  "m4_15": "m4_15_720p_gated_s100",
+  "m4_23": "m4_23_720p_gated_s100",
+  "m4_36": "m4_36_s100",
+  "m4_47": "m4_47_720p_gated_s100",
+  "m4_51": "m4_51_720p_gated_s100"
  }
 }

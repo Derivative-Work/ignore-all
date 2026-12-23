@@ -1,0 +1,10 @@
+# Clips: prompts and takes
+
+Append-only: every clip, kept or rejected. LTX-2.3: `ltx-2.3-22b-distilled-fp8.safetensors`, text encoder `gemma_3_12B_it_fp4_mixed.safetensors`; 8 steps, CFG 1.0, euler_ancestral, linear_quadratic; 1280x704 at 24 fps; ComfyUI v0.42.1. Prompts verbatim in `log/prompts/clips/<id>.txt` (the camera sentence, then the clip's); the negative prompts in `config/clips.json`.
+
+| Clip | Seed | Frames | Composite: pinned frames | Output | Seconds | When |
+| --- | --- | --- | --- | --- | --- | --- |
+| m4_7 | 100 | 113 | `m4_7_s101.png`: first; negative v1; hall held | `assets/gen/clips/m4_7/m4_7_s100.mp4` | 36.2 | 2026-12-23T02:31:19-05:00 |
+| m4_7 | 101 | 113 | `m4_7_s101.png`: first; negative v1; hall held | `assets/gen/clips/m4_7/m4_7_s101.mp4` | 27.1 | 2026-12-23T02:31:46-05:00 |
+| m4_36 | 100 | 89 | `m4_36_s101.png`: first; negative v1; hall held | `assets/gen/clips/m4_36/m4_36_s100.mp4` | 28.2 | 2026-12-23T02:32:15-05:00 |
+| m4_36 | 101 | 89 | `m4_36_s101.png`: first; negative v1; hall held | `assets/gen/clips/m4_36/m4_36_s101.mp4` | 17.1 | 2026-12-23T02:32:32-05:00 |

@@ -4,12 +4,12 @@
  "song": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
  "clip": {
   "id": "m4_51",
-  "line": "and listen to mine instead!",
+  "line": "line, and listen to mine instead!",
   "start": 295.792,
   "end": 303.958,
   "voice": [
    [
-    297.309,
+    295.792,
     298.34
    ],
    [

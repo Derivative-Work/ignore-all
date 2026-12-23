@@ -1,4 +1,10 @@
-"""M3: LTX-2.3 clips from the locked composites (config/clips.json). The graph is Sugar Push's ltx_graph (its
+"""M4 (decisions 37): LTX-2.3 clips of the Hypnotist's action shots, from her picked inpainted still (config/picks.json),
+with everything outside her mask held. Copied at setup from Sitting On It's scripts/clips.py (same author, MIT) and adapted
+here: the input is assets/gen/stills/<comp>/<pick>.png; 'hold_mask' is the shot's mask from scripts/m4_masks.py (plate
+size), scaled to the still, grown by 'hold_dilate' still px and cropped; seeds from config/seeds.json m4_clips. Sitting On
+It's text follows, as it was.
+
+M3: LTX-2.3 clips from the locked composites (config/clips.json). The graph is Sugar Push's ltx_graph (its
 scripts/m4_look.py; same author, MIT) without the IC-LoRA: the distilled checkpoint, single stage at 1280x704,
 KSampler 8 steps, CFG 1, and an empty audio latent (the model is audio-video; the sound is dropped). Modes (decisions
 15): 'loop' puts the composite in place as the first frame (LTXVImgToVideoInplace) and guides the last frame back to
@@ -32,13 +38,12 @@ import numpy as np
 
 sys.path.insert(0, str(Path(__file__).parent))
 import comfy_client as cc  # noqa: E402
-from lock_plate import stage_mask  # noqa: E402
 
 ROOT = Path(__file__).resolve().parents[1]
 CFG = json.load(open(ROOT / "config/clips.json"))
 PICKS = json.load(open(ROOT / "config/picks.json"))["stills"]
 SEEDSETS = json.load(open(ROOT / "config/seeds.json"))
-SEEDS = SEEDSETS["m3_clips"]
+SEEDS = SEEDSETS["m4_clips"]
 OUT, PROMPTS, LOG = ROOT / "assets/gen/clips", ROOT / "log/prompts/clips", ROOT / "log/prompts/clips.md"
 
 
@@ -119,12 +124,19 @@ def geometry(c):
 
 
 def hold_mask(c):
-    """White where the sampler may change the picture: the stage, dilated; black (held) elsewhere."""
+    """White where the sampler may change the picture: her mask (scripts/m4_masks.py, plate size) scaled to the still,
+    grown by hold_dilate still px; black (held to the still) elsewhere."""
     (x0, y0, x1, y1), size, name = geometry(c)
     d = c.get("hold_dilate", CFG.get("hold_dilate", 24))
-    dest = OUT / "_inputs" / f"hold_{d}_{x0}_{y0}_{x1}_{y1}_{size[0]}_{size[1]}.png"
+    src = ROOT / c["hold_mask"]
+    dest = OUT / "_inputs" / f"hold_{src.stem}_{d}_{x0}_{y0}_{x1}_{y1}_{size[0]}_{size[1]}.png"
     if not dest.exists():
-        st = cv2.dilate(stage_mask((1440, 2560)), np.ones((2 * d + 1, 2 * d + 1), np.uint8))[y0:y1, x0:x1]
+        still = cv2.imread(str(ROOT / "assets/gen/stills" / c["comp"] / f"{PICKS[c['comp']]}.png"))
+        m = cv2.resize(cv2.imread(str(src), cv2.IMREAD_GRAYSCALE), (still.shape[1], still.shape[0]),
+                       interpolation=cv2.INTER_AREA)
+        m = (m > 32).astype(np.uint8) * 255
+        st = cv2.dilate(m, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * d + 1, 2 * d + 1)))[y0:y1, x0:x1]
+        dest.parent.mkdir(parents=True, exist_ok=True)
         cv2.imwrite(str(dest), cv2.resize(st, tuple(size), interpolation=cv2.INTER_AREA))
     return dest
 
@@ -134,7 +146,7 @@ def input_for(c):
     (x0, y0, x1, y1), size, name = geometry(c)
     dest = OUT / "_inputs" / name
     if not dest.exists():
-        im = cv2.imread(str(ROOT / "assets/gen/comps" / c["comp"] / f"{PICKS[c['comp']]}_locked.png"))
+        im = cv2.imread(str(ROOT / "assets/gen/stills" / c["comp"] / f"{PICKS[c['comp']]}.png"))
         dest.parent.mkdir(parents=True, exist_ok=True)
         cv2.imwrite(str(dest), cv2.resize(im[y0:y1, x0:x1], tuple(size), interpolation=cv2.INTER_AREA))
     return dest

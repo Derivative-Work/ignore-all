@@ -47,7 +47,8 @@ def main():
             if line["part"] != "hypnotist":
                 continue
             for w in line["words"]:
-                if a - 0.05 <= w["start"] < b:
+                if w["end"] > a and w["start"] < b:  # any word sung in the window, cut at its edges (production log 80:
+                    # by its start alone, 51 lost the held "line," that runs through its face cut)
                     s, e = max(a, w["start"] - 0.04), min(b, w["end"] + 0.06)
                     if spans and s - spans[-1][1] < 0.35:
                         spans[-1][1] = round(e, 3)

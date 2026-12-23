@@ -1650,3 +1650,49 @@ Human interventions 6.
   and the mouths open on her words and close in the gaps. 47's cards show only their red lattice backs in every frame of both
   takes, never a face or an index; 23's envelopes stay blank. The takes' backgrounds (the band, the probe) are LongCat's
   and are thrown away: only she is laid over the plate (`scripts/m4_composite.py`, next).
+
+## 80. 2026-12-23 — Her action in LTX-2.3 (7, 36); SAM 3.1 mattes; every take of hers composited over its moving plate; 51 made again with its held note
+
+- **LTX for 7 and 36:** `scripts/clips.py` (copied at setup from Sitting On It's, same author, MIT) adapted to M4: its input is her
+  picked still (production log 78), cropped to the model's 1280x704; its hold mask, everything the sampler may not change, is
+  her inpainting mask (`scripts/m4_masks.py`) grown 60 px, so the room and the band are held still and only she moves; seeds
+  `config/seeds.json` `m4_clips`. `config/clips.json` new (the model settings are Sitting On It's: the distilled fp8 checkpoint,
+  8 steps, CFG 1). Prompts: 7 "…turns her head toward the ringside table, says a few words with an amused smile, and beckons
+  slowly…"; 36 "…taps the top of the microphone twice with a fingertip…", both whole in `config/clips.json` and verbatim in
+  `log/prompts/clips/`. Takes `assets/gen/clips/m4_{7,36}/m4_<shot>_s{100,101}.mp4` (17–36 s each), every one in
+  `log/prompts/clips.md`; sheet `review/m4/ltx_m4.jpg`. Seen: the hold works (the room doesn't move). 7 s101 turns to the
+  ringside table and lifts a hand, more a wave than a beckon; 7 s100 turns away to the band. 36 s100 reaches to the microphone;
+  36 s101 barely moves. Working picks 7 s101, 36 s100.
+- **Mattes:** `scripts/m4_composite.py matte` (new; the SAM 3.1 tracking graph after Twelve Months' `scripts/lipsync_faces.py`,
+  same author, MIT) tracks "woman" through each take, and 23's "envelopes" and 47's "playing cards"; hers is the woman nearest her
+  head mark (`marks.json`), and a prop is hers if it touches her. → `<take>_matte.npz` beside each take. 9–27 s a take. SAM found
+  a second woman in most LongCat takes (LongCat's own silhouetted band) and in the LTX ones; none was picked. Her matte's area
+  changes by no more than 8% between frames in any take, so she never drops out.
+- **Composite:** `scripts/m4_composite.py comp`: the plate's moving frame (960x540, scaled to 1280x720) under the take's frame
+  at the same moment (LongCat 25 fps matched by time; LTX at y 8), through her matte, eroded 1 px and feathered 1.5 px. Only the
+  frames her take covers are laid; in 51 that is the face cut, 155–200 (Codex's `m4/51/cuts.json`); its other cuts are the plate
+  as assembled for the cut. → `assets/gen/m4/comp/<take>/<shot>_NNN.png` and `review/m4/<take>_move.mp4`. The first pass
+  (`archive/m4/comp_r1/`) showed the plate's black band through ragged gaps between SAM's prop masks and hers, round 23's
+  envelopes and 47's cards; each frame's matte is now closed (11 px) with its holes under 1,500 px filled, and the gaps are gone
+  at full size (sheet `review/m4/comp_m4.jpg`). CPU, about a minute for all.
+- **51 made again:** `scripts/m4_lipsync_configs.py` kept only her words that started inside a shot's window, so 51 lost the held
+  "line," (song 295.69–297.34 s), which starts 0.1 s before its window and runs through the face cut; the gate was shut on it
+  and so was her mouth. No other shot had a word across an edge. Fixed (any word sung in the window counts, cut at its edges);
+  only `config/lipsync_m4_51.json` changed. The first takes, their mattes and the old gated lead moved to
+  `archive/m4/lipsync_51_r1/` (README there). `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_lipsync_51 '…lipsync_test.py
+  --seeds 100,101 --config config/lipsync_m4_51.json' '…m4_composite.py matte 51 --seeds 100,101'`: 755 s and 748 s, mattes 24
+  and 21 s. Her mouth now opens on "line," through the face cut.
+- **Batches:** `m4_ltx_matte` (`flock scratch/locks/gpu.lock scripts/comfy_batch.sh m4_ltx_matte '…clips.py m4_7 m4_36 --seeds
+  100,101' '…m4_composite.py matte --seeds 100,101'`, queued behind production log 79's batch): 382 s, GPU 32.5 Wh, peak 579 W,
+  video memory 32.1 GB, UPS 51.0 Wh. `m4_lipsync_51`: 1,581 s, GPU 241.0 Wh, peak 583 W, 32.0 GB, UPS 319.9 Wh. RAM never under
+  26.1 GB available; back to 34 GB after.
+- **Checks on every composite** (`scratch/m3rev/still_green.py`, `r4_check.py`): no green in 4 or 15; in 7, 23, 36, 47 and 51 only
+  in the probe's box, the same pixels for both seeds, so it is the plate's and none is hers. Flash transitions per 24 frames: 0
+  or 1 in every shot, 5 in 51 as its plate had before her (production log 73).
+- **Working picks** (`config/picks.json` "takes", new; the human picks at the gate): 4, 15, 23, 47 and 51 s100 (nothing on the
+  sheets separates the seeds); 7 s101; 36 s100. **Review:** `scripts/m4_review.py` (new) → `review/m4/m4_her.mp4` (40.9 s,
+  1920x1080): each shot's two takes side by side, the pick on the left, with the edit's sound under the shot.
+- **For the gate:** 47's plate has a band silhouette standing with an arm out toward her head, which reads almost as a hand at
+  her cheek; 51's watch cuts show the plate's Blender arm in an ivory sleeve, plainer than her generated face (as 5 and 15b).
+- **Codex m4_03 started** (03:03): her verse-1 plates for 8 and 12, the brief `log/prompts/codex/m4_03_verse1_plates.md`
+  (resuming the verse-1 session; runner `scratch/codex/run_m4_03.sh`); its result is the next entry.

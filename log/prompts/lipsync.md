@@ -17,3 +17,5 @@ Append-only: every take, kept or rejected. LongCat-Video-Avatar 1.6 through the 
 | m4_47_720p_gated_s101 | 265.33–270.75 (gated) | 101 | 1280×720 | `assets/gen/stills/m4_47/m4_47_s101.png` | `assets/gen/lipsync/longcat/m4_47_720p_gated_s101.mp4` | 512.6 | 2026-12-23T02:04:48-05:00 |
 | m4_51_720p_gated_s100 | 295.79–303.96 (gated) | 100 | 1280×720 | `assets/gen/stills/m4_51/m4_51_s102.png` | `assets/gen/lipsync/longcat/m4_51_720p_gated_s100.mp4` | 770.3 | 2026-12-23T02:17:42-05:00 |
 | m4_51_720p_gated_s101 | 295.79–303.96 (gated) | 101 | 1280×720 | `assets/gen/stills/m4_51/m4_51_s102.png` | `assets/gen/lipsync/longcat/m4_51_720p_gated_s101.mp4` | 761.9 | 2026-12-23T02:30:24-05:00 |
+| m4_51_720p_gated_s100 | 295.79–303.96 (gated) | 100 | 1280×720 | `assets/gen/stills/m4_51/m4_51_s102.png` | `assets/gen/lipsync/longcat/m4_51_720p_gated_s100.mp4` | 754.9 | 2026-12-23T02:49:52-05:00 |
+| m4_51_720p_gated_s101 | 295.79–303.96 (gated) | 101 | 1280×720 | `assets/gen/stills/m4_51/m4_51_s102.png` | `assets/gen/lipsync/longcat/m4_51_720p_gated_s101.mp4` | 747.8 | 2026-12-23T03:02:20-05:00 |

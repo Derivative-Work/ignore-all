@@ -1,0 +1,82 @@
+{
+  "name": "m4_lipsync_51",
+  "run": {
+    "window": [
+      "2026-12-23T02:37:08-05:00",
+      "2026-12-23T03:03:28-05:00"
+    ],
+    "seconds": 1580.5,
+    "gpu": {
+      "energy_wh": 240.978,
+      "samples": 1581,
+      "peak_power_w": 582.67,
+      "mean_power_w": 548.6,
+      "peak_mem_mib": 32048.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 319.916,
+      "samples": 1549,
+      "failed_samples": 1,
+      "peak_power_w": 837.0,
+      "mean_power_w": 739.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T02:37:17-05:00",
+        "2026-12-23T03:02:20-05:00"
+      ],
+      "seconds": 1503.0,
+      "gpu": {
+        "energy_wh": 236.262,
+        "samples": 1503,
+        "peak_power_w": 582.67,
+        "mean_power_w": 565.9,
+        "peak_mem_mib": 32048.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 311.885,
+        "samples": 1506,
+        "failed_samples": 1,
+        "peak_power_w": 837.0,
+        "mean_power_w": 750.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_51.json"
+    },
+    {
+      "window": [
+        "2026-12-23T03:02:23-05:00",
+        "2026-12-23T03:03:20-05:00"
+      ],
+      "seconds": 57.0,
+      "gpu": {
+        "energy_wh": 4.271,
+        "samples": 57,
+        "peak_power_w": 564.74,
+        "mean_power_w": 271.2,
+        "peak_mem_mib": 4740.0,
+        "peak_util_pct": 93.0
+      },
+      "ups": {
+        "energy_wh": 6.676,
+        "samples": 32,
+        "failed_samples": 0,
+        "peak_power_w": 756.0,
+        "mean_power_w": 401.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_composite.py matte 51 --seeds 100,101"
+    }
+  ]
+}
