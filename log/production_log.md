@@ -1861,3 +1861,28 @@ Human interventions 6.
   guides for 7, 29 and 50. An earlier runner, queued behind the stills and held for the look tests, was stopped by its pid while
   still waiting, before Codex started: the agent had rewritten the script under it.
 - **Also:** `scripts/m4_cut.py` (new, not yet run): the continuous cut for the M4 gate, each shot from the newest there is.
+
+## 87. 2026-12-23 — Codex m4_05: a look test of photoreal people, and the depth guides for 7, 29 and 50
+
+- **Run:** `bash scratch/codex/run_m4_05.sh` (the club session; prompt `log/prompts/codex/m4_05_people_guides.md` with
+  `review/m4/people_now.jpg`), 06:52–08:01. Answer `log/codex/m4_05_people_guides_answer.md`; report `review/m4/people_look.md`.
+  423.0M input tokens (417.9M cached), 669k output.
+- **GPU through the wrapper:** 18 runs with power records (`log/render_logs/codex_pl_*`), 2,756 s, GPU 55.4 Wh, UPS 179.5 Wh;
+  15 ended 0, two 1 (script errors Codex fixed), one stopped at 115 s (`pl_depthfit`, a proof render; the wrapper killed its
+  Blender, wrote the `killed` line and freed the lock). Peak RAM 14.9 GiB, video memory 5.7 GiB.
+- **Code (new):** `blender/people_look.py`, `people_look_review.py`, `club_guides.py`, `club_guide_review.py`,
+  `lib/gr_coiffure.py` (strand hair), `lib/gr_complexion.py` (skin), `lib/gr_portrait.py`. Checked: no subprocess, network or
+  deletion calls except `club_guides.py` removing its own temp EXR in `scratch/m4pl/exr/`. Nothing written outside its folders.
+- **People** (`assets/gen/blender/m4/people_test/`, sheet `review/m4/people_look.jpg`: 14 / 32 and 51 / 1, three guests close,
+  the owner from behind, 15b's hand, each before and after): strand hair in period sets, skin with subsurface depth, local
+  colour and pores, wet eyes and lashes, teeth and tongues, knuckles, textured tailoring and brushed stoles, warmer pools of
+  light. Codex's own verdict: "substantial, but the guests still read as rendered people". The agent's: the faces are still
+  MakeHuman's, the eyes glassy, the skin blotchy, the clothes sculpted, the hand barely changed; and with no set identity some
+  guests became other people (the woman in blue lost her silver-streaked bob). Per frame at 1920x1080, 128 samples: 14 / 32 9.0
+  → 12.6 s, 51 / 1 5.8 → 9.2 s; Codex estimates 6.5 GPU hours for every shot with people. Green only from the probe's LED in
+  the hand frames (`scratch/m3rev/still_green.py`).
+- **Guides:** `assets/gen/blender/m4/plates/{7,29,50}/depth/`, `standin_mask/` and `guides.json`: 7, 109 frames, 4.38–10.40
+  m; 29, 101 frames on the pavement camera throughout, 1.82–27.60 m, the glasses in the mask (240–3,219 px a frame); 50, 106
+  frames, 1.76–3.20 m. Sheet `review/m4/guides_club.jpg`.
+- **Next:** the human's suggestion (human interventions 30): references for the faces seen close, generating now (batch
+  `m4_guest_refs`), then a second people round with them.

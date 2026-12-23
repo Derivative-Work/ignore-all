@@ -1,5 +1,5 @@
 {
- "_doc": "FLUX.2 [dev] stills (scripts/stills.py). Prompt = subject + style. Every surface is prompted blank: every word on screen comes from code. No artist, band, film or performer is named. No green anywhere: green is the Volunteer's LED. Stage 'faces' (M2): four invented candidates for the Hypnotist, for the human to pick from and to check against real performers; no top hat, no white tie. Stage 'shot4' (M2): the lip-sync test's still. Its references are the Blender plate (blender/glass_room.py shot=4) and the working pick of the face: image 1 and image 2 in the prompt. Stage 'refs' (M3, decisions 11): pictures of each set and prop for the modeller to look at, for the level of detail; never in the film. Those over a block-out take its render as image 1. Stage 'm4' (decisions 37): the Hypnotist on each plate, inpainted: it starts from the plate's key frame with the stand-in and redraws only her mask (scripts/m4_masks.py: where the stand-in differs from the clean frame), with her picked face as image 1, so she stands where the plate needs her, at its scale and in its light. m4_8 and m4_12 (production log 83): her verse-1 shots on Codex's plates of production log 81; 12's mask is the tight one Codex advised, so the FIXED stencil stays outside it. m4_29, m4_29b (29's key 46, for its LongCat take from the cut after the POV) and m4_50: decisions 39. look_*: M4's look tests for the human's note that her generated face and the Blender crowd don't sit together (production log 86): the crowd's people redrawn over the Blender room (look_crowd_*, with a SAM people mask, scripts/m4_people_mask.py), and the whole Blender frame redrawn (look_room_14). look_hand_15b: 15b's arm and hand redrawn the same way (its mask by colour, production log 86).",
+ "_doc": "FLUX.2 [dev] stills (scripts/stills.py). Prompt = subject + style. Every surface is prompted blank: every word on screen comes from code. No artist, band, film or performer is named. No green anywhere: green is the Volunteer's LED. Stage 'faces' (M2): four invented candidates for the Hypnotist, for the human to pick from and to check against real performers; no top hat, no white tie. Stage 'shot4' (M2): the lip-sync test's still. Its references are the Blender plate (blender/glass_room.py shot=4) and the working pick of the face: image 1 and image 2 in the prompt. Stage 'refs' (M3, decisions 11): pictures of each set and prop for the modeller to look at, for the level of detail; never in the film. Those over a block-out take its render as image 1. Stage 'm4' (decisions 37): the Hypnotist on each plate, inpainted: it starts from the plate's key frame with the stand-in and redraws only her mask (scripts/m4_masks.py: where the stand-in differs from the clean frame), with her picked face as image 1, so she stands where the plate needs her, at its scale and in its light. m4_8 and m4_12 (production log 83): her verse-1 shots on Codex's plates of production log 81; 12's mask is the tight one Codex advised, so the FIXED stencil stays outside it. m4_29, m4_29b (29's key 46, for its LongCat take from the cut after the POV) and m4_50: decisions 39. look_*: M4's look tests for the human's note that her generated face and the Blender crowd don't sit together (production log 86): the crowd's people redrawn over the Blender room (look_crowd_*, with a SAM people mask, scripts/m4_people_mask.py), and the whole Blender frame redrawn (look_room_14). look_hand_15b: 15b's arm and hand redrawn the same way (its mask by colour, production log 86). guest_*: references for Codex to model the guests seen close against (the human's suggestion; decisions 40), invented people: a front, three-quarter and profile sheet in even light (style 'ref'), then the same person shouting in the club's light with the sheet's pick as reference; the owner only from behind.",
  "model": {
   "unet": "flux2_dev_fp8mixed.safetensors",
   "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
@@ -10,7 +10,8 @@
  },
  "styles": {
   "film": "photographed on 1950s three-strip color film, saturated reds and golds and deep blues, rich blacks, soft key light with a gentle glow around the highlights, fine film grain, natural skin texture, no green anywhere in the picture, no text, no letters, no numbers, no logos",
-  "set": "a real place photographed on 1950s three-strip color film, sharp and richly detailed, true materials with wear, seams, stitching, scratches and fingerprints, saturated reds and golds and deep blues, rich blacks, warm key light, no green anywhere in the picture, every sign, page, card and screen completely blank, no text, no letters, no numbers, no logos"
+  "set": "a real place photographed on 1950s three-strip color film, sharp and richly detailed, true materials with wear, seams, stitching, scratches and fingerprints, saturated reds and golds and deep blues, rich blacks, warm key light, no green anywhere in the picture, every sign, page, card and screen completely blank, no text, no letters, no numbers, no logos",
+  "ref": "a photographic reference for a 3D artist, soft even light from the front and both sides, a plain mid-grey background, sharp focus, natural skin texture with pores and fine lines, true colour, no green anywhere in the picture, no text, no letters, no numbers, no logos"
  },
  "items": {
   "hyp_a": {
@@ -458,6 +459,217 @@
    "mask": "assets/gen/stills/m4_masks/15b_050_hand.png",
    "denoise": 0.85,
    "subject": "In a dark supper club before a red velvet curtain, close on a woman's bare, fair hand of about forty-five with red period nails, fingers spread in a slow hypnotist's pass, the ivory sleeve of a dinner jacket with three small black buttons and a black silk cuff at the wrist, a real hand photographed close"
+  },
+  "guest_blue_sheet": {
+   "stage": "guests",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 3,
+   "for": "14, 15a and 33, front left: the woman in blue with the ivory stole",
+   "subject": "A photographic reference sheet of one fictional person, shown three times side by side at the same size: facing the camera, in three-quarter view turned to the left, and in left profile; head and shoulders, a calm neutral expression with the lips closed; a woman of about fifty, of Japanese descent, with a round face, full cheeks, a small straight nose, fine laugh lines and heavy-lidded dark eyes, black hair streaked with silver cut in a short chin-length bob with a side-swept fringe, small pearl earrings, a royal-blue dress with a high neckline and an ivory wool stole fastened with a gold button; hair as it would be set in 1958"
+  },
+  "guest_blue_shout": {
+   "stage": "guests_shout",
+   "style": "film",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 2,
+   "for": "14, 15a and 33, front left: the woman in blue with the ivory stole",
+   "refs": [
+    "guest_blue_sheet"
+   ],
+   "subject": "The same person as image 1, the same face, hair and clothes, on their feet at night in a late-1950s supper club, lit by a small brass table lamp, shouting with all their might toward the stage, mouth wide open showing teeth and tongue, brows raised, head and shoulders in three-quarter view"
+  },
+  "guest_glass_sheet": {
+   "stage": "guests",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 3,
+   "for": "14, 15a and 33: the young man with the glass",
+   "subject": "A photographic reference sheet of one fictional person, shown three times side by side at the same size: facing the camera, in three-quarter view turned to the left, and in left profile; head and shoulders, a calm neutral expression with the lips closed; a young man of about twenty-five, of Chinese descent, with a narrow face, high cheekbones, straight dark eyebrows, a slightly crooked front tooth and short dark-brown hair parted on the left and combed with a little pomade, a charcoal single-breasted suit, a white shirt, a silver-and-navy striped tie and a white pocket square; hair as it would be set in 1958"
+  },
+  "guest_glass_shout": {
+   "stage": "guests_shout",
+   "style": "film",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 2,
+   "for": "14, 15a and 33: the young man with the glass",
+   "refs": [
+    "guest_glass_sheet"
+   ],
+   "subject": "The same person as image 1, the same face, hair and clothes, on their feet at night in a late-1950s supper club, lit by a small brass table lamp, shouting with all their might toward the stage, mouth wide open showing teeth and tongue, brows raised, head and shoulders in three-quarter view"
+  },
+  "guest_redstole_sheet": {
+   "stage": "guests",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 3,
+   "for": "14, 15a and 33: the woman in the red stole",
+   "subject": "A photographic reference sheet of one fictional person, shown three times side by side at the same size: facing the camera, in three-quarter view turned to the left, and in left profile; head and shoulders, a calm neutral expression with the lips closed; a Black woman of about thirty-five with an oval face, a wide warm mouth, a small gap between her front teeth, arched brows and a beauty mark above her lip, dark-brown hair pressed and set in shoulder-length waves, small gold earrings, a navy evening dress and a deep red silk stole; hair as it would be set in 1958"
+  },
+  "guest_redstole_shout": {
+   "stage": "guests_shout",
+   "style": "film",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 2,
+   "for": "14, 15a and 33: the woman in the red stole",
+   "refs": [
+    "guest_redstole_sheet"
+   ],
+   "subject": "The same person as image 1, the same face, hair and clothes, on their feet at night in a late-1950s supper club, lit by a small brass table lamp, shouting with all their might toward the stage, mouth wide open showing teeth and tongue, brows raised, head and shoulders in three-quarter view"
+  },
+  "guest_left51_sheet": {
+   "stage": "guests",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 3,
+   "for": "51's first crowd cut, left: the man with the raised hand",
+   "subject": "A photographic reference sheet of one fictional person, shown three times side by side at the same size: facing the camera, in three-quarter view turned to the left, and in left profile; head and shoulders, a calm neutral expression with the lips closed; a white man of about thirty with a square jaw, a cleft chin, a nose once broken and set slightly crooked, light-brown hair cut short and side-parted with pomade, a charcoal suit, a white shirt, a silver-and-navy striped tie and a white pocket square; hair as it would be set in 1958"
+  },
+  "guest_left51_shout": {
+   "stage": "guests_shout",
+   "style": "film",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 2,
+   "for": "51's first crowd cut, left: the man with the raised hand",
+   "refs": [
+    "guest_left51_sheet"
+   ],
+   "subject": "The same person as image 1, the same face, hair and clothes, on their feet at night in a late-1950s supper club, lit by a small brass table lamp, shouting with all their might toward the stage, mouth wide open showing teeth and tongue, brows raised, head and shoulders in three-quarter view"
+  },
+  "guest_moustache51_sheet": {
+   "stage": "guests",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 3,
+   "for": "51's crowd cuts, behind: the Black man in navy",
+   "subject": "A photographic reference sheet of one fictional person, shown three times side by side at the same size: facing the camera, in three-quarter view turned to the left, and in left profile; head and shoulders, a calm neutral expression with the lips closed; a Black man of about forty-five with a broad face, a neat pencil moustache, greying temples and close-cropped hair with a hard side part, a navy suit, a white shirt, a striped tie and a white pocket square; hair as it would be set in 1958"
+  },
+  "guest_moustache51_shout": {
+   "stage": "guests_shout",
+   "style": "film",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 2,
+   "for": "51's crowd cuts, behind: the Black man in navy",
+   "refs": [
+    "guest_moustache51_sheet"
+   ],
+   "subject": "The same person as image 1, the same face, hair and clothes, on their feet at night in a late-1950s supper club, lit by a small brass table lamp, shouting with all their might toward the stage, mouth wide open showing teeth and tongue, brows raised, head and shoulders in three-quarter view"
+  },
+  "guest_shawl51_sheet": {
+   "stage": "guests",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 3,
+   "for": "51's first crowd cut, right: the woman in burgundy with the aubergine shawl",
+   "subject": "A photographic reference sheet of one fictional person, shown three times side by side at the same size: facing the camera, in three-quarter view turned to the left, and in left profile; head and shoulders, a calm neutral expression with the lips closed; a woman of about forty, of Korean descent, with a long face, a strong jaw, a straight nose and thin lips, dark-brown hair in a short bouffant, small drop earrings, a burgundy long-sleeved evening dress and an aubergine silk shawl; hair as it would be set in 1958"
+  },
+  "guest_shawl51_shout": {
+   "stage": "guests_shout",
+   "style": "film",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 2,
+   "for": "51's first crowd cut, right: the woman in burgundy with the aubergine shawl",
+   "refs": [
+    "guest_shawl51_sheet"
+   ],
+   "subject": "The same person as image 1, the same face, hair and clothes, on their feet at night in a late-1950s supper club, lit by a small brass table lamp, shouting with all their might toward the stage, mouth wide open showing teeth and tongue, brows raised, head and shoulders in three-quarter view"
+  },
+  "guest_grey51_sheet": {
+   "stage": "guests",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 3,
+   "for": "51's second crowd cut, front: the grey-haired man",
+   "subject": "A photographic reference sheet of one fictional person, shown three times side by side at the same size: facing the camera, in three-quarter view turned to the left, and in left profile; head and shoulders, a calm neutral expression with the lips closed; a white man of about fifty-five with a long face, a prominent nose, deep lines from nose to mouth, heavy brows and silver-grey hair combed straight back, a charcoal suit, a white shirt and a striped tie; hair as it would be set in 1958"
+  },
+  "guest_grey51_shout": {
+   "stage": "guests_shout",
+   "style": "film",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 2,
+   "for": "51's second crowd cut, front: the grey-haired man",
+   "refs": [
+    "guest_grey51_sheet"
+   ],
+   "subject": "The same person as image 1, the same face, hair and clothes, on their feet at night in a late-1950s supper club, lit by a small brass table lamp, shouting with all their might toward the stage, mouth wide open showing teeth and tongue, brows raised, head and shoulders in three-quarter view"
+  },
+  "guest_bob51_sheet": {
+   "stage": "guests",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 3,
+   "for": "51's second crowd cut, right: the woman with the black bob and the red stole",
+   "subject": "A photographic reference sheet of one fictional person, shown three times side by side at the same size: facing the camera, in three-quarter view turned to the left, and in left profile; head and shoulders, a calm neutral expression with the lips closed; a white woman of about forty-five with a heart-shaped face, a pointed chin, a turned-up nose, pencilled brows and red lipstick, glossy black hair in a short bob, a red evening dress and a matching red silk stole; hair as it would be set in 1958"
+  },
+  "guest_bob51_shout": {
+   "stage": "guests_shout",
+   "style": "film",
+   "size": [
+    1280,
+    1280
+   ],
+   "takes": 2,
+   "for": "51's second crowd cut, right: the woman with the black bob and the red stole",
+   "refs": [
+    "guest_bob51_sheet"
+   ],
+   "subject": "The same person as image 1, the same face, hair and clothes, on their feet at night in a late-1950s supper club, lit by a small brass table lamp, shouting with all their might toward the stage, mouth wide open showing teeth and tongue, brows raised, head and shoulders in three-quarter view"
+  },
+  "guest_owner_back": {
+   "stage": "guests",
+   "style": "ref",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 3,
+   "for": "the owner, seen only from behind (5, 6, 22, 32 and others)",
+   "subject": "A photographic reference sheet of one fictional man of about forty, shown twice side by side, both times from behind: from directly behind, and from behind at a slight angle over his right shoulder; his face is turned away and never visible; dark curly hair cut short at the nape with a neat neckline, the back of a navy suit jacket and a white shirt collar, head and shoulders"
   }
  }
 }

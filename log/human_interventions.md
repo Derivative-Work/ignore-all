@@ -342,3 +342,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Done:** decisions 40. The agent had begun test frames of the other ways (the crowd generated over the room, the film finish
   on both; production log 86); they stay as references. Codex's queued run `m4_05` was rewritten to start with a look test of
   photoreal people.
+
+## 30. 2026-12-23 — Generated references for the faces seen close
+
+- **What (verbatim):** "you might want to generate references for the faces that are seen particularly close up so it has
+  something to model against"
+- **On:** Codex's `m4_05`, then running (the photoreal people look test, decisions 40).
+- **Done:** FLUX.2 references for the eight guests seen close (14, 15a and 33's front three; five in 51's crowd cuts) and the
+  owner from behind (`config/stills.json` guest_*): a front, three-quarter and profile sheet of each invented face in even light,
+  then the same person mid-shout in the club's light; made once `m4_05` frees the GPU, and given to Codex with the follow-up.

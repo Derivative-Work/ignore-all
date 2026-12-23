@@ -118,3 +118,40 @@
 2026-12-23T04:35:37-05:00	2026-12-23T04:37:01-05:00	0	m4vg_8b	blender/verse1_guides.py	job=m4vg_8b shot=8 frames=76:126 out=assets/gen/blender/m4/plates device=gpu
 2026-12-23T04:37:24-05:00	-	started	m4vg_8c	blender/verse1_guides.py	job=m4vg_8c shot=8 frames=127:177 out=assets/gen/blender/m4/plates device=gpu
 2026-12-23T04:37:24-05:00	2026-12-23T04:38:47-05:00	0	m4vg_8c	blender/verse1_guides.py	job=m4vg_8c shot=8 frames=127:177 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T06:57:08-05:00	-	started	pl_original	blender/people_look.py	job=pl_original look=old out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T06:57:08-05:00	2026-12-23T06:59:54-05:00	0	pl_original	blender/people_look.py	job=pl_original look=old out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:06:19-05:00	-	started	pl_fit	blender/people_look.py	job=pl_fit width=960 spp=28 out=scratch/m4pl/pl_fit device=gpu
+2026-12-23T07:06:19-05:00	2026-12-23T07:07:20-05:00	1	pl_fit	blender/people_look.py	job=pl_fit width=960 spp=28 out=scratch/m4pl/pl_fit device=gpu
+2026-12-23T07:07:35-05:00	-	started	pl_fit2	blender/people_look.py	job=pl_fit2 width=960 spp=28 out=scratch/m4pl/pl_fit2 device=gpu
+2026-12-23T07:07:35-05:00	2026-12-23T07:10:03-05:00	0	pl_fit2	blender/people_look.py	job=pl_fit2 width=960 spp=28 out=scratch/m4pl/pl_fit2 device=gpu
+2026-12-23T07:10:51-05:00	-	started	pl_comb	blender/people_look.py	job=pl_comb width=1120 spp=36 out=scratch/m4pl/pl_comb device=gpu
+2026-12-23T07:10:51-05:00	2026-12-23T07:13:23-05:00	0	pl_comb	blender/people_look.py	job=pl_comb width=1120 spp=36 out=scratch/m4pl/pl_comb device=gpu
+2026-12-23T07:13:31-05:00	-	started	pl_depthfit	blender/club_guides.py	job=pl_depthfit shot=7,29,50 proof=1 out=scratch/m4pl/depth device=gpu
+2026-12-23T07:13:31-05:00	2026-12-23T07:15:27-05:00	143	pl_depthfit	blender/club_guides.py	job=pl_depthfit shot=7,29,50 proof=1 out=scratch/m4pl/depth device=gpu
+2026-12-23T07:13:31-05:00	2026-12-23T07:15:27-05:00	killed	pl_depthfit	blender/club_guides.py	job=pl_depthfit shot=7,29,50 proof=1 out=scratch/m4pl/depth device=gpu
+2026-12-23T07:15:38-05:00	-	started	pl_refine	blender/people_look.py	job=pl_refine width=1280 spp=40 out=scratch/m4pl/pl_refine device=gpu
+2026-12-23T07:15:38-05:00	2026-12-23T07:18:14-05:00	0	pl_refine	blender/people_look.py	job=pl_refine width=1280 spp=40 out=scratch/m4pl/pl_refine device=gpu
+2026-12-23T07:18:30-05:00	-	started	pl_posterfit	blender/club_guides.py	job=pl_posterfit shot=50 proof=1 out=scratch/m4pl/depth device=gpu
+2026-12-23T07:18:30-05:00	2026-12-23T07:19:15-05:00	0	pl_posterfit	blender/club_guides.py	job=pl_posterfit shot=50 proof=1 out=scratch/m4pl/depth device=gpu
+2026-12-23T07:20:29-05:00	-	started	pl_salon	blender/people_look.py	job=pl_salon out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:20:29-05:00	2026-12-23T07:23:37-05:00	0	pl_salon	blender/people_look.py	job=pl_salon out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:24:10-05:00	-	started	pl_reframe	blender/people_look.py	job=pl_reframe look=old views=blue,listen,toast out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:24:10-05:00	2026-12-23T07:25:35-05:00	0	pl_reframe	blender/people_look.py	job=pl_reframe look=old views=blue,listen,toast out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:26:52-05:00	-	started	pl_finish	blender/people_look.py	job=pl_finish out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:26:52-05:00	2026-12-23T07:30:02-05:00	0	pl_finish	blender/people_look.py	job=pl_finish out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:30:21-05:00	-	started	pl_guides7	blender/club_guides.py	job=pl_guides7 shot=7 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T07:30:21-05:00	2026-12-23T07:34:38-05:00	0	pl_guides7	blender/club_guides.py	job=pl_guides7 shot=7 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T07:34:50-05:00	-	started	pl_guides29	blender/club_guides.py	job=pl_guides29 shot=29 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T07:34:50-05:00	2026-12-23T07:40:05-05:00	0	pl_guides29	blender/club_guides.py	job=pl_guides29 shot=29 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T07:40:18-05:00	-	started	pl_guides50	blender/club_guides.py	job=pl_guides50 shot=50 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T07:40:18-05:00	2026-12-23T07:45:39-05:00	0	pl_guides50	blender/club_guides.py	job=pl_guides50 shot=50 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T07:47:40-05:00	-	started	pl_hands	blender/people_look.py	job=pl_hands views=hand out=scratch/m4pl/pl_hands device=gpu
+2026-12-23T07:47:40-05:00	2026-12-23T07:48:15-05:00	0	pl_hands	blender/people_look.py	job=pl_hands views=hand out=scratch/m4pl/pl_hands device=gpu
+2026-12-23T07:48:49-05:00	-	started	pl_meter_new	blender/people_look.py	job=pl_meter_new out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:48:49-05:00	2026-12-23T07:49:50-05:00	1	pl_meter_new	blender/people_look.py	job=pl_meter_new out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:50:03-05:00	-	started	pl_meter_b	blender/people_look.py	job=pl_meter_b out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:50:03-05:00	2026-12-23T07:53:15-05:00	0	pl_meter_b	blender/people_look.py	job=pl_meter_b out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:53:38-05:00	-	started	pl_meter_a	blender/people_look.py	job=pl_meter_a look=old out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:53:38-05:00	2026-12-23T07:56:16-05:00	0	pl_meter_a	blender/people_look.py	job=pl_meter_a look=old out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:58:15-05:00	-	started	pl_continuity	blender/people_look.py	job=pl_continuity views=14,blue,listen,toast,51 out=assets/gen/blender/m4/people_test device=gpu
+2026-12-23T07:58:15-05:00	2026-12-23T08:00:21-05:00	0	pl_continuity	blender/people_look.py	job=pl_continuity views=14,blue,listen,toast,51 out=assets/gen/blender/m4/people_test device=gpu
