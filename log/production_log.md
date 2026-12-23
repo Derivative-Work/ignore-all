@@ -1934,3 +1934,23 @@ Human interventions 6.
   photographic Hypnotist." Two rounds in Blender have not closed the gap.
 - **Next:** a hybrid look test (production log 90): Codex's frame for the room, the staging and the poses, FLUX.2 redrawing
   only the people against the references.
+
+## 90. 2026-12-23 — A hybrid look test for the people: Blender's staging, FLUX.2's surface
+
+- **Why:** two Codex rounds (production logs 87, 89) have not made the people photographic. This tests keeping Codex's
+  frame for the room, the staging, the poses and the silhouettes, and having FLUX.2 redraw only the people, each close guest
+  conditioned on their reference sheet (production log 88).
+- **Command:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_look2 '.venv/bin/python -I scripts/m4_people_mask.py
+  scratch/looktest/pt2_{14,51,blue,moustache51,grey51}.png' '.venv/bin/python -I scripts/stills.py --stage look2'` (the five
+  frames copied from `assets/gen/blender/m4/people_test2/`). Masks `assets/gen/stills/m4_masks/pt2_*_people.png` (SAM 3.1:
+  16, 9, 4, 4 and 3 people). Recipes `config/stills.json` look2_*: init the m4_06 frame, the people mask, denoise 0.75,
+  refs the guests' sheets (for the close frames, sheet and shout); 2 takes each → `assets/gen/stills/look2_*/`. 1,102 s; GPU
+  155.7 Wh, peak 579 W, 31.1 GB; UPS 209.7 Wh (9 failed readings); lowest free RAM 30.8 GB. Green: at most 6 scattered pixels.
+- **Sheet:** `review/m4/people_hybrid.jpg`, each m4_06 frame beside its two hybrid takes.
+- **Result:** the redrawn people read as photographs, with skin, eyes, hands and cloth, and keep their places and poses. The
+  guests in 51 match their references (the light-haired man, the grey-templed man in navy, the woman in burgundy and
+  aubergine). What it does not fix: it keeps Blender's silhouettes, so the man in navy's grey bowl of hair stays a bowl and the
+  grey-haired man's helmet stays; the close faces come out younger than their references; it invents some background people
+  (a woman in purple in 51 s100, a white cap in 14 s100). In 14 the woman in blue stayed CG because SAM stops at 16 people
+  and she was the 17th (`pt2_14_people_check.jpg`); in production Codex would render exact people masks.
+- **Open:** the route for the people is the human's to choose (gate question); a motion test would come first.

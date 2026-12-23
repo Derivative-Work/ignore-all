@@ -1,0 +1,82 @@
+{
+  "name": "m4_look2",
+  "run": {
+    "window": [
+      "2026-12-23T09:32:54-05:00",
+      "2026-12-23T09:51:17-05:00"
+    ],
+    "seconds": 1102.4,
+    "gpu": {
+      "energy_wh": 155.732,
+      "samples": 1103,
+      "peak_power_w": 578.76,
+      "mean_power_w": 508.1,
+      "peak_mem_mib": 32028.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 209.691,
+      "samples": 919,
+      "failed_samples": 9,
+      "peak_power_w": 765.0,
+      "mean_power_w": 686.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T09:33:03-05:00",
+        "2026-12-23T09:33:17-05:00"
+      ],
+      "seconds": 14.0,
+      "gpu": {
+        "energy_wh": 0.347,
+        "samples": 14,
+        "peak_power_w": 148.61,
+        "mean_power_w": 96.6,
+        "peak_mem_mib": 3926.0,
+        "peak_util_pct": 35.0
+      },
+      "ups": {
+        "energy_wh": 0.737,
+        "samples": 16,
+        "failed_samples": 0,
+        "peak_power_w": 342.0,
+        "mean_power_w": 236.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_people_mask.py scratch/looktest/pt2_14.png scratch/looktest/pt2_51.png scratch/looktest/pt2_blue.png scratch/looktest/pt2_moustache51.png scratch/looktest/pt2_grey51.png"
+    },
+    {
+      "window": [
+        "2026-12-23T09:33:20-05:00",
+        "2026-12-23T09:51:08-05:00"
+      ],
+      "seconds": 1068.0,
+      "gpu": {
+        "energy_wh": 154.838,
+        "samples": 1067,
+        "peak_power_w": 578.76,
+        "mean_power_w": 522.5,
+        "peak_mem_mib": 32028.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 207.428,
+        "samples": 894,
+        "failed_samples": 9,
+        "peak_power_w": 765.0,
+        "mean_power_w": 699.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py --stage look2"
+    }
+  ]
+}
