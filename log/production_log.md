@@ -1620,3 +1620,18 @@ Human interventions 6.
   over the Volunteer's sung line of that moment.
 - **Checked:** 16 frames across the file (no labels or cards; the injection legible at 4:20); ffprobe (no chapters or title).
 - `.gitignore` keeps `edit/livetest/`'s subtitles and source list in git; the video is in the manifest.
+
+## 78. 2026-12-23 — The Hypnotist on M4's plates: 28 inpainted stills (decisions 37); the agent's working picks
+
+- **Command:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_stills '.venv/bin/python -I scripts/stills.py --stage
+  m4'` → `assets/gen/stills/m4_{4,7,15,23,36,47,51}/m4_<shot>_s{100..103}.png` (1280x720); prompts verbatim in
+  `log/prompts/stills/m4_*.txt` and `log/prompts/stills.md`. 00:57 to 01:20; 47–56 s a take. Power `log/render_logs/m4_stills_*`:
+  GPU 184.3 Wh, peak 585 W, video memory 32.1 GB; UPS 264.2 Wh (8 readings failed); RAM back to 35.8 GB available after.
+  Sheet `review/m4/stills_m4.jpg`.
+- **Seen:** the method holds. The face is `hyp_a`'s (the long narrow face, the mole, the chestnut waves), standing on the stand-in's
+  mark at the plate's scale and in its light, with the plate untouched outside her mask. Misses: 4's s103 turns away; 7's s100 is
+  dark and s103 has her back to the room; 36's s102 puts her in a long coat and s103 has no one in it; 15's and 51's s103 drift from
+  her face. 23's envelopes are blank; 47's s101 shows only the cards' red lattice backs (s100 and s102 show faces, so they're out:
+  a card's corner is a word on screen). No green.
+- **Working picks** (`config/picks.json`; the human picks at the gate): 4 s100, 7 s101, 15 s102, 23 s100, 36 s101, 47 s101, 51
+  s102. `scripts/m4_lipsync_configs.py` run again, so `config/lipsync_m4_*.json` start from them.

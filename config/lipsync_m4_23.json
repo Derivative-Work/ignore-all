@@ -1,5 +1,5 @@
 {
- "_doc": "M4, shot 23 (scripts/m4_lipsync_configs.py; decisions 37): frames 1 to 47 of the shot, song seconds 143.708 to 145.667; voice = her words, so the crowd on the same stem is silent. The still is take s100 until the human's pick is in config/picks.json.",
+ "_doc": "M4, shot 23 (scripts/m4_lipsync_configs.py; decisions 37): frames 1 to 47 of the shot, song seconds 143.708 to 145.667; voice = her words, so the crowd on the same stem is silent. ",
  "lead_stem": "audio/stems/suno/0 Lead Vocals.wav",
  "song": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
  "clip": {
