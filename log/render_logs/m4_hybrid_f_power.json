@@ -1,0 +1,56 @@
+{
+  "name": "m4_hybrid_f",
+  "run": {
+    "window": [
+      "2026-12-23T12:41:26-05:00",
+      "2026-12-23T12:50:07-05:00"
+    ],
+    "seconds": 521.2,
+    "gpu": {
+      "energy_wh": 71.932,
+      "samples": 522,
+      "peak_power_w": 563.96,
+      "mean_power_w": 496.0,
+      "peak_mem_mib": 30164.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 98.008,
+      "samples": 515,
+      "failed_samples": 1,
+      "peak_power_w": 747.0,
+      "mean_power_w": 683.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T12:41:35-05:00",
+        "2026-12-23T12:49:58-05:00"
+      ],
+      "seconds": 503.0,
+      "gpu": {
+        "energy_wh": 71.45,
+        "samples": 503,
+        "peak_power_w": 563.96,
+        "mean_power_w": 511.8,
+        "peak_mem_mib": 30164.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 96.865,
+        "samples": 502,
+        "failed_samples": 1,
+        "peak_power_w": 747.0,
+        "mean_power_w": 696.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py --stage hybrid"
+    }
+  ]
+}

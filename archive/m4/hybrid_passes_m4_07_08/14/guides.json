@@ -1,0 +1,22 @@
+{
+  "shot": "14",
+  "cut": "14",
+  "frames": 1,
+  "local_frames": [
+    32
+  ],
+  "fps": 24,
+  "resolution": [
+    1280,
+    720
+  ],
+  "near_m": 1.39,
+  "far_m": 9.9,
+  "depth": "Camera-axis Z in metres. Round 255 * (1/Z - 1/far) / (1/near - 1/far), clipped to 0..255. Misses 0.",
+  "people": "1920x1080, visible people including props in hand 255, else 0.",
+  "ids": "1920x1080, visible people by ids.json, background 0.",
+  "command": "scripts/codex_gpu.sh render hy_gesture blender/club_hybrid.py job=hy_gesture views=14,15a,33 out=assets/gen/blender/m4/hybrid",
+  "commands": [
+    "scripts/codex_gpu.sh render hy_gesture blender/club_hybrid.py job=hy_gesture views=14,15a,33 out=assets/gen/blender/m4/hybrid"
+  ]
+}

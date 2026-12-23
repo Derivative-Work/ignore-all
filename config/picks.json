@@ -31,7 +31,9 @@
   "guest_moustache51_shout": "guest_moustache51_shout_s101",
   "guest_shawl51_shout": "guest_shawl51_shout_s100",
   "guest_grey51_shout": "guest_grey51_shout_s101",
-  "guest_bob51_shout": "guest_bob51_shout_s101"
+  "guest_bob51_shout": "guest_bob51_shout_s101",
+  "hyb_51a": "hyb_51a_s100",
+  "hyb_51a_far": "hyb_51a_far_s102"
  },
  "takes": {
   "m4_4": "m4_4_720p_gated_s100",

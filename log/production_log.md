@@ -2082,3 +2082,26 @@ Human interventions 6.
 - **51a's passes again** (`assets/gen/blender/m4/hybrid/51a/`, frames 1–61, the same format and ids): no green.
 - **The agent's view:** the claws and the flat hovering hands are gone; the man in navy's raised hand is still a little open.
   Next: the hybrid on 51a again, to see the hands through the redraw.
+
+## 96. 2026-12-23 — The hybrid on 51a, round 3: the hands pass
+
+- **Masks:** `.venv/bin/python -I scripts/m4_hybrid.py prep 51a` on m4_08's passes: near 44.9% of the frame, far 6.7%.
+- **Tier 1** (the three close guests against their sheets): `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh
+  m4_hybrid_f '.venv/bin/python -I scripts/stills.py --stage hybrid'` → `assets/gen/stills/hyb_51a/hyb_51a_s10{0..3}.png`;
+  521 s, GPU 71.9 Wh, UPS 98.0 Wh, lowest free RAM 31.7 GB. Picked **s100**: the young man's fist, her open hand loose by
+  her head, the man in navy's hand relaxed. s102 makes her a different woman; s103 adds a blurred lamp at the left edge;
+  s101 keeps her hand down. Green: s100 none; 1–6 px of noise in the others.
+- **Tier 2** (everyone else, lightly): `config/stills.json` `hyb_51a_far` now asks for "real, living people… with warm skin
+  catching the lamplight" (human interventions 33). `scripts/comfy_batch.sh m4_hybrid_g '… --stage hybrid_far'` →
+  `assets/gen/stills/hyb_51a_far/hyb_51a_far_s10{0..2}.png`; 116 s, GPU 13.0 Wh, UPS 19.1 Wh. Picked **s102**: the
+  grey-haired man stays himself, his skin warm, his hand loose (s100 adds glasses again; s101 changes his face and his
+  look). 5–6 px of dark green noise in all three, outside the far mask, in the left man's suit.
+- **Motion:** `scripts/comfy_batch.sh m4_hybrid_h '.venv/bin/python -I scripts/m4_guided.py hyb_51a --seeds
+  100,101,102,103'` → `assets/gen/clips/hyb_51a/hyb_51a_s10{0..3}.mp4`; 91 s, GPU 9.4 Wh, UPS 13.6 Wh.
+- **Composite:** `.venv/bin/python -I scripts/m4_hybrid.py comp 51a --seeds 100,101,102,103` →
+  `assets/gen/m4/hybrid/51a/s10{0..3}/`, `review/m4/hybrid_51a_s10{0..3}.mp4` and `_full.mp4`. `scratch/m3rev/r4_check.py
+  … 51a:61`: no green and no flash transitions in any of the four.
+- **The agent's view:** the hands now read as natural through the redraw and the motion: the fist pump, her raised open
+  hand, the man in navy clapping and reaching. A dark scalloped shape sits behind her right shoulder from about frame 20.
+  Under decisions 42 the hybrid is rolled out (Codex m4_09, next). Codex's m4_07 and m4_08 passes were moved to
+  `archive/m4/hybrid_passes_m4_07_08/` first, so every clip renders fresh.
