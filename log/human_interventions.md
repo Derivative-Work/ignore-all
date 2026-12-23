@@ -366,3 +366,22 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **On:** the agent's question after production log 94: roll the hybrid out to every shot with people, starting with Codex's
   passes (`review/m4/hybrid_51a_s101_full.mp4`).
 - **Done:** decisions 42.
+
+## 33. 2026-12-23 — A guest pale enough to read as dead
+
+- **What (verbatim):** "The person in the bottom-right is pale enough to read as dead"
+- **On:** `review/m4/house_dark.jpg` (production log 92), whose bottom-right frame is 35 / 135 under the house light: the woman
+  in blue's skin goes grey-white in the dim light (the woman with the black bob in 51b / 295 likewise).
+- **Done:** Blender's skin under the house light goes into the rollout brief for Codex (warm, living skin under the table
+  lamps, no grey fill on faces, the fair-skinned guests checked); the hybrid's light second tier, which keeps Blender's
+  colours, asks for warm living skin too.
+
+## 34. 2026-12-23 — The pale guest: in the hand sheet
+
+- **What (verbatim):** "(from hands_fixed)", placing intervention 33.
+- **On:** `review/m4/hands_fixed.jpg` (production log 95), whose bottom-right panel is 35 / 135 after the hand fix: the
+  clapping guest, seen from behind, whose ivory gloves read as bloodless bare hands in the grey light; the woman in blue
+  behind her, whose face goes grey-white too (and who now makes an "OK" sign beside her head).
+- **Done:** the rollout brief for Codex adds the gloves (they must read as gloves: satin sheen, a visible edge on the arm,
+  seams; any that still read as skin in the house light go dark), warm skin under the house light (intervention 33), and the
+  woman in blue's gesture in 35.
