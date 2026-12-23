@@ -6,14 +6,20 @@ this puts Blender's room back outside the people.
 Codex's passes for a clip are in assets/gen/blender/m4/hybrid/<clip>/ (beauty/ 1920x1080, depth/ 1280x720, people/ and ids/
 1920x1080, frames <clip>_NNN.png numbered by the shot's local frame; Codex m4_07).
 
-  prep <clip>            the first frame's people mask grown GROW px (FLUX.2 works on 8 px latents; hair and cloth the
-                         redraw widens stay inside) → assets/gen/stills/m4_masks/hyb_<clip>_001_people.png
+  prep <clip>            the first frame's masks for the redraw's two tiers, from Codex's ids (production log 93: one pass
+                         over everyone lit the rows behind and made a shapeless form): "near", the guests with reference
+                         sheets (the refs of config/stills.json item hyb_<clip>), grown GROW px (FLUX.2 works on 8 px
+                         latents; hair and cloth the redraw widens stay inside); "far", everyone else, grown GROW px, less
+                         the near mask → assets/gen/stills/m4_masks/hyb_<clip>_001_{near,far}.png
   comp <clip> --seeds    each take's frames over the beauty: LTX's 1280x704 scaled to 1920x1056 and set 12 px down (the
                          8 px it lost top and bottom, at 1.5x), the take inside the people mask grown GROW px and
                          feathered FEATHER px, the beauty outside → assets/gen/m4/hybrid/<clip>/s<seed>/<clip>_NNN.png, a
                          review video, Blender | the take | the composite, → review/m4/hybrid_<clip>_s<seed>.mp4, and the
                          composite at full size with the edit's sound for its frames (the shot from timing/map.json, the
                          clip's first frame from the plate's cuts.json) → review/m4/hybrid_<clip>_s<seed>_full.mp4
+The first frame is two items: hyb_<clip> (init the beauty frame, mask "near", denoise 0.75, the sheets as refs) and
+hyb_<clip>_far (init hyb_<clip>'s pick, mask "far", a light denoise, no refs, the rows behind kept dark); the guided entry
+hyb_<clip> starts from hyb_<clip>_far's pick.
 Usage: .venv/bin/python -I scripts/m4_hybrid.py prep 51a
        .venv/bin/python -I scripts/m4_hybrid.py comp 51a --seeds 100,101
 """
@@ -48,12 +54,20 @@ def grown(mask, px):
 
 
 def prep(clip):
-    m = cv2.imread(str(SRC / clip / "people" / f"{clip}_001.png"), cv2.IMREAD_GRAYSCALE)
-    m = grown((m > 127).astype(np.uint8) * 255, GROW)
+    item = json.load(open(ROOT / "config/stills.json"))["items"][f"hyb_{clip}"]
+    near_names = {r[len("guest_"):-len("_sheet")] for r in item.get("refs", [])}
+    names = json.load(open(SRC / clip / "ids.json"))
+    ids = cv2.imread(str(SRC / clip / "ids" / f"{clip}_001.png"), cv2.IMREAD_UNCHANGED)
+    near_vals = [int(v) for v, n in names.items() if n in near_names]
+    assert len(near_vals) == len(near_names), f"{clip}: not every referenced guest is in ids.json"
+    near = grown(np.isin(ids, near_vals).astype(np.uint8) * 255, GROW)
+    everyone = grown((ids > 0).astype(np.uint8) * 255, GROW)
+    far = np.where(near > 0, 0, everyone).astype(np.uint8)
     MASKS.mkdir(parents=True, exist_ok=True)
-    dest = MASKS / f"hyb_{clip}_001_people.png"
-    cv2.imwrite(str(dest), cv2.merge([m, m, m]))
-    print(dest.relative_to(ROOT), f"{(m > 0).mean():.1%} of the frame")
+    for name, m in (("near", near), ("far", far)):
+        dest = MASKS / f"hyb_{clip}_001_{name}.png"
+        cv2.imwrite(str(dest), cv2.merge([m, m, m]))
+        print(dest.relative_to(ROOT), f"{(m > 0).mean():.1%} of the frame")
 
 
 def clip_start(clip):

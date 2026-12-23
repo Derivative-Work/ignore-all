@@ -2032,3 +2032,27 @@ Human interventions 6.
   their mattes, and `.venv/bin/python -I scripts/m4_composite.py comp 29 --seeds 100,101`. The same woman at the same size on
   both sides of the view through the glasses; she turns to us and sings the line. `r4_check`: no green; at most 2 flash
   transitions in 24 frames.
+
+## 94. 2026-12-23 — The hybrid on 51a, round 2: two tiers from Codex's ids
+
+- **Round 1 archived:** `archive/m4/hybrid_51a_r1/` (stills, takes, composites, review videos, mask and the guided cache's
+  still; README), so the same seeds could run again.
+- **Masks:** `.venv/bin/python -I scripts/m4_hybrid.py prep 51a` (rewritten: two tiers from Codex's `ids/` and `ids.json`):
+  "near", the guests with reference sheets (left51, moustache51, shawl51), grown 8 px, 45.9% of the frame; "far", everyone
+  else, less near, 6.9% → `assets/gen/stills/m4_masks/hyb_51a_001_{near,far}.png`.
+- **Tier 1:** `config/stills.json` hyb_51a now on the near mask; `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh
+  m4_hybrid_c '.venv/bin/python -I scripts/stills.py --stage hybrid'`, 4 takes, 521 s, GPU 72.0 Wh, UPS 97.3 Wh. s102 rejected
+  (two heads on the woman again), s103 (a blur at the left edge again), s100 (an extra face beside the man in navy). Pick s101:
+  no bare form and no red glow, and the man in navy has his close crop. No green.
+- **Tier 2:** hyb_51a_far (new: init hyb_51a's pick, the far mask, denoise 0.55, no references, the rows behind "dimly lit ...
+  half in shadow"); `... comfy_batch.sh m4_hybrid_d '.venv/bin/python -I scripts/stills.py --stage hybrid_far'`, 3 takes, 115 s,
+  GPU 13.0 Wh, UPS 19.4 Wh. s101 rejected (made the grey-haired man, grey51, a woman); s100 gave him glasses. Pick s102: the
+  rows behind read as people and stay in the dark. Five isolated dark grain pixels with g > r on the left man's lapel in all
+  three (the encoder's round trip; RGB about 35, 70, 32), not visible.
+- **Motion:** `config/clips.json` guided.hyb_51a now starts from hyb_51a_far's pick; `... comfy_batch.sh m4_hybrid_e
+  '.venv/bin/python -I scripts/m4_guided.py hyb_51a --seeds 100,101,102,103'`, 15–27 s a take, 90 s, GPU 9.5 Wh, UPS 13.6 Wh.
+  Composites `.venv/bin/python -I scripts/m4_hybrid.py comp 51a --seeds 100,101,102,103` → `assets/gen/m4/hybrid/51a/s10{0..3}/`,
+  `review/m4/hybrid_51a_s10{0..3}.mp4` and `_full.mp4`. `r4_check`: no green, no flashes, in all four.
+- **Result:** the four takes are nearly the same (the depth guide holds the action). Photographic people in the dark house,
+  each the same person through the cut, the arms rising with Blender's shout. Left: a pale smudge to the left of the lamp
+  (a hand of a guest behind), and her raised fingertips darken around frame 40.
