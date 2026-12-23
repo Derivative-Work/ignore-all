@@ -1886,3 +1886,29 @@ Human interventions 6.
   frames, 1.76–3.20 m. Sheet `review/m4/guides_club.jpg`.
 - **Next:** the human's suggestion (human interventions 30): references for the faces seen close, generating now (batch
   `m4_guest_refs`), then a second people round with them.
+
+## 88. 2026-12-23 — References for the guests seen close, and the owner from behind
+
+- **Why:** the human's suggestion (human interventions 30), so Codex has photographs of each close guest to model against.
+  Recipes in `config/stills.json` guest_* (a new style "ref": even light on plain grey, natural skin; stages "guests" and
+  "guests_shout"); prompts verbatim in `log/prompts/stills/guest_*.txt` and `log/prompts/stills.md`. Each face is invented
+  and written with a few features of its own, keeping the figure's skin, sex and costume.
+- **Sheets:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_guest_refs '.venv/bin/python -I scripts/stills.py
+  --stage guests'`: eight guests and the owner, 3 takes each at 1920x1080 (front, three-quarter and profile; the owner twice
+  from behind), seeds 100–102 → `assets/gen/stills/guest_*_sheet/`, `guest_owner_back/`. 1,543 s; GPU 211.0 Wh, peak 585 W,
+  31.3 GB; UPS 299.5 Wh (5 failed readings); lowest free RAM 31.8 GB. All 27 hold one face across the three views.
+- **Picks** (`config/picks.json` "stills"): blue s100 (the silver-streaked bob), glass s102, redstole s101, left51 s101,
+  moustache51 s101, shawl51 s100, grey51 s101, bob51 s100, owner s101.
+- **Shouts:** `... comfy_batch.sh m4_guest_shouts '.venv/bin/python -I scripts/stills.py --stage guests_shout'`: the same
+  person mid-shout in the club's lamp light, the sheet's pick as reference, 2 takes each at 1280x1280, seeds 100–101 →
+  `assets/gen/stills/guest_*_shout/`. 1,194 s; GPU 169.3 Wh, peak 583 W, 30.6 GB; UPS 232.4 Wh (10 failed); lowest free RAM
+  31.7 GB. Rejected: redstole s101 (3,418 px of green, two green lights behind her) and shawl51 s101 (368 px, a green light),
+  under the no-green rule. Picks: blue s101, glass s101, redstole s100, left51 s101, moustache51 s101, shawl51 s100, grey51
+  s101, bob51 s101. The shouts hold the sheets' faces less closely than the sheets hold each other; they are for how a face
+  moves, the sheets for who it is.
+- **Green check** (`scratch/m3rev/still_green.py`): otherwise only scattered pixels, 1–73 an image (fewer than hyp_a's
+  118–179).
+- **Sheet:** `.venv/bin/python -I scripts/m4_guest_sheet.py` → `review/m4/guest_refs.jpg`: each figure as Blender renders it
+  now (m4_05's before frames; 51 / 1 and 51 / 295 for the five in 51) beside its picked sheet and shout. The label "glass" is
+  the young man who cups his hand; the woman in the red stole holds the glass (m4_05's report).
+- **Next:** Codex m4_06 (`log/prompts/codex/m4_06_people_refs.md`), a second people look test against these.

@@ -106,3 +106,46 @@ FLUX.2 [dev]: model `flux2_dev_fp8mixed.safetensors`, text encoder `mistral_3_sm
 | look_room_14 (from assets/gen/blender/m4/14/14_032.png, denoise 0.6) | 101 | 1920×1080 | `assets/gen/stills/look_room_14/look_room_14_s101.png` | 34.1 | 2026-12-23T06:50:11-05:00 |
 | look_hand_15b (from assets/gen/blender/m4/plates/15b/15b_050.png, denoise 0.85) (mask assets/gen/stills/m4_masks/15b_050_hand.png) | 100 | 1920×1080 | `assets/gen/stills/look_hand_15b/look_hand_15b_s100.png` | 51.1 | 2026-12-23T06:51:02-05:00 |
 | look_hand_15b (from assets/gen/blender/m4/plates/15b/15b_050.png, denoise 0.85) (mask assets/gen/stills/m4_masks/15b_050_hand.png) | 101 | 1920×1080 | `assets/gen/stills/look_hand_15b/look_hand_15b_s101.png` | 48.1 | 2026-12-23T06:51:50-05:00 |
+| guest_blue_sheet | 100 | 1920×1080 | `assets/gen/stills/guest_blue_sheet/guest_blue_sheet_s100.png` | 62.1 | 2026-12-23T08:03:04-05:00 |
+| guest_blue_sheet | 101 | 1920×1080 | `assets/gen/stills/guest_blue_sheet/guest_blue_sheet_s101.png` | 55.3 | 2026-12-23T08:04:00-05:00 |
+| guest_blue_sheet | 102 | 1920×1080 | `assets/gen/stills/guest_blue_sheet/guest_blue_sheet_s102.png` | 56.1 | 2026-12-23T08:04:56-05:00 |
+| guest_glass_sheet | 100 | 1920×1080 | `assets/gen/stills/guest_glass_sheet/guest_glass_sheet_s100.png` | 58.1 | 2026-12-23T08:05:54-05:00 |
+| guest_glass_sheet | 101 | 1920×1080 | `assets/gen/stills/guest_glass_sheet/guest_glass_sheet_s101.png` | 55.2 | 2026-12-23T08:06:49-05:00 |
+| guest_glass_sheet | 102 | 1920×1080 | `assets/gen/stills/guest_glass_sheet/guest_glass_sheet_s102.png` | 55.2 | 2026-12-23T08:07:44-05:00 |
+| guest_redstole_sheet | 100 | 1920×1080 | `assets/gen/stills/guest_redstole_sheet/guest_redstole_sheet_s100.png` | 58.2 | 2026-12-23T08:08:42-05:00 |
+| guest_redstole_sheet | 101 | 1920×1080 | `assets/gen/stills/guest_redstole_sheet/guest_redstole_sheet_s101.png` | 55.4 | 2026-12-23T08:09:38-05:00 |
+| guest_redstole_sheet | 102 | 1920×1080 | `assets/gen/stills/guest_redstole_sheet/guest_redstole_sheet_s102.png` | 56.1 | 2026-12-23T08:10:34-05:00 |
+| guest_left51_sheet | 100 | 1920×1080 | `assets/gen/stills/guest_left51_sheet/guest_left51_sheet_s100.png` | 58.1 | 2026-12-23T08:11:32-05:00 |
+| guest_left51_sheet | 101 | 1920×1080 | `assets/gen/stills/guest_left51_sheet/guest_left51_sheet_s101.png` | 55.3 | 2026-12-23T08:12:27-05:00 |
+| guest_left51_sheet | 102 | 1920×1080 | `assets/gen/stills/guest_left51_sheet/guest_left51_sheet_s102.png` | 56.1 | 2026-12-23T08:13:23-05:00 |
+| guest_moustache51_sheet | 100 | 1920×1080 | `assets/gen/stills/guest_moustache51_sheet/guest_moustache51_sheet_s100.png` | 58.3 | 2026-12-23T08:14:22-05:00 |
+| guest_moustache51_sheet | 101 | 1920×1080 | `assets/gen/stills/guest_moustache51_sheet/guest_moustache51_sheet_s101.png` | 56.1 | 2026-12-23T08:15:18-05:00 |
+| guest_moustache51_sheet | 102 | 1920×1080 | `assets/gen/stills/guest_moustache51_sheet/guest_moustache51_sheet_s102.png` | 55.2 | 2026-12-23T08:16:13-05:00 |
+| guest_shawl51_sheet | 100 | 1920×1080 | `assets/gen/stills/guest_shawl51_sheet/guest_shawl51_sheet_s100.png` | 58.1 | 2026-12-23T08:17:11-05:00 |
+| guest_shawl51_sheet | 101 | 1920×1080 | `assets/gen/stills/guest_shawl51_sheet/guest_shawl51_sheet_s101.png` | 55.1 | 2026-12-23T08:18:06-05:00 |
+| guest_shawl51_sheet | 102 | 1920×1080 | `assets/gen/stills/guest_shawl51_sheet/guest_shawl51_sheet_s102.png` | 55.1 | 2026-12-23T08:19:01-05:00 |
+| guest_grey51_sheet | 100 | 1920×1080 | `assets/gen/stills/guest_grey51_sheet/guest_grey51_sheet_s100.png` | 58.1 | 2026-12-23T08:19:59-05:00 |
+| guest_grey51_sheet | 101 | 1920×1080 | `assets/gen/stills/guest_grey51_sheet/guest_grey51_sheet_s101.png` | 55.2 | 2026-12-23T08:20:55-05:00 |
+| guest_grey51_sheet | 102 | 1920×1080 | `assets/gen/stills/guest_grey51_sheet/guest_grey51_sheet_s102.png` | 55.2 | 2026-12-23T08:21:50-05:00 |
+| guest_bob51_sheet | 100 | 1920×1080 | `assets/gen/stills/guest_bob51_sheet/guest_bob51_sheet_s100.png` | 58.1 | 2026-12-23T08:22:48-05:00 |
+| guest_bob51_sheet | 101 | 1920×1080 | `assets/gen/stills/guest_bob51_sheet/guest_bob51_sheet_s101.png` | 56.1 | 2026-12-23T08:23:44-05:00 |
+| guest_bob51_sheet | 102 | 1920×1080 | `assets/gen/stills/guest_bob51_sheet/guest_bob51_sheet_s102.png` | 55.1 | 2026-12-23T08:24:39-05:00 |
+| guest_owner_back | 100 | 1920×1080 | `assets/gen/stills/guest_owner_back/guest_owner_back_s100.png` | 58.1 | 2026-12-23T08:25:37-05:00 |
+| guest_owner_back | 101 | 1920×1080 | `assets/gen/stills/guest_owner_back/guest_owner_back_s101.png` | 55.2 | 2026-12-23T08:26:32-05:00 |
+| guest_owner_back | 102 | 1920×1080 | `assets/gen/stills/guest_owner_back/guest_owner_back_s102.png` | 55.1 | 2026-12-23T08:27:27-05:00 |
+| guest_blue_shout (refs: guest_blue_sheet) | 100 | 1280×1280 | `assets/gen/stills/guest_blue_shout/guest_blue_shout_s100.png` | 80.1 | 2026-12-23T08:29:38-05:00 |
+| guest_blue_shout (refs: guest_blue_sheet) | 101 | 1280×1280 | `assets/gen/stills/guest_blue_shout/guest_blue_shout_s101.png` | 73.1 | 2026-12-23T08:30:51-05:00 |
+| guest_glass_shout (refs: guest_glass_sheet) | 100 | 1280×1280 | `assets/gen/stills/guest_glass_shout/guest_glass_shout_s100.png` | 73.1 | 2026-12-23T08:32:05-05:00 |
+| guest_glass_shout (refs: guest_glass_sheet) | 101 | 1280×1280 | `assets/gen/stills/guest_glass_shout/guest_glass_shout_s101.png` | 73.1 | 2026-12-23T08:33:18-05:00 |
+| guest_redstole_shout (refs: guest_redstole_sheet) | 100 | 1280×1280 | `assets/gen/stills/guest_redstole_shout/guest_redstole_shout_s100.png` | 73.1 | 2026-12-23T08:34:31-05:00 |
+| guest_redstole_shout (refs: guest_redstole_sheet) | 101 | 1280×1280 | `assets/gen/stills/guest_redstole_shout/guest_redstole_shout_s101.png` | 72.3 | 2026-12-23T08:35:43-05:00 |
+| guest_left51_shout (refs: guest_left51_sheet) | 100 | 1280×1280 | `assets/gen/stills/guest_left51_shout/guest_left51_shout_s100.png` | 73.1 | 2026-12-23T08:36:56-05:00 |
+| guest_left51_shout (refs: guest_left51_sheet) | 101 | 1280×1280 | `assets/gen/stills/guest_left51_shout/guest_left51_shout_s101.png` | 73.1 | 2026-12-23T08:38:09-05:00 |
+| guest_moustache51_shout (refs: guest_moustache51_sheet) | 100 | 1280×1280 | `assets/gen/stills/guest_moustache51_shout/guest_moustache51_shout_s100.png` | 73.1 | 2026-12-23T08:39:22-05:00 |
+| guest_moustache51_shout (refs: guest_moustache51_sheet) | 101 | 1280×1280 | `assets/gen/stills/guest_moustache51_shout/guest_moustache51_shout_s101.png` | 73.1 | 2026-12-23T08:40:36-05:00 |
+| guest_shawl51_shout (refs: guest_shawl51_sheet) | 100 | 1280×1280 | `assets/gen/stills/guest_shawl51_shout/guest_shawl51_shout_s100.png` | 73.1 | 2026-12-23T08:41:49-05:00 |
+| guest_shawl51_shout (refs: guest_shawl51_sheet) | 101 | 1280×1280 | `assets/gen/stills/guest_shawl51_shout/guest_shawl51_shout_s101.png` | 73.1 | 2026-12-23T08:43:02-05:00 |
+| guest_grey51_shout (refs: guest_grey51_sheet) | 100 | 1280×1280 | `assets/gen/stills/guest_grey51_shout/guest_grey51_shout_s100.png` | 73.1 | 2026-12-23T08:44:15-05:00 |
+| guest_grey51_shout (refs: guest_grey51_sheet) | 101 | 1280×1280 | `assets/gen/stills/guest_grey51_shout/guest_grey51_shout_s101.png` | 73.1 | 2026-12-23T08:45:28-05:00 |
+| guest_bob51_shout (refs: guest_bob51_sheet) | 100 | 1280×1280 | `assets/gen/stills/guest_bob51_shout/guest_bob51_shout_s100.png` | 73.1 | 2026-12-23T08:46:41-05:00 |
+| guest_bob51_shout (refs: guest_bob51_sheet) | 101 | 1280×1280 | `assets/gen/stills/guest_bob51_shout/guest_bob51_shout_s101.png` | 72.2 | 2026-12-23T08:47:53-05:00 |

@@ -1,0 +1,56 @@
+{
+  "name": "m4_guest_refs",
+  "run": {
+    "window": [
+      "2026-12-23T08:01:53-05:00",
+      "2026-12-23T08:27:36-05:00"
+    ],
+    "seconds": 1542.6,
+    "gpu": {
+      "energy_wh": 210.96,
+      "samples": 1543,
+      "peak_power_w": 585.21,
+      "mean_power_w": 492.0,
+      "peak_mem_mib": 32052.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 299.535,
+      "samples": 1299,
+      "failed_samples": 5,
+      "peak_power_w": 792.0,
+      "mean_power_w": 683.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T08:02:02-05:00",
+        "2026-12-23T08:27:27-05:00"
+      ],
+      "seconds": 1525.0,
+      "gpu": {
+        "energy_wh": 210.362,
+        "samples": 1524,
+        "peak_power_w": 585.21,
+        "mean_power_w": 496.9,
+        "peak_mem_mib": 32052.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 298.228,
+        "samples": 1289,
+        "failed_samples": 5,
+        "peak_power_w": 792.0,
+        "mean_power_w": 687.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py --stage guests"
+    }
+  ]
+}
