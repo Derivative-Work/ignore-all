@@ -3,8 +3,10 @@ timing/map.json (the shot's span, in song seconds) and timing/words.json (her wo
 stem drives the mouth; the crowd's shouts on the same stem stay silent). The model and the run are M2's approved ones
 (720p, gated; config/lipsync_shot8.json). "still" is the shot's picked M4 still (config/picks.json, item m4_<shot>);
 until it is picked, the config names take s100 and says so.
-29 and 50 are on the street (decisions 39): 29's take covers frames 46-101, from the still of its key frame 46 (item
-m4_29b), after the cut back from the opera glasses' view.
+29 and 50 are on the street (decisions 39): 29's take covers frames 46-101, after the cut back from the opera glasses'
+view. Its still is frame 70 of the LTX composite that gives 29 its frames 1-19 (picks "takes" m4_29_open, else m4_29_s100),
+where she looks at us over her shoulder: the m4_29b stills drew her smaller than the stand-in (production log 91), and this
+keeps the same woman at the same size on both sides of the view.
 Writes config/lipsync_m4_<shot>.json, for the shots named, or all.
 Usage: .venv/bin/python -I scripts/m4_lipsync_configs.py [shot ...]
 """
@@ -38,13 +40,23 @@ SHOTS = {
     "51": ((150, 345), f"{WHO} stands in a warm spotlight {ROOM}, and sings intently, looking down at someone just "
                        "before her with a hypnotist's steady gaze. Close shot, still camera."),
     "29": ((46, 101), f"{WHO} stands at night on a wet city pavement across the street from a theatre's lit marquee, "
-                      "holding a small pair of brass opera glasses to her eyes; she lowers them, turns to us and sings with "
-                      "a wry, puzzled look. Medium shot, still camera."),
+                      "holding a small pair of brass opera glasses at her waist; she looks at us over her shoulder and sings "
+                      "with a wry, puzzled look. Medium shot, still camera."),
     "50": ((1, 106), f"{WHO} stands under a warm lamp at a theatre's front, beside a framed poster in a glass case on a "
                      "dark brick wall, and sings to us with a knowing look, tapping the poster beside her twice with one "
                      "finger, then lowering her hand. Medium shot, still camera."),
 }
-STILL = {"29": "m4_29b"}  # a shot whose take starts from another key frame's still
+STILL = {}  # a shot whose take starts from another key frame's still
+# a shot whose take starts from a frame of a composite: (the picks "takes" key, its default, the frame)
+COMP_STILL = {"29": ("m4_29_open", "m4_29_s100", 70)}
+
+
+def comp_still(shot):
+    if shot not in COMP_STILL:
+        return None
+    key, default, f = COMP_STILL[shot]
+    take = json.load(open("config/picks.json")).get("takes", {}).get(key, default)
+    return f"assets/gen/m4/comp/{take}/{shot}_{f:03d}.png"
 
 
 def song_time(shot, frame):
@@ -81,7 +93,7 @@ def main():
             "song": BASE["song"],
             "clip": {"id": item, "line": " ".join(text), "start": a, "end": b, "voice": spans,
                      "shot_frames": [f0, f1]},
-            "still": f"assets/gen/stills/{still}/{pick or still + '_s100'}.png",
+            "still": comp_still(shot) or f"assets/gen/stills/{still}/{pick or still + '_s100'}.png",
             "prompt": prompt,
             "model": BASE["model"],
             "runs": [r for r in BASE["runs"] if r["name"] == "720p_gated"],

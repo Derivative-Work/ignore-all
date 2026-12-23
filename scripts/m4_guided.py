@@ -12,6 +12,7 @@ LTXVCropGuides, tiled VAE decode. 24 fps, 1280x704 (the still and the guides cro
 scripts/clips.py); the guide is padded with its last frame to the take's 8k+1 frames.
 Config: config/clips.json "guided"; seeds config/seeds.json m4_clips; takes assets/gen/clips/<id>/<id>_s<seed>.mp4 (the
 names scripts/m4_composite.py reads for LTX shots); every take in log/prompts/clips.md, the prompt in log/prompts/clips/.
+An entry may override the shared "camera" and "still_sentence" (the crowd of the hybrid, decisions 41: scripts/m4_hybrid.py).
 Usage: .venv/bin/python -I scripts/m4_guided.py m4_12 [--seeds 100,101]
 """
 import argparse
@@ -114,7 +115,7 @@ def main():
         c = CFG["guided"][cid]
         shot, n, frames = c["shot"], c["frames"], c["shot_frames"]
         assert (n - 1) % 8 == 0 and n >= frames, f"{cid}: frames must be 8k+1 and cover the shot"
-        prompt = CFG["camera"] + c["prompt"] + " " + CFG["still_sentence"]
+        prompt = c.get("camera", CFG["camera"]) + c["prompt"] + " " + c.get("still_sentence", CFG["still_sentence"])
         (PROMPTS / f"{cid}.txt").write_text(prompt + "\n")
         ins = OUT / "_inputs"
         ins.mkdir(parents=True, exist_ok=True)

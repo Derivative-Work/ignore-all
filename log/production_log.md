@@ -1954,3 +1954,28 @@ Human interventions 6.
   (a woman in purple in 51 s100, a white cap in 14 s100). In 14 the woman in blue stayed CG because SAM stops at 16 people
   and she was the 17th (`pt2_14_people_check.jpg`); in production Codex would render exact people masks.
 - **Open:** the route for the people is the human's to choose (gate question); a motion test would come first.
+
+## 91. 2026-12-23 — 29 and 50's takes: LTX steered by Codex's guides, and LongCat
+
+- **Command:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_takes_29_50 '.venv/bin/python -I scripts/m4_guided.py
+  m4_29 m4_50 --seeds 100,101' '.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config
+  config/lipsync_m4_29.json' '... --config config/lipsync_m4_50.json' '.venv/bin/python -I scripts/m4_composite.py matte 29 50
+  --seeds 100,101'`: LTX takes `assets/gen/clips/m4_{29,50}/m4_{29,50}_s{100,101}.mp4` (105 and 113 frames, 26–37 s each,
+  on Codex's depth from production log 87), LongCat takes `assets/gen/lipsync/longcat/m4_{29,50}_720p_gated_s{100,101}.mp4`
+  (263–515 s each) and their SAM mattes (one woman in each, two objects of her in 29 s100; the opera glasses as her prop).
+  1,850 s; GPU 270.7 Wh, peak 582 W, 31.3 GiB; UPS 360.5 Wh (3 failed readings); lowest free RAM 26.1 GB.
+  `scripts/m4_guided.py` now lets an entry replace the shared camera and still sentences (for the crowd, decisions 41).
+- **Composites:** `.venv/bin/python -I scripts/m4_composite.py comp 29 50 --seeds 100,101` → `assets/gen/m4/comp/m4_{29,50}_*`
+  and `review/m4/m4_{29,50}_*_move.mp4`. `scratch/m3rev/r4_check.py` on each: no green; at most 2 flash transitions in 24
+  frames (29's jumps at 20 and 46 are its cuts to and from the view through the glasses).
+- **29:** both LTX takes do the action: the glasses up, the read, the glasses down and the turn to us over her shoulder;
+  the mouth doesn't follow the words. Both LongCat takes are rejected: their still (`m4_29b_s100`) drew her smaller and
+  further off than the stand-in at 46, with lighter hair, so after the view through the glasses she came back as another
+  woman at another size. Moved to `archive/m4/29_lipsync_r1/` with their mattes, composites and reviews. New still: frame 70
+  of the LTX composite that gives 29 its frames 1–19 (`m4_29_s100`; `scripts/m4_lipsync_configs.py` COMP_STILL), where she
+  looks at us over her shoulder with the glasses at her waist; `config/lipsync_m4_29.json` rewritten, the prompt to match.
+  Its takes wait for the GPU.
+- **50:** the LTX takes tap the poster and end looking at us; the LongCat takes sing the line but look up and past us, with
+  her hair drawn back. All four keep a fault of the plate: the poster's glass reflects the grey stand-in's hand as it taps
+  (a pale shape over the poster from about frame 58 to 66, in `plates/50/motion/` itself). For Codex: render 50's plate with
+  the stand-in hidden from reflections.
