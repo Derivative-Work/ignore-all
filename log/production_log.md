@@ -2105,3 +2105,23 @@ Human interventions 6.
   hand, the man in navy clapping and reaching. A dark scalloped shape sits behind her right shoulder from about frame 20.
   Under decisions 42 the hybrid is rolled out (Codex m4_09, next). Codex's m4_07 and m4_08 passes were moved to
   `archive/m4/hybrid_passes_m4_07_08/` first, so every clip renders fresh.
+
+## 97. 2026-12-23 — Codex m4_09, the rollout, stopped
+
+- **Run:** `bash scratch/codex/run_m4_09.sh` (the club session; prompt `log/prompts/codex/m4_09_rollout.md` with
+  `review/m4/hands_fixed.jpg`), from 12:56. **Stopped by the agent at 13:36** after the human's note on the arms (human
+  interventions 35; decisions 43): first the running render through its `timeout` process (the wrapper cleaned up, exit
+  143), then the task. No Blender left running, the GPU lock free. The turn did not end, so there is no answer file and no
+  token count (`scratch/codex/m4_09.jsonl`, 90 items).
+- **GPU through the wrapper:** `roll51b` stopped by Codex in setup (143, no frame); `rollcrowd` stopped by Codex's own
+  command time limit after 8 frames (143), run again, then stopped by the agent. Power files for the last two
+  (`log/render_logs/codex_roll51b_*`, `codex_rollcrowd_*`): 2,065 s, GPU 111.2 Wh, UPS 212.5 Wh.
+- **Frames:** 14 (1–86) and 15a (1–88), all four passes, no green; moved to `archive/m4/hybrid_rollout_r1/` with a README.
+  The skin is warmer and the gloves read as gloves (the woman in blue's now blue satin; the woman in the red stole's dark);
+  the arms show the same faults as 51a.
+- **Code (uncommitted when stopped, committed here as it stood):** new `blender/lib/gr_hybrid_scenes.py` (each set's
+  camera, lights and animation for the hybrid renderer), `blender/lib/gr_show_skin.py` (warm skin under the house light),
+  `blender/poster_clean.py` (50's plate without the stand-in in reflections; not yet run); changed `club_hybrid.py`,
+  `hybrid_review.py`, `lib/gr_club_inserts.py`, `lib/gr_hybrid_mattes.py`, `lib/gr_seated_hands.py`. Checked: no subprocess,
+  network or file deletion; nothing written outside its folders.
+- **The agent's sheet of the arm faults:** `review/m4/arms_now.jpg` (`scratch/m4rev/arms_now.py`).

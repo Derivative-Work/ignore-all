@@ -82,9 +82,9 @@ GUESTS = {
 }
 
 
-def guest(name, featured=False):
+def guest(name, featured=False, alias=None):
     number, role, pitch, turn, gesture = GUESTS[name]
-    with group(name) as c:
+    with group(alias or name) as c:
         rig = people.player(number, True, True)
         # Scale from shoe sole to seated hip, preserving each build.
         size = 0.59 / people.joint(rig, "LeftUpLeg").z

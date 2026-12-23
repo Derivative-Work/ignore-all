@@ -224,3 +224,11 @@
 2026-12-23T12:32:23-05:00	2026-12-23T12:32:52-05:00	1	hands_sweep	blender/people_look2.py	job=hands_sweep views=hand out=scratch/hands/reach device=gpu
 2026-12-23T12:33:03-05:00	-	started	hands_sweep2	blender/people_look2.py	job=hands_sweep2 views=hand out=scratch/hands/reach device=gpu
 2026-12-23T12:33:03-05:00	2026-12-23T12:33:38-05:00	0	hands_sweep2	blender/people_look2.py	job=hands_sweep2 views=hand out=scratch/hands/reach device=gpu
+2026-12-23T13:01:02-05:00	-	started	roll51b	blender/club_hybrid.py	job=roll51b views=51b picks=295 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T13:01:02-05:00	2026-12-23T13:02:19-05:00	143	roll51b	blender/club_hybrid.py	job=roll51b views=51b picks=295 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T13:01:02-05:00	2026-12-23T13:02:19-05:00	killed	roll51b	blender/club_hybrid.py	job=roll51b views=51b picks=295 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T13:02:35-05:00	-	started	rollcrowd	blender/club_hybrid.py	job=rollcrowd views=14,15a,33,51a out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T13:02:35-05:00	2026-12-23T13:05:15-05:00	143	rollcrowd	blender/club_hybrid.py	job=rollcrowd views=14,15a,33,51a out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T13:02:35-05:00	2026-12-23T13:05:15-05:00	killed	rollcrowd	blender/club_hybrid.py	job=rollcrowd views=14,15a,33,51a out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T13:05:50-05:00	-	started	rollcrowd	blender/club_hybrid.py	job=rollcrowd views=14,15a,33,51a out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T13:05:50-05:00	2026-12-23T13:35:45-05:00	143	rollcrowd	blender/club_hybrid.py	job=rollcrowd views=14,15a,33,51a out=assets/gen/blender/m4/hybrid device=gpu

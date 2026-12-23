@@ -1,219 +1,144 @@
-"""Verify delivery sizes and labels, sample wrapper logs and make both review sheets.
-.venv/bin/python -B blender/hybrid_review.py
+"""Audit rendered hybrid clips and build the delivery manifest and sheet.
+.venv/bin/python -B blender/hybrid_review.py [clip ...]  # subsets audit only
 """
-import json, shutil
-import re
 from pathlib import Path
-from datetime import datetime
+import sys,json
 from collections import Counter
-from PIL import Image,ImageFont,ImageDraw
+from PIL import Image,ImageDraw,ImageFont
 import numpy as np
-from people_look_review import ROOT, samples, FONT, REVIEW
 
+ROOT=Path(__file__).resolve().parents[1]
 OUT=ROOT/'assets/gen/blender/m4/hybrid'
-TEMP=ROOT/'scratch/hybrid'
-ROWS=[
- ('14',32,'The first shout','m4/people_test2/14'),
- ('15a',45,'At the front table','m4/15a/15a_045'),
- ('33',43,'Across the aisle','m4/33/33_043'),
- ('51a',1,'From the stage','m4/people_test2/51'),
- ('51b',295,'Behind the rail','m4/people_test2/51b'),
- ('35',135,'The audience spot','m3/club_inserts/35_135')]
-CHECK=(1,20,40,61)
-PAPER='#100b10'
-TYPE='#fff6e4'
-GOLD='#fbb15c'
+TEMP=ROOT/'scratch/roll'
+TEMP.mkdir(exist_ok=True)
+def load(p):return json.loads(p.read_text())
+def write(p,v):
+    temp=p.with_suffix('.part')
+    temp.write_text(json.dumps(v,indent=2)+'\n')
+    temp.replace(p)
 
-def title(draw,xy,text,size=27,fill=TYPE,anchor='lm'):
-    draw.text(xy,text,fill,font=ImageFont.truetype(str(FONT),size),anchor=anchor)
+SHOTS={r['id']:r for r in load(ROOT/'timing/map.json')['shots']}
+CLIPS={s:(s,1,SHOTS[s]['frames']) for s in '3 5 6 7 14 15b 15a 22 25 32 33 35 54 55'.split()}
+watch=iter(('51c','51d','51e'))
+for cut in load(OUT.parent/'plates/51/cuts.json')['cuts']:
+    if cut['subject'] in ('watch','crowd'):
+        name=next(watch) if cut['subject']=='watch' else cut['plate']
+        CLIPS[name]=('51',cut['first'],cut['last'])
+ORDER=sorted(CLIPS,key=lambda c:SHOTS[CLIPS[c][0]]['start_frame']+CLIPS[c][1])
+assert sum(b-a+1 for _,a,b in CLIPS.values())==2355
 
-def pixels(file,size,mode):
-    with Image.open(file) as im:
-        assert im.mode==mode and im.size==size,(file,im.size,im.mode)
-        return np.array(im)
-
-def light(rgb):
-    return rgb[:,:,0]*.2126+rgb[:,:,1]*.7152+rgb[:,:,2]*.0722
-
-def summary(rgb):
-    y=light(rgb)
-    red,green,blue=rgb.astype('int16').transpose(2,0,1)
-    excess=green-np.maximum(red,blue)
-    spill=excess>5
-    return dict(mean=round(y.mean(),3),black_pct=round(np.mean(y<=12)*100,3),
-                green_pixels=int(spill.sum()),max_green_excess=int(excess.max()))
-
-def stats(name):
-    rows=sorted(TEMP.glob('hy_*/measure/'+name+'.json'),key=lambda x:x.stat().st_mtime)
-    data=json.loads(rows[-1].read_text())
-    mem=[m for t,m in samples(data['job']) if data['start']<=t<=data['end']]
-    data['device_mib']=max(mem,default=None)
-    return data
-
-def compare():
-    w,h=1280,720
-    gap,bar=6,60
-    page=Image.new('RGB',(w*2+gap,(h+bar)*len(ROWS)),PAPER)
-    draw=ImageDraw.Draw(page)
-    results={}
-    before=OUT/'look/before'
-    after=OUT/'look/after'
-    for target in (before,after):target.mkdir(exist_ok=True,parents=True)
-    for j,(view,f,caption,key) in enumerate(ROWS):
-        name=f'{view}_{f:03}'
-        source=ROOT/'assets/gen/blender'/(key+'.png')
-        old=before/(name+'.png')
-        new=after/old.name
-        if view=='35':
-            # The native HD insert predates the restaging. Keep it separately
-            # and compare to the approved 720p frame from the same camera.
-            image=Image.open(source)
-            assert image.size==(1280,720)
-            image.resize((1920,1080),Image.Resampling.LANCZOS).save(old)
-            shutil.copyfile(source.parent.parent/'club_inserts_1080'/old.name,
-                            before.parent/'35_135_earlier_staging_1080.png')
-        else:
-            shutil.copyfile(source,old)
-        shutil.copyfile(OUT/view/'beauty'/old.name,new)
-        y=j*(h+bar)
-        data=stats(name)
-        results[name]=data
-        for i,path in enumerate((old,new)):
-            x=i*(w+gap)
-            rgb=pixels(path,(1920,1080),'RGB')
-            data['before' if i==0 else 'after']=summary(rgb)
-            page.paste(Image.fromarray(rgb).resize((w,h),Image.Resampling.LANCZOS),(x,y+bar))
-            title(draw,(x+20,y+bar//2),f'{view}   /   {f:03}       {caption}')
-            label=('M4_06' if 'people_test2' in key else 'Existing frame') if i==0 else 'House lights down'
-            if view=='35' and i==0:label='Current staging   ·   720p enlarged'
-            title(draw,(x+w-25,y+bar//2),label,26,GOLD,'rm')
-        print(name,data['seconds'],data['before'],data['after'])
-    page.save(REVIEW/'house_dark.jpg',quality=95,subsampling=0)
-    return results
-
-def contact():
-    w,h,bar,gap=768,432,56,5
-    page=Image.new('RGB',((w+gap)*4-gap,(h+bar)*len(CHECK)+68),PAPER)
-    draw=ImageDraw.Draw(page)
-    palette=np.zeros((256,3),'uint8')
-    names=json.loads((OUT/'51a/ids.json').read_text())
-    swatches=['edac55','b687da','e05854','78a4ed','ba6982','e9bca6',
-              'd84c8d','8387cc','d96a34','dfce84','faf1e2','978cb5','d6a1a1','8564e0']
-    for key,tone in zip(sorted(map(int,names)),swatches):
-        palette[key]=list(bytes.fromhex(tone))
-    for i,f in enumerate(CHECK):
-        y=i*(h+bar)
-        for j,channel in enumerate(('beauty','depth','people','ids')):
-            x=j*(w+gap)
-            title(draw,(x+14,y+bar//2),f'51a   /   {f:03}',25)
-            title(draw,(x+w-19,y+bar//2),['Beauty','Inverse depth','People','Guest IDs    ·    review colours'][j],24,GOLD,'rm')
-            frame=Image.open(OUT/'51a'/channel/f'51a_{f:03}.png')
-            if j==3:frame=Image.fromarray(palette[np.asarray(frame)])
-            page.paste(frame.convert('RGB').resize((w,h),Image.Resampling.LANCZOS),(x,y+bar))
-    y=page.height-34
-    for j,key in enumerate(sorted(map(int,names))):
-        x=18+j*min(342,page.width//len(names))
-        draw.rounded_rectangle((x,y-12,x+24,y+12),5,fill=tuple(palette[key]))
-        title(draw,(x+38,y),str(key)+'   '+names[str(key)],22)
-    page.save(REVIEW/'hybrid_51a.jpg',quality=95,subsampling=0)
+def inspect(clip):
+    s,a,b=CLIPS[clip]
+    start=SHOTS[s]['start_frame']
+    folder=OUT/clip
+    idx=load(folder/'ids.json')
+    cuts=load(folder/'guides.json')
+    frames=list(range(a,b+1))
+    assert cuts['local_frames']==frames and cuts['frames']==len(frames)
+    names=[f'{clip}_{f:03}.png' for f in frames]
+    for sub in ['beauty','depth','people','ids']:
+        assert sorted(p.name for p in (folder/sub).glob('*.png'))==names,(clip,sub)
+    raw={int(k):n for k,n in idx.items()}
+    assert len(set(idx.values()))==len(idx)
+    coverage=Counter()
+    hz={}
+    sums=Counter()
+    empty=[]
+    green=[]
+    peak=0
+    frame_h={}
+    logs={p.name:p for p in (ROOT/'scratch/hybrid').glob('roll*/measure/'+clip+'_*.json')}
+    for f,name in zip(frames,names):
+        def read(sub,size,mode):
+            with Image.open(folder/sub/name) as im:
+                assert im.size==size and im.mode==mode,(name,sub,im.mode,im.size)
+                return np.asarray(im)
+        rgb=read('beauty',(1920,1080),'RGB')
+        ids=read('ids',(1920,1080),'L')
+        people=read('people',(1920,1080),'L')
+        depth=read('depth',(1280,720),'L')
+        assert depth.max()>0 and np.array_equal(people,(ids>0)*255),name
+        # Screen for saturated green, including pixels outside the people.
+        r,g,bv=rgb.transpose(2,0,1)
+        excess=g.astype('int16')-np.maximum(r,bv)
+        suspect=(excess>18)&(g>=64)
+        if suspect.any():green.append((f,int(suspect.sum()),int(suspect[ids>0].sum())))
+        count=np.bincount(ids.ravel())
+        visible={raw[int(i)]:int(count[i]) for i in np.flatnonzero(count) if i}
+        coverage.update(visible)
+        if not visible:empty.append(f)
+        beauty=load(logs[name[:-4]+'.json'])
+        masks=load(logs[name[:-4]+'_guides.json'])
+        assert masks['pixels']==visible and beauty['width']==1920 and beauty['spp']==128,name
+        for actor,h in masks['face_px'].items():
+            if h>hz.get(actor,0):hz[actor]=h;frame_h[actor]=f
+        peak=max(peak,beauty['rss_high_mib'],masks['rss_high_mib'])
+        sums.update(beauty_s=beauty['seconds'],passes_s=masks['seconds'],clipped=masks['clipped'],
+                    blocked=masks.get('blocked',0),qa_s=masks.get('qa_s',0))
+    assert set(coverage)==set(idx.values()),(clip,idx,coverage)
+    tallest=max(hz.values(),default=0)
+    actors=list(idx.values())
+    result=dict(shot=s,clip=clip,first=a,last=b,frames=len(frames),edit_first=start+a-1,edit_last=start+b-1,
+                people=actors,guests=[p for p in actors if p not in ('owner','hypnotist_hand')],
+                owner='owner' in actors,hand='hypnotist_hand' in actors,max_face_px=tallest,
+                under_40_px=tallest<40,face_heights_px=hz,empty_local_frames=empty)
+    details=dict(result,**sums,peak_mib=peak,green=green,face_peak_frame=frame_h,coverage=coverage)
+    write(TEMP/(clip+'.json'),details)
+    print(clip,len(frames),actors,tallest,'no people',len(empty),'green',len(green),'peak',peak,dict(sums),flush=True)
+    return result
 
 
-def audit(view,frames):
-    folder=OUT/view
-    guide=json.loads((folder/'guides.json').read_text())
-    names={int(i):name for i,name in json.loads((folder/'ids.json').read_text()).items()}
-    assert len(set(names.values()))==len(names)
-    assert frames==guide['local_frames'] and len(frames)==guide['frames']
-    assert guide['near_m']<guide['far_m']
-    for kind in ('people','beauty','ids','depth'):
-        expect={f'{view}_{f:03}.png' for f in frames}
-        assert {x.name for x in (folder/kind).glob('*.png')}==expect
-    totals=Counter()
-    results=[]
-    previous=None
-    last_ids=None
-    last_z=None
-    for f in frames:
-        name=f'{view}_{f:03}'
-        def read(channel):
-            return pixels(folder/channel/(name+'.png'),(1280,720) if channel=='depth' else (1920,1080),
-                          'RGB' if channel=='beauty' else 'L')
-        rgb=read('beauty')
-        ids,mask,depth=read('ids'),read('people'),read('depth')
-        assert np.array_equal(mask,255*(ids>0))
-        assert np.max(depth)>np.min(depth)
-        counts={names[i]:int(n) for i,n in enumerate(np.bincount(ids.ravel())) if i and n}
-        totals.update(counts)
-        data=stats(name)
-        qa=stats(name+'_guides')
-        assert counts==qa['pixels'] and not qa['clipped'],(name,counts,qa)
-        if view=='51a':
-            for key in ('left51','moustache51','shawl51'):assert counts[key]>30000
-        if view=='14':
-            assert qa['coupe']>0 and 'owner' in counts
-        if view=='51b':
-            assert all(n in counts for n in ('bob51','grey51','moustache51'))
-        y=light(rgb)
-        data.update(summary(rgb))
-        data.update(guide=qa,depth_extrema=[int(depth.min()),int(depth.max())],
-                    people_mean=round(y[mask>0].mean(),3),set_mean=round(y[mask==0].mean(),3))
-        if previous is not None:
-            data['frame_change']=round(abs(y-previous).mean(),4)
-            data['label_changes']=int((ids!=last_ids).sum())
-            data['depth_changes']=int((depth!=last_z).sum())
-            assert data['frame_change']>0
-            assert data['label_changes']>0 and data['depth_changes']>0
-        previous=y
-        last_ids,last_z=ids,depth
-        results.append(data)
-    assert set(totals)==set(names.values())
-    print(view,len(results),len(totals),sum(d['green_pixels'] for d in results),
-          sum(d['guide'].get('blocked',0) for d in results))
-    return results
+def sheet(manifest):
+    width,height=800,450
+    gap=12
+    pitch=height+65
+    edge=26
+    canvas=Image.new('RGB',(3*width+gap*2+edge*2,edge*2+pitch*(len(ORDER)+2)+120),'#100b10')
+    d=ImageDraw.Draw(canvas)
+    font=lambda size,face='':ImageFont.truetype('/usr/share/fonts/truetype/dejavu/DejaVuSans'+face+'.ttf',size)
+    title,body,nums=font(32,'-Bold'),font(24),font(22,'Mono')
+    cream,honey,rose='#f7e8d5','#ffbf64','#d7afb2'
+    def label(x,y,t,col=cream,ft=body):
+        d.text((x,y),t,col,font=ft,anchor='lm')
+    def cell(i,y,p,title,crop=None,color=cream):
+        x=edge+i*(width+gap)
+        label(x,y+25,title,color)
+        with Image.open(p) as im:
+            if crop:im=im.crop(crop)
+            canvas.paste(im.convert('RGB').resize((width,height),Image.Resampling.LANCZOS),(x,y+50))
+    label(edge,edge+17,'THE GLASS ROOM     /     HYBRID',cream,title)
+    label(edge+960,edge+17,'19 camera stretches     /     2,355 frames     /     local numbering     /     24 fps',honey)
+    y=edge+60
+    for clip in ORDER:
+        m=manifest[clip]
+        a,b=m['first'],m['last']
+        for i,f in enumerate([a,(a+b)//2,b]):
+            label_text=[f"{clip}     /     {a:03} – {b:03}",'MIDDLE','LAST'][i]
+            cell(i,y,OUT/clip/'beauty'/f'{clip}_{f:03}.png',label_text,color=honey if not i else cream)
+            label(edge+i*(width+gap)+width-56,y+25,f'{f:03}',honey,nums)
+        y+=pitch
+    label(edge,y+20,'IN THE TABLE LIGHT     /     SKIN AND GLOVES',cream,title)
+    y+=60
+    rect=(1080,65,1920,538)
+    for i,(source,version) in enumerate([(OUT/'look/after/35_135.png','07'),
+                                         (ROOT/'scratch/hands/front/35/beauty/35_135.png','08'),
+                                         (OUT/'35/beauty/35_135.png','09')]):
+        cell(i,y,source,'35  /  135      M4.'+version,rect,honey if i==2 else rose)
+    y+=pitch
+    rect=(484,232,1540,826)
+    cell(0,y,OUT/'look/after/51b_295.png','51b  /  295      M4.07',rect,rose)
+    cell(1,y,OUT/'51b/beauty/51b_295.png','51b  /  295      M4.09',rect,honey)
+    cell(2,y,OUT/'14/beauty/14_032.png','14  /  032      M4.09', (71,405,1127,999),honey)
+    canvas.save(ROOT/'review/m4/hybrid_all.jpg',quality=94,subsampling=0)
 
-def cost(looks,motion):
-    """Quote full runs from wall intervals including reposing the actors.
-    Exclude diagnostic shade-off rerenders, not PNG/EXR IO."""
-    sequence=motion['51a']
-    guides=[r['guide'] for r in sequence]
-    def rate(rows):
-        if len(set(r['job'] for r in rows))==1:
-            return (rows[-1]['end']-rows[0]['start']-
-                    sum(r.get('qa_s',0) for r in rows[:-1]))/len(rows)
-        return np.mean([r['seconds'] for r in rows])
-    guide=rate(guides)
-    beauty=rate(sequence)
-    estimate={}
-    def add(group,count,price):
-        estimate[group]=dict(frames=count,beauty_s_per_frame=price,
-                             beauty_h=count*price/3600,guide_h=count*guide/3600)
-    add('crowd',471,beauty)
-    add('inserts',748,looks['35_135']['seconds'])
-    for group,count in [('owner',837),('hand',299)]:
-        add(group,count,json.loads((OUT.parent/'people_test2'/(group+'.json')).read_text())['seconds'])
-    return dict(beauty_s=beauty,guide_s=guide,rollout=estimate,
-                beauty_h=sum(x['beauty_h'] for x in estimate.values()),
-                guide_h=sum(x['guide_h'] for x in estimate.values()))
-
-def main():
-    looks=compare()
-    motion={cut:audit(cut,frames) for cut,frames in [
-        ('51a',list(range(1,62))),('14',[32]),('51b',[295])]}
-    contact()
-    jobs=[]
-    for l in (ROOT/'log/render_logs/codex_gpu.tsv').read_text().splitlines():
-        row=l.split('\t')
-        if len(row)<6 or row[4]!='blender/club_hybrid.py' or not row[2].isdigit(): continue
-        t1,t2=map(datetime.fromisoformat,row[:2])
-        log=(ROOT/'scratch/codex_gpu'/(row[3]+'.log')).read_text()
-        usage=re.search(r'peak RSS (\d+) MB',log)
-        build=re.search(r'^BUILD ([\d.]+)',log,re.MULTILINE)
-        jobs.append(dict(name=row[3],seconds=(t2-t1).total_seconds(),exit=int(row[2]),args=row[5],
-                         build_s=float(build[1]) if build else None,
-                         rss_mib=int(usage[1]) if usage else None,
-                         device_mib=max(m for t,m in samples(row[3]))))
-    rates=cost(looks,motion)
-    print(rates)
-    (OUT/'metrics.json').write_text(json.dumps(dict(looks=looks,motion=motion,jobs=jobs,rates=rates),indent=2)+'\n')
-if __name__=='__main__':main()
+if __name__=='__main__':
+    clips=sys.argv[1:] or ORDER
+    manifest={c:inspect(c) for c in clips}
+    named={}
+    for c in clips:
+        for i,n in load(OUT/c/'ids.json').items():
+            assert named.setdefault(i,n)==n,(c,i,n,named[i])
+    if not sys.argv[1:]:
+        write(OUT/'manifest.json',manifest)
+        sheet(manifest)
 

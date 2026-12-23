@@ -52,14 +52,17 @@ class Mattes:
         pack=nodes.new('ShaderNodeCombineXYZ')
         emit=nodes.new('ShaderNodeEmission')
         links.new(nodes.new('ShaderNodeCameraData').outputs['View Z Depth'],pack.inputs['X'])
+        face=nodes.new('ShaderNodeAttribute')
+        face.attribute_name='VisiblePortrait'
+        links.new(face.outputs['Fac'],pack.inputs['Y'])
         links.new(nodes.new('ShaderNodeObjectInfo').outputs['Object Index'],pack.inputs['Z'])
         links.new(pack.outputs[0],emit.inputs['Color'])
         links.new(emit.outputs[0],nodes.new('ShaderNodeOutputMaterial').inputs['Surface'])
         scene.view_layers[0].material_override=mat
         for obj in bpy.data.objects:obj.pass_index=0
         for n,(name,c,instance) in cast.items():
-            instance.pass_index=n
-            for o in c.all_objects:
+            if c is not None:instance.pass_index=n
+            for o in (c.all_objects if c is not None else instance):
                 assert o.pass_index==0,(o.name,name)
                 # Tag the bowl separately during QA. The liquid, stem,
                 # foot and bowl all resolve to the drinker's final ID.
@@ -84,6 +87,7 @@ class Mattes:
         labels=im[:,:,names.index('B')]
         assert np.isfinite(labels).all() and np.array_equal(labels,np.rint(labels))
         assert z.shape==(w*9//16,w)
+        self.faces=im[:,:,names.index('G')]>.5
         return z,labels.astype('uint8')
 
     def frame(self,folder,view,f,span,opts):
@@ -100,14 +104,17 @@ class Mattes:
         person=(small>0)&(small!=LAMP)
         distribution=lambda x:np.percentile(x,[0,1,10,50,95,99,100]).round(4).tolist()
         info=dict(job=opts['job'],start=start,frame=f,view=view,world=distribution(z[z>0]),
-                  person=distribution(z[person]),clipped=int((person&((z<near)|(z>far))).sum()))
+                  person=distribution(z[person]) if person.any() else [],clipped=int((person&((z<near)|(z>far))).sum()))
         mid=time.time()
         _,raw=self.capture(1920)
         labels=np.where(raw==LAMP,0,raw%DRINK).astype('uint8')
         hist=np.bincount(labels.ravel())
         codes=[int(i) for i in np.flatnonzero(hist) if i]
-        assert codes and set(codes)<=set(self.names),codes
+        assert set(codes)<=set(self.names),codes
         self.seen.setdefault(view,set()).update(codes)
+        rows,cols=np.nonzero(self.faces)
+        faceids=labels[rows,cols]
+        info['face_px']={self.names[i]:int(np.ptp(rows[faceids==i])+1) for i in codes if (faceids==i).any()}
         info.update(pixels={self.names[i]:int(hist[i]) for i in codes},shades=int((raw==LAMP).sum()),
                     coupe=int(((raw>=DRINK)&(raw<LAMP)).sum()))
         grey(folder/'ids'/(path+'.png'),labels)

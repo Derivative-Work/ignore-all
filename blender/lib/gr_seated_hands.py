@@ -8,7 +8,7 @@ from gr_hands import fingers,wrist,SIDES,stem,basis
 # left, right. No two members of a booth or table have the same pair.
 SCORE={
     'Toast':('stem','gather'), 'Listen':('low','cup'),
-    'Call':('fold','point'), 'Bid':('fist','drape'),
+    'Call':('fold','signal'), 'Bid':('fist','drape'),
     'Aside':('gather','call'), 'Applaud':('clap','clap'),
     'Look':('fold','lift'), 'Watch':('clap','clap'),
     'Answer':('signal','gather'), 'Lean':('low','point')}

@@ -653,3 +653,16 @@ All of these are four takes a shot, as the plan's M4 row asks.
 - **Then the rollout,** without a further gate if the hands pass the agent's check: Codex renders the darker light and the
   passes for every shot with people, and fixes 50's plate (the stand-in's reflection in the poster's glass, production log
   91); the agent makes each cut by the hybrid. The human sees the results at the M4 gate.
+
+## 43. 2026-12-23 — The rollout waits for the arms; the human sees 51a first
+
+- **Why:** the human rejected the arms and hands in 51a's hybrid (human interventions 35) after the agent's own check had
+  passed them (decisions 42). Codex m4_08 fixed the fingers and wrists but kept the library's arm targets, so the arms
+  still make no gesture and barely move.
+- **Decided:** Codex m4_09 is stopped and its frames archived (`archive/m4/hybrid_rollout_r1/`). Codex m4_10 poses the arms
+  again as whole gestures (shoulder, elbow, wrist and hand together), against photographic gesture references made for it
+  (`gesture_*`, as the face references were, production log 88), and moves them with the song's beat rather than holding
+  them. It renders 51a's passes again; the agent runs the hybrid on 51a and **the human sees it before the rollout goes
+  on**, since the agent's check alone was not enough.
+- **Fallback, if Blender's arms still read stiff:** test letting the video model move the arms, the depth guide on the
+  room and the bodies only, with the composite's mask grown to take in the new arms. Not tried yet.

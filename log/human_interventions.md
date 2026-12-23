@@ -385,3 +385,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Done:** the rollout brief for Codex adds the gloves (they must read as gloves: satin sheen, a visible edge on the arm,
   seams; any that still read as skin in the house light go dark), warm skin under the house light (intervention 33), and the
   woman in blue's gesture in 35.
+
+## 35. 2026-12-23 — The arms and hands in 51a: "not reading right at all"
+
+- **What (verbatim):** "check the hands and arm positions in that shot you just sent me -- they're not reading right at all"
+- **On:** `review/m4/hybrid_51a_s100_full.mp4` (production log 96), which the agent had passed under decisions 42.
+- **Done:** the agent stopped the rollout (Codex m4_09, production log 97) and looked again, Blender beside the hybrid
+  across the shot (`review/m4/arms_now.jpg`). The fault is the arms as a whole, not only the fingers: poses that are no
+  gesture (a hand held palm-out by a face with the elbow pinned; a forearm across the belly with the hand hanging limp; an
+  arm held straight out sideways or flat over a lamp; hands hovering in front of the chest), held almost still for the
+  whole shot. The rollout's frames of 15a show the same. Decisions 43.
