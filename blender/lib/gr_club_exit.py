@@ -11,6 +11,7 @@ from gr_kit import place, box
 from gr_club_inserts import booth_place, booth_table, seat, VIP, VOLUNTEER, O, DINING, stock, stalls, coffee_mark
 import gr_club_probe as stage
 import glass_room as club
+import gr_seated_hands as seated
 
 PUSH, RISE, TAKE, LIFT, GRIP = 4, 6, 7, 15, 17
 CHAIR_STOP, PIVOT, UP, SHOUT, ALL = 24, 25, 30, 40, 47
@@ -236,7 +237,7 @@ class Owner:
             fore = side + "ForeArm"
             shoulder = self.head(arm)
             if s > 0:
-                wrist = V((-1.059, 1.113, 0.813 - 0.0055 * press))
+                wrist = V((-1.059, 1.113, 0.825 - 0.0055 * press))
                 loose = (
                     self.chest @ V((0.087, -0.102 - 0.168 * self.beat, -0.421 + 0.058 * self.beat))
                     + shoulder
@@ -252,8 +253,8 @@ class Owner:
                 )
                 handrot = first.to_quaternion().slerp(last.to_quaternion(), release).to_matrix()
             else:
-                start = V((-0.99 + edge, 1.769, 0.798))
-                grip = drink + turn @ V((-0.009, 0.166, 0.004))
+                start = V((-0.99 + edge, 1.769, 0.8228))
+                grip = drink + turn @ V((-0.00884, 0.16517, 0.00635))
                 wrist = start.lerp(grip, take)
                 wrist += V((0.038, 0.072, 0.030)) * sin(pi * take)
                 # Fingertip corrections fitted to the outer lip as the wrist
@@ -283,11 +284,6 @@ class Owner:
             error = (self.pose[hand].translation - wrist).length
             if error > 0.005:
                 print("Wrist", f, side, round(error, 4))
-            for finger in ("Index", "Middle", "Ring", "Pinky"):
-                for i in (1, 2, 3):
-                    n = hand + finger + str(i)
-                    curl = 0.044 + 0.26 * release if s > 0 else 0.216 - 0.185 * take
-                    self.pose[n] = self.neutral(n) @ pitch(curl).to_4x4()
 
     def foot(self, side, f):
         """Absolute footfalls. Pivot about the toe for push-off, then clear the boards."""
@@ -357,6 +353,13 @@ class Owner:
         self.legs(feet, f)
         self.arms(f)
         self.apply()
+        # Keep the saucer level. Relax the four pads under its lip, and
+        # let the empty hand curl as its weight comes off the cloth.
+        take=ease(f,TAKE,GRIP)
+        release=ease(f,GRIP,UP+4)
+        seated.fingers(self.bones,'Left','low',.4*self.beat,.42*sin(.21*f),1-release)
+        seated.fingers(self.bones,'Right','saucer',0,.13*sin(.18*f),1-take)
+        self.bones['RightHandThumb1'].matrix_basis=self.neutral('RightHandThumb1').inverted()@self.pose['RightHandThumb1']
 
 
 # Frame of toe-off, next plant, x, y and yaw. Step away from the chair
@@ -402,15 +405,15 @@ def route(f):
 
 # World XYZ corrections in millimetres for frames between first touch and grip.
 RIM_CONTACT = (
-    (4, -11, -3),
-    (11, -29, 0),
-    (12, -36, -2),
-    (10, -40, 1),
-    (6, -25, -3),
-    (1, -12, -10),
-    (0, -8, -10),
-    (-1, -5, -12),
-    (0, -2, -5),
+    (4, -10, -2),
+    (11, -15, -3),
+    (12, -25, -14),
+    (10, -26, -14),
+    (6, -15, -16),
+    (1, -3, -20),
+    (0, 14, -18),
+    (-1, 7, -17),
+    (0, 0, -7),
 )
 CUP = V(VIP) + V((0.257, 0.158, 0.747))
 CHAIR_START = V((-0.69, 1.32, 0))
@@ -765,7 +768,10 @@ class Guest:
                 ).inverted()
                 part.matrix_basis = pos
 
-    def shout(self, f):
+        self.hand_rig = seated.Seated(rig, name) if name in (
+            'Call','Look','Listen','Bid','Applaud','Aside') else None
+
+    def shout(self, f, hands=True):
         t = f - self.delay
         # Word starts drive separate jaw and neck envelopes. The last two
         # fall beyond this cut, so there is no anticipation of them here.
@@ -777,6 +783,8 @@ class Guest:
         for joint, basis, axes, amount in self.actions:
             angle = amount * attack
             joint.matrix_basis = basis @ (axes.inverted() @ pitch(angle) @ axes).to_4x4()
+        if hands and self.hand_rig:
+            self.hand_rig.pose(f,attack)
 
 
 def audience():

@@ -2056,3 +2056,29 @@ Human interventions 6.
 - **Result:** the four takes are nearly the same (the depth guide holds the action). Photographic people in the dark house,
   each the same person through the cut, the arms rising with Blender's shout. Left: a pale smudge to the left of the lamp
   (a hand of a guest behind), and her raised fingertips darken around frame 40.
+
+## 95. 2026-12-23 — Codex m4_08: the hands
+
+- **Run:** `bash scratch/codex/run_m4_08.sh` (the club session; prompt `log/prompts/codex/m4_08_hands.md` with
+  `review/m4/hands_now.jpg`, the agent's sheet of the hands in Blender and in the hybrid), 11:57–12:40, exit 0. Answer
+  `log/codex/m4_08_hands_answer.md`. The turn reports 512.9M input tokens (506.8M cached), 808k output. Before it, 51a's
+  passes were moved to `archive/m4/hybrid_51a_passes_r1/` and the hybrid's round 2 to `archive/m4/hybrid_51a_r2/`.
+- **GPU through the wrapper:** 9 runs (`log/render_logs/codex_hands_*`), 1,422 s, GPU 44.6 Wh, UPS 113.9 Wh; 7 ended 0, one
+  1; `hands_chorus` was stopped after 3 of 61 frames (143, killed) and run again as `hands_51a` (13 min 58 s). Peak RAM 15.1
+  GiB, video memory 5.8 GiB.
+- **Cause, per Codex:** `blender/lib/gr_hybrid.py` spread the fingers over the library's poses and half reopened closed fists,
+  and the wrists took their angle from the reach target without the forearm's direction.
+- **Code:** new `blender/lib/gr_hands.py`, `gr_seated_hands.py`, `gr_hand_check.py`, `blender/hand_audit.py`,
+  `hand_review.py`; changed `club_crowd.py`, `club_hybrid.py`, `club_inserts.py`, `club_plates.py`, `club_probe.py`,
+  `glass_room.py`, `lib/gr_club_exit.py`, `lib/gr_house_call.py`, `lib/gr_hybrid.py` (finger bends in each hand's own axes,
+  twist shared into the forearm, lag and settle). Checked: no subprocess, network or file deletion (the `unlink` calls in
+  `gr_club_exit.py` take objects out of a Blender collection); nothing written outside its folders. The plates' scripts now
+  pose the hands the new way, so any plate rendered again gets them.
+- **The hands:** fists, loose raised hands, pointing, cupped hands, glasses held, relaxed hands, varied across the room; in 35
+  the gloved guest claps; the owner's fingers settle on the cloth and the saucer; her hand points in 5, passes in 15b led by
+  the index finger, and pinches the watch chain in 51, with the three cuff buttons and her timing kept. Codex's checks
+  (`scratch/hands/results.json`): 33,350 hand poses, no finger bent backward, no two neighbours with the same pose in 13,965
+  comparisons, the widest wrist bend 30.5° in 51a and 47.1° overall. Sheet `review/m4/hands_fixed.jpg`, before and after.
+- **51a's passes again** (`assets/gen/blender/m4/hybrid/51a/`, frames 1–61, the same format and ids): no green.
+- **The agent's view:** the claws and the flat hovering hands are gone; the man in navy's raised hand is still a little open.
+  Next: the hybrid on 51a again, to see the hands through the redraw.

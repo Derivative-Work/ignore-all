@@ -120,6 +120,9 @@ def camera(view, f):
     shot, f = DETAIL.get(view, (view, f))
     sing, led = drive(shot, f)
     stage.club.tv.tune(shot, f)
+    if shot in ("6","22","41"):
+        from gr_seated_hands import owner
+        owner(bpy.data.collections["Owner" if shot=="41" else "Owner reverse"],f)
     if shot in ("46", "53"):
         return stage.macro(view, sing, f)
     if shot in ("6", "41"):

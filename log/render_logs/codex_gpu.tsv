@@ -205,3 +205,22 @@
 2026-12-23T11:09:22-05:00	-	started	hy_gesture	blender/club_hybrid.py	job=hy_gesture views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
 2026-12-23T11:09:22-05:00	2026-12-23T11:11:20-05:00	0	hy_gesture	blender/club_hybrid.py	job=hy_gesture views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
 2026-12-23T11:09:22-05:00	2026-12-23T11:11:20-05:00	killed	hy_gesture	blender/club_hybrid.py	job=hy_gesture views=14,15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T12:01:22-05:00	-	started	hands_stage	blender/club_hybrid.py	job=hands_stage views=51a,14,15a picks=1,40 mode=beauty spp=24 out=scratch/hands/proof device=gpu
+2026-12-23T12:01:22-05:00	2026-12-23T12:03:09-05:00	0	hands_stage	blender/club_hybrid.py	job=hands_stage views=51a,14,15a picks=1,40 mode=beauty spp=24 out=scratch/hands/proof device=gpu
+2026-12-23T12:03:27-05:00	-	started	hands_turn	blender/club_hybrid.py	job=hands_turn views=51a picks=1,20,40,61 mode=beauty spp=24 out=scratch/hands/turn device=gpu
+2026-12-23T12:03:27-05:00	2026-12-23T12:05:10-05:00	0	hands_turn	blender/club_hybrid.py	job=hands_turn views=51a picks=1,20,40,61 mode=beauty spp=24 out=scratch/hands/turn device=gpu
+2026-12-23T12:07:15-05:00	-	started	hands_chorus	blender/club_hybrid.py	job=hands_chorus views=51a frames=1:61 audit=yes out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T12:07:15-05:00	2026-12-23T12:09:07-05:00	143	hands_chorus	blender/club_hybrid.py	job=hands_chorus views=51a frames=1:61 audit=yes out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T12:07:15-05:00	2026-12-23T12:09:07-05:00	killed	hands_chorus	blender/club_hybrid.py	job=hands_chorus views=51a frames=1:61 audit=yes out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T12:09:30-05:00	-	started	hands_front	blender/club_hybrid.py	job=hands_front views=51a,14,15a picks=1,40 mode=beauty audit=yes out=scratch/hands/front device=gpu
+2026-12-23T12:09:30-05:00	2026-12-23T12:11:30-05:00	0	hands_front	blender/club_hybrid.py	job=hands_front views=51a,14,15a picks=1,40 mode=beauty audit=yes out=scratch/hands/front device=gpu
+2026-12-23T12:13:25-05:00	-	started	hands_51a	blender/club_hybrid.py	job=hands_51a views=51a frames=1:61 audit=yes out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T12:13:25-05:00	2026-12-23T12:27:24-05:00	0	hands_51a	blender/club_hybrid.py	job=hands_51a views=51a frames=1:61 audit=yes out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T12:28:00-05:00	-	started	hands_gloves	blender/club_hybrid.py	job=hands_gloves views=35 mode=beauty out=scratch/hands/front device=gpu
+2026-12-23T12:28:00-05:00	2026-12-23T12:28:51-05:00	0	hands_gloves	blender/club_hybrid.py	job=hands_gloves views=35 mode=beauty out=scratch/hands/front device=gpu
+2026-12-23T12:30:17-05:00	-	started	hands_reach	blender/people_look2.py	job=hands_reach views=hand out=scratch/hands/reach device=gpu
+2026-12-23T12:30:17-05:00	2026-12-23T12:30:52-05:00	0	hands_reach	blender/people_look2.py	job=hands_reach views=hand out=scratch/hands/reach device=gpu
+2026-12-23T12:32:23-05:00	-	started	hands_sweep	blender/people_look2.py	job=hands_sweep views=hand out=scratch/hands/reach device=gpu
+2026-12-23T12:32:23-05:00	2026-12-23T12:32:52-05:00	1	hands_sweep	blender/people_look2.py	job=hands_sweep views=hand out=scratch/hands/reach device=gpu
+2026-12-23T12:33:03-05:00	-	started	hands_sweep2	blender/people_look2.py	job=hands_sweep2 views=hand out=scratch/hands/reach device=gpu
+2026-12-23T12:33:03-05:00	2026-12-23T12:33:38-05:00	0	hands_sweep2	blender/people_look2.py	job=hands_sweep2 views=hand out=scratch/hands/reach device=gpu

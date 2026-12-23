@@ -45,6 +45,8 @@ def studio():
 
 
 def setup(view, scene):
+    global diners
+    diners=[]
     scene.world = bpy.data.worlds.new("Night")
     scene.world.color = k.col("midnight")[:3]
     scene.view_settings.view_transform = "Standard"
@@ -111,6 +113,13 @@ def setup(view, scene):
         stage_lights = sets.bridge()
     else:
         raise ValueError(view)
+    from gr_seated_hands import Seated, SCORE
+    bpy.context.view_layer.update()
+    for name in SCORE:
+        c=bpy.data.collections.get(name)
+        if c is not None:
+            rig=next((o for o in c.all_objects if o.type=='ARMATURE'),None)
+            if rig: diners.append(Seated(rig,name,c))
     for im in bpy.data.images:
         if (
             im.source == "FILE"
@@ -189,6 +198,8 @@ def bridge_camera(view, f):
 
 
 def camera(view, f):
+    for guest in diners:
+        guest.pose(f)
     sets.room.tv.tune(view, f)
     if view in ("35", "c_crowd", "c_wayout"):
         return bridge_camera(view, f)

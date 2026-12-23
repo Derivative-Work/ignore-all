@@ -53,6 +53,9 @@ class Reverse:
         s=self.s
         self.angle=('51a' if f<=61 else '51b') if s=='51' else s
         self.scene.camera=self.cams[self.angle]
+        if s in ('14','15a'):
+            from gr_seated_hands import owner
+            owner(bpy.data.collections['Owner reverse'],f)
         for guest in self.people:
             guest.pose(f)
         self.rig.rotation_euler=(-.124,0,-2.63)

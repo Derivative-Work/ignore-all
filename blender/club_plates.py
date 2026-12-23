@@ -19,6 +19,7 @@ import sr_kit as k
 import glass_room as club
 import club_probe as voice
 import gr_band
+import gr_hands
 from gr_motion import smooth,T,Z
 from gr_presenter import Presenter,SIDES,SOLE_LIFT
 from gr_plate_props import aim,Watch,PIN,tent,Beams,CONTACT,TOGETHER
@@ -296,7 +297,9 @@ class Take:
                 goal=V((-.433-.155*t,2.732-.119*t,1.875-.220*t))
                 direction=(-.40,-.65,-.78)
                 thumb=(.42,-.63,.65)
-                point=True
+                direction=V(direction)+Z*(.09-.13*ease(f,5,SCREEN+4))
+                gr_hands.solo(actor,side,goal,direction,thumb,'point',.37*sin(f*.12))
+                continue
             elif s=='7' and sign<0:
                 call=ease(f,1,BECKON)*(1-ease(f,45,79))
                 goal+=call*(.329*front+.387*Z)
@@ -330,15 +333,19 @@ class Take:
                     goal=V((.481+.446*t,2.913-.048*arc,1.363-.022*arc+.148*lag))
                     direction=(.82+.175*lag,.045,.42-.21*lag)
                     thumb=(-.48-.44*lag,-.12,.91-.31*lag)
-                    curl=.045+.369*ease(f,ORDERS-3,TODAY+4)
-                    spread=.238-.22*ease(f,ORDERS-12,TODAY)
+                    close=ease(f,ORDERS-3,TODAY+4)
+                    direction=V(direction)+(.077*sin(pi*lag)-.098*close)*Z
+                    gr_hands.solo(actor,side,goal,direction,thumb,'reach',
+                                  .39*sin(.069*f)-.21*arc,close)
                 else:
+                    tilt=sin(pi*phase(self.start+f-1))
                     goal=PIN+V((-.113,0,.043))
-                    direction=(.95,0,-.28)
-                    thumb=(.29,.02,.98)
-                    curl=.68
-                    spread=.018
-                    offset=PIN+V((0,0,.03358))
+                    gr_hands.solo(actor,side,goal,(.95,.016*tilt,-.28+.034*tilt),
+                                  (.29,.02,.98),'pinch',.22*tilt,offset=PIN+V((.0024,.006,.0236)))
+                continue
+            if s in ('5','15b') or self.insert:
+                gr_hands.solo(actor,side,goal,direction,thumb,'low',.33*sin(.1*f))
+                continue
             actor.pose_hand(side,goal,direction,thumb,curl,spread,point,offset)
 
     def pose(self,f,check=False):
@@ -351,6 +358,9 @@ class Take:
         for obj in self.players.values():
             obj.show(obj is self.actor,self.insert)
         self.performer(f)
+        if s in ('5','7'):
+            from gr_seated_hands import owner
+            owner(bpy.data.collections['Owner reverse'],f)
         if self.rig:
             sing,led=voice.drive(s,f)
             self.rig.rotation_euler=(-.087,0,-.419)

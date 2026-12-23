@@ -664,6 +664,8 @@ def main(inspect=None):
         pose = "Owner reverse" if shot in ("5", "6", "d_owner", "d_owner_side", "d_tv", "d_tv_static") else "Owner"
         owner = bpy.data.collections[pose]
         bpy.data.objects["Owner"].instance_collection = owner
+        from gr_seated_hands import owner as rest_hands
+        rest_hands(owner, f)
         rig = next(o for o in owner.all_objects if o.type == "ARMATURE")
         head = rig.pose.bones["mixamorig:Head"]
         head.rotation_mode = "XYZ"

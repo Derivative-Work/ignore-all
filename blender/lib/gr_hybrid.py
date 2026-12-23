@@ -264,52 +264,6 @@ def revere(o,seat):
     if not o.data.shape_keys:o.shape_key_add(name='Basis')
     face.shape(o,'Turn of cloth',d)
 
-def fingers(p):
-    # Spread about the palm normal in rest space. Preserve each wrist target,
-    # the hand gripping the coupe and the finger that's pointing.
-    for side in ('Left','Right'):
-        if side==p.accent and p.glass: continue
-        hand=side+'Hand'
-        def root(s):return p.bones[hand+s].bone.head_local
-        axis=(root('Middle1')-root('')).cross(root('Index1')-root('Pinky1')).normalized()
-        gain=(.45 if side==p.palm else 1)*(.91+.18*sin(p.phase))
-        for digit,angle in zip(('Thumb','Index','Middle','Ring','Pinky'),(.09,.175,.054,-.08,-.224)):
-            name=hand+digit+'1'
-            b=p.bones[name]
-            local=b.bone.matrix_local.to_3x3().inverted()@axis
-            grip=p.base[name]
-            if side==p.accent and digit!='Thumb':
-                # Ease out the library's uniform 68-degree fist. Preserve
-                # Call's pointing index and the cup round Listen's mouth.
-                bend={'Index':.19,'Middle':.32,'Ring':.47,'Pinky':.51}[digit]
-                if grip.to_quaternion().angle>.98:
-                    for j in (2,3):
-                        key=hand+digit+str(j)
-                        p.bones[key].matrix_basis=Matrix.Identity(4).lerp(p.base[key],bend*.89)
-                    grip=Matrix.Identity(4).lerp(grip,bend)
-            b.matrix_basis=Matrix.Rotation(angle*gain,4,local)@grip
-
-def point(p):
-    """Turn the pointing glove edge off the camera axis. Keep its original
-    wrist mark, shoulder-to-wrist line and timing across all three reverses."""
-    from gr_motion import around
-    key='RightHand'
-    grip=p.moved[key]
-    wrist=grip@p.at(key)
-    lift=around(wrist,(1,0,0),-.49)@grip
-    direction=lift@p.at(key+'Middle1')-wrist
-    p.set(key,around(wrist,direction,-.77)@lift,p.moved['RightForeArm'])
-    palm=p.bones[key].bone.head_local
-    def root(digit):return p.bones[key+digit+'1'].bone.head_local
-    normal=(root('Middle')-palm).cross(root('Index')-root('Pinky')).normalized()
-    for digit,angle,bend in [('Index',.19,.04),('Middle',.035,.22),
-                            ('Ring',-.125,.33),('Pinky',-.31,.44)]:
-        for i in (1,2,3):
-            bone=p.bones[key+digit+str(i)]
-            local=bone.bone.matrix_local.to_3x3().inverted()@normal
-            bone.matrix_basis=(Matrix.Rotation(angle if i==1 else 0,4,local)@
-                               Matrix.Rotation(bend if i==1 else .73*bend,4,'X'))
-
 def build(take,second=False):
     roles={13:20,20:13} if second else {}
     ids={}
@@ -317,7 +271,6 @@ def build(take,second=False):
         role=roles.get(p.number,p.number)
         number=take.house.dining.GUESTS[p.code][0]
         tailor(p.collection,number,role,p.vowel,profile=second and role==7)
-        fingers(p)
         # Keep render-level subdivision where the face can fill the shot.
         if role not in face.CHAIRS:
             for o in p.collection.all_objects:

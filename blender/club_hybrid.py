@@ -35,12 +35,6 @@ def bridge(opts):
     look.show(sc,True)
     for name,role in [('Watch',6),('Listen',17),('Toast',16),('Call',18)]:
         look.tailor(bpy.data.collections[name],sets.GUESTS[name][0],role)
-        from types import SimpleNamespace
-        rig=next(o for o in bpy.data.collections[name].all_objects if o.type=="ARMATURE")
-        bones={b.name.split(":")[-1]:b for b in rig.pose.bones}
-        side="Left" if name=="Toast" else "Right"
-        look.fingers(SimpleNamespace(bones=bones,base={n:b.matrix_basis.copy() for n,b in bones.items()},
-                     accent=side,palm="Left" if side=="Right" else "Right",glass=name=="Toast",phase=role))
     return sc
 
 def run(opts):
@@ -73,11 +67,11 @@ def run(opts):
             if getattr(take,'s',None)!=shot:take.cue(shot)
             take.pose(f)
             assert take.angle==view
-            if view in ('14','15a','33'):
-                look.point(take.people[18])
             look.cast.focus(take,'51' if view=='51a' else view)
             bpy.context.view_layer.update()
     def frames(view):
+        if proof and 'picks' in opts and view=='51a':
+            return [int(n) for n in opts['picks'].split(',')]
         if 'frames' not in opts:return [KEYS[view]]
         assert view=='51a'
         a,b=map(int,opts['frames'].split(':'))
@@ -91,6 +85,9 @@ def run(opts):
             for f in frames(view):
                 name=f'{view}_{f:03}'
                 pose(view,f)
+                if take and opts.get('audit')=='yes':
+                    import gr_hand_check
+                    gr_hand_check.record(take.people,f,measures)
                 record(scene,name,opts,folder)
                 shutil.move(folder/(name+'.json'),measures/(name+'.json'))
     if mode!='beauty' and take:

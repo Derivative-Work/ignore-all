@@ -14,6 +14,7 @@ import gr_club_inserts as dining
 import gr_club_probe as stage
 import club_probe as voice
 import gr_band
+import gr_hands as hands
 from gr_motion import Body, smooth, follow, filtered, T, I, Z, around
 from gr_presenter import frame, SIDES
 
@@ -145,7 +146,7 @@ class Patron(Body):
         # Opening frame of 33 must match the outgoing back-row six, before
         # the next syllable takes their weight off the banquet cushions.
         if match:
-            self.old.shout(86)
+            self.old.shout(86,hands=False)
         if not match:
             self.instance.scale.x*=1+.064*sin(i*11.2)
             self.instance.scale.y*=1+.045*cos(i*5.33)
@@ -187,30 +188,9 @@ class Patron(Body):
         self.cushion()
         self.dye(i,match)
         self.smile=expression(self)
-        if self.feature=='chin' and match:
-            # Keep 32's bone matrices at the cut. Offset the inherited contact
-            # between the curled tips and the chin as she starts to shout.
-            groups={w.index for w in self.skin.vertex_groups if 'RightHand' in w.name}
-            patch=self.skin.vertex_groups.new(name='Chin rest')
-            for vert in self.skin.data.vertices:
-                weight=sum(w.weight for w in vert.groups if w.group in groups)
-                if weight>0:
-                    patch.add([vert.index],min(1,weight),'REPLACE')
-            pad=self.chin=self.skin.modifiers.new('Fingertip clearance','DISPLACE')
-            pad.direction='X'
-            pad.vertex_group=patch.name
-            pad.mid_level=0
-            pad.strength=0
         if self.glass:
-            # Set the stem tangent to the curled fingers. Keep the bowl above the thumb.
-            graph=bpy.context.evaluated_depsgraph_get()
-            glass=next(p for o,p in self.glass if o.name.startswith('Champagne coupe'))
-            hand=skin_points(self.skin,graph)-np.asarray(glass)
-            zone=hand[(hand[:,2]>.014)&(hand[:,2]<.084)]
-            nearest=zone[np.argmin(np.linalg.norm(zone[:,:2],axis=1))]
-            dr=V((nearest[0],nearest[1],0))
-            slide=dr-dr.normalized()*.0043
-            self.glass=[(o,p+slide) for o,p in self.glass]
+            foot=next(pos for obj,pos in self.glass if obj.name.startswith('Champagne coupe'))
+            self.drink=[(obj,pos-foot) for obj,pos in self.glass]
         print('Patron',i,name,round(self.up,3),round(self.move,3),flush=True)
 
     def cushion(self):
@@ -277,21 +257,22 @@ class Patron(Body):
         sign=1 if side=='Left' else -1
         n=side+'Hand'
         w=self.at(n)
-        fingers=self.at(n+'Middle1')-w
-        across=self.at(n+'Index1')-self.at(n+'Pinky1')
         # Follow the rim, slightly to the side of the place setting.
         a=self.table.xy.to_3d().normalized()
         t=V((-a.y,a.x,0))
         centre=self.table-a*(self.radius+.003)+t*.092*sign
         # Offset to the measured lowest fingertip on each cuff pattern.
-        pad={'Call':17.78,'Look':19.57,'Listen':23.02,'Bid':21.29,'Applaud':15.76,
-             'Aside':19.14,'Watch':19.12,'Answer':23.85,'Toast':19.09,'Lean':18.72}
-        centre.z=self.top+.027+(pad[self.code]+.6)*.001
-        rot=frame(a,-sign*t)@frame(fingers,across).inverted()
-        return T(centre-.078*a)@rot@T(-w)
+        pad={'Call':28.88,'Look':29.54,'Listen':35.06,'Bid':30.15,'Applaud':26.22,
+             'Aside':29.17,'Watch':29.03,'Answer':32.92,'Toast':29.74,'Lean':28.92}
+        centre.z=self.top+.027+(pad[self.code]+1.1)*.001
+        return T(centre-.078*a-w)
 
     def cue(self,shot):
         self.s=shot
+        if self.prev and shot=='33':
+            self.old.shout(86)
+            self.outgoing={n:b.matrix_basis.copy() for n,b in self.bones.items() if
+                 any(n.startswith(side+part) for side in SIDES for part in ('Hand','ForeArm','Arm','Shoulder'))}
         i=self.number
         offset=(-1,0,1,0,2,-1,1)[i%7]
         times=np.arange(-48,490,dtype=float)
@@ -320,9 +301,6 @@ class Patron(Body):
         up=smooth((r-4)/self.duration)
         bend=smooth((r+5)/14)*(1-smooth((r-10)/self.duration))
         active=smooth((f-1)/6) if self.s=='33' else 1
-        if self.feature=='chin' and self.prev:
-            clearance=.012+.008*smooth((f-1)/2) if i==1 else .027
-            self.chin.strength=-clearance*(1-smooth((f-4)/3)) if self.s=='33' else 0.
         bend*=active
         amp=self.shout[j]*active
         lag=self.lag[j]*active
@@ -389,18 +367,28 @@ class Patron(Body):
             new_chin=self.feature=='chin' and not self.prev and side==self.accent
             # Alternate cheers, toasts, a cupped hand, and individual points.
             if side==self.palm:
-                released=T(V((.25*sign,-.254-.042*lag+travel.y,.929+.08*sway+.079*echo)))@T(-wrist)
+                # Let the spare hand fall from the elbow after the weight
+                # comes off the table. Keep it clear of the skirt.
+                height={'low':.912,'gather':1.006,'fold':1.135}[hands.GESTURES[i][1]]
+                if i==19: height=1.072
+                released=T(V(((.259+.021*sway)*sign,-.211-.033*lag+travel.y,
+                              height+.027*sway+.042*echo)))@T(-wrist)
                 grip=I.lerp(released,up)
                 grip=grip.lerp(self.table_grip,load)
+                grip.translation.z+=.232*load*(1-load)
             elif self.feature=='drink':
                 pos=V((.269+.051*sway,-.215-.052*amp+travel.y,1.083+.264*up+.111*lag+.031*breathe))
                 grip=T((pos-wrist)*active)
 
             else:
                 elbow=self.feature in ('bid','raise')
-                cup=self.feature in ('aside','chin') or i in (6,20)
+                cup=i==19 or hands.GESTURES[i][0] in ('cup','call')
                 if cup:
                     face=self.nod@(self.at('Head')+V((sign*.158,-.19,-.096)))
+                    if i==19:
+                        face+=V((.036,.060,-.024))
+                    if i==20:
+                        face+=V((-.017,.021,-.031))
                     if returning and i==6:
                         face+=V((-.045,-.022,-.061-.15*(1-smooth((f-301)/22))))
                     face+=V((sign*.078,-.094,-.178))*turn
@@ -428,15 +416,21 @@ class Patron(Body):
             if delta.length>limit:
                 weight=1-load if side==self.palm else 1.
                 grip=T(delta.normalized()*((limit-delta.length)*weight))@grip
-            if self.glass and side==self.accent:
-                for part,p in self.glass:
-                    part.location=p+grip.translation
+            pole=-Z+.14*Y
+            if side==self.palm:
+                pole+=Y*(1.05*smooth((up-.24)/.28)*(1-smooth((up-.58)/.42)))
+            elif self.glass:
+                pole=-.22*Z+.71*Y
             self.reach(side,grip,.079*amp+.032*up,.086*lag+(.224*load if side==self.palm else 0),.31+.068*sway,
-                       .068*sway,-Z+.14*Y)
-            if self.s=='33' and f<7 and self.feature!="drink" and not new_chin:
-                for part in ('Shoulder','Arm','ForeArm','Hand'):
-                    name=side+part
-                    self.bones[name].matrix_basis=self.base[name] if f==1 else self.base[name].lerp(self.bones[name].matrix_basis,active)
+                       .068*sway,pole)
+            hands.perform(self,side,f,lag,echo,sway,load)
+        if self.prev and self.s=='33' and f<12:
+            # Carry the seated gesture through the cut. Give the palms
+            # longer than the torso to turn over before the table brace.
+            change=smooth((f-1)/11)
+            for name,prior in self.outgoing.items():
+                joint=self.bones[name]
+                joint.matrix_basis=prior if f==1 else prior.lerp(joint.matrix_basis,change)
 
 
 BOOTHS=[
