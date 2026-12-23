@@ -55,7 +55,10 @@ def run(opts):
         import gr_hybrid_scenes
         scene,ids,perform=gr_hybrid_scenes.prepare(opts,views)
     else:
-        take=Reverse(opts)
+        roles=None
+        if proof and 'roles' in opts:
+            roles=set(map(int,opts['roles'].split(',')))
+        take=Reverse(opts,roles)
         import gr_hybrid as look
         scene=take.scene
         ids=look.build(take,'51b' in views)
@@ -97,6 +100,10 @@ def run(opts):
                     gr_hand_check.record(take.people,f,measures)
                 record(scene,name,opts,folder)
                 shutil.move(folder/(name+'.json'),measures/(name+'.json'))
+    if opts.get('studies')=='yes':
+        assert take and proof and mode=='beauty'
+        import gr_arm_study
+        gr_arm_study.run(take,pose,opts,out,record,complete)
     if mode!='beauty':
         from gr_hybrid_mattes import Mattes
         masks=Mattes(scene,ids,tmp)

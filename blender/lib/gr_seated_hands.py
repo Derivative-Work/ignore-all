@@ -1,20 +1,24 @@
 """Arm and hand work for the inserts, exit and the seated owner."""
-from math import sin,cos,tau
+from math import sin,pi
 from mathutils import Vector as V, Matrix, Quaternion
-from gr_motion import I,T,Z,Body
-from gr_band import Player
-from gr_hands import fingers,wrist,SIDES,stem,basis
+from gr_motion import I,Body
+from gr_band import Player,beat,START
+from gr_hands import fingers,SIDES,basis
+import gr_crowd_arms as arms
 
-# left, right. No two members of a booth or table have the same pair.
-SCORE={
-    'Toast':('stem','gather'), 'Listen':('low','cup'),
-    'Call':('fold','signal'), 'Bid':('fist','drape'),
-    'Aside':('gather','call'), 'Applaud':('clap','clap'),
-    'Look':('fold','lift'), 'Watch':('clap','clap'),
-    'Answer':('signal','gather'), 'Lean':('low','point')}
-# Frame of contact, period and the half-distance between the two wrists
-# at contact. Fit the latter on the two skinned meshes in hand_audit.
-CLAPS={'Watch':(142,15,.03790),'Applaud':(138,13,.04118)}
+# Casting and style at the table. These are pairs of arms, like the reverse.
+SCORE={'Toast':(16,'toast'), 'Listen':(17,'call'), 'Call':(18,'point'),
+       'Bid':(8,'pump'), 'Aside':(5,'cup'), 'Applaud':(20,'clap'),
+       'Look':(19,'cup'), 'Watch':(6,'clap'), 'Answer':(21,'pump'),
+       'Lean':(9,'point')}
+
+def impact(f):
+    b=beat(START['35']+f-1)
+    return min(range(f-7,f+8),key=lambda j:abs(beat(START['35']+j-1)-round(b)))
+
+# Retain the fitting interface used by hand_audit. Only the first hit and
+# spacing are calibration inputs. Every subsequent contact uses the map.
+CLAPS={'Watch':(impact(135),None,.04557),'Applaud':(impact(138),None,.04374)}
 
 
 def bones(rig):
@@ -24,7 +28,7 @@ class Seated(Body):
     at=Player.at
     set=Player.set
 
-    def __init__(self,rig,code,collection=None):
+    def __init__(self,rig,code,collection):
         self.rig=rig
         self.code=code
         self.index=list(SCORE).index(code)
@@ -34,63 +38,58 @@ class Seated(Body):
         self.moved={}
         self.metrics={}
         self.prepare_body()
-        self.chest=I
+        self.collection=collection
+        self.number,self.style=SCORE[code]
+        self.phase=self.index*2.4
+        self.accent='Right' if code in ('Call','Listen','Lean') else 'Left'
+        self.look=-.62 if code=='Call' else .14
+        self.up_now=1
+        self.palm=None
+        self.pelvis=self.chest=self.nod=I
+        self.seated_pose=True
+        self.at_table=False
         if code=='Toast':
             pieces=[o for o in collection.objects if not o.parent and o.type=='MESH'
                     and not o.name.startswith('Pearl')]
             foot=next(o.location.copy() for o in pieces if o.name.startswith('Champagne coupe'))
             self.drink=[(o,o.location-foot) for o in pieces if (o.location-foot).length<.17]
 
-    def pose(self,f,emphasis=0):
-        phase=2.4*self.index
-        beat=sin(.172*f+phase)
-        lag=sin(.172*(f-2)+phase)
-        for side,style in zip(SIDES,SCORE[self.code]):
-            sign=1 if side=='Left' else -1
-            n=side+'Hand'
-            w=self.at(n)
-            if style=='stem':
-                shift=V((.006*sin(f*.119+phase),.009*beat,.019*lag))
-                self.reach(side,T(shift),.012*lag,.043,.45,0,-.22*Z+.71*V((0,1,0)))
-                stem(self)
-                continue
-            head=self.at('Head')
-            life=.61*sin(f*.119+phase+sign)
-            if style=='clap':
-                # The gloved guest claps high with a shorter stroke.
-                high=self.code=='Watch'
-                hit,period,contact=CLAPS[self.code]
-                gap=.5-.5*cos(tau*(f-hit)/period)
-                # Arrive at a constant contact geometry. Variation in the
-                # lift and in the two elbow paths grows with the separation.
-                life*=gap
-                h=head.z-(.19 if high else .23)
-                goal=V((sign*(contact+gap*(.044 if high else .067)),
-                        -.358+gap*.014*beat,h+.018*sign+gap*.014*lag))
-                direction=(sign*.016,-.76,.89+gap*.065*beat)
-                thumb=(0,1,.77)
-            elif style in ('point','lift','signal','fist'):
-                goal=V((sign*.269,-.271+.021*beat,
-                        head.z-.047+.064*lag+.053*emphasis))
-                direction=(.05*sign,-.91 if style=='point' else -.22,1)
-                thumb=(-sign*.64,-.78,.17)
-            elif style in ('call','cup'):
-                goal=head+V((sign*.138,-.190-.015*lag,-.134+.017*beat))
-                direction=(-sign*.37,-.28,.98)
-                thumb=(.07*sign,1,.12)
-            else:
-                goal=V((sign*(.179+.016*life),-.24-.02*beat,
-                        (.854 if style=='fold' else .808)+.014*lag))
-                direction=(-sign*.29,-.84,-.54)
-                thumb=(-sign*.81,-.4,.085)
-            grip=T(goal-w)
-            if style=='clap':
-                self.reach(side,grip,.012*gap*lag,.043,.29+.08*gap,0,-Z+V((0,.24,0)))
-                fingers(self.bones,side,style,.28*gap*lag,life)
-            else:
-                self.reach(side,grip,.012*lag,.043,.45,0,-Z+V((0,.24,0)))
-                fingers(self.bones,side,style,.28*lag+.2*emphasis,life)
-            wrist(self,side,direction,thumb,27 if style=='clap' else 23)
+    def pose(self,f,emphasis=0,shot='35'):
+        if not hasattr(self,'lip'):
+            c=self.collection
+            self.skin=next(o for o in c.all_objects if o.type=='MESH' and len(o.data.vertices)==19158)
+            self.suit=next(o for o in c.all_objects if 'elegantsuit' in o.name)
+            self.skirt=next((o for o in c.all_objects if o.name.startswith('Knife pleats')),None)
+            arms.prepare(self)
+        self.s=shot
+        start=START.get(shot,START['35'])
+        self.beat=beat(start+f-1)
+        # The insert tables and the six booth guests answering the exit
+        # have different cues. Keep 32's original head and spine animation.
+        pickup={'35':135,'25':73,'32':40,'54':189,'55':8}.get(shot,135)
+        cue=beat(start+pickup-1)
+        clock=self.beat-cue
+        phrase=clock-.13*(self.index%5)
+        self.at_table=(shot in ('25','35') and self.code=='Listen'
+                       and not self.collection.name.startswith('Supper '))
+        if shot!='32':
+            phrase=(phrase+3.5)%8-3.5
+            w=.026*sin(self.phase+pi*self.beat)
+            lean=(.34 if shot=='35' else .16) if self.at_table else 0.
+            self.torso(V((.008*sin(self.phase+clock),-.11*lean,0)),0,0,lean+w*.36,0,w,
+                       .25+.15*sin(self.phase+.45*clock),-w*.71,-w*.5-.87*lean,.27*w)
+        rest='cradle' if self.style=='toast' else 'lap'
+        if self.style=='clap':
+            self.clap_gap=CLAPS[self.code][2]
+            u=arms.envelope(phrase,-2.92,-1.96,1.93,3.18)
+        elif self.style=='pump':
+            punch=self.beat-round(cue)-(self.code=='Answer')
+            if shot!='32':punch=(punch+4)%8-4
+            u=arms.envelope(punch,-1.35,0,.07,1.36)
+        else:
+            u=arms.envelope(phrase,-1.78,-.37,.93,2.27)
+        self.action={rest:1-u,self.style:u}
+        arms.play(self,f,emphasis,sin(self.phase+.67*clock),0)
 
 def owner(collection,f):
     rig=next(o for o in collection.all_objects if o.type=='ARMATURE')

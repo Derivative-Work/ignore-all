@@ -18,7 +18,7 @@ EXTRAS={'14':[1,19,86],'15a':[1,68,104],'33':[1,25,81,127],'51':[1,61,295,341,38
 
 
 class Reverse:
-    def __init__(self,opts):
+    def __init__(self,opts,roles=None):
         bpy.ops.wm.read_factory_settings(use_empty=True)
         g.current=None
         g.rng.seed(g.seed)
@@ -30,7 +30,7 @@ class Reverse:
         house.dining.stock(house.dining.DINING+' Deck Stool VIP TV Bar Station Door Sconce Ceiling')
         with bpy.data.libraries.load(str(g.library)) as (_,data):
             data.collections=['Owner reverse']
-        self.people=house.cast()
+        self.people=house.cast(roles)
         self.rig=house.site()
         self.full,self.empty=house.table()
         self.cams={n:k.camera('House '+n,*cam) for n,cam in CAM.items()}

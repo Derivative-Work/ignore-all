@@ -768,7 +768,7 @@ class Guest:
                 ).inverted()
                 part.matrix_basis = pos
 
-        self.hand_rig = seated.Seated(rig, name) if name in (
+        self.hand_rig = seated.Seated(rig, name, collection) if name in (
             'Call','Look','Listen','Bid','Applaud','Aside') else None
 
     def shout(self, f, hands=True):
@@ -784,7 +784,7 @@ class Guest:
             angle = amount * attack
             joint.matrix_basis = basis @ (axes.inverted() @ pitch(angle) @ axes).to_4x4()
         if hands and self.hand_rig:
-            self.hand_rig.pose(f,attack)
+            self.hand_rig.pose(f,attack,shot='32')
 
 
 def audience():

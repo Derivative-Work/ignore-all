@@ -2141,3 +2141,28 @@ Human interventions 6.
   not picked. Green: 2–52 px of scattered noise per image; these are references for Codex, never in the picture.
 - **Next:** Codex m4_10 (`log/prompts/codex/m4_10_arms.md`, with `review/m4/arms_now.jpg`): the arms posed again as whole
   gestures moving on the beat, 51a's passes only.
+
+## 99. 2026-12-23 — Codex m4_10: the arms
+
+- **Run:** `bash scratch/codex/run_m4_10.sh` (the club session; prompt `log/prompts/codex/m4_10_arms.md` with
+  `review/m4/arms_now.jpg`), 13:57–14:57, exit 0. Answer `log/codex/m4_10_arms_answer.md`. 549.6M input tokens (543.0M
+  cached), 869k output.
+- **GPU through the wrapper:** 8 runs (`log/render_logs/codex_arms_*`), 1,470 s, GPU 50.6 Wh, UPS 122.5 Wh; 7 ended 0;
+  `arms_pose`, a preview, was stopped by Codex's own command time limit (143) and done again. `arms_51a` 14 min 18 s, peak
+  RAM 15.2 GiB, video memory 5.8 GiB.
+- **Cause and change, per Codex:** each wrist had its own target; now each guest makes a paired gesture driven by
+  `timing/music_map.json`'s beats, with the shoulder lifting, the elbow's direction, a weight shift and sleeve folds.
+- **The gestures:** left51 pumps his fist on frames 4, 27 and 51, his other hand on his hip; shawl51 cups both hands round
+  her mouth, then claps on the beat; moustache51 claps, points toward the stage, then drops his arms and laughs; grey51 laughs
+  with a hand in his pocket; in 14, 15a and 33, glass cups his hand to his mouth, redstole raises her glass in a toast and
+  brings it close, blue points, claps and clasps her hands; bob51 raises both arms in a V. The owner and the Hypnotist keep
+  m4_08's hands. Codex's checks: 25 crowd rigs over 471 frames, no hand through a face; small overlaps at some background
+  clasps and between claps.
+- **Code:** new `blender/lib/gr_crowd_arms.py`, `gr_arm_study.py`, `blender/arm_audit.py`, `arm_review.py`; changed
+  `club_crowd.py`, `club_hybrid.py`, `club_inserts.py`, `hybrid_review.py`, `lib/gr_club_exit.py`, `lib/gr_hands.py`,
+  `lib/gr_house_call.py`, `lib/gr_seated_hands.py`. Checked: no subprocess, network or file deletion; nothing written
+  outside its folders.
+- **Out:** 51a's passes (`assets/gen/blender/m4/hybrid/51a/`, frames 1–61, the same ids): no green. Sheet
+  `review/m4/arms_fixed.jpg`: before and after, each gesture beside its reference, and 15a at two frames.
+- **The agent's view:** the arms now make gestures and move. Next: the hybrid on 51a (round 4; round 3 moved to
+  `archive/m4/hybrid_51a_r3/`), for the human to see before the rollout (decisions 43).

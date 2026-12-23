@@ -14,11 +14,11 @@ import gr_club_inserts as dining
 import gr_club_probe as stage
 import club_probe as voice
 import gr_band
-import gr_hands as hands
-from gr_motion import Body, smooth, follow, filtered, T, I, Z, around
-from gr_presenter import frame, SIDES
+import gr_crowd_arms as arms
+from gr_motion import Body, smooth, follow, filtered, T, I
+from gr_presenter import SIDES
 
-X,Y=V((1,0,0)),V((0,1,0))
+Y=V((0,1,0))
 WORD_START={'14':[6,32,37,56],'15a':[3,19,26,45],'33':[9,43],
             '51':[6,33,38,57,326,351,357,383]}
 LINES=json.loads((k.ROOT/'timing/words.json').read_text())['lines']
@@ -82,9 +82,6 @@ def coords(mesh):
 def world(pts,m):
     mat=np.asarray(m)
     return pts@mat[:3,:3].T+mat[:3,3]
-
-def arc(m,t):
-    return I.lerp(m,t)
 
 def skin_points(obj,graph):
     vm=obj.evaluated_get(graph)
@@ -188,6 +185,7 @@ class Patron(Body):
         self.cushion()
         self.dye(i,match)
         self.smile=expression(self)
+        arms.prepare(self)
         if self.glass:
             foot=next(pos for obj,pos in self.glass if obj.name.startswith('Champagne coupe'))
             self.drink=[(obj,pos-foot) for obj,pos in self.glass]
@@ -269,6 +267,7 @@ class Patron(Body):
 
     def cue(self,shot):
         self.s=shot
+        self.start=voice.SHOTS[shot]["start_frame"]
         if self.prev and shot=='33':
             self.old.shout(86)
             self.outgoing={n:b.matrix_basis.copy() for n,b in self.bones.items() if
@@ -311,10 +310,12 @@ class Patron(Body):
         laugh=turn*(.5+.5*sin(f*.46+phi))
         self.smile.value=active*(.72+.128*sway+.15*abs(laugh))
         self.vowel.value=.83*max(self.vowels[j],.39*abs(laugh),.073+.053*breathe)*active
+        lift,rock,laugh_tip=arms.drive(self,f,self.start,up)
         shift=up*up*(3-2*up)
         travel=V(((.036*sway+.012*sin(.21*f+phi))*up,
                   -self.move*(.23*bend+.94*shift)-.018*amp*up,
                   self.up*up-.014*lag*up+.006*breathe*up))
+        travel+=up*V((.014*rock,-.023*lift,.018*lift))
         if self.chair:
             push=smooth((r+1)/22)
             self.chair.location=self.chair_base+(.161 if i%3==2 else .224)*push*(self.world.to_3x3()@Y)
@@ -338,9 +339,14 @@ class Patron(Body):
                 glance-=.31
         torso_turn=up*to_stage*.39+.034*sway*active
         torso_turn+=(.217 if self.palm=='Right' else -.217)*bend
-        tip=.134*lag-.082*amp-.13*echo-.073*turn
+        if i==19:
+            # Rotate the chest into the cupped call. Keep her looking upstage
+            # as she opens her elbows for the first clap.
+            torso_turn+=.43*up
+            glance-=up*(.46+.70*self.action.get('cup',0))
+        tip=laugh_tip+.134*lag-.082*amp-.13*echo-.073*turn
         self.torso(travel,.067*sway*up,.024*up*breathe,
-                   .516*bend+.082*amp-.093*up,.038*sway*active,torso_turn,
+                   .516*bend+.082*amp-.093*up+.073*lift,.038*sway*active+.043*lift*sin(phi),torso_turn+.047*rock*up,
                    active*(.46+.54*breathe+.59*amp),
                    active*(glance+(.0 if self.booth else to_stage*.62)*up),
                    tip-.24*bend-.047*active,.073*sway*active)
@@ -361,69 +367,7 @@ class Patron(Body):
             self.skirt.data.update()
         load=smooth((r+4)/13)*(1-smooth((r-12)/(self.duration*.53)))
         self.load=load
-        for side,sign in [('Left',1),('Right',-1)]:
-            wrist=self.at(side+'Hand')
-            n=side+'Hand'
-            new_chin=self.feature=='chin' and not self.prev and side==self.accent
-            # Alternate cheers, toasts, a cupped hand, and individual points.
-            if side==self.palm:
-                # Let the spare hand fall from the elbow after the weight
-                # comes off the table. Keep it clear of the skirt.
-                height={'low':.912,'gather':1.006,'fold':1.135}[hands.GESTURES[i][1]]
-                if i==19: height=1.072
-                released=T(V(((.259+.021*sway)*sign,-.211-.033*lag+travel.y,
-                              height+.027*sway+.042*echo)))@T(-wrist)
-                grip=I.lerp(released,up)
-                grip=grip.lerp(self.table_grip,load)
-                grip.translation.z+=.232*load*(1-load)
-            elif self.feature=='drink':
-                pos=V((.269+.051*sway,-.215-.052*amp+travel.y,1.083+.264*up+.111*lag+.031*breathe))
-                grip=T((pos-wrist)*active)
-
-            else:
-                elbow=self.feature in ('bid','raise')
-                cup=i==19 or hands.GESTURES[i][0] in ('cup','call')
-                if cup:
-                    face=self.nod@(self.at('Head')+V((sign*.158,-.19,-.096)))
-                    if i==19:
-                        face+=V((.036,.060,-.024))
-                    if i==20:
-                        face+=V((-.017,.021,-.031))
-                    if returning and i==6:
-                        face+=V((-.045,-.022,-.061-.15*(1-smooth((f-301)/22))))
-                    face+=V((sign*.078,-.094,-.178))*turn
-                    pos=face+V((.015*sway,-.027*amp,.041*echo))
-                    rot=frame((-.18*sign,-.12,1),(.16*sign,1,.22))@frame(
-                         self.at(n+'Middle1')-wrist,self.at(n+'Index1')-self.at(n+'Pinky1')).inverted()
-                    grip=T(pos)@rot@T(-wrist)
-                else:
-                    pos=V((sign*((.292+.052*sway) if elbow else (.212+.089*sway)),-.288-.056*amp+travel.y,
-                         (1.076 if elbow else .963)+.38*up+.206*lag+.051*breathe))
-                    if returning and i==7:
-                        pos+=V((-.05,-.053,-.316))*(1-smooth((f-303)/22))
-                    grip=T(pos-wrist)
-                    grip=around(pos,X,-.41*lag-.22*up)@grip
-                    if self.feature=='raise':
-                        aim=frame((-.11,-1,.30+.42*lag),(-.08,0,1))@frame(
-                            self.at(n+'Middle1')-wrist,self.at(n+'Index1')-self.at(n+'Pinky1')).inverted()
-                        grip=T(pos)@aim@T(-wrist)
-                grip=arc(grip,1 if new_chin else active)
-            # Limit the reaching arc as the torso comes away from the table.
-            shoulder=self.chest@self.at(side+'Arm')
-            elbow=self.at(side+'ForeArm')
-            limit=(self.at(side+'Arm')-elbow).length+(wrist-elbow).length-.012
-            delta=grip@wrist-shoulder
-            if delta.length>limit:
-                weight=1-load if side==self.palm else 1.
-                grip=T(delta.normalized()*((limit-delta.length)*weight))@grip
-            pole=-Z+.14*Y
-            if side==self.palm:
-                pole+=Y*(1.05*smooth((up-.24)/.28)*(1-smooth((up-.58)/.42)))
-            elif self.glass:
-                pole=-.22*Z+.71*Y
-            self.reach(side,grip,.079*amp+.032*up,.086*lag+(.224*load if side==self.palm else 0),.31+.068*sway,
-                       .068*sway,pole)
-            hands.perform(self,side,f,lag,echo,sway,load)
+        arms.play(self,f,lag,sway,load)
         if self.prev and self.s=='33' and f<12:
             # Carry the seated gesture through the cut. Give the palms
             # longer than the torso to turn over before the table brace.
@@ -441,17 +385,19 @@ BOOTHS=[
 TABLES=[(1.76,('Toast','Listen','Call')),(4.63,('Look','Applaud','Answer')),
         (-4.46,('Aside','Bid','Toast'))]
 
-def cast():
+def cast(roles=None):
     people=[]
     for row,(x,y,pair) in enumerate(BOOTHS):
         p=(x,y,.12 if y>-2 else .24)
-        for a,who in zip((-.647,.647),pair):
-            people.append(Patron(len(people),who,dining.booth_place(p,a),.41*a,
+        for n,(a,who) in enumerate(zip((-.647,.647),pair),row*2):
+            if roles is not None and n not in roles:continue
+            people.append(Patron(n,who,dining.booth_place(p,a),.41*a,
                                  (x,y+.39,p[2]),True,row<3))
-    for x,trio in TABLES:
-        for a,who in zip((-1.23,.01,1.27),trio):
+    for row,(x,trio) in enumerate(TABLES):
+        for n,(a,who) in enumerate(zip((-1.23,.01,1.27),trio),16+row*3):
+            if roles is not None and n not in roles:continue
             p=(x+1.033*sin(a),1.375-1.033*cos(a),0)
-            people.append(Patron(len(people),who,p,.78*a,(x,1.375,0),False))
+            people.append(Patron(n,who,p,.78*a,(x,1.375,0),False))
     return people
 
 def site():

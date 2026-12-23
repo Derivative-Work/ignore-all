@@ -27,7 +27,7 @@ for cut in load(OUT.parent/'plates/51/cuts.json')['cuts']:
 ORDER=sorted(CLIPS,key=lambda c:SHOTS[CLIPS[c][0]]['start_frame']+CLIPS[c][1])
 assert sum(b-a+1 for _,a,b in CLIPS.values())==2355
 
-def inspect(clip):
+def inspect(clip,job='roll*'):
     s,a,b=CLIPS[clip]
     start=SHOTS[s]['start_frame']
     folder=OUT/clip
@@ -47,7 +47,7 @@ def inspect(clip):
     green=[]
     peak=0
     frame_h={}
-    logs={p.name:p for p in (ROOT/'scratch/hybrid').glob('roll*/measure/'+clip+'_*.json')}
+    logs={p.name:p for p in (ROOT/'scratch/hybrid').glob(job+'/measure/'+clip+'_*.json')}
     for f,name in zip(frames,names):
         def read(sub,size,mode):
             with Image.open(folder/sub/name) as im:

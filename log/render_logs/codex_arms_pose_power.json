@@ -1,0 +1,56 @@
+{
+  "name": "codex_arms_pose",
+  "run": {
+    "window": [
+      "2026-12-23T14:01:26-05:00",
+      "2026-12-23T14:02:44-05:00"
+    ],
+    "seconds": 78.0,
+    "gpu": {
+      "energy_wh": 1.357,
+      "samples": 79,
+      "peak_power_w": 132.38,
+      "mean_power_w": 62.1,
+      "peak_mem_mib": 5490.0,
+      "peak_util_pct": 80.0
+    },
+    "ups": {
+      "energy_wh": 5.115,
+      "samples": 76,
+      "failed_samples": 0,
+      "peak_power_w": 369.0,
+      "mean_power_w": 243.9,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T14:01:29-05:00",
+        "2026-12-23T14:02:40-05:00"
+      ],
+      "seconds": 71.0,
+      "gpu": {
+        "energy_wh": 1.251,
+        "samples": 71,
+        "peak_power_w": 132.38,
+        "mean_power_w": 64.3,
+        "peak_mem_mib": 5490.0,
+        "peak_util_pct": 80.0
+      },
+      "ups": {
+        "energy_wh": 4.732,
+        "samples": 70,
+        "failed_samples": 0,
+        "peak_power_w": 369.0,
+        "mean_power_w": 249.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 timeout 4h bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home/antiai-aiclub/.cache --unshare-net --unshare-pid --die-with-parent --chdir /home/antiai-aiclub/Projects/ignore-all --dev-bind /dev/nvidia0 /dev/nvidia0 --dev-bind /dev/nvidiactl /dev/nvidiactl --dev-bind /dev/nvidia-uvm /dev/nvidia-uvm --dev-bind /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools --dev-bind /dev/nvidia-modeset /dev/nvidia-modeset --bind /home/antiai-aiclub/Projects/ignore-all/scratch /home/antiai-aiclub/Projects/ignore-all/scratch --bind /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender --bind /home/antiai-aiclub/Projects/ignore-all/review/m3 /home/antiai-aiclub/Projects/ignore-all/review/m3 --bind /home/antiai-aiclub/Projects/ignore-all/review/m4 /home/antiai-aiclub/Projects/ignore-all/review/m4 --bind /home/antiai-aiclub/.nv /home/antiai-aiclub/.nv --bind /home/antiai-aiclub/.cache/nvidia /home/antiai-aiclub/.cache/nvidia scratch/tools/blender-5.2.6-linux-x64/blender -b --factory-startup -setaudio None --python blender/club_hybrid.py -- job=arms_pose views=51a,15a roles=6,7,16,17,18,19,20,21 picks=1,4,16,27,30,40,51,61 width=960 spp=10 mode=beauty out=scratch/arms/arms_pose device=gpu"
+    }
+  ]
+}

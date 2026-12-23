@@ -199,7 +199,7 @@ def bridge_camera(view, f):
 
 def camera(view, f):
     for guest in diners:
-        guest.pose(f)
+        guest.pose(f,shot=view)
     sets.room.tv.tune(view, f)
     if view in ("35", "c_crowd", "c_wayout"):
         return bridge_camera(view, f)

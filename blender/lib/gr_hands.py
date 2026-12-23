@@ -8,27 +8,13 @@ DIGITS=('Index','Middle','Ring','Pinky')
 SIDES=('Left','Right')
 Y=V((0,1,0))
 
-# Accent, supporting hand, and variation in the performance. Seat numbers
-# follow gr_house_call.cast, in pairs at booths, threes at the front.
-GESTURES=(
-    ('point','low'),('cup','gather'),
-    ('cup','low'),('punch','fold'),
-    ('lift','fold'),('call','low'),
-    ('call','gather'),('signal','low'),
-    ('fist','gather'),('cup','fold'),
-    ('call','fold'),('lift','low'),
-    ('stem','low'),('punch','gather'),
-    ('cup','gather'),('signal','fold'),
-    ('stem','gather'),('cup','low'),('point','fold'),
-    ('lift','low'),('call','fold'),('fist','low'),
-    ('cup','fold'),('signal','gather'),('stem','low'))
 # Flexion at the knuckle, middle and end joint, extra flexion per digit,
 # abduction step and thumb opposition. All in degrees.
 POSE={
     'stem':(42,75,48,2.2,0.6,62),
     'lift': (8,15,6,2.6,.35,24),
     'signal':(14,19,9,3.9,2.4,27),
-    'cup':(14,16,7,2.4,1.2,27),
+    'cup':(8,11,5,1.6,1.,27),
     'call':(18,21,9,2.7,1.3,32),
     'punch':(60,82,48,2.1,0,61),
     'fist':(71,91,52,1.5,0,65),
@@ -37,7 +23,7 @@ POSE={
     'drape':(25,29,11,6.1,1.2,22),
     'fold':(32,50,24,5.1,1.2,36),
     'gather':(23,38,18,4.3,1.5,28),
-    'clap':(7,11,5,1.8,1.8,19),
+    'clap':(3,5,3,1.,1.1,19),
     'weight':(8,11,4,1.0,2.1,25),
     'saucer':(2,3,2,.37,1.4,18),
     'cloth':(6,12,6,1.6,1.7,27),
@@ -57,14 +43,15 @@ def basis(bones,side):
     n=f.cross(root('Index1')-root('Pinky1')).normalized()
     return f,n.cross(f),n if side=='Left' else -n
 
-def fingers(bones,side,style,beat=0,life=0,load=0,release=0,actor=None,brace=0):
+def fingers(bones,side,style,beat=0,life=0,load=0,release=0,actor=None,brace=0,source=None,mix=1):
     """Solve absolute tangents. The rest skeleton is already curved and
     splayed. The second joint follows the first, the tip follows both.
     Return cumulative displacements as well when tracking a prop fingertip.
     """
     f,radial,palm=basis(bones,side)
     key=side+'Hand'
-    params=POSE[style]
+    source=source or style
+    params=[(1-mix)*x+mix*y for x,y in zip(POSE[source],POSE[style])]
     a,b,c,step,open_angle,opp=[x+(y-x)*load for x,y in zip(params,POSE['weight'])]
     def place(name,tangent,parent):
         bone=bones[name]
@@ -92,8 +79,9 @@ def fingers(bones,side,style,beat=0,life=0,load=0,release=0,actor=None,brace=0):
     for j,digit in enumerate(DIGITS):
         q=j*step
         angles=(a+q*.78+mod*3, b+q+mod*5, c+q*.46+mod*2)
-        if style=='point' and j==0:
-            angles=(3.5+life,5+life,2.5)
+        if j==0:
+            extend=mix*(style=='point')+(1-mix)*(source=='point')
+            angles=tuple((1-extend)*x+extend*y for x,y in zip(angles,(3.5+life,5+life,2.5)))
         if style=='reach':
             angles=tuple(v+release*(20,34,14)[k] for k,v in enumerate(angles))
         # Keep the middle and ring fingers close, index leading.
@@ -161,41 +149,6 @@ def wrist(p,side,want,thumb,cap=24,load=0.):
     p.set(fore,around(pos,line,angle)@p.moved[fore],p.moved[side+'Arm'])
     p.set(hand,target,p.moved[fore])
 
-def perform(p,side,f,lag,echo,sway,load):
-    accent=side==p.accent
-    sign=1 if side=='Left' else -1
-    i=p.number
-    style=GESTURES[i][0 if accent else 1]
-    if style=='stem':
-        stem(p)
-        return
-    life=.49*sin(.106*f+p.phase+sign)+.24*cos(.048*f+i)+.22*sin(.12*f+2*i)
-    u=.37*lag+.63*echo
-    if not accent:
-        target=(.16*sign,-.41-.12*sway,-1)
-        thumb=(-.30*sign,-1,.25)
-        if style=='fold': thumb=(-.83*sign,-.62,.2)
-        if style=='gather':thumb=(-.63*sign,-1,.36)
-        wrist(p,side,target,thumb,14+3*life,load)
-        fingers(p.bones,side,style,.48*(echo-lag),life,load,brace=.27*sin(p.phase))
-    else:
-        if style in ('cup','call'):
-            target=(-.33*sign,-.22-.09*life,1)
-            thumb=(.21*sign,.92,.17)
-        elif style=='point':
-            target=(.23*sign,-.63,1.11+.48*u)
-            thumb=(-.38*sign,.10,1)
-        else:
-            target=(-sign*(.17+.13*sway),-.19-.14*life+.20*(lag-echo),1)
-            thumb=(-sign*(.79+.14*sway),-.55+.16*life,.11)
-            if style=='lift':
-                thumb=(-sign*.94,-.245+.23*life,.11)
-            if i==21:
-                thumb=(-1,-.34+.12*life,.18)
-        wrist(p,side,target,thumb,(31 if style=='point' else 18)+3*life)
-        fingers(p.bones,side,style,(u-.48)*(.57 if style in ('punch','fist') else 1.17),life)
-
-
 def solo(actor,side,goal,direction,thumb,style,life,close=0,offset=None):
     """Cuff follows forearm, rather than bending with the fingers. A chain
     constraint translates the whole solve, keeping the pin at its mark."""
@@ -215,13 +168,13 @@ def solo(actor,side,goal,direction,thumb,style,life,close=0,offset=None):
     actor.roots[side].matrix_world=T(centre)@(elbow-centre).to_track_quat('Z','Y').to_matrix().to_4x4()
 
 
-def stem(p):
+def stem(p,direction=None):
     # Keep the bowl upright. Turn the hand and glass together about Z.
     hand='LeftHand'
     w=p.at(hand)
     centre=p.moved[hand]@w
     fore=centre-p.moved['LeftForeArm']@p.at('LeftForeArm')
-    d=V((-.48,-.86,.08)).normalized()
+    d=V(direction or (-.48,-.86,.08)).normalized()
     target=limit(fore,d,28)
     axis=V((target.x,target.y,0)).normalized()
     wrist(p,'Left',axis+.08*Z,Z,32)
