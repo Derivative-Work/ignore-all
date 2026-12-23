@@ -1,0 +1,160 @@
+{
+  "name": "m4_lipsync",
+  "run": {
+    "window": [
+      "2026-12-23T01:20:49-05:00",
+      "2026-12-23T02:30:33-05:00"
+    ],
+    "seconds": 4183.3,
+    "gpu": {
+      "energy_wh": 644.802,
+      "samples": 4183,
+      "peak_power_w": 583.76,
+      "mean_power_w": 554.8,
+      "peak_mem_mib": 32048.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 848.943,
+      "samples": 4164,
+      "failed_samples": 14,
+      "peak_power_w": 774.0,
+      "mean_power_w": 736.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T01:20:58-05:00",
+        "2026-12-23T01:29:50-05:00"
+      ],
+      "seconds": 532.0,
+      "gpu": {
+        "energy_wh": 82.251,
+        "samples": 531,
+        "peak_power_w": 581.87,
+        "mean_power_w": 558.1,
+        "peak_mem_mib": 32048.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 108.112,
+        "samples": 528,
+        "failed_samples": 8,
+        "peak_power_w": 765.0,
+        "mean_power_w": 738.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_4.json"
+    },
+    {
+      "window": [
+        "2026-12-23T01:29:53-05:00",
+        "2026-12-23T01:38:44-05:00"
+      ],
+      "seconds": 531.0,
+      "gpu": {
+        "energy_wh": 82.414,
+        "samples": 531,
+        "peak_power_w": 581.78,
+        "mean_power_w": 558.9,
+        "peak_mem_mib": 32048.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 107.772,
+        "samples": 532,
+        "failed_samples": 1,
+        "peak_power_w": 756.0,
+        "mean_power_w": 736.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_15.json"
+    },
+    {
+      "window": [
+        "2026-12-23T01:38:47-05:00",
+        "2026-12-23T01:47:37-05:00"
+      ],
+      "seconds": 530.0,
+      "gpu": {
+        "energy_wh": 82.456,
+        "samples": 530,
+        "peak_power_w": 582.24,
+        "mean_power_w": 560.3,
+        "peak_mem_mib": 32048.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 107.85,
+        "samples": 532,
+        "failed_samples": 0,
+        "peak_power_w": 765.0,
+        "mean_power_w": 738.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_23.json"
+    },
+    {
+      "window": [
+        "2026-12-23T01:47:40-05:00",
+        "2026-12-23T02:04:48-05:00"
+      ],
+      "seconds": 1028.0,
+      "gpu": {
+        "energy_wh": 159.682,
+        "samples": 1028,
+        "peak_power_w": 583.2,
+        "mean_power_w": 559.2,
+        "peak_mem_mib": 32048.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 209.975,
+        "samples": 1030,
+        "failed_samples": 2,
+        "peak_power_w": 756.0,
+        "mean_power_w": 738.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_47.json"
+    },
+    {
+      "window": [
+        "2026-12-23T02:04:51-05:00",
+        "2026-12-23T02:30:24-05:00"
+      ],
+      "seconds": 1533.0,
+      "gpu": {
+        "energy_wh": 236.994,
+        "samples": 1532,
+        "peak_power_w": 583.76,
+        "mean_power_w": 556.9,
+        "peak_mem_mib": 32048.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 311.872,
+        "samples": 1533,
+        "failed_samples": 3,
+        "peak_power_w": 774.0,
+        "mean_power_w": 736.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_51.json"
+    }
+  ]
+}

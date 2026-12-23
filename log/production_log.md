@@ -1635,3 +1635,18 @@ Human interventions 6.
   a card's corner is a word on screen). No green.
 - **Working picks** (`config/picks.json`; the human picks at the gate): 4 s100, 7 s101, 15 s102, 23 s100, 36 s101, 47 s101, 51
   s102. `scripts/m4_lipsync_configs.py` run again, so `config/lipsync_m4_*.json` start from them.
+
+## 79. 2026-12-23 — Her lip sync on the M4 stills: LongCat-Video-Avatar, five shots, two seeds each (decisions 37)
+
+- **Command:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_lipsync` with one stage per shot, `.venv/bin/python -I
+  scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_<shot>.json` for 4, 15, 23, 47 and 51 (configs from
+  `scripts/m4_lipsync_configs.py`, each starting from the working pick of production log 78) →
+  `assets/gen/lipsync/longcat/m4_<shot>_720p_gated_s{100,101}.mp4` (1280x720, 25 fps; with `_song` copies carrying the clip's
+  sound), the voice gated to her words; every take in `log/prompts/lipsync.md`, the prompts in `log/prompts/lipsync/m4_*.txt`.
+  01:20 to 02:30: 263–268 s a take for 4, 15 and 23, 513–515 s for 47 and 762–770 s for 51. Power
+  `log/render_logs/m4_lipsync_*`: GPU 644.8 Wh, peak 584 W, video memory 32.0 GB; UPS 848.9 Wh (14 readings failed).
+  Sheet `review/m4/lipsync_m4.jpg`.
+- **Seen (sheet, and the props cropped at full size):** her face holds through every take, the mole and the waves included,
+  and the mouths open on her words and close in the gaps. 47's cards show only their red lattice backs in every frame of both
+  takes, never a face or an index; 23's envelopes stay blank. The takes' backgrounds (the band, the probe) are LongCat's
+  and are thrown away: only she is laid over the plate (`scripts/m4_composite.py`, next).
