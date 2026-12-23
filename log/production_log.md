@@ -1785,3 +1785,23 @@ Human interventions 6.
 - **Codex m4_04 started** (04:26, after the lip sync, so it never overlaps ComfyUI): the depth and mask passes for 8 and 12, the
   brief `log/prompts/codex/m4_04_verse1_guides.md` (runner `scratch/codex/run_m4_04.sh`, the verse-1 session, `-i
   review/m4/plates_12.jpg`). 8 gets them too, in case its turn needs the guided route.
+
+## 84. 2026-12-23 — Depth and mask guides of the stand-in for 8 and 12 (Codex m4_04)
+
+- **Run:** `scratch/codex/run_m4_04.sh` (the verse-1 session, Extra High, the GPU through `scripts/codex_gpu.sh`), the brief
+  `log/prompts/codex/m4_04_verse1_guides.md`, `-i review/m4/plates_12.jpg`; 04:26 to 04:39, exit 0; 126.0M input tokens (124.2M
+  cached), 234,149 output (55,034 reasoning). Answer `log/codex/m4_04_verse1_guides_answer.md`.
+- **Code:** new `blender/verse1_guides.py` (the passes; each PNG written to a `.part` file and renamed, so a stopped render leaves
+  no half-written frame; its one deletion is its own temporary EXR in `scratch/m4vg/`) and `blender/verse1_guide_review.py` (the
+  sheet). No process or network calls; nothing written outside its folders; Codex checked by checksum that the 666 files there
+  before were unchanged.
+- **Passes** (`assets/gen/blender/m4/plates/<shot>/depth/`, `standin_mask/`, `guides.json`): every frame of 8 (177) and 12 (115)
+  at 1280x720, 8-bit grey, from the plates' camera and animation with the stand-in. Depth is inverse depth over one fixed range
+  per shot (8: 2.56–5.57 m; 12: 4.72–12.10 m), near bright. The mask is the stand-in's visible surface only: where the board
+  covers a shoe in 12 it is left out (784 pixels at 70, 839 at 84; clear by 99). Sheet `review/m4/guides_verse1.jpg`.
+- **The agent's checks:** all 584 frames decode, at 1280x720; depth runs 0–254 with no jump between frames (mean change at most 0.84
+  grey levels in 8, 1.44 in 12); the sheet shows the board's rise and her step in 12's depth and the turn in 8's.
+- **GPU:** 9 calls (`m4vg_*`), 8 power records (GPU 11.3 Wh in all). `m4vg_cal` failed on its first try (exit 1, a Blender 5.2 enum name; fixed by
+  Codex). `m4vg_8a` was stopped by Codex's command time limit after 47 s: the wrapper of production log 82 stopped its Blender,
+  wrote the end line (143) and the `killed` line and kept the power record, and the 24 frames it had written all decode; Codex
+  resumed from 25 (`m4vg_8resume`, `m4vg_8b`, `m4vg_8c`). Production renders 443 s; peak video memory 3.9 GB.

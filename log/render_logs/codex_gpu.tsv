@@ -101,3 +101,20 @@
 2026-12-23T03:47:42-05:00	2026-12-23T03:47:57-05:00	killed	wtest_term	blender/wrapper_test.py	secs=20 out=scratch/wrapper_test device=gpu
 2026-12-23T03:48:07-05:00	-	started	wtest_kill	blender/wrapper_test.py	secs=12 out=scratch/wrapper_test device=gpu
 2026-12-23T03:48:07-05:00	2026-12-23T03:48:28-05:00	0	wtest_kill	blender/wrapper_test.py	secs=12 out=scratch/wrapper_test device=gpu
+2026-12-23T04:28:06-05:00	-	started	m4vg_cal	blender/verse1_guides.py	job=m4vg_cal shot=8,12 proof=1 out=scratch/m4vg/test device=gpu
+2026-12-23T04:28:06-05:00	2026-12-23T04:28:19-05:00	1	m4vg_cal	blender/verse1_guides.py	job=m4vg_cal shot=8,12 proof=1 out=scratch/m4vg/test device=gpu
+2026-12-23T04:28:47-05:00	-	started	m4vg_proof	blender/verse1_guides.py	job=m4vg_proof shot=8,12 proof=1 out=scratch/m4vg/test device=gpu
+2026-12-23T04:28:47-05:00	2026-12-23T04:29:20-05:00	0	m4vg_proof	blender/verse1_guides.py	job=m4vg_proof shot=8,12 proof=1 out=scratch/m4vg/test device=gpu
+2026-12-23T04:30:07-05:00	-	started	m4vg_12a	blender/verse1_guides.py	job=m4vg_12a shot=12 frames=1:58 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:30:07-05:00	2026-12-23T04:31:22-05:00	0	m4vg_12a	blender/verse1_guides.py	job=m4vg_12a shot=12 frames=1:58 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:31:24-05:00	-	started	m4vg_12b	blender/verse1_guides.py	job=m4vg_12b shot=12 frames=59:115 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:31:24-05:00	2026-12-23T04:32:37-05:00	0	m4vg_12b	blender/verse1_guides.py	job=m4vg_12b shot=12 frames=59:115 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:32:40-05:00	-	started	m4vg_8a	blender/verse1_guides.py	job=m4vg_8a shot=8 frames=1:59 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:32:40-05:00	2026-12-23T04:33:27-05:00	143	m4vg_8a	blender/verse1_guides.py	job=m4vg_8a shot=8 frames=1:59 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:32:40-05:00	2026-12-23T04:33:27-05:00	killed	m4vg_8a	blender/verse1_guides.py	job=m4vg_8a shot=8 frames=1:59 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:34:00-05:00	-	started	m4vg_8resume	blender/verse1_guides.py	job=m4vg_8resume shot=8 frames=1:75 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:34:00-05:00	2026-12-23T04:35:21-05:00	0	m4vg_8resume	blender/verse1_guides.py	job=m4vg_8resume shot=8 frames=1:75 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:35:37-05:00	-	started	m4vg_8b	blender/verse1_guides.py	job=m4vg_8b shot=8 frames=76:126 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:35:37-05:00	2026-12-23T04:37:01-05:00	0	m4vg_8b	blender/verse1_guides.py	job=m4vg_8b shot=8 frames=76:126 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:37:24-05:00	-	started	m4vg_8c	blender/verse1_guides.py	job=m4vg_8c shot=8 frames=127:177 out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T04:37:24-05:00	2026-12-23T04:38:47-05:00	0	m4vg_8c	blender/verse1_guides.py	job=m4vg_8c shot=8 frames=127:177 out=assets/gen/blender/m4/plates device=gpu
