@@ -70,6 +70,18 @@ CUTS=cuts()
 CUES['51']=[c['first'] for c in CUTS]+[67,74,79,114,120,125,195,242,280,326,383]
 
 
+def crowd_cuts():
+    """The base pass retains face coverage as handles under both house inserts."""
+    beats=[dict(c) for c in CUTS]
+    beats[0].update(plate='51a')
+    # Give the returning couple the downbeat before the frame 326 pickup.
+    beats[6].update(subject='crowd',plate='51b',last=beats[7]['last'])
+    del beats[7]
+    return dict(fps=24,frames='local inclusive',cuts=beats,relative_to='assets/gen/blender/m4',
+                sources={'51a':'51/motion','51b':'51/motion','watch':'plates/51/motion',
+                         'face':'plates/51/motion','lens':'plates/51/motion'})
+
+
 def phase(edit):
     beats=MUSIC['beat_frames']
     j=bisect_right(beats,edit)-1
@@ -135,6 +147,8 @@ class Take:
         club.shot=shot
         if shot=='5':
             stage.approved('6')
+            from gr_ringside_live import Listener
+            self.listener=Listener(club.signal,MUSIC)
             self.rig=bpy.data.objects['probe']
             for obj in self.scene.objects:
                 if obj.instance_collection and obj.instance_collection.name in (*gr_band.NAMES.values(),'Mic'):
@@ -344,6 +358,7 @@ class Take:
                 self.rig.rotation_euler=(-.32,0,2.35-.032*sin(pi*ease(f,2,58)))
                 club.signal.pose(sing,0)
                 club.tv.tune(s,f,club.signal)
+                self.listener.pose(f,self.start+f-1,self.rig,led)
             elif s=='7':
                 self.flight(f)
             elif s=='15b':
@@ -399,8 +414,7 @@ class Take:
                   frames=self.marks)
         (out/'marks.json').write_text(json.dumps(meta,indent=2)+'\n')
         if self.s=='51':
-            (out/'cuts.json').write_text(json.dumps(dict(fps=24,frames='local, inclusive',
-                crowd='hold face plate until dedicated crowd cuts arrive',cuts=CUTS),indent=2)+'\n')
+            (out/'cuts.json').write_text(json.dumps(crowd_cuts(),indent=2)+'\n')
 
     def render(self,path,width,samples,visible=False,shadow=False):
         if path.exists():

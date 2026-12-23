@@ -1,0 +1,56 @@
+{
+  "name": "codex_m4b_audience",
+  "run": {
+    "window": [
+      "2026-12-22T22:16:47-05:00",
+      "2026-12-22T22:17:17-05:00"
+    ],
+    "seconds": 30.0,
+    "gpu": {
+      "energy_wh": 0.147,
+      "samples": 31,
+      "peak_power_w": 18.49,
+      "mean_power_w": 17.6,
+      "peak_mem_mib": 300.0,
+      "peak_util_pct": 14.0
+    },
+    "ups": {
+      "energy_wh": 1.955,
+      "samples": 21,
+      "failed_samples": 1,
+      "peak_power_w": 306.0,
+      "mean_power_w": 247.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-22T22:16:50-05:00",
+        "2026-12-22T22:17:13-05:00"
+      ],
+      "seconds": 23.0,
+      "gpu": {
+        "energy_wh": 0.108,
+        "samples": 23,
+        "peak_power_w": 18.49,
+        "mean_power_w": 17.6,
+        "peak_mem_mib": 300.0,
+        "peak_util_pct": 7.0
+      },
+      "ups": {
+        "energy_wh": 1.303,
+        "samples": 17,
+        "failed_samples": 1,
+        "peak_power_w": 297.0,
+        "mean_power_w": 252.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 timeout 4h bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home/antiai-aiclub/.cache --unshare-net --unshare-pid --die-with-parent --chdir /home/antiai-aiclub/Projects/ignore-all --dev-bind /dev/nvidia0 /dev/nvidia0 --dev-bind /dev/nvidiactl /dev/nvidiactl --dev-bind /dev/nvidia-uvm /dev/nvidia-uvm --dev-bind /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools --dev-bind /dev/nvidia-modeset /dev/nvidia-modeset --bind /home/antiai-aiclub/Projects/ignore-all/scratch /home/antiai-aiclub/Projects/ignore-all/scratch --bind /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender --bind /home/antiai-aiclub/Projects/ignore-all/review/m3 /home/antiai-aiclub/Projects/ignore-all/review/m3 --bind /home/antiai-aiclub/Projects/ignore-all/review/m4 /home/antiai-aiclub/Projects/ignore-all/review/m4 --bind /home/antiai-aiclub/.nv /home/antiai-aiclub/.nv --bind /home/antiai-aiclub/.cache/nvidia /home/antiai-aiclub/.cache/nvidia scratch/tools/blender-5.2.6-linux-x64/blender -b --factory-startup -setaudio None --python blender/club_crowd.py -- shot=14,15a,33,51 mode=proof out=scratch/m4x/a device=gpu"
+    }
+  ]
+}

@@ -1557,3 +1557,35 @@ Human interventions 6.
 - **Not yet:** 7 and 36 (and verse 1's 12) go to LTX-2.3; `scripts/clips.py` is Sitting On It's and needs its inputs and masks
   made for these plates. 8 and 12 need stand-in plates from the verse-1 session; 5 shows only her arm (a Blender arm, like
   15b's hand, is the agent's proposal). Nothing runs on the GPU until Codex's `m4_02` ends.
+
+## 75. 2026-12-22/23 — The crowd's shouts in Blender (14, 15a, 33, 51's crowd), her plates at the club's front (29, 50), 5 again (Codex; decisions 37)
+
+- **Command:** `scratch/codex/run_m4_02.sh` (the club's session, Extra High, the GPU through the wrapper and the auto-reviewer),
+  21:58 to 00:46 (2 h 48 min); prompt `log/prompts/codex/m4_02_crowd_street.md` (with a fix for 5's frozen plate, and a note on
+  the shell tool's time limit), answer `log/codex/m4_02_crowd_street_answer.md`, report `review/m4/crowd_street.md`. Tokens:
+  399.5M input (394.9M cached), 624k output (139k reasoning). Before it, `assets/gen/blender/m4/plates/5/` moved to
+  `archive/m4/plates_5_r1/`.
+- **GPU:** wrapper calls `m4b_*`, 1 h 51 min in all; no request denied. Two (`m4b_audience`, `m4b_seats`) were stopped after 31
+  and 41 s during the crowd's seat fitting, with exit 143; the wrapper closed both cleanly. The agent's watch missed the first: `mawk`
+  holds piped lines, so the watch now filters with `grep --line-buffered`.
+- **Made:** `blender/club_crowd.py`, `blender/street_plates.py`, `blender/m4_bills.py`, `blender/m4_house_review.py`,
+  `blender/lib/gr_house_call.py`, `gr_house_check.py`, `gr_ringside_live.py`; `blender/club_plates.py` changed (5's life). No
+  subprocess, network or file deletion; nothing written outside its folders.
+- **Out:** `assets/gen/blender/m4/{14,15a,33}/` (finished Blender shots, 86, 104 and 127 frames at 960x540 and 32 samples, key
+  frames at 1080 and 128 samples), `m4/51/` (the crowd's frames 1–61 and 295–387 over the club plate, and 51's revised cut list:
+  crowd 1–61, watch 62–107, lens 108–154, face 155–200, watch 201–247, lens 248–294, crowd 295–387, watch 388–438),
+  `m4/plates/29/` (the pavement and the opera glasses' view, cut 1–19, 20–45, 46–101), `m4/plates/50/`, and `m4/plates/5/` again
+  (same camera and marks; the owner breathes and shifts, the TV and the probe's LED move). 920 moving frames, 86 key images.
+  Sheets `review/m4/crowd.jpg`, `plates_street.jpg`, `14.jpg`, `15a.jpg`, `29.jpg`, `33.jpg`, `5.jpg`, `50.jpg`, `51.jpg`,
+  `51_cut.jpg`.
+- **The crowd:** 25 guests from the library's ten figures, rising one by one with a hand on the table, shouting on the words
+  (all 18 shout cues match the word map; jaw peaks 0–3 frames after, median 1), glasses raised, a hand cupped, a point; the
+  Hypnotist out of every angle (the cameras face the house).
+- **Codex's checks:** no overlaps in 11,775 guest frames; table contacts 0.60–0.94 mm; the poster tap 0.58 px off its mark; no
+  frozen plates left (5's mean change from 0.017 to 0.203).
+- **The agent's checks:** no green in 14, 15a, 33, 29 or 50; in 5 and 51 only the probe's LED and lens (as before); flash
+  transitions in 24 frames at most 5 (51), 2 in 50, 1 in 33 and 29, 0 elsewhere. The rival's bill reads through the glasses, every
+  line from `rival_poster`; the volunteer's poster reads WORKS WHEN YOU DON'T, its probe printed without green.
+- **Falls short (Codex's and the agent's):** close up, the crowd's repeated figures and broad vowel shapes show, and some stoles
+  are stiff. In 29 the bill hangs under the far end of the marquee, so she reads it facing left with the marquee behind her: for
+  the gate.
