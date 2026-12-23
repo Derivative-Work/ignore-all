@@ -351,3 +351,10 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Done:** FLUX.2 references for the eight guests seen close (14, 15a and 33's front three; five in 51's crowd cuts) and the
   owner from behind (`config/stills.json` guest_*): a front, three-quarter and profile sheet of each invented face in even light,
   then the same person mid-shout in the club's light; made once `m4_05` frees the GPU, and given to Codex with the follow-up.
+
+## 31. 2026-12-23 — The people: the hybrid, under darker light
+
+- **What (verbatim):** "Do the hybrid with darker light (as would actually be seen in such a venue)"
+- **On:** the agent's question 1 after production log 90 (`review/m4/people_hybrid.jpg`): (a) the hybrid, starting with a
+  motion test on 51; (b) a third Blender round; (c) Blender as it is, hidden by darker light and softer focus.
+- **Done:** decisions 41.

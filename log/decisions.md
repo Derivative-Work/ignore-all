@@ -623,3 +623,21 @@ All of these are four takes a shot, as the plan's M4 row asks.
   go ahead in the same run: they don't depend on the look.
 - **The film finish alone doesn't close the gap:** on a test frame it puts the crowd and her in one palette, but the crowd
   still reads as CG (production log 86).
+
+## 41. 2026-12-23 — The people: Blender's staging with a generated surface, under the house light of a show (human interventions 31)
+
+- **Why:** two Codex rounds of photoreal Blender people (production logs 87, 89) still read as rendered beside her; the hybrid
+  test (production log 90) reads as photographs and keeps the staging. The human chose the hybrid, with darker light, "as would
+  actually be seen in such a venue". This supersedes decisions 40's route; its list of shots with people stands.
+- **The light:** the house is down for the act. The guests are lit by their table lamps, by the dimmed sconces and by
+  spill from the stage, and the rows behind fall away into the dark. It applies to every shot that looks at the house; the
+  stage's light is unchanged.
+- **The split:** Blender (Codex) keeps what it does well: the room, the staging, the poses, the timing of the shouts, the
+  silhouettes (head shapes, haircuts, clothes) and the camera, and renders depth and exact people masks with them, so that
+  nobody is missed (SAM stopped at 16). FLUX.2 redraws the people of a shot's first frame, each close guest conditioned on
+  their reference (production log 88); LTX-2.3 with the union-control IC-LoRA, steered by Blender's depth, carries them through
+  the shot, as for her shots 12, 29 and 50; the room comes back from Blender outside the people mask.
+- **Motion test first,** on 51's first crowd cut (frames 1–61), before any other shot is made this way: the redraw has only
+  been seen on stills, and a crowd must hold steady from frame to frame.
+- **The guardrails** hold for the generated people as for her: no green, nobody who resembles a real person, no text. Every
+  take is checked before it is used.
