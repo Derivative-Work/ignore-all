@@ -1,0 +1,56 @@
+{
+  "name": "livetest_44",
+  "run": {
+    "window": [
+      "2026-12-23T00:47:40-05:00",
+      "2026-12-23T00:53:25-05:00"
+    ],
+    "seconds": 345.2,
+    "gpu": {
+      "energy_wh": 14.355,
+      "samples": 346,
+      "peak_power_w": 240.79,
+      "mean_power_w": 149.4,
+      "peak_mem_mib": 3888.0,
+      "peak_util_pct": 98.0
+    },
+    "ups": {
+      "energy_wh": 38.276,
+      "samples": 272,
+      "failed_samples": 0,
+      "peak_power_w": 495.0,
+      "mean_power_w": 398.3,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T00:47:43-05:00",
+        "2026-12-23T00:53:21-05:00"
+      ],
+      "seconds": 338.0,
+      "gpu": {
+        "energy_wh": 14.213,
+        "samples": 338,
+        "peak_power_w": 240.79,
+        "mean_power_w": 151.7,
+        "peak_mem_mib": 3888.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 37.752,
+        "samples": 267,
+        "failed_samples": 0,
+        "peak_power_w": 495.0,
+        "mean_power_w": 401.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=44 frames=1:168 res=1920x1080 spp=64 device=gpu out=scratch/livetest/motion44"
+    }
+  ]
+}

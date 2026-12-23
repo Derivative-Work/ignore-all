@@ -1589,3 +1589,34 @@ Human interventions 6.
 - **Falls short (Codex's and the agent's):** close up, the crowd's repeated figures and broad vowel shapes show, and some stoles
   are stiff. In 29 the bill hangs under the far end of the marquee, so she reads it facing left with the marquee behind her: for
   the gate.
+
+## 76. 2026-12-23 — Shot 44 at 1920x1080 for the live test's upload (human interventions 28)
+
+- **Command:** `scratch/run_livetest_44.sh`: `blender/hotel.py shot=44 frames=1:168 res=1920x1080 spp=64 device=gpu
+  out=scratch/livetest/motion44` through `scripts/power_run.sh livetest_44` and `scripts/capped.sh 18`, under the GPU lock. 345 s;
+  GPU 14.4 Wh, peak 241 W, video memory 3.9 GB; UPS 38.3 Wh; lowest RAM available 32.1 GB. Log `scratch/livetest_44.log`, power
+  `log/render_logs/livetest_44_*`.
+- **Seen:** the blacklight comes on at 50; the card's writing ghosts in at 54 and reads from 56 to 58 on, all three lines (the
+  human's text, `config/signs.json` `blacklight_card`), larger as the camera closes in (100 to 168). At M3's 640x360 the writing
+  was a blur. Green: none.
+
+## 77. 2026-12-23 — The live test's private upload and its subtitles (human interventions 28)
+
+- **Command:** `.venv/bin/python -I scripts/livetest_cut.py --reveal 56` (new; it reuses `scripts/m3_cut.py`'s sources) →
+  `edit/livetest/ignore-all-livetest.mp4` (1920x1080, 24 fps, H.264 CRF 17, AAC 256 kbps, 8,055 frames, 5:35.625, 295.9 MB), its
+  list of sources `edit/livetest/ignore-all-livetest.txt`, and `edit/livetest/ignore-all-livetest.en.srt` (71 cues). Pieces in
+  `scratch/livetest/`; log `scratch/livetest_build.log`.
+- **The picture:** shots 1 to 56 at their own frames over the edit's sound, full frame, with no bar, shot number, label, card,
+  chapter, title or metadata (only the encoder's tags). Each shot from the best there is: M4's plates and crowd shots by Codex (5,
+  7, 14, 15, 15b, 15a, 23, 29 cut between its two plates, 33, 36, 47, 50, and 51 with the crowd's frames over its plate), 44 at
+  1080 (entry 76), M2's look test for 1 (the advisory card) and 4 (her approved lip-sync test, with its caption burned in, as M2
+  made it), M3's previews for the rest. 18 holds the door's last frame (the panel where the human's photo goes) for its last 40
+  frames. Her other shots show the sets moving without her until her takes exist. 56 is black; the file ends there, after the
+  reel's run-out: 57 (the live test itself) and 59 (the end cards) don't exist yet. No fact cards yet (M5).
+- **The subtitles:** every sung line with its speaker, from `timing/map.json` (`scripts/m1_review.py`'s cue lengths), the cut-off
+  line as the lyrics write it ("And write a poem about tan—") and the last shout cut ("IGNORE ALL PREVIOUS INSTRUC—"); the VIEWER
+  ADVISORY card's six lines for its 5 s (`config/cards.json`); the blacklight card's three lines, verbatim
+  (`config/signs.json` `blacklight_card`), from 44's frame 56, where its writing reads (4:16.958), to the end of 44 (4:21.667),
+  over the Volunteer's sung line of that moment.
+- **Checked:** 16 frames across the file (no labels or cards; the injection legible at 4:20); ffprobe (no chapters or title).
+- `.gitignore` keeps `edit/livetest/`'s subtitles and source list in git; the video is in the manifest.

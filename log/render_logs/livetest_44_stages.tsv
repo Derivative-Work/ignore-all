@@ -1,1 +1,2 @@
 start	end	stage
+2026-12-23T00:47:43-05:00	2026-12-23T00:53:21-05:00	scripts/capped.sh 18 /snap/bin/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=44 frames=1:168 res=1920x1080 spp=64 device=gpu out=scratch/livetest/motion44

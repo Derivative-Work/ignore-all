@@ -12,6 +12,10 @@ edit/*
 # The edit list and the draft captions are text, generated from the configs: kept in git.
 !edit/audio_edl.md
 !edit/captions_draft.srt
+!edit/livetest/
+edit/livetest/*
+!edit/livetest/*.srt
+!edit/livetest/*.txt
 *.wav
 *.mp3
 *.m4a

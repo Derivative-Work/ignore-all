@@ -322,3 +322,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **What (verbatim):** "15: get Codex to model a tight shot of the hypnotist's hand doing this"
 - **On:** decisions 37's staging of 15 (a hypnotist's pass of her hand turns the probe's lens from its owner).
 - **Done:** decisions 38; the insert 15b in `config/shots.json`; Codex's brief `m4_01_club_plates`.
+
+## 28. 2026-12-22 — A private upload for the live test, with subtitles
+
+- **What (verbatim):** "Once that's done (and before the generation runs begin), also make a version suitable to make a private
+  upload so I can do the tests for the end of the video (in sandboxes, using dedicated test accounts). This version should be just
+  the video content (no shot numbers, etc.) and I'll also need a subtitles file. Put the text of the title screen and the prompt
+  injection in the subtitles too."
+- **On:** Codex's `m4_02` run, then in progress; the generation of her takes, prepared (production log 74) and not started.
+- **Done:** `scripts/livetest_cut.py` → `edit/livetest/ignore-all-livetest.mp4` and `.en.srt`; 44 rendered at 1920x1080 so
+  the blacklight card reads (production log entries after 74).
