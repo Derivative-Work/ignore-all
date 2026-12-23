@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-23T04:00:54-05:00	2026-12-23T04:25:46-05:00	.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_8.json

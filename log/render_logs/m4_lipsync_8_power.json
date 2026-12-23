@@ -1,0 +1,56 @@
+{
+  "name": "m4_lipsync_8",
+  "run": {
+    "window": [
+      "2026-12-23T04:00:45-05:00",
+      "2026-12-23T04:25:54-05:00"
+    ],
+    "seconds": 1508.9,
+    "gpu": {
+      "energy_wh": 235.242,
+      "samples": 1509,
+      "peak_power_w": 582.45,
+      "mean_power_w": 560.9,
+      "peak_mem_mib": 31920.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 307.975,
+      "samples": 1494,
+      "failed_samples": 8,
+      "peak_power_w": 765.0,
+      "mean_power_w": 743.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T04:00:54-05:00",
+        "2026-12-23T04:25:46-05:00"
+      ],
+      "seconds": 1492.0,
+      "gpu": {
+        "energy_wh": 234.825,
+        "samples": 1491,
+        "peak_power_w": 582.45,
+        "mean_power_w": 566.9,
+        "peak_mem_mib": 31920.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 307.129,
+        "samples": 1490,
+        "failed_samples": 8,
+        "peak_power_w": 765.0,
+        "mean_power_w": 744.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_8.json"
+    }
+  ]
+}

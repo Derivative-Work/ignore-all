@@ -1753,3 +1753,35 @@ Human interventions 6.
   end line (143), the `killed` line and the power record, frees the lock and leaves nothing running; KILL to the group after 6 s
   (`wtest_kill`) leaves the Blender to finish all 12 s with the lock held, and the end line (0) and the power record are still
   written. Logs `log/render_logs/codex_wtest_*`.
+
+## 83. 2026-12-23 — Her verse-1 shots begin: stills for 8 and 12, 8's lip sync; a depth-guided route for 12; Codex m4_04 started
+
+- **Masks:** `.venv/bin/python -I scripts/m4_masks.py 8:1` (21.2% of the frame) and `… 12:1 --grow 0.008 --feather 0.003` (7.7%;
+  Codex's tighter setting, which keeps the FIXED stencil outside it) → `assets/gen/stills/m4_masks/{8,12}_001.png`.
+- **Stills:** `config/stills.json` items `m4_8` and `m4_12` (12's subject adds the black patent court shoes and has her looking
+  down at the plank). `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_stills_v1 '.venv/bin/python -I scripts/stills.py
+  --stage m4'` (the 28 earlier takes skipped) → `assets/gen/stills/m4_{8,12}/m4_<shot>_s{100..103}.png`, 69–76 s a take; 583 s,
+  GPU 57.5 Wh, peak 584 W, 31.4 GB video memory, UPS 94.8 Wh; RAM never under 32.3 GB available. Sheet
+  `review/m4/stills_m4_verse1.jpg` (8's four, 12's four cropped, `hyp_a` at the end). **Seen:** 8 s100 has a second, generated
+  microphone in front of her; s101's hair covers half her face; s102 has no face; s103 stands at her mark with her hands on her
+  hips, facing the room, her face `hyp_a`'s. 12 s101 looks down at the plank in black patent court shoes; s100 looks up at the
+  camera; s102 holds a small dark object that could read as a phone (out); s103 is close to s101. In 12 the mask's top, where the
+  stand-in's fuller Blender hair was, is painted in the curtain's red; only her matte is used, so it doesn't reach the picture.
+  Working picks (`config/picks.json` stills): 8 s103, 12 s101.
+- **8's lip sync:** `scripts/m4_lipsync_configs.py` gains 8 (frames 1–177, song 22.042–29.417 s; her words 22.161–26.52 s, "In
+  twenty twenty-four I was the people's little trick"; the prompt asks her to turn her head toward the puppet on the last words),
+  writing `config/lipsync_m4_8.json`; the other configs unchanged. `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh
+  m4_lipsync_8 '.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_8.json'` →
+  `assets/gen/lipsync/longcat/m4_8_720p_gated_s{100,101}.mp4` (748 s and 743 s); 1,509 s, GPU 235.2 Wh, peak 582 W, 31.9 GB, UPS
+  308.0 Wh (8 readings failed); RAM never under 29.6 GB. Sheet `review/m4/lipsync_m4_8.jpg`. **Seen:** both sing out to the room,
+  her face steady; neither makes the plate's turn to the puppet on "little trick" (s100 glances that way at the end). For the gate.
+- **12's route:** in 12 she walks and steps over the rising board on the plate's timing, which LTX from a first frame can't know.
+  `scripts/m4_guided.py` (new; the graph after Sugar Push's route (b), `meta/reference/projects/sugar-push/comfy/api/m4/
+  ltx_ic_guide_mask.api.json`, same author, MIT, which held a dance on its counts there) gives LTX-2.3 her still as the first
+  frame and the stand-in's depth video from Codex's scene as the guide for the union-control IC-LoRA
+  (`ltx-2.3-22b-ic-lora-union-control-ref0.5`), with an optional attention mask from the stand-in's mask pass. The node inputs
+  were checked against this ComfyUI's `/object_info`. `config/clips.json` gains a "guided" section with `m4_12` (121 frames, the
+  guide padded from 115; guide, first frame and IC-LoRA at 1.0). `scripts/m4_composite.py` and `scripts/m4_review.py` take 8 and 12.
+- **Codex m4_04 started** (04:26, after the lip sync, so it never overlaps ComfyUI): the depth and mask passes for 8 and 12, the
+  brief `log/prompts/codex/m4_04_verse1_guides.md` (runner `scratch/codex/run_m4_04.sh`, the verse-1 session, `-i
+  review/m4/plates_12.jpg`). 8 gets them too, in case its turn needs the guided route.

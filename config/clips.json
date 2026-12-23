@@ -1,5 +1,5 @@
 {
- "_doc": "M4 (decisions 37): LTX-2.3 clips of the Hypnotist's action shots, where she is small in the frame and acts more than she speaks (scripts/clips.py, adapted from Sitting On It's; the model settings are that project's). 'comp' is her inpainted still's item in config/picks.json; 'crop' takes the still's 1280x720 to the model's 1280x704 (8 px off the top and the bottom; the composite puts it back at y 8). Mode 'free': the still is the first frame and the clip goes where the prompt goes. 'hold' (default): everything outside her mask ('hold_mask', from scripts/m4_masks.py, grown by 'hold_dilate' still px) is held to the still in every frame, so the room, the band and the probe can't drift or move: they come from the moving plate, under her matte. 'frames' is the shot's length rounded up to 8k+1. The distilled checkpoint runs at CFG 1, where the negative prompt has no effect (Sitting On It's production log 18). Seeds from config/seeds.json m4_clips.",
+ "_doc": "M4 (decisions 37): LTX-2.3 clips of the Hypnotist's action shots, where she is small in the frame and acts more than she speaks (scripts/clips.py, adapted from Sitting On It's; the model settings are that project's). 'comp' is her inpainted still's item in config/picks.json; 'crop' takes the still's 1280x720 to the model's 1280x704 (8 px off the top and the bottom; the composite puts it back at y 8). Mode 'free': the still is the first frame and the clip goes where the prompt goes. 'hold' (default): everything outside her mask ('hold_mask', from scripts/m4_masks.py, grown by 'hold_dilate' still px) is held to the still in every frame, so the room, the band and the probe can't drift or move: they come from the moving plate, under her matte. 'frames' is the shot's length rounded up to 8k+1. The distilled checkpoint runs at CFG 1, where the negative prompt has no effect (Sitting On It's production log 18). Seeds from config/seeds.json m4_clips. 'guided' (scripts/m4_guided.py, production log 83): takes steered by the stand-in's depth pass from Codex's scene through the union-control IC-LoRA, her picked still as the first frame; 'frames' is the take (8k+1, the guide padded with its last frame), 'shot_frames' the shot.",
  "model": {
   "ckpt": "ltx-2.3-22b-distilled-fp8.safetensors",
   "text_encoder": "gemma_3_12B_it_fp4_mixed.safetensors",
@@ -8,9 +8,17 @@
   "sampler": "euler_ancestral",
   "scheduler": "linear_quadratic"
  },
- "size": [1280, 704],
+ "size": [
+  1280,
+  704
+ ],
  "fps": 24,
- "crop": [0, 8, 1280, 712],
+ "crop": [
+  0,
+  8,
+  1280,
+  712
+ ],
  "camera": "A static, locked-off shot from a tripod in a late-1950s supper club, photographed on 1950s three-strip color film, no camera movement, no zoom, no pan. ",
  "negatives": {
   "v1": "camera movement, zoom, pan, shaky camera, cut, cartoon, video game, CGI, text, letters, numbers, logo, watermark, sign, brand, distorted faces, deformed hands, extra limbs, morphing, flicker, people entering or leaving, new characters, green"
@@ -24,7 +32,9 @@
  "clips": {
   "m4_7": {
    "comp": "m4_7",
-   "shots": ["7"],
+   "shots": [
+    "7"
+   ],
    "frames": 113,
    "mode": "free",
    "hold_mask": "assets/gen/stills/m4_masks/7_001.png",
@@ -34,13 +44,29 @@
   },
   "m4_36": {
    "comp": "m4_36",
-   "shots": ["36"],
+   "shots": [
+    "36"
+   ],
    "frames": 89,
    "mode": "free",
    "hold_mask": "assets/gen/stills/m4_masks/36_001.png",
    "prompt": "On the hazy stage, the woman with chestnut-red hair in an ivory dinner jacket and black trousers stands at the chrome microphone and speaks to the room. She lifts one hand and taps the top of the microphone twice with a fingertip, then lowers her hand and smiles.",
    "still": true,
    "stay": true
+  }
+ },
+ "guided": {
+  "m4_12": {
+   "comp": "m4_12",
+   "shot": "12",
+   "frames": 121,
+   "shot_frames": 115,
+   "depth": "assets/gen/blender/m4/plates/12/depth",
+   "mask": "assets/gen/blender/m4/plates/12/standin_mask",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "prompt": "On the stage boards near the footlights, the woman with chestnut-red hair in short waves, in an ivory dinner jacket with a black satin shawl collar, a black silk blouse, black trousers and black patent court shoes, looks down at a wooden plank lying on the boards. The plank creaks up from the floor, and she steps over it, first her left foot, then her right, and looks back up as she walks on."
   }
  }
 }

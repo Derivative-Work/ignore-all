@@ -7,7 +7,7 @@
    h, w], bit-packed.
 2. comp (CPU): for each frame of the shot the take covers, the plate's moving frame (960x540, scaled to 1280x720) under
    the take's frame at the same moment (LongCat is 25 fps, so frames are matched by time; LTX is 24 fps, 1280x704 at
-   y 8), through her matte, closed with its small holes filled, eroded 1 px and feathered. 51 is laid only into its face window (Codex's cut list); its other
+   y 8; 12's take is steered by the stand-in's depth, scripts/m4_guided.py), through her matte, closed with its small holes filled, eroded 1 px and feathered. 51 is laid only into its face window (Codex's cut list); its other
    frames are the plate as assembled for the cut (scripts/livetest_cut.py). → assets/gen/m4/comp/<take>/<shot>_NNN.png,
    and review/m4/<take>_move.mp4 with the edit's sound over the shot.
 Usage: .venv/bin/python -I scripts/m4_composite.py matte|comp [shot ...] [--seeds 100,101]
@@ -38,8 +38,8 @@ COMFY_INPUT = Path.home() / "ComfyUI/input"
 SAM3 = "sam3.1_multiplex_fp16.safetensors"
 W, H = 1280, 720
 PROPS = {"23": ["envelopes"], "47": ["playing cards"]}
-LTX = {"7", "36"}
-LIPSYNC = {"4", "15", "23", "47", "51"}
+LTX = {"7", "12", "36"}
+LIPSYNC = {"4", "8", "15", "23", "47", "51"}
 
 
 def takes(shot, seeds):

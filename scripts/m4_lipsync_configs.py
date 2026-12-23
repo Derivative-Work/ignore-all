@@ -23,6 +23,9 @@ SHOTS = {
     # shot: (first and last frame of the shot to cover, prompt)
     "4": ((1, 81), f"{WHO} stands in a warm spotlight beside a chrome microphone {ROOM}, and speaks to the audience, calm "
                    "and amused. Medium shot, still camera."),
+    "8": ((1, 177), f"{WHO} stands in a warm spotlight beside a chrome microphone {ROOM}, and sings to the audience with a "
+                    "knowing, amused smile; on the last words she turns her head to her left, toward a small wooden puppet "
+                    "on a side table beside her. Medium shot, still camera."),
     "15": ((1, 88), f"{WHO} stands in a warm spotlight {ROOM}, and sings softly and persuasively to someone just out of "
                     "the picture, looking a little down. Close shot, still camera."),
     "23": ((1, 47), f"{WHO} stands in a warm spotlight {ROOM}, holding a fan of sealed plain envelopes, and speaks "

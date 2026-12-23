@@ -1,5 +1,5 @@
 {
- "_doc": "FLUX.2 [dev] stills (scripts/stills.py). Prompt = subject + style. Every surface is prompted blank: every word on screen comes from code. No artist, band, film or performer is named. No green anywhere: green is the Volunteer's LED. Stage 'faces' (M2): four invented candidates for the Hypnotist, for the human to pick from and to check against real performers; no top hat, no white tie. Stage 'shot4' (M2): the lip-sync test's still. Its references are the Blender plate (blender/glass_room.py shot=4) and the working pick of the face: image 1 and image 2 in the prompt. Stage 'refs' (M3, decisions 11): pictures of each set and prop for the modeller to look at, for the level of detail; never in the film. Those over a block-out take its render as image 1. Stage 'm4' (decisions 37): the Hypnotist on each plate, inpainted: it starts from the plate's key frame with the stand-in and redraws only her mask (scripts/m4_masks.py: where the stand-in differs from the clean frame), with her picked face as image 1, so she stands where the plate needs her, at its scale and in its light.",
+ "_doc": "FLUX.2 [dev] stills (scripts/stills.py). Prompt = subject + style. Every surface is prompted blank: every word on screen comes from code. No artist, band, film or performer is named. No green anywhere: green is the Volunteer's LED. Stage 'faces' (M2): four invented candidates for the Hypnotist, for the human to pick from and to check against real performers; no top hat, no white tie. Stage 'shot4' (M2): the lip-sync test's still. Its references are the Blender plate (blender/glass_room.py shot=4) and the working pick of the face: image 1 and image 2 in the prompt. Stage 'refs' (M3, decisions 11): pictures of each set and prop for the modeller to look at, for the level of detail; never in the film. Those over a block-out take its render as image 1. Stage 'm4' (decisions 37): the Hypnotist on each plate, inpainted: it starts from the plate's key frame with the stand-in and redraws only her mask (scripts/m4_masks.py: where the stand-in differs from the clean frame), with her picked face as image 1, so she stands where the plate needs her, at its scale and in its light. m4_8 and m4_12 (production log 83): her verse-1 shots on Codex's plates of production log 81; 12's mask is the tight one Codex advised, so the FIXED stencil stays outside it.",
  "model": {
   "unet": "flux2_dev_fp8mixed.safetensors",
   "clip": "mistral_3_small_flux2_fp4_mixed.safetensors",
@@ -327,6 +327,38 @@
     "hyp_a"
    ],
    "subject": "A close shot of the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, head and shoulders, on the supper-club stage, the silhouetted band soft behind her, looking down intently at someone just before her, a hypnotist's steady gaze, her lips closed, about to speak"
+  },
+  "m4_8": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "init": "assets/gen/blender/m4/plates/8/8_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/8_001.png",
+   "subject": "On the supper-club stage beside the chrome microphone, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, a medium shot from the thighs up, standing easily with her hands resting at her hips, facing the room with a knowing, amused look, her lips closed, about to sing"
+  },
+  "m4_12": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "init": "assets/gen/blender/m4/plates/12/12_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/12_001.png",
+   "subject": "Seen from above at three-quarters on the stage boards near the footlights, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers and black patent court shoes, her whole figure, standing still just behind a plank lying on the boards and looking down at it, her lips closed"
   }
  }
 }

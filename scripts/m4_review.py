@@ -15,7 +15,7 @@ import m4_composite as C  # noqa: E402
 ROOT = C.ROOT
 PICKS = json.load(open(ROOT / "config/picks.json")).get("takes", {})
 OUT = ROOT / "review/m4/m4_her.mp4"
-ORDER = ["4", "7", "15", "23", "36", "47", "51"]
+ORDER = ["4", "7", "8", "12", "15", "23", "36", "47", "51"]
 
 
 def label(shot, take, pick):
