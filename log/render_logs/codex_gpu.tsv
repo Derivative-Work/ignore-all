@@ -17,3 +17,33 @@
 2026-12-22T17:57:08-05:00	2026-12-22T17:57:31-05:00	killed	killtest2	blender/band_test.py	band=v2 part=vibes start=1852 count=96 out=scratch/gputest2 device=gpu
 2026-12-22T17:59:06-05:00	-	started	killtest3	blender/band_test.py	band=v2 part=vibes start=1852 count=96 out=scratch/gputest3 device=gpu
 2026-12-22T17:59:06-05:00	2026-12-22T17:59:31-05:00	killed	killtest3	blender/band_test.py	band=v2 part=vibes start=1852 count=96 out=scratch/gputest3 device=gpu
+2026-12-22T18:58:51-05:00	-	started	m4p_fit	blender/club_plates.py	shot=15b,51,4,7,5,36,15,23,47 mode=proof picks=1,31 out=scratch/m4p/a device=gpu
+2026-12-22T18:58:51-05:00	2026-12-22T19:03:10-05:00	0	m4p_fit	blender/club_plates.py	shot=15b,51,4,7,5,36,15,23,47 mode=proof picks=1,31 out=scratch/m4p/a device=gpu
+2026-12-22T19:03:17-05:00	-	started	m4p_insertfit	blender/club_plates.py	shot=15b,51 mode=proof picks=1,62,81,108,123 out=scratch/m4p/b device=gpu
+2026-12-22T19:03:17-05:00	2026-12-22T19:04:16-05:00	killed	m4p_insertfit	blender/club_plates.py	shot=15b,51 mode=proof picks=1,62,81,108,123 out=scratch/m4p/b device=gpu
+2026-12-22T19:08:33-05:00	-	started	m4p_focus	blender/club_plates.py	shot=51,15b,7,5,36,4,23 mode=proof picks=31,62,108,123 out=scratch/m4p/c device=gpu
+2026-12-22T19:08:33-05:00	2026-12-22T19:09:34-05:00	killed	m4p_focus	blender/club_plates.py	shot=51,15b,7,5,36,4,23 mode=proof picks=31,62,108,123 out=scratch/m4p/c device=gpu
+2026-12-22T19:09:54-05:00	-	started	m4p_block	blender/club_plates.py	shot=15b,7,5,36,4,23 mode=proof picks=31,62,108,123 out=scratch/m4p/c device=gpu
+2026-12-22T19:09:54-05:00	2026-12-22T19:13:22-05:00	0	m4p_block	blender/club_plates.py	shot=15b,7,5,36,4,23 mode=proof picks=31,62,108,123 out=scratch/m4p/c device=gpu
+2026-12-22T19:17:22-05:00	-	started	m4p_reach	blender/club_plates.py	shot=5,7,51 mode=proof picks=1,23,67,98 out=scratch/m4p/d device=gpu
+2026-12-22T19:17:22-05:00	2026-12-22T19:19:20-05:00	0	m4p_reach	blender/club_plates.py	shot=5,7,51 mode=proof picks=1,23,67,98 out=scratch/m4p/d device=gpu
+2026-12-22T19:38:34-05:00	-	started	m4p_stage	blender/club_plates.py	shot=4,5,7,15,15b,23,36,47 out=assets/gen/blender/m4/plates device=gpu
+2026-12-22T19:38:34-05:00	2026-12-22T20:33:06-05:00	0	m4p_stage	blender/club_plates.py	shot=4,5,7,15,15b,23,36,47 out=assets/gen/blender/m4/plates device=gpu
+2026-12-22T20:36:42-05:00	-	started	m4p_finishproof	blender/club_plates.py	shot=15b,51,36 mode=proof width=1920 spp=48 picks=50,55,67 out=scratch/m4p/e device=gpu
+2026-12-22T20:36:42-05:00	2026-12-22T20:38:40-05:00	0	m4p_finishproof	blender/club_plates.py	shot=15b,51,36 mode=proof width=1920 spp=48 picks=50,55,67 out=scratch/m4p/e device=gpu
+2026-12-22T20:39:12-05:00	-	started	m4p_pass	blender/club_plates.py	shot=36,15b,51 out=assets/gen/blender/m4/plates device=gpu
+2026-12-22T20:39:12-05:00	2026-12-22T21:14:22-05:00	0	m4p_pass	blender/club_plates.py	shot=36,15b,51 out=assets/gen/blender/m4/plates device=gpu
+2026-12-22T21:16:24-05:00	-	started	m4p_parallax	blender/club_plates.py	shot=51 mode=motion frames=108:154 out=scratch/m4p/parallax device=gpu
+2026-12-22T21:16:24-05:00	2026-12-22T21:19:14-05:00	0	m4p_parallax	blender/club_plates.py	shot=51 mode=motion frames=108:154 out=scratch/m4p/parallax device=gpu
+2026-12-22T21:19:50-05:00	-	started	m4p_stalls	blender/club_plates.py	shot=51 mode=motion frames=62:132 out=scratch/m4p/stalls device=gpu
+2026-12-22T21:19:50-05:00	2026-12-22T21:23:51-05:00	0	m4p_stalls	blender/club_plates.py	shot=51 mode=motion frames=62:132 out=scratch/m4p/stalls device=gpu
+2026-12-22T21:24:32-05:00	-	started	m4p_macro	blender/club_plates.py	shot=51 mode=motion frames=108:132 out=scratch/m4p/macro device=gpu
+2026-12-22T21:24:32-05:00	2026-12-22T21:26:15-05:00	0	m4p_macro	blender/club_plates.py	shot=51 mode=motion frames=108:132 out=scratch/m4p/macro device=gpu
+2026-12-22T21:26:36-05:00	-	started	m4p_flag	blender/club_plates.py	shot=51 mode=motion frames=108:132 out=scratch/m4p/flag device=gpu
+2026-12-22T21:26:36-05:00	2026-12-22T21:28:21-05:00	0	m4p_flag	blender/club_plates.py	shot=51 mode=motion frames=108:132 out=scratch/m4p/flag device=gpu
+2026-12-22T21:28:55-05:00	-	started	m4p_cuff	blender/club_plates.py	shot=51 mode=motion frames=108:132 out=scratch/m4p/cuff device=gpu
+2026-12-22T21:28:55-05:00	2026-12-22T21:30:38-05:00	0	m4p_cuff	blender/club_plates.py	shot=51 mode=motion frames=108:132 out=scratch/m4p/cuff device=gpu
+2026-12-22T21:31:11-05:00	-	started	m4p_escapement	blender/club_plates.py	shot=51 out=assets/gen/blender/m4/plates/51 device=gpu
+2026-12-22T21:31:11-05:00	2026-12-22T21:40:59-05:00	0	m4p_escapement	blender/club_plates.py	shot=51 out=assets/gen/blender/m4/plates/51 device=gpu
+2026-12-22T21:42:29-05:00	-	started	m4p_net	blender/club_plates.py	shot=51 out=assets/gen/blender/m4/plates/51 device=gpu
+2026-12-22T21:42:29-05:00	2026-12-22T21:50:48-05:00	0	m4p_net	blender/club_plates.py	shot=51 out=assets/gen/blender/m4/plates/51 device=gpu

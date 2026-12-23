@@ -309,7 +309,7 @@ def render(opts):
         cy.device = "GPU"
     start = time.monotonic()
     setup(view, scene)
-    ensemble = gr_band.from_stage(opts.get("band", "v1"))
+    ensemble = gr_band.from_stage(opts.get("band", "v2"))
     bpy.context.view_layer.update()
     print("Built", view, round(time.monotonic() - start, 2), "s")
     print(scene.statistics(bpy.context.view_layer), flush=True)

@@ -1508,3 +1508,35 @@ Human interventions 6.
   The old cut moved to `archive/m3/cut_r3/`. → `review/m3/m3_cut.mp4` (8,895 frames, 141.7 MB): the band v2 in 3, 41 and 48, 15
   at 88 frames and 15b as a card. The 720p copy: `review/m3/m3_cut_720p.mp4` (27.5 MiB).
 - **Then:** Codex's `m4_01_club_plates` started (`scratch/codex/run_m4_01.sh`, 18:50).
+
+## 73. 2026-12-22 — The Hypnotist's plates in the club, by Codex (decisions 37 and 38): 4, 5, 7, 15, 15b, 23, 36, 47 and 51's watch
+
+- **Command:** `scratch/codex/run_m4_01.sh` (the club's session, Extra High, the GPU through `scripts/codex_gpu.sh` and the
+  auto-reviewer), 18:49 to 21:55 (3 h 6 min); prompt `log/prompts/codex/m4_01_club_plates.md`, answer
+  `log/codex/m4_01_club_plates_answer.md`, its report `review/m4/plates_club.md`. Tokens: 367.8M input (363.5M cached), 569k
+  output (129k reasoning).
+- **GPU:** 16 wrapper calls, 8,014 s in all (`log/render_logs/codex_gpu.tsv`, `codex_m4p_*`); no request denied. Two calls
+  (`m4p_insertfit`, `m4p_focus`) stopped after about 60 s with exit 143: Codex's own shell tool's time limit, not the wrapper. The
+  wrapper closed both cleanly (no Blender or logger left over). Peak RSS 8.7 GB, video memory 6.0 GB.
+- **Made:** `blender/club_plates.py`, `blender/club_plate_review.py`, `blender/lib/gr_plate_props.py` (the watch, the RESERVED
+  card), `gr_presenter.py` (the stand-in and her bare hand), `gr_plate_checks.py`; `band=v2` the default in `glass_room.py`,
+  `club_probe.py`, `club_inserts.py` and `club_exit.py` (`band=v1` still selectable). No subprocess, network or file deletion in
+  the new code; nothing written outside its folders.
+- **Out:** `assets/gen/blender/m4/plates/<shot>/`: 1,276 moving frames at 960x540 and 32 samples (`motion/`), 65 key frames at
+  1920x1080 and 128 samples, each with and without the stand-in, `marks.json` per shot (feet, head and hands in pixels, the key
+  light's direction), shadow references for 7 and 36, and 51's cut pattern `51/cuts.json` (crowd 1–61, watch 62–107, lens
+  108–154, face 155–200, watch 201–247, lens 248–294, face 295–340, crowd 341–387, watch 388–438; the crowd windows hold the face
+  angle until the crowd brief). Sheets `review/m4/plates_club.jpg` and `plates_<shot>.jpg`.
+- **What happens:** the locked-off cameras are 4's and 5's existing ones and new ones for the rest. In 7 she beckons and the
+  probe rises at 20, crosses downstage and lands on the stool at 96; the RESERVED card opens on the probe's empty chair (the owner
+  stays seated until 32). In 15b her bare hand passes before the lens, the fingers close, and the lens turns away from ringside by
+  123. In 36 her tap at 31 starts the beams, which meet over the microphone on the downbeat at 55. In 51 the watch swings on the
+  beats in her bare hand, and the iris follows the dial.
+- **Codex's checks:** no surface overlaps in the 1,276 frames; the stand-in 0.54 mm from the microphone at the tap; the gaze
+  error at most 0.00155 mrad; at most three bright-dark cycles a second on its grids.
+- **The agent's checks:** flash transitions in 24 frames at most 5 (51, the watch beat), 1 in 15b and 36, 0 elsewhere. Green
+  only where the probe is in frame (none in 4 and 15; most in 51's lens close-up, the probe's iris). The RESERVED card is legible
+  on the chair (`config/signs.json`).
+- **Falls short:** 5's plate is frozen: nothing moves except one change near frame 40, not even the owner breathing. In 15b
+  the palm passes so close before the lens at 87 that it reads almost as a touch. The stand-in's face, hair and tailoring are
+  approximate, as asked (generation replaces her). 51's crowd beats wait for the next brief.
