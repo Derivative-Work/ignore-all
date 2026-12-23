@@ -1005,7 +1005,7 @@ def swing_hammer(f, contact, seat):
             obj.data.update()
 
 
-def hammer(view, f):
+def hammer(view, f, *, rebound_frames=12):
     if view == "p_board":
         view, f = "11", STRIKES[-1]
     raising = view == "12"
@@ -1014,7 +1014,7 @@ def hammer(view, f):
     # A damped overshoot once the released end springs up.
     wobble = (
         sin((t - OPEN + 5) * 0.345)
-        * exp(-max(0, t - OPEN + 5) / 12)
+        * exp(-max(0, t - OPEN + 5) / rebound_frames)
         * ease(t, OPEN - 10, OPEN - 2)
         * (1 - ease(t, OPEN + 24, OPEN + 40))
     )

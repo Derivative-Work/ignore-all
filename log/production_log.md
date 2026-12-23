@@ -1696,3 +1696,42 @@ Human interventions 6.
   her cheek; 51's watch cuts show the plate's Blender arm in an ivory sleeve, plainer than her generated face (as 5 and 15b).
 - **Codex m4_03 started** (03:03): her verse-1 plates for 8 and 12, the brief `log/prompts/codex/m4_03_verse1_plates.md`
   (resuming the verse-1 session; runner `scratch/codex/run_m4_03.sh`); its result is the next entry.
+
+## 81. 2026-12-23 — Her verse-1 plates for 8 and 12 (Codex m4_03)
+
+- **Run:** `scratch/codex/run_m4_03.sh` (resuming the verse-1 session `01a29509-5ef5-7983-ab74-c1ca198f6cc6`, Extra High, the GPU
+  through `scripts/codex_gpu.sh` and the auto-reviewer; decisions 34), with the brief `log/prompts/codex/m4_03_verse1_plates.md`
+  and `-i review/m4/plates_club.jpg`. 03:03 to 03:43, exit 0; 119.8M input tokens (118.1M cached), 219,760 output (51,748
+  reasoning). Answer `log/codex/m4_03_verse1_plates_answer.md`; report `review/m4/plates_verse1.md`; sheets
+  `review/m4/plates_8.jpg`, `plates_12.jpg`, `plates_verse1.jpg`.
+- **Code:** new `blender/verse1_plates.py` (the plates), `blender/verse1_plate_review.py` (sheets), `blender/verse1_antialias.py`
+  (below), `blender/lib/gr_court.py` (her black patent court shoes), `blender/lib/gr_verse_checks.py` (contact checks).
+  `blender/verse1.py` changed in two lines: `hammer()` takes `rebound_frames`, defaulting to the old 12, so M3's renders of 11 and
+  12 are unchanged. No process, network or deletion calls in any of them; nothing written outside its four folders.
+- **Plates** (`assets/gen/blender/m4/plates/{8,12}/`): the moving plates (177 and 115 frames, 960x540, 32 samples), 24 key pairs at
+  1920x1080 and 128 samples with and without the stand-in, `marks.json` for each, and for 12 sixteen keys in `shadows/` with her
+  hidden from the camera but casting shadows. **8** keeps M3's 56 mm medium; she sings out to the room, her glance leads the turn
+  on "little" (84) and she faces the marionette on "trick" (99), settling at 108; the microphone moved 74 mm so her arm clears it
+  for the mask. **12** is a new locked 54 mm three-quarter view holding her whole figure, the board and the hatch: the board rises
+  on "solved" at 52, her left foot crosses at 70 and plants at 84, the right crosses at 99 and lands at 112. Its rebound after 70
+  is shorter, because the stencil flickered at the new scale.
+- **Antialiasing:** `blender/verse1_antialias.py --publish` (run by Codex on the CPU with `.venv/bin/python`) blends neighbouring
+  frames in linear light only where a pixel rose and fell more than three times a second: 4 pixels on the marionette's control
+  bar in 8 and 55 round the moving board in 12, at most 44 and 390 pixels changed in a frame. The raw renders are kept in
+  `scratch/m4v/before_aa/`; the keys are direct renders. To make the plates again: the render, then this script, then the review
+  (the three commands are at the end of the report).
+- **Codex's checks:** no intersections in any of the 292 poses (her shoes on the boards 0.22–0.25 mm; clear of the plank by 64.5 mm
+  and 65.4 mm as each foot crosses); every mark inside the mask `scripts/m4_masks.py` makes; no green; at most three bright-dark
+  cycles a second. **Its note for 12's opening frame:** the default mask's feather reaches the FIXED stencil (1,207 of 5,000
+  sampled pixels), so that frame's mask takes `--grow 0.008 --feather 0.003` (none on the stencil); and the ankles need watching
+  as she crosses, because the shoes and the plank trade places in depth.
+- **The agent's checks:** `scratch/m3rev/still_green.py` finds no green in either moving plate or in any key; `r4_check.py` finds no
+  flash transitions in either (0 in 24 frames). The sheets show the stand-in where her shots need her.
+- **GPU:** 11 calls, one at a time. The ten that ended logged GPU 12.6 Wh in all (`log/render_logs/codex_m4v_*_power.json`). The
+  main render, `m4v_plates` (03:20:40), was stopped by Codex's own command time limit at 03:22:52 (it saw exit 143), again
+  despite the brief's note. This time the wrapper's trap did not run: no `killed` line, no end line in
+  `log/render_logs/codex_gpu.tsv`, and the power loggers stopped with it (4.08 Wh over the first 133 s; no `_power.json`). Its
+  Blender, in its own session from `scripts/capped.sh`, still jailed, capped and holding the GPU lock it inherited, rendered both
+  shots to the end (8 in 393 s, 12 in 357 s, the last frame at 03:33:13), and Codex's next call came after it. So about ten
+  minutes of that render have no power record.
+- **To do:** the wrapper's power loggers and end line should survive a kill of Codex's command (next entry).

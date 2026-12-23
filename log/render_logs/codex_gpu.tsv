@@ -73,3 +73,24 @@
 2026-12-23T00:09:58-05:00	2026-12-23T00:11:37-05:00	0	m4b_sightline	blender/club_crowd.py	shot=14,15a,33,51 mode=proof out=scratch/m4x/last device=gpu
 2026-12-23T00:11:57-05:00	-	started	m4b_reprise	blender/club_crowd.py	shot=14,15a,33,51 out=assets/gen/blender/m4 device=gpu
 2026-12-23T00:11:57-05:00	2026-12-23T00:43:06-05:00	0	m4b_reprise	blender/club_crowd.py	shot=14,15a,33,51 out=assets/gen/blender/m4 device=gpu
+2026-12-23T03:07:44-05:00	-	started	m4v_first	blender/verse1_plates.py	shot=8,12 mode=proof picks=1,60,71,82,96,115 out=scratch/m4v/first device=gpu
+2026-12-23T03:07:44-05:00	2026-12-23T03:08:23-05:00	0	m4v_first	blender/verse1_plates.py	shot=8,12 mode=proof picks=1,60,71,82,96,115 out=scratch/m4v/first device=gpu
+2026-12-23T03:09:10-05:00	-	started	m4v_sing	blender/verse1_plates.py	shot=8 mode=fit out=scratch/m4v/sing device=gpu
+2026-12-23T03:09:10-05:00	2026-12-23T03:10:57-05:00	0	m4v_sing	blender/verse1_plates.py	shot=8 mode=fit out=scratch/m4v/sing device=gpu
+2026-12-23T03:11:08-05:00	-	started	m4v_walk	blender/verse1_plates.py	shot=12 mode=fit picks=1,52,62,65,67,70,73,75,77,80,84,88,92,95,99,103,106,112,115 out=scratch/m4v/walk device=gpu
+2026-12-23T03:11:08-05:00	2026-12-23T03:11:55-05:00	0	m4v_walk	blender/verse1_plates.py	shot=12 mode=fit picks=1,52,62,65,67,70,73,75,77,80,84,88,92,95,99,103,106,112,115 out=scratch/m4v/walk device=gpu
+2026-12-23T03:12:58-05:00	-	started	m4v_stride	blender/verse1_plates.py	shot=12,8 mode=fit picks=1,60,70,80,84,91,96,99,103,109,115 out=scratch/m4v/stride device=gpu
+2026-12-23T03:12:58-05:00	2026-12-23T03:14:03-05:00	0	m4v_stride	blender/verse1_plates.py	shot=12,8 mode=fit picks=1,60,70,80,84,91,96,99,103,109,115 out=scratch/m4v/stride device=gpu
+2026-12-23T03:14:21-05:00	-	started	m4v_measure	blender/verse1_plates.py	shot=12,8 mode=fit out=scratch/m4v/measure width=720 spp=12 device=gpu
+2026-12-23T03:14:21-05:00	2026-12-23T03:17:21-05:00	0	m4v_measure	blender/verse1_plates.py	shot=12,8 mode=fit out=scratch/m4v/measure width=720 spp=12 device=gpu
+2026-12-23T03:17:27-05:00	-	started	m4v_hem	blender/verse1_plates.py	shot=12 mode=fit out=scratch/m4v/hem width=864 spp=16 device=gpu
+2026-12-23T03:17:27-05:00	2026-12-23T03:18:50-05:00	0	m4v_hem	blender/verse1_plates.py	shot=12 mode=fit out=scratch/m4v/hem width=864 spp=16 device=gpu
+2026-12-23T03:18:55-05:00	-	started	m4v_marks	blender/verse1_plates.py	shot=8 mode=check out=scratch/m4v/marks device=gpu
+2026-12-23T03:18:55-05:00	2026-12-23T03:20:32-05:00	0	m4v_marks	blender/verse1_plates.py	shot=8 mode=check out=scratch/m4v/marks device=gpu
+2026-12-23T03:20:40-05:00	-	started	m4v_plates	blender/verse1_plates.py	shot=8,12 mode=all out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T03:34:33-05:00	-	started	m4v_damp	blender/verse1_plates.py	shot=12 mode=motion frames=71:114 out=scratch/m4v/damp device=gpu
+2026-12-23T03:34:33-05:00	2026-12-23T03:35:56-05:00	0	m4v_damp	blender/verse1_plates.py	shot=12 mode=motion frames=71:114 out=scratch/m4v/damp device=gpu
+2026-12-23T03:36:53-05:00	-	started	m4v_verify	blender/verse1_plates.py	shot=12 mode=check out=scratch/m4v/verify device=gpu
+2026-12-23T03:36:53-05:00	2026-12-23T03:37:48-05:00	0	m4v_verify	blender/verse1_plates.py	shot=12 mode=check out=scratch/m4v/verify device=gpu
+2026-12-23T03:37:59-05:00	-	started	m4v_rebound	blender/verse1_plates.py	shot=12 mode=keys out=assets/gen/blender/m4/plates device=gpu
+2026-12-23T03:37:59-05:00	2026-12-23T03:39:27-05:00	0	m4v_rebound	blender/verse1_plates.py	shot=12 mode=keys out=assets/gen/blender/m4/plates device=gpu
