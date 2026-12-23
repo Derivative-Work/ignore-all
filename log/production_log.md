@@ -1912,3 +1912,25 @@ Human interventions 6.
   now (m4_05's before frames; 51 / 1 and 51 / 295 for the five in 51) beside its picked sheet and shout. The label "glass" is
   the young man who cups his hand; the woman in the red stole holds the glass (m4_05's report).
 - **Next:** Codex m4_06 (`log/prompts/codex/m4_06_people_refs.md`), a second people look test against these.
+
+## 89. 2026-12-23 — Codex m4_06: the second people look test, modelled against the references
+
+- **Run:** `bash scratch/codex/run_m4_06.sh` (the club session; prompt `log/prompts/codex/m4_06_people_refs.md` with
+  `review/m4/guest_refs.jpg`), 08:49–09:31, exit 0. Answer `log/codex/m4_06_people_refs_answer.md`; report
+  `review/m4/people_look2.md`. The turn reports 434.3M input tokens (428.9M cached), 709k output.
+- **GPU through the wrapper:** 8 runs (`log/render_logs/codex_ref_*`), 1,329 s, GPU 37.6 Wh, UPS 99.5 Wh; 7 ended 0, one 1
+  (a script error Codex fixed). Peak RAM 16.1 GiB, video memory 6.1 GiB.
+- **Code (new):** `blender/people_look2.py`, `people_look2_review.py`, `lib/gr_cast.py`, `lib/gr_cast_face.py`,
+  `lib/gr_cast_hair.py`. Checked: no subprocess, network or deletion calls; nothing written outside its folders.
+- **Frames:** `assets/gen/blender/m4/people_test2/` (13 new; six more of m4_05's build for comparison), sheet
+  `review/m4/people_look2.jpg`: each close guest's m4_05 frame, this run's and the references; 14 / 32, 51 / 1 and 51 / 295.
+  Per frame 13.0 s (m4_05 11.5 s); Codex estimates 7.4 GPU hours for the 2,355 frames with people. Green only from the probe's
+  LED in the hand frame. In 51 the old blocking has one library man in two seats; Codex swapped his look between the angles to
+  keep the moustached guest in both cuts.
+- **The agent's review:** each guest is now nearer their reference in hair colour, cut and costume (the woman in blue has her
+  silver bob back), but close up the faces have gone uncanny rather than real: heavy brows, waxy cheeks, glassy eyes, set
+  mouths. The man in navy's hair is again a grey bowl, not the close crop of his reference; the grey-haired man's swept helmet
+  reads as a woman's set; a blue dot sits on the woman in blue's stole. Codex's verdict too: "They still look rendered beside the
+  photographic Hypnotist." Two rounds in Blender have not closed the gap.
+- **Next:** a hybrid look test (production log 90): Codex's frame for the room, the staging and the poses, FLUX.2 redrawing
+  only the people against the references.

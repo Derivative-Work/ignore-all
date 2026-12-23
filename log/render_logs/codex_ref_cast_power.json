@@ -1,0 +1,56 @@
+{
+  "name": "codex_ref_cast",
+  "run": {
+    "window": [
+      "2026-12-23T09:16:57-05:00",
+      "2026-12-23T09:21:53-05:00"
+    ],
+    "seconds": 296.4,
+    "gpu": {
+      "energy_wh": 11.929,
+      "samples": 297,
+      "peak_power_w": 401.0,
+      "mean_power_w": 144.7,
+      "peak_mem_mib": 6302.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 25.105,
+      "samples": 132,
+      "failed_samples": 8,
+      "peak_power_w": 567.0,
+      "mean_power_w": 284.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T09:17:00-05:00",
+        "2026-12-23T09:21:49-05:00"
+      ],
+      "seconds": 289.0,
+      "gpu": {
+        "energy_wh": 11.793,
+        "samples": 289,
+        "peak_power_w": 401.0,
+        "mean_power_w": 147.4,
+        "peak_mem_mib": 6302.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 24.552,
+        "samples": 126,
+        "failed_samples": 8,
+        "peak_power_w": 567.0,
+        "mean_power_w": 289.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 timeout 4h bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home/antiai-aiclub/.cache --unshare-net --unshare-pid --die-with-parent --chdir /home/antiai-aiclub/Projects/ignore-all --dev-bind /dev/nvidia0 /dev/nvidia0 --dev-bind /dev/nvidiactl /dev/nvidiactl --dev-bind /dev/nvidia-uvm /dev/nvidia-uvm --dev-bind /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools --dev-bind /dev/nvidia-modeset /dev/nvidia-modeset --bind /home/antiai-aiclub/Projects/ignore-all/scratch /home/antiai-aiclub/Projects/ignore-all/scratch --bind /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender --bind /home/antiai-aiclub/Projects/ignore-all/review/m3 /home/antiai-aiclub/Projects/ignore-all/review/m3 --bind /home/antiai-aiclub/Projects/ignore-all/review/m4 /home/antiai-aiclub/Projects/ignore-all/review/m4 --bind /home/antiai-aiclub/.nv /home/antiai-aiclub/.nv --bind /home/antiai-aiclub/.cache/nvidia /home/antiai-aiclub/.cache/nvidia scratch/tools/blender-5.2.6-linux-x64/blender -b --factory-startup -setaudio None --python blender/people_look2.py -- job=ref_cast views=14,51,51b,glass,left51,grey51,moustache51,blue,redstole,shawl51,bob51,owner,hand out=assets/gen/blender/m4/people_test2 device=gpu"
+    }
+  ]
+}
