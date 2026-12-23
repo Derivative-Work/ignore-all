@@ -19,8 +19,11 @@ Codex's passes for a clip are in assets/gen/blender/m4/hybrid/<clip>/ (beauty/ 1
                          clip's first frame from the plate's cuts.json) → review/m4/hybrid_<clip>_s<seed>_full.mp4
 The first frame is two items: hyb_<clip> (init the beauty frame, mask "near", denoise 0.75, the sheets as refs) and
 hyb_<clip>_far (init hyb_<clip>'s pick, mask "far", a light denoise, no refs, the rows behind kept dark); the guided entry
-hyb_<clip> starts from hyb_<clip>_far's pick.
-Usage: .venv/bin/python -I scripts/m4_hybrid.py prep 51a
+hyb_<clip> starts from hyb_<clip>_far's pick. A keyframe later in the clip (production log 100: a face hidden in the first
+frame drifts once it shows) is the same two items for that frame, hyb_<clip>_k<NNN> and hyb_<clip>_k<NNN>_far, with the
+first frame's pick as one more reference so the clothes and faces match; `prep <clip> --frame NNN` makes its masks, and the
+guided entry's "keys" put its pick in at that frame (scripts/m4_guided.py).
+Usage: .venv/bin/python -I scripts/m4_hybrid.py prep 51a [--frame 33]
        .venv/bin/python -I scripts/m4_hybrid.py comp 51a --seeds 100,101
 """
 import argparse
@@ -53,11 +56,11 @@ def grown(mask, px):
     return cv2.dilate(mask, k)
 
 
-def prep(clip):
+def prep(clip, frame=1):
     item = json.load(open(ROOT / "config/stills.json"))["items"][f"hyb_{clip}"]
     near_names = {r[len("guest_"):-len("_sheet")] for r in item.get("refs", [])}
     names = json.load(open(SRC / clip / "ids.json"))
-    ids = cv2.imread(str(SRC / clip / "ids" / f"{clip}_001.png"), cv2.IMREAD_UNCHANGED)
+    ids = cv2.imread(str(SRC / clip / "ids" / f"{clip}_{frame:03d}.png"), cv2.IMREAD_UNCHANGED)
     near_vals = [int(v) for v, n in names.items() if n in near_names]
     assert len(near_vals) == len(near_names), f"{clip}: not every referenced guest is in ids.json"
     near = grown(np.isin(ids, near_vals).astype(np.uint8) * 255, GROW)
@@ -65,7 +68,7 @@ def prep(clip):
     far = np.where(near > 0, 0, everyone).astype(np.uint8)
     MASKS.mkdir(parents=True, exist_ok=True)
     for name, m in (("near", near), ("far", far)):
-        dest = MASKS / f"hyb_{clip}_001_{name}.png"
+        dest = MASKS / f"hyb_{clip}_{frame:03d}_{name}.png"
         cv2.imwrite(str(dest), cv2.merge([m, m, m]))
         print(dest.relative_to(ROOT), f"{(m > 0).mean():.1%} of the frame")
 
@@ -131,9 +134,10 @@ def main():
     ap.add_argument("step", choices=["prep", "comp"])
     ap.add_argument("clip")
     ap.add_argument("--seeds", default="100,101")
+    ap.add_argument("--frame", type=int, default=1, help="prep: the frame whose masks to make (a keyframe's)")
     a = ap.parse_args()
     if a.step == "prep":
-        prep(a.clip)
+        prep(a.clip, a.frame)
     else:
         comp(a.clip, [int(s) for s in a.seeds.split(",")])
 

@@ -103,8 +103,15 @@
    "guide_strength": 1.0,
    "ic_strength": 1.0,
    "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
-   "prompt": "The guests are on their feet in the dim house light, lit by the small lamps on their tables, shouting together toward the stage with their arms raised: the young man on the left with light-brown hair in a charcoal suit, the Black man with greying temples and a moustache in a navy suit behind him, and the woman in a burgundy dress with an aubergine silk shawl on the right. Their faces, hair and clothes stay the same throughout.",
-   "still_sentence": "Everyone stays in their place; no one enters or leaves, and nothing passes in front of the camera."
+   "prompt": "The guests are on their feet in the dim house light, lit by the small lamps on their tables, shouting together toward the stage, moving with the beat: the young man on the left with light-brown hair in a charcoal suit, the Black man with greying temples and a moustache in a navy suit behind him, and the woman in a burgundy dress with an aubergine silk shawl on the right. The young man punches his fist in the air on the beat, his other hand at his side; the man in navy claps, then points toward the stage, laughing; the woman calls with both hands cupped round her mouth, then claps. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Everyone stays in their place; no one enters or leaves, and nothing passes in front of the camera.",
+   "keys": [
+    {
+     "comp": "hyb_51a_k033_far",
+     "frame_idx": 32,
+     "strength": 0.8
+    }
+   ]
   }
  }
 }

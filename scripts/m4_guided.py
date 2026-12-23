@@ -13,6 +13,9 @@ scripts/clips.py); the guide is padded with its last frame to the take's 8k+1 fr
 Config: config/clips.json "guided"; seeds config/seeds.json m4_clips; takes assets/gen/clips/<id>/<id>_s<seed>.mp4 (the
 names scripts/m4_composite.py reads for LTX shots); every take in log/prompts/clips.md, the prompt in log/prompts/clips/.
 An entry may override the shared "camera" and "still_sentence" (the crowd of the hybrid, decisions 41: scripts/m4_hybrid.py).
+"keys" ([{"comp": a stills item, "frame_idx": 0-based frame of the take, "strength"}]): that item's pick as a keyframe,
+LTXVAddGuide chained after the depth guide (as scripts/clips.py's mid frames), so a face the first frame hides keeps its
+looks once it shows (production log 100).
 Usage: .venv/bin/python -I scripts/m4_guided.py m4_12 [--seeds 100,101]
 """
 import argparse
@@ -58,7 +61,7 @@ def guide_video(folder, shot, frames, n, dest):
     return dest
 
 
-def graph(prompt, seed, n, first, depth, mask, c, prefix):
+def graph(prompt, seed, n, first, depth, mask, c, prefix, keys=()):
     g = {
         "ck": {"class_type": "CheckpointLoaderSimple", "inputs": {"ckpt_name": CFG["model"]["ckpt"]}},
         "te": {"class_type": "LTXAVTextEncoderLoader", "inputs": {"text_encoder": CFG["model"]["text_encoder"],
@@ -96,6 +99,17 @@ def graph(prompt, seed, n, first, depth, mask, c, prefix):
         "save": {"class_type": "SaveVideo", "inputs": {"video": ["mk", 0], "filename_prefix": prefix, "format": "auto",
                                                        "codec": "auto"}},
     }
+    pos, neg, lat = ["guide", 0], ["guide", 1], ["guide", 2]
+    for i, (img, idx, st) in enumerate(keys):
+        g[f"kimg{i}"] = {"class_type": "LoadImage", "inputs": {"image": img}}
+        g[f"key{i}"] = {"class_type": "LTXVAddGuide", "inputs": {"positive": pos, "negative": neg, "vae": ["ck", 2],
+                                                                "latent": lat, "image": [f"kimg{i}", 0], "frame_idx": idx,
+                                                                "strength": st}}
+        pos, neg, lat = [f"key{i}", 0], [f"key{i}", 1], [f"key{i}", 2]
+    if keys:
+        g["av"]["inputs"]["video_latent"] = lat
+        g["ks"]["inputs"]["positive"], g["ks"]["inputs"]["negative"] = pos, neg
+        g["crop"]["inputs"]["positive"], g["crop"]["inputs"]["negative"] = pos, neg
     if mask:
         g["mv"] = {"class_type": "LoadVideo", "inputs": {"file": mask}}
         g["mc"] = {"class_type": "GetVideoComponents", "inputs": {"video": ["mv", 0]}}
@@ -123,6 +137,13 @@ def main():
         if not still.exists():
             cv2.imwrite(str(still), crop(cv2.imread(str(ROOT / "assets/gen/stills" / c["comp"] / f"{PICKS[c['comp']]}.png"))))
         first = cc.upload_image(still)
+        keys, kl = [], ""
+        for k in c.get("keys", []):
+            ks = ins / f"{PICKS[k['comp']]}.png"
+            if not ks.exists():
+                cv2.imwrite(str(ks), crop(cv2.imread(str(ROOT / "assets/gen/stills" / k["comp"] / f"{PICKS[k['comp']]}.png"))))
+            keys.append((cc.upload_image(ks), k["frame_idx"], k.get("strength", 1.0)))
+            kl += f"; `{ks.name}` at frame index {k['frame_idx']} (at {k.get('strength', 1.0)})"
         depth = guide_video(c["depth"], shot, frames, n, ins / f"{cid}_depth_{n}.mp4")
         shutil.copyfile(depth, COMFY_INPUT / f"ignore-all_{depth.name}")
         mask = None
@@ -142,7 +163,7 @@ def main():
             if dest.exists():
                 print(f"{cid} seed {seed}: exists", flush=True)
                 continue
-            g = graph(prompt, seed, n, first, f"ignore-all_{depth.name}", mask, c, f"ignore-all/{cid}_s{seed}")
+            g = graph(prompt, seed, n, first, f"ignore-all_{depth.name}", mask, c, f"ignore-all/{cid}_s{seed}", keys)
             outputs, secs = cc.run(g)
             vid = next(v for k, vs in outputs["save"].items() if k in ("images", "videos", "gifs") for v in vs
                        if v.get("type", "output") == "output")
@@ -150,7 +171,7 @@ def main():
             when = datetime.datetime.now().astimezone().isoformat(timespec="seconds")
             fl = (f"`{still.name}`: first (at {c.get('first_strength', 1.0)}); depth guide `{c['depth']}` (IC-LoRA at "
                   f"{c.get('ic_strength', 1.0)}, guide at {c.get('guide_strength', 1.0)}"
-                  + (f", {c['attention_off']} off her" if mask else "") + ")")
+                  + (f", {c['attention_off']} off her" if mask else "") + ")" + kl)
             with open(LOG, "a") as f:
                 f.write(f"| {cid} | {seed} | {n} | {fl} | `{dest.relative_to(ROOT)}` | {secs:.1f} | {when} |\n")
             print(f"{cid} seed {seed}: {dest.relative_to(ROOT)} ({secs:.1f} s)", flush=True)

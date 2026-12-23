@@ -1,0 +1,56 @@
+{
+  "name": "m4_hybrid_r",
+  "run": {
+    "window": [
+      "2026-12-23T15:49:55-05:00",
+      "2026-12-23T15:51:37-05:00"
+    ],
+    "seconds": 102.5,
+    "gpu": {
+      "energy_wh": 11.249,
+      "samples": 103,
+      "peak_power_w": 577.41,
+      "mean_power_w": 393.6,
+      "peak_mem_mib": 31854.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 15.972,
+      "samples": 37,
+      "failed_samples": 3,
+      "peak_power_w": 747.0,
+      "mean_power_w": 529.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-23T15:50:04-05:00",
+        "2026-12-23T15:51:28-05:00"
+      ],
+      "seconds": 84.0,
+      "gpu": {
+        "energy_wh": 10.785,
+        "samples": 84,
+        "peak_power_w": 577.41,
+        "mean_power_w": 465.6,
+        "peak_mem_mib": 31854.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 14.689,
+        "samples": 30,
+        "failed_samples": 3,
+        "peak_power_w": 747.0,
+        "mean_power_w": 609.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_guided.py hyb_51a --seeds 100,101,102,103"
+    }
+  ]
+}

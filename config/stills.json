@@ -774,7 +774,7 @@
     "guest_moustache51_sheet",
     "guest_shawl51_sheet"
    ],
-   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same three people in the same places and the same poses, on their feet and shouting toward the stage with their mouths open; the man on the left in the charcoal suit is the man of image 1, the Black man in navy behind him in the middle is the man of image 2, the woman on the right in burgundy with the aubergine shawl is the woman of image 3, each with the same face and hair as in their image; real people photographed in the room, natural faces, hair and hands, real cloth"
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same three people in the same places and the same poses, on their feet and shouting toward the stage with their mouths open: the man on the left punching his fist in the air, his other hand at his side; the man in navy clapping; the woman calling with both hands cupped round her mouth; the man on the left in the charcoal suit is the man of image 1, the Black man in navy behind him in the middle is the man of image 2, the woman on the right in a long-sleeved burgundy dress, with an aubergine silk shawl wrapped round both shoulders and her upper arms so that it stands out wide at the shoulders, is the woman of image 3, each with the same face and hair as in their image; real people photographed in the room, natural faces, hair and hands, real cloth"
   },
   "hyb_51a_far": {
    "stage": "hybrid_far",
@@ -887,6 +887,40 @@
    "takes": 2,
    "for": "Codex m4_10: a pose reference for the crowd's arms and hands (human interventions 35)",
    "subject": "A photographic reference of one fictional person for a 3D animator, the same pose shown twice side by side at the same size, full length from head to feet: facing the camera, and in three-quarter view turned to the left; a woman of about thirty-five with dark hair set in short waves, in a long-sleeved dark-red 1950s evening dress; standing at ease, watching: her hands loosely clasped in front of her at the waist, one hand resting in the other, holding a small evening purse. The shoulders, elbows, wrists and hands clearly visible, nothing cropped"
+  },
+  "hyb_51a_k033": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/hybrid/51a/beauty/51a_033.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_51a_033_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_left51_sheet",
+    "guest_moustache51_sheet",
+    "guest_shawl51_sheet",
+    "hyb_51a_far"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same three people in the same places and the same poses, on their feet and shouting toward the stage with their mouths open: the man on the left punching his fist in the air, his other hand on his hip; the man in navy pointing toward the stage; the woman clapping, her hands apart in front of her chest; the man on the left in the charcoal suit is the man of image 1, the Black man in navy behind him in the middle is the man of image 2, the woman on the right in a long-sleeved burgundy dress, with an aubergine silk shawl wrapped round both shoulders and her upper arms so that it stands out wide at the shoulders, is the woman of image 3, each with the same face and hair as in their image; image 4 is the same moment a second earlier, and everyone wears exactly the same clothes, shawl and jewellery as there; real people photographed in the room, natural faces, hair and hands, real cloth",
+   "for": "51a: a keyframe at frame 33, where her face shows (production log 100)"
+  },
+  "hyb_51a_k033_far": {
+   "stage": "hybrid_key_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "takes": 3,
+   "init": "hyb_51a_k033",
+   "mask": "assets/gen/stills/m4_masks/hyb_51a_033_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth",
+   "for": "51a: a keyframe at frame 33, where her face shows (production log 100)"
   }
  }
 }

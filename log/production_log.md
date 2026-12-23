@@ -2166,3 +2166,40 @@ Human interventions 6.
   `review/m4/arms_fixed.jpg`: before and after, each gesture beside its reference, and 15a at two frames.
 - **The agent's view:** the arms now make gestures and move. Next: the hybrid on 51a (round 4; round 3 moved to
   `archive/m4/hybrid_51a_r3/`), for the human to see before the rollout (decisions 43).
+
+## 100. 2026-12-23 — The hybrid on 51a, round 4: the new arms, the shawl and a keyframe for her face
+
+On Codex m4_10's passes (production log 99). Round 3 moved to `archive/m4/hybrid_51a_r3/` first.
+
+- **Masks and prompts:** `scripts/m4_hybrid.py prep 51a` (near 45.5%, far 6.4%). The tier-1 subject and the motion prompt
+  (`config/stills.json` `hyb_51a`, `config/clips.json` `guided.hyb_51a`) now name the gestures: his fist, her cupped hands
+  then clapping, the man in navy clapping then pointing.
+- **First try** (`comfy_batch.sh m4_hybrid_i`, `_j`, `_k`): tier 1 s100, tier 2 s102, motion s100–s103. The gestures read
+  through the motion, but her shawl, drawn as a slim sash, grew within six frames into Blender's wide shawl (the depth guide).
+  Moved to `archive/m4/hybrid_51a_r4a/`.
+- **Second try:** the subject now describes the shawl as Blender has it, "wrapped round both shoulders and her upper arms so
+  that it stands out wide at the shoulders". `m4_hybrid_l`, tier 1 s100–s103 (524 s, GPU 72.3 Wh): s100 has a purple ribbon
+  floating across the man in navy, s101 and s102 put her hands on her cheeks, s103 has its glowing blob at the left edge
+  inside the mask. `m4_hybrid_m`, `stills.py hyb_51a --seeds 104,105,106,107` (525 s, GPU 72.4 Wh): picked **s105**
+  (photographic, laughing behind cupped hands, the shawl wide); s104 bares her forearms, s106's face reads CG, s107's hands
+  are open beside her face. `m4_hybrid_n`, tier 2: picked **s102** (the grey-haired man himself again; s100 adds glasses,
+  s101 changes his face). `m4_hybrid_o`, motion s100–s103: the shawl holds, but her face, hidden behind her hands in the
+  first frame, drifts to a younger, different woman once they drop (from about frame 20), in all four. Motion, composites
+  and videos moved to `archive/m4/hybrid_51a_r4b/`.
+- **A keyframe at frame 33,** where her face shows and her hands clap. `scripts/m4_hybrid.py` `prep --frame N` makes a
+  keyframe's masks (`prep 51a --frame 33`: near 43.9%, far 6.7%); `scripts/m4_guided.py` takes "keys", a stills pick put in
+  at a frame index by `LTXVAddGuide` chained after the depth guide (as `scripts/clips.py`'s mid frames). Items
+  `hyb_51a_k033` (stage `hybrid_key`: Blender's frame 33, its near mask, the three sheets **and the first frame's pick as a
+  fourth reference**, "the same moment a second earlier… exactly the same clothes") and `hyb_51a_k033_far` (stage
+  `hybrid_key_far`). `m4_hybrid_p` (674 s, GPU 96.4 Wh): picked **s103**, which matches Blender's frame 33 (s100 has the man
+  in navy clapping instead of pointing, s101 puts the shawl on his arm, s102 his arm across the young man). `m4_hybrid_q`:
+  far **s102**. Guided entry `keys`: `hyb_51a_k033_far` at frame index 32, strength 0.8.
+- **Motion:** `comfy_batch.sh m4_hybrid_r '… m4_guided.py hyb_51a --seeds 100,101,102,103'` → 102 s, GPU 11.2 Wh. Composite
+  `m4_hybrid.py comp 51a --seeds 100,101,102,103` → `assets/gen/m4/hybrid/51a/s10{0..3}/`, `review/m4/hybrid_51a_s10{0..3}.mp4`
+  and `_full.mp4`. `r4_check`: no green, no flash transitions, in all four; the change between frames around the keyframe is
+  no larger than anywhere else (largest 5.1 at frame 42, a gesture).
+- **The agent's view:** the gestures read through the redraw and the motion (the fist on the beat with the other hand on
+  his hip; her cupped hands, then clapping; the man in navy clapping, pointing, dropping his arms) and her face now holds
+  from first frame to last. The four takes differ little; s100 goes to the human (decisions 43).
+- **For the rollout:** a clip whose faces are hidden or turned in its first frame, or that runs past about two seconds, gets
+  keyframes made the same way.
