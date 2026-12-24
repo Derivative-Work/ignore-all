@@ -1027,29 +1027,473 @@ def inkpot():
     ).rotation_euler.y = -0.48
 
 
+def _ramp(sh, value, lo, hi):
+    node = sh.node("MapRange", interpolation_type="SMOOTHERSTEP")
+    for slot, n in zip(node.inputs, (value, lo, hi)):
+        sh.set(slot, n)
+    return node.outputs[0]
+
+
+def _noise(sh, pos, scale, detail=3):
+    node = sh.node("TexNoise")
+    sh.set(node.inputs[0], pos)
+    sh.set(node.inputs["Scale"], scale)
+    sh.set(node.inputs["Detail"], detail)
+    return node
+
+
 def rind(i):
+    # All surface coordinates in this library are local millimetres. Slice a
+    # 3-D field of glands with the surface so there is no pinching at the poles.
     m = finish(
-        "Zest",
-        ("#c14203", "#db5600", "#c73b00", "#d74801")[i % 4],
-        ("#ff8b08", "#ff9b0e", "#ff7107")[i % 3],
-        0.12,
-        (1, 1, 1),
-        0.33,
-        height=0.43,
+        "Mandarin oil",
+        ("#c54101", "#ce5301", "#c63801", "#cb4701")[i % 4],
+        ("#ff7c07", "#fd8a0a", "#fc6906")[i % 3],
+        0.094,
+        rough=0.43,
+        height=0.285,
     )
     sh = Shader(m)
+    n = sh.tree.nodes
+    bs = n["Principled BSDF"]
+    pos = sh.node("TexCoord").outputs["Object"]
+    shift = sh.node("VectorMath", operation="ADD")
+    sh.set(shift.inputs[0], pos)
+    sh.set(shift.inputs[1], (36.7 * i, 11.3 * i, -19.7 * i))
+    field = shift.outputs[0]
+    sh.set(n["Noise Texture"].inputs[0], field)
+    cells = sh.node("TexVoronoi")
+    sh.set(cells.inputs[0], field)
+    sh.set(cells.inputs["Scale"], 1.16)
+    pit = _ramp(sh, cells.outputs["Distance"], 0.439, 0.069)
+    cuticle = _noise(sh, field, 1.36).outputs[0]
+    fine = _noise(sh, field, 4.7, 2).outputs[0]
+    fleck = sh.math("MULTIPLY_ADD", cuticle, 0.34, sh.math("MULTIPLY", 0.16, fine))
+    height = sh.math("SUBTRACT", fleck, sh.math("MULTIPLY", 0.52, pit))
+    bump = n["Bump"]
+    sh.set(bump.inputs["Height"], height)
+    sh.set(bump.inputs["Strength"], 0.445)
+    # Build the yellow shoulder into the fruit, including the inside of
+    # the stalk cup. Tiny cork scars are scattered in groups.
+    stalk = sh.distance(pos, (0, 0, 18.3))
+    shoulder = sh.math(
+        "ADD", stalk, sh.math("MULTIPLY_ADD", n["Noise Texture"].outputs[0], 13, -6.5)
+    )
+    col = colour(
+        sh,
+        n["Color Ramp"].outputs[0],
+        sh.math("MULTIPLY", 0.51, _ramp(sh, shoulder, 22, 3.5)),
+        "#fc9a0d",
+    )
+    col = colour(sh, col, sh.math("MULTIPLY", 0.52, pit), "#923303")
+    stain = _noise(sh, field, 0.34).outputs[0]
+    scuff = _ramp(sh, sh.math("MULTIPLY_ADD", fine, 0.22, stain), 0.799, 0.897)
+    # A couple of scabbed-over punctures, just a few glands across.
+    bruises = {4: (-1.43, -15.87, 13.23), 7: (2.08, 23.13, 8.76)}
+    if i in bruises:
+        d = sh.distance(pos, bruises[i])
+        d = sh.math("MULTIPLY_ADD", cuticle, 2.9, d)
+        scuff = sh.math("MAXIMUM", scuff, _ramp(sh, d, 2.73 if i == 7 else 2.36, 1.64))
+    col = colour(sh, col, scuff, "#773508")
+    col = colour(sh, col, _ramp(sh, stalk, 4.2, 1.9), "#a9570b")
+    sh.set(bs.inputs["Base Color"], col)
+    sh.set(
+        bs.inputs["Roughness"],
+        sh.math("MULTIPLY_ADD", pit, 0.115, sh.math("MULTIPLY_ADD", cuticle, -0.218, 0.507)),
+    )
+    sh.set(bs.inputs["Specular IOR Level"], 0.29)
+    sh.set(bs.inputs["Coat Weight"], 0.024)
+    sh.set(bs.inputs["Coat Roughness"], 0.46)
+    sh.set(bs.inputs["Coat Normal"], bump.outputs[0])
+    return m
+
+
+def _membrane():
+    # Pulp beneath a thin film. A second, coarser layer of reticulated white
+    # tissue follows the surface across neighbouring sacs. Let it break away
+    # in patches, leaving a more transparent window on the middle of a lobe.
+    pulp = finish("Satsuma pulp", "#ed5002", "#fc7a04", 2.6, rough=0.45, height=0.076)
+    sh = Shader(pulp)
+    n = sh.tree.nodes
+    bs = n["Principled BSDF"]
+    bs.subsurface_method = "RANDOM_WALK"
+    for key, value in [
+        ("Subsurface Weight", 0.64),
+        ("Subsurface Scale", 0.0035),
+        ("Subsurface Radius", (1.0, 0.53, 0.248)),
+        ("Specular IOR Level", 0.28),
+        ("Sheen Weight", 0.074),
+        ("Sheen Roughness", 0.54),
+    ]:
+        sh.set(bs.inputs[key], value)
+    vec = sh.node("SeparateXYZ")
+    sh.set(vec.inputs[0], sh.node("Attribute", attribute_name="Vesicles").outputs["Vector"])
+    juice, edge, fold = vec.outputs
+    pos = sh.node("TexCoord").outputs["Object"]
+    fleck = n["Noise Texture"].outputs[0]
+    warp = _noise(sh, pos, 0.43)
+    off = sh.node("VectorMath", operation="MULTIPLY_ADD")
+    for s, v in zip(off.inputs, (warp.outputs[1], (3.02, 3.02, 2.12), pos)):
+        sh.set(s, v)
+    cells = sh.node("TexVoronoi", feature="DISTANCE_TO_EDGE")
+    sh.set(cells.inputs[0], off.outputs[0])
+    sh.set(cells.inputs["Scale"], 0.194)
+    lace = _ramp(sh, cells.outputs["Distance"], 0.084, 0.004)
+    islands = _ramp(sh, _noise(sh, pos, 0.145).outputs[0], 0.335, 0.61)
+    film = sh.math("MULTIPLY", lace, sh.math("MULTIPLY_ADD", islands, 0.405, 0.061))
+    film = sh.math("MULTIPLY_ADD", fleck, 0.112, film)
+    colour_sacs = colour(sh, k.lin("#e95402"), juice, "#ff7809")
+    col = colour(sh, colour_sacs, film, "#ffda9e")
+    col = colour(sh, col, edge, "#fff0be")
+    col = colour(sh, col, fold, "#a53904")
+    sh.set(bs.inputs[0], col)
+    sh.set(
+        bs.inputs["Roughness"],
+        sh.math("MULTIPLY_ADD", juice, -0.13, sh.math("MULTIPLY_ADD", film, 0.19, 0.49)),
+    )
+    sh.set(n["Bump"].inputs["Height"], sh.math("MULTIPLY_ADD", lace, 0.29, fleck))
+    return pulp
+
+
+def _pith():
+    m = finish("Spongy albedo", "#c38c4b", "#fff6dd", 2.96, rough=0.84, height=0.26, nap=0.21)
+    sh = Shader(m)
+    n = sh.tree.nodes
     cells = sh.node("TexVoronoi")
     sh.set(cells.inputs[0], sh.node("TexCoord").outputs["Object"])
-    sh.set(cells.inputs["Scale"], 0.84)
-    d = sh.math("MINIMUM", 1, sh.math("MULTIPLY", 2.3, cells.outputs[0]))
-    pore = sh.math("ADD", d, sh.tree.nodes["Noise Texture"].outputs[0])
-    bump = sh.tree.nodes["Bump"]
-    sh.set(bump.inputs["Height"], pore)
-    sh.set(bump.inputs["Strength"], 0.57)
-    b = sh.tree.nodes["Principled BSDF"]
-    sh.set(b.inputs["Coat Weight"], 0.11)
-    sh.set(b.inputs["Coat Roughness"], 0.29)
+    sh.set(cells.inputs["Scale"], 3.07)
+    gaps = _ramp(sh, cells.outputs["Distance"], 0.43, 0.136)
+    sh.set(n["Bump"].inputs["Height"], sh.math("SUBTRACT", n["Noise Texture"].outputs[0], gaps))
+    sh.set(n["Bump"].inputs["Strength"], 0.54)
+    sh.set(
+        n["Principled BSDF"].inputs[0],
+        colour(sh, n["Color Ramp"].outputs[0], sh.math("MULTIPLY", 0.39, gaps), "#995c23"),
+    )
     return m
+
+
+def _segments(peel, h, pith, fibre):
+    flesh = _membrane()
+    rand = Random(g.seed)
+    count = 11
+
+    def seam(j, v):
+        a = tau * j / count - 0.169
+        return a + 0.046 * sin(4 * a + 0.19) + 0.028 * sin(2 * a) + 0.031 * sin(6 * v + 3 * a)
+
+    for j in range(count):
+        # The outer arc flattens just before it turns in to the two radial
+        # faces. The two ends close on lone vertices, for random-walk SSS.
+        def lobe(x, v, inside=0):
+            b = pi * (v - 0.5)
+            length = cos(b)
+            left, right = seam(j, v), seam(j + 1, v)
+            a = (left + right + (right - left) * x * (0.988 - 0.22 * inside)) / 2
+            q = abs(x)
+            # A staggered fan of tapered vesicles, wider at their growing end.
+            u = (
+                x * 6.38 * (0.67 + 0.33 * length)
+                + 0.18 * sin(29 * v + 4 * x + j)
+                + 0.21 * sin(10 * v - 7 * x + j)
+                + 0.058 * sin(71 * v + 29 * x)
+            )
+            row = round(u)
+            along = (
+                v * (15 + 1.8 * sin(29 * row + j))
+                + 0.22 * sin(23 * v + row)
+                + 0.48 * sin(7.46 * row + j)
+                + 0.135 * sin(14 * x + 26 * v)
+            )
+            t = along % 1
+            sac = max(0, 1 - ((u - row) / (0.36 + 0.38 * t)) ** 2 - (2 * t - 1) ** 2) ** 0.56
+            sac *= min(1, length * 2) * (1 - q**8)
+            white = (
+                0.58 * exp(-(((q - 0.953) / 0.055) ** 2))
+                + 0.15 * q * q
+                + 0.31 * exp(-(((v - 0.905) / 0.074) ** 2))
+            )
+            crease = 0.84 * q**44
+            if inside:
+                sac = 0
+                crease = 0.91
+            shoulder = (1.62 * q**6 + 0.72 * q**23) * length**1.44
+            dent = (
+                2.58
+                + 0.61 * max(0, -cos(a)) * length**2
+                + shoulder
+                + length * (0.32 * sin(j * 1.7 + 5 * v) - 0.126 * sac)
+            )
+            normal = V((sin(a) * length, -cos(a) * length, sin(b)))
+            pt = V(peel(a / tau, v)) - dent * normal
+            pt.z += 0.18 * sin(b) ** 9
+            if inside:
+                pt.x *= 1 - 0.949 * inside
+                pt.y *= 1 - 0.949 * inside
+                # Converge on the straight central pith, without folding
+                # the wall back on itself under either indented pole.
+                pt.z += ((2 * v - 1) * (h - 6) - pt.z) * inside
+            return pt, (sac, white, crease)
+
+        # The hidden sides converge to a narrow inner edge. Use most of the
+        # tessellation on the exposed surface. The rear lobes sit under peel.
+        front = j in (0, 1, 2, 8, 9, 10)
+        n, m = (94, 134) if front else (40, 56)
+        path = [(2 * i / n - 1, 0) for i in range(n + 1)]
+        path += [(1, t) for t in (0.05, 0.19, 0.42, 0.76, 1)]
+        path += [(-1, t) for t in (1, 0.76, 0.42, 0.19, 0.05)]
+        stride = len(path)
+        verts = [lobe(0, 0)[0]]
+        values = [0, 0.3, 0]
+        faces = []
+        for level in range(1, m):
+            base = len(verts)
+            for c, (x, inside) in enumerate(path):
+                pt, data = lobe(x, level / m, inside)
+                verts.append(pt)
+                values.extend(data)
+                a, b = base + c, base + (c + 1) % stride
+                faces.append((0, b, a) if level == 1 else (a - stride, b - stride, b, a))
+        pole = len(verts)
+        verts.append(lobe(0, 1)[0])
+        values.extend((0, 0.3, 0))
+        faces.extend((base + c, base + (c + 1) % stride, pole) for c in range(stride))
+        o = g.mesh("Membrane over sacs", ZERO, flesh, verts, faces, smooth=True)
+        o.data.attributes.new("Vesicles", "FLOAT_VECTOR", "POINT").data.foreach_set(
+            "vector", values
+        )
+        if not front:
+            continue
+        # Ragged, forked slivers on the membrane. Flatten them against the
+        # lobe and taper both ends. Only the free tip lifts off the surface.
+        pts = []
+        threads = []
+
+        def strand(x, v, dx, dv, width, phase, steps):
+            for step in range(steps + 1):
+                t = step / steps
+                fray = sin(pi * t)
+                s = (
+                    x
+                    + t * dx
+                    + fray
+                    * (
+                        0.044 * sin(11 * t + phase)
+                        + 0.025 * sin(28 * t - phase)
+                        + rand.uniform(-0.012, 0.012)
+                    )
+                )
+                w = v + t * dv + fray * (0.007 * sin(9 * t + phase) + rand.uniform(-0.003, 0.003))
+                s = min(0.99, max(-0.99, s))
+                pt = lobe(s, w)[0]
+                normal = pt.normalized()
+                across = V(
+                    (
+                        cos((seam(j, w) + seam(j + 1, w)) / 2),
+                        sin((seam(j, w) + seam(j + 1, w)) / 2),
+                        0,
+                    )
+                )
+                sideways = across * (dv * 52) - normal.cross(across) * (dx * 5)
+                sideways.normalize()
+                radius = width * rand.uniform(0.59, 1.3) * (0.035 + fray**0.61)
+                pt += normal * (0.046 + 0.037 * sin(13 * t + phase) + 0.22 * t**8)
+                off = len(pts)
+                pts.extend(
+                    (pt - sideways * radius, pt + normal * (radius * 0.54), pt + sideways * radius)
+                )
+                if step:
+                    for a in (off, off + 1):
+                        threads.append((a - 3, a - 2, a + 1, a))
+
+        for side in SIDES:
+            start = rand.uniform(0.31, 0.49)
+            strand(
+                side * 0.96,
+                start,
+                -side * 0.031,
+                0.926 - start,
+                rand.uniform(0.037, 0.076),
+                j + side,
+                48,
+            )
+        for _ in range(rand.randint(3, 5)):
+            x = rand.choice(SIDES) * rand.uniform(0.37, 0.96)
+            v = rand.uniform(0.46, 0.81)
+            dx = -x * rand.uniform(0.46, 1.41)
+            dv = rand.uniform(-0.112, 0.117)
+            phase = rand.uniform(0, tau)
+            strand(x, v, dx, dv, rand.uniform(0.095, 0.163), phase, 25)
+            for _ in range(rand.randint(1, 3)):
+                t = rand.uniform(0.26, 0.87)
+                strand(
+                    x + t * dx,
+                    v + t * dv,
+                    dx * rand.uniform(0.17, 0.52),
+                    rand.uniform(-0.066, 0.064),
+                    rand.uniform(0.039, 0.118),
+                    phase + t,
+                    13,
+                )
+
+        g.mesh("Albedo filaments", ZERO, fibre, pts, threads, smooth=True)
+
+    oval("Core", (0, 0, h - 5.73), (2.51, 2.63, 1.47), pith)
+
+
+def _torn_peel(peel, zest, pith, fibre):
+    # One rind torn open across the equator but still attached at the back.
+    # b is latitude on the unpeeled fruit. The free edges spring out at
+    # different angles. Keep the underside in its original seat in the bowl.
+    rand = Random(g.seed)
+
+    def notch(x, w):
+        return exp(-(abs(x / w) ** 1.6))
+
+    verts = []
+    fringe = bpy.data.curves.new("Broken pith", "CURVE")
+    fringe.dimensions = "3D"
+    fringe.bevel_depth = 0.06
+    fringe.bevel_resolution = 0
+    fringe.use_fill_caps = True
+    fringe.materials.append(fibre)
+    g.attach(bpy.data.objects.new("Broken pith", fringe))
+
+    indices = {}
+    faces = []
+    slots = []
+    n = 576
+    steps = 39
+    lip = 9
+    rows = 2 * steps + lip
+
+    def vertex(p):
+        # Join the two halves at the back and close each pole.
+        key = tuple(round(c, 4) for c in p)
+        if key not in indices:
+            indices[key] = len(verts)
+            verts.append(p)
+        return indices[key]
+
+    for upper in (False, True):
+        strips = []
+        for j in range(n):
+            a = (j / n - 0.5) * tau
+            front = max(0, min(1, (cos(a) + 0.70) * 2.38))
+            side = abs(sin(a))
+            if upper:
+                # A short tongue over the crown and two longer curled ears.
+                b = (
+                    1.235
+                    - 0.72 * side**2.28
+                    + 0.086 * sin(4 * a + 1.1)
+                    + 0.033 * cos(9 * a)
+                    + 0.047 * notch(a - 0.28, 0.14)
+                    + 0.56 * notch(a + 1.13, 0.134)
+                    + 0.47 * notch(a - 1.38, 0.112)
+                    - 0.23 * notch(a - 0.92, 0.21)
+                )
+                tip = min(1.377, b)
+                flare = front * (1.59 + side * 2.72 + 1.29 * sin(4 * a + 1.2))
+            else:
+                b = (
+                    -0.037
+                    + 0.13 * side**2
+                    + 0.14 * sin(3 * a - 0.57)
+                    + 0.036 * cos(11 * a + 1)
+                    - 0.41 * notch(a + 0.94, 0.094)
+                    - 0.48 * notch(a - 0.55, 0.162)
+                    - 0.29 * notch(a - 1.56, 0.089)
+                )
+                tip = b
+                flare = front * (1.44 + 1.36 * side + 1.37 * sin(4 * a + 2.05))
+            tip = front * tip + (1 - front) * 0.14
+            tip += (
+                front
+                * (0.53 if upper else 0.89)
+                * (
+                    0.026 * sin(36 * a + upper)
+                    + 0.018 * cos(65 * a - 1.2)
+                    + 0.014 * sin(132 * a + upper)
+                    + rand.uniform(-0.015, 0.015)
+                )
+            )
+            pole = pi / 2 if upper else -pi / 2
+            outer = []
+            inner = []
+            for step in range(steps + 1):
+                b = pole + (tip - pole) * (step / steps)
+                norm = V((sin(a) * cos(b), -cos(a) * cos(b), sin(b)))
+                p = V(peel(a / tau, b / pi + 0.5))
+                if upper:
+                    p += norm * (flare * cos(b) ** 1.32)
+                    p.z += front * (4.23 - 0.83 * sin(3 * a)) * sin(2 * b) * cos(b) ** 0.27
+                else:
+                    p += norm * (flare * max(0, (b + 1.31) / 1.51) ** 3.45)
+
+                thick = 2.14 + (0.108 * cos(a * 13 + b * 2) + 0.064 * sin(a * 37 + b * 8)) * cos(b)
+                inner.append(p - norm * thick)
+                outer.append(p)
+            # Close the cross section, with a thin orange flavedo and the
+            # much deeper white sponge. Splinters run in the tear direction.
+            strip = outer
+            free = V((-sin(a) * sin(b), cos(a) * sin(b), cos(b))) * (-1 if upper else 1)
+            high = 0.34 + 0.25 * sin(49 * a) + 0.13 * cos(89 * a) + rand.uniform(-0.15, 0.26)
+            for cut in range(1, lip):
+                t = cut / lip
+                tuft = high + rand.uniform(-0.19, 0.21)
+                root = outer[-1].lerp(inner[-1], t) + free * (front * tuft * sin(pi * t))
+                strip.append(root)
+                if cut >= 4 and front > 0.5 and rand.random() < 0.13:
+                    delta = (
+                        free + V((cos(a), sin(a), 0)) * rand.uniform(-0.93, 0.93)
+                    ) * rand.uniform(0.35, 1.27)
+                    radius = rand.uniform(0.035, 0.087) / fringe.bevel_depth
+                    sliver = fringe.splines.new("POLY")
+                    sliver.points.add(5)
+                    for c, pt in enumerate(sliver.points):
+                        u = c / 5
+                        pt.co = (*(root + u * delta + norm * (0.14 * sin(4.8 * u))), 1)
+                        pt.radius = radius * (0.08 + 0.92 * sin(pi * u) ** 0.56)
+            strip.extend(reversed(inner))
+            strips.append((front, strip))
+        for j, (front, strip) in enumerate(strips):
+            other, nxt = strips[(j + 1) % n]
+            for row in range(rows):
+                if not (front or other) and steps <= row < steps + lip:
+                    continue
+                face = tuple(
+                    dict.fromkeys(
+                        vertex(p) for p in (strip[row], nxt[row], nxt[row + 1], strip[row + 1])
+                    )
+                )
+                faces.append(face[::-1] if upper else face)
+                slots.append(int(row >= steps + 2))
+    shell = g.mesh("Split rind", ZERO, zest, verts, faces, smooth=True)
+    shell.data.materials.append(pith)
+    shell.data.polygons.foreach_set("material_index", slots)
+
+
+def _scar(i, h):
+    # Irregular cork flanges around a desiccated stub. The solo fruit's
+    # support mesh also drives its roll, so leave those vertices untouched.
+    dry = finish("Cork", "#472311", "#965425", 2.1, (2, 2, 1), 0.71, height=0.12)
+    ring = oval("Stalk button", (0, 0, h - 3.28), (3.77, 3.4, 1.03), dry)
+    stem = rod((0, 0, h - 3), (cos(i), sin(i), h + 0.7 * sin(i)), 1.29, dry, "Snapped stem", 0.94)
+    oval("Blossom scar", (0, 0, 3.55 - h), (1.6, 1.74, 0.8), dry)
+    if i == 8:
+        return
+    for p in ring.data.vertices:
+        x, y, z = p.co
+        a = atan2(y, x)
+        lobes = 0.81 + 0.106 * sin(5 * a + i) + 0.067 * cos(3 * a - i) + 0.053 * sin(11 * a)
+        p.co = (x * lobes, y * lobes, z * (0.78 + 0.12 * cos(6 * a)) + 0.14 * sin(7 * a + i))
+    for p in stem.data.vertices:
+        a = atan2(p.co.y, p.co.x)
+        p.co.x *= 0.78 + 0.11 * cos(7 * a + i)
+        p.co.y *= 0.71 + 0.13 * sin(9 * a)
+        if p.co.z > 0:
+            p.co.z *= 0.43 + 0.23 * sin(3 * a + i) + 0.09 * sin(11 * a)
+    k.bevel(stem, 0.081)
 
 
 def fruit(i, peeled=False):
@@ -1075,206 +1519,13 @@ def fruit(i, peeled=False):
         return d * sin(a), -d * cos(a) * (1 + 0.039 * cos(i)), z
 
     if peeled:
-        pith = finish("Spongy albedo", "#e8c987", "#fff9db", 2.34, rough=0.79, height=0.57)
-        sh = Shader(pith)
-        cells = sh.node("TexVoronoi")
-        sh.set(cells.inputs[0], sh.node("TexCoord").outputs["Object"])
-        sh.set(cells.inputs["Scale"], 2.54)
-        sh.set(sh.tree.nodes["Bump"].inputs["Height"], cells.outputs[0])
-        sh.set(sh.tree.nodes["Bump"].inputs["Strength"], 0.69)
-        fibre = finish("Loose fibres", "#edd5ae", "#fff6e3", 2.1, rough=0.66, height=0.043)
-        sh = Shader(fibre)
-        sh.set(sh.tree.nodes["Principled BSDF"].inputs["Transmission Weight"], 0.27)
-        # Scattering distances in metres in the rendered scene. Both
-        # surfaces share the dry cuticle. The sacs push it up from below.
-        pulp = finish("Endocarp", "#db4700", "#ef4c00", 0.5, rough=0.48, height=0.015)
-        sh = Shader(pulp)
-        bs = sh.tree.nodes["Principled BSDF"]
-        bs.subsurface_method = "RANDOM_WALK"
-        for key, val in [
-            ("Subsurface Weight", 0.69),
-            ("Subsurface Radius", (1.0, 0.409, 0.14)),
-            ("Subsurface Scale", 0.0036),
-            ("Specular IOR Level", 0.254),
-            ("Coat Weight", 0),
-        ]:
-            sh.set(bs.inputs[key], val)
-        values = sh.node("SeparateXYZ")
-        sh.set(values.inputs[0], sh.node("Attribute", attribute_name="Vesicles").outputs["Vector"])
-        juice, edge_light, fold = values.outputs
-        color = colour(sh, k.lin("#d73e01"), juice, "#fd6301")
-        color = colour(sh, color, edge_light, "#ff951c")
-        color = colour(sh, color, fold, "#942405")
-        sh.set(bs.inputs[0], color)
-        sh.set(bs.inputs["Roughness"], sh.math("MULTIPLY_ADD", juice, -0.167, 0.543))
-        vein = finish("Fibrous vein", "#db721a", "#ffbc59", 1.6, rough=0.59, height=0.012)
-        count = 10
-
-        def edge(j):
-            a = j * tau / count
-            return a + 0.056 * sin(4 * a + 0.19) + 0.03 * sin(2 * a)
-
-        for j in range(count):
-
-            def wedge(u, v, offset=0):
-                a = 0.5 * (edge(j) + edge(j + 1)) + 0.037 * sin(pi * v + 0.33)
-                b = (v - 0.5) * pi
-                k = cos(tau * u)
-                radius = r - 2.42 + 0.41 * sin(j * 3.14 + 0.5) + 0.34 * sin(j * 9.83 + 3 * v)
-                radial = radius * (0.52 + 0.48 * (1 if k > 0 else -1) * abs(k) ** 0.71)
-                d = cos(b) * radial
-                w = d * (0.5 * (edge(j + 1) - edge(j))) * sin(tau * u) * 1.15
-                z = (h - 2.08 + 0.53 * cos(j * 7)) * sin(b) - 2.14 * exp(-((d / 4.21) ** 2)) * sin(
-                    b
-                )
-                d += cos(b) * offset
-                z += sin(b) * offset
-                return V((d * sin(a) + w * cos(a), -d * cos(a) + w * sin(a), z))
-
-            # More cuts across the visible face. The growing end of a sac
-            # is broader. Stagger the rows and follow the radial fan.
-            exposed = j not in (4, 5)
-            samples = 192 if exposed else 40
-            depth = 132 if exposed else 40
-            detail = []
-
-            def skin(u, v):
-                if not exposed:
-                    detail.extend((0.39, 0, 0))
-                    return wedge(u, v)
-                u = u - 0.5
-                u = 0.44 * u + 0.28 * (2 * u) ** 9
-                q = abs(u)
-                length = cos(pi * (v - 0.5))
-                fan = (
-                    61 * u * (0.69 + 0.31 * length)
-                    + 0.25 * sin(28 * v + u * 27 + j)
-                    + 0.17 * sin(14 * v + u * 101 - j)
-                    + 0.085 * sin(88 * v + 147 * u + j)
-                )
-                row = round(fan)
-                along = (
-                    v * (13.4 + 1.64 * sin(37.13 * row + j))
-                    + 0.29 * sin(21 * v + row)
-                    + 0.451 * sin(5.34 * row + j)
-                    + 0.095 * sin(151 * u + 24 * v)
-                )
-                t = along % 1
-                width = 0.54 * (0.61 + 0.78 * t)
-                swell = max(0, 1 - ((fan - row) / width) ** 2 - (2 * t - 1) ** 2) ** 0.63
-                swell *= max(0, min(1, 2 * length)) * max(0, min(1, (0.18 - q) * 28))
-                pale = exp(-(((q - 0.125) / 0.014) ** 2)) * 0.47
-                groove = max(0, min(1, (q - 0.131) * 29))
-                detail.extend((swell, pale, groove))
-                return wedge(u, v, swell * 0.14)
-
-            segment = surface("Membrane over sacs", pulp, samples, depth, skin, True)
-            segment.data.attributes.new("Vesicles", "FLOAT_VECTOR", "POINT").data.foreach_set(
-                "vector", detail
-            )
-            if j not in (0, 1, 8, 9):
-                continue
-            for i in range(5):
-                base = 0.48 + 0.06 * i + 0.024 * sin(i * 4 + j)
-                side = (-1) ** (i + j)
-
-                def vessel(t):
-                    u = side * (
-                        0.125 - 0.085 * t + 0.006 * sin(6 * t + j + i) + 0.002 * sin(17 * t)
-                    )
-                    return wedge(u, base + t * (0.093 + 0.036 * cos(i + j)), 0.084)
-
-                linework("Vein", vessel, 0.033, vein, 28, True)
-            for side in (-1, 1):
-                begin = 0.51 + 0.105 * sin(5 * j + side)
-                end = 0.91 + 0.065 * sin(12 * j + side)
-                linework(
-                    "Seam",
-                    lambda t: wedge(
-                        side * (0.145 + 0.009 * sin(9 * t + j)), begin + (end - begin) * t, 0.097
-                    ),
-                    0.094 + 0.025 * cos(j * 2 + side),
-                    fibre,
-                    37,
-                    True,
-                )
-            for a, b, c in {
-                0: [(0.058, 0.62, 0.79)],
-                1: [(-0.072, 0.57, 0.86), (-0.067, 0.71, 0.78)],
-                8: [(0.09, 0.64, 0.74)],
-                9: [(0.008, 0.47, 0.73), (-0.077, 0.78, 0.939)],
-            }[j]:
-
-                def thread(t):
-                    u = (
-                        a
-                        + 0.024 * sin(t * 6 + j)
-                        + 0.006 * sin(19 * t + j * 4)
-                        + 0.003 * sin(41 * t)
-                    )
-                    return wedge(u, b + (c - b) * t, 0.13 + 0.046 * sin(11 * t + j))
-
-                linework("Pith strand", thread, 0.095 + 0.019 * cos(22 * b), fibre, 32, True)
-        oval("Pith heart", (0, 0, h - 4.02), (3.02, 2.86, 1.63), pith)
-
-        def tear(u):
-            a = tau * u
-            b = atan2(sin(a), cos(a))
-            return min(
-                1,
-                0.386
-                + 0.34 * (1 - cos(a))
-                + 0.069 * sin(4 * a + 1.7)
-                + 0.034 * sin(9 * a)
-                + 0.016 * sin(17 * a + 0.34)
-                + 0.007 * sin(48 * a)
-                + 0.006 * sin(119 * a)
-                - 0.162 * exp(-(((b + 0.14) / 0.065) ** 2))
-                - 0.081 * exp(-(((b - 0.73) / 0.05) ** 2)),
-            )
-
-        def flap(u, v):
-            return V(peel(u, v * tear(u)))
-
-        surface("Torn peel", m, 384, 52, flap, True)
-
-        def lining(u, v):
-            t = tear(u)
-            a = tau * u
-            q = V(peel(u, t - v * 0.125))
-            return q.normalized() * (
-                q.length - 1.81 - 0.28 * sin(a * 11 + v * 4) - 0.18 * cos(82 * a + 12 * v)
-            )
-
-        surface("Inside rind", pith, 384, 16, lining, True)
-
-        def torn(u, v):
-            a = tau * u
-            t = flap(u, 1)
-            return t.lerp(lining(u, 0), v) + V(
-                (0, 0, (0.29 + 0.23 * sin(a * 49 + v) + 0.18 * cos(a * 89 - v * 5)) * sin(pi * v))
-            )
-
-        surface("Ragged lip", pith, 512, 7, torn, True)
-        for j in range(31):
-            a = 0.19 * sin(2.39 * j)
-            linework(
-                "Torn fibre",
-                lambda t: (
-                    torn(a + 0.0017 * t, 0.66 + 0.31 * t)
-                    + V((0, 0, t * (0.44 + 0.53 * sin(9 * j))))
-                ),
-                0.091,
-                fibre,
-                7,
-                True,
-            )
+        pith = _pith()
+        fibre = finish("Albedo threads", "#d3a66f", "#ffedc7", 3.81, rough=0.73, height=0.085)
+        _segments(peel, h, pith, fibre)
+        _torn_peel(peel, m, pith, fibre)
     else:
         surface("Mandarin", m, 128, 78, peel, True)
-        # A small, dried disc with a broken stalk, no calyx blades.
-        oval("Stalk button", (0, 0, h - 3.28), (3.77, 3.4, 1.03), tea)
-        rod((0, 0, h - 3), (cos(i), sin(i), h + 0.7 * sin(i)), 1.29, walnut, "Snapped stem", 0.94)
-        oval("Blossom scar", (0, 0, 3.55 - h), (1.6, 1.74, 0.8), tea)
+    _scar(i, h)
 
 
 def bowl():

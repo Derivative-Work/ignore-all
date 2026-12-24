@@ -2715,3 +2715,39 @@ The human asked: "make 44 end with a hold where the text is completely horizonta
   - The old render moved to `archive/m4/44_before_hold/motion44/` (README).
   - The new one renamed to `scratch/livetest/motion44/`, where `scripts/livetest_cut.py` and `m4_cut.py` find it.
   - The live test's upload (`edit/livetest/`) still has the old 44 until it is made again.
+
+## 109. 2026-12-24 — The tangerines against a generated reference (Codex m4_13; human interventions 40)
+
+The human asked to "generate a reference image of a partially peeled tangerine and see if it can be used to improve the
+rendered look". The reference is production log 107's `ref_tangerine`.
+
+- **Codex** (GPT-6.3 Astra, Extra High), resuming the verse 1 session: `scratch/codex/run_m4_13.sh`.
+  - Brief `log/prompts/codex/m4_13_tangerines.md`, with `ref_tangerine_s101`, `ref_tangerine_s103` and the old close-up
+    `assets/gen/blender/m3/verse1_1080/p_tangerines.png` attached.
+  - Its answer, verbatim: `log/codex/m4_13_tangerines_answer.md`. Events in `scratch/codex/m4_13.jsonl`.
+  - 09:57 to 10:15.
+- **The change** (`blender/lib/gr_puppet.py` `fruit()`; the library rebuilt, `assets/gen/blender/lib/puppet.blend`, the
+  old one kept as `puppet_r1.blend`, which every M3 render came from):
+  - **Rind:** finer oil-gland dimples, with depth, colour and roughness tied together, so the pores break up the sheen
+    instead of each catching a highlight. Uneven orange, warmer shoulders, small blemishes, a dry brown stalk scar.
+  - **Peel:** petals curling back on their own, ragged, 2 to 3 mm thick, with a porous white lining through the torn
+    edge.
+  - **Segments:** eleven modelled crescents with sunken seams, long juice sacs and subsurface scattering.
+  - **Pith:** branching fibres across the segments, and broken fibres along the tears.
+  - All of it is procedural, with no pixels from the reference. The rolling fruit's mesh, which sets its height on the
+    table in 52, and every animation are unchanged.
+  - Polygons: the fruit 322,384 → 287,602; the peeled one 236,032 → 201,250.
+- **Renders** through `scripts/codex_gpu.sh` (`tgr_*`, 10 calls, in `log/render_logs/codex_gpu.tsv`):
+  - tests, then the six views at 1920x1080 and 256 samples → `assets/gen/blender/m4/tangerine_r2/`: `p_tangerines`,
+    `8_089`, `9_083`, `9a_227`, `52_041` and `52_062`;
+  - 146 s in all, GPU 2.6 Wh, UPS 6.8 Wh (`log/render_logs/codex_tgr_*`); peak RAM 4.1 GB, video memory 4.4 GB.
+- **Codex's checks:** the six renders' size, samples and green pixels; no fruit through another or through the glass;
+  the M3 stills unchanged against their checksums.
+- **Checked by the agent:**
+  - The diff: geometry and shading only, no network or file access added.
+  - `review/m4/tangerine_ab.jpg` (Codex's sheet, the old still beside the new in each view).
+  - The close-up enlarged. The peel now has thickness, a white lining and petals turned back. The segments glow, with
+    pith threads across them. The rind no longer catches a white highlight on every pore. The pith net is still more
+    regular than the reference's, like crazed glaze, and the finest fibres vanish in the wide shots (Codex says the same).
+- **Not yet in the picture:** verse 1's shots with fruit (8 to 12, 52 and the close-ups) are still M3's renders from the
+  old library. Taking the new fruit means rendering them again; if the human keeps the old, `puppet_r1.blend` goes back.
