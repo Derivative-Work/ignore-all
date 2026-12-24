@@ -37,9 +37,23 @@ def warm(body,portrait=True):
         centre=(eye.max(0)+eye.min(0))/2
         size=(np.ptp(eye[:,0])+np.ptp(eye[:,2]))/.058
         x,y,z=((v-centre)/size).T
-        a=body.data.attributes.new('VisiblePortrait','FLOAT','POINT')
-        a.data.foreach_set('value',((y<.043)&(z>-.111)&(z<.071)&
-                                   (abs(v[:,0])<.081*size)).astype('f'))
+        # Discrete per-polygon zones survive subdivision without interpolating
+        # a cheek into a nose. Only the first-hit diagnostic material reads them.
+        mesh=body.data
+        indices=np.empty(len(mesh.loops),'i')
+        starts=np.empty(len(mesh.polygons),'i')
+        mesh.loops.foreach_get('vertex_index',indices)
+        mesh.polygons.foreach_get('loop_start',starts)
+        def mean(q):
+            return np.add.reduceat(q[indices],starts)/np.diff(np.r_[starts,len(indices)])
+        X,Y,Z=mean(v[:,0]/size),mean(y),mean(z)
+        area=(Y<.043)&(Z>-.111)&(Z<.071)&(abs(X)<.081)
+        eye=(abs(X)>.014)&(abs(X)<.049)&(Z>-.016)&(Z<.019)
+        bridge=(abs(X)<=.014)&(Z>-.044)&(Z<.006)
+        mouth=(abs(X)<.026)&(Z>-.084)&(Z<=-.044)
+        zones=np.select([eye&(X<0),eye,bridge,mouth],[2,3,4,5],default=1)
+        a=mesh.attributes.new('VisiblePortrait','FLOAT','FACE')
+        a.data.foreach_set('value',(area*zones).astype('f'))
 
 def fit(c,number):
     rig=next(o for o in c.all_objects if o.type=='ARMATURE')

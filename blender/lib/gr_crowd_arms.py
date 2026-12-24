@@ -152,8 +152,13 @@ def target(p,side,name):
         if name=='lap' or (name in ('call','pump','cradle','toast') and not hero):
             knee=p.at(side+'Leg')
             thigh=p.at(side+'UpLeg')
-            return frame(thigh.lerp(knee,.58)+V((.018*s,0,.101)),
-                         (.3*s,.2,-1),(-.24*s,-1,-.19),(-s,.2,.37),-.03,.075,'cloth')
+            # A full skirt rises above the thighs. Support the heel of
+            # the glove on the pleats, with the elbow outside the skirt.
+            if p.skirt:
+                return frame(thigh.lerp(knee,.66)+V((.023*s,0,.267)),
+                             (.71*s,.21,-1),(-.41*s,-1,-.50),(-s,.36,.31),-.03,.09,'cloth')
+            return frame(thigh.lerp(knee,.63)+V((.005*s,0,.124)),
+                         (.3*s,.2,-1),(-.16*s,-1,-.13),(-s,.2,.29),-.03,.075,'cloth')
     if name=='clap':
         # At impact both wrists use the same plane. Different trajectories
         # on recoil, with the dominant hand moving a little further.

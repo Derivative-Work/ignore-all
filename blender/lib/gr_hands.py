@@ -158,7 +158,9 @@ def solo(actor,side,goal,direction,thumb,style,life,close=0,offset=None):
     pos=V(goal)
     for j in range(3 if offset is not None else 1):
         grip=T(pos)@plane(direction,thumb)@relative.inverted()@T(-a)
-        actor.reach(side,grip,.067,.15,.18 if style=='reach' else .42,.035,-Z-.14*actor.forward)
+        pole=getattr(actor,'point_pole',None) if style=='point' else None
+        actor.reach(side,grip,.067,.15,.18 if style=='reach' else .42,.035,
+                    pole if pole is not None else -Z-.14*actor.forward)
         wrist(actor,side,direction,thumb,40 if style=='reach' else 26)
         fingers(actor.bones,side,style,0,life,release=close,actor=actor)
         if offset is not None:

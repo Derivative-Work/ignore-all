@@ -2203,3 +2203,35 @@ On Codex m4_10's passes (production log 99). Round 3 moved to `archive/m4/hybrid
   from first frame to last. The four takes differ little; s100 goes to the human (decisions 43).
 - **For the rollout:** a clip whose faces are hidden or turned in its first frame, or that runs past about two seconds, gets
   keyframes made the same way.
+
+## 101. 2026-12-23 — Codex m4_11: the hybrid's passes for every shot with people, and 50's plate
+
+- **Run:** `bash scratch/codex/run_m4_11.sh` (the club session; prompt `log/prompts/codex/m4_11_rollout.md` with
+  `review/m4/arms_fixed.jpg`), 2026-12-23 16:25 to 2026-12-24 00:05, exit 0. Answer `log/codex/m4_11_rollout_answer.md`.
+  568.8M input tokens (561.7M cached), 899k output.
+- **GPU through the wrapper:** 29 calls in `log/render_logs/codex_gpu.tsv`: 26 ended 0 and 3 ended 1 (two in 25, one in 50),
+  each done again. 20 power logs (`log/render_logs/codex_house*`; a job run again under the same name adds to its log):
+  33,382 s, GPU 1,169.0 Wh, UPS 2,867.5 Wh. Codex counts 7 h 19 min of wrapper time, peak RAM 15.6 GiB, video memory
+  6.2 GiB. None of the runs was stopped by its own time limit this time.
+- **Out:** 18 new clips in `assets/gen/blender/m4/hybrid/<clip>/` (beauty, depth with `guides.json`, people, ids with
+  `ids.json`), 2,294 frames: 3, 5, 6, 7, 14, 15a, 15b, 22, 25, 32, 33, 35, 51b (local 295–387), 51c (62–107), 51d (201–247),
+  51e (388–438, the watch cuts), 54, 55. 51a is unchanged. `manifest.json` gives each clip's frames, named guests, face
+  heights, and the frames where each named guest's face is hidden or clear, with suggested keyframes. Report
+  `review/m4/hybrid_report.md`; sheet `review/m4/hybrid_all.jpg`.
+- **Flags, per Codex:** no clear face anywhere in 3, 5, 7, 15b, 22 or 51c–e (the owner from behind; her hand); 6 has nobody
+  in frame (empty masks); 54 and 55 show only the backs of heads.
+- **50's plate:** `assets/gen/blender/m4/plates/50/motion_r2/`, 106 frames at 960x540 like the first, with the stand-in and
+  the reflected light rectangle taken out of every ray but the camera's. The first plate stays in place.
+- **Changes, per Codex:** resting hands sat 15 cm inside the skirts in 25 and were refitted; 5's elbow crossed in front of
+  the pointing fingertip from the low camera and was moved behind the hand; the near depth range was widened in 5 and 15a;
+  33's first 11 frames were made again. Old passes it replaced were moved to `scratch/hybrid/` (`mv --no-clobber`), not
+  deleted.
+- **Code:** new `blender/hybrid_faces.py`; changed `club_hybrid.py`, `hybrid_review.py`, `poster_clean.py`,
+  `lib/gr_crowd_arms.py`, `lib/gr_hands.py`, `lib/gr_hybrid_mattes.py`, `lib/gr_hybrid_scenes.py`, `lib/gr_seated_hands.py`,
+  `lib/gr_show_skin.py`. Checked: no subprocess, network or file deletion; nothing written outside its folders.
+- **Checks by the agent:** no green in 14, 15a, 25, 33, 51b, 54, 55 or 50's new plate. Green in 3, 5, 6, 7, 15b, 22, 32, 35
+  and 51c–e is the probe's LED: none of it on a person except at mask edges where the LED shows between her fingers (15b,
+  up to 132 px at frame 78) or past her sleeve (51c–e, 7 px).
+- **Agent's tools for the hybrid:** `scripts/m4_guided.py` takes an entry's `start` (a clip numbered by its shot's local
+  frames, as 51b from 295), and `scripts/m4_hybrid.py prep` defaults to the clip's own first frame.
+- **Next:** the hybrid, clip by clip, with keyframes from the manifest.

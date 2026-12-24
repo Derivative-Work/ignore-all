@@ -249,3 +249,61 @@
 2026-12-23T14:37:39-05:00	2026-12-23T14:40:43-05:00	0	arms_15a	blender/club_hybrid.py	job=arms_15a views=15a picks=30,88 mode=beauty studies=yes out=scratch/arms/arms_15a device=gpu
 2026-12-23T14:42:56-05:00	-	started	arms_rest	blender/club_hybrid.py	job=arms_rest views=51a roles=7,17 picks=40 mode=beauty studies=yes width=1440 spp=48 out=scratch/arms/arms_rest device=gpu
 2026-12-23T14:42:56-05:00	2026-12-23T14:43:37-05:00	0	arms_rest	blender/club_hybrid.py	job=arms_rest views=51a roles=7,17 picks=40 mode=beauty studies=yes width=1440 spp=48 out=scratch/arms/arms_rest device=gpu
+2026-12-23T16:28:42-05:00	-	started	house14	blender/club_hybrid.py	job=house14 views=14 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T16:28:42-05:00	2026-12-23T16:48:17-05:00	0	house14	blender/club_hybrid.py	job=house14 views=14 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T16:48:44-05:00	-	started	house15a33	blender/club_hybrid.py	job=house15a33 views=15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T16:48:44-05:00	2026-12-23T17:43:12-05:00	0	house15a33	blender/club_hybrid.py	job=house15a33 views=15a,33 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T17:43:28-05:00	-	started	house51b	blender/club_hybrid.py	job=house51b views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T17:43:28-05:00	2026-12-23T18:04:28-05:00	0	house51b	blender/club_hybrid.py	job=house51b views=51b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:06:00-05:00	-	started	house25	blender/club_hybrid.py	job=house25 views=25 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:06:00-05:00	2026-12-23T18:06:08-05:00	1	house25	blender/club_hybrid.py	job=house25 views=25 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:06:26-05:00	-	started	house25	blender/club_hybrid.py	job=house25 views=25 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:06:26-05:00	2026-12-23T18:06:57-05:00	1	house25	blender/club_hybrid.py	job=house25 views=25 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:07:28-05:00	-	started	house25	blender/club_hybrid.py	job=house25 views=25 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:07:28-05:00	2026-12-23T18:22:12-05:00	0	house25	blender/club_hybrid.py	job=house25 views=25 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:24:14-05:00	-	started	house33in	blender/club_hybrid.py	job=house33in views=33 frames=1:11 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:24:14-05:00	2026-12-23T18:27:53-05:00	0	house33in	blender/club_hybrid.py	job=house33in views=33 frames=1:11 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:28:01-05:00	-	started	house25fit	blender/club_hybrid.py	job=house25fit views=25 picks=1,73,125 mode=beauty out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:28:01-05:00	2026-12-23T18:29:30-05:00	0	house25fit	blender/club_hybrid.py	job=house25fit views=25 picks=1,73,125 mode=beauty out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:29:34-05:00	-	started	house35	blender/club_hybrid.py	job=house35 views=35 picks=135,142 mode=beauty out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:29:34-05:00	2026-12-23T18:31:57-05:00	0	house35	blender/club_hybrid.py	job=house35 views=35 picks=135,142 mode=beauty out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:32:17-05:00	-	started	house35	blender/club_hybrid.py	job=house35 views=35 picks=135,142 mode=guides out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:32:17-05:00	2026-12-23T18:34:29-05:00	0	house35	blender/club_hybrid.py	job=house35 views=35 picks=135,142 mode=guides out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:34:41-05:00	-	started	house25fit	blender/club_hybrid.py	job=house25fit views=25 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:34:41-05:00	2026-12-23T18:49:10-05:00	0	house25fit	blender/club_hybrid.py	job=house25fit views=25 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:49:13-05:00	-	started	house35	blender/club_hybrid.py	job=house35 views=35 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T18:49:13-05:00	2026-12-23T19:31:12-05:00	0	house35	blender/club_hybrid.py	job=house35 views=35 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T19:31:36-05:00	-	started	house54	blender/club_hybrid.py	job=house54 views=54 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T19:31:36-05:00	2026-12-23T20:08:43-05:00	0	house54	blender/club_hybrid.py	job=house54 views=54 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T20:08:46-05:00	-	started	house55	blender/club_hybrid.py	job=house55 views=55 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T20:08:46-05:00	2026-12-23T20:23:00-05:00	0	house55	blender/club_hybrid.py	job=house55 views=55 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T20:23:27-05:00	-	started	house3	blender/club_hybrid.py	job=house3 views=3 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T20:23:27-05:00	2026-12-23T20:47:55-05:00	0	house3	blender/club_hybrid.py	job=house3 views=3 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T20:48:01-05:00	-	started	house5	blender/club_hybrid.py	job=house5 views=5 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T20:48:01-05:00	2026-12-23T21:16:31-05:00	0	house5	blender/club_hybrid.py	job=house5 views=5 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:16:35-05:00	-	started	house6	blender/club_hybrid.py	job=house6 views=6 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:16:35-05:00	2026-12-23T21:27:28-05:00	0	house6	blender/club_hybrid.py	job=house6 views=6 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:27:31-05:00	-	started	house7	blender/club_hybrid.py	job=house7 views=7 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:27:31-05:00	2026-12-23T21:43:41-05:00	0	house7	blender/club_hybrid.py	job=house7 views=7 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:46:14-05:00	-	started	house15az	blender/club_hybrid.py	job=house15az views=15a mode=guides out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:46:14-05:00	2026-12-23T21:54:25-05:00	0	house15az	blender/club_hybrid.py	job=house15az views=15a mode=guides out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:54:29-05:00	-	started	house5point	blender/club_hybrid.py	job=house5point views=5 picks=1,15,23,49,81 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:54:29-05:00	2026-12-23T21:56:06-05:00	0	house5point	blender/club_hybrid.py	job=house5point views=5 picks=1,15,23,49,81 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:56:09-05:00	-	started	house22	blender/club_hybrid.py	job=house22 views=22 picks=1,189,382 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:56:09-05:00	2026-12-23T21:56:44-05:00	0	house22	blender/club_hybrid.py	job=house22 views=22 picks=1,189,382 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:56:47-05:00	-	started	house32	blender/club_hybrid.py	job=house32 views=32 picks=1,17,43,86 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:56:47-05:00	2026-12-23T21:57:50-05:00	0	house32	blender/club_hybrid.py	job=house32 views=32 picks=1,17,43,86 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:58:08-05:00	-	started	house5point	blender/club_hybrid.py	job=house5point views=5 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T21:58:08-05:00	2026-12-23T22:25:30-05:00	0	house5point	blender/club_hybrid.py	job=house5point views=5 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T22:25:33-05:00	-	started	house22	blender/club_hybrid.py	job=house22 views=22 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T22:25:33-05:00	2026-12-23T23:02:47-05:00	0	house22	blender/club_hybrid.py	job=house22 views=22 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T23:02:52-05:00	-	started	house32	blender/club_hybrid.py	job=house32 views=32 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T23:02:52-05:00	2026-12-23T23:13:16-05:00	0	house32	blender/club_hybrid.py	job=house32 views=32 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T23:13:35-05:00	-	started	house15b	blender/club_hybrid.py	job=house15b views=15b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T23:13:35-05:00	2026-12-23T23:31:30-05:00	0	house15b	blender/club_hybrid.py	job=house15b views=15b out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T23:31:33-05:00	-	started	housewatch	blender/club_hybrid.py	job=housewatch views=51c,51d,51e out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T23:31:33-05:00	2026-12-23T23:51:02-05:00	0	housewatch	blender/club_hybrid.py	job=housewatch views=51c,51d,51e out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-23T23:51:16-05:00	-	started	house50	blender/poster_clean.py	job=house50 out=assets/gen/blender/m4/plates/50/motion_r2 device=gpu
+2026-12-23T23:51:16-05:00	2026-12-23T23:51:57-05:00	1	house50	blender/poster_clean.py	job=house50 out=assets/gen/blender/m4/plates/50/motion_r2 device=gpu
+2026-12-23T23:52:08-05:00	-	started	house50	blender/poster_clean.py	job=house50 out=assets/gen/blender/m4/plates/50/motion_r2 device=gpu
+2026-12-23T23:52:08-05:00	2026-12-23T23:59:13-05:00	0	house50	blender/poster_clean.py	job=house50 out=assets/gen/blender/m4/plates/50/motion_r2 device=gpu

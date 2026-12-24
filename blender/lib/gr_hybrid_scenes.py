@@ -6,7 +6,6 @@ import gr_kit as g
 import gr_band
 import gr_hybrid as look
 import gr_show_skin as skin
-import gr_club_inserts as dining
 import gr_seated_hands as hands
 import club_plates as cp
 from club_plates import club,k,voice
@@ -21,6 +20,7 @@ def vacant(opts):
     return sc
 
 def diner(ids,role,instance,jaw=None):
+    import gr_club_inserts as dining
     code=instance['audience']
     number=dining.GUESTS[code][0]
     c=instance.instance_collection
@@ -47,6 +47,9 @@ def seating(s):
 def inserts(opts,s):
     import club_inserts as ci
     sc=vacant(opts)
+    # gr_people binds the current scene's cloth and shadow on import.
+    import gr_club_inserts as dining
+    from gr_club_exit import open_jaw
     ci.sets=dining
     if s=='35':
         for name,tone in [('Call','royal'),('Toast','midnight'),('Listen','ink')]:
@@ -70,7 +73,13 @@ def inserts(opts,s):
             rig=next(o for o in c.all_objects if o.type=='ARMATURE')
             ci.diners.append(hands.Seated(rig,code,c))
         used.add(code)
-        diner(ids,role,person)
+        # The fitted lids, mouth and moustache follow this same shape key
+        # in the reverse. Bind it even in 25, where it stays closed.
+        jaw=open_jaw(person.instance_collection)
+        jaw.value=0.
+        guest=next(x for x in ci.diners if x.collection==person.instance_collection)
+        guest.vowel=jaw
+        diner(ids,role,person,jaw)
     if s=='35':
         look.show(sc,True)
         for o in sc.objects:
@@ -217,6 +226,9 @@ def performance(opts,s):
         else:look.cast.arm(actor)
         skin.warm(actor.skin,False)
         if s=='5':
+            # Rotate the elbow behind the pointing hand on the low reverse.
+            # Preserve the wrist path, finger curl, marks and timing.
+            actor.point_pole=cp.V((-.20,.55,.17))
             for obj in (actor.skin,actor.suit):
                 left=obj.vertex_groups.new(name='Pointing arm')
                 left.add([v.index for v in obj.data.vertices if v.co.x>.144 and v.co.z>.80

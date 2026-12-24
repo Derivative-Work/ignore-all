@@ -87,7 +87,7 @@ class Mattes:
         labels=im[:,:,names.index('B')]
         assert np.isfinite(labels).all() and np.array_equal(labels,np.rint(labels))
         assert z.shape==(w*9//16,w)
-        self.faces=im[:,:,names.index('G')]>.5
+        self.faces=np.rint(im[:,:,names.index('G')]).astype('uint8')
         return z,labels.astype('uint8')
 
     def frame(self,folder,view,f,span,opts):
@@ -115,6 +115,13 @@ class Mattes:
         rows,cols=np.nonzero(self.faces)
         faceids=labels[rows,cols]
         info['face_px']={self.names[i]:int(np.ptp(rows[faceids==i])+1) for i in codes if (faceids==i).any()}
+        info['portraits']={}
+        for i in np.unique(faceids):
+            if not i:continue
+            yy,xx=rows[faceids==i],cols[faceids==i]
+            info['portraits'][self.names[i]]=dict(
+                box=[int(xx.min()),int(yy.min()),int(xx.max()+1),int(yy.max()+1)],
+                zones=np.bincount(self.faces[yy,xx],minlength=6)[1:].tolist())
         info.update(pixels={self.names[i]:int(hist[i]) for i in codes},shades=int((raw==LAMP).sum()),
                     coupe=int(((raw>=DRINK)&(raw<LAMP)).sum()))
         grey(folder/'ids'/(path+'.png'),labels)
@@ -131,7 +138,9 @@ class Mattes:
             assert not labels[hidden].any()
             info.update(blocked=int(hidden.sum()),qa_s=round(time.time()-end,3))
         print('MATTES',info,flush=True)
-        (self.tmp/'measure'/(path+'_guides.json')).write_text(json.dumps(info,indent=2)+'\n')
+        dest=self.tmp/'measure'/(path+'_guides.json')
+        dest.with_suffix('.part').write_text(json.dumps(info,indent=2)+'\n')
+        dest.with_suffix('.part').replace(dest)
 
     def save(self,folder,view,span,opts):
         # Combine partial ranges when a cut has been split between jobs.

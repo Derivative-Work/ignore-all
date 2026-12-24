@@ -48,13 +48,14 @@ def crop(im):
     return im[8:712]
 
 
-def guide_video(folder, shot, frames, n, dest):
-    """The pass's frames 1..frames, cropped, padded with the last to n frames, as a lossless-ish H.264 at 24 fps."""
+def guide_video(folder, shot, frames, n, dest, start=1):
+    """The pass's frames start..start+frames-1, cropped, padded with the last to n frames, as a lossless-ish H.264 at 24 fps
+    (a clip that starts later in its shot, as 51b, numbers its passes by the shot's local frame: its entry's "start")."""
     if dest.exists():
         return dest
     with tempfile.TemporaryDirectory() as tmp:
         for i in range(n):
-            f = min(i + 1, frames)
+            f = start + min(i, frames - 1)
             cv2.imwrite(f"{tmp}/{i:04d}.png", crop(cv2.imread(str(ROOT / folder / f"{shot}_{f:03d}.png"))))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", str(FPS), "-i", f"{tmp}/%04d.png", "-c:v", "libx264",
                         "-crf", "4", "-pix_fmt", "yuv420p", str(dest)], check=True)
@@ -144,11 +145,11 @@ def main():
                 cv2.imwrite(str(ks), crop(cv2.imread(str(ROOT / "assets/gen/stills" / k["comp"] / f"{PICKS[k['comp']]}.png"))))
             keys.append((cc.upload_image(ks), k["frame_idx"], k.get("strength", 1.0)))
             kl += f"; `{ks.name}` at frame index {k['frame_idx']} (at {k.get('strength', 1.0)})"
-        depth = guide_video(c["depth"], shot, frames, n, ins / f"{cid}_depth_{n}.mp4")
+        depth = guide_video(c["depth"], shot, frames, n, ins / f"{cid}_depth_{n}.mp4", c.get("start", 1))
         shutil.copyfile(depth, COMFY_INPUT / f"ignore-all_{depth.name}")
         mask = None
         if c.get("attention_off") is not None:
-            mv = guide_video(c["mask"], shot, frames, n, ins / f"{cid}_mask_{n}.mp4")
+            mv = guide_video(c["mask"], shot, frames, n, ins / f"{cid}_mask_{n}.mp4", c.get("start", 1))
             # white on her, attention_off elsewhere
             off = ins / f"{cid}_mask_{n}_off{c['attention_off']}.mp4"
             if not off.exists():

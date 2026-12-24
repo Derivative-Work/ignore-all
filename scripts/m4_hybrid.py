@@ -56,7 +56,8 @@ def grown(mask, px):
     return cv2.dilate(mask, k)
 
 
-def prep(clip, frame=1):
+def prep(clip, frame=None):
+    frame = frame or int(frames(clip)[0].stem.split("_")[-1])  # the clip's first frame by default
     item = json.load(open(ROOT / "config/stills.json"))["items"][f"hyb_{clip}"]
     near_names = {r[len("guest_"):-len("_sheet")] for r in item.get("refs", [])}
     names = json.load(open(SRC / clip / "ids.json"))
@@ -134,7 +135,7 @@ def main():
     ap.add_argument("step", choices=["prep", "comp"])
     ap.add_argument("clip")
     ap.add_argument("--seeds", default="100,101")
-    ap.add_argument("--frame", type=int, default=1, help="prep: the frame whose masks to make (a keyframe's)")
+    ap.add_argument("--frame", type=int, help="prep: the frame whose masks to make (a keyframe's); default the clip's first")
     a = ap.parse_args()
     if a.step == "prep":
         prep(a.clip, a.frame)
