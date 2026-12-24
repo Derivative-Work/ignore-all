@@ -38,7 +38,13 @@ def score(p,f,start):
     if style=='toast':rest='cradle'
     if style=='fist':rest='hip'
     if style=='rest':return b,{'pocket':1.}
-    if i==19:
+    if repeat and i==20 and f>387:
+        # After the point, pick up the last three back-row claps.
+        keys=[(5.15,rest),(5.98,'clap'),(8.15,'clap'),(9.26,rest)]
+    elif repeat and i==6 and f>387:
+        # Match the falling V exactly, then answer the last syllable.
+        keys=[(4.68,'both'),(5.89,rest),(6.18,rest),(7.20,'both'),(7.65,'both'),(9.09,rest)]
+    elif i==19:
         keys=[(-1.1,rest),(-.22,'cup'),(.86,'cup'),(1.60,'clap'),(5.18,'clap'),(6.23,rest)]
     elif i==20:
         keys=[(-1.12,rest),(-.39,'clap'),(1.,'clap'),(2.,"point"),(2.68,'point'),
@@ -213,7 +219,10 @@ def target(p,side,name):
                      (.27*s,.46,-1),(-s,-.05,-.82 if s==1 else -.29),
                      (-.28*s,-1,.4),0,.06,'gather' if s==1 else 'fold')
     if name in ('pump','wind','hip','call') and not hero:
-        return frame(waist(.202,-.148,.044+.008*sway),(.92*s,.74,-.3),
+        # The inside elbow would otherwise brush the next sleeve as
+        # the fist comes down in the extended first reverse.
+        pole=(.16*s,1.,-.33) if p.s=='51' and i==8 and b>=5 else (.92*s,.74,-.3)
+        return frame(waist(.202,-.148,.044+.008*sway),pole,
                      (-s,-.41,-.51),(-.2*s,.49,1),-.01,-.06,'cloth')
     if name=='pocket' and side=='Left':
         return frame(waist(.132,-.058,-.026),(.55*s,.91,-.34),

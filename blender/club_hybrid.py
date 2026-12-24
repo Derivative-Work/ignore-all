@@ -65,7 +65,16 @@ def run(opts):
         for p in take.people:skin.fit(p.collection,take.house.dining.GUESTS[p.code][0])
         skin.fit(ids[43][1],44)
         look.show(scene)
-    scene.frame_end=max(spans()[v][1] for v in views)
+        if opts.get('extension')=='yes':
+            # Cull the banks wholly outside each of the two fixed cones.
+            # Keep the casting order, materials and furniture unchanged.
+            keep={6,7,12,13} if views==['51b'] else set(range(6,10))|set(range(12,16))|{19,20,21}
+            for patron in take.people:
+                patron.instance.hide_render=patron.number not in keep
+    limits=spans()
+    if opts.get('extension')=='yes':
+        limits.update({'51a':(62,77),'51b':(388,438)})
+    scene.frame_end=max(limits[v][1] for v in views)
     scene.cycles.adaptive_threshold=.026
     print('BUILD',round(time.time()-begin,2),flush=True)
     def pose(view,f):
@@ -76,15 +85,18 @@ def run(opts):
             assert take.angle==view
             look.cast.focus(take,'51' if view=='51a' else view)
             bpy.context.view_layer.update()
+            if opts.get('extension')=='yes' and mode!='guides':
+                from gr_reprise_check import crowd
+                crowd(take,f,measures)
         else:perform(view,f)
     def frames(view):
         if 'picks' in opts:
             return [int(n) for n in opts['picks'].split(',')]
         if not proof or opts.get('full')=='yes':
-            a,b=spans()[view]
+            a,b=limits[view]
         else:a=b=KEYS[view]
         if 'frames' in opts:a,b=map(int,opts['frames'].split(':'))
-        assert spans()[view][0]<=a<=b<=spans()[view][1]
+        assert limits[view][0]<=a<=b<=limits[view][1]
         return range(a,b+1)
     mode=opts.get('mode','all')
     if mode!='guides':

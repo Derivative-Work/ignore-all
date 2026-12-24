@@ -2839,3 +2839,62 @@ The human: "The new tangerines are good." Everything rendered with the old fruit
   - `scratch/m3rev/r4_check.py`: no green in either; at most one flash transition in any 24 frames.
 - **Not yet:** the 1080 stills in `assets/gen/blender/m3/verse1_1080/` keep the old fruit. They are M3's review
   stills, not in the cut; verse 1's finals will be rendered from the new library.
+
+## 112. 2026-12-24 — 51 restaged in four cuts: Codex's views (Codex m4_15; human interventions 41)
+
+The human found 51 "unnatural as a whole" (human interventions 40) and chose the restaging in four cuts on the music
+("51: do A", human interventions 41; plan question 53).
+
+- **Codex** (GPT-6.3 Astra, Extra High), resuming the club session: `scratch/codex/run_m4_15.sh`.
+  - Brief `log/prompts/codex/m4_15_51_restage.md`, with `review/m4/51_before.jpg` (two frames of each of the old eight
+    cuts) attached. Answer verbatim in `log/codex/m4_15_51_restage_answer.md`, its report in `review/m4/restage_51.md`.
+    11:31 to 13:12.
+  - GPU through `scripts/codex_gpu.sh`, 18 jobs with the proofs (`log/render_logs/codex_reprise_*`): 75 min 13 s, GPU
+    188.1 Wh, UPS 437.4 Wh. Peak RAM 15.8 GB, video memory 5.8 GB.
+- **The four cuts** (`cuts_r2.json` beside both of 51's `cuts.json`; the old lists kept):
+
+  | Frames | View | Codex's framing and action |
+  | --- | --- | --- |
+  | 1 to 77 | `51a` | As before, locked at 26 mm. Added 62 to 77: the fist comes down, the guest in the shawl finishes clapping, the last vowel carries on. |
+  | 78 to 200 | `sing`, a new plate | Locked at 47 mm, three-quarter, to below her waist. The band plays on the curtain; the probe sits on its stand at the right, nearer the camera. |
+  | 201 to 325 | `51f`, a new hybrid clip | 42 mm over her right shoulder, easing in past her cuff to end on the lit iris. Her figure leaves the frame at 289. |
+  | 326 to 438 | `51b` | As before, locked at 52 mm. Added 388 to 438: a last two-armed cheer from bob51, moustache51 clapping, grey51 turning to laugh, then they settle standing. |
+
+- **The watch** (263 mm on its chain) swings ±27.5° on the beat grid, two pulses each way, a cycle of about 1.95 s.
+  The probe's head follows ±7.2°, about 2.6 frames late, and stays awake.
+- **Her still for the singing cut:** the stand-in at 78 (`assets/gen/blender/m4/plates/51/sing/51_078_standin.png`),
+  her right arm held out toward the probe with two turns of chain round her hand and the watch hanging still. Her
+  marks are in `marks.json` (head at 727, 246 of 1920x1080).
+- **Written:**
+  - `51a`'s 62 to 77 and `51b`'s 388 to 438 in `assets/gen/blender/m4/51/motion/` and in their hybrid passes.
+  - `plates/51/sing/` (123 frames).
+  - `hybrid/51f/`, with its passes: beauty, depth, people (id 44, her stand-in; the watch and chain stay Blender's),
+    ids and guides.
+  - The hybrid manifest now holds 51a (1 to 77), 51f (201 to 325) and 51b (326 to 438, with 295 to 325 kept as a
+    handle). The old one is `manifest_r1.json`, kept because the composite would otherwise find the old watch clips'
+    picks before the cut list. The old plates and clips 51c to 51e are untouched.
+- **Code:**
+  - New: `blender/restage_51.py` (the sing plate and 51f), `blender/restage_review.py` (the sheet and manifest),
+    `blender/lib/gr_reprise_check.py` (clearance checks).
+  - Changed:
+    - `blender/club_crowd.py`: 51a runs to 77.
+    - `blender/club_hybrid.py`: an `extension` mode that renders only the new frames, with the banks outside each
+      view hidden.
+    - `blender/lib/gr_crowd_arms.py`: the extension's arm keys, and one elbow kept clear of the next sleeve.
+    - `blender/lib/gr_hybrid_mattes.py`: 51f's command and its people note.
+- **Codex's checks:**
+  - No crossings in view; the swinging watch clears the probe by at least 145 mm.
+  - Clasped hands in 13 crowd frames touch mesh to mesh, which reads as contact.
+  - People masks match the ids in all 346 hybrid frames of the three views.
+  - Green only in the probe's iris and status dome, after it took the green spill off the shell.
+  - At most three bright-dark cycles in a second (six transitions in 24 frames, at the limit), as the dial passes the LED.
+- **Checked by the agent:**
+  - The code: Blender, NumPy and PIL only, writing under `assets/gen/blender/` and `scratch/`; no network, no
+    subprocesses.
+  - Codex's sheet `review/m4/restage_51.jpg`, and a strip of 51f every eighth frame. The watch crosses the lens from
+    her hand on the beat; her sleeve and shoulder go out of frame at the left as the camera closes on the LED. The
+    dial shows hands and marks, no numerals or words.
+- **Next:**
+  - Her singing still and LongCat take for 78 to 200.
+  - The hybrid's people for 51a (made again through 77), 51b (from a new key at 326) and 51f.
+  - Codex's matte for her new take, and the composite.

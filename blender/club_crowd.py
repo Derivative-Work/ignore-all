@@ -51,7 +51,7 @@ class Reverse:
     def pose(self,f,check=False):
         self.scene.frame_set(f)
         s=self.s
-        self.angle=('51a' if f<=61 else '51b') if s=='51' else s
+        self.angle=('51a' if f<=77 else '51b') if s=='51' else s
         self.scene.camera=self.cams[self.angle]
         if s in ('14','15a'):
             from gr_seated_hands import owner

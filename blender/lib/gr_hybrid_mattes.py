@@ -159,7 +159,8 @@ class Mattes:
             assert [previous['near_m'],previous['far_m']]==list(span)
             names.update(json.loads((folder/'ids.json').read_text()))
             commands=previous['commands']
-        command='scripts/codex_gpu.sh render '+opts['job']+' blender/club_hybrid.py '+ ' '.join(
+        script='restage_51' if view=='51f' else 'club_hybrid'
+        command='scripts/codex_gpu.sh render '+opts['job']+' blender/'+script+'.py '+ ' '.join(
             key+'='+v for key,v in opts.items() if key!='device')
         if command not in commands:commands.append(command)
         data=dict(shot='51' if view.startswith('51') else view,cut=view,frames=len(frames),
@@ -167,6 +168,8 @@ class Mattes:
                   depth='Camera-axis Z in metres. Round 255 * (1/Z - 1/far) / (1/near - 1/far), clipped to 0..255. Misses 0.',
                   people='1920x1080, visible people including props in hand 255, else 0.',
                   ids='1920x1080, visible people by ids.json, background 0.',command=command,commands=commands)
+        if view=='51f':
+            data['people']='1920x1080, visible stand-in 255. Blender watch and chain occlude her and stay at 0.'
         meta.write_text(json.dumps(data,indent=2)+'\n')
         (folder/'ids.json').write_text(json.dumps(names,indent=2)+'\n')
 
