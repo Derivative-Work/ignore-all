@@ -2673,3 +2673,45 @@ and the masks follow.
   - 22's owner is now one picture moved rigidly: his curls hold, but nothing in him moves beyond Blender's motion.
   - 3 still shakes up to 5 px at 59 and 60, as his head leaves the frame.
   - 35 still shakes up to 6.2 px at 49, and 5.7 px at 72, outside the spans, where a spotlight comes on.
+
+## 108. 2026-12-24 — Shot 44 ends on a level hold (Codex m4_12; human interventions 40)
+
+The human asked: "make 44 end with a hold where the text is completely horizontal".
+
+- **Codex** (GPT-6.3 Astra, Extra High), resuming the hotel session: `scratch/codex/run_m4_12.sh`.
+  - Brief `log/prompts/codex/m4_12_44_hold.md`, with the old frame 168 attached.
+  - Its answer, verbatim: `log/codex/m4_12_44_hold_answer.md`. Events in `scratch/codex/m4_12.jsonl`.
+  - 09:43 to 09:57.
+- **The change** (`blender/hotel.py` `lamp_camera()`, new cues `SQUARE` 102 and `CARD_HOLD` 112):
+  - Frames 1 to 50 as before.
+  - From the light change, the camera's angle turns from its old view to the card's own, level by 102. Codex
+    interpolated pitch and roll itself, since a look-at loses its up direction straight over the card.
+  - The camera pushes in on an ease that settles at 112 with no overshoot.
+  - From 76 the film gate narrows 32-fold while the camera backs off to keep the same field. At 102 it switches to an
+    orthographic view of the same size, 0.300 m across, with no depth of field; that keeps the card's curled corners
+    from bending the lines.
+  - Still from 112 to 168. Its world matrix is identical throughout, rolled 4.7 degrees to match the card's.
+- **Codex's measures** (`scratch/ho/hold/projection.csv`): over the hold's 57 frames, the ends of the first and last
+  baselines and the card's edges differ by at most 0.0012 px at 1920x1080. The card is about 1382 x 829 px, with
+  margins of 269 px at the sides and 125 px top and bottom.
+- **Renders:**
+  - CPU proof: `scratch/ho/motion44_hold/` at 640x360 and 16 samples, 129 s.
+  - The final through `scripts/codex_gpu.sh render livetest_44_hold blender/hotel.py shot=44 frames=1:168 res=1920x1080
+    spp=64 out=scratch/livetest/motion44_hold`, in two calls. The first was stopped by Codex's own command time limit
+    after 76 frames (exit 143, 158 s); the second resumed (199 s).
+  - Power over both calls (`log/render_logs/codex_livetest_44_hold_power.json`): 377 s, GPU 14.9 Wh, peak 238 W, video
+    memory 3.9 GB; UPS 41.0 Wh. Wrapper log: `log/render_logs/codex_gpu.tsv`.
+  - Codex copied the old render's frames 1 to 49 over its fresh ones, which differed by at most one level. It kept the
+    fresh ones in `scratch/ho/hold/fresh_gpu/`.
+- **Checked by the agent:**
+  - The diff: no network, writes inside the repository only.
+  - Frames 70 to 119, frame to frame:
+    - the mean change falls smoothly from 5.9 at 76 to 0.05 at 112, through the switch at 102 (2.90, 2.52, 2.14);
+    - sharpness carries straight through;
+    - from 113 the frames are identical (a still camera on a still scene).
+  - Frame 49 is byte-identical to the old render.
+  - The strip `review/m4/hold_44.jpg` (Codex's: 1, 50, 56, 80, 102, 112, 140, 168): the lines level from 102.
+- **In the cut:**
+  - The old render moved to `archive/m4/44_before_hold/motion44/` (README).
+  - The new one renamed to `scratch/livetest/motion44/`, where `scripts/livetest_cut.py` and `m4_cut.py` find it.
+  - The live test's upload (`edit/livetest/`) still has the old 44 until it is made again.

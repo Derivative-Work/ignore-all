@@ -26,6 +26,7 @@ import gr_hotel as h
 import gr_kit as g
 import sr_kit as k
 from gr_rivals import light
+from mathutils import Euler
 from mathutils import Vector as V
 
 SHOTS = {s["id"]: s for s in json.loads((k.ROOT / "timing/map.json").read_text())["shots"]}
@@ -514,12 +515,12 @@ def hall_lights(view):
 FEED, TEAR, CLOAKROOM = 58, 80, 89
 ONE, HUNDRED, GOT, THROUGH, EARLIER = 98, 112, 123, 133, 161
 CLOCKED, STAMP_READ = 38, 48
-LIGHT_CHANGE, GLOW = 50, 76
+LIGHT_CHANGE, GLOW, SQUARE, CARD_HOLD = 50, 76, 102, 112
 CUES.update({"42": THROUGH, "43": CLOCKED, "44": GLOW})
 INSERT_CUES = {
     "42": [FEED, TEAR, CLOAKROOM, ONE, HUNDRED, GOT, THROUGH, EARLIER],
     "43": [CLOCKED, STAMP_READ],
-    "44": [LIGHT_CHANGE, GLOW],
+    "44": [LIGHT_CHANGE, GLOW, CARD_HOLD],
 }
 INSERTS = {
     "42": "Till Tickets",
@@ -742,15 +743,38 @@ def lamp_camera(view, f):
     if view == "h_blacklight":
         return aim(p + V((0, 71, 61)), 649, (-0.095, -1, 0.872), 56, 16)
     t = ease(f, -10, LIGHT_CHANGE)
-    # Frame the copy during the reveal, then keep moving at reading pace
-    # up to the cut. The illumination is already constant from GLOW.
-    push = ease(f, LIGHT_CHANGE, 2 * GLOW - LIGHT_CHANGE)
-    drift = max(0, f - LIGHT_CHANGE) / (LENGTH["44"] - LIGHT_CHANGE)
-    u = 0.82 * push + 0.18 * drift
     a = V((-96, 101, 129)).lerp(V((-54, 80, 104)), t)
-    target = a.lerp(V((4, -6, 5)), 1 - (1 - u) ** 1.66)
-    d = V((0.17, -1, 0.86 + 0.16 * t)).lerp(V((0.021, -0.38, 1)), u)
-    return aim(p + target, (1067 - 192 * t) * 0.334**u, d, 54, 16)
+    d = V((0.17, -1, 0.86 + 0.16 * t))
+    if f <= LIGHT_CHANGE:
+        return aim(p + a, 1067 - 192 * t, d, 54, 16)
+
+    # Settle onto the printed face. Interpolate pitch and roll explicitly
+    # because a look-at loses its up direction directly over the card.
+    card = O["White card"].matrix_world
+    start = (-d).to_track_quat("-Z", "Y").to_euler()
+    end = card.to_euler()
+    # Finish levelling before the last ten frames of the push.
+    turn = ease(f, LIGHT_CHANGE, SQUARE)
+    rotation = Euler(tuple(x + (y - x) * turn for x, y in zip(start, end)))
+    progress = min(1, (f - LIGHT_CHANGE) / (CARD_HOLD - LIGHT_CHANGE))
+    push = 1 - (1 - progress) ** 3 * (1 + 3 * progress)
+    centre = card @ V((0, 0, 4.44))
+    target = ((p + a) * 0.001).lerp(centre, 1 - (1 - push) ** 1.66)
+    width = 0.875 * (0.300 / 0.875) ** push
+
+    # The stock curls at the corners. Reduce perspective continuously by
+    # backing off and narrowing the film gate together before the parallel
+    # projection takes over. The 300 mm field preserves the old end size.
+    gate = 36 * (1 - 31 / 32 * ease(f, GLOW, SQUARE))
+    eye = target + rotation.to_matrix().col[2] * (width * 54 / gate)
+    cam = k.camera("Hotel", eye, target, 54, 16)
+    cam.rotation_euler = rotation
+    cam.data.sensor_width = gate
+    if f >= SQUARE:
+        cam.data.type = "ORTHO"
+        cam.data.ortho_scale = width
+        cam.data.dof.use_dof = False
+    return cam
 
 
 def render(opts):

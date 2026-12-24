@@ -307,3 +307,8 @@
 2026-12-23T23:51:16-05:00	2026-12-23T23:51:57-05:00	1	house50	blender/poster_clean.py	job=house50 out=assets/gen/blender/m4/plates/50/motion_r2 device=gpu
 2026-12-23T23:52:08-05:00	-	started	house50	blender/poster_clean.py	job=house50 out=assets/gen/blender/m4/plates/50/motion_r2 device=gpu
 2026-12-23T23:52:08-05:00	2026-12-23T23:59:13-05:00	0	house50	blender/poster_clean.py	job=house50 out=assets/gen/blender/m4/plates/50/motion_r2 device=gpu
+2026-12-24T09:50:14-05:00	-	started	livetest_44_hold	blender/hotel.py	shot=44 frames=1:168 res=1920x1080 spp=64 out=scratch/livetest/motion44_hold device=gpu
+2026-12-24T09:50:14-05:00	2026-12-24T09:52:53-05:00	143	livetest_44_hold	blender/hotel.py	shot=44 frames=1:168 res=1920x1080 spp=64 out=scratch/livetest/motion44_hold device=gpu
+2026-12-24T09:50:14-05:00	2026-12-24T09:52:53-05:00	killed	livetest_44_hold	blender/hotel.py	shot=44 frames=1:168 res=1920x1080 spp=64 out=scratch/livetest/motion44_hold device=gpu
+2026-12-24T09:53:12-05:00	-	started	livetest_44_hold	blender/hotel.py	shot=44 frames=1:168 res=1920x1080 spp=64 out=scratch/livetest/motion44_hold device=gpu
+2026-12-24T09:53:12-05:00	2026-12-24T09:56:31-05:00	0	livetest_44_hold	blender/hotel.py	shot=44 frames=1:168 res=1920x1080 spp=64 out=scratch/livetest/motion44_hold device=gpu
