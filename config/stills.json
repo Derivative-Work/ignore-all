@@ -921,6 +921,726 @@
    "denoise": 0.55,
    "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth",
    "for": "51a: a keyframe at frame 33, where her face shows (production log 100)"
+  },
+  "hyb_3_far": {
+   "stage": "hybrid_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/3/beauty/3_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_3_001_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club, seen from high at the back of the room: a man seated alone at a table near the stage, seen from behind, in a navy suit, dimly lit by the lamp on his table; a real person photographed in the room, real cloth",
+   "for": "3: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_5": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/5/beauty/5_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_5_001_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_owner_back"
+   ],
+   "subject": "In a late-1950s supper club during the act, the house lights down, lit by the small shaded lamps on the tables; the same man in the same place and the same pose, seated at a table in the foreground on the left, his hand on the tablecloth; the man seen only from behind, his face turned away and never visible, with dark curly hair cut short at the nape and a navy suit, is the man of image 1; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "5: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_5_k041": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/5/beauty/5_041.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_5_041_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_owner_back",
+    "hyb_5"
+   ],
+   "subject": "In a late-1950s supper club during the act, the house lights down, lit by the small shaded lamps on the tables; the same man in the same place and the same pose, seated at a table in the foreground on the left, his hand on the tablecloth; the man seen only from behind, his face turned away and never visible, with dark curly hair cut short at the nape and a navy suit, is the man of image 1; at the top right a woman's bare, fair hand with red nails, in the ivory sleeve of a dinner jacket, reaches in and points at the table; image 2 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "5: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_5_k097": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/5/beauty/5_097.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_5_097_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_owner_back",
+    "hyb_5"
+   ],
+   "subject": "In a late-1950s supper club during the act, the house lights down, lit by the small shaded lamps on the tables; the same man in the same place and the same pose, seated at a table in the foreground on the left, his hand on the tablecloth; the man seen only from behind, his face turned away and never visible, with dark curly hair cut short at the nape and a navy suit, is the man of image 1; image 2 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "5: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_7": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/7/beauty/7_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_7_001_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_owner_back"
+   ],
+   "subject": "In a late-1950s supper club during the act, the band in silhouette on the stage behind; the same man in the same place and the same pose, seated at a table by the stage, turned toward the stage, the man seen only from behind, his face turned away and never visible, with dark curly hair cut short at the nape and a navy suit, is the man of image 1; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "7: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_14": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103
+   ],
+   "init": "assets/gen/blender/m4/hybrid/14/beauty/14_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_14_001_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_blue_sheet",
+    "guest_glass_sheet",
+    "guest_redstole_sheet",
+    "guest_owner_back"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, watching the stage and calling out: the woman in front on the left in a royal-blue dress, an ivory stole and blue gloves, with a silver-streaked black bob, is the woman of image 1; the young man of Chinese descent in a charcoal suit behind the table is the man of image 2; the Black woman on the right in a navy dress with a red stole and dark red gloves, holding a coupe, is the woman of image 3; each with the same face and hair as in their image; the man at the bottom right edge is seen only from behind, his face turned away and never visible, and is the man of image 4; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "14: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_14_far": {
+   "stage": "hybrid_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "hyb_14",
+   "mask": "assets/gen/stills/m4_masks/hyb_14_001_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth",
+   "for": "14: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_15a": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103
+   ],
+   "init": "assets/gen/blender/m4/hybrid/15a/beauty/15a_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_15a_001_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_blue_sheet",
+    "guest_glass_sheet",
+    "guest_redstole_sheet",
+    "guest_bob51_sheet"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, standing, watching the stage: the woman of Japanese descent on the left in a royal-blue dress, a wide ivory stole wrapped round her shoulders and blue gloves, with a silver-streaked black bob, her hands clasped, is the woman of image 1; the young man of Chinese descent in the middle in a charcoal suit is the man of image 2; the Black woman on the right in a navy dress with a red stole and dark red gloves, holding a coupe, is the woman of image 3; the woman further back with a glossy black bob, in red, is the woman of image 4; each with the same face and hair as in their image; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "15a: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_15a_far": {
+   "stage": "hybrid_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "hyb_15a",
+   "mask": "assets/gen/stills/m4_masks/hyb_15a_001_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth",
+   "for": "15a: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_15b": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/15b/beauty/15b_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_15b_001_near.png",
+   "denoise": 0.75,
+   "subject": "In a dark supper club before a red velvet curtain, the same hand in the same place and the same pose: a woman's bare, fair hand of about forty-five with red period nails, the ivory sleeve of a dinner jacket with three small black buttons near the cuff, and below it the black silk cuff of her blouse at the wrist; a real hand photographed close, natural skin with fine creases and knuckles, real cloth, reaching toward a black spherical machine with a round glass lens",
+   "for": "15b: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_15b_k081": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/15b/beauty/15b_081.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_15b_081_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "hyb_15b"
+   ],
+   "subject": "In a dark supper club before a red velvet curtain, the same hand in the same place and the same pose: a woman's bare, fair hand of about forty-five with red period nails, the ivory sleeve of a dinner jacket with three small black buttons near the cuff, and below it the black silk cuff of her blouse at the wrist; a real hand photographed close, natural skin with fine creases and knuckles, real cloth, reaching toward a black spherical machine with a round glass lens; image 1 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there",
+   "for": "15b: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_22": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/22/beauty/22_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_22_001_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_owner_back"
+   ],
+   "subject": "In a late-1950s supper club, the empty stage and its red curtain ahead; the same man in the same place and the same pose, seated in the foreground with his back to us, a small television on the table beside him, the man seen only from behind, his face turned away and never visible, with dark curly hair cut short at the nape and a navy suit, is the man of image 1; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "22: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_22_k097": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/22/beauty/22_097.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_22_097_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_owner_back",
+    "hyb_22"
+   ],
+   "subject": "In a late-1950s supper club, the empty stage and its red curtain ahead; the same man in the same place and the same pose, seated in the foreground with his back to us, a small television on the table beside him, the man seen only from behind, his face turned away and never visible, with dark curly hair cut short at the nape and a navy suit, is the man of image 1; image 2 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "22: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_22_k193": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/22/beauty/22_193.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_22_193_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_owner_back",
+    "hyb_22"
+   ],
+   "subject": "In a late-1950s supper club, the empty stage and its red curtain ahead; the same man in the same place and the same pose, seated in the foreground with his back to us, a small television on the table beside him, the man seen only from behind, his face turned away and never visible, with dark curly hair cut short at the nape and a navy suit, is the man of image 1; image 2 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "22: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_22_k289": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/22/beauty/22_289.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_22_289_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_owner_back",
+    "hyb_22"
+   ],
+   "subject": "In a late-1950s supper club, the empty stage and its red curtain ahead; the same man in the same place and the same pose, seated in the foreground with his back to us, a small television on the table beside him, the man seen only from behind, his face turned away and never visible, with dark curly hair cut short at the nape and a navy suit, is the man of image 1; image 2 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "22: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_25": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103
+   ],
+   "init": "assets/gen/blender/m4/hybrid/25/beauty/25_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_25_001_near.png",
+   "denoise": 0.75,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, seated, watching the stage: on the right a Black man of about forty with short greying hair, in a dark suit and a striped tie, his hand on his knee, turned toward the stage; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "25: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_25_far": {
+   "stage": "hybrid_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "hyb_25",
+   "mask": "assets/gen/stills/m4_masks/hyb_25_001_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth",
+   "for": "25: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_25_k073": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/25/beauty/25_073.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_25_073_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "hyb_25"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, seated, watching the stage: on the right a woman of about fifty in a navy-blue dress with a dark velvet stole over her shoulders, a string of pearls and dark gloves, light-brown hair set in soft waves, her face turned in profile toward the stage; at the left edge the shoulder and arm of the man in the dark suit, who is the man of image 1; image 1 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "25: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_25_k073_far": {
+   "stage": "hybrid_key_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "hyb_25_k073",
+   "mask": "assets/gen/stills/m4_masks/hyb_25_073_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth",
+   "for": "25: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_32": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/32/beauty/32_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_32_001_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_owner_back"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses: the man seen only from behind, his face turned away and never visible, with dark curly hair cut short at the nape and a navy suit, is the man of image 1; the guests further back in the booths; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "32: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_32_far": {
+   "stage": "hybrid_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "hyb_32",
+   "mask": "assets/gen/stills/m4_masks/hyb_32_001_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth",
+   "for": "32: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_33": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103
+   ],
+   "init": "assets/gen/blender/m4/hybrid/33/beauty/33_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_33_001_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_blue_sheet",
+    "guest_glass_sheet",
+    "guest_redstole_sheet",
+    "guest_grey51_sheet"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, watching the stage: the woman at the bottom left, seen from behind, in an ivory stole, with a silver-streaked black bob, is the woman of image 1; the young man of Chinese descent in a charcoal suit seated in the middle is the man of image 2; the Black woman standing on the right in a navy dress with a red stole is the woman of image 3; the grey-haired man on the left is the man of image 4; each with the same face and hair as in their image; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "33: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_33_far": {
+   "stage": "hybrid_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "hyb_33",
+   "mask": "assets/gen/stills/m4_masks/hyb_33_001_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth",
+   "for": "33: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_33_k057": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/33/beauty/33_057.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_33_057_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_blue_sheet",
+    "guest_glass_sheet",
+    "guest_redstole_sheet",
+    "guest_grey51_sheet",
+    "hyb_33"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, on their feet and calling out toward the stage: the woman of Japanese descent in front in a royal-blue dress, a wide ivory stole and blue gloves, with a silver-streaked black bob, clapping, is the woman of image 1; the young man of Chinese descent in a charcoal suit behind her is the man of image 2; the Black woman on the right in a navy dress with a red stole, raising her coupe, is the woman of image 3; the grey-haired man on the left is the man of image 4; each with the same face and hair as in their image; image 5 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "33: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_33_k057_far": {
+   "stage": "hybrid_key_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "hyb_33_k057",
+   "mask": "assets/gen/stills/m4_masks/hyb_33_057_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth",
+   "for": "33: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_35": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103
+   ],
+   "init": "assets/gen/blender/m4/hybrid/35/beauty/35_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_35_001_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_blue_sheet",
+    "guest_glass_sheet",
+    "guest_redstole_sheet",
+    "guest_bob51_sheet"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, at a lamp-lit table: the woman on the right in an ivory stole, with a silver-streaked black bob, is the woman of image 1; the young man of Chinese descent in a charcoal suit at the far side of the table is the man of image 2; the Black woman in a navy dress with a red stole at the near side, seen from behind, is the woman of image 3; the woman in the foreground on the right, seen from behind, with a glossy black bob and a red stole, is the woman of image 4; each with the same face and hair as in their image; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "35: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_35_far": {
+   "stage": "hybrid_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "hyb_35",
+   "mask": "assets/gen/stills/m4_masks/hyb_35_001_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth",
+   "for": "35: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_35_k057": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/35/beauty/35_057.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_35_057_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_blue_sheet",
+    "guest_glass_sheet",
+    "guest_redstole_sheet",
+    "guest_bob51_sheet",
+    "hyb_35"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses: at the right edge the young man of Chinese descent in a charcoal suit, who is the man of image 2, and the Black woman in a navy dress with a red stole, seen from behind, who is the woman of image 3; each with the same face and hair as in their image; image 5 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "35: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_35_k141": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/35/beauty/35_141.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_35_141_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_blue_sheet",
+    "guest_glass_sheet",
+    "guest_redstole_sheet",
+    "guest_bob51_sheet",
+    "hyb_35"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, round a lamp-lit table, calling out toward the stage: the Black woman on the left in a navy dress with a red stole and dark red gloves, with dark-brown hair set in shoulder-length waves, in profile, is the woman of image 3; the young man of Chinese descent in a charcoal suit behind the table, shouting with his hand at his mouth, is the man of image 2; the woman of Japanese descent on the right in a royal-blue dress and a wide ivory stole, with a silver-streaked black bob, pointing toward the stage, is the woman of image 1; the woman in the foreground, seen from behind, with a glossy black bob, a red stole and dark red gloves, clapping, is the woman of image 4; each with the same face and hair as in their image; image 5 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "35: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_51b": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103
+   ],
+   "init": "assets/gen/blender/m4/hybrid/51b/beauty/51b_295.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_51b_295_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_bob51_sheet",
+    "guest_grey51_sheet",
+    "guest_moustache51_sheet"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, on their feet and shouting toward the stage with their mouths open: the woman on the right with a glossy black bob, in a red dress and a red silk stole, is the woman of image 1; the grey-haired man in a charcoal suit in front on the left is the man of image 2; the Black man with a pencil moustache in a navy suit behind on the left is the man of image 3; each with the same face and hair as in their image; a man in a dark suit further back between them; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "51b: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_51c": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/51c/beauty/51c_062.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_51c_062_near.png",
+   "denoise": 0.75,
+   "subject": "In a dark supper club before a red velvet curtain, the same hand in the same place and the same pose: a woman's bare, fair hand of about forty-five with red period nails, the ivory sleeve of a dinner jacket with three small black buttons near the cuff, and below it the black silk cuff of her blouse at the wrist; a real hand photographed close, natural skin with fine creases and knuckles, real cloth, her arm reaching in from the top left, holding the chain of a gold pocket watch that swings below",
+   "for": "51c: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_51d": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/51d/beauty/51d_201.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_51d_201_near.png",
+   "denoise": 0.75,
+   "subject": "In a dark supper club before a red velvet curtain, the same hand in the same place and the same pose: a woman's bare, fair hand of about forty-five with red period nails, the ivory sleeve of a dinner jacket with three small black buttons near the cuff, and below it the black silk cuff of her blouse at the wrist; a real hand photographed close, natural skin with fine creases and knuckles, real cloth, her arm reaching in from the top left, holding the chain of a gold pocket watch that swings below",
+   "for": "51d: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_51e": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101
+   ],
+   "init": "assets/gen/blender/m4/hybrid/51e/beauty/51e_388.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_51e_388_near.png",
+   "denoise": 0.75,
+   "subject": "In a dark supper club before a red velvet curtain, the same hand in the same place and the same pose: a woman's bare, fair hand of about forty-five with red period nails, the ivory sleeve of a dinner jacket with three small black buttons near the cuff, and below it the black silk cuff of her blouse at the wrist; a real hand photographed close, natural skin with fine creases and knuckles, real cloth, her arm reaching in from the top left, holding the chain of a gold pocket watch that swings below",
+   "for": "51e: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_54_far": {
+   "stage": "hybrid_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/54/beauty/54_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_54_001_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests in the foreground seen from behind and at the edges of the frame, the backs of their heads and shoulders, half in shadow; fully dressed in dark suits and evening dresses; real, living people photographed in the room, natural hair, real cloth",
+   "for": "54: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_54_k097_far": {
+   "stage": "hybrid_key_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/54/beauty/54_097.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_54_097_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests in the foreground seen from behind and at the edges of the frame, the backs of their heads and shoulders, half in shadow; fully dressed in dark suits and evening dresses; real, living people photographed in the room, natural hair, real cloth",
+   "for": "54: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_54_k193_far": {
+   "stage": "hybrid_key_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/54/beauty/54_193.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_54_193_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests in the foreground seen from behind and at the edges of the frame, the backs of their heads and shoulders, half in shadow; fully dressed in dark suits and evening dresses; real, living people photographed in the room, natural hair, real cloth",
+   "for": "54: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_55_far": {
+   "stage": "hybrid_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/55/beauty/55_001.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_55_001_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the top of a guest's head at the bottom edge of the frame, in shadow; real, living people photographed in the room, natural hair",
+   "for": "55: the hybrid (config/hybrid.json; production log 101)"
   }
  }
 }

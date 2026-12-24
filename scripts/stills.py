@@ -112,7 +112,8 @@ def main():
         stem = item if spec.get("v", 1) == 1 else f"{item}_v{spec['v']}"
         (PROMPTS / f"{stem}.txt").write_text(prompt + "\n")
         w, h = spec["size"]
-        seeds = [int(s) for s in a.seeds.split(",")] if a.seeds else SEEDS[:spec.get("takes", len(SEEDS))]
+        seeds = ([int(s) for s in a.seeds.split(",")] if a.seeds
+                 else spec.get("seeds") or SEEDS[:spec.get("takes", len(SEEDS))])  # an item's own "seeds" (config/hybrid.json)
         refs = [cc.upload_image(pick_path(r)) for r in spec.get("refs", [])]
         init = cc.upload_image(pick_path(spec["init"])) if spec.get("init") else None
         mask = cc.upload_image(pick_path(spec["mask"])) if spec.get("mask") else None

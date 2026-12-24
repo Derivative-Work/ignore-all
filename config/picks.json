@@ -44,7 +44,20 @@
   "hyb_51a": "hyb_51a_s105",
   "hyb_51a_far": "hyb_51a_far_s102",
   "hyb_51a_k033": "hyb_51a_k033_s103",
-  "hyb_51a_k033_far": "hyb_51a_k033_far_s102"
+  "hyb_51a_k033_far": "hyb_51a_k033_far_s102",
+  "hyb_14": "hyb_14_s103+owner100",
+  "hyb_25": "hyb_25_s100",
+  "hyb_35": "hyb_35_s103",
+  "hyb_51b": "hyb_51b_s103",
+  "hyb_5": "hyb_5_s100",
+  "hyb_7": "hyb_7_s100",
+  "hyb_32": "hyb_32_s100",
+  "hyb_22": "hyb_22_s100",
+  "hyb_3_far": "hyb_3_far_s102",
+  "hyb_54_far": "hyb_54_far_s102",
+  "hyb_54_k097_far": "hyb_54_k097_far_s102",
+  "hyb_54_k193_far": "hyb_54_k193_far_s102",
+  "hyb_55_far": "hyb_55_far_s102"
  },
  "takes": {
   "m4_4": "m4_4_720p_gated_s100",

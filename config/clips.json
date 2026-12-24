@@ -112,6 +112,554 @@
      "strength": 0.8
     }
    ]
+  },
+  "hyb_3": {
+   "comp": "hyb_3_far",
+   "shot": "3",
+   "start": 1,
+   "frames": 73,
+   "shot_frames": 69,
+   "depth": "assets/gen/blender/m4/hybrid/3/depth",
+   "mask": "assets/gen/blender/m4/hybrid/3/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The camera moves through the empty room toward the stage; the man at his table near the stage sits still, watching the band.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "3: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_5": {
+   "comp": "hyb_5",
+   "shot": "5",
+   "start": 1,
+   "frames": 41,
+   "shot_frames": 41,
+   "depth": "assets/gen/blender/m4/hybrid/5/depth",
+   "mask": "assets/gen/blender/m4/hybrid/5/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The man sits at his table with his back to us, his hand on the tablecloth, watching the little television; a woman's hand in an ivory sleeve reaches in from the top right, points at the table and withdraws.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "5: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_5_k041",
+     "frame_idx": 40,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_5_p2": {
+   "comp": "hyb_5_k041",
+   "shot": "5",
+   "start": 41,
+   "frames": 57,
+   "shot_frames": 57,
+   "depth": "assets/gen/blender/m4/hybrid/5/depth",
+   "mask": "assets/gen/blender/m4/hybrid/5/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The man sits at his table with his back to us, his hand on the tablecloth, watching the little television; a woman's hand in an ivory sleeve reaches in from the top right, points at the table and withdraws.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "5: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_5_k097",
+     "frame_idx": 56,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_5_p3": {
+   "comp": "hyb_5_k097",
+   "shot": "5",
+   "start": 97,
+   "frames": 49,
+   "shot_frames": 45,
+   "depth": "assets/gen/blender/m4/hybrid/5/depth",
+   "mask": "assets/gen/blender/m4/hybrid/5/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The man sits at his table with his back to us, his hand on the tablecloth, watching the little television; a woman's hand in an ivory sleeve reaches in from the top right, points at the table and withdraws.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "5: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_7": {
+   "comp": "hyb_7",
+   "shot": "7",
+   "start": 1,
+   "frames": 113,
+   "shot_frames": 109,
+   "depth": "assets/gen/blender/m4/hybrid/7/depth",
+   "mask": "assets/gen/blender/m4/hybrid/7/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The man sits at his table by the stage with his back to us, watching the band, shifting a little in his chair.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "7: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_14": {
+   "comp": "hyb_14_far",
+   "shot": "14",
+   "start": 1,
+   "frames": 89,
+   "shot_frames": 86,
+   "depth": "assets/gen/blender/m4/hybrid/14/depth",
+   "mask": "assets/gen/blender/m4/hybrid/14/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The guests at the table watch the stage and call out with the crowd, moving with the beat: the woman in blue with the ivory stole points, claps and clasps her hands; the young man in the charcoal suit cups his hand to his mouth and calls; the woman with the red stole raises her coupe in a toast and brings it close. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "14: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_15a": {
+   "comp": "hyb_15a_far",
+   "shot": "15a",
+   "start": 1,
+   "frames": 105,
+   "shot_frames": 104,
+   "depth": "assets/gen/blender/m4/hybrid/15a/depth",
+   "mask": "assets/gen/blender/m4/hybrid/15a/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "Three guests stand close together watching the stage, moving with the beat: the woman in blue with the ivory stole claps and clasps her hands; the young man in the charcoal suit cups his hand to his mouth and calls out; the woman with the red stole raises her coupe in a toast and brings it close. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "15a: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_15b": {
+   "comp": "hyb_15b",
+   "shot": "15b",
+   "start": 1,
+   "frames": 81,
+   "shot_frames": 81,
+   "depth": "assets/gen/blender/m4/hybrid/15b/depth",
+   "mask": "assets/gen/blender/m4/hybrid/15b/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "Close on a woman's hand in an ivory sleeve making a slow hypnotist's pass toward a black spherical machine, fingers spread, then resting lightly on its glass lens.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "15b: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_15b_k081",
+     "frame_idx": 80,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_15b_p2": {
+   "comp": "hyb_15b_k081",
+   "shot": "15b",
+   "start": 81,
+   "frames": 81,
+   "shot_frames": 75,
+   "depth": "assets/gen/blender/m4/hybrid/15b/depth",
+   "mask": "assets/gen/blender/m4/hybrid/15b/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "Close on a woman's hand in an ivory sleeve making a slow hypnotist's pass toward a black spherical machine, fingers spread, then resting lightly on its glass lens.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "15b: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_22": {
+   "comp": "hyb_22",
+   "shot": "22",
+   "start": 1,
+   "frames": 97,
+   "shot_frames": 97,
+   "depth": "assets/gen/blender/m4/hybrid/22/depth",
+   "mask": "assets/gen/blender/m4/hybrid/22/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The man sits still with his back to us, facing the empty stage, breathing, his head turning a little now and then.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "22: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_22_k097",
+     "frame_idx": 96,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_22_p2": {
+   "comp": "hyb_22_k097",
+   "shot": "22",
+   "start": 97,
+   "frames": 97,
+   "shot_frames": 97,
+   "depth": "assets/gen/blender/m4/hybrid/22/depth",
+   "mask": "assets/gen/blender/m4/hybrid/22/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The man sits still with his back to us, facing the empty stage, breathing, his head turning a little now and then.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "22: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_22_k193",
+     "frame_idx": 96,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_22_p3": {
+   "comp": "hyb_22_k193",
+   "shot": "22",
+   "start": 193,
+   "frames": 97,
+   "shot_frames": 97,
+   "depth": "assets/gen/blender/m4/hybrid/22/depth",
+   "mask": "assets/gen/blender/m4/hybrid/22/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The man sits still with his back to us, facing the empty stage, breathing, his head turning a little now and then.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "22: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_22_k289",
+     "frame_idx": 96,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_22_p4": {
+   "comp": "hyb_22_k289",
+   "shot": "22",
+   "start": 289,
+   "frames": 97,
+   "shot_frames": 94,
+   "depth": "assets/gen/blender/m4/hybrid/22/depth",
+   "mask": "assets/gen/blender/m4/hybrid/22/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The man sits still with his back to us, facing the empty stage, breathing, his head turning a little now and then.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "22: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_25": {
+   "comp": "hyb_25_far",
+   "shot": "25",
+   "start": 1,
+   "frames": 73,
+   "shot_frames": 73,
+   "depth": "assets/gen/blender/m4/hybrid/25/depth",
+   "mask": "assets/gen/blender/m4/hybrid/25/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The camera drifts past the tables; the guests sit watching the stage, the man in the dark suit nodding with the beat, the woman in the dark stole turning her head toward the stage.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "25: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_25_k073_far",
+     "frame_idx": 72,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_25_p2": {
+   "comp": "hyb_25_k073_far",
+   "shot": "25",
+   "start": 73,
+   "frames": 57,
+   "shot_frames": 53,
+   "depth": "assets/gen/blender/m4/hybrid/25/depth",
+   "mask": "assets/gen/blender/m4/hybrid/25/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The camera drifts past the tables; the guests sit watching the stage, the man in the dark suit nodding with the beat, the woman in the dark stole turning her head toward the stage.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "25: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_32": {
+   "comp": "hyb_32_far",
+   "shot": "32",
+   "start": 1,
+   "frames": 89,
+   "shot_frames": 86,
+   "depth": "assets/gen/blender/m4/hybrid/32/depth",
+   "mask": "assets/gen/blender/m4/hybrid/32/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The man in the navy suit gets up from his table and walks away from us toward the back of the room, never looking back; the guests in the booths watch the stage.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "32: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_33": {
+   "comp": "hyb_33_far",
+   "shot": "33",
+   "start": 1,
+   "frames": 57,
+   "shot_frames": 57,
+   "depth": "assets/gen/blender/m4/hybrid/33/depth",
+   "mask": "assets/gen/blender/m4/hybrid/33/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The guests rise and call out toward the stage, moving with the beat: the woman in blue with the ivory stole stands and claps; the young man in the charcoal suit cups his hand to his mouth; the woman with the red stole raises her coupe; the grey-haired man laughs. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "33: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_33_k057_far",
+     "frame_idx": 56,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_33_p2": {
+   "comp": "hyb_33_k057_far",
+   "shot": "33",
+   "start": 57,
+   "frames": 73,
+   "shot_frames": 71,
+   "depth": "assets/gen/blender/m4/hybrid/33/depth",
+   "mask": "assets/gen/blender/m4/hybrid/33/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The guests rise and call out toward the stage, moving with the beat: the woman in blue with the ivory stole stands and claps; the young man in the charcoal suit cups his hand to his mouth; the woman with the red stole raises her coupe; the grey-haired man laughs. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "33: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_35": {
+   "comp": "hyb_35_far",
+   "shot": "35",
+   "start": 1,
+   "frames": 57,
+   "shot_frames": 57,
+   "depth": "assets/gen/blender/m4/hybrid/35/depth",
+   "mask": "assets/gen/blender/m4/hybrid/35/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The guests at the table call out toward the stage, moving with the beat: the woman in blue with the ivory stole points at the stage; the young man in the charcoal suit cups his hand to his mouth and shouts; the woman with the black bob claps in her red gloves. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "35: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_35_k057",
+     "frame_idx": 56,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_35_p2": {
+   "comp": "hyb_35_k057",
+   "shot": "35",
+   "start": 57,
+   "frames": 89,
+   "shot_frames": 85,
+   "depth": "assets/gen/blender/m4/hybrid/35/depth",
+   "mask": "assets/gen/blender/m4/hybrid/35/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The guests at the table call out toward the stage, moving with the beat: the woman in blue with the ivory stole points at the stage; the young man in the charcoal suit cups his hand to his mouth and shouts; the woman with the black bob claps in her red gloves. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "35: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_35_k141",
+     "frame_idx": 84,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_35_p3": {
+   "comp": "hyb_35_k141",
+   "shot": "35",
+   "start": 141,
+   "frames": 73,
+   "shot_frames": 71,
+   "depth": "assets/gen/blender/m4/hybrid/35/depth",
+   "mask": "assets/gen/blender/m4/hybrid/35/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The guests at the table call out toward the stage, moving with the beat: the woman in blue with the ivory stole points at the stage; the young man in the charcoal suit cups his hand to his mouth and shouts; the woman with the black bob claps in her red gloves. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "35: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_51b": {
+   "comp": "hyb_51b",
+   "shot": "51b",
+   "start": 295,
+   "frames": 97,
+   "shot_frames": 93,
+   "depth": "assets/gen/blender/m4/hybrid/51b/depth",
+   "mask": "assets/gen/blender/m4/hybrid/51b/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The guests are on their feet shouting together toward the stage, moving with the beat: the woman with the black bob in the red stole raises both arms in a V; the grey-haired man laughs and calls out; the man with the moustache behind claps. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "51b: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_51c": {
+   "comp": "hyb_51c",
+   "shot": "51c",
+   "start": 62,
+   "frames": 49,
+   "shot_frames": 46,
+   "depth": "assets/gen/blender/m4/hybrid/51c/depth",
+   "mask": "assets/gen/blender/m4/hybrid/51c/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "A woman's arm in an ivory sleeve reaches in from the top left, holding a gold pocket watch on its chain; the watch swings slowly from side to side.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "51c: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_51d": {
+   "comp": "hyb_51d",
+   "shot": "51d",
+   "start": 201,
+   "frames": 49,
+   "shot_frames": 47,
+   "depth": "assets/gen/blender/m4/hybrid/51d/depth",
+   "mask": "assets/gen/blender/m4/hybrid/51d/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "A woman's arm in an ivory sleeve reaches in from the top left, holding a gold pocket watch on its chain; the watch swings slowly from side to side.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "51d: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_51e": {
+   "comp": "hyb_51e",
+   "shot": "51e",
+   "start": 388,
+   "frames": 57,
+   "shot_frames": 51,
+   "depth": "assets/gen/blender/m4/hybrid/51e/depth",
+   "mask": "assets/gen/blender/m4/hybrid/51e/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "A woman's arm in an ivory sleeve reaches in from the top left, holding a gold pocket watch on its chain; the watch swings slowly from side to side.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "51e: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_54": {
+   "comp": "hyb_54_far",
+   "shot": "54",
+   "start": 1,
+   "frames": 97,
+   "shot_frames": 97,
+   "depth": "assets/gen/blender/m4/hybrid/54/depth",
+   "mask": "assets/gen/blender/m4/hybrid/54/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The camera moves slowly toward the board above the stage, past the heads of the guests in the foreground, who watch and shout with the crowd.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "54: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_54_k097_far",
+     "frame_idx": 96,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_54_p2": {
+   "comp": "hyb_54_k097_far",
+   "shot": "54",
+   "start": 97,
+   "frames": 97,
+   "shot_frames": 97,
+   "depth": "assets/gen/blender/m4/hybrid/54/depth",
+   "mask": "assets/gen/blender/m4/hybrid/54/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The camera moves slowly toward the board above the stage, past the heads of the guests in the foreground, who watch and shout with the crowd.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "54: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_54_k193_far",
+     "frame_idx": 96,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_54_p3": {
+   "comp": "hyb_54_k193_far",
+   "shot": "54",
+   "start": 193,
+   "frames": 113,
+   "shot_frames": 108,
+   "depth": "assets/gen/blender/m4/hybrid/54/depth",
+   "mask": "assets/gen/blender/m4/hybrid/54/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The camera moves slowly toward the board above the stage, past the heads of the guests in the foreground, who watch and shout with the crowd.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "54: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_55": {
+   "comp": "hyb_55_far",
+   "shot": "55",
+   "start": 1,
+   "frames": 113,
+   "shot_frames": 112,
+   "depth": "assets/gen/blender/m4/hybrid/55/depth",
+   "mask": "assets/gen/blender/m4/hybrid/55/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The camera holds on the board above the stage; at the bottom edge a guest's head moves with the beat.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "55: the hybrid (config/hybrid.json; production log 101)"
   }
  }
 }

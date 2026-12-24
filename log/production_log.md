@@ -2235,3 +2235,38 @@ On Codex m4_10's passes (production log 99). Round 3 moved to `archive/m4/hybrid
 - **Agent's tools for the hybrid:** `scripts/m4_guided.py` takes an entry's `start` (a clip numbered by its shot's local
   frames, as 51b from 295), and `scripts/m4_hybrid.py prep` defaults to the clip's own first frame.
 - **Next:** the hybrid, clip by clip, with keyframes from the manifest.
+
+## 102. 2026-12-24 — The hybrid for every clip: the plan, and the first frames (batch A)
+
+- **Plan:** `config/hybrid.json` sets, per clip of Codex m4_11 (production log 101): the near guests redrawn at denoise 0.75
+  against their reference sheets, everyone else at 0.55 (or the whole clip at 0.55 where nobody is near: 3, 54, 55),
+  the keyframes, the prompts and the takes. `scripts/m4_hybrid.py plan` makes each key's masks and writes the stills items
+  and the guided entries into `config/stills.json` and `config/clips.json`. A clip longer than about four seconds, or one
+  where a face shows only later, is made in segments: each starts from its key's pick and ends on the next key's (LTX's
+  last frame guided to it at strength 1.0), so the pieces meet on the same picture, and `comp` joins them (`--mix` takes a
+  seed per segment). Keys: 5 at 41 and 97 (her hand comes and goes), 15b at 81, 22 at 97, 193 and 289, 25 at 73 (the woman
+  in the dark stole turns to us), 33 at 57, 35 at 57 and 141 (the camera pans away and back), 54 at 97 and 193. 6 has
+  nobody in frame and is left out. Also new: `m4_hybrid.py merge` (one take with a person taken from another, by that
+  person's id), and an item's own `seeds` in `scripts/stills.py`.
+- **Prompts:** the owner is "seen only from behind, his face turned away and never visible" against `guest_owner_back`;
+  her hand is described with no reference (the earlier test at 0.85, `look_hand_15b`, showed the redraw makes it a real
+  hand). After 33's takes, glass's and blue's descents are named as in their sheets, blue's stole is "wide… wrapped round
+  her shoulders", and her black blouse cuff is named in the hand prompt (all four hand takes made it a white shirt cuff).
+- **Batch A:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_hyball_a '.venv/bin/python -I scripts/stills.py
+  hyb_14 hyb_15a hyb_25 hyb_33 hyb_35 hyb_51b hyb_5 hyb_7 hyb_15b hyb_22 hyb_32 hyb_51c hyb_51d hyb_51e hyb_3_far hyb_54_far
+  hyb_54_k097_far hyb_54_k193_far hyb_55_far'` → 4,324 s; GPU 631.4 Wh, UPS 847.1 Wh, peak 32.1 GB of video memory. About
+  160 s a take with four references, 65 s with one.
+- **Picks** (`config/picks.json`):
+  - **14:** `hyb_14_s103+owner100`, made by `merge hyb_14 s103 owner:s100`. s103 is closest to the three sheets, but its
+    owner shows a shirt front and tie; s100's owner is a clean back view. Rejected: s102 bares the owner's back, s101 puts
+    him in grey and bends blue's arms. s100 also puts a coupe in blue's hand.
+  - **25:** s100 (s102 crosses his legs).
+  - **35:** s103, closest to Blender in the dark (s102 adds a second black sphere at the right).
+  - **51b:** s103, the stances as Blender's and moustache51 in navy (s102 turns grey51 to face the camera).
+  - **5, 7, 22, 32:** s100, the owner from behind in navy, his face never shown.
+  - **3, 54 (and its keys at 97 and 193), 55:** s102.
+- **Made again in batch B:**
+  - **15a:** s103 has the faces of all three sheets, but blue's stole hangs to her hem where Blender's is wrapped (the
+    depth guide would pull it back, as with 51a's shawl).
+  - **33:** glass's face in every take is not his sheet's (s100 also swaps grey51 and blue for other people).
+  - **The hand clips (15b, 51c–e):** much more like a real hand, but with a white shirt cuff and four buttons.
