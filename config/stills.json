@@ -1894,6 +1894,210 @@
    ],
    "subject": "In a dark supper club on the stage before a red velvet curtain, the band in silhouette behind, the same woman in the same place and the same pose, seen from behind over her right shoulder: the woman of image 1, with the same chestnut-red hair in short sculpted waves, in an ivory dinner jacket with three small black buttons near the cuff, her right arm held out before her in the jacket's sleeve, which reaches to her wrist, her bare, fair hand with red period nails closed round the chain of a gold pocket watch that hangs below it; her other arm down at her side, out of view; her face turned away from us, only the edge of her cheek showing; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
    "for": "51f: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "m4_47w": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/plates/47/47_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/47_001_wide.png",
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "subject": "On the supper-club stage, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, a medium shot, holding a squared deck of playing cards face-down in both hands before her, the plain deep-red backs toward the camera, ready to fan them, with a teasing, determined look, her lips closed, about to speak",
+   "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_47."
+  },
+  "m4_4w": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/plates/4/4_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/4_001_wide.png",
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "subject": "On the supper-club stage, in the spotlight beside the microphone, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, a medium shot from the thighs up, standing easily with her hands relaxed at her sides, facing the room with a calm, amused, confident look, her lips closed, about to speak",
+   "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_4."
+  },
+  "m4_7w": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/plates/7/7_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/7_001_wide.png",
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "subject": "A wide view of the supper-club stage: by the microphone in the spotlight stands the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, small in the picture, her whole figure seen, turning toward the ringside table with an amused look, her lips closed, about to speak",
+   "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_7."
+  },
+  "m4_8w": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "init": "assets/gen/blender/m4/plates/8/8_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/8_001_wide.png",
+   "subject": "On the supper-club stage beside the chrome microphone, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, a medium shot from the thighs up, standing easily with her hands resting at her hips, facing the room with a knowing, amused look, her lips closed, about to sing",
+   "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_8."
+  },
+  "m4_12w": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "init": "assets/gen/blender/m4/plates/12/12_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/12_001_wide.png",
+   "subject": "Seen from above at three-quarters on the stage boards near the footlights, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers and black patent court shoes, her whole figure, standing still just behind a plank lying on the boards and looking down at it, her lips closed",
+   "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_12. Below row 790 the tight mask, so the FIXED stencil stays outside."
+  },
+  "m4_15w": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/plates/15/15_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/15_001_wide.png",
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "subject": "A close shot of the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, head and shoulders, on the supper-club stage in the spotlight, the silhouetted band soft behind her, looking a little down toward someone just out of the picture with a soft, persuasive, knowing look, her lips closed, about to speak",
+   "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_15."
+  },
+  "m4_23w": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/plates/23/23_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/23_001_wide.png",
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "subject": "On the supper-club stage beside the volunteer's stool, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, a medium shot, holding a fan of sealed plain cream envelopes in both hands before her, the envelopes blank, with an inviting, mischievous look, her lips closed, about to speak",
+   "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_23."
+  },
+  "m4_29w": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "init": "assets/gen/blender/m4/plates/29/29_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/29_001_wide.png",
+   "subject": "At night on a wet city pavement across the street from a theatre's lit marquee, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, seen from behind at three-quarters from the waist up, holding a small pair of brass opera glasses at her waist and looking across the street, her lips closed",
+   "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_29."
+  },
+  "m4_36w": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/plates/36/36_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/36_001_wide.png",
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "subject": "A wide view of the supper-club stage in hazy spotlight beams: at the microphone stands the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, her whole figure seen, one hand lifting toward the microphone, her lips closed, about to speak",
+   "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_36."
+  },
+  "m4_50w": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "init": "assets/gen/blender/m4/plates/50/50_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/50_001_wide.png",
+   "subject": "At a theatre's front under a warm lamp, beside a framed poster case on a dark brick wall, the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, a medium shot from the hips up, half turned toward the poster with her right hand lowered beside it, her face toward us with a knowing look, her lips closed, about to sing",
+   "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_50."
+  },
+  "m4_51sw": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/plates/51/sing/51_078_standin.png",
+   "mask": "assets/gen/stills/m4_masks/51_sing_078_wide.png",
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "subject": "On the stage of a late-1950s supper club, the deep red velvet curtain and the band in silhouette behind her, the woman of image 1, the same face: a woman of about forty-five with a long narrow face, a high forehead, a strong slightly crooked aquiline nose, deep-set grey eyes, thin arched brows and a small mole on her left cheek, chestnut hair in short sculpted waves swept off her forehead, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse buttoned to the throat, with black trousers, seen from the thighs up in a three-quarter view, turned to her left toward something just beside her, her right arm held out before her at the height of her chest, the fine chain of a gold pocket watch wound twice round her fingers and the watch hanging still below her hand, her left hand at her side; a hypnotist's steady, intent gaze, her lips closed, about to sing",
+   "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_51s."
+  },
+  "m4_51sw80": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/plates/51/sing/51_078_standin.png",
+   "mask": "assets/gen/stills/m4_masks/51_sing_078_wide.png",
+   "denoise": 0.8,
+   "refs": [
+    "hyp_a"
+   ],
+   "subject": "On the stage of a late-1950s supper club, the deep red velvet curtain and the band in silhouette behind her, the woman of image 1, the same face: a woman of about forty-five with a long narrow face, a high forehead, a strong slightly crooked aquiline nose, deep-set grey eyes, thin arched brows and a small mole on her left cheek, chestnut hair in short sculpted waves swept off her forehead, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse buttoned to the throat, with black trousers, seen from the thighs up in a three-quarter view, turned to her left toward something just beside her, her right arm held out before her at the height of her chest, the fine chain of a gold pocket watch wound twice round her fingers and the watch hanging still below her hand, her left hand at her side; a hypnotist's steady, intent gaze, her lips closed, about to sing",
+   "_why": "m4_51sw at denoise 0.8, not 0.9 (production log 114): through the wider mask seven of its eight stills lost the watch held out toward the probe, which the human chose for this cut (human interventions 41); less noise keeps more of the stand-in's raised arm."
   }
  }
 }

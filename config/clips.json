@@ -31,33 +31,35 @@
  "audio_source": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
  "clips": {
   "m4_7": {
-   "comp": "m4_7",
+   "comp": "m4_7w",
    "shots": [
     "7"
    ],
    "frames": 113,
    "mode": "free",
-   "hold_mask": "assets/gen/stills/m4_masks/7_001.png",
+   "hold_mask": "assets/gen/stills/m4_masks/7_001_wide.png",
    "prompt": "On the stage, the woman with chestnut-red hair in an ivory dinner jacket, black silk blouse and black trousers stands by the chrome microphone. She turns her head toward the ringside table, says a few words with an amused smile, and beckons slowly with one hand, curling her fingers toward herself twice, then lowers her hand and waits.",
    "still": true,
-   "stay": true
+   "stay": true,
+   "_why_wide": "From her still through the wider redraw mask (production log 114): the old one was drawn through a mask that hugged the stand-in, and her elbows folded into her sides (human interventions 42)."
   },
   "m4_36": {
-   "comp": "m4_36",
+   "comp": "m4_36w",
    "shots": [
     "36"
    ],
    "frames": 89,
    "mode": "free",
-   "hold_mask": "assets/gen/stills/m4_masks/36_001.png",
+   "hold_mask": "assets/gen/stills/m4_masks/36_001_wide.png",
    "prompt": "On the hazy stage, the woman with chestnut-red hair in an ivory dinner jacket and black trousers stands at the chrome microphone and speaks to the room. She lifts one hand and taps the top of the microphone twice with a fingertip, then lowers her hand and smiles.",
    "still": true,
-   "stay": true
+   "stay": true,
+   "_why_wide": "From her still through the wider redraw mask (production log 114): the old one was drawn through a mask that hugged the stand-in, and her elbows folded into her sides (human interventions 42)."
   }
  },
  "guided": {
   "m4_12": {
-   "comp": "m4_12",
+   "comp": "m4_12w",
    "shot": "12",
    "frames": 121,
    "shot_frames": 115,
@@ -66,7 +68,8 @@
    "first_strength": 1.0,
    "guide_strength": 1.0,
    "ic_strength": 1.0,
-   "prompt": "On the stage boards near the footlights, the woman with chestnut-red hair in short waves, in an ivory dinner jacket with a black satin shawl collar, a black silk blouse, black trousers and black patent court shoes, looks down at a wooden plank lying on the boards. The plank creaks up from the floor, and she steps over it, first her left foot, then her right, and looks back up as she walks on."
+   "prompt": "On the stage boards near the footlights, the woman with chestnut-red hair in short waves, in an ivory dinner jacket with a black satin shawl collar, a black silk blouse, black trousers and black patent court shoes, looks down at a wooden plank lying on the boards. The plank creaks up from the floor, and she steps over it, first her left foot, then her right, and looks back up as she walks on.",
+   "_why_wide": "From her still through the wider redraw mask (production log 114): the old one was drawn through a mask that hugged the stand-in, and her elbows folded into her sides (human interventions 42)."
   },
   "m4_29": {
    "comp": "m4_29",

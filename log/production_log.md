@@ -2952,3 +2952,56 @@ The restaging the human chose (human interventions 41), from Codex's views (prod
   mirror the take's own edge rows into them. 51f s100 was made again with it (the first one in
   `archive/m4/hybrid_edge_rows/`); the other picks are made again when the next reel is cut.
 - **Next:** her singing still again through the wider mask, its LongCat takes, Codex's matte and 51's composite.
+
+## 114. 2026-12-24 — Her stills drawn again through wider masks (human interventions 42)
+
+The human found her "all too narrow still", 47 "missing her right arm entirely": "Look at her right arm (the one seen on
+the left of the frame). Her elbow is missing." The agent had twice told them her arms were whole; it was wrong.
+
+- **The cause** is in the stills, before any matte. `scripts/m4_masks.py` grew the stand-in's outline by 0.03 of the
+  height (about 21 px at 720) for the redraw, and FLUX drew her inside it, the jacket's edge running along the mask's
+  and her elbows folded into her sides; the takes carried that from the first frame. Codex's mattes drop an edge band of
+  about 1,900 bright px a frame, SAM's about 3,400; neither drops an arm.
+- **Twelve Months** (read only): its redraws gave an arm a generous box drawn from noise, kept the gap between arm and
+  torso out of the mask, and checked a sleeve's width against the hand; its human had said "the arm is too narrow",
+  "merging into the torso". Buy It On Margin was held in reserve, for if wider masks failed; they did not.
+- **Code:** `scripts/m4_masks.py` gets `--tag` (written beside the default mask) and `--tight-below` (a plate row below
+  which the default grow stays; 12's FIXED stencil at her feet stays outside).
+- **Masks** (`.venv/bin/python -I scripts/m4_masks.py 4:1 7:1 8:1 12:1 15:1 23:1 29:1 36:1 47:1 50:1 51/sing:78 --grow
+  0.09 --margin 0.35 --tag wide`, and 12 again with `--tight-below 790`): `assets/gen/stills/m4_masks/<key>_wide.png`,
+  7.9 to 27.0% of the frame (47's 21.0%, 51's 20.1%), each with its `_wide_check.jpg`.
+- **Stills** (`config/stills.json`: items `m4_<shot>w`, the old item with the wide mask; `m4_51sw80` the same at
+  denoise 0.8):
+  - Batch `m4_47w` (`stills.py m4_47w`): 218 s; GPU 26.8 Wh, UPS 39.4 Wh (2 failed). Three of four seeds drew both
+    elbows.
+  - Batch `m4_wide` (`stills.py m4_4w m4_7w m4_8w m4_12w m4_15w m4_23w m4_29w m4_36w m4_50w m4_51sw`, then 51f's LTX
+    takes, production log 113): 2,142 s (1,972 + 148 s); GPU 288.1 Wh, UPS 411.7 Wh (36 failed); free RAM never under
+    28.0 GB; peak 32,058 MiB.
+  - Batch `m4_wide_b` (`stills.py m4_7w m4_36w m4_51sw --seeds 104,105,106,107`): 617 s; GPU 80.8 Wh, UPS 119.7 Wh (1
+    failed); free RAM never under 29.7 GB.
+  - Batch `m4_wide_c` (`stills.py m4_51sw80`): 194 s; GPU 23.9 Wh, UPS 34.6 Wh (2 failed); free RAM never under 31.7 GB.
+- **Picks** (`config/picks.json`; `review/m4/wide_masks.jpg`, each old still beside the new):
+
+  | Shot | Pick | Why |
+  | --- | --- | --- |
+  | 4 | `m4_4w` s102 | Arms at her sides, the jacket her own width; s103 turns away, s101 a cropped jacket. |
+  | 7 | `m4_7w` s104 | Her face mature, full figure; s100 to s103 younger, headless or turned; s106 adds a man with a tray behind her. |
+  | 8 | `m4_8w` s103 | Hands on hips, both elbows out; the mole. s102 headless. |
+  | 12 | `m4_12w` s100 | Arms hang free of her sides; the stencil kept. |
+  | 15 | `m4_15w` s100 | Her shoulders, the mole, her eyes down as before. |
+  | 23 | `m4_23w` s102 | An envelope in each hand held out from her sides. |
+  | 36 | `m4_36w` s104 | One hand raised, both elbows; s100's and s102's faces younger. |
+  | 47 | `m4_47w` s103 | Both elbows, her hands at her waist with a card; the mole. |
+  | 51 | `m4_51sw80` s100 | The watch held out toward the probe, her elbow bent, her face and mole as the old pick. At 0.9, seven of eight stills lost the raised watch the human chose for the cut. |
+
+- **Kept:** 29 (its lip-sync still `m4_29c` was drawn through a generous mask from its composite, and she fills it with
+  her elbows bent round the binoculars) and 50 (its new still is nearly the old picture: 8.9% of the mask's pixels move
+  more than 40 levels).
+- **Wired:** `config/clips.json` (`m4_7`, `m4_36`, `m4_12` take their stills from the new items; 7's and 36's hold masks
+  the wide ones); `scripts/m4_lipsync_configs.py` (`STILL`: 4, 8, 15, 23, 47 and 51 from the new items), which wrote
+  `config/lipsync_m4_{4,8,15,23,47,51}.json`.
+- **Archived:** the takes, composites, Codex's mattes and reviews of 4, 7, 8, 12, 15, 23, 36 and 47, 51's two LongCat
+  takes from `m4_51s`, and the six old LongCat configs, in `archive/m4/her_narrow_masks/` (3.3 GB; its README).
+- **Started:** batch `m4_her_wide`, four takes each from the new stills (LongCat for 47, 8, 4, 23, 51, 15; LTX for 7, 36
+  and 12) and their SAM mattes; logged when it ends. Codex's mattes (`scripts/codex_matte.py`) repair the old takes
+  by frame (8's cuffs from 184 and 23, 47's cheek from 21 and 106), so the new picks need Codex again.

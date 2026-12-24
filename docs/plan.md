@@ -144,6 +144,12 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     - The tangerines against a generated reference: done as stills (production log 109; question 54).
     - Her mattes: Codex's, in the composite for all eleven picked takes (production log 110),
       `review/m4/mattes_ab.mp4`; 51's after its restaging.
+    - Her figure too narrow, 47's right elbow gone (human interventions 42): the cause was the stills' redraw masks,
+      which hugged the stand-in. Drawn again through masks three times as wide (production log 114,
+      `review/m4/wide_masks.jpg`), and her takes for 4, 7, 8, 12, 15, 23, 36 and 47 made again from them, then
+      Codex's mattes for the new takes. 29 and 50 keep theirs.
+    - The hybrid's top and bottom 12 rows showed Blender's CG people where they cross the frame edge (15a, 25, 51a, 51f):
+      now mirrored from LTX's own edge (production log 113); the picks are made again with the next reel.
     - 47 to 50 above are still open.
 53. ~~**51's restaging.**~~ **a** (human interventions 41): with Codex (m4_15), then her still and LongCat take.
     The question was: ("51 is unnatural as a whole"). Now: eight cuts of about two seconds each. Crowd (1 to 61),

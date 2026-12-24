@@ -1,0 +1,2 @@
+start	end	stage
+2026-12-24T15:04:05-05:00	2026-12-24T15:14:03-05:00	.venv/bin/python -I scripts/stills.py m4_7w m4_36w m4_51sw --seeds 104,105,106,107

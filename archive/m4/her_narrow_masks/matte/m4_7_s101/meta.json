@@ -1,0 +1,44 @@
+{
+  "shot": "7",
+  "take": "assets/gen/clips/m4_7/m4_7_s101.mp4",
+  "width": 1280,
+  "height": 704,
+  "frames": 113,
+  "fps": 24,
+  "y": 8,
+  "first_index": 0,
+  "alpha": "a_%04d.png gray uint8",
+  "foreground": "fg_%04d.png straight BGR uint8 (OpenCV)",
+  "method": "SAM trimap, shot-specific ownership fixes, two-scale local colour lines, bidirectional seven-frame DIS consensus and regularized straight-colour recovery, robust temporal background from uncovered pixels",
+  "evaluated_take_indices": [
+    0,
+    108
+  ],
+  "metrics": {
+    "flicker_pct": {
+      "sam": 1.9951395228081172,
+      "edit": 1.3805078115630633,
+      "new": 0.6490668176857713
+    },
+    "source_pct": {
+      "edit": 5.228608937791761,
+      "new": 2.8604431211118753
+    },
+    "spill_levels": {
+      "edit": 1.919021407118233,
+      "new": 1.0647111196914811
+    },
+    "coverage_pct": {
+      "edit": 70.14233990318742,
+      "new": 89.34819997998406
+    },
+    "band_samples": 1197615,
+    "spill_samples": 420574
+  },
+  "timing": {
+    "build_s": 1.165,
+    "measure_and_crops_s": 1.262,
+    "frames_written": 113,
+    "process_high_water_MiB": 466.0
+  }
+}

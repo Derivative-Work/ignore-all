@@ -8,7 +8,8 @@ view. Its still is m4_29c: frame 70 of the LTX composite that gives 29 its frame
 shoulder, redrawn with her reference (production log 107). The m4_29b stills drew her smaller than the stand-in (production
 log 91); frame 70 itself kept her size but had drifted to a younger face without her mole (human interventions 40).
 51, restaged in four cuts (human interventions 41; production logs 112 and 113): her take covers frames 78-200, the
-singing cut on Codex's sing plate, from m4_51s, her still on that plate's stand-in with the watch held out to the probe.
+singing cut on Codex's sing plate, from m4_51sw80, her still on that plate's stand-in with the watch held out to the probe
+(the wider mask at denoise 0.8, production log 114).
 Writes config/lipsync_m4_<shot>.json, for the shots named, or all.
 Usage: .venv/bin/python -I scripts/m4_lipsync_configs.py [shot ...]
 """
@@ -49,7 +50,9 @@ SHOTS = {
                      "dark brick wall, and sings to us with a knowing look, tapping the poster beside her twice with one "
                      "finger, then lowering her hand. Medium shot, still camera."),
 }
-STILL = {"29": "m4_29c", "51": "m4_51s"}  # a shot whose take starts from another key frame's still
+STILL = {"29": "m4_29c", "51": "m4_51sw80",  # a shot whose take starts from another key frame's still, or
+         # from its still through the wider redraw mask (production log 114; human interventions 42)
+         "4": "m4_4w", "8": "m4_8w", "15": "m4_15w", "23": "m4_23w", "47": "m4_47w"}
 # a shot whose take starts from a frame of a composite: (the picks "takes" key, its default, the frame); 29 did until
 # production log 107
 COMP_STILL = {}

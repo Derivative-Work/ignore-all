@@ -1,0 +1,55 @@
+{
+  "shot": "8",
+  "take": "assets/gen/lipsync/longcat/m4_8_720p_gated_s100.mp4",
+  "width": 1280,
+  "height": 720,
+  "frames": 185,
+  "fps": 25,
+  "y": 0,
+  "first_index": 0,
+  "alpha": "a_%04d.png gray uint8",
+  "foreground": "fg_%04d.png straight BGR uint8 (OpenCV)",
+  "method": "SAM trimap, shot-specific ownership fixes, two-scale local colour lines, bidirectional seven-frame DIS consensus and regularized straight-colour recovery, robust temporal background from uncovered pixels, curtain occlusions on cuffs filled from aligned take frames 184 and 23 (zero-based)",
+  "evaluated_take_indices": [
+    0,
+    183
+  ],
+  "metrics": {
+    "flicker_pct": {
+      "sam": 3.6499258320819505,
+      "edit": 2.5839892296951583,
+      "new": 1.5301639424807645
+    },
+    "source_pct": {
+      "edit": 4.54708754097728,
+      "new": 4.5919183740575615
+    },
+    "spill_levels": {
+      "edit": 0.3980444265830744,
+      "new": 0.4444831700244484
+    },
+    "coverage_pct": {
+      "edit": 68.79688776592951,
+      "new": 94.42918750174205
+    },
+    "band_samples": 5164090,
+    "spill_samples": 1537485
+  },
+  "timing": {
+    "build_s": 4.639,
+    "measure_and_crops_s": 2.212,
+    "frames_written": 185,
+    "process_high_water_MiB": 2181.9
+  },
+  "outside_cuffs": {
+    "source_pct": {
+      "edit": 3.527605741620936,
+      "new": 2.0161214506148495
+    },
+    "spill_levels": {
+      "edit": 0.35287198275511017,
+      "new": 0.20846082474511457
+    },
+    "spill_samples": 899767
+  }
+}

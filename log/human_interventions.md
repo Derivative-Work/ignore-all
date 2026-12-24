@@ -472,3 +472,19 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
     4. the crowd again (326 to 438).
   - **The tangerines:** Codex's new fruit stays, so verse 1's shots with fruit, and her plates that show it, are
     rendered again from the new library.
+
+## 42. 2026-12-24 — Her redraw masks too narrow; 47's elbow
+
+- **Said:** "Have you done any work on the hypnotist's masks since the last video? They're all too narrow still -- in
+  particular, 47 is missing her right arm entirely.
+  If it helps, you may want to look into how Twelve Months did its masks"
+- **Then,** when the agent answered that her arms were in 47's frame: "No, they aren't. Look at her right arm (the one
+  seen on the left of the frame). Her elbow is missing."
+- **Then:** "if that doesn't work, also look into how Buy It On Margin got clean silhouettes"
+- **On:** the M4 gate reel and her composites after Codex's mattes (production log 110).
+- **Read as:**
+  - The fault is in the stills, before any matte: the redraw mask (`scripts/m4_masks.py`) hugged the stand-in, and FLUX
+    drew her inside it, her elbows folded into her sides. The agent had misread 47 twice; the human's reading stands.
+  - Make the masks wider, as Twelve Months gave its redraws room, and draw her stills again; then her takes, mattes and
+    composites from them.
+  - If the wider masks still lose her arms, read how Buy It On Margin got its clean silhouettes (look only).

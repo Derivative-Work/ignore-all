@@ -1,0 +1,56 @@
+{
+  "name": "m4_wide_b",
+  "run": {
+    "window": [
+      "2026-12-24T15:03:55-05:00",
+      "2026-12-24T15:14:12-05:00"
+    ],
+    "seconds": 617.2,
+    "gpu": {
+      "energy_wh": 80.799,
+      "samples": 618,
+      "peak_power_w": 584.16,
+      "mean_power_w": 470.6,
+      "peak_mem_mib": 32052.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 119.708,
+      "samples": 401,
+      "failed_samples": 1,
+      "peak_power_w": 891.0,
+      "mean_power_w": 701.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T15:04:05-05:00",
+        "2026-12-24T15:14:03-05:00"
+      ],
+      "seconds": 598.0,
+      "gpu": {
+        "energy_wh": 80.254,
+        "samples": 598,
+        "peak_power_w": 584.16,
+        "mean_power_w": 483.5,
+        "peak_mem_mib": 32052.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 117.929,
+        "samples": 394,
+        "failed_samples": 0,
+        "peak_power_w": 891.0,
+        "mean_power_w": 708.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py m4_7w m4_36w m4_51sw --seeds 104,105,106,107"
+    }
+  ]
+}

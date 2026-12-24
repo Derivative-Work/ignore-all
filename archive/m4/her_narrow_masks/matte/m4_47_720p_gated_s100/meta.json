@@ -1,0 +1,44 @@
+{
+  "shot": "47",
+  "take": "assets/gen/lipsync/longcat/m4_47_720p_gated_s100.mp4",
+  "width": 1280,
+  "height": 720,
+  "frames": 136,
+  "fps": 25,
+  "y": 0,
+  "first_index": 0,
+  "alpha": "a_%04d.png gray uint8",
+  "foreground": "fg_%04d.png straight BGR uint8 (OpenCV)",
+  "method": "SAM trimap, shot-specific ownership fixes, two-scale local colour lines, bidirectional seven-frame DIS consensus and regularized straight-colour recovery, robust temporal background from uncovered pixels, cheek and shoulder occlusions filled from aligned take frames 21, 106 and 22 (zero-based)",
+  "evaluated_take_indices": [
+    0,
+    134
+  ],
+  "metrics": {
+    "flicker_pct": {
+      "sam": 4.518733903733294,
+      "edit": 2.709871587194644,
+      "new": 0.557991695322813
+    },
+    "source_pct": {
+      "edit": 5.971034398725606,
+      "new": 3.628953827447888
+    },
+    "spill_levels": {
+      "edit": 1.0592245681788415,
+      "new": 0.7807504643243047
+    },
+    "coverage_pct": {
+      "edit": 73.52308983569783,
+      "new": 82.9167980014635
+    },
+    "band_samples": 4012348,
+    "spill_samples": 1097550
+  },
+  "timing": {
+    "build_s": 2.832,
+    "measure_and_crops_s": 1.469,
+    "frames_written": 136,
+    "process_high_water_MiB": 2181.9
+  }
+}

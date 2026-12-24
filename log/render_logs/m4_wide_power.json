@@ -1,0 +1,82 @@
+{
+  "name": "m4_wide",
+  "run": {
+    "window": [
+      "2026-12-24T14:25:02-05:00",
+      "2026-12-24T15:00:44-05:00"
+    ],
+    "seconds": 2141.7,
+    "gpu": {
+      "energy_wh": 288.117,
+      "samples": 2142,
+      "peak_power_w": 585.6,
+      "mean_power_w": 484.1,
+      "peak_mem_mib": 32058.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 411.709,
+      "samples": 1889,
+      "failed_samples": 36,
+      "peak_power_w": 837.0,
+      "mean_power_w": 675.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T14:25:12-05:00",
+        "2026-12-24T14:58:04-05:00"
+      ],
+      "seconds": 1972.0,
+      "gpu": {
+        "energy_wh": 267.213,
+        "samples": 1971,
+        "peak_power_w": 585.6,
+        "mean_power_w": 488.0,
+        "peak_mem_mib": 32052.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 384.436,
+        "samples": 1846,
+        "failed_samples": 20,
+        "peak_power_w": 837.0,
+        "mean_power_w": 677.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py m4_4w m4_7w m4_8w m4_12w m4_15w m4_23w m4_29w m4_36w m4_50w m4_51sw"
+    },
+    {
+      "window": [
+        "2026-12-24T14:58:07-05:00",
+        "2026-12-24T15:00:35-05:00"
+      ],
+      "seconds": 148.0,
+      "gpu": {
+        "energy_wh": 20.227,
+        "samples": 148,
+        "peak_power_w": 582.18,
+        "mean_power_w": 492.6,
+        "peak_mem_mib": 32058.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 25.197,
+        "samples": 39,
+        "failed_samples": 14,
+        "peak_power_w": 783.0,
+        "mean_power_w": 602.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_guided.py hyb_51f --seeds 100,101,102,103"
+    }
+  ]
+}
