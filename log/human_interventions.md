@@ -455,3 +455,20 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   younger face, without her mole); 51 reads as unnatural as a whole. Outside the generation: shot 44 ends on a hold with the
   blacklight card's text exactly level; a generated reference of a partly peeled tangerine, to see whether it improves
   the rendered tangerine. Questions 47 to 50 (the new faces, 15b, blue's stole, 33's coupe) are not answered.
+
+## 41. 2026-12-24 — 51's restaging chosen, the new tangerines taken
+
+- **Said:** "51: do A
+  The new tangerines are good"
+- **On:** plan questions 53 and 54; `review/m4/tangerine_ab.jpg` and `review/m4/tangerine_peel_ab.jpg` (production log
+  109), and the agent's message setting out 51's three ways.
+- **Read as:**
+  - **51:** option a, four cuts on the music, replacing its eight:
+    1. the crowd shouts (1 to 77, as now);
+    2. she sings the line's first half to the probe, in a new LongCat take from a three-quarter still with the watch
+       raised in her hand (78 to 200);
+    3. one longer Codex shot of the watch swinging across the lens from her hand, her shoulder in frame from behind,
+       easing in to the LED (201 to 325);
+    4. the crowd again (326 to 438).
+  - **The tangerines:** Codex's new fruit stays, so verse 1's shots with fruit, and her plates that show it, are
+    rendered again from the new library.
