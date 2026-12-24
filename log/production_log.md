@@ -2804,3 +2804,38 @@ the masks once the generation problems were fixed.
   first), with the edit's sound: `.venv/bin/python -I scratch/m4matte_ab.py review/m4/mattes_ab.mp4 <takes>`.
 - **Not yet:** 51's LongCat take has no Codex matte. 51 is being restaged (human interventions 41), and its new take
   gets one when it exists.
+
+## 111. 2026-12-24 — The new tangerines in verse 1 and her plates (Codex m4_16; human interventions 41)
+
+The human: "The new tangerines are good." Everything rendered with the old fruit is rendered again from the new library
+(production log 109).
+
+- **Codex** (GPT-6.3 Astra, Extra High), resuming the verse 1 session: `scratch/codex/run_m4_16.sh`.
+  - Brief `log/prompts/codex/m4_16_tangerine_renders.md`, with its new close-up attached; answer verbatim in
+    `log/codex/m4_16_tangerine_renders_answer.md`. 10:45 to 11:31.
+  - No code changed in the repository: it rendered with `blender/verse1.py` and the plate scripts as they are.
+  - GPU through `scripts/codex_gpu.sh`, 31 jobs (`log/render_logs/codex_tang5_*`): 37 min 9 s, GPU 58.5 Wh, UPS
+    161.7 Wh. Two jobs were stopped and resumed. Peak RAM 3.1 GB, video memory 4.3 GB.
+- **Rendered:**
+  - **Verse 1's previews:** 8 (177 frames), 9 (173), 9a (283), 10 (96), 11 (70), 12 (115) and 52 (62), 976 frames at
+    640x360 and 16 samples, in `scratch/v1/motion_r5/`. 11 and 12 show no fruit; they were rendered too, so verse 1
+    comes from one scene. Codex notes that some older previews predate later approved fixes to the models and
+    cameras; these come from the scene as it is now.
+  - **Her plates:** 8 (177) and 12 (115) at 960x540 and 32 samples, in `assets/gen/blender/m4/plates/<shot>/motion_r2/`.
+  - **8's depth again** in `depth_r2/` (565 pixels a frame changed); 12's depth and shadows kept. Every stand-in mask matched.
+  - **One pixel changed by hand:** a clipped reflection on the microphone in 8's preview read as green, and was
+    neutralised. The raw frames are in `scratch/tang/r5/chrome_raw/`.
+  - Codex checked 2,651 files it was told to leave against their checksums: all unchanged.
+- **Codex's sheet:** `review/m4/tangerine_renders.jpg`, the fruit at its largest in each shot and plate, old beside new.
+- **Checked by the agent:**
+  - The sheet: the new peel, rind and segments are in every fruit shot.
+  - Plate 8 old against new at frames 1, 40, 80, 99, 130 and 170: the marionette and his pose are the same; the head
+    differs only by render noise (a mean of 1.2 levels).
+- **Into the cut:**
+  - `scripts/m3_cut.py` lists `scratch/v1/motion_r5` first, so the cuts take the new previews for all seven shots.
+  - Her composites take the newest plate folder by themselves. 8 and 12's, from production log 110, moved to
+    `archive/m4/comp_old_tangerines/`, and were made again: `.venv/bin/python -I scripts/m4_composite.py comp 8
+    --seeds 100 --takes m4_8_720p_gated_s100`; the same for 12 with `--seeds 101 --takes m4_12_s101`.
+  - `scratch/m3rev/r4_check.py`: no green in either; at most one flash transition in any 24 frames.
+- **Not yet:** the 1080 stills in `assets/gen/blender/m3/verse1_1080/` keep the old fruit. They are M3's review
+  stills, not in the cut; verse 1's finals will be rendered from the new library.

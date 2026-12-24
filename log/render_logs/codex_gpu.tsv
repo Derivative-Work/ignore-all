@@ -332,3 +332,103 @@
 2026-12-24T10:13:12-05:00	2026-12-24T10:13:27-05:00	0	tgr_final9	blender/verse1.py	shot=9 picks=83 res=1920x1080 spp=256 out=assets/gen/blender/m4/tangerine_r2 device=gpu
 2026-12-24T10:13:32-05:00	-	started	tgr_final9a	blender/verse1.py	shot=9a picks=227 res=1920x1080 spp=256 out=assets/gen/blender/m4/tangerine_r2 device=gpu
 2026-12-24T10:13:32-05:00	2026-12-24T10:13:49-05:00	0	tgr_final9a	blender/verse1.py	shot=9a picks=227 res=1920x1080 spp=256 out=assets/gen/blender/m4/tangerine_r2 device=gpu
+2026-12-24T10:46:42-05:00	-	started	tang5_m8	blender/verse1.py	shot=8 res=640x360 spp=16 out=scratch/v1/motion_r5 device=gpu
+2026-12-24T10:46:42-05:00	2026-12-24T10:48:33-05:00	143	tang5_m8	blender/verse1.py	shot=8 res=640x360 spp=16 out=scratch/v1/motion_r5 device=gpu
+2026-12-24T10:46:42-05:00	2026-12-24T10:48:33-05:00	killed	tang5_m8	blender/verse1.py	shot=8 res=640x360 spp=16 out=scratch/v1/motion_r5 device=gpu
+2026-12-24T10:48:51-05:00	-	started	tang5_m8_64	blender/verse1.py	shot=8 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=64:103 device=gpu
+2026-12-24T10:48:51-05:00	2026-12-24T10:50:07-05:00	0	tang5_m8_64	blender/verse1.py	shot=8 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=64:103 device=gpu
+2026-12-24T10:50:23-05:00	-	started	tang5_m8_104	blender/verse1.py	shot=8 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=104:140 device=gpu
+2026-12-24T10:50:23-05:00	2026-12-24T10:51:36-05:00	0	tang5_m8_104	blender/verse1.py	shot=8 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=104:140 device=gpu
+2026-12-24T10:51:39-05:00	-	started	tang5_m8_141	blender/verse1.py	shot=8 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=141:177 device=gpu
+2026-12-24T10:51:39-05:00	2026-12-24T10:52:50-05:00	0	tang5_m8_141	blender/verse1.py	shot=8 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=141:177 device=gpu
+2026-12-24T10:52:53-05:00	-	started	tang5_d8_1	blender/verse1_guides.py	job=tang5_d8_1 shot=8 out=scratch/tang/r5/guide frames=1:3 device=gpu
+2026-12-24T10:52:53-05:00	2026-12-24T10:53:12-05:00	0	tang5_d8_1	blender/verse1_guides.py	job=tang5_d8_1 shot=8 out=scratch/tang/r5/guide frames=1:3 device=gpu
+2026-12-24T10:53:20-05:00	-	started	tang5_m9_1	blender/verse1.py	shot=9 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:45 device=gpu
+2026-12-24T10:53:20-05:00	2026-12-24T10:53:59-05:00	143	tang5_m9_1	blender/verse1.py	shot=9 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:45 device=gpu
+2026-12-24T10:53:20-05:00	2026-12-24T10:53:59-05:00	killed	tang5_m9_1	blender/verse1.py	shot=9 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:45 device=gpu
+2026-12-24T10:54:26-05:00	-	started	tang5_m9_44	blender/verse1.py	shot=9 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=44:110 device=gpu
+2026-12-24T10:54:26-05:00	2026-12-24T10:55:19-05:00	0	tang5_m9_44	blender/verse1.py	shot=9 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=44:110 device=gpu
+2026-12-24T10:55:21-05:00	-	started	tang5_m9_111	blender/verse1.py	shot=9 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=111:173 device=gpu
+2026-12-24T10:55:21-05:00	2026-12-24T10:56:13-05:00	0	tang5_m9_111	blender/verse1.py	shot=9 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=111:173 device=gpu
+2026-12-24T10:57:02-05:00	-	started	tang5_m9a_1	blender/verse1.py	shot=9a res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:65 device=gpu
+2026-12-24T10:57:02-05:00	2026-12-24T10:58:43-05:00	0	tang5_m9a_1	blender/verse1.py	shot=9a res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:65 device=gpu
+2026-12-24T10:58:46-05:00	-	started	tang5_m9a_66	blender/verse1.py	shot=9a res=640x360 spp=16 out=scratch/v1/motion_r5 frames=66:130 device=gpu
+2026-12-24T10:58:46-05:00	2026-12-24T11:00:27-05:00	0	tang5_m9a_66	blender/verse1.py	shot=9a res=640x360 spp=16 out=scratch/v1/motion_r5 frames=66:130 device=gpu
+2026-12-24T11:00:44-05:00	-	started	tang5_m9a_131	blender/verse1.py	shot=9a res=640x360 spp=16 out=scratch/v1/motion_r5 frames=131:182 device=gpu
+2026-12-24T11:00:44-05:00	2026-12-24T11:02:07-05:00	0	tang5_m9a_131	blender/verse1.py	shot=9a res=640x360 spp=16 out=scratch/v1/motion_r5 frames=131:182 device=gpu
+2026-12-24T11:02:12-05:00	-	started	tang5_m9a_183	blender/verse1.py	shot=9a res=640x360 spp=16 out=scratch/v1/motion_r5 frames=183:234 device=gpu
+2026-12-24T11:02:12-05:00	2026-12-24T11:03:36-05:00	0	tang5_m9a_183	blender/verse1.py	shot=9a res=640x360 spp=16 out=scratch/v1/motion_r5 frames=183:234 device=gpu
+2026-12-24T11:03:38-05:00	-	started	tang5_m9a_235	blender/verse1.py	shot=9a res=640x360 spp=16 out=scratch/v1/motion_r5 frames=235:283 device=gpu
+2026-12-24T11:03:38-05:00	2026-12-24T11:04:57-05:00	0	tang5_m9a_235	blender/verse1.py	shot=9a res=640x360 spp=16 out=scratch/v1/motion_r5 frames=235:283 device=gpu
+2026-12-24T11:05:26-05:00	-	started	tang5_m10_1	blender/verse1.py	shot=10 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:48 device=gpu
+2026-12-24T11:05:26-05:00	2026-12-24T11:06:44-05:00	0	tang5_m10_1	blender/verse1.py	shot=10 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:48 device=gpu
+2026-12-24T11:06:46-05:00	-	started	tang5_m10_49	blender/verse1.py	shot=10 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=49:96 device=gpu
+2026-12-24T11:06:46-05:00	2026-12-24T11:08:03-05:00	0	tang5_m10_49	blender/verse1.py	shot=10 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=49:96 device=gpu
+2026-12-24T11:08:06-05:00	-	started	tang5_m52_1	blender/verse1.py	shot=52 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:62 device=gpu
+2026-12-24T11:08:06-05:00	2026-12-24T11:08:57-05:00	0	tang5_m52_1	blender/verse1.py	shot=52 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:62 device=gpu
+2026-12-24T11:09:15-05:00	-	started	tang5_m11_1	blender/verse1.py	shot=11 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:70 device=gpu
+2026-12-24T11:09:15-05:00	2026-12-24T11:10:44-05:00	0	tang5_m11_1	blender/verse1.py	shot=11 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:70 device=gpu
+2026-12-24T11:10:48-05:00	-	started	tang5_m12_1	blender/verse1.py	shot=12 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:58 device=gpu
+2026-12-24T11:10:48-05:00	2026-12-24T11:11:57-05:00	0	tang5_m12_1	blender/verse1.py	shot=12 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=1:58 device=gpu
+2026-12-24T11:11:59-05:00	-	started	tang5_m12_59	blender/verse1.py	shot=12 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=59:115 device=gpu
+2026-12-24T11:11:59-05:00	2026-12-24T11:13:09-05:00	0	tang5_m12_59	blender/verse1.py	shot=12 res=640x360 spp=16 out=scratch/v1/motion_r5 frames=59:115 device=gpu
+2026-12-24T11:13:28-05:00	-	started	tang5_p12_1	blender/verse1_plates.py	shot=12 mode=motion out=scratch/tang/r5/raw frames=1:38 device=gpu
+2026-12-24T11:13:28-05:00	2026-12-24T11:14:39-05:00	0	tang5_p12_1	blender/verse1_plates.py	shot=12 mode=motion out=scratch/tang/r5/raw frames=1:38 device=gpu
+2026-12-24T11:14:42-05:00	-	started	tang5_p12_39	blender/verse1_plates.py	shot=12 mode=motion out=scratch/tang/r5/raw frames=39:77 device=gpu
+2026-12-24T11:14:42-05:00	2026-12-24T11:15:55-05:00	0	tang5_p12_39	blender/verse1_plates.py	shot=12 mode=motion out=scratch/tang/r5/raw frames=39:77 device=gpu
+2026-12-24T11:15:59-05:00	-	started	tang5_p12_78	blender/verse1_plates.py	shot=12 mode=motion out=scratch/tang/r5/raw frames=78:115 device=gpu
+2026-12-24T11:15:59-05:00	2026-12-24T11:17:12-05:00	0	tang5_p12_78	blender/verse1_plates.py	shot=12 mode=motion out=scratch/tang/r5/raw frames=78:115 device=gpu
+2026-12-24T11:17:33-05:00	-	started	tang5_p8_1	blender/verse1_plates.py	shot=8 mode=motion out=scratch/tang/r5/raw frames=1:36 device=gpu
+2026-12-24T11:17:33-05:00	2026-12-24T11:18:52-05:00	0	tang5_p8_1	blender/verse1_plates.py	shot=8 mode=motion out=scratch/tang/r5/raw frames=1:36 device=gpu
+2026-12-24T11:18:55-05:00	-	started	tang5_p8_37	blender/verse1_plates.py	shot=8 mode=motion out=scratch/tang/r5/raw frames=37:72 device=gpu
+2026-12-24T11:18:55-05:00	2026-12-24T11:20:14-05:00	0	tang5_p8_37	blender/verse1_plates.py	shot=8 mode=motion out=scratch/tang/r5/raw frames=37:72 device=gpu
+2026-12-24T11:20:17-05:00	-	started	tang5_p8_73	blender/verse1_plates.py	shot=8 mode=motion out=scratch/tang/r5/raw frames=73:107 device=gpu
+2026-12-24T11:20:17-05:00	2026-12-24T11:21:34-05:00	0	tang5_p8_73	blender/verse1_plates.py	shot=8 mode=motion out=scratch/tang/r5/raw frames=73:107 device=gpu
+2026-12-24T11:21:48-05:00	-	started	tang5_p8_108	blender/verse1_plates.py	shot=8 mode=motion out=scratch/tang/r5/raw frames=108:142 device=gpu
+2026-12-24T11:21:48-05:00	2026-12-24T11:23:05-05:00	0	tang5_p8_108	blender/verse1_plates.py	shot=8 mode=motion out=scratch/tang/r5/raw frames=108:142 device=gpu
+2026-12-24T11:23:08-05:00	-	started	tang5_p8_143	blender/verse1_plates.py	shot=8 mode=motion out=scratch/tang/r5/raw frames=143:177 device=gpu
+2026-12-24T11:23:08-05:00	2026-12-24T11:24:25-05:00	0	tang5_p8_143	blender/verse1_plates.py	shot=8 mode=motion out=scratch/tang/r5/raw frames=143:177 device=gpu
+2026-12-24T11:25:00-05:00	-	started	tang5_d8_4	blender/verse1_guides.py	job=tang5_d8_4 shot=8 out=scratch/tang/r5/guide frames=4:46 device=gpu
+2026-12-24T11:25:00-05:00	2026-12-24T11:26:09-05:00	0	tang5_d8_4	blender/verse1_guides.py	job=tang5_d8_4 shot=8 out=scratch/tang/r5/guide frames=4:46 device=gpu
+2026-12-24T11:26:12-05:00	-	started	tang5_d8_47	blender/verse1_guides.py	job=tang5_d8_47 shot=8 out=scratch/tang/r5/guide frames=47:90 device=gpu
+2026-12-24T11:26:12-05:00	2026-12-24T11:27:23-05:00	0	tang5_d8_47	blender/verse1_guides.py	job=tang5_d8_47 shot=8 out=scratch/tang/r5/guide frames=47:90 device=gpu
+2026-12-24T11:27:35-05:00	-	started	tang5_d8_91	blender/verse1_guides.py	job=tang5_d8_91 shot=8 out=scratch/tang/r5/guide frames=91:134 device=gpu
+2026-12-24T11:27:35-05:00	2026-12-24T11:28:46-05:00	0	tang5_d8_91	blender/verse1_guides.py	job=tang5_d8_91 shot=8 out=scratch/tang/r5/guide frames=91:134 device=gpu
+2026-12-24T11:28:50-05:00	-	started	tang5_d8_135	blender/verse1_guides.py	job=tang5_d8_135 shot=8 out=scratch/tang/r5/guide frames=135:177 device=gpu
+2026-12-24T11:28:50-05:00	2026-12-24T11:30:01-05:00	0	tang5_d8_135	blender/verse1_guides.py	job=tang5_d8_135 shot=8 out=scratch/tang/r5/guide frames=135:177 device=gpu
+2026-12-24T11:35:13-05:00	-	started	reprise_ap	blender/club_hybrid.py	job=reprise_ap views=51a extension=yes mode=beauty width=640 spp=10 picks=62,70,77 out=scratch/restage/proof device=gpu
+2026-12-24T11:35:13-05:00	2026-12-24T11:36:48-05:00	0	reprise_ap	blender/club_hybrid.py	job=reprise_ap views=51a extension=yes mode=beauty width=640 spp=10 picks=62,70,77 out=scratch/restage/proof device=gpu
+2026-12-24T11:37:04-05:00	-	started	reprise_bp	blender/club_hybrid.py	job=reprise_bp views=51b extension=yes mode=beauty width=640 spp=10 picks=388,399,413,423,438 out=scratch/restage/proof device=gpu
+2026-12-24T11:37:04-05:00	2026-12-24T11:38:49-05:00	0	reprise_bp	blender/club_hybrid.py	job=reprise_bp views=51b extension=yes mode=beauty width=640 spp=10 picks=388,399,413,423,438 out=scratch/restage/proof device=gpu
+2026-12-24T11:45:26-05:00	-	started	reprise_sp1	blender/restage_51.py	job=reprise_sp1 views=sing picks=78,139,200 out=scratch/restage/sp1 device=gpu
+2026-12-24T11:45:26-05:00	2026-12-24T11:46:07-05:00	0	reprise_sp1	blender/restage_51.py	job=reprise_sp1 views=sing picks=78,139,200 out=scratch/restage/sp1 device=gpu
+2026-12-24T11:46:19-05:00	-	started	reprise_fp1	blender/restage_51.py	job=reprise_fp1 views=51f picks=201,213,225,236,258,283,300,306,318,325 out=scratch/restage/fp1 device=gpu
+2026-12-24T11:46:19-05:00	2026-12-24T11:47:16-05:00	0	reprise_fp1	blender/restage_51.py	job=reprise_fp1 views=51f picks=201,213,225,236,258,283,300,306,318,325 out=scratch/restage/fp1 device=gpu
+2026-12-24T11:47:55-05:00	-	started	reprise_sp2	blender/restage_51.py	job=reprise_sp2 views=sing picks=78 out=scratch/restage/sp2 device=gpu
+2026-12-24T11:47:55-05:00	2026-12-24T11:48:32-05:00	0	reprise_sp2	blender/restage_51.py	job=reprise_sp2 views=sing picks=78 out=scratch/restage/sp2 device=gpu
+2026-12-24T11:48:35-05:00	-	started	reprise_fp2	blender/restage_51.py	job=reprise_fp2 views=51f picks=201,225,248,271,290,300,318,325 out=scratch/restage/fp2 device=gpu
+2026-12-24T11:48:35-05:00	2026-12-24T11:49:26-05:00	0	reprise_fp2	blender/restage_51.py	job=reprise_fp2 views=51f picks=201,225,248,271,290,300,318,325 out=scratch/restage/fp2 device=gpu
+2026-12-24T11:50:24-05:00	-	started	reprise_sp3	blender/restage_51.py	job=reprise_sp3 views=sing picks=78,200 out=scratch/restage/sp3 device=gpu
+2026-12-24T11:50:24-05:00	2026-12-24T11:51:03-05:00	1	reprise_sp3	blender/restage_51.py	job=reprise_sp3 views=sing picks=78,200 out=scratch/restage/sp3 device=gpu
+2026-12-24T11:51:15-05:00	-	started	reprise_fp3	blender/restage_51.py	job=reprise_fp3 views=51f picks=201,214,241,263,300,325 out=scratch/restage/fp3 device=gpu
+2026-12-24T11:51:15-05:00	2026-12-24T11:52:02-05:00	0	reprise_fp3	blender/restage_51.py	job=reprise_fp3 views=51f picks=201,214,241,263,300,325 out=scratch/restage/fp3 device=gpu
+2026-12-24T11:52:51-05:00	-	started	reprise_fp4	blender/restage_51.py	job=reprise_fp4 views=51f picks=201,243,279,296,316,318,320,325 guides=yes out=scratch/restage/fp4 device=gpu
+2026-12-24T11:52:51-05:00	2026-12-24T11:54:00-05:00	0	reprise_fp4	blender/restage_51.py	job=reprise_fp4 views=51f picks=201,243,279,296,316,318,320,325 guides=yes out=scratch/restage/fp4 device=gpu
+2026-12-24T11:54:26-05:00	-	started	reprise_a	blender/club_hybrid.py	job=reprise_a views=51a extension=yes frames=62:77 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-24T11:54:26-05:00	2026-12-24T11:58:41-05:00	0	reprise_a	blender/club_hybrid.py	job=reprise_a views=51a extension=yes frames=62:77 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-24T11:59:02-05:00	-	started	reprise_b	blender/club_hybrid.py	job=reprise_b views=51b extension=yes frames=388:438 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-24T11:59:02-05:00	2026-12-24T12:08:20-05:00	0	reprise_b	blender/club_hybrid.py	job=reprise_b views=51b extension=yes frames=388:438 out=assets/gen/blender/m4/hybrid device=gpu
+2026-12-24T12:08:37-05:00	-	started	reprise_sing	blender/restage_51.py	job=reprise_sing views=sing out=assets/gen/blender/m4/plates/51/sing device=gpu
+2026-12-24T12:08:37-05:00	2026-12-24T12:19:22-05:00	0	reprise_sing	blender/restage_51.py	job=reprise_sing views=sing out=assets/gen/blender/m4/plates/51/sing device=gpu
+2026-12-24T12:19:39-05:00	-	started	reprise_f	blender/restage_51.py	job=reprise_f views=51f out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-24T12:19:39-05:00	2026-12-24T12:35:45-05:00	0	reprise_f	blender/restage_51.py	job=reprise_f views=51f out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-24T12:38:44-05:00	-	started	reprise_fp5	blender/restage_51.py	job=reprise_fp5 views=51f picks=283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325 out=scratch/restage/fp5 device=gpu
+2026-12-24T12:38:44-05:00	2026-12-24T12:40:58-05:00	0	reprise_fp5	blender/restage_51.py	job=reprise_fp5 views=51f picks=283,284,285,286,287,288,289,290,291,292,293,294,295,296,297,298,299,300,301,302,303,304,305,306,307,308,309,310,311,312,313,314,315,316,317,318,319,320,321,322,323,324,325 out=scratch/restage/fp5 device=gpu
+2026-12-24T12:41:01-05:00	-	started	reprise_sp5	blender/restage_51.py	job=reprise_sp5 views=sing picks=78,140 out=scratch/restage/sp5 device=gpu
+2026-12-24T12:41:01-05:00	2026-12-24T12:41:40-05:00	0	reprise_sp5	blender/restage_51.py	job=reprise_sp5 views=sing picks=78,140 out=scratch/restage/sp5 device=gpu
+2026-12-24T12:42:04-05:00	-	started	reprise_fp6	blender/restage_51.py	job=reprise_fp6 views=51f picks=243,300,313,314,315,316,317,318,319,325 out=scratch/restage/fp6 device=gpu
+2026-12-24T12:42:04-05:00	2026-12-24T12:43:01-05:00	0	reprise_fp6	blender/restage_51.py	job=reprise_fp6 views=51f picks=243,300,313,314,315,316,317,318,319,325 out=scratch/restage/fp6 device=gpu
+2026-12-24T12:43:19-05:00	-	started	reprise_sing2	blender/restage_51.py	job=reprise_sing2 views=sing out=assets/gen/blender/m4/plates/51/sing device=gpu
+2026-12-24T12:43:19-05:00	2026-12-24T12:54:07-05:00	0	reprise_sing2	blender/restage_51.py	job=reprise_sing2 views=sing out=assets/gen/blender/m4/plates/51/sing device=gpu
+2026-12-24T12:54:15-05:00	-	started	reprise_f2	blender/restage_51.py	job=reprise_f2 views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-24T12:54:15-05:00	2026-12-24T13:05:41-05:00	0	reprise_f2	blender/restage_51.py	job=reprise_f2 views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu

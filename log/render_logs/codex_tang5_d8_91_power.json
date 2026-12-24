@@ -1,0 +1,56 @@
+{
+  "name": "codex_tang5_d8_91",
+  "run": {
+    "window": [
+      "2026-12-24T11:27:35-05:00",
+      "2026-12-24T11:28:45-05:00"
+    ],
+    "seconds": 70.0,
+    "gpu": {
+      "energy_wh": 1.742,
+      "samples": 71,
+      "peak_power_w": 106.47,
+      "mean_power_w": 88.7,
+      "peak_mem_mib": 3928.0,
+      "peak_util_pct": 41.0
+    },
+    "ups": {
+      "energy_wh": 4.594,
+      "samples": 68,
+      "failed_samples": 0,
+      "peak_power_w": 279.0,
+      "mean_power_w": 246.4,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T11:27:38-05:00",
+        "2026-12-24T11:28:42-05:00"
+      ],
+      "seconds": 64.0,
+      "gpu": {
+        "energy_wh": 1.637,
+        "samples": 64,
+        "peak_power_w": 106.47,
+        "mean_power_w": 93.0,
+        "peak_mem_mib": 3928.0,
+        "peak_util_pct": 41.0
+      },
+      "ups": {
+        "energy_wh": 4.416,
+        "samples": 64,
+        "failed_samples": 0,
+        "peak_power_w": 279.0,
+        "mean_power_w": 251.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 timeout 4h bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home/antiai-aiclub/.cache --unshare-net --unshare-pid --die-with-parent --chdir /home/antiai-aiclub/Projects/ignore-all --dev-bind /dev/nvidia0 /dev/nvidia0 --dev-bind /dev/nvidiactl /dev/nvidiactl --dev-bind /dev/nvidia-uvm /dev/nvidia-uvm --dev-bind /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools --dev-bind /dev/nvidia-modeset /dev/nvidia-modeset --bind /home/antiai-aiclub/Projects/ignore-all/scratch /home/antiai-aiclub/Projects/ignore-all/scratch --bind /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender --bind /home/antiai-aiclub/Projects/ignore-all/review/m3 /home/antiai-aiclub/Projects/ignore-all/review/m3 --bind /home/antiai-aiclub/Projects/ignore-all/review/m4 /home/antiai-aiclub/Projects/ignore-all/review/m4 --bind /home/antiai-aiclub/.nv /home/antiai-aiclub/.nv --bind /home/antiai-aiclub/.cache/nvidia /home/antiai-aiclub/.cache/nvidia scratch/tools/blender-5.2.6-linux-x64/blender -b --factory-startup -setaudio None --python blender/verse1_guides.py -- job=tang5_d8_91 shot=8 out=scratch/tang/r5/guide frames=91:134 device=gpu"
+    }
+  ]
+}
