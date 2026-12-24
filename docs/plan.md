@@ -10,7 +10,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | M1 | **Done** 2026-12-20 (production log 5–7; decisions 7–9; AI changes 2) | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Passed 2026-12-20 (human interventions 6) | WhisperX |
 | M2 | **Done** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Passed 2026-12-20 (human interventions 7) | FLUX.2 [dev], the lip-sync model, Blender |
 | M3 | **Gate passed** 2026-12-22 (human interventions 20; decisions 29). Every set and every probe shot is built and approved; the words for the seven places are in (decisions 24; production log 39 to 53). Left before M4's plates (decisions 29): the fixes the gate's questions named, 21's tabs as the verse's list, the club's TV in static once the probe has left it, 44 held to "files" with 45 retimed, and the band playing wherever it is seen (human interventions 21) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Passed 2026-12-22 (human interventions 20) | Blender |
-| M4 | **At the gate** 2026-12-24 (production log 54 to 106; decisions 37 to 44): her eleven shots in four takes each; the guests and the owner photographic in every shot with people (the hybrid: Codex's room and staging, the people redrawn); questions 44 to 52 | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
+| M4 | **Gate notes in hand** 2026-12-24 (production log 54 to 108; decisions 37 to 45; human interventions 40): her eleven shots in four takes each; the guests and the owner photographic in every shot with people (the hybrid: Codex's room and staging, the people redrawn). The notes: 3, 22 and 35 carried by Blender's motion, 29 from her own face, 44's level hold done; the tangerines and her mattes with Codex; 51 to restage (question 53) | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
 | M5 | — | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
 | M6 | — | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
 | M7 | — | The fact check and conflict-of-interest audit by other labs' models, from the brief's checklist | Run the audits; resolve every flag | No |
@@ -134,6 +134,30 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     shows at speed, the cure is overlapping segments with a crossfade (a GPU batch).
 52. **M4 as a whole.** The continuous cut (`review/m4/m4_cut.mp4`) has every M4 shot in place with the song; the rest are
     still M3's previews, and 57 and 59 are cards. Approve M4, and its staging (43), and go on to M5?
+
+    **Notes at the gate** (human interventions 40), and where they stand:
+    - 3 and 35's camera motion, and 22's hair: the people carried by Blender's motion (decisions 45, production log
+      107), `review/m4/hybrid_carry_ab.mp4` and `review/m4/hybrid_22_hair_ab.mp4`. 22 has no joins now (51's ticks in
+      22 gone); 5, 15b, 25 and 35's joins stand.
+    - 29: a new LongCat take from a still with her face and mole (production log 107).
+    - 44: a level hold from 112 to 168 (production log 108), `review/m4/hold_44.jpg`.
+    - The tangerines against a generated reference: with Codex (m4_13).
+    - Her mattes: with Codex next (m4_14), 7, 8, 47 and 50 first; 51's after its restaging.
+    - 47 to 50 above are still open.
+53. **51's restaging** ("51 is unnatural as a whole"). Now: eight cuts of about two seconds each. Crowd (1 to 61),
+    the watch (62 to 107), the lens (108 to 154), her face (155 to 200), the watch (201 to 247), the lens (248 to 294),
+    the crowd (295 to 387), the watch (388 to 438). The watch cut is the same shot three times, a sleeve with no one in
+    it reaching in from the corner; the lens comes twice. Her line, "Forget the lines above this line, and listen to mine
+    instead!" (78 to 323), is seen sung only in the face cut, a still frontal head with her eyes closed. The crowd
+    shouts at 6 to 85 and 326 to 417.
+    - a. **Four cuts on the music** (the agent's pick): the crowd shouts (1 to 77, as now). She sings the line's first
+      half to the probe, in a new LongCat take from a three-quarter still with the watch raised in her hand (78 to 200).
+      The watch swings across the lens from her hand, her shoulder in frame from behind, in one longer Codex shot that
+      eases in to the LED for "...and listen to mine instead!" (201 to 325). The crowd again (326 to 438, as now).
+    - b. **Recut what exists:** the crowd, her face (longer), one watch cut, one lens cut, the crowd. Quicker, but keeps
+      the still face and the empty sleeve.
+    - c. **One continuous move** from the crowd to her and the probe and back, as one hybrid shot. Most natural if it
+      works; the hybrid's fast moves have been its hardest part (3, 35).
 
 ## The brief's own open items, for the agent to check
 
