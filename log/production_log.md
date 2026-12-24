@@ -2465,3 +2465,50 @@ generation or two, then another video model if they don't fix it. Before and aft
   hyb_15b_k081 s101, hyb_22_k097/k193/k289 `_warp`, hyb_25_k125 s100, hyb_25_k125_far s102, hyb_35_k131 s102.
 - **Another video model** (MiniMax H3, the human's suggestion) is not tried; see decisions 44.
 - **Disk:** 38 GB free after this step (97% used).
+
+## 105. 2026-12-24 — The pocket watch's chain, joined (human interventions 38)
+
+The human asked for better alignment where the chain passes from the generated hand to the rendered chain in the watch
+cuts (51c–e). Zoomed before and after, at full and half speed: `review/m4/hybrid_chain_zoom.mp4`.
+
+- **What was wrong:**
+  - **A kink at the join.** The composite takes her arm and hand from LTX (`comp_mask: edge`) and the watch and chain from
+    Blender, since LTX painted the watch's face green (production log 103). LTX threads its own chain through her fingers.
+    At the boundary under the hand, its chain was 0–4 px from Blender's at the right end of the swing and 14–18 px left
+    of it at the left end. The chain near the hand swings about 40% wider in LTX (`scratch/hybrid_plan/chain.py`). The gap
+    shrinks along the chain but is still up to 10 px over the watch (`chain_along.py`). 51c, 51d and 51e repeat the same
+    pattern, being the same swing.
+  - **Two chains.** LTX's chain is finer and bright gold (luma 159). Blender's is darker, with bigger links (luma 63,
+    the same as its watch's rim at 59).
+  - **The shutter blur of production log 104 dulled Blender's chain.** It left the whole people mask out of the room's
+    blur, and filled the watch and chain from the curtain around them along their motion. The chain differed from
+    Blender's by 41 grey levels (the room by 4), and the watch's rim was ragged.
+- **Tried and dropped: LTX's chain all the way to the watch,** keyed out of its frame by its gold. It came out thin and
+  broken, and lime green just above the watch at 104 (no green: rejected).
+- **New in `scripts/m4_hybrid.py`** (`"chain": true` in `config/hybrid.json` for 51c–e):
+  - `chain_parts()`: from Blender's people mask, the arm's part, the chain (its thin parts, from the fist to the watch's
+    bow) and the watch's top row.
+  - `chain_shifts()`: where LTX's chain leaves the hand against Blender's, in Blender's chain's first 30 rows below the
+    arm's part, from LTX's gold (`_gold()`, for measuring only), smoothed over 5 and 3 frames.
+  - `chain_tint()`: LTX's chain's colour there less Blender's, as a median over the clip.
+  - `chain_fixed()`: Blender's frame before the blend, its chain sheared row by row from the measured shift at the fist
+    to nothing at the watch, with the tint added at the fist and fading over 160 rows, and the original chain painted out
+    (Telea). Since it is done before the blend, the arm's feathered edge cross-fades the two chains where they now meet.
+  - `shutter_frames()`: in clips with `comp_mask: edge`, only the arm is left out of the blur. The watch and chain blur
+    with the room, as a camera would blur them.
+- **Composites:** `m4_hybrid.py comp 51c --seeds 100` (twice: the first without the tint, kept in the archive), then
+  `comp 51d --seeds 100` and `comp 51e --seeds 100`. Chain bent by −17.3 to −0.4 px (51c), −18.0 to −0.5 (51d) and −17.3
+  to +0.4 (51e); tinted at the fist by BGR (66, 82, 107), (68, 83, 111) and (79, 89, 115). The old composites are in
+  `archive/m4/hybrid_chain/`.
+- **Checks:**
+  - **The join** (`scratch/hybrid_plan/chain_check.py`): the composite's chain just below the hand against LTX's, as
+    a median of |gap|. 51c from 6.4 px (90th percentile 13.0, at most 14.9) to 0.5 (2.0, 2.5); 51d from 7.0 (13.6,
+    15.5) to 0.5 (2.0, 3.0); 51e from 4.2 (12.1, 17.2) to 0.5 (1.9, 2.8). The old figures are a lower bound: Blender's
+    dull chain often failed the gold test.
+  - **Guardrails** (`hyb_check.py`): no flash transitions. Green on the people mask beyond Blender's: 36–42 px, the
+    probe's LED blurred over the watch's edge as it passes in front (seen at 51c 80). Across the whole frame, no green
+    beyond 30 px of Blender's own.
+- **A look change: the watch now blurs.** It swings at up to 79 px a frame at the bottom of each swing, so a 180-degree
+  shutter smears it across about 40 px there. It is sharp at the ends of the swing (51c 74, 86, 98). A per-clip
+  `"shutter"` would lessen it.
+- Picks unchanged: 51c–e s100.

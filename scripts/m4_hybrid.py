@@ -37,7 +37,8 @@ Usage: .venv/bin/python -I scripts/m4_hybrid.py prep 51a [--frame 33]
        .venv/bin/python -I scripts/m4_hybrid.py warp 22
 Production log 104: "key_warp" in a clip's config makes its later keys from the first pick by Blender's motion (warp());
 "key_refs" adds references for one key only; "shutter" sets the room's motion blur (default SHUTTER); "relight"
-makes each guest's brightness follow Blender's light between the keys (relight_gains()).
+makes each guest's brightness follow Blender's light between the keys (relight_gains()). Production log 105: "chain"
+bends Blender's chain to leave her hand where LTX's does (51c-e, chain_fixed()).
 """
 import argparse
 import json
@@ -56,6 +57,8 @@ OUT = ROOT / "assets/gen/m4/hybrid"
 MASKS = ROOT / "assets/gen/stills/m4_masks"
 GROW, FEATHER = 8, 6
 SHUTTER = 0.5  # shutter_frames(): a film camera's 180-degree shutter
+CHAIN_MIN, CHAIN_ROWS, CHAIN_TINT = 50, 30, 160  # chain_parts(): the least of a chain part (px); chain_shifts(): the
+# rows measured; chain_fixed(): the rows the tint fades over
 RELIGHT, RELIGHT_MIN = (0.4, 4.5), 3000  # relight_gains(): the gain's range; the least of a guest that is measured (px)
 MAP = {s["id"]: s for s in json.load(open(ROOT / "timing/map.json"))["shots"]}
 SOUND = ROOT / "edit/audio/ignore-all-edit-nofallback.wav"
@@ -196,6 +199,103 @@ def edge_parts(m):
     return (np.isin(lab, list(edge)) & (m > 127)).astype(np.uint8) * 255
 
 
+def chain_parts(m):
+    """51c-e: from Blender's people mask, the arm's part grown GROW px (the composite's own), the chain (the mask's thin
+    parts, in components over CHAIN_MIN px and at least 40 px tall, from her fist to the watch's bow) and the watch's
+    top row (the largest opened part away from the arm)."""
+    mm = (m > 127).astype(np.uint8)
+    op = cv2.morphologyEx(mm, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))) > 0
+    arm = grown(edge_parts(m), GROW) > 127
+    n, lab, st, _ = cv2.connectedComponentsWithStats((op & ~arm).astype(np.uint8))
+    big = [i for i in range(1, n) if st[i, 4] > 2000]
+    wy = int(min(st[i, 1] for i in big)) if big else H
+    n, lab, st, _ = cv2.connectedComponentsWithStats(((mm > 0) & ~op).astype(np.uint8))
+    chain = np.isin(lab, [i for i in range(1, n) if st[i, 4] > CHAIN_MIN and st[i, 3] >= 40])
+    chain[wy:] = False
+    return arm, chain, wy
+
+
+def _gold(img):
+    """Gold against the curtain's red and the band's black: green over its surroundings' (a 31 px median), in a gold
+    hue. 0..1."""
+    g = img[..., 1].astype(np.float32) - cv2.medianBlur(img, 31)[..., 1].astype(np.float32)
+    hsv = cv2.cvtColor(img, cv2.COLOR_BGR2HSV)
+    hue = ((hsv[..., 0] >= 8) & (hsv[..., 0] <= 38) & (hsv[..., 1] > 50)).astype(np.float32)
+    return np.clip((g - 12) / 50, 0, 1) * cv2.GaussianBlur(hue, (0, 0), 1.5)  # measuring only: never drawn
+
+
+def chain_shifts(clip, names, fulls):
+    """For each frame, how far LTX's chain leaves her hand from where Blender's does: in Blender's chain's first
+    CHAIN_ROWS rows below the arm's part, LTX's gold within 45 px of it, x less Blender's, the median over the rows; a
+    5-frame median then a 3-frame mean, gaps filled."""
+    d = []
+    for name, full in zip(names, fulls):
+        arm, chain, wy = chain_parts(cv2.imread(str(SRC / clip / "people" / name), cv2.IMREAD_GRAYSCALE))
+        gold = _gold(full) > 0.3
+        rows = np.nonzero((chain & ~arm).any(1))[0]  # where the composite hands over from LTX's chain
+        v = []
+        for y in rows[:CHAIN_ROWS]:
+            bx = np.nonzero(chain[y])[0].mean()
+            x0 = max(0, int(bx) - 45)
+            lx = np.nonzero(gold[y, x0:int(bx) + 46])[0]
+            if len(lx):
+                v.append(lx.mean() + x0 - bx)
+        d.append(float(np.median(v)) if len(v) >= 8 else np.nan)
+    d = np.array(d)
+    ok = np.isfinite(d)
+    d = np.interp(np.arange(len(d)), np.nonzero(ok)[0], d[ok]) if ok.any() else np.zeros(len(d))
+    d = np.array([np.median(d[max(0, i - 2):i + 3]) for i in range(len(d))])
+    return np.convolve(np.pad(d, 1, mode="edge"), np.ones(3) / 3, "valid")
+
+
+def chain_tint(clip, names, fulls):
+    """The colour LTX's chain has as it leaves her hand less Blender's chain's (BGR, the median over the clip's frames,
+    none below 0): LTX's gold over 0.6 within 40 rows and 50 px of the top of Blender's chain; Blender's chain eroded 1 px."""
+    d = []
+    for name, full in zip(names, fulls):
+        m = cv2.imread(str(SRC / clip / "people" / name), cv2.IMREAD_GRAYSCALE)
+        arm, chain, wy = chain_parts(m)
+        if not chain.any():
+            continue
+        top = int(np.nonzero(chain.any(1))[0].min())
+        bx = int(np.nonzero(chain[top])[0].mean())
+        win = np.zeros(chain.shape, bool)
+        win[max(0, top - 40):top + 40, max(0, bx - 50):bx + 50] = True
+        lg = (_gold(full) > 0.6) & win
+        core = cv2.erode(chain.astype(np.uint8), np.ones((2, 2), np.uint8)) > 0
+        b = cv2.imread(str(SRC / clip / "beauty" / name))
+        if lg.sum() >= 30 and core.any():
+            d.append(full[lg].mean(0) - b[core].mean(0))
+    return np.clip(np.median(d, axis=0), 0, None) if d else np.zeros(3)
+
+
+def chain_fixed(b, m, shift, tint=None):
+    """51c-e: Blender's frame with its chain bent to leave her hand where LTX's does (production log 105), for the
+    composite to blend under LTX's arm. LTX threads its own chain through her fingers, and it leaves the hand up to
+    18 px from where Blender's chain does, a kink at the join on every swing to the left. Blender's chain (its people
+    mask's thin parts, from the fist to the watch's bow) is sheared row by row, `shift` px at the fist to nothing at the
+    watch, over the frame with the original painted out (Telea). Being done before the blend, the arm's feathered edge
+    cross-fades the two chains where they now meet. LTX's chain is the brighter gold, so `tint` (chain_tint()) is added
+    to Blender's at the fist, fading to nothing CHAIN_TINT rows down, where it meets the watch in its own colour."""
+    arm, chain, wy = chain_parts(m)
+    if not chain.any():
+        return b
+    top = int(np.nonzero(chain.any(1))[0].min())
+    yy = np.arange(H, dtype=np.float32)
+    s = 1 - np.clip((yy - top) / max(1, wy - top), 0, 1)
+    mx = (np.tile(np.arange(W, dtype=np.float32), (H, 1)) - (np.float32(shift) * s)[:, None]).astype(np.float32)
+    my = np.tile(yy[:, None], (1, W))
+    al = np.where(chain, m.astype(np.float32) / 255, 0)
+    al = cv2.remap(cv2.GaussianBlur(al, (0, 0), 0.6), mx, my, cv2.INTER_LINEAR)[..., None]
+    bw = cv2.remap(b, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE).astype(np.float32)
+    if tint is not None:
+        bw += np.clip(1 - (yy - top) / CHAIN_TINT, 0, 1)[:, None, None] * np.asarray(tint, np.float32)[None, None, :]
+    clean = cv2.inpaint(b, cv2.dilate(chain.astype(np.uint8), np.ones((5, 5), np.uint8)) * 255, 5, cv2.INPAINT_TELEA)
+    out = np.clip(clean * (1 - al) + bw * al, 0, 255)
+    out[wy:] = b[wy:]  # the watch is Blender's as it is
+    return out.round().astype(np.uint8)
+
+
 def segments(clip):
     """The clip's guided entries in order of their first frame: [(id, start)]."""
     g = json.load(open(ROOT / "config/clips.json"))["guided"]
@@ -264,6 +364,8 @@ def shutter_frames(clip, beauty, shutter=SHUTTER):
         if bwd is None:
             bwd = -fwd
         ppl = cv2.imread(str(SRC / clip / "people" / bp.name), cv2.IMREAD_GRAYSCALE)
+        if HYB["clips"].get(clip, {}).get("comp_mask") == "edge":  # 51c-e: the watch and chain are Blender's, and blur
+            ppl = edge_parts(ppl)                                    # with the room (production log 105)
         room = (grown((ppl > 127).astype(np.uint8) * 255, GROW) == 0).astype(np.float32)
         speed = np.percentile(np.hypot(fwd[..., 0], fwd[..., 1])[room > 0], 95) if room.any() else 0.0
         n = int(min(64, np.ceil(shutter * speed / 1.5)))
@@ -429,6 +531,19 @@ def _comp(clip, seeds, mix, beauty):
             gains = relight_gains(clip, [bp.name for bp in beauty], parts)
             allg = [x for d in gains.values() for x in d.values()]
             print(f"{clip} {tag}: relit, gains {min(allg):.2f}..{max(allg):.2f}" if allg else f"{clip} {tag}: nobody to relight")
+        shifts = None
+        if HYB["clips"].get(clip, {}).get("chain"):  # 51c-e: Blender's chain bent to meet LTX's (chain_fixed())
+            fulls = []
+            for bp in beauty:
+                f = int(bp.stem.split("_")[-1])
+                start, gen = [p for p in parts if p[0] <= f][-1]
+                fl = np.zeros((H, W, 3), np.uint8)
+                fl[12:1068] = cv2.resize(gen[min(f - start, len(gen) - 1)], (W, 1056), interpolation=cv2.INTER_CUBIC)
+                fulls.append(fl)
+            shifts = chain_shifts(clip, [bp.name for bp in beauty], fulls)
+            tint = chain_tint(clip, [bp.name for bp in beauty], fulls)
+            del fulls
+            print(f"{clip} {tag}: chain bent {shifts.min():+.1f}..{shifts.max():+.1f} px, tinted BGR {tint.round(0)} at the fist")
         take = takes[0]
         dest = OUT / clip / tag
         dest.mkdir(parents=True, exist_ok=True)
@@ -443,11 +558,12 @@ def _comp(clip, seeds, mix, beauty):
                 full = b.copy()
                 full[12:1068] = g
                 m = cv2.imread(str(SRC / clip / "people" / bp.name), cv2.IMREAD_GRAYSCALE)
+                under = chain_fixed(b, m, shifts[i], tint) if shifts is not None else b  # what LTX's people go over
                 if HYB["clips"].get(clip, {}).get("comp_mask") == "edge":
                     m = edge_parts(m)
                 m = grown((m > 127).astype(np.uint8) * 255, GROW).astype(np.float32) / 255
                 m = cv2.GaussianBlur(m, (0, 0), FEATHER)[..., None]
-                c = (full * m + b * (1 - m)).round().astype(np.uint8)
+                c = (full * m + under * (1 - m)).round().astype(np.uint8)
                 cv2.imwrite(str(dest / bp.name), c)
                 row = np.hstack([cv2.resize(x, (640, 360), interpolation=cv2.INTER_AREA) for x in (b, full, c)])
                 cv2.imwrite(f"{tmp}/{i:04d}.png", row)
