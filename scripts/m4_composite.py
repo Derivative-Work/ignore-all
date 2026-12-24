@@ -5,9 +5,12 @@
    47's cards). Her object is the one under her head mark (the plate's marks.json at the shot's first frame of the take);
    a prop is hers if it touches her (grown 12 px) in the first frames. → <take>_matte.npz beside the take: bool [frame,
    h, w], bit-packed.
-2. comp (CPU): for each frame of the shot the take covers, the plate's moving frame (960x540, scaled to 1280x720) under
+2. comp (CPU): for each frame of the shot the take covers, the plate's moving frame (960x540, scaled to 1280x720; the
+   newest render, motion_r<N>, if Codex made one; the hybrid's picked composite wherever one covers the frame, 7 and 51's
+   crowd and watch cuts: production log 106) under
    the take's frame at the same moment (LongCat is 25 fps, so frames are matched by time; LTX is 24 fps, 1280x704 at
-   y 8; 12's take is steered by the stand-in's depth, scripts/m4_guided.py), through her matte, closed with its small holes filled, eroded 1 px and feathered. 51 is laid only into its face window (Codex's cut list); its other
+   y 8; 12's take is steered by the stand-in's depth, scripts/m4_guided.py), through her matte, closed with its small holes filled (in 7 cut to her trousers below the jacket: legs_only), eroded 1 px
+   and feathered. 51 is laid only into its face window (Codex's cut list); its other
    frames are the plate as assembled for the cut (scripts/livetest_cut.py). 29 and 50 have both kinds of take
    (decisions 39). 29 cuts to the opera glasses' view for frames 20-45 (Codex's cuts.json; plates/29/pov/motion), where
    she isn't laid in; its LongCat take covers 46-101, and its frames 1-19 are the working LTX take's (config/picks.json
@@ -157,6 +160,27 @@ def clean(a, close=11, hole=1500):
     return c
 
 
+LEGS_ONLY = {"7"}  # shots whose matte reaches past her trousers into the stage light beside them
+
+
+def legs_only(a, im, hem_n=20, pad=3):
+    """Below her jacket, her matte cut to the black of her trousers (production log 106). In 7 the footlight by her leg
+    glows into SAM's mask of her; laid over the hybrid's darker floor, the glow showed as a pale smear beside her leg.
+    The jacket's hem is the lowest row with 20 or more cream pixels (grey 150 or more) in her matte; from 4 rows below
+    it, each row keeps only the span of its dark pixels (grey under 60), 3 px either side."""
+    grey = cv2.cvtColor(im, cv2.COLOR_BGR2GRAY)
+    rows = np.flatnonzero((a & (grey >= 150)).sum(1) >= hem_n)
+    if not len(rows):
+        return a
+    out = a.copy()
+    for y in range(rows.max() + 4, a.shape[0]):
+        xs = np.flatnonzero(a[y])
+        dark = xs[grey[y, xs] < 60]
+        if len(dark):
+            out[y, xs[(xs < dark.min() - pad) | (xs > dark.max() + pad)]] = False
+    return out
+
+
 def read_frames(video):
     cap, out = cv2.VideoCapture(str(video)), []
     while True:
@@ -174,13 +198,33 @@ def cut_plate(shot, f):
     return next(c["plate"] for c in json.load(open(path))["cuts"] if c["first"] <= f <= c["last"])
 
 
+HYBRID_MANIFEST = M4 / "hybrid/manifest.json"
+
+
+def hybrid_frame(shot, f):
+    """The hybrid's picked composite of the clip that covers shot frame f, if there is one (production log 106): the
+    room in its show light, the guests photographic (scripts/m4_hybrid.py; config/picks.json "takes", hyb_<clip>). Her
+    takes go over it rather than over Codex's first plate, which has the guests as the people kit drew them."""
+    picks = json.load(open(ROOT / "config/picks.json")).get("takes", {})
+    for clip, v in json.load(open(HYBRID_MANIFEST)).items():
+        if isinstance(v, dict) and v.get("shot") == shot and v["first"] <= f <= v["last"] and f"hyb_{clip}" in picks:
+            p = ROOT / "assets/gen/m4/hybrid" / clip / picks[f"hyb_{clip}"] / f"{clip}_{f:03d}.png"
+            if p.exists():
+                return p
+    return None
+
+
 def plate_frame(shot, f):
-    if shot == "51":
+    hyb = hybrid_frame(shot, f)
+    if hyb:
+        p = hyb
+    elif shot == "51":
         p = ROOT / "scratch/livetest/seq51" / f"51_{f:03d}.png"
     elif cut_plate(shot, f) == "pov":
         p = PLATES / shot / "pov/motion" / f"{shot}_{f:03d}.png"
-    else:
-        p = PLATES / shot / "motion" / f"{shot}_{f:03d}.png"
+    else:  # the newest of Codex's renders of the plate: 50's motion_r2 hides the stand-in from the poster's glass
+        newest = sorted(PLATES.joinpath(shot).glob("motion_r[0-9]*"), key=lambda d: int(d.name.split("_r")[1]))
+        p = (newest[-1] if newest else PLATES / shot / "motion") / f"{shot}_{f:03d}.png"
     return cv2.resize(cv2.imread(str(p)), (W, H), interpolation=cv2.INTER_CUBIC)
 
 
@@ -220,7 +264,10 @@ def comp(shot, take, seed):
                 raise SystemExit(f"{take.stem}: {head.name} is not composited yet")
         k = take_index(shot, take, f)
         if f in inside and 0 <= k < min(len(frames), len(m)):
-            im, a = frames[k], clean(m[k]).astype(np.uint8) * 255
+            im, a = frames[k], clean(m[k])
+            if shot in LEGS_ONLY:
+                a = legs_only(a, im)
+            a = a.astype(np.uint8) * 255
             if is_ltx(take):  # 1280x704 at y 8 of the 1280x720 frame
                 full_im, full_a = base.copy(), np.zeros((H, W), np.uint8)
                 full_im[8:712], full_a[8:712] = cv2.resize(im, (W, 704)), cv2.resize(a, (W, 704))

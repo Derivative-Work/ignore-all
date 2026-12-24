@@ -4,7 +4,10 @@ interventions 13), each shot from the newest there is.
 Every shot of timing/map.json at its own frames over the edit's sound, so the cut is in sync by construction. For each
 shot, the first of:
 1. the Hypnotist's working take composited over Codex's moving plate (config/picks.json "takes";
-   assets/gen/m4/comp/<take>/, scripts/m4_composite.py);
+   assets/gen/m4/comp/<take>/, scripts/m4_composite.py), or over the hybrid's composite where one covers the frame (7,
+   and 51's crowd and watch cuts);
+1a. the hybrid's picked composite where one clip covers the whole shot (config/picks.json "takes", hyb_<clip>;
+   assets/gen/m4/hybrid/<clip>/<tag>/, scripts/m4_hybrid.py; production log 106);
 2. M4's Blender frames, as the live test's cut finds them (scripts/livetest_cut.py: the 1080 render of 44, Codex's plates,
    the crowd's shots, 29 and 51 assembled from their pieces);
 3. M3's motion previews (scripts/m3_cut.py's list);
@@ -40,9 +43,23 @@ def her_take(i):
     """The working take's composite of shot i, if it is whole."""
     pick = PICKS.get(f"m4_{i}")
     d = pick and C.COMP / pick
-    if d and len(list(d.glob(f"{i}_[0-9][0-9][0-9].png"))) >= cut.MAP["shots"][IDS.index(i)]["frames"]:
+    n = cut.MAP["shots"][IDS.index(i)]["frames"]
+    if d and len(list(d.glob(f"{i}_[0-9][0-9][0-9].png"))) >= n:
         kind = "LTX-2.3" if (C.CLIPS / f"m4_{i}" / f"{pick}.mp4").exists() else "LongCat"
-        return d, f"M4: the Hypnotist, take {pick} ({kind}), over Codex's moving plate"
+        under = "the hybrid" if any(C.hybrid_frame(i, f) for f in range(1, n + 1)) else "Codex's moving plate"
+        return d, f"M4: the Hypnotist, take {pick} ({kind}), over {under}"
+    return None
+
+
+def hybrid_shot(i):
+    """The hybrid's picked composite of shot i, if one clip covers the whole shot."""
+    n = cut.MAP["shots"][IDS.index(i)]["frames"]
+    for clip, v in json.load(open(C.HYBRID_MANIFEST)).items():
+        tag = PICKS.get(f"hyb_{clip}")
+        if isinstance(v, dict) and v.get("shot") == i and v["first"] == 1 and v["last"] == n and tag and clip == i:
+            d = ROOT / "assets/gen/m4/hybrid" / clip / tag
+            if len(list(d.glob(f"{i}_[0-9][0-9][0-9].png"))) >= n:
+                return d, f"M4 hybrid, take {tag}: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)"
     return None
 
 
@@ -58,6 +75,8 @@ def main():
         over = WORK / f"{s['start_frame']:05d}_{i}_bar.png"
         kind = SPECIAL.get(i)
         found = her_take(i)
+        if not found and not kind:
+            found = hybrid_shot(i)
         if not found and not kind:
             d = lt.m4_frames(i)
             if d:

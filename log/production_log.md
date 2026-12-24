@@ -2512,3 +2512,62 @@ cuts (51c–e). Zoomed before and after, at full and half speed: `review/m4/hybr
   shutter smears it across about 40 px there. It is sharp at the ends of the swing (51c 74, 86, 98). A per-clip
   `"shutter"` would lessen it.
 - Picks unchanged: 51c–e s100.
+
+## 106. 2026-12-24 — Her shots over the hybrid, 29 and 50 picked, the continuous cut, and the M4 gate's reel (human interventions 39)
+
+The human said to keep going. What was left before the M4 gate: her composites of 7, 50 and 51 still sat on Codex's
+first plates, 29 and 50 had no working picks, and the continuous cut didn't use the hybrid. No GPU in this entry.
+
+- **Her composites over the newest room** (`scripts/m4_composite.py`):
+  - `hybrid_frame()`: wherever a picked hybrid clip covers a frame of her shot, her take goes over the hybrid's
+    composite instead of Codex's plate: all of 7 (`hyb_7` s100), and in 51 the crowd and watch cuts (51a to 51e). Her
+    face cut in 51 (155 to 200) and 4, 29 and 50 have no hybrid and keep their plates.
+  - `plate_frame()` takes Codex's newest render of a plate (`motion_r<N>`, the highest N) before `motion`: for 50,
+    `motion_r2` (production log 101), whose poster glass is clean. The first plate reflects the stand-in's hand there as
+    a pale patch at 59 to 65; mean absolute difference between the two plates at 55 to 69 is 2.7 to 4.0 grey levels.
+  - The old composites of 7, 50 and 51 and their review videos moved to `archive/m4/comp_before_hybrid/` (README).
+    `m4_composite.py comp 7 --seeds 100,101,102,103` (109 frames laid each), `comp 50 --seeds 100,101` (the four takes, 106
+    frames each), `comp 51 --seeds 100,101,102,103` (46 frames laid each) → `assets/gen/m4/comp/<take>/`,
+    `review/m4/<take>_move.mp4`.
+- **7's leg:** over the hybrid's darker floor, a pale smear showed beside her right leg in every take of 7 (most in
+  s101, from 50). It was there, fainter, over the first plate too. SAM's mask of her takes in some of the footlight's glow
+  next to her, 10 to 25 px past her trousers below the jacket (up to 599 px a frame in s101). `legs_only()`, for 7 only:
+  below the jacket's hem (the lowest row with 20 or more cream pixels in her matte), each row of the matte keeps only the
+  span of its dark pixels, 3 px either side. Tried first on all four takes: it drops no skin-coloured pixels (grey 130
+  or more, red over blue by 30) except 15 at s101's frame 59, under her hand at the hem, looked at. The composites moved to
+  `archive/m4/comp_7_glow/` (README) and `comp 7 --seeds 100,101,102,103` made again. Looked at: frames 15 to 100 of all
+  four takes, her legs clean.
+- **Working picks** (`config/picks.json` "takes"; the human picks at the gate):
+  - **29: LongCat s100** (`m4_29_720p_gated_s100`), with LTX s100 for its frames 1 to 19 (`m4_29_open`, the default made
+    explicit). Both LongCat takes turn to us on "Now, darling"; s101 grows 4% as she comes forward (her height in the
+    matte 499 to 520 px against 496 to 508).
+  - **50: LongCat s100** (`m4_50_720p_gated_s100`). Both LTX takes turn her into another woman as she turns from the
+    poster (a brown bob, a younger face; `review/m4/m4_50_faces.jpg`, against 47 and 29). LongCat s100 sings to the
+    poster, then turns to us at 48; s101 stays on the poster.
+- **Checks on the picked composites** (`scratch/m3rev/r4_check.py`): green only from the probe's LED (7: at most 647 px,
+  the probe on its stool; 51: the lens cuts, where the LED fills the frame); none in 29 or 50. Flash transitions: 0 in 7
+  and 50; in 29, 2 in any 24 frames (the cuts to and from the opera glasses' view); in 51, 5 (its own hard cuts at 62 and
+  108), under the limit of 6.
+- **The continuous cut** (`scripts/m4_cut.py`): `hybrid_shot()` gives a shot whole from the hybrid where one picked clip,
+  named for the shot, covers it all (3, 5, 14, 15a, 15b, 22, 25, 32, 33, 35, 54, 55); her shots say whether they sit
+  over the hybrid (7, 51) or Codex's plate. `.venv/bin/python -I scripts/m4_cut.py` → `review/m4/m4_cut.mp4` (8,895 frames,
+  159.7 MB) and `m4_cut.txt`, run twice (the second time with 7's trim and 50's LongCat pick). Looked at: one frame of
+  each M4 shot from the cut (23 shots), each from its expected source. The rest are still M3's previews; 57 and 59 are
+  cards.
+- **Her takes, for the gate** (`scripts/m4_review.py`, now with `-o out.mp4`): `review/m4/m4_her.mp4` (11 shots, 61.6 s)
+  and `review/m4/m4_her_29_50.mp4` (8.6 s).
+- **The hybrid, as picked:** `TMPDIR=$PWD/scratch .venv/bin/python -I scratch/hybrid_plan/reel.py review/m4/hybrid_reel_r2.mp4
+  5:s101 7:s100 14:s100 15a:s102 15b:s102 22:s103 25:m104-104 32:s100 35:m103-105-105 51a:s100 51b:s102 51c:s100 51d:s100
+  51e:s100 54:s100 55:s100 3:s100 33:s101` (96.2 s), with production log 104's and 105's fixes.
+- **Sheets and clips for the gate's questions:** `review/m4/blue_stole.jpg` (blue in 14, 15a, 33 and 35, three frames each
+  at her largest, from the picks); `review/m4/coupe_33.jpg` (33 at 46 to 52, the pick against Blender: the mint glint
+  measured at 10 to 34 px a frame, 1226 to 1235 x); `review/m4/hybrid_15b_s102_zoom.mp4` (frames 55 to 104, the lens,
+  half speed, 4.1 s); `review/m4/hybrid_22_tick_zoom.mp4` (frames 85 to 108, the owner, half speed, 2.0 s).
+- **The gate's questions** in `docs/plan.md` (44 to 52), and its M4 row "At the gate".
+- **The reel:** `scripts/m4_gate_reel.py` (new, after `m3_gate_reel.py`; sheets now fitted whole, keeping their shape, and
+  silent clips given silence) → `review/m4/m4_gate_reel.mp4` (6 min 2 s, 1920x1080, 61.1 MB, 11 chapters) and its index
+  `m4_gate_reel.txt`; pieces in `scratch/m4reel/`. Looked at: the opening, a question card, a sheet and the closing card.
+- **To send:** two-pass HEVC at 1280x720 and 500 kbps, `hvc1`, AAC 128 kbps, chapters kept (as production log 38) →
+  `review/m4/m4_gate_reel_720p.mp4` (24.7 MiB, 362.4 s, 11 chapters) and `review/m4/m4_cut_720p.mp4` (27.5 MiB, 370.6 s,
+  15 chapters); picture and sound end within 20 ms of each other in both. Looked at: the guest sheet in the 720p reel
+  reads as in the full one.

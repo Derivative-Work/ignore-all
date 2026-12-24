@@ -10,7 +10,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | M1 | **Done** 2026-12-20 (production log 5–7; decisions 7–9; AI changes 2) | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Passed 2026-12-20 (human interventions 6) | WhisperX |
 | M2 | **Done** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Passed 2026-12-20 (human interventions 7) | FLUX.2 [dev], the lip-sync model, Blender |
 | M3 | **Gate passed** 2026-12-22 (human interventions 20; decisions 29). Every set and every probe shot is built and approved; the words for the seven places are in (decisions 24; production log 39 to 53). Left before M4's plates (decisions 29): the fixes the gate's questions named, 21's tabs as the verse's list, the club's TV in static once the probe has left it, 44 held to "files" with 45 retimed, and the band playing wherever it is seen (human interventions 21) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Passed 2026-12-22 (human interventions 20) | Blender |
-| M4 | **Started** 2026-12-22 | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
+| M4 | **At the gate** 2026-12-24 (production log 54 to 106; decisions 37 to 44): her eleven shots in four takes each; the guests and the owner photographic in every shot with people (the hybrid: Codex's room and staging, the people redrawn); questions 44 to 52 | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
 | M5 | — | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
 | M6 | — | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
 | M7 | — | The fact check and conflict-of-interest audit by other labs' models, from the brief's checklist | Run the audits; resolve every flag | No |
@@ -105,6 +105,35 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     guests rather than generated; the probe never touched (in 15b a tight Blender shot of her hand's pass turns its lens, as the human asked:
     human interventions 27; in 7 it follows her; in 51 the watch is a Blender prop in her bare hand); 29 on the pavement reading the rival's bill across the street, 50 at the club's own poster
     case by its door. Any of these can change at the gate.
+
+**M4 gate** (one reel with every question, `review/m4/m4_gate_reel.mp4`, sent at 720p; the continuous cut
+`review/m4/m4_cut.mp4`, sent at 720p; production log 54 to 106):
+
+44. **Her takes.** A take for each of her eleven shots (4, 7, 8, 12, 15, 23, 29, 36, 47, 50, 51): four takes a shot in
+    `review/m4/m4_her.mp4`, the working pick top left (`config/picks.json` "takes"). 7 and 51 are laid over the hybrid's
+    room now, and 7's matte stops at her trousers (production log 106).
+45. **29 and 50: the words or the action** (decisions 39). The working picks are LongCat in both: 29 s100 (she turns to us
+    on "Now, darling"; her back in frames 1 to 19 from LTX s100), 50 s100 (she sings to the poster, then turns to us). In
+    50 both LTX takes turn her into another woman as she turns (a brown bob, a younger face).
+46. **The hybrid's picks.** Every clip with guests, as picked (3, 5, 7, 14, 15a, 15b, 22, 25, 32, 33, 35, 51a to 51e, 54,
+    55): `review/m4/hybrid_reel_r2.mp4`. Approve, or name a clip to make again. Shot 5's arm is the hybrid's; the watch's
+    blur stays (human interventions 39).
+47. **The new faces.** Does anyone on `review/m4/hybrid_new_faces.jpg` (25's applaud_04 and aside_15, 51b's toast_12) or
+    `review/m4/guest_refs.jpg` look like a real, well-known person?
+48. **15b's near-touch.** Her hand passes over the lens and the LED shows between her fingers
+    (`review/m4/hybrid_15b_s102_zoom.mp4`, half speed). Does it read as the near-touch you asked for (human interventions
+    27)?
+49. **Blue's stole and gloves.** Her stole is a different length in each shot (to her hem in 14, wrapped short in 15a, a
+    thick roll in 33, a shawl in 35), and in 35 she points with a bare arm where 33 gives her blue gloves
+    (`review/m4/blue_stole.jpg`). Keep them, or make them match (and to which)?
+50. **33's coupe.** Redstole's glass glints pale mint for a few frames as she raises it (46 to 52;
+    `review/m4/coupe_33.jpg`) where Blender's glass is clear: close to the LED's colour, in a set with no green. Keep s101,
+    or take another (s102 smears a red glove across blue's face at 48)?
+51. **The ticks at the joins.** Where LTX starts a new segment on a key, fine texture is drawn afresh: the owner's curls in
+    22 shift at 97 (`review/m4/hybrid_22_tick_zoom.mp4`, half speed; also at 193 and 289, and at the keys of 5, 15b, 25 and 35). If it
+    shows at speed, the cure is overlapping segments with a crossfade (a GPU batch).
+52. **M4 as a whole.** The continuous cut (`review/m4/m4_cut.mp4`) has every M4 shot in place with the song; the rest are
+    still M3's previews, and 57 and 59 are cards. Approve M4, and its staging (43), and go on to M5?
 
 ## The brief's own open items, for the agent to check
 

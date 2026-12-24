@@ -2,7 +2,7 @@
 four, seeds 100-103) in a 2x2 grid, the working pick (config/picks.json "takes") top left, labelled, with the edit's sound
 under the shot.
 Shots in edit order; review/m4/m4_her.mp4 (1920x1080, 24 fps).
-Usage: .venv/bin/python -I scripts/m4_review.py [shot ...]
+Usage: .venv/bin/python -I scripts/m4_review.py [shot ...] [-o out.mp4]
 """
 import json
 import subprocess
@@ -55,14 +55,20 @@ def segment(shot, tmp):
 
 
 def main():
-    shots = sys.argv[1:] or ORDER
+    args = sys.argv[1:]
+    out = OUT
+    if "-o" in args:
+        i = args.index("-o")
+        out = Path(args[i + 1])
+        del args[i:i + 2]
+    shots = args or ORDER
     with tempfile.TemporaryDirectory() as tmp:
         segs = [p for p in (segment(s, tmp) for s in shots) if p]
         lst = Path(tmp) / "list.txt"
         lst.write_text("".join(f"file '{p}'\n" for p in segs))
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-f", "concat", "-safe", "0", "-i", str(lst), "-c", "copy",
-                        "-movflags", "+faststart", str(OUT)], check=True)
-    print(OUT, len(segs), "shots")
+                        "-movflags", "+faststart", str(out)], check=True)
+    print(out, len(segs), "shots")
 
 
 if __name__ == "__main__":
