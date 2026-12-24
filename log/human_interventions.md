@@ -424,3 +424,9 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   hyb_22 s103, hyb_25 m104-104 and hyb_35 m103-105-105, the shutter on every clip and the relighting of 25 and 35. MiniMax
   H3 isn't needed for now (decisions 44).
 - **Done:** see production log 105.
+
+## 39. 2026-12-24 — The chain approved
+
+- **What (verbatim):** "Much better, keep going"
+- **On:** `review/m4/hybrid_chain_zoom.mp4` (production log 105). Approves the chain fix in 51c–e. The agent's offer to
+  halve the watch's motion blur was not taken up, so it stays. The agent goes on with M4.
