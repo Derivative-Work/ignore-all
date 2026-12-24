@@ -114,20 +114,27 @@
    ]
   },
   "hyb_3": {
-   "comp": "hyb_3_far",
+   "comp": "hyb_3",
    "shot": "3",
    "start": 1,
-   "frames": 73,
-   "shot_frames": 69,
+   "frames": 57,
+   "shot_frames": 50,
    "depth": "assets/gen/blender/m4/hybrid/3/depth",
    "mask": "assets/gen/blender/m4/hybrid/3/people",
    "first_strength": 1.0,
    "guide_strength": 1.0,
    "ic_strength": 1.0,
    "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
-   "prompt": "The camera moves through the empty room toward the stage; the man at his table near the stage sits still, watching the band.",
+   "prompt": "The camera moves through the empty room toward the stage and passes close behind the man seated alone at his table; he sits still with his back to us, facing the stage, and never turns his head: only the back of his head, his dark curly hair and his shoulders are seen.",
    "still_sentence": "Nothing passes in front of the camera.",
-   "for": "3: the hybrid (config/hybrid.json; production log 101)"
+   "for": "3: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_3_k050",
+     "frame_idx": 49,
+     "strength": 1.0
+    }
+   ]
   },
   "hyb_5": {
    "comp": "hyb_5",
@@ -422,8 +429,31 @@
    "comp": "hyb_33_far",
    "shot": "33",
    "start": 1,
-   "frames": 57,
-   "shot_frames": 57,
+   "frames": 49,
+   "shot_frames": 44,
+   "depth": "assets/gen/blender/m4/hybrid/33/depth",
+   "mask": "assets/gen/blender/m4/hybrid/33/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The guests rise and call out toward the stage, moving with the beat: the woman in blue with the ivory stole stands and claps; the young man in the charcoal suit cups his hand to his mouth; the woman with the red stole raises her coupe; the grey-haired man laughs. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "33: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_33_k044_far",
+     "frame_idx": 43,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_33_p2": {
+   "comp": "hyb_33_k044_far",
+   "shot": "33",
+   "start": 44,
+   "frames": 17,
+   "shot_frames": 14,
    "depth": "assets/gen/blender/m4/hybrid/33/depth",
    "mask": "assets/gen/blender/m4/hybrid/33/people",
    "first_strength": 1.0,
@@ -436,26 +466,10 @@
    "keys": [
     {
      "comp": "hyb_33_k057_far",
-     "frame_idx": 56,
+     "frame_idx": 13,
      "strength": 1.0
     }
    ]
-  },
-  "hyb_33_p2": {
-   "comp": "hyb_33_k057_far",
-   "shot": "33",
-   "start": 57,
-   "frames": 73,
-   "shot_frames": 71,
-   "depth": "assets/gen/blender/m4/hybrid/33/depth",
-   "mask": "assets/gen/blender/m4/hybrid/33/people",
-   "first_strength": 1.0,
-   "guide_strength": 1.0,
-   "ic_strength": 1.0,
-   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
-   "prompt": "The guests rise and call out toward the stage, moving with the beat: the woman in blue with the ivory stole stands and claps; the young man in the charcoal suit cups his hand to his mouth; the woman with the red stole raises her coupe; the grey-haired man laughs. Their faces, hair and clothes stay the same throughout.",
-   "still_sentence": "Nothing passes in front of the camera.",
-   "for": "33: the hybrid (config/hybrid.json; production log 101)"
   },
   "hyb_35": {
    "comp": "hyb_35_far",
@@ -517,7 +531,14 @@
    "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
    "prompt": "The guests at the table call out toward the stage, moving with the beat: the woman in blue with the ivory stole points at the stage; the young man in the charcoal suit cups his hand to his mouth and shouts; the woman with the black bob claps in her red gloves. Their faces, hair and clothes stay the same throughout.",
    "still_sentence": "Nothing passes in front of the camera.",
-   "for": "35: the hybrid (config/hybrid.json; production log 101)"
+   "for": "35: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_35_k211_far",
+     "frame_idx": 70,
+     "strength": 1.0
+    }
+   ]
   },
   "hyb_51b": {
    "comp": "hyb_51b",
@@ -660,6 +681,38 @@
    "prompt": "The camera holds on the board above the stage; at the bottom edge a guest's head moves with the beat.",
    "still_sentence": "Nothing passes in front of the camera.",
    "for": "55: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_33_p3": {
+   "comp": "hyb_33_k057_far",
+   "shot": "33",
+   "start": 57,
+   "frames": 73,
+   "shot_frames": 71,
+   "depth": "assets/gen/blender/m4/hybrid/33/depth",
+   "mask": "assets/gen/blender/m4/hybrid/33/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The guests rise and call out toward the stage, moving with the beat: the woman in blue with the ivory stole stands and claps; the young man in the charcoal suit cups his hand to his mouth; the woman with the red stole raises her coupe; the grey-haired man laughs. Their faces, hair and clothes stay the same throughout.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "33: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_3_p2": {
+   "comp": "hyb_3_k050",
+   "shot": "3",
+   "start": 50,
+   "frames": 25,
+   "shot_frames": 20,
+   "depth": "assets/gen/blender/m4/hybrid/3/depth",
+   "mask": "assets/gen/blender/m4/hybrid/3/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "The camera moves through the empty room toward the stage and passes close behind the man seated alone at his table; he sits still with his back to us, facing the stage, and never turns his head: only the back of his head, his dark curly hair and his shoulders are seen.",
+   "still_sentence": "Nothing passes in front of the camera.",
+   "for": "3: the hybrid (config/hybrid.json; production log 101)"
   }
  }
 }

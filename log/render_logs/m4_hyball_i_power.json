@@ -1,0 +1,82 @@
+{
+  "name": "m4_hyball_i",
+  "run": {
+    "window": [
+      "2026-12-24T04:17:51-05:00",
+      "2026-12-24T04:31:48-05:00"
+    ],
+    "seconds": 836.4,
+    "gpu": {
+      "energy_wh": 121.2,
+      "samples": 837,
+      "peak_power_w": 578.89,
+      "mean_power_w": 521.1,
+      "peak_mem_mib": 31796.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 163.22,
+      "samples": 827,
+      "failed_samples": 4,
+      "peak_power_w": 909.0,
+      "mean_power_w": 713.9,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T04:18:00-05:00",
+        "2026-12-24T04:21:17-05:00"
+      ],
+      "seconds": 197.0,
+      "gpu": {
+        "energy_wh": 27.787,
+        "samples": 196,
+        "peak_power_w": 578.89,
+        "mean_power_w": 511.8,
+        "peak_mem_mib": 31796.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 38.607,
+        "samples": 123,
+        "failed_samples": 1,
+        "peak_power_w": 909.0,
+        "mean_power_w": 714.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py hyb_3_k050"
+    },
+    {
+      "window": [
+        "2026-12-24T04:21:20-05:00",
+        "2026-12-24T04:31:39-05:00"
+      ],
+      "seconds": 619.0,
+      "gpu": {
+        "energy_wh": 92.617,
+        "samples": 619,
+        "peak_power_w": 571.22,
+        "mean_power_w": 538.9,
+        "peak_mem_mib": 30516.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 122.59,
+        "samples": 695,
+        "failed_samples": 3,
+        "peak_power_w": 756.0,
+        "mean_power_w": 719.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py hyb_33_k044 --seeds 103,104,105"
+    }
+  ]
+}

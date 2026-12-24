@@ -1,0 +1,108 @@
+{
+  "name": "m4_hyball_j",
+  "run": {
+    "window": [
+      "2026-12-24T04:32:59-05:00",
+      "2026-12-24T04:37:37-05:00"
+    ],
+    "seconds": 278.1,
+    "gpu": {
+      "energy_wh": 32.523,
+      "samples": 279,
+      "peak_power_w": 583.18,
+      "mean_power_w": 419.7,
+      "peak_mem_mib": 32058.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 46.892,
+      "samples": 148,
+      "failed_samples": 2,
+      "peak_power_w": 765.0,
+      "mean_power_w": 575.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T04:33:08-05:00",
+        "2026-12-24T04:33:46-05:00"
+      ],
+      "seconds": 38.0,
+      "gpu": {
+        "energy_wh": 4.123,
+        "samples": 38,
+        "peak_power_w": 583.18,
+        "mean_power_w": 398.4,
+        "peak_mem_mib": 30836.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 6.083,
+        "samples": 30,
+        "failed_samples": 0,
+        "peak_power_w": 756.0,
+        "mean_power_w": 551.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py hyb_33_k044_far"
+    },
+    {
+      "window": [
+        "2026-12-24T04:33:49-05:00",
+        "2026-12-24T04:36:28-05:00"
+      ],
+      "seconds": 159.0,
+      "gpu": {
+        "energy_wh": 20.95,
+        "samples": 159,
+        "peak_power_w": 577.66,
+        "mean_power_w": 476.2,
+        "peak_mem_mib": 32058.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 29.514,
+        "samples": 75,
+        "failed_samples": 2,
+        "peak_power_w": 765.0,
+        "mean_power_w": 661.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_guided.py hyb_33 hyb_33_p2 hyb_33_p3 --seeds 100,101,102,103"
+    },
+    {
+      "window": [
+        "2026-12-24T04:36:31-05:00",
+        "2026-12-24T04:37:27-05:00"
+      ],
+      "seconds": 56.0,
+      "gpu": {
+        "energy_wh": 6.261,
+        "samples": 56,
+        "peak_power_w": 580.77,
+        "mean_power_w": 408.4,
+        "peak_mem_mib": 31834.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 9.016,
+        "samples": 27,
+        "failed_samples": 0,
+        "peak_power_w": 747.0,
+        "mean_power_w": 589.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_guided.py hyb_3 hyb_3_p2 --seeds 100,101"
+    }
+  ]
+}

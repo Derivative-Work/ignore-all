@@ -1,0 +1,108 @@
+{
+  "name": "m4_hyball_b",
+  "run": {
+    "window": [
+      "2026-12-24T01:30:19-05:00",
+      "2026-12-24T02:39:30-05:00"
+    ],
+    "seconds": 4150.7,
+    "gpu": {
+      "energy_wh": 611.673,
+      "samples": 4150,
+      "peak_power_w": 585.18,
+      "mean_power_w": 530.4,
+      "peak_mem_mib": 32052.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 817.667,
+      "samples": 4122,
+      "failed_samples": 22,
+      "peak_power_w": 792.0,
+      "mean_power_w": 717.0,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T01:30:28-05:00",
+        "2026-12-24T02:11:49-05:00"
+      ],
+      "seconds": 2481.0,
+      "gpu": {
+        "energy_wh": 368.488,
+        "samples": 2480,
+        "peak_power_w": 583.93,
+        "mean_power_w": 534.7,
+        "peak_mem_mib": 32052.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 490.566,
+        "samples": 2474,
+        "failed_samples": 11,
+        "peak_power_w": 792.0,
+        "mean_power_w": 718.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py hyb_14_far hyb_25_far hyb_32_far hyb_35_far hyb_5_k041 hyb_5_k097 hyb_22_k097 hyb_22_k193 hyb_22_k289 hyb_25_k073 hyb_35_k057 hyb_35_k141"
+    },
+    {
+      "window": [
+        "2026-12-24T02:11:52-05:00",
+        "2026-12-24T02:17:37-05:00"
+      ],
+      "seconds": 345.0,
+      "gpu": {
+        "energy_wh": 47.478,
+        "samples": 345,
+        "peak_power_w": 585.18,
+        "mean_power_w": 496.3,
+        "peak_mem_mib": 31828.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 66.1,
+        "samples": 172,
+        "failed_samples": 1,
+        "peak_power_w": 765.0,
+        "mean_power_w": 689.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py hyb_15b hyb_51c hyb_51d hyb_51e --seeds 102,103"
+    },
+    {
+      "window": [
+        "2026-12-24T02:17:40-05:00",
+        "2026-12-24T02:39:21-05:00"
+      ],
+      "seconds": 1301.0,
+      "gpu": {
+        "energy_wh": 194.824,
+        "samples": 1300,
+        "peak_power_w": 570.16,
+        "mean_power_w": 539.6,
+        "peak_mem_mib": 30964.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 258.459,
+        "samples": 1467,
+        "failed_samples": 10,
+        "peak_power_w": 756.0,
+        "mean_power_w": 720.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py hyb_15a hyb_33 --seeds 104,105,106,107"
+    }
+  ]
+}

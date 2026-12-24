@@ -135,13 +135,13 @@ def main():
         ins = OUT / "_inputs"
         ins.mkdir(parents=True, exist_ok=True)
         still = ins / f"{PICKS[c['comp']]}.png"
-        if not still.exists():
+        if True:  # always: a pick regenerated under the same name left a stale crop here (production log 103)
             cv2.imwrite(str(still), crop(cv2.imread(str(ROOT / "assets/gen/stills" / c["comp"] / f"{PICKS[c['comp']]}.png"))))
         first = cc.upload_image(still)
         keys, kl = [], ""
         for k in c.get("keys", []):
             ks = ins / f"{PICKS[k['comp']]}.png"
-            if not ks.exists():
+            if True:  # always, as above
                 cv2.imwrite(str(ks), crop(cv2.imread(str(ROOT / "assets/gen/stills" / k["comp"] / f"{PICKS[k['comp']]}.png"))))
             keys.append((cc.upload_image(ks), k["frame_idx"], k.get("strength", 1.0)))
             kl += f"; `{ks.name}` at frame index {k['frame_idx']} (at {k.get('strength', 1.0)})"

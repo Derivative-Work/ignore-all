@@ -1,0 +1,4 @@
+start	end	stage
+2026-12-24T01:30:28-05:00	2026-12-24T02:11:49-05:00	.venv/bin/python -I scripts/stills.py hyb_14_far hyb_25_far hyb_32_far hyb_35_far hyb_5_k041 hyb_5_k097 hyb_22_k097 hyb_22_k193 hyb_22_k289 hyb_25_k073 hyb_35_k057 hyb_35_k141
+2026-12-24T02:11:52-05:00	2026-12-24T02:17:37-05:00	.venv/bin/python -I scripts/stills.py hyb_15b hyb_51c hyb_51d hyb_51e --seeds 102,103
+2026-12-24T02:17:40-05:00	2026-12-24T02:39:21-05:00	.venv/bin/python -I scripts/stills.py hyb_15a hyb_33 --seeds 104,105,106,107

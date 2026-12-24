@@ -2270,3 +2270,96 @@ On Codex m4_10's passes (production log 99). Round 3 moved to `archive/m4/hybrid
     depth guide would pull it back, as with 51a's shawl).
   - **33:** glass's face in every take is not his sheet's (s100 also swaps grey51 and blue for other people).
   - **The hand clips (15b, 51c–e):** much more like a real hand, but with a white shirt cuff and four buttons.
+
+## 103. 2026-12-24 — The hybrid for every clip: the rest of the first frames, the motion, the composites and the picks
+
+All batches run as `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_hyball_<x> '<stage>' …`, logs
+`scratch/m4_hyball_<x>.log`, power in `log/render_logs/m4_hyball_<x>_power.json`.
+
+- **Batch B:** `stills.py hyb_14_far hyb_25_far hyb_32_far hyb_35_far hyb_5_k041 hyb_5_k097 hyb_22_k097 hyb_22_k193
+  hyb_22_k289 hyb_25_k073 hyb_35_k057 hyb_35_k141`; `stills.py hyb_15b hyb_51c hyb_51d hyb_51e --seeds 102,103`;
+  `stills.py hyb_15a hyb_33 --seeds 104,105,106,107` → 4,151 s; GPU 611.7 Wh, UPS 817.7 Wh (22 failed readings).
+  - **15a:** `hyb_15a_s103+blue105` (`m4_hybrid.py merge hyb_15a s103 blue:s105`): s103's three faces, with blue from s105,
+    whose stole is wrapped as Blender's.
+  - **33:** `hyb_33_s106+redstole103`: s106's glass is the nearest yet to his sheet; redstole from s103.
+  - **The hand (15b, 51c–e):** s102, with the black ruched cuff under the ivory sleeve.
+  - **Keys:** 5 at 41 and 97, 22 at 97, 193 and 289, 25 at 73 and 35 at 141 s100; 35 at 57 s102. Far passes s102 throughout.
+- **Batch C:** `stills.py hyb_15a_far hyb_33_far hyb_25_k073_far hyb_15b_k081 hyb_33_k057`; `m4_guided.py hyb_14 hyb_15a
+  hyb_25 hyb_25_p2 hyb_35 hyb_35_p2 hyb_35_p3 hyb_51b --seeds 100,101,102,103`; `m4_guided.py hyb_3 hyb_5 hyb_5_p2 hyb_5_p3
+  hyb_7 hyb_22 hyb_22_p2 hyb_22_p3 hyb_22_p4 hyb_32 hyb_51c hyb_51d hyb_51e hyb_54 hyb_54_p2 hyb_54_p3 hyb_55 --seeds 100,101`
+  → 2,332 s; GPU 323.8 Wh, UPS 439.4 Wh (30 failed readings). About 20 s a motion take. Keys picked: 15b at 81 s100, 33 at 57
+  s100.
+- **Batch D:** `stills.py hyb_33_k057_far`; `stills.py hyb_14 --seeds 104,105,106,107`; `m4_guided.py hyb_33 hyb_33_p2
+  --seeds 100,101,102,103`; `m4_guided.py hyb_15b hyb_15b_p2 --seeds 100,101` → 969 s; GPU 134.0 Wh, UPS 187.7 Wh.
+- **Batches E to J** (below): 160 s, 115 s, 640 s, 894 s, 836 s and 278 s; GPU 17.6, 13.1, 92.5, 127.9, 121.2 and 32.5 Wh;
+  UPS 25.4, 18.3, 130.5, 171.7, 163.2 and 46.9 Wh. **B to J together:** 10,375 s; GPU 1,474.2 Wh, UPS 2,000.8 Wh; peak video
+  memory 32,058 MiB; free RAM never under 27.1 GB.
+- **Composites:** `.venv/bin/python -I scripts/m4_hybrid.py comp <clip> --seeds …` → `assets/gen/m4/hybrid/<clip>/s<seed>/`,
+  `review/m4/hybrid_<clip>_s<seed>.mp4` (Blender | LTX | composite) and `_full.mp4` (the composite at 1920x1080 with the
+  edit's sound).
+- **Checks** (new, in `scratch/hybrid_plan/`): `hyb_check.py` counts green on the people beyond what Blender's own frame
+  has there (the probe's LED) and flash transitions (over 12% luminance) in any 24 frames; `jumps.py` measures the change
+  between frames on the people, at segment boundaries and against Blender's own motion; `owner_face.py` runs OpenCV's
+  frontal and profile face detectors on the owner alone, everyone else greyed out; `drift.py` lays out frames across every
+  take, for faces and clothes that drift. `label_sheet.py` names the guests on a frame, for prompts.
+- **Fixed on the way:**
+  - **51c–e, the watch:** LTX repainted the watch's face green in every take (up to 11,758 px). The composite now takes only
+    the parts of the people mask that reach the frame's edge, her arm, so the watch stays Blender's (`comp_mask: edge` in
+    `config/hybrid.json`; `edge_parts` in `scripts/m4_hybrid.py`). No green after. First composites:
+    `archive/m4/hybrid_rollout_watch/`.
+  - **14, blue's stole:** it fell to her hem once she stood, in every take, and one take turned redstole's stole lilac. The
+    prompt now has blue's stole "no longer than her elbows"; first frame again at seeds 104–107. Pick
+    `hyb_14_s103+blue106+owner100` (`merge hyb_14 s103 blue:s106 owner:s100`; s106's blue is wrapped short, s103 has the
+    other two). The old motion: `archive/m4/hybrid_rollout_14a/`. The stole still lengthens as she stands (Blender's drape
+    pulls it); see the gate list.
+  - **A stale input:** `scripts/m4_guided.py` cached each first frame's crop under its pick's file name and skipped it if
+    present. 14's far pass, made again under the same name, went in as the old one, and batch E's takes came out the same
+    as the archived ones. The script now writes the crop every time. Every other clip's cached inputs were checked against
+    their picks: all matched. Batch E: `archive/m4/hybrid_rollout_14b/`. **Batch F** made 14 again
+    (`m4_guided.py hyb_14 --seeds 100,101,102,103`).
+  - **35, the end:** the last segment (141–211) ends on a fast pull back from the microphone to the table. With nothing to
+    end on, the guests came back into frame blurred and a smeared extra figure crossed the table. A key on the clip's last
+    frame (211) now ends the segment: `plan` lets a key on the last frame end the segment before it, with none of its own,
+    and its prompt takes 141's pick as its extra reference (`key_ref_item`). **Batch G:** `stills.py hyb_35_k211`; s100
+    (s101 changes redstole's skin). **Batch H:** `stills.py hyb_35_k211_far hyb_3 hyb_33_k044`; `m4_guided.py hyb_35_p3
+    --seeds 100,101,102,103`. Old segment: `archive/m4/hybrid_rollout_35a/`.
+  - **33, blue stands:** as she stands and points (frames 36–50), glass's hand at his mouth passes behind her head, and
+    every take garbled it in LTX's own output (speckled faces at 42, his hand blue or a pink smear at 46). A key at 44 now
+    anchors them. Of six takes, none had both his face and his hand: s101, s104 and s105 made him an older grey-haired man,
+    s102 did too and put blue gloves on redstole, s103 put his hand on blue's shoulder. s103–105 named his raised hand and
+    redstole's red gloves (**batch I:** `stills.py hyb_3_k050`; `stills.py hyb_33_k044 --seeds 103,104,105`; the first
+    three takes' prompt kept as `log/prompts/stills/hyb_33_k044_s100-s102.txt`). Pick s100: his face, without the hand.
+    **Batch J:** `stills.py hyb_33_k044_far`; `m4_guided.py hyb_33 hyb_33_p2 hyb_33_p3 --seeds 100,101,102,103`;
+    `m4_guided.py hyb_3 hyb_3_p2 --seeds 100,101`. The faces now hold through the move; his hand comes up blurred at 46–48,
+    as a fast hand does. Old segments: `archive/m4/hybrid_rollout_33a/`.
+  - **3, the owner's face:** made far-only, LTX turned the owner's head to the camera as it passed close behind him (frames
+    43–54, both takes; `owner_face.py` finds it). Rejected (`archive/m4/hybrid_rollout_3a/`). The owner is now a near guest
+    against `guest_owner_back`, with a key at 50 where he is closest, and the prompt says he never turns his head. First
+    frame s100 (s101 lost him from the chair), key s100 (s101 turns his cheek to us).
+- **The owner:** `owner_face.py` finds nothing in 3's new takes, 7 or 14. Its hits in 5, 22 and 32 were each looked at: the
+  back of his head every time.
+- **Picks** (`config/picks.json` "takes", `hyb_<clip>`; the agent's, until the gate):
+  - **3** s100; **5** s101 (s100's change between frames runs ahead of Blender's at 14–17); **7, 22, 32** s100.
+  - **14** s100 (s101 turns redstole's stole lilac; s103 changes her face as she stands).
+  - **15a** s102 (no green; s100 has 105 px on the people, s103 56). **15b** s100.
+  - **25** s101: his face and her navy stole hold (s102 puts him in grey at 36–54; s100 turns her stole pale; s103 is near).
+  - **33** s101: the cleanest hand at 46–48 (s102 smears a red glove across blue's face at 48).
+  - **35** s103 (s101 has 494 px of green on the people at 111).
+  - **51a** s100 (production log 100). **51b** s102 (s101 brightens grey51's suit to pale grey; s103 makes toast_12 a
+    woman). **51c, 51d, 51e, 54, 55** s100.
+- **Checks on the picks:** no green on any person beyond the probe's LED, except 24 px in 33 at 48–50, a pale mint highlight
+  on the drink in redstole's coupe (190, 212, 173). Where the LED shows on a person, it is between her fingers as her hand
+  passes over the lens (15b, up to 3,566 px at 81): the LED itself, seen past a hand drawn in a slightly different place.
+  At most 1 flash transition in any 24 frames. At the segment boundaries the picture changes 1.3 to 2.4 times as much as
+  Blender's own frames do there (mean on the people: 5 at 41, 3.0 against 0.5; 22 at 97, 193 and 289, 1.1–1.4 against
+  0.3–0.5; 25 at 73, 10.6 against 6.6; 15b at 81, 30.5 against 22.5): no jump in pose, but fine texture is drawn afresh
+  on the key, most visibly the owner's curls in 22, a small tick once every four seconds.
+- **Review:** `review/m4/hybrid_reel.mp4`, every picked clip in edit order with the edit's sound, labelled, at 1280x720,
+  96.2 s (`scratch/hybrid_plan/reel.py review/m4/hybrid_reel.mp4 3:s100 5:s101 …`); sheet `review/m4/hybrid_reel.jpg`.
+- **For the gate:**
+  - blue's stole is a different length from shot to shot: long ends to her hem in 14, wrapped short in 15a, a thick roll
+    in 33, a shawl in 35. Blender's drape and the redraws differ;
+  - the new invented faces (25's applaud_04 and aside_15, 51b's toast_12) need the resemblance check, as the guest sheets
+    do;
+  - 33's pale highlight on the coupe;
+  - the tick at each segment boundary (above): if it shows at speed, the cure is overlapping segments with a crossfade.

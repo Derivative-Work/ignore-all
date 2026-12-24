@@ -116,7 +116,7 @@ def plan(clips):
                 refs = list(c["refs"])
                 subj = c["subject"].get(str(k), c["subject"].get("*"))
                 if k != first:  # the first frame's pick as one more reference (production log 100)
-                    refs.append(f"hyb_{clip}")
+                    refs.append(c.get("key_ref_item", {}).get(str(k), f"hyb_{clip}"))  # or a nearer key's pick
                     extra = HYB["key_ref"].format(n=len(refs))
                     subj = subj.replace("{real}", extra + "{real}") if "{real}" in subj else subj + extra
                 items[base] = {"stage": "hybrid" if k == first else "hybrid_key", "style": "film", "size": [W, H],
@@ -134,6 +134,8 @@ def plan(clips):
             comps.append(comp_item)
         bounds = c["keys"] + [last]
         for i, k in enumerate(c["keys"]):
+            if k == last and i > 0:  # a key on the clip's last frame only ends the segment before it (35: production log 103)
+                continue
             length = bounds[i + 1] - k + 1
             n = 8 * -(-(length - 1) // 8) + 1
             e = {"comp": comps[i], "shot": clip, "start": k, "frames": n, "shot_frames": length,
@@ -144,7 +146,8 @@ def plan(clips):
             if i + 1 < len(c["keys"]):
                 e["keys"] = [{"comp": comps[i + 1], "frame_idx": length - 1, "strength": 1.0}]
             guided[f"hyb_{clip}" if i == 0 else f"hyb_{clip}_p{i + 1}"] = e
-        print(clip, "keys", c["keys"], "→", comps, "segments", [(k, bounds[i + 1]) for i, k in enumerate(c["keys"])])
+        print(clip, "keys", c["keys"], "→", comps, "segments",
+              [(k, bounds[i + 1]) for i, k in enumerate(c["keys"]) if not (k == last and i > 0)])
     sp.write_text(json.dumps(stills, indent=1, ensure_ascii=False) + "\n")
     cp.write_text(json.dumps(cl, indent=1, ensure_ascii=False) + "\n")
 
@@ -173,6 +176,17 @@ def merge(item, parts):
     dest = folder / f"{item}_{tag}.png"
     cv2.imwrite(str(dest), out.round().astype(np.uint8))
     print(dest.relative_to(ROOT))
+
+
+def edge_parts(m):
+    """Only the parts of a people mask that reach the frame's edge, after an opening that cuts thin links: her arm, which
+    reaches in from the edge, without the watch on its chain (51c-e: LTX repainted the watch's face green; Blender's is
+    kept)."""
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (21, 21))
+    o = cv2.morphologyEx((m > 127).astype(np.uint8), cv2.MORPH_OPEN, k)
+    n, lab = cv2.connectedComponents(o)
+    edge = set(np.unique(np.concatenate([lab[0], lab[-1], lab[:, 0], lab[:, -1]]))) - {0}
+    return (np.isin(lab, list(edge)) & (m > 127)).astype(np.uint8) * 255
 
 
 def segments(clip):
@@ -231,6 +245,8 @@ def comp(clip, seeds, mix=None):
                 full = b.copy()
                 full[12:1068] = g
                 m = cv2.imread(str(SRC / clip / "people" / bp.name), cv2.IMREAD_GRAYSCALE)
+                if HYB["clips"].get(clip, {}).get("comp_mask") == "edge":
+                    m = edge_parts(m)
                 m = grown((m > 127).astype(np.uint8) * 255, GROW).astype(np.float32) / 255
                 m = cv2.GaussianBlur(m, (0, 0), FEATHER)[..., None]
                 c = (full * m + b * (1 - m)).round().astype(np.uint8)
