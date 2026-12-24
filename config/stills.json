@@ -1764,6 +1764,69 @@
    ],
    "subject": "In a late-1950s supper club before the act, the house lights down, lit by the small shaded lamps on the tables; the same man in the same place and the same pose, seated alone at a table near the stage, facing the stage; the man seen only from behind, his face turned away and never visible, with dark curly hair cut short at the nape and a navy suit, is the man of image 1; image 2 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
    "for": "3: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_25_k125": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/25/beauty/25_125.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_25_125_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_bob51_sheet",
+    "hyb_25_k073_far"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, seated, watching the stage: on the right, her face in profile, the woman with a glossy black bob, a red silk stole draped over her shoulders, a dark red dress and dark red gloves is the woman of image 1, with the same face and hair; at the left edge, seen from behind, the woman in the navy-blue dress with the dark velvet stole is the woman of image 2; image 2 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "25: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_25_k125_far": {
+   "stage": "hybrid_key_far",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    102
+   ],
+   "init": "hyb_25_k125",
+   "mask": "assets/gen/stills/m4_masks/hyb_25_125_far.png",
+   "denoise": 0.55,
+   "subject": "Inside a late-1950s supper club during the act, the house lights down: the guests further back in the same places and the same poses, dimly lit by the small shaded lamps on their tables, half in shadow, the far rows barely visible in the dark; fully dressed in dark suits and evening dresses; real, living people photographed in the room, with warm skin catching the lamplight, natural faces and hands, real cloth",
+   "for": "25: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_35_k131": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/35/beauty/35_131.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_35_131_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "guest_blue_sheet",
+    "guest_glass_sheet",
+    "guest_redstole_sheet",
+    "guest_bob51_sheet",
+    "hyb_35"
+   ],
+   "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, round a lamp-lit table, calling out toward the stage: the Black woman on the left in a navy dress with a red stole and dark red gloves, with dark-brown hair set in shoulder-length waves, in profile, is the woman of image 3; the young man of Chinese descent in a charcoal suit behind the table, calling out with one hand raised beside his mouth, his lips parted mid-word and his eyes open, a natural, good-humoured face, is the man of image 2; the woman of Japanese descent on the right in a royal-blue dress and a wide ivory stole, with a silver-streaked black bob, pointing toward the stage, is the woman of image 1; the woman in the foreground, seen from behind, with a glossy black bob, a red stole and dark red gloves, clapping, is the woman of image 4; each with the same face and hair as in their image; image 5 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "35: the hybrid (config/hybrid.json; production log 101)"
   }
  }
 }

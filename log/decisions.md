@@ -666,3 +666,20 @@ All of these are four takes a shot, as the plan's M4 row asks.
   on**, since the agent's check alone was not enough.
 - **Fallback, if Blender's arms still read stiff:** test letting the video model move the arms, the depth guide on the
   room and the bodies only, with the composite's mask grown to take in the new arms. Not tried yet.
+
+## 44. 2026-12-24 — The drift fixed by the hybrid's own means; another video model left to the human (human interventions 37)
+
+- **Asked:** another generation or two for the drift, jitter, light and face the human saw; if they don't fix it, perhaps
+  another video model, such as MiniMax H3.
+- **Decided by the agent:** fixed within the hybrid (production log 104). The finger and the face came from bad keys, so
+  their keys were drawn again. 22's hair came from keys drawn apart, so its later keys are now carried from the first. The
+  jitter came from the room having no motion blur, so every composite now has a 180-degree shutter. The light came from LTX
+  seeing no light, so 25 and 35 are relit to follow Blender's.
+- **A look change on every clip:** the room's motion blur is new in every composite, unchanged picks included. It is
+  what a film camera would record, and it softens the room on every fast move.
+- **Left to the human:** whether that is enough, on `review/m4/hybrid_fix_reel.mp4`. Another model would mean:
+  - a large download: MiniMax H3's 33B weights in BF16 and a 32B Qwen3-VL text encoder, quantised to fit the GPU, with
+    38 GB free;
+  - its own licence, the MiniMax H3 Community License, not yet read;
+  - running every segment again.
+  None of it is started.

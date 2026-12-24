@@ -2363,3 +2363,105 @@ All batches run as `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_hy
     do (`review/m4/hybrid_new_faces.jpg`, cut from the picked takes);
   - 33's pale highlight on the coupe;
   - the tick at each segment boundary (above): if it shows at speed, the cure is overlapping segments with a crossfade.
+
+## 104. 2026-12-24 — The hybrid's drift, jitter, light and a face, made again (human interventions 37)
+
+The human saw drift mid-shot in the reel (production log 103): 15b's ring finger gone for a moment, 22's hair changing,
+jitter on fast camera moves (25 most), light off in places (35 most), and an unnatural face in 35. Asked first for another
+generation or two, then another video model if they don't fix it. Before and after: `review/m4/hybrid_fix_reel.mp4`
+(`TMPDIR=$PWD/scratch .venv/bin/python -I scratch/hybrid_plan/reel.py review/m4/hybrid_fix_reel.mp4 15b:s100old:before
+15b:s102:after 22:s100:before 22:s103:after 25:s101:before 25:m104-104:after 35:s103:before 35:m103-105-105:after`;
+73 s, 12.5 MB).
+
+- **What caused each:**
+  - **15b's finger:** the key at 81 (`hyb_15b_k081_s100`) was drawn with a thumb and three fingers; Blender's hand has
+    four. Every take morphed toward it, so the ring finger dissolved at 75–80.
+  - **22's hair:** each key (97, 193, 289) was a separate FLUX.2 redraw with new curls, and LTX drifted toward the next
+    one, the hair glittering by 72–97.
+  - **The jitter:** Codex's hybrid passes have no motion blur. On a fast pan the room strobes at 24 fps behind LTX's
+    blurred people. The room moves about 36 px a frame all through 25, 28 in 3, 16–19 in 51c–e, 9–12 in 15a, 51a and 55,
+    and up to 119 in 35's whips. LTX's camera also lags or jumps a few pixels at its 8-frame latent steps (25 at 98, 106).
+  - **The light:** LTX sees only Codex's depth, never the light, so between two keys it keeps its own. In 25's second
+    segment the people grew to 1.7–3.2 times Blender's brightness. In 35 it can't follow the crowd's spotlight snapping on
+    at 135 (the brief's "three spotlights snap on one by one"), so the table stayed dim.
+  - **35's face:** the key at 141 drew the young man with a contorted, O-mouthed shout, and the whips at 107–131 and 154–177
+    smeared and rearranged the table.
+  - **25's newcomers:** bob51 enters the frame from 110 (396k px of her at 125) with no key to hold her. LTX made her a woman
+    in a pink jacket and blue skirt, and the far table's man a cardigan and jeans.
+- **New in `scripts/m4_hybrid.py`** (options in `config/hybrid.json`, documented in its `_doc`):
+  - **A camera's shutter on the room** (`shutter_frames()`, every clip, `SHUTTER` 0.5: a 180-degree shutter). DIS flow
+    forward and back on Blender's beauty, the room averaged along it over half a frame's motion (up to 64 steps), the people
+    left out. Every comp now does it.
+  - **Later keys carried from the first** (`warp()`, `"key_warp": true`, 22): the first key's pick moved by Blender's motion
+    to each later key's frame and pasted inside the key's people mask (`m4_hybrid.py warp 22` →
+    `assets/gen/stills/hyb_22_k{097,193,289}/hyb_22_k*_warp.png`, now the picks).
+  - **Extra references for one key** (`"key_refs"`, 25 at 125: `guest_bob51_sheet`).
+  - **Relighting** (`relight_gains()` and `relit()`, `"relight": true`, 25 and 35): per guest (Codex's ids) and frame, in
+    linear light, LTX's brightness is brought to the key's carried by Blender's own change since it, mixed between the
+    segment's two keys, its own flicker smoothed over 2 frames, the gain held to 0.4–4.5, over the guest's own region (grown
+    2 px, feathered 3). Wider, the room LTX draws round a guest lit up in a halo.
+- **Tried and dropped: registering LTX's frame to Blender's room.** Phase correlation (steps, matches and pinned keys),
+  absolute DIS median and a DIS solve. Scored by the room's edge correlation against the shuttered beauty, none beat no
+  registration across clips: 25 none 0.612, phase correlation 0.562 (63 frames worse), DIS solve 0.620 (11 worse); 35 none
+  0.726, phase correlation 0.779 (28 worse), DIS 0.752 (57 worse); 22 none 0.829, phase correlation 0.812 (120 worse),
+  DIS 0.834. Nothing of it is in the script.
+- **Composites with the shutter, on the unchanged picks:** `m4_hybrid.py comp <clip> --seeds <pick>` for 3 s100, 5 s101,
+  7 s100, 14 s100, 15a s102, 32 s100, 33 s101, 51a s100, 51b s102, 51c–e s100, 54 s100 and 55 s100 (18–94 s each, at most
+  1.4 GB). Each pick's composite and review videos are replaced in place.
+- **Plan:** `m4_hybrid.py plan 25 35`. 25's keys are 1, 73 and **125** (new). 35's are 1, 57, **131** (was 141) and 211;
+  k211 was made from k141 and stays. 35's new key and its motion prompt ask for the man "calling out with one hand raised
+  beside his mouth, his lips parted mid-word and his eyes open, a natural, good-humoured face". The first four takes'
+  prompts are kept as `log/prompts/clips/hyb_35_p{2,3}_s100-s103.txt`.
+- **Batches** (`flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_hyfix_<x> '<stage>' …`, logs
+  `scratch/m4_hyfix_<x>.log`, power `log/render_logs/m4_hyfix_<x>_power.json`):
+  - **A:** `stills.py hyb_25_k125 hyb_35_k131`; `m4_guided.py hyb_15b --seeds 102,103,104,105`; `m4_guided.py hyb_22
+    hyb_22_p2 hyb_22_p3 hyb_22_p4 --seeds 102,103`; `m4_guided.py hyb_25 --seeds 104,105` → 1,284 s; GPU 182.0 Wh, UPS
+    249.4 Wh (7 failed readings); peak video memory 32,058 MiB; free RAM never under 26.4 GB, swap at most 4.9 GB. Keys
+    picked: 25 at 125 s100 (bob51 in profile, the darkest; s102 broadened her face), 35 at 131 s102 (a natural face, his
+    hand at his mouth; s100 and s101 read as a wave and as listening).
+  - **B:** `stills.py hyb_25_k125_far`; `m4_guided.py hyb_35_p2 hyb_35_p3 --seeds 104,105,106`; `m4_guided.py hyb_25_p2
+    --seeds 104,105,106` → 266 s (stages 40 + 144 + 57 s); GPU 30.8 Wh, UPS 45.5 Wh (2 failed); free RAM never under
+    27.3 GB.
+  - **C:** after 15b's old-key takes all failed (below), `m4_guided.py hyb_15b hyb_15b_p2 --seeds 100,101,102,103` on the
+    key s101, a thumb and four fingers → 203 s; GPU 24.4 Wh, UPS 38.3 Wh; free RAM never under 27.0 GB.
+  - **Together:** 1,753 s; GPU 237.2 Wh, UPS 333.2 Wh.
+- **15b:**
+  - The old key's takes A s102–105 (`comp 15b --mix 102,100` … `105,100`) all lost the ring finger at 75–80.
+  - The old takes (s100–s105, p2 s100–s101) and the old picked composite are in `archive/m4/hybrid_fix_15b/`, since
+    batch C made both segments again under the same names. The m102-100 … m105-100 composites stay in place.
+  - `comp 15b --seeds 100,101,102,103`: all four keep a thumb and four fingers through the crossing (70–90) and in
+    segment 2. Green beyond Blender's: s100 8 px, s101 2, s102 0, s103 13. No flash transitions, and no jumps: the join at 81
+    is 29–31, against 27 either side, where Blender's own hand moves at 22.
+  - **Pick s102.**
+- **22:** `comp 22 --seeds 102,103` on the warped keys. The hair stays the same dark curls throughout, with no glitter and
+  no change at the keys. Change at the joins (97, 193, 289) against the frames round them: s100 1.4, 1.1, 1.2; s102 1.1, 1.0,
+  1.1; s103 1.0, 1.0, 1.0. No green beyond Blender's and no flash transitions. `owner_face.py`'s hits (s102 at 76, 78, 85,
+  94, 115; s103 at 172, 234, 238, 258, 259, 265, 284, 290) were all viewed: the back of his head. **Pick s103.**
+- **25:** `comp 25 --mix 104,104`, `--mix 105,105`, `--mix 101,106`, relit (gains 0.40–4.50).
+  - The people are now 0.71–1.15 of Blender's brightness throughout, where s101 reached 3.2.
+  - The woman in the navy stole stays navy (s101 turned her lilac). bob51 enters as her key draws her, in the red stole
+    and dress, and the far table's man keeps his dark suit.
+  - Jitter on the people against Blender's (`scratch/hybrid_plan/jitter.py`): median 0.43–0.55 px in all four. Drawn
+    over Blender's outline, the man keeps inside it through segment 1. Summing that flow over 72 frames gives 75–125 px of
+    "drift", a bias of about a pixel a frame and not a measurement. No jumps; join at 73 9.8–10.1 against a median of
+    5.7–5.9. No green; one flash transition in 24 frames, as in s101.
+  - **Pick m104-104.**
+- **35:** `comp 35 --mix 103,104,104`, `--mix 103,105,105`, `--mix 103,106,106`, relit (gains 0.40–4.50).
+  - The young man's face is natural in all three, his hand raised by his mouth, through 128–153 and blurred into the
+    second whip.
+  - The table brightens with the spotlight at 135. The people are 0.65–0.72 of Blender's brightness after it, where the
+    first unrelit composites were 0.34; the gain's cap holds them there, since Blender's people brighten up to 4.3 times
+    at the cue.
+  - Green beyond Blender's: m103-104-104 1,940 px at 112 (the probe's LED smeared onto a guest in the whip), m103-106-106
+    124 px, m103-105-105 1 px. One flash transition each, the cue.
+  - Jumps at 46–56 are in segment 1, as in s103 (the first whip, where Blender's own motion is 4–6). The join at 131 is
+    2.8–3.3 against a median of 2.5.
+  - **Pick m103-105-105.**
+- **The other picks' light** (`scratch/hybrid_plan/light.py`): steady through most shots, at each key's own exposure.
+  3 rises from 0.38 to 1.07, but its people there are the small seated man and the band's silhouettes, and the picture
+  doesn't visibly change. 55's spike to 1.62 at 70–73 is heads at the frame's foot. 14 rises from 1.04 to 1.40 as the
+  crowd stands into the light. None relit.
+- **Picks** (`config/picks.json` takes): hyb_15b s102, hyb_22 s103, hyb_25 m104-104, hyb_35 m103-105-105. Stills:
+  hyb_15b_k081 s101, hyb_22_k097/k193/k289 `_warp`, hyb_25_k125 s100, hyb_25_k125_far s102, hyb_35_k131 s102.
+- **Another video model** (MiniMax H3, the human's suggestion) is not tried; see decisions 44.
+- **Disk:** 38 GB free after this step (97% used).

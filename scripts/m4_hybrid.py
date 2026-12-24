@@ -11,7 +11,8 @@ Codex's passes for a clip are in assets/gen/blender/m4/hybrid/<clip>/ (beauty/ 1
                          sheets (the refs of config/stills.json item hyb_<clip>), grown GROW px (FLUX.2 works on 8 px
                          latents; hair and cloth the redraw widens stay inside); "far", everyone else, grown GROW px, less
                          the near mask → assets/gen/stills/m4_masks/hyb_<clip>_001_{near,far}.png
-  comp <clip> --seeds    each take's frames over the beauty: LTX's 1280x704 scaled to 1920x1056 and set 12 px down (the
+  comp <clip> --seeds    each take's frames over the beauty (with a 180-degree shutter's blur from its own motion,
+                         shutter_frames(); "shutter": 0 in the clip's config for none): LTX's 1280x704 scaled to 1920x1056 and set 12 px down (the
                          8 px it lost top and bottom, at 1.5x), the take inside the people mask grown GROW px and
                          feathered FEATHER px, the beauty outside → assets/gen/m4/hybrid/<clip>/s<seed>/<clip>_NNN.png, a
                          review video, Blender | the take | the composite, → review/m4/hybrid_<clip>_s<seed>.mp4, and the
@@ -33,6 +34,10 @@ Usage: .venv/bin/python -I scripts/m4_hybrid.py prep 51a [--frame 33]
        .venv/bin/python -I scripts/m4_hybrid.py plan [clip ...]
        .venv/bin/python -I scripts/m4_hybrid.py comp 51a --seeds 100,101 [--mix 100,102]
        .venv/bin/python -I scripts/m4_hybrid.py merge hyb_14 s103 owner:s100
+       .venv/bin/python -I scripts/m4_hybrid.py warp 22
+Production log 104: "key_warp" in a clip's config makes its later keys from the first pick by Blender's motion (warp());
+"key_refs" adds references for one key only; "shutter" sets the room's motion blur (default SHUTTER); "relight"
+makes each guest's brightness follow Blender's light between the keys (relight_gains()).
 """
 import argparse
 import json
@@ -50,6 +55,8 @@ CLIPS = ROOT / "assets/gen/clips"
 OUT = ROOT / "assets/gen/m4/hybrid"
 MASKS = ROOT / "assets/gen/stills/m4_masks"
 GROW, FEATHER = 8, 6
+SHUTTER = 0.5  # shutter_frames(): a film camera's 180-degree shutter
+RELIGHT, RELIGHT_MIN = (0.4, 4.5), 3000  # relight_gains(): the gain's range; the least of a guest that is measured (px)
 MAP = {s["id"]: s for s in json.load(open(ROOT / "timing/map.json"))["shots"]}
 SOUND = ROOT / "edit/audio/ignore-all-edit-nofallback.wav"
 W, H = 1920, 1080
@@ -113,7 +120,7 @@ def plan(clips):
             mask = f"assets/gen/stills/m4_masks/hyb_{clip}_{k:03d}_{{}}.png"
             comp_item = None
             if c["near"] and cover["near"] >= MIN_MASK:
-                refs = list(c["refs"])
+                refs = list(c["refs"]) + c.get("key_refs", {}).get(str(k), [])  # a guest who only enters later (25)
                 subj = c["subject"].get(str(k), c["subject"].get("*"))
                 if k != first:  # the first frame's pick as one more reference (production log 100)
                     refs.append(c.get("key_ref_item", {}).get(str(k), f"hyb_{clip}"))  # or a nearer key's pick
@@ -220,8 +227,192 @@ def take_frames(path):
     return out
 
 
+def shutter_frames(clip, beauty, shutter=SHUTTER):
+    """Codex's hybrid passes are rendered a posed frame at a time, without motion blur, so a fast pan or whip strobes at
+    24 fps, and LTX's people, blurred as a camera blurs them, sit in a room that is not (25, 35: production log 104).
+    Each beauty frame with the blur of a film camera's shutter open for `shutter` of the frame (180 degrees): the motion
+    of each pixel from the optical flow (DIS, at half size, on the frames lifted out of the dark) to the frames either
+    side; the frame sampled along that path from -shutter/2 to +shutter/2 of a frame, in steps of 1.5 px or less, only
+    the room averaged (the people mask, grown GROW px, is left out and filled by the take). Yields (path, frame)."""
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    xs, ys = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+
+    def lifted(img):
+        g = cv2.cvtColor(cv2.resize(img, (W // 2, H // 2), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+        return cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(g)
+
+    def full(flow):
+        return cv2.resize(flow, (W, H), interpolation=cv2.INTER_LINEAR) * 2
+    cache = {}
+
+    def load(j):
+        if j not in cache:
+            img = cv2.imread(str(beauty[j]))
+            cache[j] = (img, lifted(img))
+        for old in [x for x in cache if x < j - 1]:
+            del cache[old]
+        return cache[j]
+    for i, bp in enumerate(beauty):
+        img, g = load(i)
+        fwd = full(dis.calc(g, load(i + 1)[1], None)) if i + 1 < len(beauty) else None
+        bwd = full(dis.calc(g, load(i - 1)[1], None)) if i else None
+        if fwd is None and bwd is None:
+            yield bp, img
+            continue
+        if fwd is None:
+            fwd = -bwd
+        if bwd is None:
+            bwd = -fwd
+        ppl = cv2.imread(str(SRC / clip / "people" / bp.name), cv2.IMREAD_GRAYSCALE)
+        room = (grown((ppl > 127).astype(np.uint8) * 255, GROW) == 0).astype(np.float32)
+        speed = np.percentile(np.hypot(fwd[..., 0], fwd[..., 1])[room > 0], 95) if room.any() else 0.0
+        n = int(min(64, np.ceil(shutter * speed / 1.5)))
+        if n < 2:
+            yield bp, img
+            continue
+        acc = np.zeros(img.shape, np.float32)
+        wsum = np.zeros(img.shape[:2], np.float32)
+        imf = img.astype(np.float32) * room[..., None]
+        for t in np.linspace(-shutter / 2, shutter / 2, n, dtype=np.float32):
+            # a moment t later, pixel x shows what is now at x - t*fwd; a moment |t| earlier, what is now at x - |t|*bwd
+            v = fwd if t > 0 else bwd
+            mx, my = xs - abs(t) * v[..., 0], ys - abs(t) * v[..., 1]
+            acc += cv2.remap(imf, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+            wsum += cv2.remap(room, mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE)
+        out = np.where(wsum[..., None] > 1e-3, acc / np.maximum(wsum, 1e-3)[..., None], img)
+        yield bp, out.round().clip(0, 255).astype(np.uint8)
+
+
+def _lin(img):
+    return (img.astype(np.float32) / 255) ** 2.2
+
+
+def _srgb(lin):
+    return (np.clip(lin, 0, 1) ** (1 / 2.2) * 255).round().astype(np.uint8)
+
+
+def _luma(lin):
+    return lin[..., 0] * 0.0722 + lin[..., 1] * 0.7152 + lin[..., 2] * 0.2126  # BGR
+
+
+def relight_gains(clip, names, parts, lo=RELIGHT[0], hi=RELIGHT[1]):
+    """LTX sees only Codex's depth, never the light, so between two keys it keeps its own light: it cannot snap the
+    crowd's spotlight on at 35's frame 135 ("three spotlights snap on one by one", the brief) or follow a lamp, and it
+    drifts (production log 104). Per guest (Codex's ids, eroded 4 px, at least RELIGHT_MIN px), per frame, in linear
+    light: the brightness LTX gives them, B_ltx, and Blender's, B_blender. Within a segment from key A to key B, the
+    brightness wanted is the key's carried by Blender's change since it, B_ltx(A) * B_blender(t) / B_blender(A), and
+    likewise from B, mixed by the frame's place between them (from A alone when the segment does not end on a key);
+    the gain is that over B_ltx (smoothed over 2 frames, so LTX's flicker is not followed), within lo..hi.
+    Returns {frame: {id: gain}}."""
+    g_all = json.load(open(ROOT / "config/clips.json"))["guided"]
+    wins = []
+    for cid, st in segments(clip):
+        e = g_all[cid]
+        wins.append((st, st + e["shot_frames"] - 1, bool(e.get("keys"))))
+    k = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))
+    fs = [int(Path(n).stem.split("_")[-1]) for n in names]
+    lb, lg = {}, {}
+    for name, f in zip(names, fs):
+        ids = cv2.imread(str(SRC / clip / "ids" / name), cv2.IMREAD_UNCHANGED)
+        bl = _luma(_lin(cv2.imread(str(SRC / clip / "beauty" / name))))
+        start, gen = [p for p in parts if p[0] <= f][-1]
+        gl = np.zeros((H, W), np.float32)
+        gl[12:1068] = _luma(_lin(cv2.resize(gen[min(f - start, len(gen) - 1)], (W, 1056), interpolation=cv2.INTER_AREA)))
+        for v in np.unique(ids):
+            if v == 0:
+                continue
+            m = cv2.erode((ids == v).astype(np.uint8), k) > 0
+            m[:12] = m[1068:] = False
+            if m.sum() >= RELIGHT_MIN:
+                lb[(int(v), f)], lg[(int(v), f)] = float(bl[m].mean()), float(gl[m].mean())
+    out = {f: {} for f in fs}
+    vals = {v for v, _ in lb}
+    for a, b, keyed in wins:
+        seg = [f for f in fs if a <= f <= b and (f < b or not keyed)]  # the end key's frame is the next segment's
+        for v in vals:
+            have = [f for f in seg if (v, f) in lg]
+            if not have:
+                continue
+            raw = np.array([lg[(v, f)] for f in have])
+            sm = np.array([np.average(raw[max(0, i - 2):i + 3], weights=np.exp(-0.5 * (np.arange(max(0, i - 2), min(len(raw), i + 3)) - i) ** 2 / 4)) for i in range(len(raw))])
+            for f, g_s in zip(have, sm):
+                est, wts = [], []
+                for key, w in ((a, 1 - (f - a) / max(1, b - a) if keyed else 1.0), (b, (f - a) / max(1, b - a) if keyed else 0.0)):
+                    if w > 0 and (v, key) in lg and lb[(v, key)] > 1e-5:
+                        est.append(lg[(v, key)] * lb[(v, f)] / lb[(v, key)])
+                        wts.append(w)
+                if est and g_s > 1e-5:
+                    out[f][v] = float(np.clip(np.average(est, weights=wts) / g_s, lo, hi))
+    return out
+
+
+def relit(g, ids, gains):
+    """LTX's frame (1920x1056, set 12 px down) with each guest's gain over their own region (grown 2 px, feathered 3 px:
+    any wider and the room LTX draws round them, which the composite keeps for GROW px, lights up in a halo), blended
+    where they meet; 1 elsewhere."""
+    if not gains:
+        return g
+    num = np.zeros((H, W), np.float32)
+    den = np.zeros((H, W), np.float32)
+    for v, gain in gains.items():
+        a = cv2.GaussianBlur(grown((ids == v).astype(np.uint8) * 255, 2).astype(np.float32) / 255, (0, 0), 3)
+        num += gain * a
+        den += a
+    gm = np.where(den > 1e-3, num / np.maximum(den, 1e-3), 1.0)[12:1068]
+    gm = gm * np.minimum(den[12:1068], 1.0) + 1.0 * (1 - np.minimum(den[12:1068], 1.0))
+    return _srgb(_lin(g) * gm[..., None])
+
+
+def warp(clip):
+    """config/hybrid.json "key_warp" (22: production log 104): instead of a redraw at each later key, the first frame's
+    pick carried to that frame by Blender's own motion, so the hair and face stay the same picture all through a long,
+    nearly still shot. The optical flow (DIS) from the key's beauty frame back to the first's, both lifted out of the
+    dark, moves the first pick's pixels; inside the key frame's people mask (grown GROW px, feathered FEATHER px) the
+    moved pick, outside it the key frame's beauty → assets/gen/stills/<key item>/<key item>_warp.png, to name in
+    config/picks.json."""
+    c = HYB["clips"][clip]
+    stills = json.load(open(ROOT / "config/stills.json"))["items"]
+    picks = json.load(open(ROOT / "config/picks.json"))["stills"]
+    first = int(frames(clip)[0].stem.split("_")[-1])
+    base = f"hyb_{clip}_far" if f"hyb_{clip}_far" in stills else f"hyb_{clip}"
+    src = cv2.resize(cv2.imread(str(ROOT / "assets/gen/stills" / base / f"{picks[base]}.png")), (W, H),
+                     interpolation=cv2.INTER_CUBIC)
+
+    def lifted(f):
+        g = cv2.cvtColor(cv2.imread(str(SRC / clip / "beauty" / f"{clip}_{f:03d}.png")), cv2.COLOR_BGR2GRAY)
+        return cv2.createCLAHE(clipLimit=3.0, tileGridSize=(8, 8)).apply(g)
+    dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+    g0 = lifted(first)
+    xs, ys = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    for k in c["keys"]:
+        if k == first:
+            continue
+        item = f"hyb_{clip}_k{k:03d}_far" if f"hyb_{clip}_k{k:03d}_far" in stills else f"hyb_{clip}_k{k:03d}"
+        flow = dis.calc(lifted(k), g0, None)
+        moved = cv2.remap(src, xs + flow[..., 0], ys + flow[..., 1], cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+        b = cv2.imread(str(SRC / clip / "beauty" / f"{clip}_{k:03d}.png"))
+        m = cv2.imread(str(SRC / clip / "people" / f"{clip}_{k:03d}.png"), cv2.IMREAD_GRAYSCALE)
+        a = cv2.GaussianBlur(grown((m > 127).astype(np.uint8) * 255, GROW).astype(np.float32) / 255, (0, 0), FEATHER)[..., None]
+        out = (moved * a + b * (1 - a)).round().astype(np.uint8)
+        dest = ROOT / "assets/gen/stills" / item / f"{item}_warp.png"
+        dest.parent.mkdir(parents=True, exist_ok=True)
+        cv2.imwrite(str(dest), cv2.resize(out, (W, 1072), interpolation=cv2.INTER_AREA))  # FLUX.2's size, as a pick
+        print(f"{clip} key {k}: {base}'s pick moved by the flow, mean {np.hypot(flow[..., 0], flow[..., 1])[m > 127].mean():.1f} px"
+              f" on the people → {dest.relative_to(ROOT)}")
+
+
 def comp(clip, seeds, mix=None):
-    beauty = frames(clip)
+    with tempfile.TemporaryDirectory(dir=ROOT / "scratch") as btmp:  # on disk: /tmp is RAM here
+        shutter = HYB["clips"].get(clip, {}).get("shutter", SHUTTER)
+        beauty = frames(clip)
+        if shutter:  # Blender's room with a camera's blur, made once for the clip's takes
+            for bp, img in shutter_frames(clip, beauty, shutter):
+                cv2.imwrite(str(Path(btmp) / bp.name), img)
+            beauty = [Path(btmp) / bp.name for bp in beauty]
+        _comp(clip, seeds, mix, beauty)
+
+
+def _comp(clip, seeds, mix, beauty):
     segs = segments(clip)
     runs = [[s] * len(segs) for s in seeds] if not mix else [mix]
     for run in runs:
@@ -233,15 +424,22 @@ def comp(clip, seeds, mix=None):
             continue
         parts = [(start, take_frames(t)) for (_, start), t in zip(segs, takes)]
         tag = f"s{run[0]}" if not mix else "m" + "-".join(map(str, run))
+        gains = None
+        if HYB["clips"].get(clip, {}).get("relight"):
+            gains = relight_gains(clip, [bp.name for bp in beauty], parts)
+            allg = [x for d in gains.values() for x in d.values()]
+            print(f"{clip} {tag}: relit, gains {min(allg):.2f}..{max(allg):.2f}" if allg else f"{clip} {tag}: nobody to relight")
         take = takes[0]
         dest = OUT / clip / tag
         dest.mkdir(parents=True, exist_ok=True)
-        with tempfile.TemporaryDirectory() as tmp:
+        with tempfile.TemporaryDirectory(dir=ROOT / "scratch") as tmp:
             for i, bp in enumerate(beauty):
                 b = cv2.imread(str(bp))
                 f = int(bp.stem.split("_")[-1])
                 start, gen = [p for p in parts if p[0] <= f][-1]  # the later segment takes the frame they share
                 g = cv2.resize(gen[min(f - start, len(gen) - 1)], (W, 1056), interpolation=cv2.INTER_CUBIC)
+                if gains is not None:
+                    g = relit(g, cv2.imread(str(SRC / clip / "ids" / bp.name), cv2.IMREAD_UNCHANGED), gains[f])
                 full = b.copy()
                 full[12:1068] = g
                 m = cv2.imread(str(SRC / clip / "people" / bp.name), cv2.IMREAD_GRAYSCALE)
@@ -267,7 +465,7 @@ def comp(clip, seeds, mix=None):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["prep", "plan", "comp", "merge"])
+    ap.add_argument("step", choices=["prep", "plan", "comp", "merge", "warp"])
     ap.add_argument("clip", nargs="*")
     ap.add_argument("--mix", help="comp: one seed per segment, in order")
     ap.add_argument("--seeds", default="100,101")
@@ -277,6 +475,8 @@ def main():
         prep(a.clip[0], a.frame)
     elif a.step == "plan":
         plan(a.clip)
+    elif a.step == "warp":
+        warp(a.clip[0])
     elif a.step == "merge":  # merge <item> s103 owner:s100 ...
         merge(a.clip[0], a.clip[1:])
     else:

@@ -407,7 +407,14 @@
    "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
    "prompt": "The camera drifts past the tables; the guests sit watching the stage, the man in the dark suit nodding with the beat, the woman in the dark stole turning her head toward the stage.",
    "still_sentence": "Nothing passes in front of the camera.",
-   "for": "25: the hybrid (config/hybrid.json; production log 101)"
+   "for": "25: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_25_k125_far",
+     "frame_idx": 52,
+     "strength": 1.0
+    }
+   ]
   },
   "hyb_32": {
    "comp": "hyb_32_far",
@@ -483,7 +490,7 @@
    "guide_strength": 1.0,
    "ic_strength": 1.0,
    "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
-   "prompt": "The guests at the table call out toward the stage, moving with the beat: the woman in blue with the ivory stole points at the stage; the young man in the charcoal suit cups his hand to his mouth and shouts; the woman with the black bob claps in her red gloves. Their faces, hair and clothes stay the same throughout.",
+   "prompt": "The guests at the table call out toward the stage, moving with the beat: the woman in blue with the ivory stole points at the stage; the young man in the charcoal suit raises a hand beside his mouth and calls out, his face natural and good-humoured; the woman with the black bob claps in her red gloves. Their faces, hair and clothes stay the same throughout.",
    "still_sentence": "Nothing passes in front of the camera.",
    "for": "35: the hybrid (config/hybrid.json; production log 101)",
    "keys": [
@@ -498,44 +505,44 @@
    "comp": "hyb_35_k057",
    "shot": "35",
    "start": 57,
-   "frames": 89,
-   "shot_frames": 85,
+   "frames": 81,
+   "shot_frames": 75,
    "depth": "assets/gen/blender/m4/hybrid/35/depth",
    "mask": "assets/gen/blender/m4/hybrid/35/people",
    "first_strength": 1.0,
    "guide_strength": 1.0,
    "ic_strength": 1.0,
    "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
-   "prompt": "The guests at the table call out toward the stage, moving with the beat: the woman in blue with the ivory stole points at the stage; the young man in the charcoal suit cups his hand to his mouth and shouts; the woman with the black bob claps in her red gloves. Their faces, hair and clothes stay the same throughout.",
+   "prompt": "The guests at the table call out toward the stage, moving with the beat: the woman in blue with the ivory stole points at the stage; the young man in the charcoal suit raises a hand beside his mouth and calls out, his face natural and good-humoured; the woman with the black bob claps in her red gloves. Their faces, hair and clothes stay the same throughout.",
    "still_sentence": "Nothing passes in front of the camera.",
    "for": "35: the hybrid (config/hybrid.json; production log 101)",
    "keys": [
     {
-     "comp": "hyb_35_k141",
-     "frame_idx": 84,
+     "comp": "hyb_35_k131",
+     "frame_idx": 74,
      "strength": 1.0
     }
    ]
   },
   "hyb_35_p3": {
-   "comp": "hyb_35_k141",
+   "comp": "hyb_35_k131",
    "shot": "35",
-   "start": 141,
-   "frames": 73,
-   "shot_frames": 71,
+   "start": 131,
+   "frames": 81,
+   "shot_frames": 81,
    "depth": "assets/gen/blender/m4/hybrid/35/depth",
    "mask": "assets/gen/blender/m4/hybrid/35/people",
    "first_strength": 1.0,
    "guide_strength": 1.0,
    "ic_strength": 1.0,
    "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
-   "prompt": "The guests at the table call out toward the stage, moving with the beat: the woman in blue with the ivory stole points at the stage; the young man in the charcoal suit cups his hand to his mouth and shouts; the woman with the black bob claps in her red gloves. Their faces, hair and clothes stay the same throughout.",
+   "prompt": "The guests at the table call out toward the stage, moving with the beat: the woman in blue with the ivory stole points at the stage; the young man in the charcoal suit raises a hand beside his mouth and calls out, his face natural and good-humoured; the woman with the black bob claps in her red gloves. Their faces, hair and clothes stay the same throughout.",
    "still_sentence": "Nothing passes in front of the camera.",
    "for": "35: the hybrid (config/hybrid.json; production log 101)",
    "keys": [
     {
      "comp": "hyb_35_k211_far",
-     "frame_idx": 70,
+     "frame_idx": 80,
      "strength": 1.0
     }
    ]
