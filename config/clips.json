@@ -95,15 +95,15 @@
   "hyb_51a": {
    "comp": "hyb_51a_far",
    "shot": "51a",
-   "frames": 65,
-   "shot_frames": 61,
+   "frames": 81,
+   "shot_frames": 77,
    "depth": "assets/gen/blender/m4/hybrid/51a/depth",
    "mask": "assets/gen/blender/m4/hybrid/51a/people",
    "first_strength": 1.0,
    "guide_strength": 1.0,
    "ic_strength": 1.0,
    "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
-   "prompt": "The guests are on their feet in the dim house light, lit by the small lamps on their tables, shouting together toward the stage, moving with the beat: the young man on the left with light-brown hair in a charcoal suit, the Black man with greying temples and a moustache in a navy suit behind him, and the woman in a burgundy dress with an aubergine silk shawl on the right. The young man punches his fist in the air on the beat, his other hand at his side; the man in navy claps, then points toward the stage, laughing; the woman calls with both hands cupped round her mouth, then claps. Their faces, hair and clothes stay the same throughout.",
+   "prompt": "The guests are on their feet in the dim house light, lit by the small lamps on their tables, shouting together toward the stage, moving with the beat: the young man on the left with light-brown hair in a charcoal suit, the Black man with greying temples and a moustache in a navy suit behind him, and the woman in a burgundy dress with an aubergine silk shawl on the right. The young man punches his fist in the air on the beat, his other hand at his side; the man in navy claps, then points toward the stage, laughing; the woman calls with both hands cupped round her mouth, then claps. At the end the young man lowers his fist and she finishes clapping, still calling out. Their faces, hair and clothes stay the same throughout.",
    "still_sentence": "Everyone stays in their place; no one enters or leaves, and nothing passes in front of the camera.",
    "keys": [
     {
@@ -111,7 +111,8 @@
      "frame_idx": 32,
      "strength": 0.8
     }
-   ]
+   ],
+   "_why": "Restaged 51 (production logs 112 and 113): the crowd's view runs to 77."
   },
   "hyb_3": {
    "comp": "hyb_3",
@@ -550,16 +551,16 @@
   "hyb_51b": {
    "comp": "hyb_51b",
    "shot": "51b",
-   "start": 295,
-   "frames": 97,
-   "shot_frames": 93,
+   "start": 326,
+   "frames": 113,
+   "shot_frames": 113,
    "depth": "assets/gen/blender/m4/hybrid/51b/depth",
    "mask": "assets/gen/blender/m4/hybrid/51b/people",
    "first_strength": 1.0,
    "guide_strength": 1.0,
    "ic_strength": 1.0,
    "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
-   "prompt": "The guests are on their feet shouting together toward the stage, moving with the beat: the woman with the black bob in the red stole raises both arms in a V; the grey-haired man laughs and calls out; the man with the moustache behind claps. Their faces, hair and clothes stay the same throughout.",
+   "prompt": "The guests are on their feet shouting together toward the stage, moving with the beat: the woman with the black bob in the red stole raises both arms in a V; the grey-haired man laughs and calls out; the man with the moustache behind claps. Then she gives a last cheer with both arms up, he turns and laughs, the man behind claps on, and they settle where they stand. Their faces, hair and clothes stay the same throughout.",
    "still_sentence": "Nothing passes in front of the camera.",
    "for": "51b: the hybrid (config/hybrid.json; production log 101)"
   },
@@ -720,6 +721,22 @@
    "prompt": "The camera moves through the empty room toward the stage and passes close behind the man seated alone at his table; he sits still with his back to us, facing the stage, and never turns his head: only the back of his head, his dark curly hair and his shoulders are seen.",
    "still_sentence": "Nothing passes in front of the camera.",
    "for": "3: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "hyb_51f": {
+   "comp": "hyb_51f",
+   "shot": "51f",
+   "start": 201,
+   "frames": 129,
+   "shot_frames": 125,
+   "depth": "assets/gen/blender/m4/hybrid/51f/depth",
+   "mask": "assets/gen/blender/m4/hybrid/51f/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "Seen from behind over her right shoulder, a woman in an ivory dinner jacket holds her right arm out before her, a gold pocket watch on its chain swinging slowly from side to side below her hand, in front of a small black spherical machine with a round glass lens; the camera moves slowly forward past her shoulder toward the lens. Her hair and clothes stay the same throughout.",
+   "still_sentence": "Her face stays turned away from the camera.",
+   "for": "51f: the hybrid (config/hybrid.json; production log 101)"
   }
  }
 }

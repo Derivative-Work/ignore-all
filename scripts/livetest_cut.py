@@ -40,28 +40,29 @@ SIGNS = json.load(open(ROOT / "config/signs.json"))
 
 def assemble(i):
     """A shot M4 delivers in pieces, as one numbered sequence of links in scratch/livetest/seq<i>/: 29 cut between
-    its two plates by its cuts.json (the pavement, the opera glasses), 51's plate with the crowd's frames over it
-    (assets/gen/blender/m4/51/motion holds the crowd's frames at their own numbers)."""
+    its two plates by its cuts.json (the pavement, the opera glasses), 51 by its four cuts (production log 112: the
+    hybrid's beauty for the crowd and the watch, the sing plate for her)."""
     P = ROOT / "assets/gen/blender/m4"
     if i == "29":
         src = {"29": P / "plates/29/motion", "pov": P / "plates/29/pov/motion"}
         cuts = json.load(open(P / "plates/29/cuts.json"))["cuts"]
         pick = {f: src[c["plate"]] for c in cuts for f in range(c["first"], c["last"] + 1)}
-    elif i == "51":
+    elif i == "51":  # restaged in four cuts (production log 112): scripts/m4_composite.py frame51()
+        import m4_composite as C
         n = cut.MAP["shots"][[s["id"] for s in cut.MAP["shots"]].index("51")]["frames"]
-        pick = {f: (P / "51/motion" if (P / f"51/motion/51_{f:03d}.png").exists() else P / "plates/51/motion")
-                for f in range(1, n + 1)}
+        pick = {f: C.frame51(f) for f in range(1, n + 1)}
     else:
         return None
-    if not all((d / f"{i}_{f:03d}.png").exists() for f, d in pick.items()):
+    pick = {f: d if d.suffix == ".png" else d / f"{i}_{f:03d}.png" for f, d in pick.items()}
+    if not all(p.exists() for p in pick.values()):
         return None
     seq = WORK / f"seq{i}"
     seq.mkdir(parents=True, exist_ok=True)
-    for f, d in pick.items():
+    for f, p in pick.items():
         link = seq / f"{i}_{f:03d}.png"
         if link.is_symlink() or link.exists():
             link.unlink()
-        link.symlink_to(d / f"{i}_{f:03d}.png")
+        link.symlink_to(p)
     return seq
 
 

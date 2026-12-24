@@ -7,6 +7,8 @@ until it is picked, the config names take s100 and says so.
 view. Its still is m4_29c: frame 70 of the LTX composite that gives 29 its frames 1-19, where she looks at us over her
 shoulder, redrawn with her reference (production log 107). The m4_29b stills drew her smaller than the stand-in (production
 log 91); frame 70 itself kept her size but had drifted to a younger face without her mole (human interventions 40).
+51, restaged in four cuts (human interventions 41; production logs 112 and 113): her take covers frames 78-200, the
+singing cut on Codex's sing plate, from m4_51s, her still on that plate's stand-in with the watch held out to the probe.
 Writes config/lipsync_m4_<shot>.json, for the shots named, or all.
 Usage: .venv/bin/python -I scripts/m4_lipsync_configs.py [shot ...]
 """
@@ -37,8 +39,9 @@ SHOTS = {
                     "invitingly, with a mischievous look. Medium shot, still camera."),
     "47": ((1, 130), f"{WHO} stands in a warm spotlight {ROOM}, holding a deck of cards face-down, and fans the cards out "
                      "as she speaks, teasing and determined. Medium shot, still camera."),
-    "51": ((150, 345), f"{WHO} stands in a warm spotlight {ROOM}, and sings intently, looking down at someone just "
-                       "before her with a hypnotist's steady gaze. Close shot, still camera."),
+    "51": ((78, 200), f"{WHO} stands in a warm spotlight {ROOM}, holding a gold pocket watch out before her on its "
+                      "chain toward a small machine on a stand beside her, the watch hanging still, and sings intently to it "
+                      "with a hypnotist's steady gaze. Medium shot, still camera."),
     "29": ((46, 101), f"{WHO} stands at night on a wet city pavement across the street from a theatre's lit marquee, "
                       "holding a small pair of brass opera glasses at her waist; she looks at us over her shoulder and sings "
                       "with a wry, puzzled look. Medium shot, still camera."),
@@ -46,7 +49,7 @@ SHOTS = {
                      "dark brick wall, and sings to us with a knowing look, tapping the poster beside her twice with one "
                      "finger, then lowering her hand. Medium shot, still camera."),
 }
-STILL = {"29": "m4_29c"}  # a shot whose take starts from another key frame's still
+STILL = {"29": "m4_29c", "51": "m4_51s"}  # a shot whose take starts from another key frame's still
 # a shot whose take starts from a frame of a composite: (the picks "takes" key, its default, the frame); 29 did until
 # production log 107
 COMP_STILL = {}

@@ -2898,3 +2898,57 @@ The human found 51 "unnatural as a whole" (human interventions 40) and chose the
   - Her singing still and LongCat take for 78 to 200.
   - The hybrid's people for 51a (made again through 77), 51b (from a new key at 326) and 51f.
   - Codex's matte for her new take, and the composite.
+
+## 113. 2026-12-24 — 51's four cuts: stills, takes and picks; the composite's edge rows
+
+The restaging the human chose (human interventions 41), from Codex's views (production log 112).
+
+- **What came before** moved to `archive/m4/51_eight_cuts/` (its README lists it): 51b's old redraws at 295, the old
+  51a and 51b takes and composites, her four LongCat takes for the old face cut with their composites and reviews, and
+  the old `config/lipsync_m4_51.json`.
+- **Code:**
+  - `scripts/m4_composite.py`: 51 reads `cuts_r2.json` (`cuts51()`); `frame51()` takes each frame from the hybrid's
+    beauty, the sing plate or the old plates; the watch is a prop; her head mark comes from the sing plate.
+  - `scripts/livetest_cut.py`: 51 is assembled through `frame51()`.
+  - `scripts/m4_hybrid.py`: a clip's frames keep to its manifest's first and last (51b's beauty has a handle at 295 to
+    325).
+  - `scripts/m4_masks.py`: a key can be on a plate's own folder (`51/sing:78`).
+  - `scripts/m4_lipsync_configs.py`: 51's prompt (she holds the watch out toward the probe and sings to it) and still
+    (`m4_51s`); it wrote `config/lipsync_m4_51.json` (shot frames 78 to 200, song 292.792 to 297.917 s).
+  - Configs: `config/hybrid.json` (51b from a key at 326, with its last cheer; 51f new: from behind over her right
+    shoulder, her face kept turned away), `config/clips.json` (`hyb_51a` to 77 frames, `hyb_51b`, `hyb_51f`),
+    `config/stills.json` (`m4_51s` from the stand-in at 78; `hyb_51b`, `hyb_51f`). Prompts in `log/prompts/clips/`,
+    `log/prompts/stills/` and `log/prompts/lipsync/m4_51.txt`.
+- **Batch `m4_51_a`** (`flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_51_a '.venv/bin/python -I
+  scripts/stills.py m4_51s hyb_51b hyb_51f' '.venv/bin/python -I scripts/m4_guided.py hyb_51a --seeds
+  100,101,102,103'`): 1,090 s (stages 962 + 106 s); GPU 151.4 Wh, UPS 207.4 Wh (19 failed); free RAM never under 28.3
+  GB; peak video memory 31,994 MiB.
+- **Batch `m4_51_b`** (stills `hyb_51f --seeds 104,105,106,107`; `m4_guided.py hyb_51b --seeds 100,101,102,103`;
+  `lipsync_test.py --seeds 100,101 --config config/lipsync_m4_51.json`; `m4_composite.py matte 51 --seeds 100,101`):
+  2,081 s (273 + 126 + 1,541 + 113 s); GPU 305.0 Wh (the LongCat stage 240.4), UPS 409.2 Wh (22 failed); free RAM never
+  under 21.3 GB; peak 32,026 MiB.
+- **51f's LTX takes** ran as the second stage of batch `m4_wide` (production log 114): `m4_guided.py hyb_51f --seeds
+  100,101,102,103`, 148 s, GPU 20.2 Wh.
+- **Picks** (`config/picks.json`):
+  - **`m4_51s` s100:** her face and mole closest to the reference. It was drawn through the narrow mask, so it is drawn
+    again in production log 114, and the two LongCat takes made from it (`m4_51_720p_gated_s100`, `s101`) wait on that.
+  - **`hyb_51b` s101:** s102 and s103 put the man with the moustache in front of her; s100's grey-haired man crouches.
+  - **`hyb_51f` s104:** all of s100 to s103 kept a CG arm or the wrong hand; of s104 to s107, s105's hair is CG, s106's
+    face turns to us and s107 has the wrong collar.
+  - **51a, take s100** (`m4_hybrid.py comp 51a --seeds 100,101,102,103`): jitter at most 0.81, 0.85, 0.79 and 1.03 px;
+    no green; no flash transitions. The guest in the shawl keeps her face best in s100 and s102.
+  - **51b, take s100** (`comp 51b`): jitter at most 0.62, 1.42, 1.02 and 1.52 px; no green; no flashes. s103 washes
+    out to a pale pink from 360; s100 to s102 keep her face and the red, and s100 moves least.
+  - **51f, take s100** (`comp 51f`): s101 to s103 turn her face into profile at 215 to 230; s100 keeps it away, as the
+    brief for the cut asks. Jitter median 0.33 px, the peak (36.9 px at 286) where her sleeve leaves the top of the
+    frame and the band's black silhouette shows behind it; no green; 2 flash transitions in 24 frames, as the dial
+    passes the LED.
+  - The two check scripts (`scratch/hybrid_plan/jitter.py`, `hyb_check.py`) now skip frames outside a clip, for 51b's
+    handle.
+- **The composite's edge rows:** LTX's frame sits 12 px down in the hybrid composite and 8 px down in hers, and the rows
+  above and below it came from Blender, so a person crossing the top or bottom edge showed a strip of the CG figure: 51f
+  her sleeve, cuff and hand along the top at 260 to 285; the picked 15a a hand, 51a a guest's red, 25 a faint band; her
+  LTX take of 50 (not picked) the plate beneath her jacket. `scripts/m4_hybrid.py` and `scripts/m4_composite.py` now
+  mirror the take's own edge rows into them. 51f s100 was made again with it (the first one in
+  `archive/m4/hybrid_edge_rows/`); the other picks are made again when the next reel is cut.
+- **Next:** her singing still again through the wider mask, its LongCat takes, Codex's matte and 51's composite.

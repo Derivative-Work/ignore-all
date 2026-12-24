@@ -1,0 +1,134 @@
+{
+  "name": "m4_51_b",
+  "run": {
+    "window": [
+      "2026-12-24T13:42:44-05:00",
+      "2026-12-24T14:17:25-05:00"
+    ],
+    "seconds": 2080.8,
+    "gpu": {
+      "energy_wh": 304.951,
+      "samples": 2081,
+      "peak_power_w": 583.59,
+      "mean_power_w": 527.4,
+      "peak_mem_mib": 32052.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 409.185,
+      "samples": 1996,
+      "failed_samples": 22,
+      "peak_power_w": 855.0,
+      "mean_power_w": 726.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T13:42:54-05:00",
+        "2026-12-24T13:47:27-05:00"
+      ],
+      "seconds": 273.0,
+      "gpu": {
+        "energy_wh": 38.264,
+        "samples": 273,
+        "peak_power_w": 581.99,
+        "mean_power_w": 505.5,
+        "peak_mem_mib": 32052.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 53.28,
+        "samples": 152,
+        "failed_samples": 2,
+        "peak_power_w": 855.0,
+        "mean_power_w": 704.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py hyb_51f --seeds 104,105,106,107"
+    },
+    {
+      "window": [
+        "2026-12-24T13:47:30-05:00",
+        "2026-12-24T13:49:36-05:00"
+      ],
+      "seconds": 126.0,
+      "gpu": {
+        "energy_wh": 17.103,
+        "samples": 126,
+        "peak_power_w": 577.17,
+        "mean_power_w": 489.4,
+        "peak_mem_mib": 32026.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 22.568,
+        "samples": 194,
+        "failed_samples": 6,
+        "peak_power_w": 774.0,
+        "mean_power_w": 711.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_guided.py hyb_51b --seeds 100,101,102,103"
+    },
+    {
+      "window": [
+        "2026-12-24T13:49:39-05:00",
+        "2026-12-24T14:15:20-05:00"
+      ],
+      "seconds": 1541.0,
+      "gpu": {
+        "energy_wh": 240.355,
+        "samples": 1540,
+        "peak_power_w": 583.59,
+        "mean_power_w": 561.9,
+        "peak_mem_mib": 32052.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 316.913,
+        "samples": 1583,
+        "failed_samples": 13,
+        "peak_power_w": 792.0,
+        "mean_power_w": 743.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/lipsync_test.py --seeds 100,101 --config config/lipsync_m4_51.json"
+    },
+    {
+      "window": [
+        "2026-12-24T14:15:23-05:00",
+        "2026-12-24T14:17:16-05:00"
+      ],
+      "seconds": 113.0,
+      "gpu": {
+        "energy_wh": 8.503,
+        "samples": 113,
+        "peak_power_w": 573.38,
+        "mean_power_w": 271.6,
+        "peak_mem_mib": 4776.0,
+        "peak_util_pct": 93.0
+      },
+      "ups": {
+        "energy_wh": 13.578,
+        "samples": 57,
+        "failed_samples": 0,
+        "peak_power_w": 765.0,
+        "mean_power_w": 453.9,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_composite.py matte 51 --seeds 100,101"
+    }
+  ]
+}

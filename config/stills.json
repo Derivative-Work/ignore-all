@@ -1516,8 +1516,8 @@
     102,
     103
    ],
-   "init": "assets/gen/blender/m4/hybrid/51b/beauty/51b_295.png",
-   "mask": "assets/gen/stills/m4_masks/hyb_51b_295_near.png",
+   "init": "assets/gen/blender/m4/hybrid/51b/beauty/51b_326.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_51b_326_near.png",
    "denoise": 0.75,
    "refs": [
     "guest_bob51_sheet",
@@ -1855,6 +1855,45 @@
    "takes": 4,
    "_why": "A reference for Codex's tangerines in verse 1 (8 to 12, 52), the peeled one most (human interventions 40).",
    "subject": "A single ripe tangerine, partly peeled, sitting on a plain grey surface, seen at three-quarters from slightly above, close up and filling most of the picture: the deep orange rind is torn back from the top in four ragged, curling petals that still join at the base, its outside finely dimpled with pores and a faint waxy sheen, its inside white, soft and spongy with a torn, fibrous edge; the exposed fruit shows its segments packed round the centre, each in a thin, slightly translucent skin with a fine grain of juice cells showing through, the seams between them clear, and threads of white pith clinging across them in a loose net; the unpeeled base keeps a small dry brown scar where the stalk was, with no leaf and no stalk; one loose segment pulled away lies beside it; the fruit is real and imperfect, slightly lopsided, with a small blemish on the rind"
+  },
+  "m4_51s": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/plates/51/sing/51_078_standin.png",
+   "mask": "assets/gen/stills/m4_masks/51_sing_078.png",
+   "denoise": 0.9,
+   "refs": [
+    "hyp_a"
+   ],
+   "_why": "51's singing cut (frames 78 to 200; human interventions 41, production log 113): her still on Codex's sing plate, from the stand-in at 78, the face described as for m4_29c so she keeps her age and mole.",
+   "subject": "On the stage of a late-1950s supper club, the deep red velvet curtain and the band in silhouette behind her, the woman of image 1, the same face: a woman of about forty-five with a long narrow face, a high forehead, a strong slightly crooked aquiline nose, deep-set grey eyes, thin arched brows and a small mole on her left cheek, chestnut hair in short sculpted waves swept off her forehead, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse buttoned to the throat, with black trousers, seen from the thighs up in a three-quarter view, turned to her left toward something just beside her, her right arm held out before her at the height of her chest, the fine chain of a gold pocket watch wound twice round her fingers and the watch hanging still below her hand, her left hand at her side; a hypnotist's steady, intent gaze, her lips closed, about to sing"
+  },
+  "hyb_51f": {
+   "stage": "hybrid",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102,
+    103
+   ],
+   "init": "assets/gen/blender/m4/hybrid/51f/beauty/51f_201.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_51f_201_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "hyp_a"
+   ],
+   "subject": "In a dark supper club on the stage before a red velvet curtain, the band in silhouette behind, the same woman in the same place and the same pose, seen from behind over her right shoulder: the woman of image 1, with the same chestnut-red hair in short sculpted waves, in an ivory dinner jacket with three small black buttons near the cuff, her right arm held out before her in the jacket's sleeve, which reaches to her wrist, her bare, fair hand with red period nails closed round the chain of a gold pocket watch that hangs below it; her other arm down at her side, out of view; her face turned away from us, only the edge of her cheek showing; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "51f: the hybrid (config/hybrid.json; production log 101)"
   }
  }
 }

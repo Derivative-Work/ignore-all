@@ -13,7 +13,8 @@ Codex's passes for a clip are in assets/gen/blender/m4/hybrid/<clip>/ (beauty/ 1
                          the near mask → assets/gen/stills/m4_masks/hyb_<clip>_001_{near,far}.png
   comp <clip> --seeds    each take's frames over the beauty (with a 180-degree shutter's blur from its own motion,
                          shutter_frames(); "shutter": 0 in the clip's config for none): LTX's 1280x704 scaled to 1920x1056 and set 12 px down (the
-                         8 px it lost top and bottom, at 1.5x), the take inside the people mask grown GROW px and
+                         8 px it lost top and bottom, at 1.5x; the 12 rows above and below it mirrored from its own edge, not
+                         Blender's, which showed CG people there: production log 113), the take inside the people mask grown GROW px and
                          feathered FEATHER px, the beauty outside → assets/gen/m4/hybrid/<clip>/s<seed>/<clip>_NNN.png, a
                          review video, Blender | the take | the composite, → review/m4/hybrid_<clip>_s<seed>.mp4, and the
                          composite at full size with the edit's sound for its frames (the shot from timing/map.json, the
@@ -68,7 +69,14 @@ W, H = 1920, 1080
 
 
 def frames(clip):
-    return sorted((SRC / clip / "beauty").glob(f"{clip}_*.png"))
+    """The clip's beauty frames, within its manifest range: 51b's beauty keeps 295-325 as a handle that the restaged 51
+    no longer uses (Codex m4_15, production log 112)."""
+    fs = sorted((SRC / clip / "beauty").glob(f"{clip}_*.png"))
+    man = SRC / "manifest.json"
+    v = json.load(open(man)).get(clip) if man.exists() else None
+    if isinstance(v, dict) and "first" in v:
+        fs = [p for p in fs if v["first"] <= int(p.stem.split("_")[-1]) <= v["last"]]
+    return fs
 
 
 def grown(mask, px):
@@ -751,6 +759,7 @@ def _comp(clip, seeds, mix, beauty):
                     g = relit(g, cv2.imread(str(SRC / clip / "ids" / f"{clip}_{f:03d}.png"), cv2.IMREAD_UNCHANGED), gains[f])
                 full = cv2.imread(str(SRC / clip / "beauty" / f"{clip}_{f:03d}.png"))
                 full[12:1068] = g
+                full[:12], full[1068:] = g[:12][::-1], g[-12:][::-1]  # the rows LTX lacks, mirrored from its edge
                 return full
             for spec in HYB["clips"][clip]["carry"]:
                 anchors = {f: key_image(clip, f) if kind == "key" else ltx_full(f) for kind, f in spec["anchors"]}
@@ -771,6 +780,7 @@ def _comp(clip, seeds, mix, beauty):
                     g = relit(g, cv2.imread(str(SRC / clip / "ids" / bp.name), cv2.IMREAD_UNCHANGED), gains[f])
                 full = b.copy()
                 full[12:1068] = g
+                full[:12], full[1068:] = g[:12][::-1], g[-12:][::-1]  # the rows LTX lacks, mirrored from its edge
                 for c0, c1, get in carry:
                     if c0 <= f <= c1:
                         full = get(f, full)

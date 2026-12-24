@@ -4,7 +4,11 @@ probe). The part that holds her head mark (marks.json), cut to a box round her m
 grown and feathered, is where FLUX.2 redraws her (scripts/stills.py "mask"; white = redraw), so she stands where the plate needs her.
 Outputs assets/gen/stills/m4_masks/<shot>_<frame>.png (grey, plate size) and a check picture <shot>_<frame>_check.jpg
 (the mask's edge over the stand-in frame).
-Usage: .venv/bin/python -I scripts/m4_masks.py 4:1 15:1 ... [--grow 0.03] [--feather 0.012] [--min 14] [--margin 0.25]
+A plate in a subfolder of its shot's (51/sing, production log 113) is named as shot/plate:frame; its clean key frame
+may be in its motion/, and the outputs are named <shot>_<plate>_<frame>.
+The default grow (0.03 of the height) hugs the stand-in, and FLUX fits her inside it: her elbows folded into her sides,
+47's right elbow gone (the human, production log 113). --tag writes a wider trial beside it.
+Usage: .venv/bin/python -I scripts/m4_masks.py 4:1 15:1 51/sing:78 ... [--grow 0.03] [--feather 0.012] [--min 14] [--margin 0.25] [--tag wide]
 """
 import argparse
 import json
@@ -17,10 +21,14 @@ PLATES, OUT = Path("assets/gen/blender/m4/plates"), Path("assets/gen/stills/m4_m
 
 
 def mask_for(shot, frame, grow, feather, least, margin):
-    clean = cv2.imread(str(PLATES / shot / f"{shot}_{frame:03d}.png")).astype(np.int16)
-    stand = cv2.imread(str(PLATES / shot / f"{shot}_{frame:03d}_standin.png")).astype(np.int16)
+    folder, stem = PLATES / shot, shot.split("/")[0]
+    key = folder / f"{stem}_{frame:03d}.png"
+    if not key.exists():
+        key = folder / "motion" / key.name
+    clean, stand = cv2.imread(str(key)), cv2.imread(str(folder / f"{stem}_{frame:03d}_standin.png"))
     if clean is None or stand is None or clean.shape != stand.shape:
         raise SystemExit(f"{shot}:{frame}: missing or mismatched key frame")
+    clean, stand = clean.astype(np.int16), stand.astype(np.int16)
     h = clean.shape[0]
     diff = np.abs(stand - clean).max(axis=2)
     hit = (diff >= least).astype(np.uint8)
@@ -34,7 +42,7 @@ def mask_for(shot, frame, grow, feather, least, margin):
     keep = cv2.morphologyEx(keep, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (k, k)))
     # Her own region: the part holding her head mark, inside a box round all her marks. Reflections in chrome
     # are separate parts; a long shadow is cut by the box.
-    marks = json.load(open(PLATES / shot / "marks.json"))["frames"]
+    marks = json.load(open(folder / "marks.json"))["frames"]
     mk = next(v for v in marks.values() if v["frame"] == frame)
     pts = np.array([v for v in mk["pixels"].values()], float)
     head = mk["pixels"]["head"]
@@ -66,12 +74,17 @@ def main():
     ap.add_argument("--feather", type=float, default=0.012)
     ap.add_argument("--min", type=int, default=14, help="least channel difference (of 255) that counts")
     ap.add_argument("--margin", type=float, default=0.25, help="box margin round her marks, as a share of her height")
+    ap.add_argument("--tag", default="", help="written as <shot>_<frame>_<tag>.png beside the mask without one")
+    ap.add_argument("--tight-below", type=int, default=0,
+                    help="plate row below which the mask keeps the default grow (12: the FIXED stencil at her feet)")
     a = ap.parse_args()
     OUT.mkdir(parents=True, exist_ok=True)
     for key in a.keys:
         shot, frame = key.split(":")
         stand, soft, diff = mask_for(shot, int(frame), a.grow, a.feather, a.min, a.margin)
-        name = f"{shot}_{int(frame):03d}"
+        if a.tight_below:
+            soft[a.tight_below:] = mask_for(shot, int(frame), 0.03, a.feather, a.min, a.margin)[1][a.tight_below:]
+        name = f"{shot.replace('/', '_')}_{int(frame):03d}" + (f"_{a.tag}" if a.tag else "")
         cv2.imwrite(str(OUT / f"{name}.png"), soft)
         edge = cv2.Canny((soft > 127).astype(np.uint8) * 255, 50, 150)
         check = stand.copy()

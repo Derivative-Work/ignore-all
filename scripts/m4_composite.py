@@ -9,7 +9,7 @@
    newest render, motion_r<N>, if Codex made one; the hybrid's picked composite wherever one covers the frame, 7 and 51's
    crowd and watch cuts: production log 106) under
    the take's frame at the same moment (LongCat is 25 fps, so frames are matched by time; LTX is 24 fps, 1280x704 at
-   y 8; 12's take is steered by the stand-in's depth, scripts/m4_guided.py), through her matte, closed with its small holes filled (in 7 cut to her trousers below the jacket: legs_only), eroded 1 px
+   y 8, the 8 rows above and below mirrored from its edge, production log 113; 12's take is steered by the stand-in's depth, scripts/m4_guided.py), through her matte, closed with its small holes filled (in 7 cut to her trousers below the jacket: legs_only), eroded 1 px
    and feathered. 51 is laid only into its face window (Codex's cut list); its other
    frames are the plate as assembled for the cut (scripts/livetest_cut.py). 29 and 50 have both kinds of take
    (decisions 39). 29 cuts to the opera glasses' view for frames 20-45 (Codex's cuts.json; plates/29/pov/motion), where
@@ -47,7 +47,7 @@ SOUND = ROOT / "edit/audio/ignore-all-edit-nofallback.wav"
 COMFY_INPUT = Path.home() / "ComfyUI/input"
 SAM3 = "sam3.1_multiplex_fp16.safetensors"
 W, H = 1280, 720
-PROPS = {"23": ["envelopes"], "29": ["binoculars"], "47": ["playing cards"]}
+PROPS = {"23": ["envelopes"], "29": ["binoculars"], "47": ["playing cards"], "51": ["pocket watch"]}
 LTX = {"7", "12", "29", "36", "50"}
 LIPSYNC = {"4", "8", "15", "23", "29", "47", "50", "51"}
 
@@ -81,7 +81,8 @@ def take_index(shot, take, f):
 
 
 def head_mark(shot, f, ltx):
-    marks = json.load(open(PLATES / shot / "marks.json"))["frames"]
+    sing = PLATES / "51/sing/marks.json"  # 51's singing cut is on Codex's sing plate (production log 112)
+    marks = json.load(open(sing if shot == "51" and sing.exists() else PLATES / shot / "marks.json"))["frames"]
     near = min(marks.values(), key=lambda m: abs(m["frame"] - f))
     x, y = near["pixels"]["head"]
     x, y = x * W / 1920, y * H / 1080
@@ -205,6 +206,26 @@ def cut_plate(shot, f):
 HYBRID_MANIFEST = M4 / "hybrid/manifest.json"
 
 
+def cuts51():
+    """51's cut list: Codex's four restaged cuts (cuts_r2.json, production log 112), else the eight before them."""
+    for name in ("cuts_r2.json", "cuts.json"):
+        if (M4 / "51" / name).exists():
+            return json.load(open(M4 / "51" / name))
+
+
+def frame51(f):
+    """Blender's frame of 51 at f, by its cut list: the hybrid's beauty where the cut is a hybrid clip (all 1920x1080;
+    51/motion mixes 960x540 and 1920x1080), else the cut's own source (the sing plate)."""
+    d = cuts51()
+    c = next(c for c in d["cuts"] if c["first"] <= f <= c["last"])
+    beauty = M4 / "hybrid" / c["plate"] / "beauty" / f"{c['plate']}_{f:03d}.png"
+    if beauty.exists():
+        return beauty
+    if "sources" in d:
+        return M4 / d["sources"][c["plate"]] / d["patterns"][c["plate"]].format(frame=f)
+    return ROOT / "scratch/livetest/seq51" / f"51_{f:03d}.png"
+
+
 def hybrid_frame(shot, f):
     """The hybrid's picked composite of the clip that covers shot frame f, if there is one (production log 106): the
     room in its show light, the guests photographic (scripts/m4_hybrid.py; config/picks.json "takes", hyb_<clip>). Her
@@ -223,7 +244,7 @@ def plate_frame(shot, f):
     if hyb:
         p = hyb
     elif shot == "51":
-        p = ROOT / "scratch/livetest/seq51" / f"51_{f:03d}.png"
+        p = frame51(f)
     elif cut_plate(shot, f) == "pov":
         p = PLATES / shot / "pov/motion" / f"{shot}_{f:03d}.png"
     else:  # the newest of Codex's renders of the plate: 50's motion_r2 hides the stand-in from the poster's glass
@@ -236,8 +257,7 @@ def window(shot, take):
     """The shot frames her take is laid into: not where the shot cuts away to another plate."""
     n = MAP[shot]["frames"]
     if shot == "51":
-        cuts = json.load(open(M4 / "51/cuts.json"))["cuts"]
-        return [f for c in cuts if c["subject"] == "face" for f in range(c["first"], c["last"] + 1)]
+        return [f for c in cuts51()["cuts"] if c["subject"] == "face" for f in range(c["first"], c["last"] + 1)]
     if is_ltx(take):
         frames = range(1, n + 1)
     else:
@@ -284,6 +304,7 @@ def comp(shot, take, seed):
             if is_ltx(take):  # 1280x704 at y 8 of the 1280x720 frame
                 full_im, full_a = base.copy(), np.zeros((H, W), np.float32)
                 full_im[8:712], full_a[8:712] = im, a
+                full_im[:8], full_im[712:], full_a[:8], full_a[712:] = im[:8][::-1], im[-8:][::-1], a[:8][::-1], a[-8:][::-1]
                 im, a = full_im, full_a
             a = a[..., None]
             base = (base * (1 - a) + im.astype(np.float32) * a).round().clip(0, 255).astype(np.uint8)
@@ -295,6 +316,8 @@ def comp(shot, take, seed):
             if is_ltx(take):  # 1280x704 at y 8 of the 1280x720 frame
                 full_im, full_a = base.copy(), np.zeros((H, W), np.uint8)
                 full_im[8:712], full_a[8:712] = cv2.resize(im, (W, 704)), cv2.resize(a, (W, 704))
+                for rows, src in ((slice(0, 8), slice(8, 16)), (slice(712, 720), slice(704, 712))):  # mirrored from the take's edge
+                    full_im[rows], full_a[rows] = full_im[src][::-1], full_a[src][::-1]
                 im, a = full_im, full_a
             a = cv2.GaussianBlur(cv2.erode(a, np.ones((3, 3), np.uint8)), (0, 0), 1.5).astype(np.float32)[..., None] / 255
             base = (base * (1 - a) + im.astype(np.float32) * a).astype(np.uint8)
