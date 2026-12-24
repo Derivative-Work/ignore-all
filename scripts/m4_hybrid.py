@@ -38,7 +38,9 @@ Usage: .venv/bin/python -I scripts/m4_hybrid.py prep 51a [--frame 33]
 Production log 104: "key_warp" in a clip's config makes its later keys from the first pick by Blender's motion (warp());
 "key_refs" adds references for one key only; "shutter" sets the room's motion blur (default SHUTTER); "relight"
 makes each guest's brightness follow Blender's light between the keys (relight_gains()). Production log 105: "chain"
-bends Blender's chain to leave her hand where LTX's does (51c-e, chain_fixed()).
+bends Blender's chain to leave her hand where LTX's does (51c-e, chain_fixed()). Production log 107: "carry" takes the
+people of the frames named from key stills or LTX's own calmer frames, moved by Blender's motion (carried()), and writes
+to <tag>-carry.
 """
 import argparse
 import json
@@ -465,6 +467,200 @@ def relit(g, ids, gains):
     return _srgb(_lin(g) * gm[..., None])
 
 
+class BlenderFlow:
+    """DIS optical flow between Codex's beauty frames of a clip (lifted out of the dark, at half size, as in
+    shutter_frames()), at full size and cached: flow(a, b)[y, x] is where the pixel at (x, y) of frame a is in frame b."""
+
+    def __init__(self, clip):
+        self.clip = clip
+        self.dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
+        self.g, self.f = {}, {}
+
+    def lifted(self, f):
+        if f not in self.g:
+            img = cv2.imread(str(SRC / self.clip / "beauty" / f"{self.clip}_{f:03d}.png"))
+            g = cv2.cvtColor(cv2.resize(img, (W // 2, H // 2), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+            self.g[f] = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(g)
+        return self.g[f]
+
+    def flow(self, a, b, keep=True):
+        if (a, b) in self.f:
+            return self.f[(a, b)]
+        fl = cv2.resize(self.dis.calc(self.lifted(a), self.lifted(b), None), (W, H), interpolation=cv2.INTER_LINEAR) * 2
+        if keep:
+            self.f[(a, b)] = fl
+        return fl
+
+    def forget(self):
+        self.f.clear()
+
+
+def key_image(clip, k):
+    """The picture LTX was given at key k (plan(): the _far item's pick where there is one, else the near item's), at
+    1920x1080 like Codex's frames."""
+    stills = json.load(open(ROOT / "config/stills.json"))["items"]
+    picks = json.load(open(ROOT / "config/picks.json"))["stills"]
+    base = f"hyb_{clip}" if k == int(frames(clip)[0].stem.split("_")[-1]) else f"hyb_{clip}_k{k:03d}"
+    item = f"{base}_far" if f"{base}_far" in stills and f"{base}_far" in picks else base
+    img = cv2.imread(str(ROOT / "assets/gen/stills" / item / f"{picks[item]}.png"))
+    return cv2.resize(img, (W, H), interpolation=cv2.INTER_CUBIC)
+
+
+def people_luma(clip, f):
+    """Blender's people at frame f, their mean brightness in linear light (the people mask eroded 4 px)."""
+    m = cv2.erode((cv2.imread(str(SRC / clip / "people" / f"{clip}_{f:03d}.png"), cv2.IMREAD_GRAYSCALE) > 127)
+                  .astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))) > 0
+    if m.sum() < RELIGHT_MIN:
+        return None
+    return float(_luma(_lin(cv2.imread(str(SRC / clip / "beauty" / f"{clip}_{f:03d}.png"))))[m].mean())
+
+
+def blur_along(img, fwd, bwd, shutter=SHUTTER):
+    """img averaged along each pixel's own motion over `shutter` of a frame (as shutter_frames() does the room)."""
+    speed = np.percentile(np.hypot(fwd[..., 0], fwd[..., 1]), 95)
+    n = int(min(64, np.ceil(shutter * speed / 1.5)))
+    if n < 2:
+        return img
+    xs, ys = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    acc = np.zeros(img.shape, np.float32)
+    imf = img.astype(np.float32)
+    for t in np.linspace(-shutter / 2, shutter / 2, n, dtype=np.float32):
+        v = fwd if t > 0 else bwd
+        acc += cv2.remap(imf, xs - abs(t) * v[..., 0], ys - abs(t) * v[..., 1], cv2.INTER_LINEAR,
+                         borderMode=cv2.BORDER_REPLICATE)
+    return (acc / n).round().clip(0, 255).astype(np.uint8)
+
+
+def rigid_track(clip, anchor, a0, a1, smooth=2.0):
+    """The clip's people as one rigid surface: for each frame in a0..a1, the homography from its coordinates to the
+    anchor's, found by ECC on Blender's beauty over the people's mask at the anchor (dilated 4 px, so their outline
+    against the room counts), at half size, each frame started from the one before, outward from the anchor; then
+    smoothed over time (a Gaussian of `smooth` frames). Production log 107: 22's owner, where one DIS step from a frame
+    to the anchor smeared the curls at the head's edge and composed steps drifted 4 grey levels."""
+    def gray(f):
+        g = cv2.cvtColor(cv2.imread(str(SRC / clip / "beauty" / f"{clip}_{f:03d}.png")), cv2.COLOR_BGR2GRAY)
+        return cv2.resize(g, (W // 2, H // 2), interpolation=cv2.INTER_AREA).astype(np.float32)
+    m = cv2.imread(str(SRC / clip / "people" / f"{clip}_{anchor:03d}.png"), cv2.IMREAD_GRAYSCALE) > 127
+    m = cv2.dilate(m.astype(np.uint8) * 255, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9)))
+    m = cv2.resize(m, (W // 2, H // 2), interpolation=cv2.INTER_NEAREST)
+    ref = gray(anchor)
+    crit = (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6)
+    half, full = np.diag([0.5, 0.5, 1.0]), np.diag([2.0, 2.0, 1.0])
+    out = {anchor: np.eye(3)}
+    for step in (1, -1):
+        w = np.eye(3, dtype=np.float32)
+        for f in range(anchor + step, (a1 if step > 0 else a0) + step, step):
+            _, w = cv2.findTransformECC(gray(f), ref, w.copy(), cv2.MOTION_HOMOGRAPHY, crit, m, 5)
+            h = full @ w.astype(np.float64) @ half
+            out[f] = h / h[2, 2]
+    fs = sorted(out)
+    p = np.array([out[f].ravel() for f in fs])
+    r = int(3 * smooth)
+    k = np.exp(-0.5 * (np.arange(-r, r + 1) / smooth) ** 2)
+    k /= k.sum()
+    if len(fs) > 2 * r + 1:
+        p = np.stack([np.convolve(np.pad(p[:, j], r, mode="reflect"), k, mode="valid") for j in range(9)], 1)
+    return {f: (p[i].reshape(3, 3) / p[i][8]) for i, f in enumerate(fs)}
+
+
+def carried(clip, spec, anchors, fl):
+    """config/hybrid.json "carry" (production log 107): where LTX cannot hold the people (3 and 35's fast camera, 22's
+    curls redrawn segment by segment), their pictures are taken instead from anchors, each moved to the frame by
+    Blender's own motion, so they move exactly as Codex's people and the room do. spec: {"frames": [first, last],
+    "anchors": [["key", k] | ["ltx", f], ...], "flow": "direct" | "chain", "blur": bool}. An anchor is a key's still
+    (key_image()) or LTX's own frame; each frame mixes the nearest anchor on either side by its place between them,
+    each only where its frame shows the pixel, and LTX's own frame where neither does.
+    "direct": DIS from the frame to the anchor in one step (slow shots: 22); "chain": frame by frame, the steps composed
+    (fast ones). Each anchor's picture is brought to Blender's light at the frame (people_luma(), within 0.5-2), and
+    with "blur" the result gets the shutter's blur from the people's own motion. Returns get(frame) → 1920x1080 image,
+    made when asked (22's 382 frames would not fit in memory at once). With "rigid": true (one anchor), the anchor's
+    people are moved instead as one rigid surface (rigid_track()) and laid only inside their outline, over the frame's
+    own room (22's owner: his curls held still, where DIS across the plain curtain broke the room up)."""
+    xs, ys = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+    a0, a1 = spec["frames"]
+    at = sorted(f for _, f in spec["anchors"])
+    lum = {f: people_luma(clip, f) for f in at}
+    if spec.get("rigid"):
+        # One anchor, its people moved as one rigid surface (rigid_track()) and laid only inside their outline at the
+        # frame, where the anchor's people, so moved, cover it too; the frame's own picture (the room) everywhere else.
+        (a,) = at
+        hs = rigid_track(clip, a, a0, a1)
+        def ppl(f):
+            return cv2.imread(str(SRC / clip / "people" / f"{clip}_{f:03d}.png"), cv2.IMREAD_GRAYSCALE) > 127
+        pa = cv2.erode(ppl(a).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5))).astype(np.float32)
+        first, last = (int(frames(clip)[i].stem.split("_")[-1]) for i in (0, -1))
+
+        def get_rigid(f, own):
+            p = np.stack([xs, ys, np.ones_like(xs)], -1) @ hs[f].T.astype(np.float32)
+            mx, my = (p[..., 0] / p[..., 2]).astype(np.float32), (p[..., 1] / p[..., 2]).astype(np.float32)
+            img = cv2.remap(anchors[a], mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            lf = people_luma(clip, f)
+            gain = float(np.clip(lf / lum[a], 0.5, 2.0)) if lf and lum[a] else 1.0
+            if abs(gain - 1) > 0.01:
+                img = _srgb(_lin(img) * gain)
+            alpha = cv2.remap(pa, mx, my, cv2.INTER_LINEAR) * ppl(f)
+            alpha = cv2.GaussianBlur(alpha, (0, 0), 1.0)[..., None]
+            out = (img.astype(np.float32) * alpha + own.astype(np.float32) * (1 - alpha)).round().clip(0, 255)
+            out = out.astype(np.uint8)
+            if spec.get("blur"):
+                fwd = fl.flow(f, f + 1, keep=False) if f < last else -fl.flow(f, f - 1, keep=False)
+                bwd = fl.flow(f, f - 1, keep=False) if f > first else -fwd
+                out = blur_along(out, fwd, bwd, HYB["clips"][clip].get("shutter", SHUTTER))
+            return out
+        return get_rigid
+    maps = {}  # (frame, anchor) -> (mx, my): where each pixel of the frame is in the anchor's frame
+    for a in at:
+        near = [f for f in range(a0, a1 + 1) if (f >= a and not any(a < b <= f for b in at))
+                or (f <= a and not any(f <= b < a for b in at))]
+        if spec.get("flow") == "direct":
+            for f in near:
+                maps[(f, a)] = None  # made in get()
+            continue
+        for direction in (1, -1):  # outward from the anchor, each step composed with the one before
+            mx, my, prev = xs, ys, a
+            for f in sorted((f for f in near if (f - a) * direction > 0), key=lambda f: abs(f - a)):
+                d = fl.flow(f, prev)
+                mx, my = (cv2.remap(mx, xs + d[..., 0], ys + d[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE),
+                          cv2.remap(my, xs + d[..., 0], ys + d[..., 1], cv2.INTER_LINEAR, borderMode=cv2.BORDER_REPLICATE))
+                maps[(f, a)], prev = (mx, my), f
+            if a0 <= a <= a1:
+                maps[(a, a)] = (xs, ys)
+    first, last = (int(frames(clip)[i].stem.split("_")[-1]) for i in (0, -1))
+
+    def get(f, own):
+        """own: LTX's frame, for whatever no anchor sees (a guest coming in at the frame's edge)."""
+        lo = [a for a in at if a <= f and (f, a) in maps]
+        hi = [a for a in at if a >= f and (f, a) in maps]
+        use = sorted({*(lo[-1:]), *(hi[:1])})
+        wts = [1.0] if len(use) == 1 else [(use[1] - f) / (use[1] - use[0]), (f - use[0]) / (use[1] - use[0])]
+        lf = people_luma(clip, f)
+        acc = np.zeros((H, W, 3), np.float32)
+        wsum = np.zeros((H, W), np.float32)
+        for a, w in zip(use, wts):
+            if maps[(f, a)] is None:
+                d = fl.flow(f, a, keep=False) if f != a else np.zeros((H, W, 2), np.float32)
+                mx, my = xs + d[..., 0], ys + d[..., 1]
+            else:
+                mx, my = maps[(f, a)]
+            img = cv2.remap(anchors[a], mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            gain = float(np.clip(lf / lum[a], 0.5, 2.0)) if lf and lum[a] else 1.0
+            seen = ((mx >= 2) & (mx <= W - 3) & (my >= 2) & (my <= H - 3)).astype(np.float32)
+            seen = cv2.GaussianBlur(seen, (0, 0), 4) * w  # what the anchor's frame shows, softly
+            acc += seen[..., None] * (_srgb(_lin(img) * gain).astype(np.float32) if abs(gain - 1) > 0.01
+                                      else img.astype(np.float32))
+            wsum += seen
+        cover = np.minimum(wsum, 1.0)[..., None]
+        img = (acc / np.maximum(wsum, 1e-3)[..., None] * cover + own.astype(np.float32) * (1 - cover))
+        img = img.round().clip(0, 255).astype(np.uint8)
+        if spec.get("blur"):
+            fwd = fl.flow(f, f + 1, keep=False) if f < last else -fl.flow(f, f - 1, keep=False)
+            bwd = fl.flow(f, f - 1, keep=False) if f > first else -fwd
+            img = blur_along(img, fwd, bwd, HYB["clips"][clip].get("shutter", SHUTTER))
+        return img
+    fl.forget()  # the chain's steps are composed into the maps now
+    return get
+
+
 def warp(clip):
     """config/hybrid.json "key_warp" (22: production log 104): instead of a redraw at each later key, the first frame's
     pick carried to that frame by Blender's own motion, so the hair and face stay the same picture all through a long,
@@ -544,6 +740,24 @@ def _comp(clip, seeds, mix, beauty):
             tint = chain_tint(clip, [bp.name for bp in beauty], fulls)
             del fulls
             print(f"{clip} {tag}: chain bent {shifts.min():+.1f}..{shifts.max():+.1f} px, tinted BGR {tint.round(0)} at the fist")
+        carry = []  # (first, last, get) for each of the clip's "carry" spans (carried(); production log 107)
+        if HYB["clips"].get(clip, {}).get("carry"):
+            fl = BlenderFlow(clip)
+
+            def ltx_full(f):
+                start, gen = [p for p in parts if p[0] <= f][-1]
+                g = cv2.resize(gen[min(f - start, len(gen) - 1)], (W, 1056), interpolation=cv2.INTER_CUBIC)
+                if gains is not None:
+                    g = relit(g, cv2.imread(str(SRC / clip / "ids" / f"{clip}_{f:03d}.png"), cv2.IMREAD_UNCHANGED), gains[f])
+                full = cv2.imread(str(SRC / clip / "beauty" / f"{clip}_{f:03d}.png"))
+                full[12:1068] = g
+                return full
+            for spec in HYB["clips"][clip]["carry"]:
+                anchors = {f: key_image(clip, f) if kind == "key" else ltx_full(f) for kind, f in spec["anchors"]}
+                carry.append((*spec["frames"], carried(clip, spec, anchors, fl)))
+                print(f"{clip} {tag}: frames {spec['frames'][0]}-{spec['frames'][1]} carried from {spec['anchors']}"
+                      f" ({'rigid' if spec.get('rigid') else spec.get('flow', 'chain')})", flush=True)
+            tag += "-carry"
         take = takes[0]
         dest = OUT / clip / tag
         dest.mkdir(parents=True, exist_ok=True)
@@ -557,6 +771,9 @@ def _comp(clip, seeds, mix, beauty):
                     g = relit(g, cv2.imread(str(SRC / clip / "ids" / bp.name), cv2.IMREAD_UNCHANGED), gains[f])
                 full = b.copy()
                 full[12:1068] = g
+                for c0, c1, get in carry:
+                    if c0 <= f <= c1:
+                        full = get(f, full)
                 m = cv2.imread(str(SRC / clip / "people" / bp.name), cv2.IMREAD_GRAYSCALE)
                 under = chain_fixed(b, m, shifts[i], tint) if shifts is not None else b  # what LTX's people go over
                 if HYB["clips"].get(clip, {}).get("comp_mask") == "edge":

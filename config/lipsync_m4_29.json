@@ -18,7 +18,7 @@
    101
   ]
  },
- "still": "assets/gen/m4/comp/m4_29_s100/29_070.png",
+ "still": "assets/gen/stills/m4_29c/m4_29c_s101.png",
  "prompt": "A woman of about forty-five with chestnut-red hair set in short waves, in an ivory dinner jacket with a black satin shawl collar over a black silk blouse stands at night on a wet city pavement across the street from a theatre's lit marquee, holding a small pair of brass opera glasses at her waist; she looks at us over her shoulder and sings with a wry, puzzled look. Medium shot, still camera.",
  "model": {
   "unet": "longcat-video-avatar/longcat_video_avatar_1.6_int8_convrot.safetensors",

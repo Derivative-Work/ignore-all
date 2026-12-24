@@ -4,9 +4,9 @@ stem drives the mouth; the crowd's shouts on the same stem stay silent). The mod
 (720p, gated; config/lipsync_shot8.json). "still" is the shot's picked M4 still (config/picks.json, item m4_<shot>);
 until it is picked, the config names take s100 and says so.
 29 and 50 are on the street (decisions 39): 29's take covers frames 46-101, after the cut back from the opera glasses'
-view. Its still is frame 70 of the LTX composite that gives 29 its frames 1-19 (picks "takes" m4_29_open, else m4_29_s100),
-where she looks at us over her shoulder: the m4_29b stills drew her smaller than the stand-in (production log 91), and this
-keeps the same woman at the same size on both sides of the view.
+view. Its still is m4_29c: frame 70 of the LTX composite that gives 29 its frames 1-19, where she looks at us over her
+shoulder, redrawn with her reference (production log 107). The m4_29b stills drew her smaller than the stand-in (production
+log 91); frame 70 itself kept her size but had drifted to a younger face without her mole (human interventions 40).
 Writes config/lipsync_m4_<shot>.json, for the shots named, or all.
 Usage: .venv/bin/python -I scripts/m4_lipsync_configs.py [shot ...]
 """
@@ -46,9 +46,10 @@ SHOTS = {
                      "dark brick wall, and sings to us with a knowing look, tapping the poster beside her twice with one "
                      "finger, then lowering her hand. Medium shot, still camera."),
 }
-STILL = {}  # a shot whose take starts from another key frame's still
-# a shot whose take starts from a frame of a composite: (the picks "takes" key, its default, the frame)
-COMP_STILL = {"29": ("m4_29_open", "m4_29_s100", 70)}
+STILL = {"29": "m4_29c"}  # a shot whose take starts from another key frame's still
+# a shot whose take starts from a frame of a composite: (the picks "takes" key, its default, the frame); 29 did until
+# production log 107
+COMP_STILL = {}
 
 
 def comp_still(shot):

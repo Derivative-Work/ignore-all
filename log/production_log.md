@@ -2571,3 +2571,105 @@ first plates, 29 and 50 had no working picks, and the continuous cut didn't use 
   `review/m4/m4_gate_reel_720p.mp4` (24.7 MiB, 362.4 s, 11 chapters) and `review/m4/m4_cut_720p.mp4` (27.5 MiB, 370.6 s,
   15 chapters); picture and sound end within 20 ms of each other in both. Looked at: the guest sheet in the 720p reel
   reads as in the full one.
+
+## 107. 2026-12-24 — The M4 gate's notes, part 1: 29's face, a tangerine reference, and 3, 22 and 35 carried by Blender's motion (human interventions 40)
+
+The human's notes at the M4 gate (human interventions 40). This entry covers three things:
+- 29's lip-sync, redone from her own face;
+- the tangerine's reference for Codex;
+- the hybrid's people carried by Blender's motion where LTX couldn't hold them (3 and 35's fast camera, 22's hair;
+  decisions 45).
+
+44's hold and the tangerines went to Codex (briefs `log/prompts/codex/m4_12_44_hold.md` and `m4_13_tangerines.md`,
+`scratch/codex/run_m4_12.sh` and `run_m4_13.sh`, started one after the other); their results come in the next entries. 51
+and the masks follow.
+
+- **29's still** (`config/stills.json` `m4_29c`, 1280x720, 4 takes):
+  - FLUX.2 [dev] from LTX s100's frame 70 of 29 (`assets/gen/m4/comp/m4_29_s100/29_070.png`), redrawn inside her matte
+    from that frame, grown 20 px and blurred σ6 (`assets/gen/stills/m4_masks/29_070.png`), at denoise 0.85, against her
+    reference `hyp_a`.
+  - The subject names her face: about 45, a long narrow face, an aquiline nose, grey eyes, the small mole on her left
+    cheek, chestnut waves. The old still was LTX's own frame, younger, with a bob and no mole.
+  - Takes: s100 looks up and away; **s101, picked**: her face with the mole, over her shoulder, lips closed; s102 has her
+    mouth open; s103 shows only her back. Prompt: `log/prompts/stills/m4_29c.txt`.
+- **The tangerine's reference** (`ref_tangerine`, 1344x1024, 4 takes, for Codex only, never on screen):
+  - A partly peeled tangerine: the rind torn back in ragged petals, the pith, the segments' skins, one loose segment.
+  - All four have a small green stalk although the prompt asks for none; the brief tells Codex not to copy it.
+  - s101 picked; s101 and s103 sent to Codex. Prompt: `log/prompts/stills/ref_tangerine.txt`.
+- **The stills' batch:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_fix107_a '.venv/bin/python -I
+  scripts/stills.py m4_29c ref_tangerine'`.
+  - 45 to 54 s a take for 29, 37 to 40 s for the tangerine; 360 s in all.
+  - GPU 45.7 Wh, mean 456 W, peak 584 W, video memory 32.1 GB; UPS 66.4 Wh.
+  - Lowest RAM available 31.2 GB, peak swap 5.1 GB. Log `scratch/m4_fix107_a.log`, power `log/render_logs/m4_fix107_a_*`.
+- **29's lip-sync** from the new still:
+  - The old LongCat takes, their composites and review videos moved to `archive/m4/29_lipsync_r2/` (README).
+  - `scripts/m4_lipsync_configs.py`: `STILL = {"29": "m4_29c"}` (the still item to start from) in place of the comp frame.
+    Run for 29, it writes `config/lipsync_m4_29.json` with `assets/gen/stills/m4_29c/m4_29c_s101.png`.
+  - `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_fix107_b '.venv/bin/python -I scripts/lipsync_test.py
+    --seeds 100,101 --config config/lipsync_m4_29.json' '.venv/bin/python -I scripts/m4_composite.py matte 29 --seeds
+    100,101'`.
+    - LongCat: 269.5 s and 266.3 s. Mattes: 14.0 s and 12.0 s.
+    - 589 s in all; GPU 86.2 Wh, mean 526 W, peak 582 W, video memory 31.9 GB; UPS 120.8 Wh.
+    - Lowest RAM available 28.2 GB; 35.3 GB available after the server stopped.
+  - `.venv/bin/python -I scripts/m4_composite.py comp 29 --seeds 100,101`: the two LongCat takes, 56 frames laid each. The
+    LTX takes were made again from the same sources.
+  - **Checks** (`scratch/m3rev/r4_check.py`): no green in either; 1 flash transition in any 24 frames.
+  - **Looked at:** her face at 46 to 101 in both. Both keep the mole, on the same side as in `hyp_a_s100`. s100 holds her
+    long narrow face and her age closer to the reference; s101 turns rounder and younger at 62 to 68.
+  - **Working pick: s100**, under the same name as before (`m4_29_720p_gated_s100`), now the new take.
+- **The carry** (`scripts/m4_hybrid.py`: `carried()`, `rigid_track()`, `key_image()`, `people_luma()`, `blur_along()` and
+  `BlenderFlow`; `config/hybrid.json` "carry"; decisions 45):
+  - **What it does:** in the frames named, the people come not from LTX but from anchors moved to the frame by Blender's
+    own motion (DIS optical flow on Codex's beauty frames). An anchor is a key still or a calm LTX frame on either side.
+  - Each anchor counts only where its frame shows the pixel, weighted by its place in time, and is brought to Blender's
+    light at the frame. LTX's own frame fills what no anchor shows.
+  - With `"blur"`, the result gets the 180-degree shutter's blur along each pixel's motion.
+  - With `"rigid"` (one anchor), the anchor's people are moved as one rigid surface instead: a homography a frame,
+    found by ECC on Blender's beauty over their mask, tracked outward from the anchor and smoothed over 2 frames. They
+    are laid only inside their outline, over the frame's own room.
+  - **3** (`s100-carry`): frames 38 to 62, as the crane passes close over the owner. Anchors: LTX's 37 and key 50;
+    flows chained frame to frame; blur on.
+  - **35** (`m103-105-105-carry`): the four whips. Anchors: 44 to 66 from LTX's 43, key 57 and LTX's 67; 106 to 129 from
+    LTX's 105 and 130; 153 to 177 from LTX's 152 and 178; 188 to 210 from LTX's 187 and key 211. Chained, blur on.
+  - **22** (`s103-carry`), three tries:
+    1. **Four keys (1, 97, 193, 289), one direct DIS step from each frame:** the four keys are four different haircuts, so
+       mixing them still redrew the hair. Moved to `archive/m4/hybrid_22_carry_r1/` (README).
+    2. **Key 1 alone, the whole frame by one DIS step:** the curls held, but DIS was unsure at the head's edge against
+       the plain curtain over moves of 50 to 90 px. The curls at the top smeared sideways (150 to 153), a thin streak
+       flickered above the head (151, 152), and the curtain broke into swirls. Moved to
+       `archive/m4/hybrid_22_carry_r2/` (README).
+       Measured on Blender's own frames moved from frame 1: one direct step was off by 0.7 to 1.1 grey levels over the
+       owner, composed steps by 1.3 rising to 4.0.
+    3. **Key 1, rigid, over LTX's room (kept):** ECC tracks him at IoU 0.971 or better over the whole shot (his frame-1
+       mask, moved, against his mask at the frame), the transform smooth. LTX's room stays, so nothing in it changes.
+       LTX's hair didn't spill past his outline in the old pick: dark pixels only within 3 px of it, as in Blender's.
+  - **Prototypes:** `scratch/hybrid_plan/rigid_proto.py`, `rigid_ecc.py`, `rigid_proto2.py`.
+  - **Commands:**
+    - `nice .venv/bin/python -I scripts/m4_hybrid.py comp 3 --seeds 100`;
+    - `comp 35 --mix 103,105,105`;
+    - `comp 22 --seeds 103` (three times, as above).
+    Each writes `assets/gen/m4/hybrid/<clip>/<tag>-carry/` and `review/m4/hybrid_<clip>_<tag>-carry.mp4` and `_full.mp4`.
+    No GPU.
+  - **Checks** (`scratch/hybrid_plan/jitter.py`: the people's shake against Blender's motion, in px a frame; `hyb_check.py`:
+    green on the people beyond Blender's, flash transitions in any 24 frames):
+
+    | Clip | Before: median, 95th, max | After: median, 95th, max | Green | Flashes |
+    | --- | --- | --- | --- | --- |
+    | 3 | 2.26, 9.83, 13.36 | 0.98, 3.70, 5.22 | 0 | 0 |
+    | 35 | 0.29, 4.34, 7.01 | 0.28, 2.76, 6.20 | 0 | 1 |
+    | 22 | 0.07, 0.20, 0.41 | 0.05, 0.14, 0.21 | 0 | 0 |
+
+  - **Looked at:**
+    - 3 at 38 to 59: the owner stays one head, blurred as the room is, where LTX broke him into a black smear at 53 to 56.
+    - 35 at its four whips: the faces hold and blur with the camera.
+    - 22's hair enlarged and lifted at 1, 96, 98, 150 to 153, 192, 194, 240 and 382: the same curls at every frame and a
+      clean outline. Its whole frame at 1, 120, 192, 288 and 382 matches the old pick outside him.
+  - **Picks** (`config/picks.json`): `hyb_3` s100-carry, `hyb_22` s103-carry, `hyb_35` m103-105-105-carry.
+  - **Review:**
+    - `TMPDIR=$PWD/scratch .venv/bin/python -I scratch/hybrid_plan/reel.py review/m4/hybrid_carry_ab.mp4` with 3, 22 and
+      35, each before and after (55.3 s);
+    - `review/m4/hybrid_22_hair_ab.mp4`: his head, before and after side by side (ffmpeg, 1280x640, 382 frames).
+- **Falls short:**
+  - 22's owner is now one picture moved rigidly: his curls hold, but nothing in him moves beyond Blender's motion.
+  - 3 still shakes up to 5 px at 59 and 60, as his head leaves the frame.
+  - 35 still shakes up to 6.2 px at 49, and 5.7 px at 72, outside the spans, where a spotlight comes on.

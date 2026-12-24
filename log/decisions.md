@@ -683,3 +683,15 @@ All of these are four takes a shot, as the plan's M4 row asks.
   - its own licence, the MiniMax H3 Community License, not yet read;
   - running every segment again.
   None of it is started.
+
+## 45. 2026-12-24 — The hybrid's people carried by Blender's motion where LTX can't hold them (human interventions 40)
+
+- **Asked:** the camera-motion problem again on 3 and 35, and "Hair in 22 moves".
+- **Decided by the agent:** in those frames the people are no longer LTX's own (production log 107).
+  - **3 and 35:** on the fast moves, the people come from a calm LTX frame or a key on either side, moved to each frame
+    by Blender's own motion, with the shutter's blur.
+  - **22:** the owner is key 1's picture, moved as one rigid surface by Blender's motion over the whole shot, over LTX's
+    room. LTX redrew his curls at each of its four segments, and the four keys are four different haircuts.
+- **A look change:** in those frames the people don't move on their own beyond Blender's motion: no breath, no small
+  turn that Codex didn't animate. In the whips that can't be seen. In 22 the owner sits still, seen from behind.
+- **Left to the human:** whether it holds, on `review/m4/hybrid_carry_ab.mp4` and `review/m4/hybrid_22_hair_ab.mp4`.

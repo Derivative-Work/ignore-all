@@ -1827,6 +1827,34 @@
    ],
    "subject": "Inside a late-1950s supper club during the act, the house lights down, the guests lit only by the small shaded lamps on their tables, the dimmed wall sconces and the spill from the stage, the rows behind falling away into the dark; the same people in the same places and the same poses, round a lamp-lit table, calling out toward the stage: the Black woman on the left in a navy dress with a red stole and dark red gloves, with dark-brown hair set in shoulder-length waves, in profile, is the woman of image 3; the young man of Chinese descent in a charcoal suit behind the table, calling out with one hand raised beside his mouth, his lips parted mid-word and his eyes open, a natural, good-humoured face, is the man of image 2; the woman of Japanese descent on the right in a royal-blue dress and a wide ivory stole, with a silver-streaked black bob, pointing toward the stage, is the woman of image 1; the woman in the foreground, seen from behind, with a glossy black bob, a red stole and dark red gloves, clapping, is the woman of image 4; each with the same face and hair as in their image; image 5 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
    "for": "35: the hybrid (config/hybrid.json; production log 101)"
+  },
+  "m4_29c": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "denoise": 0.85,
+   "refs": [
+    "hyp_a"
+   ],
+   "init": "assets/gen/m4/comp/m4_29_s100/29_070.png",
+   "mask": "assets/gen/stills/m4_masks/29_070.png",
+   "_why": "29's lip-sync still (production log 107, human interventions 40): frame 70 of the LTX composite had drifted to a younger face without her mole; redrawn there with her reference, the pose and the street kept.",
+   "subject": "At night on a wet city pavement across the street from a theatre's lit marquee, the woman of image 1, the same face: a woman of about forty-five with a long narrow face, a high forehead, a strong slightly crooked aquiline nose, deep-set grey eyes, thin arched brows and a small mole on her left cheek, chestnut hair in short sculpted waves swept off her forehead, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse buttoned to the throat, with black trousers, seen from the thighs up, her body turned away to the left and her face turned back over her shoulder to look at us with a wry, puzzled look, holding a small pair of brass opera glasses at her waist in both hands, her lips closed, about to sing"
+  },
+  "ref_tangerine": {
+   "stage": "refs",
+   "style": "ref",
+   "size": [
+    1344,
+    1024
+   ],
+   "takes": 4,
+   "_why": "A reference for Codex's tangerines in verse 1 (8 to 12, 52), the peeled one most (human interventions 40).",
+   "subject": "A single ripe tangerine, partly peeled, sitting on a plain grey surface, seen at three-quarters from slightly above, close up and filling most of the picture: the deep orange rind is torn back from the top in four ragged, curling petals that still join at the base, its outside finely dimpled with pores and a faint waxy sheen, its inside white, soft and spongy with a torn, fibrous edge; the exposed fruit shows its segments packed round the centre, each in a thin, slightly translucent skin with a fine grain of juice cells showing through, the seams between them clear, and threads of white pith clinging across them in a loose net; the unpeeled base keeps a small dry brown scar where the stalk was, with no leaf and no stalk; one loose segment pulled away lies beside it; the fruit is real and imperfect, slightly lopsided, with a small blemish on the rind"
   }
  }
 }
