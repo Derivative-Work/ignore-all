@@ -415,3 +415,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   like Minimax H3."
 - **On:** `review/m4/hybrid_reel.mp4` (production log 103).
 - **Done:** see production log 104.
+
+## 38. 2026-12-24 — The fixes approved; the pocket watch's chain
+
+- **What (verbatim):** "Much better. Look into the pocket watch scene too to see if you can improve the alignment in the
+  chain between the generated and rendered parts"
+- **On:** `review/m4/hybrid_fix_reel.mp4` (production log 104). "Much better" approves the fixes: picks hyb_15b s102,
+  hyb_22 s103, hyb_25 m104-104 and hyb_35 m103-105-105, the shutter on every clip and the relighting of 25 and 35. MiniMax
+  H3 isn't needed for now (decisions 44).
+- **Done:** see production log 105.
