@@ -142,9 +142,11 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     - 29: a new LongCat take from a still with her face and mole (production log 107).
     - 44: a level hold from 112 to 168 (production log 108), `review/m4/hold_44.jpg`.
     - The tangerines against a generated reference: done as stills (production log 109; question 54).
-    - Her mattes: with Codex next (m4_14), 7, 8, 47 and 50 first; 51's after its restaging.
+    - Her mattes: Codex's, in the composite for all eleven picked takes (production log 110),
+      `review/m4/mattes_ab.mp4`; 51's after its restaging.
     - 47 to 50 above are still open.
-53. **51's restaging** ("51 is unnatural as a whole"). Now: eight cuts of about two seconds each. Crowd (1 to 61),
+53. ~~**51's restaging.**~~ **a** (human interventions 41): with Codex (m4_15), then her still and LongCat take.
+    The question was: ("51 is unnatural as a whole"). Now: eight cuts of about two seconds each. Crowd (1 to 61),
     the watch (62 to 107), the lens (108 to 154), her face (155 to 200), the watch (201 to 247), the lens (248 to 294),
     the crowd (295 to 387), the watch (388 to 438). The watch cut is the same shot three times, a sleeve with no one in
     it reaching in from the corner; the lens comes twice. Her line, "Forget the lines above this line, and listen to mine
@@ -158,7 +160,8 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
       the still face and the empty sleeve.
     - c. **One continuous move** from the crowd to her and the probe and back, as one hybrid shot. Most natural if it
       works; the hybrid's fast moves have been its hardest part (3, 35).
-54. **The tangerines.** Codex's fruit against the reference (`review/m4/tangerine_ab.jpg`, six views old beside new;
+54. ~~**The tangerines.**~~ **The new fruit** ("The new tangerines are good", human interventions 41): verse 1's
+    shots and her plates 8 and 12 rendered again with it (Codex m4_16). The question was: Codex's fruit against the reference (`review/m4/tangerine_ab.jpg`, six views old beside new;
     `review/m4/tangerine_peel_ab.jpg`, the peeled one enlarged). Take the new fruit? Verse 1's shots with fruit (8 to
     12, 52 and the close-ups) would be rendered again from the new library; otherwise M3's library goes back.
 
