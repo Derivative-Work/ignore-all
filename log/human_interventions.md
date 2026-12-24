@@ -404,3 +404,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Done:** the gate of decisions 43 is passed. Codex m4_11 renders the hybrid's passes for every other shot with people,
   with m4_10's arms, m4_09's warm skin and gloves, and 50's plate without the stand-in in reflections; the agent then makes
   each clip by the hybrid, with keyframes where faces start hidden or a clip runs long (production log 100).
+
+## 37. 2026-12-24 — Drift, jitter, light and a face in the hybrid's reel
+
+- **What (verbatim):** "I'm noticing some drift mid-shot in a few of these, most notably 15b's ring finger disappears for
+  a second, 22's hair changes, there seems to be jitter (not sure how to describe it) during fast camera movements (25 in
+  particular), lighting is off in places (particularly 35, which also has a very unnatural face)
+
+  First let's see if another generation or two can fix it; otherwise, it might be worth trying a different video model
+  like Minimax H3."
+- **On:** `review/m4/hybrid_reel.mp4` (production log 103).
+- **Done:** see production log 104.
