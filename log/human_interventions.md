@@ -430,3 +430,28 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **What (verbatim):** "Much better, keep going"
 - **On:** `review/m4/hybrid_chain_zoom.mp4` (production log 105). Approves the chain fix in 51c–e. The agent's offer to
   halve the watch's motion blur was not taken up, so it stays. The agent goes on with M4.
+
+## 40. 2026-12-24 — Notes at the M4 gate
+
+- **What (verbatim):** "I'm noticing the same issue re: camera motion on 3 and 35
+
+  The masks are rough throughout, but particularly noticeable on 7, 8, 47, 50. Try letting Codex do the masks after all
+  of the generation-related issues are fixed
+
+  Hair in 22 moves
+
+  29 is not the same hypnotist -- face is younger and missing the mole
+
+  51 is unnatural as a whole
+
+  Not related to generation:
+
+  * make 44 end with a hold where the text is completely horizontal
+  * generate a reference image of a partially peeled tangerine and see if it can be used to improve the rendered look"
+- **On:** `review/m4/m4_gate_reel_720p.mp4` and `review/m4/m4_cut_720p.mp4` (production log 106).
+- **Read as:** the gate is not passed. For the generation: 3 and 35 have the jitter on fast camera moves that 25 had
+  (human interventions 37); her mattes are rough, most of all in 7, 8, 47 and 50, and once the generation is fixed Codex
+  makes them; the owner's hair in 22 still moves (the ticks at the joins show, plan question 51); 29's take is not her (a
+  younger face, without her mole); 51 reads as unnatural as a whole. Outside the generation: shot 44 ends on a hold with the
+  blacklight card's text exactly level; a generated reference of a partly peeled tangerine, to see whether it improves
+  the rendered tangerine. Questions 47 to 50 (the new faces, 15b, blue's stole, 33's coupe) are not answered.
