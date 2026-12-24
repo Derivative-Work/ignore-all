@@ -141,7 +141,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
       22 gone); 5, 15b, 25 and 35's joins stand.
     - 29: a new LongCat take from a still with her face and mole (production log 107).
     - 44: a level hold from 112 to 168 (production log 108), `review/m4/hold_44.jpg`.
-    - The tangerines against a generated reference: with Codex (m4_13).
+    - The tangerines against a generated reference: done as stills (production log 109; question 54).
     - Her mattes: with Codex next (m4_14), 7, 8, 47 and 50 first; 51's after its restaging.
     - 47 to 50 above are still open.
 53. **51's restaging** ("51 is unnatural as a whole"). Now: eight cuts of about two seconds each. Crowd (1 to 61),
@@ -158,6 +158,9 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
       the still face and the empty sleeve.
     - c. **One continuous move** from the crowd to her and the probe and back, as one hybrid shot. Most natural if it
       works; the hybrid's fast moves have been its hardest part (3, 35).
+54. **The tangerines.** Codex's fruit against the reference (`review/m4/tangerine_ab.jpg`, six views old beside new;
+    `review/m4/tangerine_peel_ab.jpg`, the peeled one enlarged). Take the new fruit? Verse 1's shots with fruit (8 to
+    12, 52 and the close-ups) would be rendered again from the new library; otherwise M3's library goes back.
 
 ## The brief's own open items, for the agent to check
 
