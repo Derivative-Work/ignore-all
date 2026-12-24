@@ -16,7 +16,10 @@
    she isn't laid in; its LongCat take covers 46-101, and its frames 1-19 are the working LTX take's (config/picks.json
    "takes", m4_29_open). → assets/gen/m4/comp/<take>/<shot>_NNN.png, and review/m4/<take>_move.mp4 with the edit's
    sound over the shot.
-Usage: .venv/bin/python -I scripts/m4_composite.py matte|comp [shot ...] [--seeds 100,101]
+   Where Codex has made a take's matte (scripts/codex_matte.py → assets/gen/m4/matte/<take>/: a_NNNN.png her alpha,
+   fg_NNNN.png her colours with the take's own background taken out, by the take's frame from 0; production log 110),
+   comp lays those instead, as they are: no closing, trouser cut, erosion or feather, which Codex's matte has done.
+Usage: .venv/bin/python -I scripts/m4_composite.py matte|comp [shot ...] [--seeds 100,101] [--takes stem,stem]
 """
 import argparse
 import json
@@ -39,6 +42,7 @@ MAP = {s["id"]: s for s in json.load(open(ROOT / "timing/map.json"))["shots"]}
 PLATES, M4 = ROOT / "assets/gen/blender/m4/plates", ROOT / "assets/gen/blender/m4"
 LONGCAT, CLIPS = ROOT / "assets/gen/lipsync/longcat", ROOT / "assets/gen/clips"
 COMP = ROOT / "assets/gen/m4/comp"
+CODEX_MATTE = ROOT / "assets/gen/m4/matte"
 SOUND = ROOT / "edit/audio/ignore-all-edit-nofallback.wav"
 COMFY_INPUT = Path.home() / "ComfyUI/input"
 SAM3 = "sam3.1_multiplex_fp16.safetensors"
@@ -250,9 +254,21 @@ def opening(shot, take):
     return COMP / pick
 
 
+def codex_matte(take, k):
+    """Codex's alpha (0-1, float32) and her colours for the take's frame k, or None if Codex has made no matte."""
+    d = CODEX_MATTE / take.stem
+    if not (d / "meta.json").exists():
+        return None
+    a, fg = cv2.imread(str(d / f"a_{k:04d}.png"), cv2.IMREAD_GRAYSCALE), cv2.imread(str(d / f"fg_{k:04d}.png"))
+    if a is None or fg is None:
+        raise SystemExit(f"{take.stem}: Codex's matte has no frame {k}")
+    return a.astype(np.float32) / 255, fg
+
+
 def comp(shot, take, seed):
     m = load_matte(take.with_name(take.stem + "_matte.npz"))
     frames = read_frames(take)
+    codex = (CODEX_MATTE / take.stem / "meta.json").exists()
     out = COMP / take.stem
     out.mkdir(parents=True, exist_ok=True)
     inside, head = set(window(shot, take)), opening(shot, take)
@@ -263,7 +279,15 @@ def comp(shot, take, seed):
             if base is None:
                 raise SystemExit(f"{take.stem}: {head.name} is not composited yet")
         k = take_index(shot, take, f)
-        if f in inside and 0 <= k < min(len(frames), len(m)):
+        if f in inside and codex and 0 <= k < min(len(frames), len(m)):
+            a, im = codex_matte(take, k)
+            if is_ltx(take):  # 1280x704 at y 8 of the 1280x720 frame
+                full_im, full_a = base.copy(), np.zeros((H, W), np.float32)
+                full_im[8:712], full_a[8:712] = im, a
+                im, a = full_im, full_a
+            a = a[..., None]
+            base = (base * (1 - a) + im.astype(np.float32) * a).round().clip(0, 255).astype(np.uint8)
+        elif f in inside and 0 <= k < min(len(frames), len(m)):
             im, a = frames[k], clean(m[k])
             if shot in LEGS_ONLY:
                 a = legs_only(a, im)
@@ -281,7 +305,7 @@ def comp(shot, take, seed):
                     "-ss", f"{s['start_frame'] / 24:.6f}", "-t", f"{s['frames'] / 24:.6f}", "-i", str(SOUND),
                     "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "160k", "-shortest", "-movflags", "+faststart", str(review)], check=True)
-    print(f"comp {take.stem}: {out} ({len(inside)} frames laid), {review}", flush=True)
+    print(f"comp {take.stem}: {out} ({len(inside)} frames laid{', Codex matte' if codex else ''}), {review}", flush=True)
 
 
 def main():
@@ -289,10 +313,14 @@ def main():
     ap.add_argument("step", choices=["matte", "comp"])
     ap.add_argument("shots", nargs="*", default=sorted(LIPSYNC | LTX, key=lambda x: int(x)))
     ap.add_argument("--seeds", default="100,101")
+    ap.add_argument("--takes", default="", help="only these takes (stems, comma-separated)")
     a = ap.parse_args()
     seeds = [int(s) for s in a.seeds.split(",")]
+    only = set(filter(None, a.takes.split(",")))
     for shot in a.shots:
         for take, seed in takes(shot, seeds):
+            if only and take.stem not in only:
+                continue
             if not take.exists():
                 print(f"no take {take.name}", flush=True)
                 continue

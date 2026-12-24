@@ -2751,3 +2751,56 @@ rendered look". The reference is production log 107's `ref_tangerine`.
     regular than the reference's, like crazed glaze, and the finest fibres vanish in the wide shots (Codex says the same).
 - **Not yet in the picture:** verse 1's shots with fruit (8 to 12, 52 and the close-ups) are still M3's renders from the
   old library. Taking the new fruit means rendering them again; if the human keeps the old, `puppet_r1.blend` goes back.
+
+## 110. 2026-12-24 — Her mattes by Codex (Codex m4_14; human interventions 40)
+
+The human found "the masks rough throughout, but particularly noticeable on 7, 8, 47, 50", and asked to let Codex do
+the masks once the generation problems were fixed.
+
+- **Codex** (GPT-6.3 Astra, Extra High), a fresh session in the workspace sandbox, CPU only: `scratch/codex/run_m4_14.sh`.
+  - Brief `log/prompts/codex/m4_14_mattes.md`; answer verbatim in `log/codex/m4_14_mattes_answer.md`; 10:15 to 10:41.
+  - It wrote `scripts/codex_matte.py` (914 lines), a resumable matting pass over the picked takes:
+    - SAM 3.1's masks decide what is hers;
+    - a background estimate and soft colour matting set the edge;
+    - flow both ways steadies it over time;
+    - her colours are recovered with the take's background taken out.
+  - Command: `timeout 1200 scripts/capped.sh 18 .venv/bin/python -I scripts/codex_matte.py 7 8 47 50 4 12 15 23 29 36`.
+  - Output: `assets/gen/m4/matte/<take>/a_NNNN.png` (alpha) and `fg_NNNN.png` (her colours), by the take's frame from 0,
+    with `meta.json`. 11 takes (both of 29's), 1,145 frames, 191 MB. 35.1 s, peak 2.13 GiB.
+  - Codex's report: `review/m4/mattes_report.md`; its sheets: `review/m4/mattes_<shot>.jpg`.
+- **Codex's measurements** (edge flicker; background left inside her edge), before and after:
+
+  | Shot | Flicker | Background left |
+  | --- | --- | --- |
+  | 7 | 1.38 → 0.65% | 5.23 → 2.86% |
+  | 8 | 2.58 → 1.53% | 4.55 → 4.59% |
+  | 47 | 2.71 → 0.56% | 5.97 → 3.63% |
+  | 50 | 2.80 → 1.41% | 5.69 → 4.66% |
+  | All eleven pooled | 2.77 → 1.33% | 5.38 → 3.51% |
+
+- **Repairs Codex made from the take's own frames:**
+  - **8:** both cuffs, which the generated take erases in places, restored from take frames 184 and 23. This is why
+    8's background figure rises; outside the cuffs it falls from 3.53 to 2.02%.
+  - **47:** her cheek, from frames 21 and 106, and her shoulder, from 22.
+  - **Weak still, by Codex's account:** fast gestures in 12 and 29; fingertips against the poster in 50; 36's wrist and
+    its fading trouser leg.
+- **Checked by the agent:**
+  - `scripts/codex_matte.py` imports only the standard library, OpenCV, NumPy, SciPy and `m4_composite`. It writes only
+    under `assets/gen/m4/matte/` and `review/m4/`; no network, no subprocesses.
+  - Codex's sheets, and full-frame test composites (`scratch/m4matte_test.py`) of 7, 8, 47 and 50.
+  - 8's cuffs through the whole shot. The restored cuffs hold from frame 1 to 177 and sit where the take's own do. The
+    old composite lost them at 1 to 19 and 127 to 172, a bare wrist in a white sleeve.
+  - 47 at 6 and 118: SAM's mask let the band's silhouette cut into her cheek; Codex's matte puts her face in front of it.
+  - 7: the trousers are whole; the old cut to her trousers left them ghosted.
+- **The composite takes them:** `scripts/m4_composite.py comp` uses Codex's alpha and colours where
+  `assets/gen/m4/matte/<take>/meta.json` exists, as they are, with no closing, trouser cut, erosion or feather. LTX's
+  704-row takes go at y 8. A new `--takes` option limits a run to named takes.
+  - The eleven picked takes' composites and review videos moved to `archive/m4/comp_sam_mattes/`.
+  - Remade, one command per take: `.venv/bin/python -I scripts/m4_composite.py comp <shot> --seeds <seed> --takes
+    <take>` (`scratch/m4_comp110.log`). 29's opening first, as before, so the LongCat take lays over it.
+- **Checks:** `scratch/m3rev/r4_check.py` on all eleven. The green pixels are the same count, box and frames as in
+  the archived composites: the probe's LED in the plate (7, 23, 36, 47). At most one flash transition in any 24 frames.
+- **For the human:** `review/m4/mattes_ab.mp4` (43.4 s), SAM's masks beside Codex's in each shot (7, 8, 47 and 50
+  first), with the edit's sound: `.venv/bin/python -I scratch/m4matte_ab.py review/m4/mattes_ab.mp4 <takes>`.
+- **Not yet:** 51's LongCat take has no Codex matte. 51 is being restaged (human interventions 41), and its new take
+  gets one when it exists.
