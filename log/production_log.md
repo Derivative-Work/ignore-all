@@ -2360,6 +2360,6 @@ All batches run as `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_hy
   - blue's stole is a different length from shot to shot: long ends to her hem in 14, wrapped short in 15a, a thick roll
     in 33, a shawl in 35. Blender's drape and the redraws differ;
   - the new invented faces (25's applaud_04 and aside_15, 51b's toast_12) need the resemblance check, as the guest sheets
-    do;
+    do (`review/m4/hybrid_new_faces.jpg`, cut from the picked takes);
   - 33's pale highlight on the coupe;
   - the tick at each segment boundary (above): if it shows at speed, the cure is overlapping segments with a crossfade.
