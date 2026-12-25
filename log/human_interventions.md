@@ -629,3 +629,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   recordings (57, 58) wait for the human. Questions 47 to 51 (the new faces, 15b's near-touch, the stole, 33's coupe, the
   ticks) were not among those answered and go to M6's gate.
 - **Done:** production log 131; decisions 52; `docs/plan.md`.
+
+## 54. 2026-12-25 — The GitHub repository, and the first push
+
+- **Said:** "when you have a moment: I created github.com/Derivative-Work/ignore-all and gave you access; go ahead and push
+  what you have"
+- **Done:** checked first that the history has no file of `assets/capture/`, no key or token and no blob over 20 MB; then
+  `git remote add origin https://github.com/Derivative-Work/ignore-all.git` and `git push -u origin main` (commits up to
+  e00f504, production log 133). The repository is private, as the human made it. This entry is pushed with it. Later
+  pushes wait for the human's word, each time (the series' conventions); the large files stay out of git, in
+  `MANIFEST.sha256`.
