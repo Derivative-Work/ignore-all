@@ -10,7 +10,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | M1 | **Done** 2026-12-20 (production log 5–7; decisions 7–9; AI changes 2) | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Passed 2026-12-20 (human interventions 6) | WhisperX |
 | M2 | **Done** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Passed 2026-12-20 (human interventions 7) | FLUX.2 [dev], the lip-sync model, Blender |
 | M3 | **Gate passed** 2026-12-22 (human interventions 20; decisions 29). Every set and every probe shot is built and approved; the words for the seven places are in (decisions 24; production log 39 to 53). Left before M4's plates (decisions 29): the fixes the gate's questions named, 21's tabs as the verse's list, the club's TV in static once the probe has left it, 44 held to "files" with 45 retimed, and the band playing wherever it is seen (human interventions 21) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Passed 2026-12-22 (human interventions 20) | Blender |
-| M4 | **Gate notes in hand** 2026-12-24 (production log 54 to 108; decisions 37 to 45; human interventions 40): her eleven shots in four takes each; the guests and the owner photographic in every shot with people (the hybrid: Codex's room and staging, the people redrawn). The notes: 3, 22 and 35 carried by Blender's motion, 29 from her own face, 44's level hold done; the tangerines and her mattes with Codex; 51 to restage (question 53) | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
+| M4 | **At the gate again** 2026-12-24 (production log 54 to 118; decisions 37 to 45; human interventions 40 to 42): her eleven shots, her figure whole from wider masks and Codex's mattes; 51 in four cuts; 3, 22 and 35 carried by Blender's motion; 29 from her own face; 44's level hold; the new tangerines. Second reel `review/m4/m4_gate2_reel.mp4` (notes A to F, then questions 44 to 52) and the cut `review/m4/m4_cut.mp4`, both sent at 720p | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
 | M5 | — | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
 | M6 | — | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
 | M7 | — | The fact check and conflict-of-interest audit by other labs' models, from the brief's checklist | Run the audits; resolve every flag | No |
@@ -151,6 +151,15 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     - The hybrid's top and bottom 12 rows showed Blender's CG people where they cross the frame edge (15a, 25, 51a, 51f):
       now mirrored from LTX's own edge (production log 113); the picks are made again with the next reel.
     - 47 to 50 above are still open.
+
+    **Second look** (production log 118): `review/m4/m4_gate2_reel.mp4` (sent at 720p), the notes first (A to F), then
+    44 to 52 again; the cut `review/m4/m4_cut.mp4` (sent at 720p). Since the first reel:
+    - Her figure: all eight remade shots from the wide-mask stills, on Codex's new mattes (production log 115 to 117).
+      47 now draws her about 16% smaller than the take you saw (her head 108 px wide against 129).
+    - 51: four cuts as answered in 53, her singing cut a new LongCat take with the watch (production log 113 to 117).
+    - The hybrid's picks made again with the take's own edge rows (`review/m4/hybrid_reel_r3.mp4`); 51c to 51e left
+      the film with 51's restaging, and 51f joined it.
+    - 3, 22 and 35's carry, 29's take, 44's hold and the tangerines are in the reel and the cut.
 53. ~~**51's restaging.**~~ **a** (human interventions 41): with Codex (m4_15), then her still and LongCat take.
     The question was: ("51 is unnatural as a whole"). Now: eight cuts of about two seconds each. Crowd (1 to 61),
     the watch (62 to 107), the lens (108 to 154), her face (155 to 200), the watch (201 to 247), the lens (248 to 294),

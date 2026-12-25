@@ -3193,3 +3193,64 @@ the left of the frame). Her elbow is missing." The agent had twice told them her
   - Whole frames: `review/m4/her_wide/comp_codex.jpg`, two frames of each. Her figure is whole in all nine, both arms
     clear of her sides; 7's and 51's crowd cuts lie over the new hybrids.
 - **Next:** the reels again (the cut to the music, her shots, the hybrids, and one gate reel with everything to review).
+
+## 118. 2026-12-24 — The M4 gate, second look: the cut, her takes, the hybrid and one reel (human interventions 40 to 42)
+
+Everything the gate's notes asked for is in (production log 107 to 117), so the reels were made again for the human.
+No GPU in this entry.
+
+- **The first gate's reels** (`m4_gate_reel.mp4` and its 720p copy, `m4_cut.mp4` and its 720p copy, `m4_her.mp4`,
+  `m4_her_29_50.mp4`) moved to `archive/m4/gate1_reels/` (README), with copies of the two indexes.
+- **The continuous cut:** `nice .venv/bin/python -I scripts/m4_cut.py` → `review/m4/m4_cut.mp4` (8,895 frames, 158.1 MB)
+  and `m4_cut.txt` (log `scratch/m4_cut117.log`).
+  - Against the first gate's index:
+    - 3, 22 and 35 are the carry takes;
+    - 4, 8 and 36 the new picks, and the rest of her shots the new takes under their old names;
+    - 9 to 11 and 52 carry the new tangerines (`motion_r5`);
+    - 44 is the level hold, at the same path (production log 108);
+    - 51 is the four cuts.
+- **Her takes:** `scripts/m4_review.py` changed in two ways:
+  - Its label now says which edge each take has: "Codex matte" or "SAM mask". Only the picks have Codex's.
+  - It no longer marks `m4_4_720p_gated_s102` rejected. Production log 86 rejected the first take of that name, for green
+    on her teeth; that take is archived, and the new one of the same name has no green (production log 117).
+  - `.venv/bin/python -I scripts/m4_review.py` → `review/m4/m4_her.mp4` (11 shots, 61.6 s).
+- **Her figure, before and after:** `scratch/m4wide_ab.py` (new, after `scratch/m4matte_ab.py`) →
+  `review/m4/her_wide_ab.mp4` (8 shots, 34.8 s, 1920x600):
+  - before: the composites the human last saw (`archive/m4/her_narrow_masks/comp/`);
+  - after: the new picks, both on Codex's mattes, with the edit's sound;
+  - order 47, 7, 8, 4, 12, 15, 23, 36.
+- **Seen in it: 47's new take draws her smaller.**
+  - Her head in the SAM matte is 108 px wide against the old take's 129, steady through both takes, so about 16%
+    smaller; 23, from the same camera, is about 7% larger.
+  - The still drew her so: `review/m4/her_wide/standin_vs_still.jpg` shows each shot's stand-in beside its new still.
+    The CG stand-in's head is large, and every still draws her a little smaller than it; 47's by the most.
+  - Left as it is and noted on the reel's card for the human to judge.
+- **Her face across the picks:** `review/m4/her_wide/faces_all.jpg`, her face cut from each picked composite (crop
+  from Codex's matte) beside `hyp_a_s100`.
+  - The mole shows in 8, 23, 29, 47, 50 and 51.
+  - 7 and 36 are wide shots, her face small and turned; 36's hair reads browner.
+- **The hybrid, as picked:** `TMPDIR=$PWD/scratch .venv/bin/python -I scratch/hybrid_plan/reel.py
+  review/m4/hybrid_reel_r3.mp4 3:s100-carry 5:s101 7:s100 14:s100 15b:s102 15a:s102 22:s103-carry 25:m104-104 32:s100
+  33:s101 35:m103-105-105-carry 51a:s100 51f:s100 51b:s100 54:s100 55:s100` (96.9 s).
+  - 51c to 51e are no longer in the hybrid manifest (production log 112). Their picks stay in `config/picks.json` but
+    nothing reads them; they are left out of the reel.
+- **The reel:** `scripts/m4_gate2_reel.py` (new, copied from `m4_gate_reel.py`):
+  - Each card's top line names its source.
+  - Clips are fitted whole, keeping their shape.
+  - Parts A to F are the notes (human interventions 40 to 42) and what was done:
+    - A: her figure (the A/B, the masks, the stand-ins);
+    - B: Codex's matte sheets of 47, 51, 8 and 36;
+    - C: her faces;
+    - D: 51 twice;
+    - E: the carry A/B and 22's hair;
+    - F: 44's hold.
+  - Then questions 44 to 52 again, with the new her-takes and hybrid reels.
+  - `nice .venv/bin/python -I scripts/m4_gate2_reel.py` → `review/m4/m4_gate2_reel.mp4` (10 min 22 s, 1920x1080,
+    104.0 MB, 17 chapters) and `m4_gate2_reel.txt`; pieces in `scratch/m4reel2/`.
+  - Looked at: the opening card, card A, the A/B in its frame, card B, the faces sheet, 44's strip and the closing card.
+- **To send** (`scratch/m4gate2_720/run.sh`): two-pass HEVC at 1280x720, `hvc1`, chapters kept.
+  - The reel at 280 kbps with AAC at 96 kbps, so that it stays under 30 MiB: `review/m4/m4_gate2_reel_720p.mp4`
+    (24.9 MiB, 622.3 s, 17 chapters).
+  - The cut at 500 kbps with AAC at 128 kbps, as before: `review/m4/m4_cut_720p.mp4` (27.5 MiB, 370.6 s, 15 chapters).
+  - In both, picture and sound end within 20 ms of each other. Looked at: the faces sheet in the 720p reel.
+- `docs/plan.md`: the M4 row "At the gate again", and the second look under question 52.

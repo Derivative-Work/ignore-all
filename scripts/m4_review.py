@@ -19,13 +19,16 @@ OUT = ROOT / "review/m4/m4_her.mp4"
 ORDER = ["4", "7", "8", "12", "15", "23", "29", "36", "47", "50", "51"]
 
 
-REJECTED = {"m4_4_720p_gated_s102": "green on her teeth at frame 16"}  # production log 86
+# production log 86 rejected the first m4_4_720p_gated_s102 (green on her teeth at frame 16); that take went to
+# archive/m4/her_narrow_masks/, and the take of the same name from the wide-mask still is clean (production log 117)
+REJECTED = {}
 
 
 def label(shot, take, pick):
     kind = "LTX-2.3" if C.is_ltx(take) else "LongCat"
+    edge = "Codex matte" if (C.CODEX_MATTE / take.stem / "meta.json").exists() else "SAM mask"  # production log 110
     note = f"  REJECTED: {REJECTED[take.stem]}" if take.stem in REJECTED else ("  working pick" if pick else "")
-    return f"{shot}  {take.stem}  ({kind}){note}"
+    return f"{shot}  {take.stem}  ({kind}, {edge}){note}"
 
 
 def segment(shot, tmp):

@@ -1,15 +1,15 @@
 0:00.00    1 K   120 f  M2's look test: the advisory card, in code
 0:05.00    2 B    79 f  M3 preview, 960x540: scratch/street_motion4
-0:08.29    3 B    69 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/3/s100
-0:11.17    4 G    81 f  M4: the Hypnotist, take m4_4_720p_gated_s100 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_4_720p_gated_s100
+0:08.29    3 B    69 f  M4 hybrid, take s100-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/3/s100-carry
+0:11.17    4 G    81 f  M4: the Hypnotist, take m4_4_720p_gated_s102 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_4_720p_gated_s102
 0:14.54    5 G   141 f  M4 hybrid, take s101: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/5/s101
 0:20.42    6 P    50 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
 0:22.50    7 G   109 f  M4: the Hypnotist, take m4_7_s101 (LTX-2.3), over the hybrid: assets/gen/m4/comp/m4_7_s101
-0:27.04    8 G   177 f  M4: the Hypnotist, take m4_8_720p_gated_s100 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_8_720p_gated_s100
-0:34.42    9 B   173 f  M3 preview (Codex), 640x360: scratch/v1/motion
-0:41.62   9a B   283 f  M3 preview (Codex), 640x360: scratch/v1/motion_r4
-0:53.42   10 B    96 f  M3 preview (Codex), 640x360: scratch/v1/motion_r4
-0:57.42   11 B    70 f  M3 preview (Codex), 640x360: scratch/v1/motion_r4
+0:27.04    8 G   177 f  M4: the Hypnotist, take m4_8_720p_gated_s103 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_8_720p_gated_s103
+0:34.42    9 B   173 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
+0:41.62   9a B   283 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
+0:53.42   10 B    96 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
+0:57.42   11 B    70 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
 1:00.33   12 G   115 f  M4: the Hypnotist, take m4_12_s101 (LTX-2.3), over Codex's moving plate: assets/gen/m4/comp/m4_12_s101
 1:05.12   13 B   147 f  M3 preview (Codex), 640x360: scratch/ht/motion
 1:11.25   14 G    86 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/14/s100
@@ -22,7 +22,7 @@
 1:52.29   19 P   102 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
 1:56.54   20 B   178 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
 2:03.96   21 B   212 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
-2:12.79   22 P   382 f  M4 hybrid, take s103: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/22/s103
+2:12.79   22 P   382 f  M4 hybrid, take s103-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/22/s103-carry
 2:28.71   23 G    47 f  M4: the Hypnotist, take m4_23_720p_gated_s100 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_23_720p_gated_s100
 2:30.67   24 P   128 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
 2:36.00   25 B   125 f  M4 hybrid, take m104-104: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/25/m104-104
@@ -35,8 +35,8 @@
 3:03.12   32 G    86 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/32/s100
 3:06.71   33 G   127 f  M4 hybrid, take s101: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/33/s101
 3:12.00   34 B   231 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
-3:21.62   35 B   211 f  M4 hybrid, take m103-105-105: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/35/m103-105-105
-3:30.42   36 G    87 f  M4: the Hypnotist, take m4_36_s100 (LTX-2.3), over Codex's moving plate: assets/gen/m4/comp/m4_36_s100
+3:21.62   35 B   211 f  M4 hybrid, take m103-105-105-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/35/m103-105-105-carry
+3:30.42   36 G    87 f  M4: the Hypnotist, take m4_36_s102 (LTX-2.3), over Codex's moving plate: assets/gen/m4/comp/m4_36_s102
 3:34.04   37 B    84 f  M3 preview (Codex), 640x360: scratch/ht/motion
 3:37.54   38 B   205 f  M3 preview, 640x360 (GPU): scratch/m3motion_r4
 3:46.08   39 B    88 f  M3 preview (Codex), 640x360: scratch/ht/motion_lens
@@ -52,7 +52,7 @@
 4:46.42   49 B    90 f  M3 preview (Codex), 640x360: scratch/ci/motion_fix/49
 4:50.17   50 G   106 f  M4: the Hypnotist, take m4_50_720p_gated_s100 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_50_720p_gated_s100
 4:54.58   51 G   438 f  M4: the Hypnotist, take m4_51_720p_gated_s100 (LongCat), over the hybrid: assets/gen/m4/comp/m4_51_720p_gated_s100
-5:12.83   52 B    62 f  M3 preview (Codex), 640x360: scratch/v1/motion
+5:12.83   52 B    62 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
 5:15.42   53 P    25 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
 5:16.46   54 B   300 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/54/s100
 5:28.96   55 B   112 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/55/s100
