@@ -6,7 +6,9 @@
 # place (57) is left out: its recordings come from this upload. No captions in the picture: the subtitles are their own
 # file, as before (scripts/livetest_cut.py --subtitles-only: every sung line, the advisory and the blacklight card's
 # writing), so they can be switched on or off in a run (docs/live_test.md). No metadata, chapters or title in the file.
-# CPU only; never beside a Blender or ComfyUI job.
+# CPU only; never beside a Blender or ComfyUI job. BT.709, tagged (--color-space=bt709): left to itself Remotion encodes
+# BT.601 without a tag, which players take for BT.709 and show too red; the first upload (production log 131) was
+# rendered so and tagged BT.601 afterwards without re-encoding (production log 132).
 # Usage: scripts/livetest_upload.sh [concurrency, default 6]
 #   -> edit/livetest/ignore-all-livetest.mp4, .en.srt, .txt (its sources); pieces in scratch/livetest_upload/
 set -euo pipefail
@@ -24,7 +26,7 @@ T0=$(date +%s)
 for part in "film $A-$B" "end $C59-$D59"; do
   set -- $part
   [ -s "$W/$1.mp4" ] && [ "$W/$1.mp4" -nt timing/map.json ] && [ "$W/$1.mp4" -nt config/cards.json ] && continue
-  TMPDIR="$PWD/scratch/tmp" npx remotion render Upload "$W/$1.mp4" --frames="$2" --crf=17 --concurrency="$C" --log=error
+  TMPDIR="$PWD/scratch/tmp" npx remotion render Upload "$W/$1.mp4" --frames="$2" --crf=17 --color-space=bt709 --concurrency="$C" --log=error
   rm -rf scratch/tmp/remotion-* scratch/tmp/react-motion-* 2>/dev/null || true
 done
 echo "rendered in $(( $(date +%s) - T0 )) s at concurrency $C"

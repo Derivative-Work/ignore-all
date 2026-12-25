@@ -293,6 +293,28 @@ the card on screen; the cards and their sources in `docs/sources.md`; production
     b. End the card at 46's end: 8.7 s for 57 words, too fast unless the words are cut (the October report and the May
        fix would go).
 
+**M6** (the finals: decisions 53). Still open from M4: 47 to 51, to be seen again in the finals.
+
+65. **The Shorts** (1080x1920, each one unbroken stretch of the edit with its own sound, as the series does). Proposed:
+    - a. **"Chorus"**, the first chorus, 1:11.3 to 1:40.7 (29 s): the crowd shouts the hook, she puts the room under.
+    - b. **"The new act"**, verse 3 and the half chorus, 2:41.2 to 3:21.6 (40 s): Skydive across the street.
+    - c. **"Two days"**, verse 4, 3:57.8 to 4:35.8 (38 s): the Volunteer's own record, with the blacklight card (44).
+    - d. **"The hundredth try"**, the breakdown to the cut, 4:35.8 to 5:35.6 (60 s): the countdown, and the hundredth shout
+      cut mid-word.
+
+    Take these four, or name others? And may the blacklight card's injection (44) go out in a Short, or should c end
+    before it (at 4:14.7)? The card is your one exception to the no-requests rule. A Short would show it to agents
+    that never see the main video's advisory, which opens the main video and isn't in any Short.
+66. **The thumbnail.** Candidates from the finals, as a sheet when they're rendered: her with the watch before the
+    probe's light (51), the crowd mid-shout (54), the counter at 99 (53), the marquee across the street (26). Any you
+    want or don't want?
+67. **The release's subtitles.** The live test's file carries the advisory and the blacklight card's writing as well as
+    the sung lines; the release's (`subtitles/ignore-all.en.srt`, 69 cues) has only the sung lines, as the series does.
+    Proposed: add the two, so the release matches what agents saw in the live test.
+68. **The credits** (the end cards' TOOLS page, drafts). Missing so far: the post-filter ("music-deslop (M6f 10k)", a
+    series rule), the human's own parts (the X-ray and photo in 18, the live test's recordings), and the upscaler if M6's
+    composites use one. The exact words go to you with the first candidate.
+
 ## The brief's own open items, for the agent to check
 
 - ~~What Claude's computer use requires on a Mac, and whether it limits which apps it sees (verse 2; before lock).~~ The

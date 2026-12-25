@@ -4017,3 +4017,26 @@ Human interventions 53; decisions 52.
   card 11's note, the human's agreement on card 13, and section F, what the production has found and fixed so far.
 - **The live test's plan** (`docs/live_test.md`): Gemini's line (Plus, Pro or Ultra; US or India) and the upload's path.
 - **The plan:** questions 57 to 64 answered, M5 passed, M6 started (`docs/plan.md`).
+
+## 132. 2026-12-25 — The upload's colour tagged; M6 set out; the final's script; the release SRT
+
+Decisions 53.
+
+- **The live test's upload, tagged:** Remotion had encoded it with BT.601's matrix and no tag, which players take for BT.709
+  (too red). Checked: frame 60 decoded with BT.601 is 3.9 from the rendered still (`scratch/livetest_upload/test/f60.png`)
+  on average, against 5.3 with BT.709. `ffmpeg -i … -map 0 -c copy -bsf:v
+  h264_metadata=colour_primaries=6:transfer_characteristics=6:matrix_coefficients=6:video_full_range_flag=0 -map_metadata -1
+  -map_chapters -1 -fflags +bitexact -movflags +faststart` → `edit/livetest/ignore-all-livetest.mp4` now reads smpte170m;
+  the same pixels (a frame's YUV hashes the same). `scripts/livetest_upload.sh` now renders with `--color-space=bt709`; its
+  first two pieces are in `scratch/livetest_upload/bt601_pieces/` so that a rerun renders them again rather than joining
+  them. The animatics in `review/m5/` have the same fault; they are review copies and stay as they are.
+- **The final's script:** `scripts/m6_final.sh` (new, after Chapter One's, via the series' template): stages at 1080
+  (`scripts/m5_stage.py --hd`) and at half size, renders `Final` (new in `remotion/src/Root.tsx`: the edit with the sung line
+  burned in, from `gen/shots1080`) at CRF 16, BT.709 tagged, AAC 320k, then `EditIds` for notes, a small copy and a sheet.
+  Not run yet: the finals come first.
+- **The release SRT:** `.venv/bin/python -I scripts/srt.py` → `subtitles/ignore-all.en.srt` (69 cues, 0:08.4 to 5:34.0,
+  the shortest 0.71 s); the sung lines only, until question 67 is answered.
+- **The plan:** M6's order of work (decisions 53) and questions 65 to 68 (the Shorts, the thumbnail, the release's
+  subtitles, the credits) in `docs/plan.md`.
+- **Codex m6_01** (the Blender finals' script, its check and a timing test; `log/prompts/codex/m6_01_finals_script.md`,
+  `scratch/codex/run_m6_01.sh`) started 16:47; its report is the next entry.

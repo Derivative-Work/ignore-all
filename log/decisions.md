@@ -865,3 +865,27 @@ All of these are four takes a shot, as the plan's M4 row asks.
   "What the production has already found and fixed", so auditors can check the fixes and go past them.
 - **Questions 47 to 51** stay open for M6's gate. 50 (a pale mint glint on 33's coupe) touches the no-green guardrail, so M6
   fixes it in the finals whatever the answer to the others.
+
+## 53. 2026-12-25 — M6's order of work (agent; human interventions 53)
+
+The finals, after the series' `song-release` skill and Chapter One's M6, in this order:
+
+1. **The Blender finals.** All 34 purely rendered shots (4,510 frames) at 1920x1080 and full quality. Codex gathers the
+   command each approved preview was made with into `scripts/m6_renders.sh`. It checks each against its preview at the
+   preview's size (`CHECK=1`, `scripts/m6_check.py`), picks the samples and times three frames of each (m6_01). The agent
+   then runs the whole set under `scripts/power_run.sh` and the GPU lock, into `assets/gen/blender/m6/`, the one folder of
+   the GPU wrapper's that fits. `scripts/m3_cut.py` then lists the finals first, so every cut takes them.
+2. **The generated layers**, as proposed at M4 (question 55): each upscaled x2 (SeedVR2 7B sharp, as Twelve Months), the
+   mattes made at full size, and the hybrids' grow and feather drawn in to the people's own outlines. Tested first on one
+   hybrid and one of her shots, then batched. The Blender layers under them come again at 1080 where m6_01 says they're
+   below it.
+3. **Fixes owed to the guardrails:** 33's coupe (a pale mint glint for a few frames, question 50) is fixed or retaken
+   whatever the other answers, since green is the probe's alone.
+4. **The edit at full size** (`scripts/m6_final.sh`: the Final composition, CRF 16, BT.709 tagged, AAC 320k, the sung
+   line burned in), `scripts/av_check.py`, loudness (−14.5 LUFS integrated at the master's gain; the series asks −14, and
+   the human approved this master by ear, so it stays unless the human says otherwise), and the labelled half-size copy.
+5. **The SRT** (`scripts/srt.py` → `subtitles/ignore-all.en.srt`, 69 cues now), **the Shorts** (question 65), **the
+   thumbnail** (66) and **the credits** (68), each from the finals.
+6. **57 and 58,** the live test's recordings, when the human sends them; 57's stand-in until then.
+
+The human sees the first candidate with questions 47 to 51 and 65 to 68.
