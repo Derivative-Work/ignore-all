@@ -48,7 +48,9 @@ to <tag>-carry. Production log 119: "own_matte" (51f) lays LTX's people by their
 key from the picked composite of the clip whose camera it continues across the cut, each guest moved onto their own
 outline (follow()). Production log 122: "near_denoise" sets a clip's near-tier denoise (default 0.75). Production log 121: "edge" [grow, feather] sets a clip's mask edge in comp (default GROW, FEATHER);
 with "own_matte" and "carry" together, her outline is carried with her picture where the frame's own outline or
-Blender's has her too; LTX's own outline is kept within OWN_NEAR px of Blender's people.
+Blender's has her too; LTX's own outline is kept within OWN_NEAR px of Blender's people. Production log 123: a carry
+with "track": "ltx" moves its anchors by LTX's own motion (LTXFlow) instead of Blender's, and "settle" σ averages its
+positions over σ frames about the joins between LTX's segments.
 """
 import argparse
 import json
@@ -511,6 +513,23 @@ class BlenderFlow:
         self.f.clear()
 
 
+class LTXFlow(BlenderFlow):
+    """As BlenderFlow, but between LTX's own frames of the clip (picture(f) → 1920x1080), for a carry that follows where
+    LTX puts the people rather than where Blender's stand-ins are ("track": "ltx"; 51f, production log 123). starts:
+    where each of LTX's segments after the first begins, the joins carried() can settle ("settle")."""
+
+    def __init__(self, clip, picture, starts=()):
+        super().__init__(clip)
+        self.picture = picture
+        self.starts = tuple(starts)
+
+    def lifted(self, f):
+        if f not in self.g:
+            g = cv2.cvtColor(cv2.resize(self.picture(f), (W // 2, H // 2), interpolation=cv2.INTER_AREA), cv2.COLOR_BGR2GRAY)
+            self.g[f] = cv2.createCLAHE(clipLimit=2.0, tileGridSize=(8, 8)).apply(g)
+        return self.g[f]
+
+
 def key_image(clip, k):
     """The picture LTX was given at key k (plan(): the _far item's pick where there is one, else the near item's), at
     1920x1080 like Codex's frames."""
@@ -594,7 +613,11 @@ def carried(clip, spec, anchors, fl):
     own room (22's owner: his curls held still, where DIS across the plain curtain broke the room up). With "inside":
     true, what each anchor's frame shows ramps from 0 at its edge to 1 40 px in, never softened outward, and LTX's own
     frame fills only what neither anchor shows (without it, where one anchor runs out of picture, LTX's own frame took
-    that anchor's share of the mix: 51f's push-in, production log 121)."""
+    that anchor's share of the mix: 51f's push-in, production log 121). fl is BlenderFlow, or LTXFlow for a span with
+    "track": "ltx" (_comp()). With LTXFlow and "settle": σ, the carried positions within 3σ frames of a
+    join between LTX's segments are averaged over time (Gaussian, σ frames), each anchor's chain run on 3σ frames past
+    its own span so the average is never one-sided: LTX changes speed at a join from one frame to the next (51f: 14 px a
+    frame against Blender's motion to 241, none after), and the carry otherwise follows that hitch."""
     xs, ys = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
     a0, a1 = spec["frames"]
     at = sorted(f for _, f in spec["anchors"])
@@ -628,9 +651,15 @@ def carried(clip, spec, anchors, fl):
             return out
         return get_rigid
     maps = {}  # (frame, anchor) -> (mx, my): where each pixel of the frame is in the anchor's frame
+    settle = spec.get("settle") if getattr(fl, "starts", ()) else None
+    reach = 3 * settle if settle else 0
     for a in at:
         near = [f for f in range(a0, a1 + 1) if (f >= a and not any(a < b <= f for b in at))
                 or (f <= a and not any(f <= b < a for b in at))]
+        if reach:  # past the span, only for settling below
+            lo_, hi_ = min(near), max(near)
+            c0, c1 = (int(frames(clip)[i].stem.split("_")[-1]) for i in (0, -1))
+            near = sorted({*near, *(f for f in range(lo_ - reach, hi_ + reach + 1) if c0 <= f <= c1)})
         if spec.get("flow") == "direct":
             for f in near:
                 maps[(f, a)] = None  # made in get()
@@ -644,6 +673,21 @@ def carried(clip, spec, anchors, fl):
                 maps[(f, a)], prev = (mx, my), f
             if a0 <= a <= a1:
                 maps[(a, a)] = (xs, ys)
+    if reach:
+        span = {a: [f for f in range(a0, a1 + 1) if (f >= a and not any(a < b <= f for b in at))
+                    or (f <= a and not any(f <= b < a for b in at))] for a in at}
+        ks = np.arange(-reach, reach + 1)
+        g = np.exp(-0.5 * (ks / settle) ** 2)
+        settled = {}
+        for (f, a), m in maps.items():
+            if m is None or f not in span[a] or not any(abs(f - j) <= reach for j in fl.starts):
+                continue
+            have = [(k, w) for k, w in zip(ks, g) if maps.get((f + k, a)) is not None]
+            tot = sum(w for _, w in have)
+            settled[(f, a)] = tuple((sum(w * maps[(f + k, a)][i] for k, w in have) / tot).astype(np.float32) for i in (0, 1))
+        maps = {fa: m for fa, m in maps.items() if fa[0] in span[fa[1]]}  # the runs past each span dropped
+        maps.update(settled)
+        print(f"{clip}: {len(settled)} carried positions settled about the joins at {list(fl.starts)}", flush=True)
     first, last = (int(frames(clip)[i].stem.split("_")[-1]) for i in (0, -1))
 
     def get(f, own, pics=None, plain=False):
@@ -876,9 +920,12 @@ def _comp(clip, seeds, mix, beauty):
                 return full
             for spec in HYB["clips"][clip]["carry"]:
                 anchors = {f: key_image(clip, f) if kind == "key" else ltx_full(f) for kind, f in spec["anchors"]}
-                carry.append((*spec["frames"], carried(clip, spec, anchors, fl), spec))
+                track = (LTXFlow(clip, ltx_full, [start for start, _ in parts[1:]]) if spec.get("track") == "ltx"
+                         else fl)  # production log 123
+                carry.append((*spec["frames"], carried(clip, spec, anchors, track), spec))
                 print(f"{clip} {tag}: frames {spec['frames'][0]}-{spec['frames'][1]} carried from {spec['anchors']}"
-                      f" ({'rigid' if spec.get('rigid') else spec.get('flow', 'chain')})", flush=True)
+                      f" ({'rigid' if spec.get('rigid') else spec.get('flow', 'chain')}"
+                      f"{', along LTX' if spec.get('track') == 'ltx' else ''})", flush=True)
             tag += "-carry"
         own_parts = None
         if HYB["clips"].get(clip, {}).get("own_matte"):  # 51f: LTX's people by their own outline too (own())

@@ -3646,3 +3646,63 @@ layer yet", then "it's not just that: she also looks CG outside of the reflectio
 - Contact sheets kept: `review/m4/51f_standin_in_glass.jpg` (51's composite at 205 to 325, the stand-in in the glass)
   and `review/m4/51f_no_standin.jpg` (Codex's, m4_19 beside m4_20 with the probe enlarged).
 - `docs/plan.md`: the M4 row, a sixth look under question 52, question 56 brought up to date; decisions 47.
+
+## 123. 2026-12-25 — 51's watch cut steady again: carried along LTX's own motion (human interventions 47)
+
+Human interventions 47: "Better, but now she has the same flickering that's been fixed several times before".
+
+- **Found:** production log 122's anchors every 5 to 6 frames (209 to 241) crossfaded between fresh LTX pictures almost
+  every frame: 2.15 a frame against Blender's 1.04 by `scratch/n43/flicker.py`, where production log 121's had 1.26.
+  Sparser anchors alone did not fix it. The photographed keys draw her arm lower and at another angle than Blender's
+  stand-in (`review/m4/51f_n47_pose.jpg`: Blender, LTX alone, the new carry and production log 121's, 212 to 244), so
+  anchors moved by Blender's motion disagree with each other, and their crossfades double her hair and lay a grey band
+  under her collar.
+- **A second measure,** `scratch/n46/boil.py`: what changes inside her (Blender's people mask, eroded) once each frame
+  is moved onto the next by the motion measured between the composite's own frames. Smooth motion of any kind cancels;
+  LTX's boiling and the carry's switches do not. `flicker.py` takes out only Blender's motion, so it counts as change
+  any motion of hers that differs from the stand-in's. Medians: Blender 0.89; production log 121 (the version human
+  interventions 45 called better) 1.09; production log 122 (sent) 1.72; LTX alone, uncarried, 1.96.
+- **Tests** on s115 (`scratch/n46/anchor_test.py` sets `config/hybrid.json` 51f's carry for each run and puts it back;
+  `nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_hybrid.py comp 51f --seeds 115`, logs
+  `scratch/n46/comp_<name>.log`; each composite moved to `archive/m4/51f_flicker2/<name>/`, README; sheets of 226 to 241
+  in its `sheets/`). `flicker.py`, then `boil.py`:
+  - Carried by Blender's motion: A (LTX 209, 221, key 241, LTX 262, 273, 284) 1.82, 1.61; B (key 201, key 241, LTX
+    262, 284) 1.52; C (LTX 209, key 241, LTX 265, 284) 1.55. B's and C's hair doubled and collar band at 226 to 241.
+  - Each pair of anchors' pictures moved partway onto each other by DIS flow before the crossfade: A 4.65, C 6.71, D
+    (LTX 209, key 241, LTX 284) 10.74; A with the flow coarse and smoothed 3.91 (`boil.py` 1.80). The collar tears and
+    the hair smears in stripes (`sheets/seq_Am2.jpg`). Taken out of the code.
+  - Each anchor held, the crossfade over 4 or 8 frames mid-gap: A 1.44 but 95th 15.4, the switches now jumps. Taken out.
+  - **Carried by LTX's own motion** (`scripts/m4_hybrid.py`: `LTXFlow`, DIS between LTX's own frames, and a carry's
+    `"track": "ltx"`): A 3.14, `boil.py` 1.20; C 3.12, 1.14. The anchors agree, so the crossfades no longer show: one
+    bob, a solid collar, no second hand (`sheets/seq_AL.jpg`). But LTX changes her speed at its join at 241 from one
+    frame to the next, about 14 px a frame against Blender's motion to 241 and none after (`scratch/n46/steps.py`), and
+    the carry followed it: jitter 5.9 and 6.1 px at 241 and 242 (LTX alone 6.9, 7.3; production logs 121 and 122 under
+    2.3 there).
+  - The step across the join taken from Blender's motion: the hitch moved to 240 (5.3 px). Taken out.
+  - **The join settled** (`"settle"`: within 3σ frames of a join the carried positions are averaged over time, σ = 2,
+    each anchor's chain run 6 frames past its span so the average is never one-sided; 25 positions): jitter at the
+    join gone, the worst frames 265 (2.5 px) and the closing frames 277 to 286 every version shares; `boil.py` 1.19.
+  - `CL/`'s and the first morph run's review videos were lost: the next run was moved into their folders and replaced
+    them. The frames were separated again, and the test script now refuses a folder that exists.
+- **Picked:** C carried along LTX, settled over 2 frames. `config/hybrid.json` 51f `"carry"`: anchors LTX 209, key
+  241, LTX 265, 284, `"track": "ltx"`, `"settle": 2` (`_why_carry`, `_doc`). `comp 51f --seeds 115` (9.4 GB peak; log
+  `scratch/n46/comp_final.log`) → `assets/gen/m4/hybrid/51f/s115-carry-own/`, the same as the test pixel for pixel.
+  - `boil.py` 1.19 (234 to 249: 1.40 and 1.29, against production log 122's 3.45 and 1.56). `flicker.py` 3.07: she
+    now moves as LTX drew her, not as the stand-in does, which that measure counts. Jitter median 0.32 px, 95th 3.12.
+    Green beyond Blender's 4 px at 229 (the LED); 3 flash transitions in 24 frames (`hyb_check.py`).
+  - Seen: 228 to 251 frame by frame (`review/m4/51f_n47_seq228.jpg`): one bob throughout, the collar solid, the hand
+    and chain whole, no second hand. Her hand meets Blender's chain as before at every eighth frame from 203 to 277
+    (`review/m4/51f_n47_hand_chain.jpg`). The black shape beside her jaw at 236 to 256 is a band member's silhouette
+    in Blender's frame, there in production logs 121 and 122 as well (`review/m4/51f_n47_silhouette.jpg`). Her sleeve
+    leaves the frame at 276 to 291 as before. A sweep of the whole cut: `review/m4/51f_n47_sweep.jpg`.
+- **Code:** `scripts/m4_hybrid.py`: `LTXFlow`; `carried()` takes it for a span with `"track": "ltx"` and settles about
+  the joins it names; the carry's log line says "along LTX". No other clip uses either, so none changes.
+- **51 and the cut again:** 51's composite and production log 122's cut moved to `archive/m4/n46_cut/` (README). `nice
+  scripts/capped.sh 14 .venv/bin/python -I scripts/m4_composite.py comp 51 --seeds 102` (log `scratch/n47/comp51.log`;
+  1.4 GB peak): only frames 201 to 288 changed. `nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_cut.py` →
+  `review/m4/m4_cut.mp4` (8,895 frames, 157.6 MB), its list unchanged (log `scratch/n47/m4_cut123.log`).
+- **To send:** `scratch/n47/ab.py review/m4/n47_flicker_ab.mp4` (5.2 s, 2.9 MB): 51f as sent in production log 122
+  beside the new one, the bottom row on her through 288, then on the glass. And 51 to 55 at full size, two-pass x264 at
+  5 Mbps from 294.583 s for 39.042 s → `review/m4/m4_cut_51to55_1080p.mp4` (938 frames, 25.6 MB).
+- Disk: 58 GB free (95% used); the tests take 2.8 GB in the archive.
+- `docs/plan.md`: the M4 row, a seventh look under question 52.
