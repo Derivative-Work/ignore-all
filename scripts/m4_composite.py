@@ -3,8 +3,8 @@
 1. matte (inside scripts/comfy_batch.sh): SAM 3.1 (ComfyUI's SAM3_VideoTrack; the graph after Twelve Months'
    scripts/lipsync_faces.py, same author, MIT) tracks "woman" through each take, and the props she holds (23's envelopes,
    47's cards). Her object is the one under her head mark (the plate's marks.json at the shot's first frame of the take);
-   a prop is hers if it touches her (grown 12 px) in the first frames. → <take>_matte.npz beside the take: bool [frame,
-   h, w], bit-packed.
+   a prop is hers if it touches her (grown 12 px) in the first frames, or, in 51, starts within 150 px of her and is
+   under 2% of the frame (the watch on its chain). → <take>_matte.npz beside the take: bool [frame, h, w], bit-packed.
 2. comp (CPU): for each frame of the shot the take covers, the plate's moving frame (960x540, scaled to 1280x720; the
    newest render, motion_r<N>, if Codex made one; the hybrid's picked composite wherever one covers the frame, 7 and 51's
    crowd and watch cuts: production log 106) under
@@ -47,7 +47,10 @@ SOUND = ROOT / "edit/audio/ignore-all-edit-nofallback.wav"
 COMFY_INPUT = Path.home() / "ComfyUI/input"
 SAM3 = "sam3.1_multiplex_fp16.safetensors"
 W, H = 1280, 720
-PROPS = {"23": ["envelopes"], "29": ["binoculars"], "47": ["playing cards"], "51": ["pocket watch"]}
+PROPS = {"23": ["envelopes"], "29": ["binoculars"], "47": ["playing cards"], "51": ["pocket watch", "gold chain"]}
+# how far (px) from her matte a prop may start and still be hers: 51's watch hangs on its chain a hand's length below
+# her fingers (production log 115); such a prop must be under PROP_MAX of the frame (not the probe's round lens)
+REACH, PROP_MAX = {"51": 150}, 0.02
 LTX = {"7", "12", "29", "36", "50"}
 LIPSYNC = {"4", "8", "15", "23", "29", "47", "50", "51"}
 
@@ -136,7 +139,17 @@ def matte(shot, take, seed, n_obj=4):
         return np.min((xs - hx) ** 2 + (ys - hy) ** 2) if len(xs) else 1e18
     her = min(women, key=dist).copy()
     grown = ndimage.binary_dilation(her[:10].any(0), iterations=12)
-    held = [m for j, m in objs if j > 0 and (m[:10].any(0) & grown).any()]
+    far = ndimage.distance_transform_edt(~her[:10].any(0))  # px from her, for a prop beyond the 12 (REACH)
+    held = []
+    for j, m in objs:
+        m0 = m[:10].any(0)
+        if j == 0 or not m0.any():
+            continue
+        gap, area = float(far[m0].min()), float(m0.mean())
+        if (m0 & grown).any() or (gap <= REACH.get(shot, 0) and area < PROP_MAX):
+            held.append(m)
+        print(f"  {words[j]!r}: {gap:.0f} px from her, {area:.2%} of the frame, "
+              f"{'hers' if held and held[-1] is m else 'not hers'}", flush=True)
     for m in held:
         n = min(len(her), len(m))
         her[:n] |= m[:n]

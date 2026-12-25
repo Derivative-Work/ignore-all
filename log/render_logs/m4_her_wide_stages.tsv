@@ -1,0 +1,10 @@
+start	end	stage
+2026-12-24T15:19:24-05:00	2026-12-24T15:53:34-05:00	.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101,102,103 --config config/lipsync_m4_47.json
+2026-12-24T15:53:37-05:00	2026-12-24T16:44:19-05:00	.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101,102,103 --config config/lipsync_m4_8.json
+2026-12-24T16:44:22-05:00	2026-12-24T17:02:04-05:00	.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101,102,103 --config config/lipsync_m4_4.json
+2026-12-24T17:02:07-05:00	2026-12-24T17:19:46-05:00	.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101,102,103 --config config/lipsync_m4_23.json
+2026-12-24T17:19:49-05:00	2026-12-24T18:10:15-05:00	.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101,102,103 --config config/lipsync_m4_51.json
+2026-12-24T18:10:18-05:00	2026-12-24T18:27:58-05:00	.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101,102,103 --config config/lipsync_m4_15.json
+2026-12-24T18:28:01-05:00	2026-12-24T18:30:56-05:00	.venv/bin/python -I scripts/clips.py m4_7 m4_36 --seeds 100,101,102,103
+2026-12-24T18:30:59-05:00	2026-12-24T18:33:12-05:00	.venv/bin/python -I scripts/m4_guided.py m4_12 --seeds 100,101,102,103
+2026-12-24T18:33:15-05:00	2026-12-24T18:45:32-05:00	.venv/bin/python -I scripts/m4_composite.py matte 4 7 8 12 15 23 36 47 51 --seeds 100,101,102,103

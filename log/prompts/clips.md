@@ -191,3 +191,15 @@ Append-only: every clip, kept or rejected. LTX-2.3: `ltx-2.3-22b-distilled-fp8.s
 | hyb_51f | 101 | 129 | `hyb_51f_s104.png`: first (at 1.0); depth guide `assets/gen/blender/m4/hybrid/51f/depth` (IC-LoRA at 1.0, guide at 1.0) | `assets/gen/clips/hyb_51f/hyb_51f_s101.mp4` | 33.3 | 2026-12-24T14:59:29-05:00 |
 | hyb_51f | 102 | 129 | `hyb_51f_s104.png`: first (at 1.0); depth guide `assets/gen/blender/m4/hybrid/51f/depth` (IC-LoRA at 1.0, guide at 1.0) | `assets/gen/clips/hyb_51f/hyb_51f_s102.mp4` | 33.3 | 2026-12-24T15:00:02-05:00 |
 | hyb_51f | 103 | 129 | `hyb_51f_s104.png`: first (at 1.0); depth guide `assets/gen/blender/m4/hybrid/51f/depth` (IC-LoRA at 1.0, guide at 1.0) | `assets/gen/clips/hyb_51f/hyb_51f_s103.mp4` | 33.3 | 2026-12-24T15:00:35-05:00 |
+| m4_7 | 100 | 113 | `m4_7w_s104.png`: first; negative v1; hall held | `assets/gen/clips/m4_7/m4_7_s100.mp4` | 34.5 | 2026-12-24T18:28:36-05:00 |
+| m4_7 | 101 | 113 | `m4_7w_s104.png`: first; negative v1; hall held | `assets/gen/clips/m4_7/m4_7_s101.mp4` | 22.1 | 2026-12-24T18:28:58-05:00 |
+| m4_7 | 102 | 113 | `m4_7w_s104.png`: first; negative v1; hall held | `assets/gen/clips/m4_7/m4_7_s102.mp4` | 22.1 | 2026-12-24T18:29:20-05:00 |
+| m4_7 | 103 | 113 | `m4_7w_s104.png`: first; negative v1; hall held | `assets/gen/clips/m4_7/m4_7_s103.mp4` | 22.1 | 2026-12-24T18:29:42-05:00 |
+| m4_36 | 100 | 89 | `m4_36w_s104.png`: first; negative v1; hall held | `assets/gen/clips/m4_36/m4_36_s100.mp4` | 22.3 | 2026-12-24T18:30:05-05:00 |
+| m4_36 | 101 | 89 | `m4_36w_s104.png`: first; negative v1; hall held | `assets/gen/clips/m4_36/m4_36_s101.mp4` | 17.1 | 2026-12-24T18:30:22-05:00 |
+| m4_36 | 102 | 89 | `m4_36w_s104.png`: first; negative v1; hall held | `assets/gen/clips/m4_36/m4_36_s102.mp4` | 17.1 | 2026-12-24T18:30:39-05:00 |
+| m4_36 | 103 | 89 | `m4_36w_s104.png`: first; negative v1; hall held | `assets/gen/clips/m4_36/m4_36_s103.mp4` | 17.1 | 2026-12-24T18:30:56-05:00 |
+| m4_12 | 100 | 121 | `m4_12w_s100.png`: first (at 1.0); depth guide `assets/gen/blender/m4/plates/12/depth` (IC-LoRA at 1.0, guide at 1.0) | `assets/gen/clips/m4_12/m4_12_s100.mp4` | 42.3 | 2026-12-24T18:31:41-05:00 |
+| m4_12 | 101 | 121 | `m4_12w_s100.png`: first (at 1.0); depth guide `assets/gen/blender/m4/plates/12/depth` (IC-LoRA at 1.0, guide at 1.0) | `assets/gen/clips/m4_12/m4_12_s101.mp4` | 30.2 | 2026-12-24T18:32:11-05:00 |
+| m4_12 | 102 | 121 | `m4_12w_s100.png`: first (at 1.0); depth guide `assets/gen/blender/m4/plates/12/depth` (IC-LoRA at 1.0, guide at 1.0) | `assets/gen/clips/m4_12/m4_12_s102.mp4` | 30.1 | 2026-12-24T18:32:42-05:00 |
+| m4_12 | 103 | 121 | `m4_12w_s100.png`: first (at 1.0); depth guide `assets/gen/blender/m4/plates/12/depth` (IC-LoRA at 1.0, guide at 1.0) | `assets/gen/clips/m4_12/m4_12_s103.mp4` | 30.1 | 2026-12-24T18:33:12-05:00 |

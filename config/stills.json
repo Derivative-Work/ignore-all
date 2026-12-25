@@ -1946,6 +1946,23 @@
    "subject": "A wide view of the supper-club stage: by the microphone in the spotlight stands the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, small in the picture, her whole figure seen, turning toward the ringside table with an amused look, her lips closed, about to speak",
    "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_7."
   },
+  "m4_7w80": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/plates/7/7_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/7_001_wide.png",
+   "denoise": 0.8,
+   "refs": [
+    "hyp_a"
+   ],
+   "subject": "A wide view of the supper-club stage: by the microphone in the spotlight stands the woman of image 1, the same face: a woman of about forty-five with a long narrow face, a high forehead, a strong slightly crooked aquiline nose, deep-set grey eyes, thin arched brows and a small mole on her left cheek, chestnut-red hair in short sculpted waves swept off her forehead, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, small in the picture, her whole figure seen, turning toward the ringside table with an amused look, her lips closed, about to speak",
+   "_why": "m4_7w at denoise 0.8, not 0.9, with her face described as in m4_51sw80 (production log 115): m4_7w's pick (s104) drew a rounder face with a soft nose and dark burgundy hair, not hers, and its takes kept it; m4_7w's other seeds were younger, headless or turned."
+  },
   "m4_8w": {
    "stage": "m4",
    "style": "film",
@@ -2047,6 +2064,23 @@
    ],
    "subject": "A wide view of the supper-club stage in hazy spotlight beams: at the microphone stands the woman of image 1, the same face, the same hair, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, her whole figure seen, one hand lifting toward the microphone, her lips closed, about to speak",
    "_why": "The redraw mask grown 0.09 of the height instead of 0.03 (production log 113): the narrow one hugged the stand-in, and FLUX fitted her inside it, her elbows folded into her sides (the human: 'the masks are all too narrow', 47's right elbow missing). Everything else as in m4_36."
+  },
+  "m4_36w80": {
+   "stage": "m4",
+   "style": "film",
+   "size": [
+    1280,
+    720
+   ],
+   "takes": 4,
+   "init": "assets/gen/blender/m4/plates/36/36_001_standin.png",
+   "mask": "assets/gen/stills/m4_masks/36_001_wide.png",
+   "denoise": 0.8,
+   "refs": [
+    "hyp_a"
+   ],
+   "subject": "A wide view of the supper-club stage in hazy spotlight beams: beside the microphone stands the woman of image 1, the same face: a woman of about forty-five with a long narrow face, a high forehead, a strong slightly crooked aquiline nose, deep-set grey eyes, thin arched brows and a small mole on her left cheek, chestnut hair in short sculpted waves swept off her forehead, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse, with black trousers, her whole figure seen, the microphone stand beside her and not in front of her, one hand lifting toward the microphone, her lips closed, about to speak",
+   "_why": "m4_36w at denoise 0.8, not 0.9, with her face described as in m4_51sw80 and the microphone stand put beside her (production log 115): of m4_36w's eight stills, three were headless, one empty, one younger, one thin, and the pick (s104) lost the top of her head into the curtain, which its takes carried; s100 stood behind the stand, which would cut her in two. Less noise keeps more of the stand-in, as it kept 51's raised arm."
   },
   "m4_50w": {
    "stage": "m4",

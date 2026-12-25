@@ -3005,3 +3005,72 @@ the left of the frame). Her elbow is missing." The agent had twice told them her
 - **Started:** batch `m4_her_wide`, four takes each from the new stills (LongCat for 47, 8, 4, 23, 51, 15; LTX for 7, 36
   and 12) and their SAM mattes; logged when it ends. Codex's mattes (`scripts/codex_matte.py`) repair the old takes
   by frame (8's cuffs from 184 and 23, 47's cheek from 21 and 106), so the new picks need Codex again.
+
+## 115. 2026-12-24 — Her takes from the wide-mask stills; the mole, the watch, 36's and 7's stills (human interventions 42)
+
+- **Batch `m4_her_wide`** (production log 114; `scratch/m4_her_wide.log`, `log/render_logs/m4_her_wide_*`):
+  - The command: `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_her_wide` with these stages:
+    - `lipsync_test.py --seeds 100,101,102,103 --config config/lipsync_m4_<shot>.json` for 47, 8, 4, 23, 51 and 15;
+    - `clips.py m4_7 m4_36 --seeds 100,101,102,103`;
+    - `m4_guided.py m4_12 --seeds 100,101,102,103`;
+    - `m4_composite.py matte 4 7 8 12 15 23 36 47 51 --seeds 100,101,102,103`.
+  - Run: 12,386 s; GPU 1,876.9 Wh (mean 546 W, peak 586 W); UPS 2,468.1 Wh (86 samples failed). Free RAM never under
+    20.9 GB; peak swap 5.6 GB; peak VRAM 31.3 GB; 35.8 GB free after the stop.
+  - The stages: 47 2,050 s; 8 3,042 s; 4 1,062 s; 23 1,059 s; 51 3,026 s; 15 1,060 s; 7 and 36 175 s; 12 133 s; mattes
+    737 s.
+- **Composites** (CPU): `.venv/bin/python -I scripts/m4_composite.py comp 4 7 8 12 15 23 36 47 51 --seeds
+  100,101,102,103`, 4 min 16 s (`scratch/m4_her_wide_comp.log`).
+- **Checks** (`scratch/m3rev/r4_check.py`; sheets in `review/m4/her_wide/`):
+  - Green only from the probe's LED in the plates: 7 at most 647 px, 36 238, 51 the lens cuts, the same in every
+    seed. One exception, 12 s100: 4 px at frame 69, a dark glint on her black shoe, so 12 s100 is not picked.
+  - Flash transitions: at most 3 in any 24 frames (51's own cuts); 2 in 8 s101; otherwise 0 or 1.
+  - Her elbows now sit out from her body in 4, 8, 23 and 47, and 47's right arm is whole.
+  - Her face and mole, by face crops of the raw takes (`faces_<shot>.jpg`): the mole holds in 4, 8, 15 and 51, and is in
+    none of 23 or 47.
+- **Not the same woman in 23 and 47:**
+  - The stills picked in production log 114 (`m4_23w` s102, `m4_47w` s103) have no mole. That log said 47's had it;
+    it did not (`stills_23_47_faces.jpg`).
+  - Both items' s100 stills have the mole, both elbows and her face, and are the picks now (`config/picks.json`).
+    `scripts/m4_lipsync_configs.py 23 47` pointed the configs at them.
+  - The old takes, composites and reviews moved to `archive/m4/her_wide_no_mole/` (649 MB; its README).
+- **Batch `m4_her_mole`** (`scratch/m4_her_mole.log`, `log/render_logs/m4_her_mole_*`):
+  - Stages: `lipsync_test.py --seeds 100,101,102,103 --config config/lipsync_m4_47.json`, the same for 23, then
+    `m4_composite.py matte 23 47 --seeds 100,101,102,103`.
+  - Run: 3,291 s (47 2,029 s, 23 1,050 s, mattes 188 s); GPU 501.9 Wh; UPS 664.1 Wh (14 failed). Free RAM never under
+    24.9 GB.
+  - Composited (`m4_composite.py comp 23 47 --seeds 100,101,102,103`). The mole holds in every frame of all eight takes.
+    Green only from the probe's LED; no flash transitions.
+- **51 lost the watch.** The takes hold it out on its chain, the watch hanging a hand's length below her fingers
+  (`51_matte_no_watch.jpg`). The matte kept a prop only if it touched her in the first frames, so the watch and chain
+  fell outside it: the composites showed her hand holding nothing.
+  - `scripts/m4_composite.py`: `PROPS["51"]` adds "gold chain". New `REACH`: in 51, a prop that starts within 150 px of her
+    is hers if it covers under 2% of the frame (`PROP_MAX`), so the probe's round lens can't pass. The other shots keep
+    the 12 px rule. Each prop's distance, size and verdict now print with the matte.
+  - The SAM mattes, composites and reviews moved to `archive/m4/51_matte_no_watch/` (1.5 GB; its README).
+- **36's still is broken:**
+  - `m4_36w` s104, picked in production log 114, lost the top of her head into the curtain. Its takes carry that: a red
+    patch over her hair in s101 and s102, a younger face where s100 regrows it (`36_heads.jpg`).
+  - The item's other seven stills are headless (s101, s105, s107), empty (s103), younger (s102) or thin (s106). s100
+    stands behind the microphone stand, which would cut her in two (`stills_36w.jpg`).
+  - New item `m4_36w80`: denoise 0.8, as `m4_51sw80` kept 51's raised arm; her face described as in `m4_51sw80`; the
+    stand beside her.
+- **7's face is not hers.** `m4_7w` s104 drew a rounder face, a soft nose and dark burgundy hair, and its takes keep
+  that (`7_12_still_heads.jpg`). New item `m4_7w80`: denoise 0.8, her face described.
+- **Picks** (`config/picks.json` "takes"):
+
+  | Shot | Take | Why |
+  | --- | --- | --- |
+  | 4 | s102 | Faces us throughout, calm, the mole; s101 turns away at the end, s100's mole faint. |
+  | 8 | s103 | Turns her head to the puppet on her last words (frames 85 to 105), as the prompt asks, then back to us, hands on hips (`8_turn.jpg`); s102 turns after the words, s101 sweeps an arm away from it. |
+  | 12 | s101 | All four drift to a rounder, wide-eyed face in the last 8 frames (`12_heads.jpg`); s100 least, but it has the shoe's glint. |
+  | 15 | s100 | The mole throughout, her eyes down at the start and end. |
+  | 23 | s100 | The four are close; the mole, both elbows, the envelopes held. |
+  | 47 | s100 | Both arms whole, the cards fanned at her chest (`close_47.jpg`). s101 grows a jewelled necklace for 40 frames, s102 a white jabot, and s103's cards turn into a red blob. |
+
+  7, 36 and 51 are not picked yet (below).
+- **Started:**
+  - Batch `m4_her_fix`, queued on the GPU lock behind `m4_her_mole`. Stages: `m4_composite.py matte 51 --seeds
+    100,101,102,103`, then `stills.py m4_36w80 m4_7w80 --seeds 100,101,102,103,104,105,106,107`. Logged when it ends.
+  - Its first matte found the watch (36 px from her, 0.20% of the frame) and the chain (touching her, 0.29%).
+- **Next:** new takes of 7 and 36 from the new stills. Then Codex's mattes for the new picks: `scripts/codex_matte.py`
+  repairs 8, 47 and 36 at the old takes' frames and coordinates, and has no 51.
