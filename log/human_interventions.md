@@ -554,3 +554,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   frames from 209 to 241 (to stop the ghost hand), crossfades between new LTX pictures almost every frame: her picture
   changes 2.15 a frame once Blender's motion is taken out, against Blender's own 1.04 and the 1.26 of production log 121
   that the human had called better. 3, 22, 25, 35 and 51f's first carry held with anchors 10 to 20 frames apart.
+
+## 48. 2026-12-25 — 51's watch cut: her arm still changes, and the mask leaves marks in the background
+
+- **Said:** "I'm still seeing her arm change at least once through the cut, and there's artifacts in the background from
+  the mask"
+- **On:** `review/m4/n47_flicker_ab.mp4` and `review/m4/m4_cut_51to55_1080p.mp4` (production log 123).
+- **Read as:** the flicker itself is not named again. Two faults to find in the cut's 51 to 55: where her arm changes
+  shape or look (likely 51f, where the carry passes from one anchor's picture to the next, or where LTX's segments
+  meet), and where the composite's mask lets the wrong picture through around her (LTX's background inside her
+  outline, or Blender's stand-in outside LTX's).
