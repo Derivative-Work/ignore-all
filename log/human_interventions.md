@@ -504,3 +504,17 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
     the lens cut swings it).
   - 54 (hybrid `s100`): the hair of the guest at bottom right drifts until it is another person's, as 22's did.
   - Nothing else in the cut was named; the reel's questions (A to F, 44 to 52) are not answered.
+
+## 44. 2026-12-25 — The third look: 51's face, 54 into 55, soft masks
+
+- **Said:** "* One of the 51 cuts still has the mask issue I'm talking about. It looks like the hypnotist's face got cut
+  off entirely.
+  * 54's head is now correct, but it changes when it goes to 55
+  * Everywhere else, the masks seem very soft. (Not sure that can be resolved at this gate; it might just be a result
+  of the working resolution of both the generated and rendered footage)"
+- **On:** `review/m4/n43_fixes_ab.mp4` and `review/m4/m4_cut_720p.mp4` (production log 119).
+- **Read as:** the gate is not passed. 25 and 51's lip-sync were not named again.
+  - 51: in one of its cuts her mask still takes away part of her, and there her face is gone (to be found in the
+    frames).
+  - 54 to 55: the guest at bottom right, whose hair 54 now holds, is drawn as someone else in 55 (hybrid `s100`).
+  - The soft edges everywhere: find why, and say whether it can be fixed now or belongs to M5's finals at full size.
