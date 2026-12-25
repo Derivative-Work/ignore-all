@@ -518,3 +518,16 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
     frames).
   - 54 to 55: the guest at bottom right, whose hair 54 now holds, is drawn as someone else in 55 (hybrid `s100`).
   - The soft edges everywhere: find why, and say whether it can be fixed now or belongs to M5's finals at full size.
+
+## 45. 2026-12-25 — 51's watch cut flickers; the watch's reflection on the probe
+
+- **Said:** "That 51 shot is better, but it is now showing what appears to be the same flicker artifact that was
+  affecting the fast camera moves from earlier. Also make it so that the reflection of the pocket watch is shown on the
+  probe"
+- **On:** `review/m4/n44_fixes_ab.mp4` and `review/m4/m4_cut_51to55_1080p.mp4` (production log 120).
+- **Read as:**
+  - 51's watch cut (51f, `s105-own`) keeps her head now, but LTX redraws her every frame through the push-in, as 3, 25
+    and 35 did before they were carried by Blender's motion (decisions 45).
+  - The pocket watch should be seen reflected in the probe's glass where it swings in front of it (to be found: which
+    shots, and why Blender's render does not show it now).
+  - 55 and the soft edges (question 55) were not named; the upscale test is not asked for.
