@@ -722,3 +722,17 @@ All of these are four takes a shot, as the plan's M4 row asks.
 - **A look change:** physically her sleeve and hand would show in the glass above the watch, and from 320 the chain's
   coils, wound round her fingers, still reflect as small loops with no hand in them.
 - **Left to the human:** with question 56.
+
+## 48. 2026-12-25 — 51f: a plate of the room without her, and a blue screen, not green, for the fallback (human interventions 48)
+
+- **Asked:** "give it a few more tries, but if getting a rotoscoped mask is difficult, maybe try removing the background
+  reference entirely and going for green screen, only using the probe so it positions properly".
+- **Decided by the agent:** first a plate of 51f, the room with her shadows and light but her body unseen (Codex m4_21),
+  so the composite can lay her by LTX's own outline alone over the room as it is, not over the stand-in. In the same run,
+  Codex renders her stand-in and the probe alone (beauty with the room transparent, and depth), for the fallback the
+  human named: a generation with nothing behind her, keyed.
+- **Blue, not green:** the brief keeps green out of the set (the probe's LED, the series' marker), a green key would also
+  take the LED and its reflections in the glass, and spill would leave green on her hair's edge. Blue keys cleanly
+  against her red hair, the cream jacket and the red room. The backing is added in post behind Codex's transparent
+  beauty, so the render itself has no blue light in it.
+- **Left to the human:** none yet; the fallback is used only if the plate and her own outline still mark the background.

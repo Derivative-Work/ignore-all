@@ -83,6 +83,7 @@ class Reprise(Take):
         self.actor.show(True)
         self.insert=False
         self.angle=opts['views']
+        self.clean_plate=self.angle=='51f' and opts.get('mode')=='plate'
         self.camera=self.scene.camera=k.camera(self.angle,*FRAME)
         # Strike the spare table on the return, beyond the stool.
         for item in self.scene.objects:
@@ -148,6 +149,7 @@ class Reprise(Take):
             for obj in a.parts:
                 obj.visible_glossy=False
                 obj.visible_transmission=False
+                if self.clean_plate:obj.visible_camera=False
         for o in self.timepiece:o.hide_render=not visible
         self.led=voice.drive(self.s,f)[1]
         root=self.watch.root
@@ -202,10 +204,12 @@ def check(take,f):
         assert any('bob01' in o.name for o in parts)
         actor=[o.evaluated_get(graph) for o in parts if o.type=='MESH']
         assert all(o.hide_render for o in take.players['watch'].parts if o.type=='MESH')
-        assert all(o.visible_camera and not o.hide_render and not o.visible_glossy
+        assert all(o.visible_camera!=take.clean_plate and not o.hide_render and not o.visible_glossy
                    and not o.visible_transmission for o in actor)
         props=[o.evaluated_get(graph) for o in take.timepiece if o.type in ('MESH','CURVE')]
         take.track[f]['visibility']=dict(actor=len(actor),camera=sum(o.visible_camera for o in actor),
+            shadows=sum(o.visible_shadow for o in actor),diffuse=sum(o.visible_diffuse for o in actor),
+            props_camera=sum(o.visible_camera and not o.hide_render for o in props),
             glossy=sum(o.visible_glossy for o in actor),transmission=sum(o.visible_transmission for o in actor),
             timepiece=len(props),reflected=sum(o.visible_glossy and not o.hide_render for o in props))
     def points(items):
@@ -268,6 +272,10 @@ def run(opts):
         crystal(take)
     if study.endswith('without'):
         for obj in take.timepiece:obj.visible_glossy=False
+    if opts.get('mode') in ('plate','screen'):
+        assert view=='51f' and not study
+        from gr_split_51 import split
+        return split(take,opts,out,tmp,proof,check,DEPTH)
     # Optional inclusive checkpoint for serial, resumable beauty batches.
     if 'stop' in opts:
         assert not proof and view=='51f' and opts['mode']=='beauty'

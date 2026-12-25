@@ -50,7 +50,9 @@ outline (follow()). Production log 122: "near_denoise" sets a clip's near-tier d
 with "own_matte" and "carry" together, her outline is carried with her picture where the frame's own outline or
 Blender's has her too; LTX's own outline is kept within OWN_NEAR px of Blender's people. Production log 123: a carry
 with "track": "ltx" moves its anchors by LTX's own motion (LTXFlow) instead of Blender's, and "settle" σ averages its
-positions over σ frames about the joins between LTX's segments.
+positions over σ frames about the joins between LTX's segments. Production log 124: "rigid_after" n, with "track":
+"ltx", moves the carry by one homography a step past frame n (LTXFlow), and "plate" (with "own_matte") lays her by
+LTX's own outline alone over Codex's plate of the room without her (<clip>/plate/), not over Blender's frame.
 """
 import argparse
 import json
@@ -68,6 +70,7 @@ CLIPS = ROOT / "assets/gen/clips"
 OUT = ROOT / "assets/gen/m4/hybrid"
 MASKS = ROOT / "assets/gen/stills/m4_masks"
 GROW, FEATHER = 8, 6
+RIGID_MIN = 800  # LTXFlow: the fewest points of the people's outline (8 px grid) to fit a step's homography to
 OWN_NEAR = 32  # _comp(): how far LTX's own outline ("own_matte") may reach past Blender's people, px
 SHUTTER = 0.5  # shutter_frames(): a film camera's 180-degree shutter
 CHAIN_MIN, CHAIN_ROWS, CHAIN_TINT = 50, 30, 160  # chain_parts(): the least of a chain part (px); chain_shifts(): the
@@ -347,13 +350,14 @@ def take_frames(path):
     return out
 
 
-def shutter_frames(clip, beauty, shutter=SHUTTER):
+def shutter_frames(clip, beauty, shutter=SHUTTER, whole=False):
     """Codex's hybrid passes are rendered a posed frame at a time, without motion blur, so a fast pan or whip strobes at
     24 fps, and LTX's people, blurred as a camera blurs them, sit in a room that is not (25, 35: production log 104).
     Each beauty frame with the blur of a film camera's shutter open for `shutter` of the frame (180 degrees): the motion
     of each pixel from the optical flow (DIS, at half size, on the frames lifted out of the dark) to the frames either
     side; the frame sampled along that path from -shutter/2 to +shutter/2 of a frame, in steps of 1.5 px or less, only
-    the room averaged (the people mask, grown GROW px, is left out and filled by the take). Yields (path, frame)."""
+    the room averaged (the people mask, grown GROW px, is left out and filled by the take). whole: all of the frame
+    averaged, for a plate with nobody in it ("plate", production log 124). Yields (path, frame)."""
     dis = cv2.DISOpticalFlow_create(cv2.DISOPTICAL_FLOW_PRESET_MEDIUM)
     xs, ys = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
 
@@ -383,10 +387,13 @@ def shutter_frames(clip, beauty, shutter=SHUTTER):
             fwd = -bwd
         if bwd is None:
             bwd = -fwd
-        ppl = cv2.imread(str(SRC / clip / "people" / bp.name), cv2.IMREAD_GRAYSCALE)
-        if HYB["clips"].get(clip, {}).get("comp_mask") == "edge":  # 51c-e: the watch and chain are Blender's, and blur
-            ppl = edge_parts(ppl)                                    # with the room (production log 105)
-        room = (grown((ppl > 127).astype(np.uint8) * 255, GROW) == 0).astype(np.float32)
+        if whole:
+            room = np.ones(img.shape[:2], np.float32)
+        else:
+            ppl = cv2.imread(str(SRC / clip / "people" / bp.name), cv2.IMREAD_GRAYSCALE)
+            if HYB["clips"].get(clip, {}).get("comp_mask") == "edge":  # 51c-e: the watch and chain are Blender's, and
+                ppl = edge_parts(ppl)                                    # blur with the room (production log 105)
+            room = (grown((ppl > 127).astype(np.uint8) * 255, GROW) == 0).astype(np.float32)
         speed = np.percentile(np.hypot(fwd[..., 0], fwd[..., 1])[room > 0], 95) if room.any() else 0.0
         n = int(min(64, np.ceil(shutter * speed / 1.5)))
         if n < 2:
@@ -516,12 +523,44 @@ class BlenderFlow:
 class LTXFlow(BlenderFlow):
     """As BlenderFlow, but between LTX's own frames of the clip (picture(f) → 1920x1080), for a carry that follows where
     LTX puts the people rather than where Blender's stand-ins are ("track": "ltx"; 51f, production log 123). starts:
-    where each of LTX's segments after the first begins, the joins carried() can settle ("settle")."""
+    where each of LTX's segments after the first begins, the joins carried() can settle ("settle"). With rigid_after
+    (a carry's "rigid_after"), each step between neighbouring frames past that frame is one homography, fitted (RANSAC,
+    3 px) to the DIS field over LTX's own outline of the people at the step's first frame (outline(f), eroded 4 px off
+    its edge): their motion as a whole, the push-in and the sway, without LTX redrawing them as they go (51f's sleeve
+    drawn shorter and its cuff broader from 241 to 265, production log 124). Where too little of them is in frame to
+    fit (fewer than RIGID_MIN points of the 8 px grid: her sleeve leaving the frame), the step before's homography
+    again, so they go on as they were moving; Blender's own motion only if there is none."""
 
-    def __init__(self, clip, picture, starts=()):
+    def __init__(self, clip, picture, starts=(), outline=None, rigid_after=None):
         super().__init__(clip)
         self.picture = picture
         self.starts = tuple(starts)
+        self.outline, self.rigid_after = outline, rigid_after
+        self.blender = BlenderFlow(clip) if rigid_after is not None else None
+        self.fits, self.homs = {}, {}
+
+    def flow(self, a, b, keep=True):
+        if self.rigid_after is None or abs(a - b) != 1 or max(a, b) <= self.rigid_after:
+            return super().flow(a, b, keep)
+        if (a, b) not in self.fits:
+            m = cv2.erode(self.outline(a).astype(np.uint8), cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (9, 9))) > 0
+            ys_, xs_ = np.nonzero(m[4::8, 4::8])
+            h = None
+            if len(xs_) >= RIGID_MIN:
+                d = super().flow(a, b, keep=False)
+                pts = np.stack([xs_ * 8 + 4, ys_ * 8 + 4], 1).astype(np.float32)
+                h, _ = cv2.findHomography(pts, pts + d[pts[:, 1].astype(int), pts[:, 0].astype(int)], cv2.RANSAC, 3.0)
+            if h is None:  # the step before (one frame nearer the anchor side the chain comes from), if fitted
+                s_ = 1 if a > b else -1
+                h = self.homs.get((a - s_, b - s_))
+            if h is None:
+                self.fits[(a, b)] = self.blender.flow(a, b, keep=False)
+            else:
+                self.homs[(a, b)] = h
+                xs, ys = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
+                q = np.stack([xs, ys, np.ones_like(xs)], -1) @ h.T.astype(np.float32)
+                self.fits[(a, b)] = np.stack([q[..., 0] / q[..., 2] - xs, q[..., 1] / q[..., 2] - ys], -1)
+        return self.fits[(a, b)]
 
     def lifted(self, f):
         if f not in self.g:
@@ -868,14 +907,24 @@ def comp(clip, seeds, mix=None):
     with tempfile.TemporaryDirectory(dir=ROOT / "scratch") as btmp:  # on disk: /tmp is RAM here
         shutter = HYB["clips"].get(clip, {}).get("shutter", SHUTTER)
         beauty = frames(clip)
+        plates = None
+        if HYB["clips"].get(clip, {}).get("plate"):  # the room without her (Codex m4_21; production log 124)
+            plates = [SRC / clip / "plate" / bp.name for bp in beauty]
+            missing = [str(x.relative_to(ROOT)) for x in plates if not x.exists()]
+            assert not missing, f"no plate: {missing[:3]}"
         if shutter:  # Blender's room with a camera's blur, made once for the clip's takes
             for bp, img in shutter_frames(clip, beauty, shutter):
                 cv2.imwrite(str(Path(btmp) / bp.name), img)
             beauty = [Path(btmp) / bp.name for bp in beauty]
-        _comp(clip, seeds, mix, beauty)
+            if plates is not None:  # the plate with the same blur, all of it room
+                (Path(btmp) / "plate").mkdir()
+                for pp, img in shutter_frames(clip, plates, shutter, whole=True):
+                    cv2.imwrite(str(Path(btmp) / "plate" / pp.name), img)
+                plates = [Path(btmp) / "plate" / pp.name for pp in plates]
+        _comp(clip, seeds, mix, beauty, plates)
 
 
-def _comp(clip, seeds, mix, beauty):
+def _comp(clip, seeds, mix, beauty, plates=None):
     segs = segments(clip)
     runs = [[s] * len(segs) for s in seeds] if not mix else [mix]
     for run in runs:
@@ -920,12 +969,27 @@ def _comp(clip, seeds, mix, beauty):
                 return full
             for spec in HYB["clips"][clip]["carry"]:
                 anchors = {f: key_image(clip, f) if kind == "key" else ltx_full(f) for kind, f in spec["anchors"]}
-                track = (LTXFlow(clip, ltx_full, [start for start, _ in parts[1:]]) if spec.get("track") == "ltx"
-                         else fl)  # production log 123
+                outline = None
+                if spec.get("rigid_after") is not None:  # LTX's own outline of the people, to fit to (production log 124)
+                    import sys
+                    sys.path.insert(0, str(ROOT / "scripts"))
+                    from m4_composite import load_matte
+                    mats = [(start, load_matte(t.with_name(t.stem + "_matte.npz"))) for (_, start), t in zip(segs, takes)]
+
+                    def outline(f, mats=mats):
+                        start, om = [p for p in mats if p[0] <= f][-1]
+                        o = np.zeros((H, W), bool)
+                        o[12:1068] = cv2.resize(om[min(f - start, len(om) - 1)].astype(np.uint8), (W, 1056),
+                                                interpolation=cv2.INTER_NEAREST) > 0
+                        return o
+                track = (LTXFlow(clip, ltx_full, [start for start, _ in parts[1:]], outline, spec.get("rigid_after"))
+                         if spec.get("track") == "ltx" else fl)  # production logs 123 and 124
                 carry.append((*spec["frames"], carried(clip, spec, anchors, track), spec))
                 print(f"{clip} {tag}: frames {spec['frames'][0]}-{spec['frames'][1]} carried from {spec['anchors']}"
                       f" ({'rigid' if spec.get('rigid') else spec.get('flow', 'chain')}"
-                      f"{', along LTX' if spec.get('track') == 'ltx' else ''})", flush=True)
+                      f"{', along LTX' if spec.get('track') == 'ltx' else ''}"
+                      f"{', rigid after ' + str(spec['rigid_after']) if spec.get('rigid_after') is not None else ''})",
+                      flush=True)
             tag += "-carry"
         own_parts = None
         if HYB["clips"].get(clip, {}).get("own_matte"):  # 51f: LTX's people by their own outline too (own())
@@ -963,6 +1027,9 @@ def _comp(clip, seeds, mix, beauty):
                         full = get(f, full)
                 m = cv2.imread(str(SRC / clip / "people" / bp.name), cv2.IMREAD_GRAYSCALE)
                 under = chain_fixed(b, m, shifts[i], tint) if shifts is not None else b  # what LTX's people go over
+                plate = plates is not None
+                if plate:  # the room without her (Codex m4_21; production log 124): no stand-in left to hide
+                    under = cv2.imread(str(plates[i]))
                 if own_parts is not None:  # Blender's people and LTX's own, together
                     o = own_at(f)
                     for c0, c1, get, spec in carry:  # her outline carried with her picture (production log 121), but
@@ -974,7 +1041,11 @@ def _comp(clip, seeds, mix, beauty):
                     # cymbal at 262, 171 px off; production log 121)
                     o = np.minimum(o, grown((m > 127).astype(np.uint8) * 255, OWN_NEAR)[12:1068])
                     m = m.copy()
-                    m[12:1068] = np.maximum(m[12:1068], o)
+                    if plate:  # her by LTX's own outline alone
+                        m[:] = 0
+                        m[12:1068] = o
+                    else:
+                        m[12:1068] = np.maximum(m[12:1068], o)
                 if HYB["clips"].get(clip, {}).get("comp_mask") == "edge":
                     m = edge_parts(m)
                 grow, feather = HYB["clips"].get(clip, {}).get("edge", (GROW, FEATHER))

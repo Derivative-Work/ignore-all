@@ -468,3 +468,24 @@
 2026-12-25T06:01:27-05:00	2026-12-25T06:07:11-05:00	killed	clear51_a	blender/restage_51.py	job=clear51_a views=51f mode=beauty stop=265 out=assets/gen/blender/m4/hybrid/51f device=gpu
 2026-12-25T06:07:34-05:00	-	started	clear51_b	blender/restage_51.py	job=clear51_b views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
 2026-12-25T06:07:34-05:00	2026-12-25T06:14:07-05:00	0	clear51_b	blender/restage_51.py	job=clear51_b views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:18:00-05:00	-	started	split51_pp	blender/restage_51.py	job=split51_pp views=51f mode=plate picks=209,241,251,263,281 spp=48 out=scratch/split51_pp device=gpu
+2026-12-25T09:18:00-05:00	2026-12-25T09:18:45-05:00	0	split51_pp	blender/restage_51.py	job=split51_pp views=51f mode=plate picks=209,241,251,263,281 spp=48 out=scratch/split51_pp device=gpu
+2026-12-25T09:18:48-05:00	-	started	split51_sp	blender/restage_51.py	job=split51_sp views=51f mode=screen picks=209,241,251,263,281 spp=48 out=scratch/split51_sp device=gpu
+2026-12-25T09:18:48-05:00	2026-12-25T09:19:43-05:00	0	split51_sp	blender/restage_51.py	job=split51_sp views=51f mode=screen picks=209,241,251,263,281 spp=48 out=scratch/split51_sp device=gpu
+2026-12-25T09:20:08-05:00	-	started	split51_pa	blender/restage_51.py	job=split51_pa views=51f mode=plate start=201 stop=242 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:20:08-05:00	2026-12-25T09:20:45-05:00	1	split51_pa	blender/restage_51.py	job=split51_pa views=51f mode=plate start=201 stop=242 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:21:19-05:00	-	started	split51_pa2	blender/restage_51.py	job=split51_pa2 views=51f mode=plate start=201 stop=242 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:21:19-05:00	2026-12-25T09:25:20-05:00	0	split51_pa2	blender/restage_51.py	job=split51_pa2 views=51f mode=plate start=201 stop=242 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:26:49-05:00	-	started	split51_pb	blender/restage_51.py	job=split51_pb views=51f mode=plate start=243 stop=284 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:26:49-05:00	2026-12-25T09:30:48-05:00	0	split51_pb	blender/restage_51.py	job=split51_pb views=51f mode=plate start=243 stop=284 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:31:00-05:00	-	started	split51_pc	blender/restage_51.py	job=split51_pc views=51f mode=plate start=285 stop=325 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:31:00-05:00	2026-12-25T09:31:35-05:00	143	split51_pc	blender/restage_51.py	job=split51_pc views=51f mode=plate start=285 stop=325 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:31:00-05:00	2026-12-25T09:31:35-05:00	killed	split51_pc	blender/restage_51.py	job=split51_pc views=51f mode=plate start=285 stop=325 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:31:47-05:00	-	started	split51_pc2	blender/restage_51.py	job=split51_pc2 views=51f mode=plate start=285 stop=325 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:31:47-05:00	2026-12-25T09:35:50-05:00	0	split51_pc2	blender/restage_51.py	job=split51_pc2 views=51f mode=plate start=285 stop=325 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:36:26-05:00	-	started	split51_sa	blender/restage_51.py	job=split51_sa views=51f mode=screen start=201 stop=242 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:36:26-05:00	2026-12-25T09:41:36-05:00	0	split51_sa	blender/restage_51.py	job=split51_sa views=51f mode=screen start=201 stop=242 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:42:28-05:00	-	started	split51_sb	blender/restage_51.py	job=split51_sb views=51f mode=screen start=243 stop=284 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:42:28-05:00	2026-12-25T09:47:28-05:00	0	split51_sb	blender/restage_51.py	job=split51_sb views=51f mode=screen start=243 stop=284 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:47:48-05:00	-	started	split51_sc	blender/restage_51.py	job=split51_sc views=51f mode=screen start=285 stop=325 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T09:47:48-05:00	2026-12-25T09:52:54-05:00	0	split51_sc	blender/restage_51.py	job=split51_sc views=51f mode=screen start=285 stop=325 out=assets/gen/blender/m4/hybrid/51f device=gpu

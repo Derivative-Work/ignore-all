@@ -3706,3 +3706,74 @@ Human interventions 47: "Better, but now she has the same flickering that's been
   5 Mbps from 294.583 s for 39.042 s → `review/m4/m4_cut_51to55_1080p.mp4` (938 frames, 25.6 MB).
 - Disk: 58 GB free (95% used); the tests take 2.8 GB in the archive.
 - `docs/plan.md`: the M4 row, a seventh look under question 52.
+
+## 124. 2026-12-25 — 51's watch cut: her arm held to one picture, and laid over a plate of the room (human interventions 48)
+
+Human interventions 48: "I'm still seeing her arm change at least once through the cut, and there's artifacts in the
+background from the mask"; then, while the agent worked: "give it a few more tries, but if getting a rotoscoped mask is
+difficult, maybe try removing the background reference entirely and going for green screen, only using the probe so it
+positions properly".
+
+- **Found** (`review/m4/51f_n48_arm_before.jpg`, every second frame of production log 123's 51f;
+  `review/m4/51f_n48_patch.jpg`: Blender, its `people` mask, LTX alone and the composite at 245 to 263): LTX draws her
+  arm lower than the stand-in holds it.
+  - The arm: LTX's second segment draws the sleeve shorter and the cuff broader as the camera closes in, and the carry
+    passed from key 241's picture (a narrow cuff) to LTX's 265 between 241 and 265.
+  - The background: the composite laid the generated picture over all of the stand-in's mask, so where the stand-in's
+    arm was and hers was not, LTX's guess at the background showed, a dark maroon shape riding above her forearm.
+  - The rest of the excerpt (51's singing take, 54, 55) checked at full size (`scratch/n48/excerpt.jpg`,
+    `excerpt_zoom.jpg`): soft edges (question 55), no marks.
+- **The arm** (`scratch/n48/arm_test.py`, logs `scratch/n48/comp_<name>.log`, composites in `archive/m4/51f_arm/`,
+  README; `boil.py` of production log 123, Blender 0.89):
+  - Key 241 alone after 241, carried along LTX (P; Q with LTX 284 as well): 0.96 and 1.02, but the cuff still broadens:
+    LTX's motion follows its own redrawing of the sleeve.
+  - Along LTX to 241, then key 241 by Blender's motion (R): 0.89 and the cuff holds, but the arm smears where the
+    stand-in's arm is not, and a 7 px jolt at 242.
+  - **One homography a step** (`scripts/m4_hybrid.py` `LTXFlow`, a carry's `"rigid_after"`): past 241, each step is one
+    homography fitted (RANSAC) to LTX's DIS motion over LTX's own outline of her, so key 241's arm moves with LTX's
+    push-in and sway without its redrawing. S: 0.91, no jolt; the cuff keeps key 241's proportions
+    (`archive/m4/51f_arm/sheets/cuff3.jpg`). As her sleeve leaves the frame, too little of her to fit: T keeps the step
+    before's homography and fits only with 800 points of the 8 px grid or more (`RIGID_MIN`); the worst shake there 41
+    to 25 px.
+- **The background: a plate, Codex m4_21,** resuming the club session. Brief
+  `log/prompts/codex/m4_21_plate_and_screen.md`; run `scratch/codex/run_m4_21.sh` (09:15 to 09:55); answer
+  `log/codex/m4_21_plate_and_screen_answer.md`; transcript `scratch/codex/m4_21.jsonl`.
+  - A: `assets/gen/blender/m4/hybrid/51f/plate/`, 125 frames: the stand-in unseen by the camera, her shadows and
+    bounce, the watch, the chain and the probe's reflections kept. Against the beauty outside her mask (dilated 8 px):
+    mean 0.041/255, 99th percentile 1/255. The chain's coils wound round her fingers stay in it as loops in the air.
+  - B, for the human's fallback (decisions 48: blue, not green): `51f/screen/beauty/` (RGBA, the room unseen by the
+    camera but still lighting her; her, the probe, its stool, the watch and the chain) and `51f/screen/depth/` (1280x720,
+    the room at 0). Not used yet.
+  - `blender/restage_51.py` (`mode=plate`, `mode=screen`), new `blender/lib/gr_split_51.py` and
+    `blender/split_51_review.py` → `review/m4/51f_plate_screen.jpg`. Ten GPU jobs, two of them restarts the resumable
+    renderer picked up: 1,802 s, GPU 64.6 Wh, UPS 168.4 Wh, VRAM peak 4.5 GB, Blender's peak memory 7.3 GB
+    (`log/render_logs/codex_split51_*`, `codex_gpu.tsv`). 502 protected files unchanged. No instruction in the
+    repository acted on.
+  - `scripts/m4_hybrid.py`: a clip's `"plate"` lays the people by LTX's own outline alone over the plate, given the
+    room's shutter blur over all of the frame (`shutter_frames(..., whole=True)`). The first final run had the plate
+    unblurred, which showed in 289 to 325 against production log 123 (a mean 1.85 levels at 320, the band and the
+    probe's rims sharper); its composite, 51 and cut are in `archive/m4/51f_arm/`. Never sent.
+- **Picked: T over the plate** (`config/hybrid.json` 51f: anchors LTX 209, key 241, `"track": "ltx"`, `"settle": 2`,
+  `"rigid_after": 241`; `"plate": true`; `_why_carry`, `_why_plate`, `_doc`). `nice scripts/capped.sh 14 .venv/bin/python
+  -I scripts/m4_hybrid.py comp 51f --seeds 115` (7.3 GB peak; log `scratch/n48/comp_final2.log`).
+  - `boil.py` 1.07 (production log 123: 1.19). Inside the stand-in's mask that measure now sees the room as well as her,
+    which move differently, so it reads higher than her picture changes: frame by frame her edges hold
+    (`review/m4/51f_n48_edges.jpg`). `flicker.py` 4.10 (it takes out only Blender's motion). Jitter median 0.46 px, 95th
+    2.85; the worst frames 284 to 286, her sleeve's last. 3 flash transitions in 24 frames. Green beyond Blender's 18 px
+    at 208: the probe's dome LED, which the plate shows past her cuff where the stand-in's arm hid it
+    (`review/m4/51f_n48_led210.jpg`).
+  - Seen: the hand and forearm at every second frame from 241 to 271, the cuff one shape, the curtain and band
+    silhouettes behind her arm, no maroon shape, no loose chain loops (`review/m4/51f_n48_hand.jpg`); her hair from 204
+    to 241 over the plate, the jaw's maroon smear of 220 to 232 gone (`51f_n48_hair.jpg`); her sleeve leaving, a pale
+    corner to 285 (`51f_n48_exit.jpg`). From about 265 her arm is a little softer than LTX drew it: it is key 241's
+    picture, enlarged as the camera closes in.
+- **51 and the cut again:** 51's composite and production log 123's cut moved to `archive/m4/n47_cut/` (README). `nice
+  scripts/capped.sh 14 .venv/bin/python -I scripts/m4_composite.py comp 51 --seeds 102` (log `scratch/n48/comp51b.log`):
+  frames 201 to 288 changed; 289 to 325 by noise only (mean 0.007, no pixel over 30). `nice scripts/capped.sh 14
+  .venv/bin/python -I scripts/m4_cut.py` → `review/m4/m4_cut.mp4` (8,895 frames, 157.6 MB), its list unchanged (log
+  `scratch/n48/m4_cut124.log`).
+- **To send:** `scratch/n48/ab.py review/m4/n48_arm_ab.mp4` (5.2 s, 2.8 MB): 51f as sent in production log 123 beside
+  the new one, the bottom row on her head to 240, then on her forearm and what is behind it to 288. And 51 to 55 at full
+  size, two-pass x264 at 5 Mbps from 294.583 s for 39.042 s → `review/m4/m4_cut_51to55_1080p.mp4` (938 frames, 25.6 MB).
+- Disk: 123 GB free (88% used); the tests take 1.9 GB in the archive, the plate and screen passes 0.4 GB.
+- `docs/plan.md`: the M4 row, an eighth look under question 52; decisions 48.
