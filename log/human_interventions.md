@@ -545,3 +545,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   - Her direct view is generated, but from keys drawn too close to the render (denoise 0.75 over Blender's frame, the
     near tier): waxy skin, the stand-in's smooth shading and the jacket's fleck kept (`scratch/n45/keys_cg.jpg`,
     `cg_230.jpg`, `cg_265.jpg`); the carry, smoother than LTX's own frames, shows it more.
+
+## 47. 2026-12-25 — 51's watch cut: better, but the flicker is back
+
+- **Said:** "Better, but now she has the same flickering that's been fixed several times before"
+- **On:** `review/m4/n46_fixes_ab.mp4` and `review/m4/m4_cut_51to55_1080p.mp4` (production log 122).
+- **Read as:** the photographed keys are accepted ("Better"). The carry of production log 122, with anchors every 5 to 6
+  frames from 209 to 241 (to stop the ghost hand), crossfades between new LTX pictures almost every frame: her picture
+  changes 2.15 a frame once Blender's motion is taken out, against Blender's own 1.04 and the 1.26 of production log 121
+  that the human had called better. 3, 22, 25, 35 and 51f's first carry held with anchors 10 to 20 frames apart.
