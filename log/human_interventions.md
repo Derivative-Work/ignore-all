@@ -564,3 +564,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   shape or look (likely 51f, where the carry passes from one anchor's picture to the next, or where LTX's segments
   meet), and where the composite's mask lets the wrong picture through around her (LTX's background inside her
   outline, or Blender's stand-in outside LTX's).
+
+## 49. 2026-12-25 — 51's watch cut: parts of her, her face most of all, disappear mid-shot
+
+- **Said:** "Now parts of her, most notably her face, disappear mid shot"
+- **On:** `review/m4/n48_arm_ab.mp4` and `review/m4/m4_cut_51to55_1080p.mp4` (production log 124).
+- **Read as:** the arm and the background marks are not named again. Since production log 124 she is laid over the
+  plate by the carried outline alone, and the plate is the room without her, so wherever that outline falls short the
+  room shows through her: her jaw and neck under her hair at 224 to 236 (the carry's two anchors disagree on her
+  turning head, and the half-weight outline is cut at 50%), and her lower back at 255 to 268 (the one homography that
+  holds her arm moves her torso with it, onto the band). SAM's own outline of her has both (`scratch/n48/face_lost.jpg`,
+  `back_zoom.jpg`, `scratch/n49/carry_dump.jpg`). Before the plate, the stand-in's mask covered them.
