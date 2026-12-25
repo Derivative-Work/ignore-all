@@ -46,7 +46,9 @@ people of the frames named from key stills or LTX's own calmer frames, moved by 
 to <tag>-carry. Production log 119: "own_matte" (51f) lays LTX's people by their own SAM outline as well as Blender's
 (`own <clip> --seeds`, then comp, which writes to <tag>-own). Production log 120: "follow" (55) makes a clip's first
 key from the picked composite of the clip whose camera it continues across the cut, each guest moved onto their own
-outline (follow()).
+outline (follow()). Production log 121: "edge" [grow, feather] sets a clip's mask edge in comp (default GROW, FEATHER);
+with "own_matte" and "carry" together, her outline is carried with her picture where the frame's own outline or
+Blender's has her too; LTX's own outline is kept within OWN_NEAR px of Blender's people.
 """
 import argparse
 import json
@@ -64,6 +66,7 @@ CLIPS = ROOT / "assets/gen/clips"
 OUT = ROOT / "assets/gen/m4/hybrid"
 MASKS = ROOT / "assets/gen/stills/m4_masks"
 GROW, FEATHER = 8, 6
+OWN_NEAR = 32  # _comp(): how far LTX's own outline ("own_matte") may reach past Blender's people, px
 SHUTTER = 0.5  # shutter_frames(): a film camera's 180-degree shutter
 CHAIN_MIN, CHAIN_ROWS, CHAIN_TINT = 50, 30, 160  # chain_parts(): the least of a chain part (px); chain_shifts(): the
 # rows measured; chain_fixed(): the rows the tint fades over
@@ -588,7 +591,10 @@ def carried(clip, spec, anchors, fl):
     with "blur" the result gets the shutter's blur from the people's own motion. Returns get(frame) → 1920x1080 image,
     made when asked (22's 382 frames would not fit in memory at once). With "rigid": true (one anchor), the anchor's
     people are moved instead as one rigid surface (rigid_track()) and laid only inside their outline, over the frame's
-    own room (22's owner: his curls held still, where DIS across the plain curtain broke the room up)."""
+    own room (22's owner: his curls held still, where DIS across the plain curtain broke the room up). With "inside":
+    true, what each anchor's frame shows ramps from 0 at its edge to 1 40 px in, never softened outward, and LTX's own
+    frame fills only what neither anchor shows (without it, where one anchor runs out of picture, LTX's own frame took
+    that anchor's share of the mix: 51f's push-in, production log 121)."""
     xs, ys = np.meshgrid(np.arange(W, dtype=np.float32), np.arange(H, dtype=np.float32))
     a0, a1 = spec["frames"]
     at = sorted(f for _, f in spec["anchors"])
@@ -640,8 +646,11 @@ def carried(clip, spec, anchors, fl):
                 maps[(a, a)] = (xs, ys)
     first, last = (int(frames(clip)[i].stem.split("_")[-1]) for i in (0, -1))
 
-    def get(f, own):
-        """own: LTX's frame, for whatever no anchor sees (a guest coming in at the frame's edge)."""
+    def get(f, own, pics=None, plain=False):
+        """own: LTX's frame, for whatever no anchor sees (a guest coming in at the frame's edge). pics: other pictures of
+        the anchors moved the same way (51f: her SAM outline at each anchor, production log 121), with plain: no
+        relighting and no blur."""
+        src = anchors if pics is None else pics
         lo = [a for a in at if a <= f and (f, a) in maps]
         hi = [a for a in at if a >= f and (f, a) in maps]
         use = sorted({*(lo[-1:]), *(hi[:1])})
@@ -649,23 +658,31 @@ def carried(clip, spec, anchors, fl):
         lf = people_luma(clip, f)
         acc = np.zeros((H, W, 3), np.float32)
         wsum = np.zeros((H, W), np.float32)
+        any_seen = np.zeros((H, W), np.float32)
         for a, w in zip(use, wts):
             if maps[(f, a)] is None:
                 d = fl.flow(f, a, keep=False) if f != a else np.zeros((H, W, 2), np.float32)
                 mx, my = xs + d[..., 0], ys + d[..., 1]
             else:
                 mx, my = maps[(f, a)]
-            img = cv2.remap(anchors[a], mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
-            gain = float(np.clip(lf / lum[a], 0.5, 2.0)) if lf and lum[a] else 1.0
-            seen = ((mx >= 2) & (mx <= W - 3) & (my >= 2) & (my <= H - 3)).astype(np.float32)
-            seen = cv2.GaussianBlur(seen, (0, 0), 4) * w  # what the anchor's frame shows, softly
+            img = cv2.remap(src[a], mx, my, cv2.INTER_CUBIC, borderMode=cv2.BORDER_REPLICATE)
+            gain = float(np.clip(lf / lum[a], 0.5, 2.0)) if lf and lum[a] and not plain else 1.0
+            if spec.get("inside"):  # a ramp inward from the anchor's frame edge (51f: production log 121)
+                edge = np.minimum(np.minimum(mx, W - 1 - mx), np.minimum(my, H - 1 - my))
+                seen = np.clip((edge - 2) / 40, 0, 1).astype(np.float32)
+                any_seen = np.maximum(any_seen, seen)
+                seen = seen * w
+            else:
+                seen = ((mx >= 2) & (mx <= W - 3) & (my >= 2) & (my <= H - 3)).astype(np.float32)
+                seen = cv2.GaussianBlur(seen, (0, 0), 4) * w  # what the anchor's frame shows, softly
             acc += seen[..., None] * (_srgb(_lin(img) * gain).astype(np.float32) if abs(gain - 1) > 0.01
                                       else img.astype(np.float32))
             wsum += seen
-        cover = np.minimum(wsum, 1.0)[..., None]
-        img = (acc / np.maximum(wsum, 1e-3)[..., None] * cover + own.astype(np.float32) * (1 - cover))
+        cover = (any_seen if spec.get("inside") else np.minimum(wsum, 1.0))[..., None]
+        eps = 1e-6 if spec.get("inside") else 1e-3
+        img = (acc / np.maximum(wsum, eps)[..., None] * cover + own.astype(np.float32) * (1 - cover))
         img = img.round().clip(0, 255).astype(np.uint8)
-        if spec.get("blur"):
+        if spec.get("blur") and not plain:
             fwd = fl.flow(f, f + 1, keep=False) if f < last else -fl.flow(f, f - 1, keep=False)
             bwd = fl.flow(f, f - 1, keep=False) if f > first else -fwd
             img = blur_along(img, fwd, bwd, HYB["clips"][clip].get("shutter", SHUTTER))
@@ -844,7 +861,7 @@ def _comp(clip, seeds, mix, beauty):
             tint = chain_tint(clip, [bp.name for bp in beauty], fulls)
             del fulls
             print(f"{clip} {tag}: chain bent {shifts.min():+.1f}..{shifts.max():+.1f} px, tinted BGR {tint.round(0)} at the fist")
-        carry = []  # (first, last, get) for each of the clip's "carry" spans (carried(); production log 107)
+        carry = []  # (first, last, get, spec) for each of the clip's "carry" spans (carried(); production log 107)
         if HYB["clips"].get(clip, {}).get("carry"):
             fl = BlenderFlow(clip)
 
@@ -859,7 +876,7 @@ def _comp(clip, seeds, mix, beauty):
                 return full
             for spec in HYB["clips"][clip]["carry"]:
                 anchors = {f: key_image(clip, f) if kind == "key" else ltx_full(f) for kind, f in spec["anchors"]}
-                carry.append((*spec["frames"], carried(clip, spec, anchors, fl)))
+                carry.append((*spec["frames"], carried(clip, spec, anchors, fl), spec))
                 print(f"{clip} {tag}: frames {spec['frames'][0]}-{spec['frames'][1]} carried from {spec['anchors']}"
                       f" ({'rigid' if spec.get('rigid') else spec.get('flow', 'chain')})", flush=True)
             tag += "-carry"
@@ -869,6 +886,16 @@ def _comp(clip, seeds, mix, beauty):
             sys.path.insert(0, str(ROOT / "scripts"))
             from m4_composite import load_matte
             own_parts = [(start, load_matte(t.with_name(t.stem + "_matte.npz"))) for (_, start), t in zip(segs, takes)]
+
+            def own_at(f):  # LTX's own outline at frame f, 1920x1056 (the later segment takes the frame they share)
+                start, om = [p for p in own_parts if p[0] <= f][-1]
+                return cv2.resize(om[min(f - start, len(om) - 1)].astype(np.uint8) * 255, (W, 1056),
+                                  interpolation=cv2.INTER_NEAREST)
+
+            def own_full(o):  # as a 1920x1080 picture, for carried()
+                pic = np.zeros((H, W, 3), np.uint8)
+                pic[12:1068] = o[..., None]
+                return pic
             tag += "-own"
         take = takes[0]
         dest = OUT / clip / tag
@@ -884,21 +911,28 @@ def _comp(clip, seeds, mix, beauty):
                 full = b.copy()
                 full[12:1068] = g
                 full[:12], full[1068:] = g[:12][::-1], g[-12:][::-1]  # the rows LTX lacks, mirrored from its edge
-                for c0, c1, get in carry:
+                for c0, c1, get, _ in carry:
                     if c0 <= f <= c1:
                         full = get(f, full)
                 m = cv2.imread(str(SRC / clip / "people" / bp.name), cv2.IMREAD_GRAYSCALE)
                 under = chain_fixed(b, m, shifts[i], tint) if shifts is not None else b  # what LTX's people go over
                 if own_parts is not None:  # Blender's people and LTX's own, together
-                    start, om = [p for p in own_parts if p[0] <= f][-1]
-                    o = cv2.resize(om[min(f - start, len(om) - 1)].astype(np.uint8) * 255, (W, 1056),
-                                   interpolation=cv2.INTER_NEAREST)
+                    o = own_at(f)
+                    for c0, c1, get, spec in carry:  # her outline carried with her picture (production log 121), but
+                        if c0 <= f <= c1:            # only where the frame's own outline or Blender's has her too
+                            moved = get(f, own_full(o), pics={a: own_full(own_at(a)) for _, a in spec["anchors"]},
+                                        plain=True)[12:1068, :, 0]
+                            o = np.minimum(moved, np.maximum(o, m[12:1068]))
+                    # only within OWN_NEAR px of Blender's people: SAM's outline strays onto LTX's lit band (51f's
+                    # cymbal at 262, 171 px off; production log 121)
+                    o = np.minimum(o, grown((m > 127).astype(np.uint8) * 255, OWN_NEAR)[12:1068])
                     m = m.copy()
                     m[12:1068] = np.maximum(m[12:1068], o)
                 if HYB["clips"].get(clip, {}).get("comp_mask") == "edge":
                     m = edge_parts(m)
-                m = grown((m > 127).astype(np.uint8) * 255, GROW).astype(np.float32) / 255
-                m = cv2.GaussianBlur(m, (0, 0), FEATHER)[..., None]
+                grow, feather = HYB["clips"].get(clip, {}).get("edge", (GROW, FEATHER))
+                m = grown((m > 127).astype(np.uint8) * 255, grow).astype(np.float32) / 255
+                m = cv2.GaussianBlur(m, (0, 0), feather)[..., None]
                 c = (full * m + under * (1 - m)).round().astype(np.uint8)
                 cv2.imwrite(str(dest / bp.name), c)
                 row = np.hstack([cv2.resize(x, (640, 360), interpolation=cv2.INTER_AREA) for x in (b, full, c)])

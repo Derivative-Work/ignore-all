@@ -695,3 +695,19 @@ All of these are four takes a shot, as the plan's M4 row asks.
 - **A look change:** in those frames the people don't move on their own beyond Blender's motion: no breath, no small
   turn that Codex didn't animate. In the whips that can't be seen. In 22 the owner sits still, seen from behind.
 - **Left to the human:** whether it holds, on `review/m4/hybrid_carry_ab.mp4` and `review/m4/hybrid_22_hair_ab.mp4`.
+
+## 46. 2026-12-25 — 51f's probe gets a glass window, so the watch can reflect in it (human interventions 45)
+
+- **Asked:** "make it so that the reflection of the pocket watch is shown on the probe".
+- **Found by Codex (m4_19; production log 121):** the watch already took glossy rays; the series' probe has no window
+  to reflect it. At frame 300, rough chrome covered 68% of the lens's aperture, the lit iris 21% and the lens itself
+  only 9%, so the watch came back faint and blurred to nothing.
+- **Done, for 51f only** (`blender/lib/gr_reprise_glass.py`, called from `blender/restage_51.py`): a curved glass window
+  fitted inside the bezel (IOR 1.52, roughness 0.014, its inner face ground over the LED), a polished silvered
+  surround (roughness 0.05), and the stage bounce let back into the gold's reflections with the probe excluded from that
+  light. No cards, no added emission. The series' probe kit (`~/Projects/meta/kits/probe`) is not touched, and no other
+  shot changes.
+- **A look change:** in 51f the lens is a clear dark window with sharp reflections (the watch's gold back and chain, and
+  her stand-in's sleeve and hand), where it was smoky chrome. The bezel, the LED and the shell are as before. The arm
+  in the glass is Blender's stand-in, with a dark cuff where LTX's sleeve has three buttons.
+- **Left to the human:** whether the window holds beside the probe in its other shots (`docs/plan.md` question 56).

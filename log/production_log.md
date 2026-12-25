@@ -3458,3 +3458,100 @@ on the CPU.
   `review/m4/hybrid_51f_heads_n44.jpg` (her head at 221 to 256, the old take, the four new ones, Blender's) and
   `review/m4/hybrid_55_takes_n44.jpg` (the man at bottom right, 54's last frame beside 55's takes).
 - `docs/plan.md`: the M4 row, a fourth look under question 52, and question 55 (the soft edges).
+
+## 121. 2026-12-25 — 51's watch cut carried by Blender's motion, and the watch in the probe's glass (human interventions 45)
+
+The human's two notes on 51 after the fourth look. The composites on the CPU; the reflection is Codex's (m4_19), on
+the GPU through `scripts/codex_gpu.sh`.
+
+- **51f: "the same flicker artifact that was affecting the fast camera moves from earlier".**
+  - Measured (`scratch/n43/flicker.py 51f s105-own`): through the push-in (3 to 4.6 px a frame at half size) her picture
+    changes 2.86 a frame once Blender's motion is taken out, against Blender's own 1.03 (the one-key take before it,
+    2.56). The same fault as 3, 25 and 35, mended the same way (decisions 45): carried by Blender's motion from anchors
+    10 to 20 frames apart, `config/hybrid.json` 51f `"carry"`, frames 201 to 288 (after 288 her arm has left the frame).
+  - `scripts/m4_hybrid.py`, for 51f only:
+    - `carried()` gains `"inside": true`: what each anchor's frame shows ramps from 0 at its edge to 1 40 px in, never
+      softened outward, and LTX's own frame fills only what no anchor shows. Without it, where one anchor ran out of
+      picture in the push-in, LTX's own frame took that anchor's share of the mix.
+    - `get()` takes `pics` and `plain`, so her SAM outline at each anchor is carried the same way as her picture. In
+      `_comp()` the carried outline counts only where the frame's own outline or Blender's has her too, and LTX's own
+      outline is kept within `OWN_NEAR` (32) px of Blender's people.
+    - A clip's mask edge from `"edge": [grow, feather]` (default 8 and 6). 51f: 3 and 2, since her own outline now
+      covers where LTX draws her off Blender's, and the wider edge let LTX's lit band show round her.
+  - Eleven runs (`nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_hybrid.py comp 51f --seeds 105`, about
+    8 GB peak each; logs `scratch/n44/comp51f_carry*.log`). The first ten are in `archive/m4/51f_carry_tests/`
+    (README, with a table of each run's change, measure and fault). What they found:
+    - At 242 to 250 a pale grey band and a red line at the top left: anchor 262, 16 frames off, showed its jacket and
+      its frame's top edge at 24% weight where its picture ran out (`scratch/n44/stage246.png`). Mended by `inside` and
+      anchors closer together.
+    - LTX's own 251 draws a band member lit, red face and white shirt, where Blender has her chin
+      (`scratch/n44/ltx251.jpg`). Not used as an anchor. The take I sent last time showed only smudged red and skin
+      shapes there, mostly dark (`scratch/n44/bandman.jpg`); none of it shows in the pick.
+    - Weighting the two anchors as 1 / distance squared made no visible difference and a worse measure (1.56); reverted.
+    - At 253 a grey cymbal over her arm (Blender's is black) and at 263 LTX's lit drum rim under it: SAM's outline in
+      LTX's take strays onto the band (171 px off Blender's at 262), and the carried outline brought the anchors' cymbal
+      with it (`scratch/n44/blobs.jpg`, `own_vis.png`). Mended by the limit and the intersection above.
+    - At 201 to 209 key 201's band silhouette laid through her hair where LTX's take draws her hair
+      (`scratch/n44/c205.jpg`). The carry now starts from LTX's own 209.
+  - **The pick, run 11:** anchors LTX 209, LTX 221, key 241, LTX 262, LTX 273, LTX 284 →
+    `assets/gen/m4/hybrid/51f/s105-carry-own`. People change median 1.27 (95th 2.67) against Blender's 1.03, the
+    composite less Blender's 0.18; jitter median 0.16 px (the peaks, 9 to 27 px at 283 to 286, are the last strip of her
+    sleeve leaving the frame, where Blender's own measure jumps too); green beyond Blender's 65 px at 221, the probe's
+    dome LED under her sleeve's outline; 2 flash transitions in 24 frames. Seen (`scratch/n44/carry11_head.jpg`,
+    `carry11_sweep.jpg`): her hair, profile, sleeve and the band's silhouettes hold from 201 to 288. `config/picks.json`
+    `hyb_51f`: `s105-carry-own`.
+- **"Make it so that the reflection of the pocket watch is shown on the probe".**
+  - Found (`review/m4/51f_probe_before.jpg`, Blender's 51f frames 230 to 320): the probe's glass and shell reflect the
+    curtain, the band and her sleeve, but never the watch, even at 300 to 320 where it swings just in front of the lens.
+    Only 51f is affected: in the singing cut (78 to 200) the watch is LongCat's, to the left of the probe, and never
+    crosses the glass.
+  - 51f's beauty moved to `archive/m4/51f_beauty_no_reflection/` (README), so that the render makes every frame again.
+  - Codex m4_19, resuming the club session: brief `log/prompts/codex/m4_19_watch_reflection.md`, run
+    `scratch/codex/run_m4_19.sh` (Extra High, the auto-reviewer for `codex_gpu.sh` only; decisions 34), answer
+    `log/codex/m4_19_watch_reflection_answer.md`.
+  - **Codex's finding:** the watch already took glossy rays; the probe has no window to reflect it. At frame 300 rough
+    chrome covers 68% of the lens's aperture, the lit iris 21% and the lens itself 9%, so the watch came back faint and
+    blurred to nothing.
+  - **Codex's change, 51f only** (decisions 46): `blender/lib/gr_reprise_glass.py` (new; `crystal(take)`, called from
+    `blender/restage_51.py` for `views=51f`, with scratch-only `study=` switches for its tests): a curved glass window
+    inside the bezel (IOR 1.52, roughness 0.014, its inner face ground at 0.38 over the LED), a polished silvered
+    surround (roughness 0.05), the softboxes kept out of transmission, and the stage bounce made glossy-visible again
+    with the probe's meshes excluded from it by light linking. No cards or added emission. `blender/reflection_review.py`
+    (new) checks the frames against the archive and makes the sheet.
+  - Proofs at 640 (12 jobs, `scratch/glint_*`), then `scripts/codex_gpu.sh render glint_final blender/restage_51.py
+    views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f` (stopped at 590 s by the time limit Codex gave the
+    call, exit 143, after frame 306) and `glint_finish` (the same command; frames 307 to 325) →
+    `assets/gen/blender/m4/hybrid/51f/beauty/` (125 frames, 1920x1080, 128 samples). The 14 jobs: 1,360 s; GPU
+    44.8 Wh (peak 402 W, VRAM peak 4.5 GB), UPS 110.1 Wh (`log/render_logs/codex_glint_*`, `codex_gpu.tsv`). The
+    depth, ids and people passes were not rendered again (Codex compared 627 files by checksum).
+  - Codex's checks: watch to probe at least 153 mm, no collisions; the watch's glints at most three bright-dark changes
+    a second; 309 green pixels outside the LED's outline, all the LED reflected in the gold case or chain. The singing
+    plate (78 to 200) has Blender's watch only in its stand-in still and is not rendered again.
+  - Seen (`review/m4/51f_reflection.jpg`, `scratch/n45/refl_crops.jpg`): the watch's gold back and its chain show in the
+    glass beside the LED at 260, 290 and 310; at 300 and 320 the watch itself covers most of its reflection. Her
+    stand-in's sleeve and hand show in the glass, with a dark cuff where LTX's sleeve has three buttons. The lens now
+    reads as clear dark glass instead of smoky chrome; the bezel, the LED and the watch's own gold are as before. Against
+    the old beauty, her figure changed by a mean of 0.35 or less and at most 3% of the rest of the frame by over 30
+    levels; the frames run on smoothly across the restart at 306/307. Left to the human (`docs/plan.md` question 56).
+  - Brief `log/prompts/codex/m4_19_watch_reflection.md`; run `scratch/codex/run_m4_19.sh` (05:06 to 05:42; the
+    auto-reviewer approved its `codex_gpu.sh` calls); answer `log/codex/m4_19_watch_reflection_answer.md`; transcript
+    `scratch/codex/m4_19.jsonl`. It reports acting on no lyrics or card text.
+- **51f over the new beauty:** run 11's composite on the old beauty moved to
+  `archive/m4/51f_carry_tests/r11_old_beauty/`; `nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_hybrid.py comp
+  51f --seeds 105` → `assets/gen/m4/hybrid/51f/s105-carry-own` (6.9 GB peak; log `scratch/n45/comp51f.log`). People
+  change 1.26 (Blender's 1.04), less Blender's 0.19; jitter median 0.17 px; green beyond Blender's 66 px at 221 (the
+  LED); 1 flash transition in 24 frames.
+- **51 and the cut again:** 51's composite and the fourth look's cut (`m4_cut.mp4`, `m4_cut.txt`,
+  `m4_cut_51to55_1080p.mp4`) moved to `archive/m4/n44_cut/` (README). `nice scripts/capped.sh 14 .venv/bin/python -I
+  scripts/m4_composite.py comp 51 --seeds 102` (log `scratch/n45/comp51.log`): against the archived one, frames 1 to 200
+  and 326 to 438 are identical and 201 to 325 changed; frame 300 matches the hybrid scaled to 1280x720 (mean
+  difference 0.13). `nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_cut.py` → `review/m4/m4_cut.mp4` (8,895
+  frames, 157.7 MB) and `m4_cut.txt`, its list unchanged (log `scratch/n45/m4_cut121.log`).
+- **To send:** `scratch/n45/ab.py review/m4/n45_fixes_ab.mp4` (5.2 s, 1920x1080, 3.0 MB): 51f as sent beside the new
+  one, the bottom row at full resolution on her through the push-in, then on the probe's glass. And the cut's 51 to 55
+  at full size, two-pass x264 at 5 Mbps from 294.583 s for 39.042 s → `review/m4/m4_cut_51to55_1080p.mp4` (938 frames,
+  25.5 MB).
+- Contact sheets kept: `review/m4/51f_probe_before.jpg` (Blender's frames without the reflection) and
+  `review/m4/51f_reflection.jpg` (Codex's, before and after with the probe enlarged).
+- `docs/plan.md`: the M4 row, a fifth look under question 52, and question 56 (the watch in the glass).
+- `scripts/m4_hybrid.py` docstring and `config/hybrid.json` `_doc` name the new options.

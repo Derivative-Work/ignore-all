@@ -432,3 +432,32 @@
 2026-12-24T12:43:19-05:00	2026-12-24T12:54:07-05:00	0	reprise_sing2	blender/restage_51.py	job=reprise_sing2 views=sing out=assets/gen/blender/m4/plates/51/sing device=gpu
 2026-12-24T12:54:15-05:00	-	started	reprise_f2	blender/restage_51.py	job=reprise_f2 views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
 2026-12-24T12:54:15-05:00	2026-12-24T13:05:41-05:00	0	reprise_f2	blender/restage_51.py	job=reprise_f2 views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T05:10:44-05:00	-	started	glint_stock	blender/restage_51.py	job=glint_stock views=51f mode=beauty picks=260,290,300,310,320 spp=64 study=stock out=scratch/glint_stock device=gpu
+2026-12-25T05:10:44-05:00	2026-12-25T05:11:29-05:00	0	glint_stock	blender/restage_51.py	job=glint_stock views=51f mode=beauty picks=260,290,300,310,320 spp=64 study=stock out=scratch/glint_stock device=gpu
+2026-12-25T05:11:33-05:00	-	started	glint_without	blender/restage_51.py	job=glint_without views=51f mode=beauty picks=260,290,300,310,320 spp=64 study=without out=scratch/glint_without device=gpu
+2026-12-25T05:11:33-05:00	2026-12-25T05:12:18-05:00	0	glint_without	blender/restage_51.py	job=glint_without views=51f mode=beauty picks=260,290,300,310,320 spp=64 study=without out=scratch/glint_without device=gpu
+2026-12-25T05:13:10-05:00	-	started	glint_polish	blender/restage_51.py	job=glint_polish views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=polish out=scratch/glint_polish device=gpu
+2026-12-25T05:13:10-05:00	2026-12-25T05:13:57-05:00	0	glint_polish	blender/restage_51.py	job=glint_polish views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=polish out=scratch/glint_polish device=gpu
+2026-12-25T05:15:12-05:00	-	started	glint_cap	blender/restage_51.py	job=glint_cap views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glassseatgold out=scratch/glint_cap device=gpu
+2026-12-25T05:15:12-05:00	2026-12-25T05:15:59-05:00	0	glint_cap	blender/restage_51.py	job=glint_cap views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glassseatgold out=scratch/glint_cap device=gpu
+2026-12-25T05:16:13-05:00	-	started	glint_fog	blender/restage_51.py	job=glint_fog views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glassseatgold out=scratch/glint_fog device=gpu
+2026-12-25T05:16:13-05:00	2026-12-25T05:17:00-05:00	0	glint_fog	blender/restage_51.py	job=glint_fog views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glassseatgold out=scratch/glint_fog device=gpu
+2026-12-25T05:17:24-05:00	-	started	glint_clean	blender/restage_51.py	job=glint_clean views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glassseatgold out=scratch/glint_clean device=gpu
+2026-12-25T05:17:24-05:00	2026-12-25T05:18:11-05:00	0	glint_clean	blender/restage_51.py	job=glint_clean views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glassseatgold out=scratch/glint_clean device=gpu
+2026-12-25T05:18:36-05:00	-	started	glint_metal	blender/restage_51.py	job=glint_metal views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glassseat out=scratch/glint_metal device=gpu
+2026-12-25T05:18:36-05:00	2026-12-25T05:19:23-05:00	0	glint_metal	blender/restage_51.py	job=glint_metal views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glassseat out=scratch/glint_metal device=gpu
+2026-12-25T05:19:43-05:00	-	started	glint_link	blender/restage_51.py	job=glint_link views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glassseatlink out=scratch/glint_link device=gpu
+2026-12-25T05:19:43-05:00	2026-12-25T05:20:31-05:00	0	glint_link	blender/restage_51.py	job=glint_link views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glassseatlink out=scratch/glint_link device=gpu
+2026-12-25T05:21:33-05:00	-	started	glint_front	blender/restage_51.py	job=glint_front views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glass out=scratch/glint_front device=gpu
+2026-12-25T05:21:33-05:00	2026-12-25T05:22:20-05:00	0	glint_front	blender/restage_51.py	job=glint_front views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=glass out=scratch/glint_front device=gpu
+2026-12-25T05:23:13-05:00	-	started	glint_test	blender/restage_51.py	job=glint_test views=51f mode=beauty picks=201,205,210,215,220,225,230,235,240,245,250,255,260,265,270,275,280,285,290,295,300,305,310,315,320,325 spp=64 out=scratch/glint_test device=gpu
+2026-12-25T05:23:13-05:00	2026-12-25T05:24:50-05:00	0	glint_test	blender/restage_51.py	job=glint_test views=51f mode=beauty picks=201,205,210,215,220,225,230,235,240,245,250,255,260,265,270,275,280,285,290,295,300,305,310,315,320,325 spp=64 out=scratch/glint_test device=gpu
+2026-12-25T05:24:53-05:00	-	started	glint_witness	blender/restage_51.py	job=glint_witness views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=without out=scratch/glint_witness device=gpu
+2026-12-25T05:24:53-05:00	2026-12-25T05:25:40-05:00	0	glint_witness	blender/restage_51.py	job=glint_witness views=51f mode=beauty picks=230,260,290,300,310,320 spp=64 study=without out=scratch/glint_witness device=gpu
+2026-12-25T05:26:14-05:00	-	started	glint_proof	blender/restage_51.py	job=glint_proof views=51f mode=beauty picks=230,260,290,300,305,310,320 spp=64 out=scratch/glint_proof device=gpu
+2026-12-25T05:26:14-05:00	2026-12-25T05:27:03-05:00	0	glint_proof	blender/restage_51.py	job=glint_proof views=51f mode=beauty picks=230,260,290,300,305,310,320 spp=64 out=scratch/glint_proof device=gpu
+2026-12-25T05:27:16-05:00	-	started	glint_final	blender/restage_51.py	job=glint_final views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T05:27:16-05:00	2026-12-25T05:37:07-05:00	143	glint_final	blender/restage_51.py	job=glint_final views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T05:27:16-05:00	2026-12-25T05:37:07-05:00	killed	glint_final	blender/restage_51.py	job=glint_final views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T05:37:20-05:00	-	started	glint_finish	blender/restage_51.py	job=glint_finish views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T05:37:20-05:00	2026-12-25T05:40:10-05:00	0	glint_finish	blender/restage_51.py	job=glint_finish views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu

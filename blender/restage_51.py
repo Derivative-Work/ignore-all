@@ -237,6 +237,17 @@ def run(opts):
     if proof:
         opts.update(width='640',spp=opts.get('spp','12'))
     take=Reprise(opts)
+    # Scratch-only controls separate the watch's glossy contribution
+    # from the transmitted LED and the foreground pass of the dial.
+    study=opts.get('study','')
+    if study:
+        assert proof and view=='51f' and opts['mode']=='beauty'
+        assert study in ('stock','stock_without','without')
+    if view=='51f' and not study.startswith('stock'):
+        from gr_reprise_glass import crystal
+        crystal(take)
+    if study.endswith('without'):
+        for obj in take.timepiece:obj.visible_glossy=False
     folder=out/('motion' if view=='sing' else 'beauty')
     folder.mkdir(exist_ok=True,parents=True)
     frames=list(map(int,opts['picks'].split(','))) if proof else range(lo,hi+1)
