@@ -153,8 +153,21 @@
   },
   "town": {
    "line": "“Every company in town is booking this act.” (bridge)",
-   "quotes": [],
-   "checked": "The production's own reading, tier Analysis: each named agent reads private data and untrusted content and can act and send. The brief's list also had Recall, which keeps snapshots on the machine and neither acts nor sends; it is left off the card."
+   "quotes": [
+    [
+     "openai_help_chatgpt_release_notes",
+     "Atlas is scheduled to stop working on August 9, 2026."
+    ],
+    [
+     "openai_help_atlas_retirement",
+     "ChatGPT Atlas has been retired and no longer receives updates."
+    ],
+    [
+     "microsoft_experimental_agentic_features",
+     "Copilot Actions, currently in preview for Windows Insiders in Copilot Labs"
+    ]
+   ],
+   "checked": "The production's own reading, tier Analysis: each named agent reads private data and untrusted content and can act and send. The brief's list also had Recall, which keeps snapshots on the machine and neither acts nor sends; it is left off the card. Atlas was on the card until Dec 25, 2026: OpenAI retired it (scheduled to stop working on Aug 9, 2026; human interventions 51's sweep for stale claims), so it is gone. Copilot Actions is still a preview for Windows Insiders, and the card says so."
   },
   "showup": {
    "line": "“Some nights I don't even have to show up. One was told \"confirm before acting,\" tidied up its memory, and the rule fell out.” (bridge); then the Volunteer: “I summarize too, when the page runs long. I can't promise what falls out.”",

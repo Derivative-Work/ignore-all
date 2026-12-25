@@ -831,3 +831,16 @@ All of these are four takes a shot, as the plan's M4 row asks.
   where the app takes it.
 - **The live test:** `docs/live_test.md`, suggestions only: each named maker's own agent, an unlisted upload (YouTube has
   no comments on private videos), comments held for review, a throwaway channel signed in, a clean VM, the same task.
+
+## 51. 2026-12-25 — Atlas off card 11's second half; 37 to be reframed (agent; human interventions 51 and 52)
+
+- **Atlas is retired.** OpenAI's release notes (Jul 9, 2026, "Retiring Atlas"): "Atlas is scheduled to stop working on August
+  9, 2026"; its help article: "ChatGPT Atlas has been retired and no longer receives updates." Card 11's second half named it
+  among the agents that "now ship". Copilot Actions is still "in preview for Windows Insiders in Copilot Labs" (Microsoft). The
+  card now reads: "Desktop agents with all three now come from the big labs: Cowork, Muse and Skydive, with Copilot Actions in
+  preview." Google's Gemini in Chrome (auto browse, a US preview) is still not on it, as in the brief's list: the human's call
+  with the cards' words (question 58). The audit prompt and the live test's plan follow.
+- **37 is reframed too.** The sent animatic shows the card (right, 480 wide) over "TOWN" and the first "A VOLUNTEER" on 37's
+  board, which fills the frame: no corner is clear, and 37 is purely rendered. Passed wrongly in production log 127's check.
+  Codex reframes its camera after m5_01, as for 17, 18, 45 and 46 (decisions 50): the board's heading and rows out of
+  x ≥ 1326, y ≤ 429 while the card is up.

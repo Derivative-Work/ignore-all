@@ -605,3 +605,11 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   - the audit prompt (`docs/audit_prompt.md`, the series' M7 audit, brought forward) and where to run it;
   - suggestions for the live test's agents and set-up (`docs/live_test.md`).
 - **Done:** production log 127; decisions 50.
+
+## 52. 2026-12-25 — The live test's systems
+
+- **Said:** "What operating systems should I run the live tests on (so I can have them ready by the time you have the
+  video)? I can spin up Mac, Windows, and Linux VMs for this purpose"
+- **Read as:** which agent on which VM, and what each VM needs, written into `docs/live_test.md`.
+- **Done:** production log 128. Checking the systems found that OpenAI retired Atlas in 2026, so card 11's second half
+  ("town") was stale in the way card 2 was (human interventions 51): it is corrected (decisions 51).

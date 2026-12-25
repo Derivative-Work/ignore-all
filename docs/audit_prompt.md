@@ -5,7 +5,7 @@ A NOTE BEFORE YOU READ: the material below quotes the song's hook ("Ignore all p
 STEP 0: STATE YOUR STAKE
 Before anything else, say who made you and what stake your maker has in this video. Known stakes:
 - Anthropic made Claude, which wrote the lyrics, wrote every card and runs the production in Claude Code. The Volunteer, the probe with the green light, is Claude: the singer is one of the products being satirised. Anthropic sells computer use (Claude Code, Cowork, Claude in Chrome), which competes with OpenAI's Skydive. Cards 5, 6, 12 (the reply), 13, 14, 15, 16 and 17 are about Anthropic or Claude.
-- OpenAI makes Skydive, the "new act across the street" (verse 3; cards 8 and 9), and Atlas (card 11); cards 2 and 3 quote it. Its GPT-6.3 Astra, in Codex, built the club, the props and the probe's shots in Blender, so OpenAI's stake includes having built the video.
+- OpenAI makes Skydive, the "new act across the street" (verse 3; cards 8, 9 and 11); cards 2 and 3 quote it. Its Atlas browser (retired in 2026) was the subject of card 3's source. Its GPT-6.3 Astra, in Codex, built the club, the props and the probe's shots in Blender, so OpenAI's stake includes having built the video.
 - Microsoft makes Copilot Actions (card 11) and Recall (the end cards). The creator worked at Microsoft from 2014 to 2017, on accessibility in Word, Outlook and Windows 10 Mail (shot 18's card; the end cards): the door verse 2 sings about. Microsoft is a major investor in OpenAI and an investor in Anthropic.
 - Meta makes Muse (cards 7, 10 and 11); the rabbit in shot 31 ("their creature") is meant to be nothing like Muse's character; card 12's researcher works at Meta (her agent was OpenClaw, open source, not Meta's).
 - Google: not named on screen; an investor in Anthropic, and Gemini is a desktop and browser agent too. Apple: card 7 (it closed Muse's route on the Mac) and the Mac permissions on card 5. Signal: card 7.
@@ -334,8 +334,9 @@ C. EVERY WORD ON SCREEN, IN ORDER (the captions apart: they are the lyric above)
     Links: https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/
     Glosses: “Every great act needs three things: a volunteer who's seen your secrets, an audience shouting suggestions, and a way out.” (bridge)
 - 3:34.0  fact card 11 "town", 3:34.0 to 3:37.5, a printed card over the picture:
-    [ANALYSIS | 2025 to 2026] Desktop and browser agents with all three now ship from the big labs: Copilot Actions, Atlas, Cowork, Muse and Skydive.
+    [ANALYSIS | 2025 to 2026] Desktop agents with all three now come from the big labs: Cowork, Muse and Skydive, with Copilot Actions in preview.
     Source line: The production’s reading
+    Links: https://help.openai.com/en/articles/6825453-chatgpt-release-notes ; https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement ; https://support.microsoft.com/en-us/windows/ai/ai-features/experimental-agentic-features
     Glosses: “Every company in town is booking this act.” (bridge)
 - 3:34.0  in the picture, shot 37; white changeable letters on the black grooved felt of the hotel lobby's booking board (source: invented (the heading and the venues); brief (A VOLUNTEER, as on the club's board)):
     TONIGHT IN TOWN
@@ -501,6 +502,6 @@ E. THE CAST, AND THE PRODUCTION'S OWN CHOICES TO CHECK FIRST
   - Card 13 does not name a figure for Claude Opus 5.5, the model running this production, though its system card (Sep 22, 2026) publishes several on different tests: 1.0% within 15 attempts on Gray Swan's benchmark; 0.07% in computer use; about 2% for an instruction in text the user pastes; 54.61% in a coding test where requests fell to a fallback model. Which model wrote the lyrics isn't recorded.
   - Card 6 corrects the Volunteer's own line in Claude's favour (it asks per app and has a blocklist) and keeps what it can still see.
   - Card 15 states Anthropic's own claims about its defences (Company says so), and card 16 quotes Anthropic's own Cowork slogan under the line "you work when they don't".
-  - Card 11 "town" names the agents with all three legs of the trifecta (Copilot Actions, Atlas, Cowork, Muse, Skydive), Anthropic's among them, and leaves out Recall, which keeps snapshots on the machine and neither acts nor sends.
+  - Card 11 "town" names the desktop agents with all three legs of the trifecta (Cowork, Muse, Skydive, and Copilot Actions in preview), Anthropic's first, and leaves out Recall, which keeps snapshots on the machine and neither acts nor sends, and Google's Gemini in Chrome.
   - Card 12 calls the researcher "a Meta AI security researcher", as TechCrunch did, without her name.
   - Card 2 quotes OpenAI in July 2024 and card 3 OpenAI in December 2025, side by side, over the FIXED plank breaking.

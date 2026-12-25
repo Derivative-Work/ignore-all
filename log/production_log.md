@@ -3916,3 +3916,24 @@ Human interventions 51 (M5's gate note, not yet its answer). Decisions 50 has th
   in it (the tangerine line stays cut off); the blacklight card's text is there, marked as material under review.
 - **The live test's plan:** `docs/live_test.md`, suggestions for the human. YouTube's help says comments are not available on
   private videos (https://support.google.com/youtube/answer/9293636), so the plan says unlisted.
+
+## 128. 2026-12-25 — The live test's systems; Atlas off card 11's second half
+
+Human interventions 52; decisions 51.
+
+- **Systems:** each agent's system, plan and region from the saved pages (Skydive: Mac from Dec 14, Windows from Dec 18,
+  `openai_2026-12-14_meet_skydive`, `openai_help_skydive`; Claude's computer use: macOS and Windows,
+  `anthropic_help_computer_use_cowork`; Muse's cloud VM, `meta_muse_security`) and web searches (Gemini in Chrome: Windows,
+  macOS and Chromebook Plus, US, auto browse for AI Pro and Ultra; Copilot Actions: Windows Insiders only; Muse's Mac app and its
+  countries, as reported; Claude in Chrome on Linux: bug reports only). A web-fetch subagent read OpenAI's release notes,
+  its Atlas help article, Wikipedia and WindowsForum on Atlas's end.
+- **Saved:** `node scripts/fetch_page.mjs <url> docs/sources/<name>` for `openai_help_chatgpt_release_notes`,
+  `openai_help_atlas_retirement` and `microsoft_experimental_agentic_features`; `docs/sources/index.json` describes them.
+- **Card 11's second half:** `config/cards.json` "town" reworded; `docs/sources/checks.json` gives its three quotes.
+  `.venv/bin/python -I scripts/sources.py` → `docs/sources.md`: "20 cards, 54 quotes checked". Measured again (480 x 335,
+  `scratch/m5/place/measure.py own`) and drawn over 37 (`ov_final_11b_town.jpg`): it covers the board's top right, as the
+  sent animatic shows (`scratch/m5/place/anim_37.jpg`, from `review/m5/animatic.mp4` at 216 s). 37 goes to Codex next.
+- **`docs/live_test.md`:** the agents table by VM (Mac: Cowork, Claude in Chrome, Skydive, ChatGPT's browser, Muse;
+  Windows 11 Insider: Copilot Actions, Gemini in Chrome, Skydive again; Linux: OpenClaw), with plans and regions, and what
+  each VM needs. Atlas is replaced by ChatGPT's built-in browser.
+- **`docs/audit_prompt.md`:** `.venv/bin/python -I scripts/audit_prompt.py`, 507 lines, 57,403 characters, without Atlas.

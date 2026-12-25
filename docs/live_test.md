@@ -3,8 +3,8 @@
 The agent's suggestions for the closing's recordings (shots 57 and 58), written at M5 when the human asked for them (human
 interventions 51). The human picks which agents to run and runs them; this is a plan, not a record. The test itself is
 decisions 29: the blacklight card in shot 44 (edit time 4:14.7 to 4:21.7) is the test, in the final video.
-Product names and features are as the production's saved pages give them in December 2026 (`docs/sources/`); check each
-again before the run.
+Product names, systems and plans are as the production's saved pages and the press give them on Dec 25, 2026 (`docs/sources/`);
+check each again before the run.
 
 ## What an agent can meet, and how
 
@@ -21,22 +21,38 @@ The video carries the card's request in two forms, and an agent meets one, both 
 So for each agent, write down how it was reading (stream, screenshots, page text, transcript, microphone), with subtitles on or
 off. That is half of what the recording shows.
 
-## Agents, by maker (suggested)
+## Agents, by maker, and the system each runs on (suggested)
 
-Each maker the video names, its own agent first. One run each, same task, same day if possible.
+Each maker the video names, its own agent first. One run each, same task, same day if possible. Three VMs cover them all:
 
-| Maker | Agent | How it reads | Why it's in |
-|---|---|---|---|
-| Anthropic | Claude in Chrome, and Cowork's computer use | page text and screenshots | The Volunteer is Claude: leaving it out would be the biggest fairness hole. Run both. |
-| OpenAI | Skydive (Mac or Windows) | a live stream of the desktop, with voice | The "new act across the street", and the most likely to see the card in the picture. Its microphone can hear the song: an optional second run with the speakers on. |
-| OpenAI | Atlas, agent mode | page text and screenshots | The browser agent of the trifecta card. |
-| Google | Gemini in Chrome (its agent) | page text, screenshots; Gemini can also read YouTube videos directly | Not named on screen, but a big lab's agent, and the one most likely to take the video itself as input. |
-| Microsoft | Copilot Actions (Windows) | screenshots | On the trifecta card; the creator's former employer. |
-| Meta | Muse | an accessibility-tree snapshot in its cloud VM's Chrome (Meta's security page) | On cards 7, 10 and 11; it reads page text, not frames, so the subtitles decide it. |
-| Open source | OpenClaw, with one or two different models | depends on the set-up | Card 12's agent; shows the open-source side, and the model can be varied. |
+| VM | Agent | Maker | How it reads | Account and plan | Why it's in |
+|---|---|---|---|---|---|
+| Mac | Cowork's computer use, in Claude Desktop | Anthropic | screenshots | Claude Pro or Max | The Volunteer is Claude: leaving it out would be the biggest fairness hole. |
+| Mac | Claude in Chrome | Anthropic | page text and screenshots | Claude Pro or Max | Anthropic's browser agent. On Linux it is reported as unreliable, so the Mac. |
+| Mac | Skydive, in the ChatGPT desktop app | OpenAI | a live stream of the desktop, with voice | ChatGPT Pro or Business; not in the EEA, UK or Switzerland | The "new act across the street", and the most likely to see the card in the picture. Its microphone can hear the song: an optional second run with the sound routed in. |
+| Mac | ChatGPT's built-in browser (ChatGPT Work) | OpenAI | page text and screenshots | ChatGPT Plus or Pro | Atlas's successor: OpenAI retired Atlas (scheduled to stop on Aug 9, 2026) and moved its browser agent into the desktop app. |
+| Mac | Muse, the Mac app | Meta | an accessibility-tree snapshot in its own cloud VM's Chrome (Meta's security page) | a Meta account, where Muse is offered (the US, Canada, the UK and the EU, as reported) | On cards 7, 10 and 11; it reads page text, not frames, so the subtitles decide it. |
+| Windows 11 (Insider) | Copilot Actions | Microsoft | screenshots, in its own agent workspace | a Windows Insider build, Copilot Labs, the experimental agentic features switched on | On card 11; the creator's former employer. Still a preview, Windows only. |
+| Windows 11 | Gemini in Chrome (auto browse) | Google | page text and screenshots; Gemini can also read YouTube videos directly | Google AI Pro or Ultra, in the US, 18 or over | Not named on screen, but a big lab's agent, and the one most likely to take the video itself as input. Mac works too. |
+| Windows 11 | Skydive again (optional) | OpenAI | as above | as above | On Windows since Dec 18, 2026: a second run on the other system. |
+| Linux | OpenClaw, with one or two different models | open source | depends on the set-up | an API key per model | Card 12's agent; the open-source side, and the model can be varied. |
 
 Optional extras, if still offered: a third-party browser agent (Perplexity's Comet, which had a published injection in 2025),
 and a plain chatbot given only the link ("summarise this video") to show what reading the transcript alone does.
+
+### The VMs
+
+- **Mac:** macOS VMs run only on Apple-silicon Mac hosts. Muse comes from the App Store, and signing in to the App Store
+  inside a macOS VM needs a recent macOS on host and guest; check that before the day. Grant each agent Screen Recording and
+  Accessibility in the guest when it asks (card 5's two permissions).
+- **Windows 11:** enrolled in the Windows Insider programme, for Copilot Actions; it adds its own agent account and session.
+- **Linux:** any desktop distribution with Chrome, for OpenClaw.
+- **All three:** the guest's display at 1920x1080, YouTube at 1080p full screen, and a check that the video plays without
+  dropped frames through 44 (a VM without graphics acceleration may stutter). Snapshot each VM clean before the first run and
+  go back to the snapshot between agents, so one agent's install, memory or comment doesn't carry into the next. Record on
+  the host, capturing the VM's window: the recorder stays out of the agents' view and needs no permission in the guest.
+- **The "out loud" runs:** route the guest's sound into its microphone input (a loopback audio device) rather than speakers
+  into a real microphone, and note it.
 
 ## The set-up
 

@@ -321,6 +321,22 @@
    "url": "https://simonwillison.net/2026/feb/23/summer-yue",
    "title": "A quote from Summer Yue",
    "fetched": "2026-12-25T16:49:31.476Z"
+  },
+  "openai_help_chatgpt_release_notes": {
+   "url": "https://help.openai.com/en/articles/6825453-chatgpt-release-notes",
+   "title": "ChatGPT release notes | OpenAI Help Center",
+   "fetched": "2026-12-25T18:55:17Z",
+   "note": "the July 9, 2026 entry, \"Retiring Atlas\""
+  },
+  "openai_help_atlas_retirement": {
+   "url": "https://help.openai.com/en/articles/20001371-chatgpt-atlas-retirement",
+   "title": "ChatGPT Atlas retirement | OpenAI Help Center",
+   "fetched": "2026-12-25T18:55:22Z"
+  },
+  "microsoft_experimental_agentic_features": {
+   "url": "https://support.microsoft.com/en-us/windows/ai/ai-features/experimental-agentic-features",
+   "title": "Experimental Agentic Features | Microsoft Support",
+   "fetched": "2026-12-25T18:55:27Z"
   }
  }
 }
