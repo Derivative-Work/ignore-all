@@ -7,9 +7,11 @@ Each shot goes to remotion/public/gen/shots/s<id>.mp4 at 960x540, every frame a 
 frame, without sound, exactly the shot's frames (a source that is short holds its last frame, as the cut did, and the
 index says so). Shot 18 stages only its door (the photo and the X-ray are laid in Remotion, from
 remotion/public/gen/real/: copies of assets/capture/shot18/). The shots made in code (1, 56, 57, 59) are not staged.
-Usage: .venv/bin/python -I scripts/m5_stage.py [shot id ...]   (no ids: every shot; a staged file newer than its
+Usage: .venv/bin/python -I scripts/m5_stage.py [--hd] [shot id ...]   (no ids: every shot; a staged file newer than its
 source with the right length is kept)  ->  remotion/public/gen/shots/, remotion/public/gen/real/, remotion/public/gen/edit.wav
 (the edit's sound), timing/m5_sources.json
+--hd stages the same sources at 1920x1080 in remotion/public/gen/shots1080/ instead, for the live test's upload
+(scripts/livetest_upload.sh; human interventions 53), and leaves timing/m5_sources.json as it is.
 """
 import json
 import shutil
@@ -25,7 +27,11 @@ import m4_cut  # noqa: E402
 ROOT = cut.ROOT
 OUT = ROOT / "remotion/public/gen/shots"
 REAL = ROOT / "remotion/public/gen/real"
-W, H = 960, 540
+HD = "--hd" in sys.argv
+if HD:
+    sys.argv.remove("--hd")
+    OUT = ROOT / "remotion/public/gen/shots1080"
+W, H = (1920, 1080) if HD else (960, 540)
 CODE = {"1": "the advisory card, in code", "56": "black: the cut mid-word", "57": "a placeholder for the live test's recordings",
         "59": "the end cards, in code"}
 
@@ -85,6 +91,8 @@ def main():
         if got != n:
             raise SystemExit(f"shot {i}: staged {got} frames, not {n}")
         print(f"{i:>3}  {n:4d} f  {label}  ({have} in {Path(d).relative_to(ROOT)})", flush=True)
+    if HD:
+        return
     (ROOT / "timing/m5_sources.json").write_text(json.dumps(
         {"_doc": "What each shot of the animatic shows (scripts/m5_stage.py): its source folder, what it is, the shot's "
                  "frames and how many the source has.", "shots": index}, indent=1) + "\n")

@@ -18,10 +18,14 @@ const MODERN = new Set(['57', '59']); // after the reel runs out: no film look
 const fill: React.CSSProperties = {width: W, height: H, objectFit: 'cover'};
 const R = CARDS.real_18;
 
+/** Where the staged pictures are: gen/shots (960x540, the animatic) or gen/shots1080 (the live test's upload). */
+const ShotsDir = React.createContext('gen/shots');
+
 /** A staged picture: the shot's own frames. */
-const Picture: React.FC<{id: string}> = ({id}) => (
-  <AbsoluteFill><OffthreadVideo src={staticFile(`gen/shots/s${id}.mp4`)} muted style={fill} /></AbsoluteFill>
-);
+const Picture: React.FC<{id: string}> = ({id}) => {
+  const dir = React.useContext(ShotsDir);
+  return <AbsoluteFill><OffthreadVideo src={staticFile(`${dir}/s${id}.mp4`)} muted style={fill} /></AbsoluteFill>;
+};
 
 /** A still moved from one crop to another over its time: crops are [x, y, width] in the still's pixels, 16:9. */
 const Moving: React.FC<{src: string; size: [number, number]; from: number[]; to: number[]; frames: number}> = ({src, size, from, to, frames}) => {
@@ -62,12 +66,13 @@ export const ShotBody: React.FC<{shot: any}> = ({shot}) => {
 
 const LAST_FILM = SHOTS['57'].start_frame as number;
 
-export const Edit: React.FC<{audio?: boolean; captions?: boolean}> = ({audio = true, captions = true}) => {
+export const Edit: React.FC<{audio?: boolean; captions?: boolean; shots?: string}> = ({audio = true, captions = true, shots: dir = 'gen/shots'}) => {
   const frame = useCurrentFrame();
   const shots = MAP.shots as any[];
   const film = shots.filter((s) => !MODERN.has(s.id));
   const modern = shots.filter((s) => MODERN.has(s.id));
   return (
+    <ShotsDir.Provider value={dir}>
     <AbsoluteFill style={{backgroundColor: '#000'}}>
       <Fonts />
       {frame < LAST_FILM ? (
@@ -85,6 +90,7 @@ export const Edit: React.FC<{audio?: boolean; captions?: boolean}> = ({audio = t
       {captions ? <Caption t={frame / FPS} /> : null}
       {audio ? <Audio src={staticFile('gen/edit.wav')} /> : null}
     </AbsoluteFill>
+    </ShotsDir.Provider>
   );
 };
 

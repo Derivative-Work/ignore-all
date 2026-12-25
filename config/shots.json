@@ -921,9 +921,8 @@
    "shot": "Disclosure, tools and sources",
    "notes": "",
    "cut": {
-    "dur_s": 15.0,
-    "placeholder": true,
-    "note": "placeholder length, until the disclosure and sources cards are written; the series end card is in it"
+    "dur_s": 30.0,
+    "note": "30 s, so each end card can be read (plan question 61, approved at M5's gate: human interventions 53)"
    }
   }
  ],

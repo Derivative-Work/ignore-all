@@ -613,3 +613,19 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Read as:** which agent on which VM, and what each VM needs, written into `docs/live_test.md`.
 - **Done:** production log 128. Checking the systems found that OpenAI retired Atlas in 2026, so card 11's second half
   ("town") was stale in the way card 2 was (human interventions 51): it is corrected (decisions 51).
+
+## 53. 2026-12-25 — M5's gate passed; Gemini on card 11; the cards in the live test; the audit doc
+
+- **Said:** "57-64: your suggestions are fine. Yes, put Gemini on card 11. Put the fact cards in the live-test. I'm still
+  setting up the VMs, so keep going without the live-test results for now. Also update the audit doc with what you've
+  found so far, keeping in mind that I'll use the live-test video for it."
+- **On:** `review/m5/animatic_ids_small.mp4` and `review/m5/cards.jpg` (production log 130) and the agent's message naming
+  its picks for questions 57 to 64.
+- **Read as:** every pick stands: 57 (the timing) and 58 (the cards' words) approved, which is M5's gate; 59 a (card 13
+  names no figure); 60 the tight photo; 61 the end cards at 30 s; 62 the title kept; 63 a and 64 a (cards 11 and 14 as
+  they are). Gemini in Chrome goes on card 11's second half. The live test's upload is made again with the fact cards in;
+  the agent also puts in the film look, 18's X-ray and photo and the end cards, as the edit has them (decisions 52). The
+  audit prompt is written for that video and says what the production has found and fixed. M6 starts; the live test's
+  recordings (57, 58) wait for the human. Questions 47 to 51 (the new faces, 15b's near-touch, the stole, 33's coupe, the
+  ticks) were not among those answered and go to M6's gate.
+- **Done:** production log 131; decisions 52; `docs/plan.md`.

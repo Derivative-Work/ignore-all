@@ -164,10 +164,14 @@
     ],
     [
      "microsoft_experimental_agentic_features",
-     "Copilot Actions, currently in preview for Windows Insiders in Copilot Labs"
+     "an experimental feature called Copilot Actions available to Windows insiders in Copilot Labs"
+    ],
+    [
+     "google_help_chrome_auto_browse",
+     "Gemini in Chrome working as an agent is an experimental feature."
     ]
    ],
-   "checked": "The production's own reading, tier Analysis: each named agent reads private data and untrusted content and can act and send. The brief's list also had Recall, which keeps snapshots on the machine and neither acts nor sends; it is left off the card. Atlas was on the card until Dec 25, 2026: OpenAI retired it (scheduled to stop working on Aug 9, 2026; human interventions 51's sweep for stale claims), so it is gone. Copilot Actions is still a preview for Windows Insiders, and the card says so."
+   "checked": "The production's own reading, tier Analysis: each named agent reads private data and untrusted content and can act and send. The brief's list also had Recall, which keeps snapshots on the machine and neither acts nor sends; it is left off the card. Atlas was on the card until Dec 25, 2026: OpenAI retired it (scheduled to stop working on Aug 9, 2026), so it is gone. Copilot Actions (Windows Insiders) and Gemini in Chrome's auto browse (US and India, paid plans) are both called experimental by their makers; Gemini was added at the human's word (human interventions 53)."
   },
   "showup": {
    "line": "“Some nights I don't even have to show up. One was told \"confirm before acting,\" tidied up its memory, and the rule fell out.” (bridge); then the Volunteer: “I summarize too, when the page runs long. I can't promise what falls out.”",

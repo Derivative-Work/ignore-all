@@ -2,7 +2,7 @@
  "nofallback": {
   "master": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
   "out": "edit/audio/ignore-all-edit-nofallback.wav",
-  "dur_s": 370.625,
+  "dur_s": 385.625,
   "before_gain": {
    "lufs_i": -16.4,
    "lra": 6.2,
@@ -18,7 +18,7 @@
  "unfiltered": {
   "master": "audio/mix/ignore-all-mono.wav",
   "out": "edit/audio/ignore-all-edit-unfiltered.wav",
-  "dur_s": 370.625,
+  "dur_s": 385.625,
   "before_gain": {
    "lufs_i": -16.4,
    "lra": 6.2,

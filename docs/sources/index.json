@@ -337,6 +337,16 @@
    "url": "https://support.microsoft.com/en-us/windows/ai/ai-features/experimental-agentic-features",
    "title": "Experimental Agentic Features | Microsoft Support",
    "fetched": "2026-12-25T18:55:27Z"
+  },
+  "google_help_chrome_auto_browse": {
+   "url": "https://support.google.com/chrome/answer/16821166?hl=en",
+   "title": "Ask Gemini in Chrome to complete tasks for you with auto browse - Computer - Google Chrome Help",
+   "fetched": "2026-12-25T20:02:31Z"
+  },
+  "google_chrome_ai_innovations": {
+   "url": "https://www.google.com/chrome/ai-innovations/",
+   "title": "AI in Chrome: help right where you need it",
+   "fetched": "2026-12-25T20:02:38Z"
   }
  }
 }

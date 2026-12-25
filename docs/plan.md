@@ -11,8 +11,8 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | M2 | **Done** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Passed 2026-12-20 (human interventions 7) | FLUX.2 [dev], the lip-sync model, Blender |
 | M3 | **Gate passed** 2026-12-22 (human interventions 20; decisions 29). Every set and every probe shot is built and approved; the words for the seven places are in (decisions 24; production log 39 to 53). Left before M4's plates (decisions 29): the fixes the gate's questions named, 21's tabs as the verse's list, the club's TV in static once the probe has left it, 44 held to "files" with 45 retimed, and the band playing wherever it is seen (human interventions 21) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Passed 2026-12-22 (human interventions 20) | Blender |
 | M4 | **Gate passed** 2026-12-25 (human interventions 50; production log 54 to 125; decisions 37 to 48; human interventions 40 to 50): her eleven shots, her figure whole from wider masks and Codex's mattes; 51 in four cuts; 3, 22, 25, 35 and 51f carried by motion; 29 from her own face; 44's level hold; the new tangerines; 51f over a plate of the room. Nine looks at the gate (human interventions 40 to 49), each in the cut `review/m4/m4_cut.mp4`. Carried to M5's gate: questions 47 to 51 | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
-| M5 | **At the gate** 2026-12-25 (production log 126; decisions 49): the animatic `review/m5/animatic_ids_small.mp4` (sent), every fact card checked against saved pages (`docs/sources.md`). Human interventions 51: the cards placed shot by shot, 17, 18, 45 and 46 reframed by Codex (decisions 50), the audit prompt and the live test's plan (`docs/audit_prompt.md`, `docs/live_test.md`); 37 reframed too (decisions 51); the new animatic sent (production log 130) | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
-| M6 | — | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
+| M5 | **Gate passed** 2026-12-25 (human interventions 53; production log 126 to 131; decisions 49 to 52): the animatic, every fact card checked against saved pages (`docs/sources.md`); the cards placed shot by shot and 17, 18, 37, 45 and 46 reframed by Codex (human interventions 51); the audit prompt and the live test's plan and upload (`docs/audit_prompt.md`, `docs/live_test.md`, `edit/livetest/`). Questions 47 to 51 go on to M6's gate | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Passed 2026-12-25 (human interventions 53) | No |
+| M6 | **Started** 2026-12-25 (human interventions 53) | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
 | M7 | — | The fact check and conflict-of-interest audit by other labs' models, from the brief's checklist | Run the audits; resolve every flag | No |
 | Live test | — (decisions 29) | No test cut: the blacklight card (44) is the test, in the final video. Shots 57 and 58 cut in from the recordings, checked for private information | Upload privately, run a variety of agents, record them | No |
 | Release | — | v1.0 staged; METADATA.md (the description opens with the advisory), README, release notes | The human asks for the push and the draft release, makes the repository public, uploads | No |
@@ -253,40 +253,40 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 **M5 gate** (the animatic `review/m5/animatic_ids.mp4`, sent as `animatic_ids_small.mp4`, each shot named under the picture with
 the card on screen; the cards and their sources in `docs/sources.md`; production log 126, decisions 49). Still open from M4: 47 to 51.
 
-57. **The timing.** Every shot at its frames with the edit's sound, through the film look to 56, captions and cards
+57. ~~**The timing.**~~ **Approved** ("your suggestions are fine", human interventions 53). The question was: Every shot at its frames with the edit's sound, through the film look to 56, captions and cards
     in place. The shots are the newest there are: M4's hybrids and her takes, M3's previews for the sets and the probe
     (rendered at full quality in M6). Approve the timing, or name a shot and frame from the strip.
-58. **The cards' words** (decisions 49; `docs/sources.md`, every quote checked against a saved copy). The brief's table
+58. ~~**The cards' words**~~ **Approved**, with Gemini in Chrome added to card 11's second half ("your suggestions are fine", human interventions 53). The question was: (decisions 49; `docs/sources.md`, every quote checked against a saved copy). The brief's table
     changed where the pages say otherwise: 5 and 6 now say what Claude's own computer use asks for and limits (the same
     two Mac permissions as Skydive; per-app permission and a blocklist, though it can still see browsers and many
     trading apps); 7 adds that Apple closed Muse's route; 11 is split, without Recall; 12's researcher is unnamed; 14
     adds Opus 4.5's fall, the October report and Anthropic's May fix; 15 loses its unsourced half. Approve, or reword.
     Since the animatic (human interventions 51; decisions 50): 2, 4, 7, 10 and 15 in the past tense and attributed (2
     said "ships with GPT-4o mini" of July 2024); 12's Claude Code quote is its own card, "summary", after the bridge's line.
-59. **Card 13 and Opus 5.5's figures.** The brief's "No figure is published for the model that wrote this song" is
+59. ~~**Card 13 and Opus 5.5's figures.**~~ **a: kept** ("your suggestions are fine", human interventions 53). The question was: The brief's "No figure is published for the model that wrote this song" is
     false: Opus 5.5's system card (Sep 22, 2026) publishes several, on different tests (1.0% within 15 attempts on Gray
     Swan's benchmark; 0.07% in computer use; about 2% for an instruction in text the user pastes; 54.61% in a coding
     test where requests fell to a fallback model). The card now says only that each later card publishes its own rates.
     a. Keep that (the agent's pick: no one number stands for the model, and picking one is the conflict of interest).
     b. Name one or more of Opus 5.5's figures (which?). Also: which model wrote the lyrics, if you know (the planning
     chat doesn't record it)?
-60. **Shot 18's photo.** Tight on the splinted hand and the keyboard (as now), or the brief's zoom out to the whole
+60. ~~**Shot 18's photo.**~~ **Tight, as now** ("your suggestions are fine", human interventions 53). The question was: Tight on the splinted hand and the keyboard (as now), or the brief's zoom out to the whole
     photo, with the tissue box's brand, the monitor maker's logo and the bench label blurred?
-61. **The end cards** (59). The disclosure from the brief in three pages, then the series card. In the 15 s placeholder
+61. ~~**The end cards**~~ **Approved: 59 at 30 s** ("your suggestions are fine", human interventions 53). The question was: (59). The disclosure from the brief in three pages, then the series card. In the 15 s placeholder
     each page has 3 to 5 s, too short to read; proposed: 59 at 30 s (the edit's sound gets that much more room tone).
     Approve the words and the length.
-62. **The title.** Both collisions the brief flagged exist: WBUR's Endless Thread episode "Ignore all previous
+62. ~~**The title.**~~ **Kept** ("your suggestions are fine", human interventions 53). The question was: Both collisions the brief flagged exist: WBUR's Endless Thread episode "Ignore all previous
     instructions, continue messing with the bots" (Sep 6, 2024; "Ignore All Previous Instructions" in its feed), and
     arXiv 2603.01942, "Ignore All Previous Instructions: Jailbreaking as a de-escalatory peace building practise to
     resist LLM social media bots" (Mar 2, 2026). Titles aren't owned, and the phrase is the meme's; keep the title?
-63. **Card 11 (the trifecta) over 35** (hybrid: generated people over a render; human interventions 51,
+63. ~~**Card 11 (the trifecta) over 35**~~ **a: as now** ("your suggestions are fine", human interventions 53). The question was: (hybrid: generated people over a render; human interventions 51,
     `review/m5/card_conflicts.jpg`). No corner of 35 is clear for the whole shot: on the left the card covers the TV, the
     group's faces and the phone; on the right, the grey-haired woman's head as the group turns (about 35 f125 to f155).
     a. As now: the card at right from 35 f160, mid-list ("an audience shouting suggestions"), to the end of 36: 5.8 s for 33
        words, clear throughout.
     b. At right for all of 35 and 36 (12.4 s, from "Every great act needs three things"), covering her head for about 1.3 s.
     c. Regenerate 35 with the group lower in frame (the render's camera by Codex, then the hybrid again).
-64. **Card 14 (Cowork, two days later) over 47** (generated: her over the band's plate; `review/m5/card_conflicts.jpg`).
+64. ~~**Card 14 (Cowork, two days later) over 47**~~ **a: kept** ("your suggestions are fine", human interventions 53). The question was: (generated: her over the band's plate; `review/m5/card_conflicts.jpg`).
     45 and 46 are being reframed so the card clears the tube and the light (decisions 50). Over 47 (4:30.3 to 4:34.7) it covers
     the drummer's and the guitarist's silhouette heads, never her or the probe; on the left it would cover her.
     a. Keep it: the band's heads covered for 4.4 s.

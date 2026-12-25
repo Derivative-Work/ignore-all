@@ -1,0 +1,146 @@
+Skip to main content
+Google Chrome Help
+Sign in
+Help Center
+Community
+Google Chrome
+Ask Gemini in Chrome to complete tasks for you with auto browse
+
+With auto browse, you can ask Gemini in Chrome to complete multi-step tasks for you on the web. Your preferences, instructions, and previously shared details are reviewed to help you receive customized, useful results. For example, you can ask it to:
+
+Compare products, search for deals, and add items to your cart
+Help you find and book travel accommodations based on specific criteria
+Make restaurant reservations and schedule appointments
+Help you with many more tasks
+Computer Android phone & tabletiPhone & iPad
+What you need
+
+To use auto browse on your computer, you need to:
+
+Be 18 or over and in the US and India.
+Be eligible and opt in to Gemini in Chrome. Learn how to get Gemini in Chrome.
+Update to the latest version of Chrome. Learn how to update Chrome.
+Set your device’s language to English.
+Have Google AI Ultra, Google AI Pro, or Google AI Plus on your personal account. Learn how to upgrade.
+Sign in to Chrome with a personal Google Account. Learn how to sign in to Chrome.
+This feature isn’t available in Incognito mode. It’s also not available if you sign in to Chrome with a school Google Account.
+If you use Gemini in Chrome with a work or school Google Account, access must be enabled by your administrator.
+In Chrome, set "Safe Browsing" to Enhanced or Standard protection. Learn how to change your protection settings.
+
+Important:
+
+We’re gradually releasing auto browse in Gemini in Chrome, so it might not be available to you just yet.
+For now, this feature is not available in Live chats or Gemini in Chrome on iPhone or iPad.
+Ask Gemini in Chrome to complete tasks for you
+
+Important: Gemini in Chrome can use a broad range of sites on the web to complete tasks for you. This is true even if you haven't connected the related apps to Gemini Apps. Learn more about connected apps.
+
+On your computer, open Chrome.
+At the top of your browser, click Ask Gemini .
+In the text box, describe the task you want it to complete.
+Click Submit .
+Review the plan Gemini in Chrome will use to complete the task.
+Check that it understood your prompt, the page context, and your personal info correctly. 
+Note: Gemini will choose which sites to use to complete the task, and it may share your personal info with those sites.
+If the plan is correct, click Start Task.
+While Gemini in Chrome is performing the task, there’s an auto browse icon  on the tab that it’s using.
+When Gemini in Chrome needs you to complete a step, you’ll get a notification at the top of your browser.
+If needed to complete a task:
+Review and confirm any sensitive steps.
+Take over a task for steps you need to complete personally.
+Give Gemini in Chrome permission to sign in to a site for you.
+
+Tips:
+
+To go to the task tab: Next to the task in the chat, click Switch tabs.
+If a task needs your attention, at the top of your browser, click Check your task.
+To take over a task from Gemini in Chrome: On the task tab, click Take over task .
+To resume a task: In Gemini in Chrome, click Resume or Give back task.
+To stop a task: In Gemini in Chrome, click Stop . You can also close the task tab.
+Learn how to report a problem or send feedback about Gemini in Chrome.
+How tasks in Gemini work with a browser
+Manage your data across browsers
+Examples
+
+You can ask Gemini in Chrome to:
+
+Find and book travel accommodations based on specific criteria
+Manage dining reservations and food delivery
+Search for tickets for events and group entertainment
+Find and compare products for online shopping
+Draft communications and organize calendar schedules
+Research job markets and professional networking opportunities
+Assist with online finance chores like fetching receipts
+Perform other administrative web tasks
+Take over a task
+
+While Gemini in Chrome is performing a task, you can take over the task at any time. For certain tasks that you need to complete personally, Gemini will ask you to take over.
+
+To take over a task:
+
+Go to the tab that Gemini in Chrome is using for the task.
+Click Take over task .
+Complete the steps you want to do yourself or Gemini asked you to do.
+To give back the task, in the Gemini in Chrome chat, click Resume or Give back task.
+Manage sites that Gemini in Chrome automatically signs you into
+
+With your permission, Gemini in Chrome can get help from Google Password Manager and Sign in with Google to sign in to sites for you. Google doesn’t share your passwords with Gemini in Chrome or other sites. You can remove this permission to automatically sign in at any time.
+
+To review and manage the sites you’ve granted permission to sign in to automatically:
+
+On your computer, open Chrome.
+At the top right, select More   Settings.
+On the left, select AI innovations  Gemini in Chrome.
+Under “Permissions,” find Sites Gemini can sign you in to.
+To remove a site that Gemini in Chrome can automatically sign you in to, select Close .
+This does not delete the connection between your Google Account and that site. Visit your Linked Apps to remove a linked app. To remove a saved password for a site, visit the Google Password Manager.
+Change whether Gemini in Chrome can browse for you
+On your computer, open Chrome.
+At the top, click More   Settings.
+In the Settings menu, click AI innovations  Gemini in Chrome .
+If the menu is hidden, first click Menu .
+Under “Permissions,” turn Let Gemini browse for you off or on.
+How Gemini in Chrome works with you to keep you & your info safe
+
+Gemini in Chrome working as an agent is an experimental feature. As we continuously work to improve its safeguards, use auto browse in Gemini in Chrome carefully and safely to prevent unintended and potentially harmful results. You’re responsible for Gemini's actions during a task, including mistakes and unexpected results like purchases.
+
+About possible risks of using AI agents
+How Gemini in Chrome was designed to keep you & your info safe
+Why monitoring your tasks is important & how to stop Gemini in Chrome
+About your data & Gemini in Chrome
+
+You can review your chats with Gemini in Chrome in Gemini History. Learn how to manage and delete your Gemini history.
+
+You can review the sites Gemini in Chrome visits in your Chrome history. These sites have Gemini action icon  next to them. Learn how to check and delete your Chrome browsing history.
+
+Learn more about what happens to your data when you use Gemini in Chrome.
+
+Related resources
+Gemini Apps Privacy Hub
+Use Gemini in Chrome
+Was this helpful?YesNo
+Need more help?
+Try these next steps:
+Post to the help community
+Get answers from community members
+Help
+Use Gemini in Chrome
+Gemini in Chrome availability
+Go Live with Gemini in Chrome
+Ask Gemini in Chrome to complete tasks for you with auto browse
+Edit images from the web in Gemini in Chrome
+Try on clothes virtually in Chrome
+Search your Chrome history with Gemini in Chrome
+Get started with Help me write in Chrome
+Use talk to type in Chrome
+Use AI Mode in Chrome
+Customize Chrome themes with AI
+Search your browsing history in Chrome with AI
+Manage on-device Generative AI models in Chrome
+Customize your Gemini in Chrome experience
+Use AI to search & ask about your tabs
+Share specific parts of your screen with Gemini in Chrome
+©2026 Google  Privacy Policy  Terms of Service
+Language
+English‎
+Ask Google Help

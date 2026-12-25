@@ -46,6 +46,7 @@ const CardSheet: React.FC = () => (
 export const Root: React.FC = () => (
   <>
     <Composition id="Edit" component={Edit} width={W} height={H} fps={FPS} durationInFrames={TOTAL_F} defaultProps={{audio: true, captions: true}} />
+    <Composition id="Upload" component={Edit} width={W} height={H} fps={FPS} durationInFrames={TOTAL_F} defaultProps={{audio: true, captions: false, shots: 'gen/shots1080'}} />
     <Composition id="EditIds" component={EditIds} width={W} height={H + STRIP} fps={FPS} durationInFrames={TOTAL_F} />
     <Composition id="CardFull" component={CardFull} width={1000} height={720} fps={FPS} durationInFrames={1} defaultProps={{id: 'trick'}} />
     <Composition id="CardMeasure" component={CardMeasure} width={3640} height={40 + 900 * 5} fps={FPS} durationInFrames={1} defaultProps={{widths: {}}} />

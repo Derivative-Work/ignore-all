@@ -844,3 +844,24 @@ All of these are four takes a shot, as the plan's M4 row asks.
   board, which fills the frame: no corner is clear, and 37 is purely rendered. Passed wrongly in production log 127's check.
   Codex reframes its camera after m5_01, as for 17, 18, 45 and 46 (decisions 50): the board's heading and rows out of
   x ≥ 1326, y ≤ 429 while the card is up.
+
+## 52. 2026-12-25 — M5's answers carried out; the live test's upload is the edit itself (agent; human interventions 53)
+
+- **Card 11's second half** now reads: "Agents with all three now come from the big labs: Cowork, Muse and Skydive, with
+  Copilot Actions and Gemini in Chrome still experimental." "Experimental" is both makers' word (Microsoft: "an experimental
+  feature called Copilot Actions"; Google: "Gemini in Chrome working as an agent is an experimental feature"), and it
+  replaces "in preview". "Desktop" is dropped, as Gemini in Chrome is a browser agent. Still five lines at 480 px.
+- **59 at 30 s** (`config/shots.json`); the timing map is 9,255 frames (6:25.6) and the edit's sound has 15 s more silence at
+  its end, with the same gain (+1.9 dB, −14.5 LUFS, −1.0 dBTP).
+- **The live test's upload is made in Remotion, not by `scripts/livetest_cut.py`:** the edit (`Edit.tsx`) at 1920x1080 from
+  the same sources staged at full size, without captions in the picture. The human asked for the cards; the look, 18's
+  X-ray and photo and the end cards come with the edit for free, and the live test then shows agents what viewers will see.
+  57 (the live test's own place) is left out, so the end cards follow 56's black. The subtitles stay a separate file, as
+  before (sung lines, the advisory, the blacklight card), so a run can have them on or off. 44 still comes from its 1080
+  render, so the card's writing reads at full size. If the human wants the end cards out, it is one line of
+  `scripts/livetest_upload.sh`.
+- **The audit prompt** (`docs/audit_prompt.md`) gives the upload's times (the end cards from 5:35.6), describes that video,
+  warns that the video carries the injection too, names Google's stake now that card 11 names Gemini, and adds a section F,
+  "What the production has already found and fixed", so auditors can check the fixes and go past them.
+- **Questions 47 to 51** stay open for M6's gate. 50 (a pale mint glint on 33's coupe) touches the no-green guardrail, so M6
+  fixes it in the finals whatever the answer to the others.

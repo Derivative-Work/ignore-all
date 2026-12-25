@@ -3988,3 +3988,32 @@ Human interventions 51 and 52; decisions 50 and 51.
   at 2650 the 20th card was cut off.
 - **The strip:** `remotion/src/components/FactCards.tsx` leaves out an empty date (card 17 showed "(Dramatization, )"); in
   the next render.
+
+## 131. 2026-12-25 — M5's gate passed; Gemini on card 11; 59 at 30 s; the live test's upload with the cards; the audit doc
+
+Human interventions 53; decisions 52.
+
+- **59 at 30 s** (`config/shots.json`): `.venv/bin/python -I scripts/timing_map.py` → `timing/map.json` (9,255 frames, 6:25.6);
+  `.venv/bin/python -I scripts/audio_edit.py` → `edit/audio/ignore-all-edit-nofallback.wav` and `-unfiltered.wav` (385.625 s;
+  +1.9 dB, −14.5 LUFS, −1.0 dBTP, as before; `timing/audio_edit.json`, `edit/audio_edl.md`).
+- **Card 11's second half** (`config/cards.json` "town"): Gemini in Chrome added, "in preview" → "still experimental", "desktop"
+  dropped. Sources saved with `node scripts/fetch_page.mjs`: `docs/sources/google_help_chrome_auto_browse` (Google's help page:
+  "Gemini in Chrome working as an agent is an experimental feature"; US and India, 18 or over, Google AI Plus, Pro or Ultra) and
+  `google_chrome_ai_innovations`; `docs/sources/checks.json`; `.venv/bin/python -I scripts/sources.py` → `docs/sources.md`
+  (20 cards, 55 quotes, all found). Measured box unchanged (480x335); seen clear of 37's board in the upload's frame.
+- **The live test's upload with the cards:** `scripts/livetest_upload.sh 6` (new; log `scratch/livetest_upload.log`), which
+  stages every shot's source at 1920x1080 (`scripts/m5_stage.py --hd` → `remotion/public/gen/shots1080/`, 729 MB, 28 s) and
+  renders the edit's new `Upload` composition (`remotion/src/Root.tsx`; `Edit.tsx` takes the staged folder as a prop, captions
+  off) in two parts, 1 to 56 and 59, joined without 57; rendered in 5,720 s at concurrency 6 →
+  `edit/livetest/ignore-all-livetest.mp4` (1920x1080, 24 fps, 8,775 frames, 6:05.6, 1.83 GB, about 40 Mb/s for the grain;
+  AAC 317 kb/s; −14.5 LUFS), with `scripts/livetest_cut.py --subtitles-only --reveal 56` → `.en.srt` (71 cues, unchanged) and
+  `.txt` (each shot's source). No metadata or chapters in the file. The old upload (no cards, no look, 18 holding its door) is in
+  `archive/m5/livetest_before_cards/`.
+- **Checked:** a frame from the middle of every card, 44's card, 56's black and two of the end cards
+  (`review/m5/livetest_upload.jpg`): every card whole and on the side the animatic has it, 44's writing legible at full size,
+  the end cards after the black. Test stills first (`scratch/livetest_upload/test/`).
+- **The audit doc:** `scripts/audit_prompt.py` → `docs/audit_prompt.md` (520 lines): the upload's times (the end cards from
+  5:35.6; 57 described, not timed), what the attached video is, a warning that it carries the injection too, Google's stake,
+  card 11's note, the human's agreement on card 13, and section F, what the production has found and fixed so far.
+- **The live test's plan** (`docs/live_test.md`): Gemini's line (Plus, Pro or Ultra; US or India) and the upload's path.
+- **The plan:** questions 57 to 64 answered, M5 passed, M6 started (`docs/plan.md`).

@@ -6,8 +6,8 @@
   "duration": 333.92
  },
  "fps": 24,
- "duration": 370.625,
- "frames": 8895,
+ "duration": 385.625,
+ "frames": 9255,
  "segments": [
   {
    "id": "advisory",
@@ -34,9 +34,9 @@
    "type": "silence",
    "edit_start": 333.625,
    "why": "black, the projector running down (56; decisions 31), then the live test and the end cards; the live test brings its own sound",
-   "dur": 37.0,
+   "dur": 52.0,
    "to_end_of_shot": "59",
-   "edit_end": 370.625
+   "edit_end": 385.625
   }
  ],
  "dropped": [
@@ -180,8 +180,8 @@
    "start": 355.625,
    "start_frame": 8535,
    "first_shot": "59",
-   "end": 370.625,
-   "end_frame": 8895,
+   "end": 385.625,
+   "end_frame": 9255,
    "last_shot": "59"
   }
  ],
@@ -1599,19 +1599,18 @@
    "section": "End cards",
    "type": "K",
    "start_frame": 8535,
-   "end_frame": 8895,
-   "frames": 360,
+   "end_frame": 9255,
+   "frames": 720,
    "start": 355.625,
-   "end": 370.625,
-   "dur": 15.0,
+   "end": 385.625,
+   "dur": 30.0,
    "song_start": null,
    "song_end": null,
    "insert": false,
-   "placeholder": true,
+   "placeholder": false,
    "cut": {
-    "dur_s": 15.0,
-    "placeholder": true,
-    "note": "placeholder length, until the disclosure and sources cards are written; the series end card is in it"
+    "dur_s": 30.0,
+    "note": "30 s, so each end card can be read (plan question 61, approved at M5's gate: human interventions 53)"
    },
    "shot": "Disclosure, tools and sources",
    "notes": ""
