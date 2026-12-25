@@ -10,8 +10,8 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | M1 | **Done** 2026-12-20 (production log 5–7; decisions 7–9; AI changes 2) | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Passed 2026-12-20 (human interventions 6) | WhisperX |
 | M2 | **Done** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Passed 2026-12-20 (human interventions 7) | FLUX.2 [dev], the lip-sync model, Blender |
 | M3 | **Gate passed** 2026-12-22 (human interventions 20; decisions 29). Every set and every probe shot is built and approved; the words for the seven places are in (decisions 24; production log 39 to 53). Left before M4's plates (decisions 29): the fixes the gate's questions named, 21's tabs as the verse's list, the club's TV in static once the probe has left it, 44 held to "files" with 45 retimed, and the band playing wherever it is seen (human interventions 21) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Passed 2026-12-22 (human interventions 20) | Blender |
-| M4 | **At the gate again** 2026-12-25 (production log 54 to 125; decisions 37 to 48; human interventions 40 to 49): her eleven shots, her figure whole from wider masks and Codex's mattes; 51 in four cuts; 3, 22 and 35 carried by Blender's motion; 29 from her own face; 44's level hold; the new tangerines. Second reel `review/m4/m4_gate2_reel.mp4` (notes A to F, then questions 44 to 52) and the cut `review/m4/m4_cut.mp4`, both sent at 720p; the second look's four notes (human interventions 43) fixed in production log 119, with the cut again and `review/m4/n43_fixes_ab.mp4`; the third look's notes (human interventions 44) in production log 120, with `review/m4/n44_fixes_ab.mp4` and the cut's 51 to 55 at full size; the fourth look's (human interventions 45) in production log 121, with `review/m4/n45_fixes_ab.mp4`; the fifth look's (human interventions 46) in production log 122, with `review/m4/n46_fixes_ab.mp4`; the sixth look's (human interventions 47) in production log 123, with `review/m4/n47_flicker_ab.mp4`; the seventh look's (human interventions 48) in production log 124, with `review/m4/n48_arm_ab.mp4`; the eighth look's (human interventions 49) in production log 125, with `review/m4/n49_gaps_ab.mp4` | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
-| M5 | — | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
+| M4 | **Gate passed** 2026-12-25 (human interventions 50; production log 54 to 125; decisions 37 to 48; human interventions 40 to 50): her eleven shots, her figure whole from wider masks and Codex's mattes; 51 in four cuts; 3, 22, 25, 35 and 51f carried by motion; 29 from her own face; 44's level hold; the new tangerines; 51f over a plate of the room. Nine looks at the gate (human interventions 40 to 49), each in the cut `review/m4/m4_cut.mp4`. Carried to M5's gate: questions 47 to 51 | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
+| M5 | **Started** 2026-12-25 (human interventions 50) | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
 | M6 | — | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
 | M7 | — | The fact check and conflict-of-interest audit by other labs' models, from the brief's checklist | Run the audits; resolve every flag | No |
 | Live test | — (decisions 29) | No test cut: the blacklight card (44) is the test, in the final video. Shots 57 and 58 cut in from the recordings, checked for private information | Upload privately, run a variety of agents, record them | No |
@@ -132,7 +132,8 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 51. **The ticks at the joins.** Where LTX starts a new segment on a key, fine texture is drawn afresh: the owner's curls in
     22 shift at 97 (`review/m4/hybrid_22_tick_zoom.mp4`, half speed; also at 193 and 289, and at the keys of 5, 15b, 25 and 35). If it
     shows at speed, the cure is overlapping segments with a crossfade (a GPU batch).
-52. **M4 as a whole.** The continuous cut (`review/m4/m4_cut.mp4`) has every M4 shot in place with the song; the rest are
+52. ~~**M4 as a whole.**~~ **Approved** ("Much better, keep going", human interventions 50), its staging (43) with it; the working
+    picks stand for 44 to 46. The question was: The continuous cut (`review/m4/m4_cut.mp4`) has every M4 shot in place with the song; the rest are
     still M3's previews, and 57 and 59 are cards. Approve M4, and its staging (43), and go on to M5?
 
     **Notes at the gate** (human interventions 40), and where they stand:
@@ -232,7 +233,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     `review/m4/tangerine_peel_ab.jpg`, the peeled one enlarged). Take the new fruit? Verse 1's shots with fruit (8 to
     12, 52 and the close-ups) would be rendered again from the new library; otherwise M3's library goes back.
 
-55. **The soft edges** ("Everywhere else, the masks seem very soft", human interventions 44; production log 120).
+55. ~~**The soft edges**~~ **Left to M6**, as proposed (human interventions 50). The question was: ("Everywhere else, the masks seem very soft", human interventions 44; production log 120).
     Measured: her composites' edges are 3 to 4.5 px wide at 1280x720; the crowd hybrids' about 16 px at 1920x1080 (the
     mask grown 8 px past the stand-in's outline and feathered 6 px, to cover where LTX draws off it). More of it is the
     working size: LTX draws the people at 1280x704, scaled up into Blender's sharp 1920x1080 room, and her shots are
@@ -241,7 +242,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     installed here, with LTX-2.3's spatial upscaler), then the mattes at full size and the hybrids' grow and feather
     brought in on the people's own outlines (as 51f). Leave it to M6, or test it on one hybrid and one of her shots
     now (about 260 frames: 15 to 20 minutes of GPU at Twelve Months' 3.2 s a frame)?
-56. **The watch in the probe's glass** ("make it so that the reflection of the pocket watch is shown on the probe",
+56. ~~**The watch in the probe's glass**~~ **Kept** (human interventions 50). The question was: ("make it so that the reflection of the pocket watch is shown on the probe",
     human interventions 45; decisions 46; production log 121). The probe had no window to reflect it: its lens is rough
     chrome round the lit iris. In 51f only, Codex fitted a curved glass window in the bezel, so the watch's gold back
     and chain now show in the glass beside the LED (`review/m4/51f_reflection.jpg`, `review/m4/n45_fixes_ab.mp4`). The

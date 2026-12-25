@@ -575,3 +575,17 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   turning head, and the half-weight outline is cut at 50%), and her lower back at 255 to 268 (the one homography that
   holds her arm moves her torso with it, onto the band). SAM's own outline of her has both (`scratch/n48/face_lost.jpg`,
   `back_zoom.jpg`, `scratch/n49/carry_dump.jpg`). Before the plate, the stand-in's mask covered them.
+
+## 50. 2026-12-25 — The ninth look approved; M4's gate passed
+
+- **Said:** "Much better, keep going"
+- **On:** `review/m4/n49_gaps_ab.mp4` and `review/m4/m4_cut_51to55_1080p.mp4` (production log 125), sent with
+  questions 52, 55 and 56 named as still open.
+- **Read as:** production log 125's 51f is approved, and "keep going" answers question 52: M4 is approved, its staging
+  (43) with it, and the agent goes on to M5. The working picks stand for 44 to 46 (`config/picks.json`), seen in the
+  cut through nine looks.
+  - 55: left to M6, as proposed (the upscale tried there on the finals' sources).
+  - 56: the probe's glass window in 51f is kept as it is.
+  - 47 to 51 had no answer. 47 (does a new face look like a real, well-known person?) is a guardrail check and is not
+    taken as answered; it and 48 to 51 go to M5's gate, the shots as they are meanwhile.
+- **Done:** `docs/plan.md`; M5 started.
