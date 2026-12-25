@@ -378,10 +378,21 @@ def camera(view, f):
             V((0, -0.076, b.PLATE)), q
         )
         eye = V((-0.56 + 1.215 * t, -2.335 + 0.093 * t, 1.253)).lerp(V((0.186, -1.411, 1.444)), q)
-        return k.camera(view, eye, aim, 27 + 7 * t + 30 * q, 6)
+        # M5 card 5. Keep the dome below the card on approach. Lead
+        # the zoom with the tilt so the brass passes under the corner
+        # before it comes back to the centre of the READ composition.
+        cam = k.camera(view, eye, aim, (27 + 7 * t + 30 * q) * (0.96 + 0.04 * q), 6)
+        cam.data.shift_x = -(9 * (1 - q) + 136 * ease(f, TILT + 1, 88) * (1 - ease(f, 88, READ))) / 1920
+        cam.data.shift_y = (15 + 31 * (1 - ease(f, 28, STOP + 4))
+                            + 321 * ease(f, TILT, 88) - 248 * ease(f, 88, READ)) / 1920
+        return cam
     if view == "18":
         t = ease(f, 1, FILL)
-        return k.camera(view, (-0.135 * (1 - t), -2.314 + 1.746 * t, 1.257), (0, 0.06, 1.257), 27, 14)
+        cam = k.camera(view, (-0.135 * (1 - t), -2.314 + 1.746 * t, 1.257), (0, 0.06, 1.257), 27, 14)
+        # Clear the same corner as the door swings. Rejoin the original
+        # projection before the photographic aperture fills the frame.
+        cam.data.shift_x = -148 * (1 - ease(f, 4, 36)) / 1920
+        return cam
     if view == "19":
         t = ease(f, 1, SHOTS[view]["frames"])
         return k.camera(

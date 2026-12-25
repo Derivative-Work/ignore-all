@@ -259,9 +259,16 @@ GROUPS.update(
 def lobby_camera(view, f):
     if view in ("37", "h_board"):
         t = ease(f, -20, 114) if view == "37" else 0.53
-        return aim(
+        cam = aim(
             V(h.BOARD) + V((0, 0, 1272)), 2130 - 147 * t, (0.113 - 0.15 * t, -1, 0.056 - 0.05 * t), 43, 10
         )
+        if view == "37":
+            # Card 11b. Keep the original dolly and focus computed by aim().
+            # Widen the field and place the brass corner left of the card.
+            cam.data.lens = 30.5
+            cam.data.shift_x = 288 / 1920
+            cam.data.shift_y = -36 / 1920  # Keep the ceiling lamps above the top edge.
+        return cam
     if view == "h_cart":
         return aim(V(h.CART) + V((0, 0, 393)), 2410, (-0.31, -1, 0.261), 48, 11)
     if view in ("39", "h_corridor", "h_woman"):

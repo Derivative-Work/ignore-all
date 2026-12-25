@@ -3937,3 +3937,38 @@ Human interventions 52; decisions 51.
   Windows 11 Insider: Copilot Actions, Gemini in Chrome, Skydive again; Linux: OpenClaw), with plans and regions, and what
   each VM needs. Atlas is replaced by ChatGPT's built-in browser.
 - **`docs/audit_prompt.md`:** `.venv/bin/python -I scripts/audit_prompt.py`, 507 lines, 57,403 characters, without Atlas.
+
+## 129. 2026-12-25 — Codex reframes 17, 18, 37, 45 and 46 for the cards
+
+Human interventions 51; decisions 50 and 51.
+
+- **m5_01** (`log/prompts/codex/m5_01_card_room.md`; `scratch/codex/run_m5_01.sh`, 13:29 to 13:59): the club session
+  resumed at Extra High, the GPU through `scripts/codex_gpu.sh`. Answer verbatim in `log/codex/m5_01_card_room_answer.md`.
+  - Cameras only, by lens and lens shift: 17 (`blender/backstage.py`: 27–34–64 mm → 25.92–32.64–64 mm, the push-in led by
+    a shift, the plate ending 88 px lower), 18 (the opening shifted 148 px right, back to the old framing by frame 36, the
+    masks matching from there), 45 (`blender/lib/gr_club_probe.py`: 41–36–41 → 33–28.98–33 mm, the camera 215 mm along the
+    station's x and the picture 460 px left; a stage edge and a spare cable seen in a wider proof kept out by the lens), 46
+    (59 → 44 mm, 403 px left, 82 px down).
+  - Its tools: `blender/card_projection.py` (projects the protected objects through each frame's camera and measures their
+    distance from the card's box) and `blender/card_reframe_review.py` (the proof sheets).
+  - Worst clearance at 1920x1080: 17, 26.4 px (the light, frame 59); 18, 34.2 px (the plate's backing, frame 4); 45,
+    34.6 px (the lever's grip, from frame 104); 46, 38.3 px (the shell, frame 48). No intrusion in any of 398 frames.
+  - Green, peak pixels per frame old → new: 17 2,093 → 1,919; 18 0 → 0; 45 3,907 → 2,540; 46 33,374 → 19,101 (the probe's
+    light and its glints on the inspection glass, as before).
+  - Frames: `scratch/m5/reframe/{17,18,45,46}/` (446 frames and 18's 120 masks, 640x360, 16 samples); proofs
+    `scratch/m5/reframe/<shot>_box.jpg`; 12 min 27 s of final renders and 2 min 9 s of proofs (`codex_m5rf_test*`, `side45`).
+- **m5_02** (`log/prompts/codex/m5_02_card_board.md`, with `scratch/m5/reframe_in/town_now.jpg`; `scratch/codex/run_m5_02.sh`,
+  14:01 to 14:04): 37 (`blender/hotel.py`: 43 → 30.5 mm, the picture 288 px left and 36 px up; the path, focus and the ACT
+  cue unchanged; the upward shift keeps the ceiling lamps out). Worst clearance 33.0 px (the board's brass corner, frame 84),
+  the lettering at least 170 px clear, all 178 letters on the board in frame; no green. `scratch/m5/reframe/37/`, proof
+  `37_box.jpg`. Answer: `log/codex/m5_02_card_board_answer.md`.
+- **Checked here:** every proof sheet viewed; the cards' boxes drawn over the staged shots again
+  (`scratch/m5/place/ov_rf_05_door.jpg`, `ov_rf_14_twodays.jpg`); `find -newer scratch/codex/m5_01.start` shows Codex wrote
+  only to `blender/` and `scratch/` (and the GPU wrapper's logs). `sr_kit.camera` makes new camera data per call, so the lens
+  shifts can't carry into other shots.
+- **Power** (`log/render_logs/codex_m5rf_*_power.json`): GPU 24.7 Wh over both runs (17 7.7, 18 7.3, 45 4.6, 37 2.3, 46 0.5,
+  proofs 2.3), UPS 83.1 Wh; peaks 115 W, 3,957 MiB of video memory, 2.8 GB of RAM.
+- **Into the cuts:** `scripts/m3_cut.py` lists `scratch/m5/reframe` first among the previews, so the animatic, the
+  continuous cut and the live test's upload all take the reframes. `.venv/bin/python -I scripts/m5_stage.py 17 18 45 46`,
+  then `37` → `remotion/public/gen/shots/s{17,18,37,45,46}.mp4`, `timing/m5_sources.json`.
+- **Archived:** the sent animatic to `archive/m5/notes51_before/` (with its `m5_sources.json` and a README).

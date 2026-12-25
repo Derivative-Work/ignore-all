@@ -38,7 +38,8 @@ NAME = {"B": "Blender set", "P": "Probe (Blender)", "G": "Generated performer", 
 # folder holds the frames itself or in a subfolder per shot (the Codex runs of entries 64 and 66). scratch/v1/motion_r4
 # joins 9a's frames 1 to 199 from scratch/v1/motion (the writing is unchanged there) to its new 200 to 283, with the new
 # 10 and 11.
-MOTION = [("scratch/v1/motion_r5", "M3 preview (Codex), 640x360, the new tangerines"),  # Codex m4_16, production log 111
+MOTION = [("scratch/m5/reframe", "M3 preview (Codex), 640x360, reframed for the cards"),  # Codex m5_01/m5_02, production log 129
+          ("scratch/v1/motion_r5", "M3 preview (Codex), 640x360, the new tangerines"),  # Codex m4_16, production log 111
           ("scratch/m3motion_r6", "M3 preview, 640x360 (GPU), the band v2"),
           ("scratch/band/ab/v2_3", "M3 preview (Codex), 960x540, the band v2"),
           ("scratch/band/ab/v2_48", "M3 preview (Codex), 960x540, the band v2"),

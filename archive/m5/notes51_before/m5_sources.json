@@ -1,0 +1,367 @@
+{
+ "_doc": "What each shot of the animatic shows (scripts/m5_stage.py): its source folder, what it is, the shot's frames and how many the source has.",
+ "shots": {
+  "1": {
+   "source": null,
+   "what": "the advisory card, in code",
+   "frames": 120
+  },
+  "2": {
+   "source": "scratch/street_motion4",
+   "what": "M3 preview, 960x540",
+   "frames": 79,
+   "source_frames": 79
+  },
+  "3": {
+   "source": "assets/gen/m4/hybrid/3/s100-carry",
+   "what": "M4 hybrid, take s100-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 69,
+   "source_frames": 69
+  },
+  "4": {
+   "source": "assets/gen/m4/comp/m4_4_720p_gated_s102",
+   "what": "M4: the Hypnotist, take m4_4_720p_gated_s102 (LongCat), over Codex's moving plate",
+   "frames": 81,
+   "source_frames": 81
+  },
+  "5": {
+   "source": "assets/gen/m4/hybrid/5/s101",
+   "what": "M4 hybrid, take s101: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 141,
+   "source_frames": 141
+  },
+  "6": {
+   "source": "scratch/m3motion_r5",
+   "what": "M3 preview, 640x360 (GPU)",
+   "frames": 50,
+   "source_frames": 50
+  },
+  "7": {
+   "source": "assets/gen/m4/comp/m4_7_s101",
+   "what": "M4: the Hypnotist, take m4_7_s101 (LTX-2.3), over the hybrid",
+   "frames": 109,
+   "source_frames": 109
+  },
+  "8": {
+   "source": "assets/gen/m4/comp/m4_8_720p_gated_s103",
+   "what": "M4: the Hypnotist, take m4_8_720p_gated_s103 (LongCat), over Codex's moving plate",
+   "frames": 177,
+   "source_frames": 177
+  },
+  "9": {
+   "source": "scratch/v1/motion_r5",
+   "what": "M3 preview (Codex), 640x360, the new tangerines",
+   "frames": 173,
+   "source_frames": 173
+  },
+  "9a": {
+   "source": "scratch/v1/motion_r5",
+   "what": "M3 preview (Codex), 640x360, the new tangerines",
+   "frames": 283,
+   "source_frames": 283
+  },
+  "10": {
+   "source": "scratch/v1/motion_r5",
+   "what": "M3 preview (Codex), 640x360, the new tangerines",
+   "frames": 96,
+   "source_frames": 96
+  },
+  "11": {
+   "source": "scratch/v1/motion_r5",
+   "what": "M3 preview (Codex), 640x360, the new tangerines",
+   "frames": 70,
+   "source_frames": 70
+  },
+  "12": {
+   "source": "assets/gen/m4/comp/m4_12_s101",
+   "what": "M4: the Hypnotist, take m4_12_s101 (LTX-2.3), over Codex's moving plate",
+   "frames": 115,
+   "source_frames": 115
+  },
+  "13": {
+   "source": "scratch/ht/motion",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 147,
+   "source_frames": 147
+  },
+  "14": {
+   "source": "assets/gen/m4/hybrid/14/s100",
+   "what": "M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 86,
+   "source_frames": 86
+  },
+  "15": {
+   "source": "assets/gen/m4/comp/m4_15_720p_gated_s100",
+   "what": "M4: the Hypnotist, take m4_15_720p_gated_s100 (LongCat), over Codex's moving plate",
+   "frames": 88,
+   "source_frames": 88
+  },
+  "15b": {
+   "source": "assets/gen/m4/hybrid/15b/s102",
+   "what": "M4 hybrid, take s102: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 155,
+   "source_frames": 155
+  },
+  "15a": {
+   "source": "assets/gen/m4/hybrid/15a/s102",
+   "what": "M4 hybrid, take s102: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 104,
+   "source_frames": 104
+  },
+  "16": {
+   "source": "scratch/m3motion_r5",
+   "what": "M3 preview, 640x360 (GPU)",
+   "frames": 274,
+   "source_frames": 274
+  },
+  "17": {
+   "source": "scratch/m3motion_r5",
+   "what": "M3 preview, 640x360 (GPU)",
+   "frames": 118,
+   "source_frames": 118
+  },
+  "18": {
+   "source": "scratch/m3motion_r5",
+   "what": "M3 preview, 640x360 (GPU); the door only, then the human's X-ray and photo (Edit.tsx)",
+   "frames": 160,
+   "source_frames": 120
+  },
+  "19": {
+   "source": "scratch/m3motion_r5",
+   "what": "M3 preview, 640x360 (GPU)",
+   "frames": 102,
+   "source_frames": 102
+  },
+  "20": {
+   "source": "scratch/m3motion_r5",
+   "what": "M3 preview, 640x360 (GPU)",
+   "frames": 178,
+   "source_frames": 178
+  },
+  "21": {
+   "source": "scratch/m3motion_r5",
+   "what": "M3 preview, 640x360 (GPU)",
+   "frames": 212,
+   "source_frames": 212
+  },
+  "22": {
+   "source": "assets/gen/m4/hybrid/22/s103-carry",
+   "what": "M4 hybrid, take s103-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 382,
+   "source_frames": 382
+  },
+  "23": {
+   "source": "assets/gen/m4/comp/m4_23_720p_gated_s100",
+   "what": "M4: the Hypnotist, take m4_23_720p_gated_s100 (LongCat), over Codex's moving plate",
+   "frames": 47,
+   "source_frames": 47
+  },
+  "24": {
+   "source": "scratch/m3motion_r5",
+   "what": "M3 preview, 640x360 (GPU)",
+   "frames": 128,
+   "source_frames": 128
+  },
+  "25": {
+   "source": "assets/gen/m4/hybrid/25/m104-104-carry",
+   "what": "M4 hybrid, take m104-104-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 125,
+   "source_frames": 125
+  },
+  "26": {
+   "source": "scratch/street_motion4",
+   "what": "M3 preview, 960x540",
+   "frames": 95,
+   "source_frames": 95
+  },
+  "27": {
+   "source": "scratch/rv/motion2",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 93,
+   "source_frames": 93
+  },
+  "28": {
+   "source": "scratch/rv/motion_words",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 90,
+   "source_frames": 90
+  },
+  "29": {
+   "source": "assets/gen/m4/comp/m4_29_720p_gated_s100",
+   "what": "M4: the Hypnotist, take m4_29_720p_gated_s100 (LongCat), over Codex's moving plate",
+   "frames": 101,
+   "source_frames": 101
+  },
+  "30": {
+   "source": "scratch/rv/motion2",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 98,
+   "source_frames": 98
+  },
+  "31": {
+   "source": "scratch/rv/motion31",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 49,
+   "source_frames": 49
+  },
+  "32": {
+   "source": "assets/gen/m4/hybrid/32/s100",
+   "what": "M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 86,
+   "source_frames": 86
+  },
+  "33": {
+   "source": "assets/gen/m4/hybrid/33/s101",
+   "what": "M4 hybrid, take s101: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 127,
+   "source_frames": 127
+  },
+  "34": {
+   "source": "scratch/m3motion_r5",
+   "what": "M3 preview, 640x360 (GPU)",
+   "frames": 231,
+   "source_frames": 231
+  },
+  "35": {
+   "source": "assets/gen/m4/hybrid/35/m103-105-105-carry",
+   "what": "M4 hybrid, take m103-105-105-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 211,
+   "source_frames": 211
+  },
+  "36": {
+   "source": "assets/gen/m4/comp/m4_36_s102",
+   "what": "M4: the Hypnotist, take m4_36_s102 (LTX-2.3), over Codex's moving plate",
+   "frames": 87,
+   "source_frames": 87
+  },
+  "37": {
+   "source": "scratch/ht/motion",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 84,
+   "source_frames": 84
+  },
+  "38": {
+   "source": "scratch/m3motion_r4",
+   "what": "M3 preview, 640x360 (GPU)",
+   "frames": 205,
+   "source_frames": 205
+  },
+  "39": {
+   "source": "scratch/ht/motion_lens",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 88,
+   "source_frames": 88
+  },
+  "40": {
+   "source": "scratch/cp/motion_fix/40",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 192,
+   "source_frames": 192
+  },
+  "41": {
+   "source": "scratch/m3motion_r6",
+   "what": "M3 preview, 640x360 (GPU), the band v2",
+   "frames": 94,
+   "source_frames": 94
+  },
+  "42": {
+   "source": "scratch/ho/motion42",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 252,
+   "source_frames": 252
+  },
+  "43": {
+   "source": "scratch/ht/motion",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 60,
+   "source_frames": 60
+  },
+  "44": {
+   "source": "scratch/livetest/motion44",
+   "what": "M3's 44 at 1920x1080 (the live test's render)",
+   "frames": 168,
+   "source_frames": 168
+  },
+  "45": {
+   "source": "scratch/cp/motion_fix/45",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 145,
+   "source_frames": 145
+  },
+  "46": {
+   "source": "scratch/m3motion_r5",
+   "what": "M3 preview, 640x360 (GPU)",
+   "frames": 63,
+   "source_frames": 63
+  },
+  "47": {
+   "source": "assets/gen/m4/comp/m4_47_720p_gated_s100",
+   "what": "M4: the Hypnotist, take m4_47_720p_gated_s100 (LongCat), over Codex's moving plate",
+   "frames": 130,
+   "source_frames": 130
+  },
+  "48": {
+   "source": "scratch/band/ab/v2_48",
+   "what": "M3 preview (Codex), 960x540, the band v2",
+   "frames": 256,
+   "source_frames": 256
+  },
+  "49": {
+   "source": "scratch/ci/motion_fix/49",
+   "what": "M3 preview (Codex), 640x360",
+   "frames": 90,
+   "source_frames": 90
+  },
+  "50": {
+   "source": "assets/gen/m4/comp/m4_50_720p_gated_s100",
+   "what": "M4: the Hypnotist, take m4_50_720p_gated_s100 (LongCat), over Codex's moving plate",
+   "frames": 106,
+   "source_frames": 106
+  },
+  "51": {
+   "source": "assets/gen/m4/comp/m4_51_720p_gated_s102",
+   "what": "M4: the Hypnotist, take m4_51_720p_gated_s102 (LongCat), over the hybrid",
+   "frames": 438,
+   "source_frames": 438
+  },
+  "52": {
+   "source": "scratch/v1/motion_r5",
+   "what": "M3 preview (Codex), 640x360, the new tangerines",
+   "frames": 62,
+   "source_frames": 62
+  },
+  "53": {
+   "source": "scratch/m3motion_r5",
+   "what": "M3 preview, 640x360 (GPU)",
+   "frames": 25,
+   "source_frames": 25
+  },
+  "54": {
+   "source": "assets/gen/m4/hybrid/54/s102",
+   "what": "M4 hybrid, take s102: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 300,
+   "source_frames": 300
+  },
+  "55": {
+   "source": "assets/gen/m4/hybrid/55/s105",
+   "what": "M4 hybrid, take s105: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)",
+   "frames": 112,
+   "source_frames": 112
+  },
+  "56": {
+   "source": null,
+   "what": "black: the cut mid-word",
+   "frames": 48
+  },
+  "57": {
+   "source": null,
+   "what": "a placeholder for the live test's recordings",
+   "frames": 480
+  },
+  "59": {
+   "source": null,
+   "what": "the end cards, in code",
+   "frames": 360
+  }
+ }
+}

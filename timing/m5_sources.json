@@ -115,14 +115,14 @@
    "source_frames": 274
   },
   "17": {
-   "source": "scratch/m3motion_r5",
-   "what": "M3 preview, 640x360 (GPU)",
+   "source": "scratch/m5/reframe/17",
+   "what": "M3 preview (Codex), 640x360, reframed for the cards",
    "frames": 118,
    "source_frames": 118
   },
   "18": {
-   "source": "scratch/m3motion_r5",
-   "what": "M3 preview, 640x360 (GPU); the door only, then the human's X-ray and photo (Edit.tsx)",
+   "source": "scratch/m5/reframe/18",
+   "what": "M3 preview (Codex), 640x360, reframed for the cards; the door only, then the human's X-ray and photo (Edit.tsx)",
    "frames": 160,
    "source_frames": 120
   },
@@ -235,8 +235,8 @@
    "source_frames": 87
   },
   "37": {
-   "source": "scratch/ht/motion",
-   "what": "M3 preview (Codex), 640x360",
+   "source": "scratch/m5/reframe/37",
+   "what": "M3 preview (Codex), 640x360, reframed for the cards",
    "frames": 84,
    "source_frames": 84
   },
@@ -283,14 +283,14 @@
    "source_frames": 168
   },
   "45": {
-   "source": "scratch/cp/motion_fix/45",
-   "what": "M3 preview (Codex), 640x360",
+   "source": "scratch/m5/reframe/45",
+   "what": "M3 preview (Codex), 640x360, reframed for the cards",
    "frames": 145,
    "source_frames": 145
   },
   "46": {
-   "source": "scratch/m3motion_r5",
-   "what": "M3 preview, 640x360 (GPU)",
+   "source": "scratch/m5/reframe/46",
+   "what": "M3 preview (Codex), 640x360, reframed for the cards",
    "frames": 63,
    "source_frames": 63
   },

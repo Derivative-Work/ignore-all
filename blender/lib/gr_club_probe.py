@@ -97,7 +97,11 @@ def macro(view, sing, f):
     if view == "46":
         p = SEAT + V((-0.165, -1.05 + 0.053 * ease(f, 1, 61), 0.186))
         target = SEAT + V((-0.019, -0.175, 0.057))
-        return k.camera(view, p, target, 59, 8)
+        # M5 card 14. Put the lens on the left, with the shoulder joints
+        # below the card throughout the vocal lift.
+        cam = k.camera(view, p, target, 44, 8)
+        cam.data.shift_x, cam.data.shift_y = 403 / 1920, 82 / 1920
+        return cam
     return k.camera(view, SEAT + V((0, -1.12, 0.15)), SEAT + V((0, -0.114, 0.048)), 57, 10)
 
 
@@ -764,9 +768,13 @@ def dispatch(view, sing, insert, shut, push, flight, rise, release, trip, regret
         )
     if view == "p_tube":
         return k.camera(view, at_station((-0.24, -1.24, 1.41)), at_station((0, -0.025, 1.346)), 34, 10)
-    p = V((.305, -1.865, 1.55 - .15*rise))
+    p = V((.520, -1.865, 1.55 - .15*rise))
     target.z += .261*rise - .074 - .014*regret
-    return k.camera(view, at_station(p), at_station(target), 41 - 5 * rise, 13)
+    # Keep the original pull-back ratio as the camera follows the
+    # cartridge, with the whole lever stroke to the left of card 14.
+    cam = k.camera(view, at_station(p), at_station(target), (41 - 5 * rise) * (33 / 41), 13)
+    cam.data.shift_x = 460 / 1920
+    return cam
 
 
 def printer_stand(iron):
