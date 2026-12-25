@@ -1,0 +1,82 @@
+{
+  "name": "m4_her_fix",
+  "run": {
+    "window": [
+      "2026-12-24T19:45:55-05:00",
+      "2026-12-24T20:03:06-05:00"
+    ],
+    "seconds": 1030.9,
+    "gpu": {
+      "energy_wh": 119.591,
+      "samples": 1031,
+      "peak_power_w": 584.95,
+      "mean_power_w": 417.5,
+      "peak_mem_mib": 32028.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 179.109,
+      "samples": 980,
+      "failed_samples": 10,
+      "peak_power_w": 855.0,
+      "mean_power_w": 625.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-24T19:46:04-05:00",
+        "2026-12-24T19:51:18-05:00"
+      ],
+      "seconds": 314.0,
+      "gpu": {
+        "energy_wh": 24.518,
+        "samples": 314,
+        "peak_power_w": 569.78,
+        "mean_power_w": 281.2,
+        "peak_mem_mib": 5176.0,
+        "peak_util_pct": 94.0
+      },
+      "ups": {
+        "energy_wh": 39.904,
+        "samples": 173,
+        "failed_samples": 3,
+        "peak_power_w": 783.0,
+        "mean_power_w": 437.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_composite.py matte 51 --seeds 100,101,102,103"
+    },
+    {
+      "window": [
+        "2026-12-24T19:51:21-05:00",
+        "2026-12-24T20:02:57-05:00"
+      ],
+      "seconds": 696.0,
+      "gpu": {
+        "energy_wh": 94.451,
+        "samples": 695,
+        "peak_power_w": 584.95,
+        "mean_power_w": 489.5,
+        "peak_mem_mib": 32028.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 137.648,
+        "samples": 800,
+        "failed_samples": 5,
+        "peak_power_w": 855.0,
+        "mean_power_w": 669.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py m4_36w80 m4_7w80 --seeds 100,101,102,103,104,105,106,107"
+    }
+  ]
+}

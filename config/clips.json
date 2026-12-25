@@ -31,7 +31,7 @@
  "audio_source": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
  "clips": {
   "m4_7": {
-   "comp": "m4_7w",
+   "comp": "m4_7w80",
    "shots": [
     "7"
    ],
@@ -41,10 +41,11 @@
    "prompt": "On the stage, the woman with chestnut-red hair in an ivory dinner jacket, black silk blouse and black trousers stands by the chrome microphone. She turns her head toward the ringside table, says a few words with an amused smile, and beckons slowly with one hand, curling her fingers toward herself twice, then lowers her hand and waits.",
    "still": true,
    "stay": true,
-   "_why_wide": "From her still through the wider redraw mask (production log 114): the old one was drawn through a mask that hugged the stand-in, and her elbows folded into her sides (human interventions 42)."
+   "_why_wide": "From her still through the wider redraw mask (production log 114): the old one was drawn through a mask that hugged the stand-in, and her elbows folded into her sides (human interventions 42).",
+   "_why_80": "From her still at denoise 0.8 with her face described (production log 116): the wide-mask still drew a rounder face with dark burgundy hair, not hers."
   },
   "m4_36": {
-   "comp": "m4_36w",
+   "comp": "m4_36w80",
    "shots": [
     "36"
    ],
@@ -54,7 +55,8 @@
    "prompt": "On the hazy stage, the woman with chestnut-red hair in an ivory dinner jacket and black trousers stands at the chrome microphone and speaks to the room. She lifts one hand and taps the top of the microphone twice with a fingertip, then lowers her hand and smiles.",
    "still": true,
    "stay": true,
-   "_why_wide": "From her still through the wider redraw mask (production log 114): the old one was drawn through a mask that hugged the stand-in, and her elbows folded into her sides (human interventions 42)."
+   "_why_wide": "From her still through the wider redraw mask (production log 114): the old one was drawn through a mask that hugged the stand-in, and her elbows folded into her sides (human interventions 42).",
+   "_why_80": "From her still at denoise 0.8 with her face described (production log 116): the wide-mask still lost the top of her head into the curtain, and its takes carried it."
   }
  },
  "guided": {

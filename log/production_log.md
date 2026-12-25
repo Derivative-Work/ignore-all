@@ -3074,3 +3074,48 @@ the left of the frame). Her elbow is missing." The agent had twice told them her
   - Its first matte found the watch (36 px from her, 0.20% of the frame) and the chain (touching her, 0.29%).
 - **Next:** new takes of 7 and 36 from the new stills. Then Codex's mattes for the new picks: `scripts/codex_matte.py`
   repairs 8, 47 and 36 at the old takes' frames and coordinates, and has no 51.
+
+## 116. 2026-12-24 — 51's watch kept; new stills and takes for 7 and 36; her last picks (human interventions 42)
+
+- **Batch `m4_her_fix`** (`scratch/m4_her_fix.log`, `log/render_logs/m4_her_fix_*`), queued behind `m4_her_mole` on the
+  GPU lock (`flock scratch/locks/gpu.lock scripts/comfy_batch.sh m4_her_fix …`):
+  - `m4_composite.py matte 51 --seeds 100,101,102,103`: 314 s. In every take SAM found the watch (36 or 37 px from
+    her, 0.20 to 0.22% of the frame) and the chain (touching her, 0.29 to 0.35%), and the matte kept both.
+  - `stills.py m4_36w80 m4_7w80 --seeds 100,101,102,103,104,105,106,107`: 696 s, 16 stills, about 43 s each. Prompts in
+    `log/prompts/stills/m4_36w80.txt` and `m4_7w80.txt`.
+  - Run: 1,031 s; GPU 119.6 Wh; UPS 179.1 Wh (10 failed). Free RAM never under 19.8 GB.
+- **51 composited** with the new mattes (`m4_composite.py comp 51 --seeds 100,101,102,103`):
+  - The watch and chain are in all four (`review/m4/her_wide/comp_51.jpg`).
+  - Checks unchanged: the LED only in the lens cuts; at most 3 flash transitions in any 24 frames.
+- **The stills** (`review/m4/her_wide/stills_36w80.jpg`, `stills_7w80.jpg`, `36w80_zoom.jpg`, `7w80_zoom.jpg`):
+  - `m4_36w80`:
+    - s103 is empty, s105 boyish and s107 squashed. s100, s102 and s106 stand behind the microphone stand.
+    - s104's hair is dark brown, a hand at her side.
+    - **s101** stands beside the stand, one hand lifting toward it, a mature face, chestnut waves: the pick.
+  - `m4_7w80`:
+    - s100 and s106 are headless. s101 is a man-like face with a gold statuette; s103 turns her back, too large.
+    - s104's hair is dark burgundy again, s105's bright red and younger; s107 is younger.
+    - **s102** has chestnut-red hair and a longer face, standing by the microphone, both arms free: the pick.
+  - `config/picks.json` "stills": `m4_7w80`, `m4_36w80`. `config/clips.json`: `m4_7` and `m4_36` take their stills from
+    them (`_why_80`).
+  - The takes from the old stills, their composites, reviews and sheets moved to `archive/m4/her_wide_stills_7_36/`
+    (796 MB; its README).
+- **Batch `m4_her_7_36`** (`scratch/m4_her_7_36.log`, `log/render_logs/m4_her_7_36_*`):
+  - Stages: `clips.py m4_7 m4_36 --seeds 100,101,102,103` (175 s), then `m4_composite.py matte 7 36 --seeds
+    100,101,102,103` (106 s).
+  - Run: 302 s; GPU 32.2 Wh; UPS 43.9 Wh (15 failed). Free RAM never under 28.0 GB.
+  - Composited: `m4_composite.py comp 7 36 --seeds 100,101,102,103`.
+  - Checks: green only from the probe's LED (7 at most 647 px, 36 238, the same in every seed). Flash transitions at
+    most 2 in any 24 frames; none in 7.
+- **Picks** (`config/picks.json` "takes"; `review/m4/her_wide/close_7.jpg`, `close_36.jpg`, `faces_7_36.jpg`):
+
+  | Shot | Take | Why |
+  | --- | --- | --- |
+  | 7 | s101 | Her face holds through the shot; she beckons with a raised hand at 19 to 37, then lowers it. s102's and s103's faces smear late in the shot; s100 doesn't beckon. |
+  | 36 | s102 | Her hand lifts toward the microphone from 15 to 73, her face steady. s101 steps behind the take's own stand, and the matte cuts a red patch out of her face at 58 to 87; s100 turns to profile; s103 swings an arm out. |
+  | 51 | s100 | Holds the watch still with her other hand at her side and a steady gaze, as the prompt asks, the mole throughout; s101 and s103 reach out with the other hand. |
+
+- **Her picks are now complete:** 4 s102, 7 s101, 8 s103, 12 s101, 15 s100, 23 s100, 36 s102, 47 s100 and 51 s100, all
+  from the wider masks. 29 and 50 keep theirs.
+- **Next:** Codex's mattes for the nine new picks (`review/m4/mattes_before_wide.jpg`: SAM's edges on 47, 8, 51 and
+  36).
