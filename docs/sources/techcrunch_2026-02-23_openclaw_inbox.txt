@@ -1,0 +1,234 @@
+Skip to content
+TechCrunch Mobile Logo
+Site Search Toggle
+Mega Menu Toggle
+Latest
+Startups
+Venture
+Apple
+Security
+AI
+Apps
+Disrupt
+Events
+Podcasts
+Newsletters
+Topics
+
+Latest
+
+AI
+
+Amazon
+
+Apps
+
+Biotech & Health
+
+Climate
+
+Cloud Computing
+
+Commerce
+
+Crypto
+
+Enterprise
+
+EVs
+
+Fintech
+
+Fundraising
+
+Gadgets
+
+Gaming
+
+Google
+
+Government & Policy
+
+Hardware
+
+Instagram
+
+Layoffs
+
+Media & Entertainment
+
+Meta
+
+Microsoft
+
+Privacy
+
+Robotics
+
+Security
+
+Social
+
+Space
+
+Startups
+
+TikTok
+
+Transportation
+
+Venture
+
+More from TechCrunch
+
+Staff
+
+Events
+
+Startup Battlefield
+
+StrictlyVC
+
+Newsletters
+
+Podcasts
+
+Videos
+
+Partner Content
+
+TechCrunch Brand Studio
+
+Contact Us
+
+IMAGE CREDITS:
+YOUTUBE/SCREEN CAPTURE
+(OPENS IN A NEW WINDOW)
+AI
+A Meta AI security researcher said an OpenClaw agent ran amok on her inbox 
+Julie Bort
+4:57 PM PST · February 23, 2026
+
+The now-viral X post from Meta AI security researcher Summer Yue reads, at first, like satire. She told her OpenClaw AI agent to check her overstuffed email inbox and suggest what to delete or archive.  
+
+The agent proceeded to run amok. It started deleting all her email in a “speed run” while ignoring her commands from her phone telling it to stop. 
+
+“I had to RUN to my Mac mini like I was defusing a bomb,” she wrote, posting images of the ignored stop prompts as receipts.  
+
+The Mac Mini, an affordable Apple computer that sits flat on a desk and fits in the palm of your hand, has become the favored device these days for running OpenClaw. (The Mini is selling “like hotcakes,” one “confused” Apple employee apparently told famed AI researcher Andrej Karpathy when he bought one to run an OpenClaw alternative called NanoClaw.) 
+
+OpenClaw is, of course, the open source AI agent that achieved fame through Moltbook, an AI-only social network. OpenClaw agents were at the center of that now largely debunked episode on Moltbook in which it looked like the AIs were plotting against humans.  
+
+But OpenClaw’s mission, according to its GitHub page, is not focused on social networks. It aims to be a personal AI assistant that runs on your own devices.  
+
+The Silicon Valley in-crowd has fallen so in love with OpenClaw that “claw” and “claws” have become the buzzwords of choice for agents that run on personal hardware. Other such agents include ZeroClaw, IronClaw, and PicoClaw. Y Combinator’s podcast team even appeared on their most recent episode dressed in lobster costumes. 
+
+VC's Gender Gap is Closing (But Not Fast Enough) with Paige Hendrix Buckner
+0 seconds of 31 minutes, 58 secondsVolume 0%
+ 
+
+But Yue’s post serves as a warning. As others on X noted, if an AI security researcher could run into this problem, what hope do mere mortals have? 
+
+“Were you intentionally testing its guardrails or did you make a rookie mistake?” a software developer asked her on X.  
+
+“Rookie mistake tbh,” she replied. She had been testing her agent with a smaller “toy” inbox, as she called it, and it had been running well on less important email. It had earned her trust, so she thought she’d let it loose on the real thing. 
+
+Yue believes that the large amount of data in her real inbox “triggered compaction,” she wrote. Compaction happens when the context window — the running record of everything the AI has been told and has done in a session — grows too large, causing the agent to begin summarizing, compressing, and managing the conversation.  
+
+At that point, the AI may skip over instructions that the human considers quite important.  
+
+In this case, it may have skipped her last prompt — where she told it not to act — and reverted back to its instructions from the “toy” inbox. 
+
+As several others on X pointed out, prompts can’t be trusted to act as security guardrails. Models may misconstrue or ignore them. 
+
+Various people offered suggestions that ranged from the exact syntax Yue should have used to stop the agent, to various methods to ensure better adherence to guardrails, like writing instructions to dedicated files or using other open source tools. 
+
+In the interest of full transparency, TechCrunch could not independently verify what happened to Yue’s inbox. (She didn’t respond to our request for comment, though she did respond to many questions and comments sent her way on X.) 
+
+But it doesn’t really matter. 
+
+The point of the tale is that agents aimed at knowledge workers, at their current stage of development, are risky. People who say they are using them successfully are cobbling together methods to protect themselves.
+
+One day, perhaps soon (by 2027? 2028?), they may be ready for widespread use. Goodness knows many of us would love help with email, grocery orders, and scheduling dentist appointments. But that day has not yet come. 
+
+Topics
+
+AI
+meta ai
+openclaw
+TC
+
+When you purchase through links in our articles, we may earn a small commission. This doesn’t affect our editorial independence.
+
+Julie Bort
+
+Venture Editor
+
+ 
+Julie Bort is the Startups/Venture Desk editor for TechCrunch.
+
+You can contact or verify outreach from Julie by emailing julie.bort@techcrunch.com or via @Julie188 on X.
+View Bio 
+2027
+San Francisco
+
+
+Get an Early Peek at the Next TechCrunch Disrupt
+
+Disrupt, Startup Battlefield, and more will return next year, and you can be at the front of the line.
+
+Sign up for our waitlist
+
+Register Now
+Most Popular
+
+Tesla delivers its first Cybercab to a private customer
+
+
+AI agents are asking questions about their consciousness
+
+
+Earendil releases Pi Roam, an open source agentic operating system
+
+
+OpenAI’s AI agents were told to optimize chips — they tried to preserve their own existence
+
+
+The underrated pleasures of an internet radio
+
+
+a16z’s Martin Casado has been so successful in AI, he’s building his own Westworld
+
+
+Cybersecurity leaders are not alright
+
+
+Loading the next article
+X
+LinkedIn
+Facebook
+Instagram
+youTube
+Mastodon
+Threads
+Bluesky
+TechCrunch
+Staff
+Contact Us
+Advertise
+Site Map
+Terms of Service
+Privacy Policy
+RSS Terms of Use
+Anthropic
+Nvidia
+Google Titanium
+Tesla Robotaxi
+Tech Layoffs
+ChatGPT
+
+© 2026 TechCrunch Media LLC.
+
+Some areas of this page may shift around if you resize the browser window. Be sure to check heading and document order.
+
+Do Not Sell or Share My Personal Information

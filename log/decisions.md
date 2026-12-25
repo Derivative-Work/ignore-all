@@ -736,3 +736,46 @@ All of these are four takes a shot, as the plan's M4 row asks.
   against her red hair, the cream jacket and the red room. The backing is added in post behind Codex's transparent
   beauty, so the render itself has no blue light in it.
 - **Left to the human:** none yet; the fallback is used only if the plate and her own outline still mark the background.
+
+## 49. 2026-12-25 — The fact cards: words, sources and places (agent; for the human at M5's gate)
+
+- **The words** (`config/cards.json` "fact_cards"; every quote they rest on is checked word for word against a saved copy of
+  its page by `scripts/sources.py`, listed in `docs/sources.md`). Against the brief's table:
+  - 1: "In July 2024 NBC News reported one…": NBC's piece (Jul 14, 2024) puts the exchange on "a recent morning", so the
+    card dates the report, not the exchange.
+  - 2: The Verge's original instead of Slashdot's summary, which now serves a bot check.
+  - 5: Claude's computer use and Skydive ask for the same two Mac permissions (the brief: "Verify what Claude's computer
+    use requires"). The brief's "door's real users" (Danny Kurtzman, "a gift", TechCrunch) is left off: the card has
+    7.6 s, and shot 18's card follows it.
+  - 6: Claude's computer use does limit which apps it sees and controls (per-app permission, apps off limits, a blocklist),
+    so the card says so, as the brief requires, and says what it can still see (browsers, many trading apps).
+  - 7: adds that Apple has since closed the route Muse used on the Mac (Reuters, via The Next Web).
+  - 8: the 30 days for flagged records (the brief's open item) is an OpenAI spokesperson's, to VentureBeat. The launch day
+    is in the card's band; the card ends half a second into 28, so the clerk's notepad shows.
+  - 9: cites OpenAI's launch page itself (The Decoder is now paywalled): it has a safety section and no mention of prompt
+    injection. Tier Analysis, not Reported: it rests on the production's own reading of the page.
+  - 11: split in two. The trifecta over 35 and 36; "every company in town" as a narrow card beside 37's board, naming
+    Copilot Actions, Atlas, Cowork, Muse and Skydive (the production's reading). Recall is left off: it keeps snapshots on
+    the machine and neither acts nor sends.
+  - 12: TechCrunch's "a Meta AI security researcher" (the brief: "Meta's director of alignment"), unnamed. The Volunteer's
+    reply quotes Claude Code's docs: compaction can lose early instructions.
+  - 13: the brief's "No figure is published for the model that wrote this song" is false: every system card since Opus 4.5
+    publishes attack success rates, Opus 5.5's (Sep 22, 2026) among them. The card says only that later cards publish
+    their own rates on changing tests; naming one of Opus 5.5's figures is the human's call (plan question 59).
+  - 14: adds that Opus 4.5 fell for a variant (PromptArmor), that the route had been reported in October for Claude Code
+    (The Register), and that Anthropic said in May 2026 it had fixed it (Anthropic). Up from 43 to 45, 46 and 47: 43 has
+    2.5 s, and 44, the blacklight card, is never covered.
+  - 15: the brief's second half ("the lyricist's own instructions tell it to flag such text and ask") has no public
+    source and is left off.
+  - Shot 18's card (decisions 13), without pronouns: the brief's "his" isn't the creator's own word in this repository.
+- **Times:** each card from an anchor in the timing map (a line's start or a shot's), for the line it glosses, held until
+  the next card or a shot it mustn't cover; most hold 6 to 12 s, 9 and 16 about 4 s for one short sentence.
+- **Places:** top left or top right as each shot leaves room (faces, the door's plate, the marquee, the teletype's notice,
+  37's board); 5 and 9 at the lower right. Never over 44.
+- **Shot 18:** the door, then the X-ray close on the break, then the photo, tight on the splinted hand and the keyboard.
+  The X-ray's crop leaves out its lettering (the creator's name, the scanner maker's). The photo's wider view would show a
+  tissue box's brand, the monitor maker's logo and a label on the bench; blurring them is the human's call (plan question
+  60).
+- **The end cards (59):** the brief's draft disclosure in three pages (disclosure, the creator, tools and sources) and
+  the series card, in the 15 s placeholder, which is too short to read them (plan question 61). 57 is a stand-in until
+  the human's recordings. Both are modern, after the reel has run out; the film look runs to 56.

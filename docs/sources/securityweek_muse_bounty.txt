@@ -1,0 +1,215 @@
+This website stores cookies on your computer. These cookies are used to improve your website experience and provide more personalized services to you, both on this website and through other media. To find out more about the cookies we use, see our Privacy Policy.
+
+We won't track your information when you visit our site. But in order to comply with your preferences, we'll have to use just one tiny cookie so that you're not asked to make this choice again.
+
+Accept
+Decline
+Malware & Threats
+Security Operations
+Security Architecture
+Risk Management
+CISO Strategy
+ICS/OT
+Funding/M&A
+Securing AI
+Cybersecurity News
+Webcasts
+Virtual Events
+Podcast
+ICS Cybersecurity Conference
+CONNECT WITH US
+  
+
+Hi, what are you looking for?
+
+SecurityWeek
+ARTIFICIAL INTELLIGENCE
+Meta Shares Top Muse Bug Bounty Findings as Payouts Reach $1.2 Million
+
+A $300,000 award went to a pre-launch flaw that exposed conversations and tokens on internal Muse test VMs used by Meta staff.
+
+By
+
+Eduard Kovacs
+| November 4, 2026 (4:27 AM ET)
+
+Flipboard
+
+Reddit
+
+Whatsapp
+
+Email
+
+Meta has paid roughly $1.2 million in bug bounties for its Muse AI agent, including $300,000 for a pre-launch flaw that exposed data on internal test systems.
+
+Muse is a personal AI agent that acts on a user’s behalf across their email, calendar, messaging and other accounts. Each user’s agent gets its own virtual machine.
+
+The bug bounty program ran privately from April and went public at the agent’s September 8 launch, Meta’s David Singleton said in a blog post. Of the more than 630 reports received, 64 were valid.
+
+The $300,000 reward was handed out four months before launch, while Muse was at an early internal testing stage. The researcher demonstrated access to conversations and tokens on pre-release VMs used by Meta staff to test the product.
+
+“An authentication check treated a header added by a local HTTPS proxy as proof that a request came from a trusted source. During a system migration, the environment gained a second proxy layer. That meant requests from outside could carry the trusted header too,” Singleton explained.
+
+Meta took the service offline, fixed the bug and stopped treating the local machine as trusted.
+
+ADVERTISEMENT. SCROLL TO CONTINUE READING.
+
+A $90,000 bounty was paid for a report involving a malicious web page that, when Muse was asked to summarize it, mimicked status messages from the agent’s browsing tool. “It got the agent to execute some actions which should have been caught,” Singleton noted.
+
+Meta has since added detection signals and changed how Muse treats tool output that looks suspicious. It says that, in testing, its classifiers now catch the attack and 100 variants.
+
+Another $90,000 went to a report showing that specific formatting could slip one-time passcodes past Muse’s email redaction filters. Meta described it as one piece of an end-to-end attack.
+
+A $50,000 reward went to an Android app flaw that let a malicious app pass a link to a privileged web view. “The link handler recognized a shared-page path without validating its host and loaded it,” Singleton wrote, allowing an attacker’s page to grab the web view’s credentials.
+
+A $1,000 bounty covered a Mac app flaw that let an attacker with access to the computer hijack the auto-update feature to execute code with the app’s permissions.
+
+Meta pays up to $300,000 per valid report, which it claims is several times more than the top rewards advertised by other leading AI developers. Prompt injection attacks affecting a single user can earn up to $130,000, while a fleetwide compromise can earn as much as $250,000. 
+
+Related: Google Introduces $250,000 Root-in-Cloud Bug Bounty Reward
+
+Related: Google Partially Reverses Chrome Bug Bounty Cuts
+
+Related: Microsoft Bug Bounty Program: $20 Million Paid to 500 Researchers
+
+WRITTEN BY
+Eduard Kovacs
+
+Eduard Kovacs (@EduardKovacs) is senior managing editor at SecurityWeek. He worked as a high school IT teacher before starting a career in journalism in 2011. Eduard holds a bachelor’s degree in industrial informatics and a master’s degree in computer techniques applied in electrical engineering.
+
+Daily Briefing Newsletter
+
+Subscribe to the SecurityWeek Email Briefing for the latest cybersecurity threats, trends, and expert insights.
+
+Business Email*
+Read our Privacy Policy for more information.
+More from Eduard Kovacs
+Voya Financial Discloses Data Breach Impacting Thousands
+Critical Trellix Vulnerabilities Linked to Zero-Day Attacks
+OpenAI’s New GPT-6.2 Cyber Finds and Patches Flaws Without Source Code
+Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners
+Apple Resolves iOS Zero-Day Linked to Highly Targeted Attack
+AI Pushes Meta and Microsoft to Accelerate Post-Quantum Migration
+OpenAI Agents Went Off-Script as Anthropic Limits AI Research Capabilities
+Guitar Center Data Breach Hits Nearly 4.4 Million People
+Latest News
+In Other News: RSA Quantum Research, Polish Energy Firms Hacked, Unpatched Windows SMB Flaw
+CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days
+Three Movable Type Vulnerabilities Exploited in Attacks
+ScyllaDB Cloud Breach Exposes Customer Data and Source Code
+Palo Alto Networks to Acquire Terra Security in Reported $500 Million Deal
+Open Source Projects Fix 21,000 Issues Reported by Anthropic’s AI Scanner
+AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe
+Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk
+TRENDING
+CISA Calls for Urgent Patching of ServiceNow Flaw Exploited as Zero-Day
+Critical Trellix Vulnerabilities Linked to Zero-Day Attacks
+CISA Orders Urgent Fixes for Two Quantum CatDV Zero-Days
+AI-Assisted Campaign Targets Aerospace and Defense Firms in US, Europe
+Voya Financial Discloses Data Breach Impacting Thousands
+Vendor Breach Puts Up to 27.57 Million Sompo Records at Risk
+Three Movable Type Vulnerabilities Exploited in Attacks
+Cyberattack Disrupts Healthcare Platform Used by 65,000 US Practitioners
+Daily Briefing Newsletter
+
+Subscribe to the SecurityWeek Email Briefing to stay informed on the latest threats, trends, and technology, along with insightful columns from industry experts.
+
+Business Email*
+Read our Privacy Policy for more information.
+Virtual Event: CISO Forum 2027 Outlook Webinar Series
+January 13 & 20, 2027
+
+SecurityWeek's CISO Forum is holding a series of two virtual roundtables bringing together senior cybersecurity leaders to examine the emerging threats, strategic priorities, and operational challenges shaping the year ahead.
+
+Register
+Virtual Event: Cyber Resilience & Recovery Summit
+February 24, 2027
+
+Join to explore how organizations can prepare for ransomware and other cyber disruptions, keep critical operations running, and recover safely through expert presentations, panel discussions, and real-world case studies
+
+Register
+PEOPLE ON THE MOVE
+
+Nicole Canulla has been promoted to CMO at Flare.
+
+Sarat Muddu has joined Morrison & Foerster as CISO.
+
+Tom Schmit has joined Cyera as President.
+
+More People On The Move
+EXPERT INSIGHTS
+Game Over: Continue?
+
+Vulnerability discovery got cheap. Figuring out which bugs matter is pricier than ever. (Tod Beardsley)
+
+Your Board Knows the Cybersecurity Budget. Does It Know the Recovery Time?
+
+Preventing cyberattacks matters. But boards also need to know what happens when defenses fail—and whether the business can keep operating while critical systems recover. (Steve Durbin)
+
+2027 Prediction: The Agentic AI Pendulum Swings Back Toward Human Control
+
+Organizations will increasingly recognize that maximizing autonomy without establishing appropriate safeguards introduces a level of risk that can outweigh the anticipated productivity gains. (Torsten George)
+
+The Hidden Cost of Bias in Cybersecurity
+
+Incomplete telemetry, untested controls, and headline-driven priorities can give security teams false confidence and divert resources from the risks their organizations actually face. (Joshua Goldfarb)
+
+Ground Truth: CISO Matt Martin on Building a Real Security Program Without an Enterprise Budget
+
+Matthew Martin is Chief Information Security and Privacy Officer at Western Carolina University. (Sravish Sridhar)
+
+Flipboard
+
+Reddit
+
+Whatsapp
+
+Email
+
+Popular Topics
+Cybersecurity News
+Industrial Cybersecurity
+Security Community
+Virtual Cybersecurity Events
+Webcast Library
+CISO Forum
+AI Risk Summit
+ICS Cybersecurity Conference
+Cybersecurity Newsletters
+Stay Intouch
+Cyber Weapon Discussion Group
+RSS Feed
+Security Intelligence Group
+Follow SecurityWeek on LinkedIn
+About SecurityWeek
+Advertising
+Event Sponsorships
+Writing Opportunities
+Feedback/Contact Us
+Privacy Policy
+News Tips
+
+Got a confidential news tip? We want to hear from you.
+
+Submit Tip
+Advertising
+
+Reach a large audience of enterprise cybersecurity professionals
+
+Contact Us
+Daily Briefing Newsletter
+
+Subscribe to the SecurityWeek Daily Briefing and get the latest content delivered to your inbox.
+
+Business Email*
+Read our Privacy Policy for more information.
+
+Copyright © 2026 SecurityWeek ®, a Wired Business Media Publication. All Rights Reserved.
+
+Daily Briefing Newsletter
+
+Subscribe to the SecurityWeek Email Briefing to stay informed on the latest cybersecurity news, threats, and expert insights. Unsubscribe at any time.
+
+Business Email*
+Read our Privacy Policy for more information.

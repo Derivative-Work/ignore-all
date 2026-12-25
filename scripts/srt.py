@@ -1,5 +1,5 @@
 """M6: the SRT of the lines as sung (confirmed: human interventions 5), on the edit's clock (timing/map.json 'lines':
-edit time = song time + 8 s). Every sung line is in it, also where the picture carries its own words (the chant, the
+edit time = song time + 5 s). Every sung line is in it, also where the picture carries its own words (the chant, the
 margins) and the burned-in pad is off. A cue runs from the line's first word to the next line's, as the pad's page
 does, where the next line follows within config/look.json captions.passage_gap_f; otherwise to the line's end plus
 captions.hold_f, and never less than 0.7 s unless the next line cuts it.

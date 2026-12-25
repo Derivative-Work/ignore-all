@@ -1,0 +1,25 @@
+Simon Willison’s Weblog
+Newsletter
+Sponsored by: Langfuse — Langfuse is the open source platform for agent tracing and evals – set up OTel-native tracing, evaluate and understand your AI agents. Self-host or try Langfuse Cloud
+
+14TH JANUARY 2026 - LINK BLOG
+
+Claude Cowork Exfiltrates Files (via) Claude Cowork defaults to allowing outbound HTTP traffic to only a specific list of domains, to help protect the user against prompt injection attacks that exfiltrate their data.
+
+Prompt Armor found a creative workaround: Anthropic's API domain is on that list, so they constructed an attack that includes an attacker's own Anthropic API key and has the agent upload any files it can see to the https://api.anthropic.com/v1/files endpoint, allowing the attacker to retrieve their content later.
+
+Posted 14th January 2026 at 10:15 pm
+Recent articles
+Claude 5.6 Sonnet and Opus, provided Anthropic will let them work for you - 21st December 2026
+GPT-6.3 Astra is a beast at video creation and 3D modeling - 13th December 2026
+dbshare.town publishes SQLite databases via AT Protocol and Bluesky - 9th December 2026
+A web app for running live transcription through Cohere Transcribe 2 - 7th December 2026
+security 649 ai 2,367 prompt-injection 164 generative-ai 2,101 llms 2,065 anthropic 368 exfiltration-attacks 45 ai-agents 111 claude-code 138 lethal-trifecta 30 claude-cowork 4
+Monthly briefing
+
+Sponsor me for $10/month and get a curated email digest of the month's most important LLM developments.
+
+Pay me to send you less!
+
+Sponsor & subscribe
+Disclosures Colophon © 2002 2003 2004 2005 2006 2007 2008 2009 2010 2011 2012 2013 2014 2015 2016 2017 2018 2019 2020 2021 2022 2023 2024 2025 2026 

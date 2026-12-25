@@ -34,7 +34,7 @@ export const Advisory: React.FC = () => {
 
 /** A fact card as a supper-club table card: the tier on a red band, the claim, the date and the source. */
 export const FactCard: React.FC<{id: string; scope?: boolean}> = ({id, scope}) => {
-  const c = CARDS.fact_cards[id];
+  const c = (CARDS.fact_cards as any[]).find((x) => x.id === id || (id === '11' && x.id === 'fixed'));
   return (
     <div style={{position: 'absolute', left: 90, top: (scope ? SCOPE_BAR : 0) + 70, width: 620, background: `linear-gradient(160deg, ${PAL.ivory}, #ead7ad)`, borderRadius: 8,
       boxShadow: '0 18px 44px rgba(0,0,0,0.6)', transform: 'rotate(-1.2deg)', color: PAL.ink, padding: '0 0 24px'}}>

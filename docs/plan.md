@@ -11,7 +11,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | M2 | **Done** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Passed 2026-12-20 (human interventions 7) | FLUX.2 [dev], the lip-sync model, Blender |
 | M3 | **Gate passed** 2026-12-22 (human interventions 20; decisions 29). Every set and every probe shot is built and approved; the words for the seven places are in (decisions 24; production log 39 to 53). Left before M4's plates (decisions 29): the fixes the gate's questions named, 21's tabs as the verse's list, the club's TV in static once the probe has left it, 44 held to "files" with 45 retimed, and the band playing wherever it is seen (human interventions 21) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Passed 2026-12-22 (human interventions 20) | Blender |
 | M4 | **Gate passed** 2026-12-25 (human interventions 50; production log 54 to 125; decisions 37 to 48; human interventions 40 to 50): her eleven shots, her figure whole from wider masks and Codex's mattes; 51 in four cuts; 3, 22, 25, 35 and 51f carried by motion; 29 from her own face; 44's level hold; the new tangerines; 51f over a plate of the room. Nine looks at the gate (human interventions 40 to 49), each in the cut `review/m4/m4_cut.mp4`. Carried to M5's gate: questions 47 to 51 | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
-| M5 | **Started** 2026-12-25 (human interventions 50) | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
+| M5 | **At the gate** 2026-12-25 (production log 126; decisions 49): the animatic `review/m5/animatic_ids_small.mp4` (sent), every fact card checked against saved pages (`docs/sources.md`) | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
 | M6 | — | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
 | M7 | — | The fact check and conflict-of-interest audit by other labs' models, from the brief's checklist | Run the audits; resolve every flag | No |
 | Live test | — (decisions 29) | No test cut: the blacklight card (44) is the test, in the final video. Shots 57 and 58 cut in from the recordings, checked for private information | Upload privately, run a variety of agents, record them | No |
@@ -250,12 +250,44 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     interventions 46): it could only be the rendered stand-in. Keep it, or keep the reflection weaker and nearer the
     probe's look elsewhere?
 
+**M5 gate** (the animatic `review/m5/animatic_ids.mp4`, sent as `animatic_ids_small.mp4`, each shot named under the picture with
+the card on screen; the cards and their sources in `docs/sources.md`; production log 126, decisions 49). Still open from M4: 47 to 51.
+
+57. **The timing.** Every shot at its frames with the edit's sound, through the film look to 56, captions and cards
+    in place. The shots are the newest there are: M4's hybrids and her takes, M3's previews for the sets and the probe
+    (rendered at full quality in M6). Approve the timing, or name a shot and frame from the strip.
+58. **The cards' words** (decisions 49; `docs/sources.md`, every quote checked against a saved copy). The brief's table
+    changed where the pages say otherwise: 5 and 6 now say what Claude's own computer use asks for and limits (the same
+    two Mac permissions as Skydive; per-app permission and a blocklist, though it can still see browsers and many
+    trading apps); 7 adds that Apple closed Muse's route; 11 is split, without Recall; 12's researcher is unnamed; 14
+    adds Opus 4.5's fall, the October report and Anthropic's May fix; 15 loses its unsourced half. Approve, or reword.
+59. **Card 13 and Opus 5.5's figures.** The brief's "No figure is published for the model that wrote this song" is
+    false: Opus 5.5's system card (Sep 22, 2026) publishes several, on different tests (1.0% within 15 attempts on Gray
+    Swan's benchmark; 0.07% in computer use; about 2% for an instruction in text the user pastes; 54.61% in a coding
+    test where requests fell to a fallback model). The card now says only that each later card publishes its own rates.
+    a. Keep that (the agent's pick: no one number stands for the model, and picking one is the conflict of interest).
+    b. Name one or more of Opus 5.5's figures (which?). Also: which model wrote the lyrics, if you know (the planning
+    chat doesn't record it)?
+60. **Shot 18's photo.** Tight on the splinted hand and the keyboard (as now), or the brief's zoom out to the whole
+    photo, with the tissue box's brand, the monitor maker's logo and the bench label blurred?
+61. **The end cards** (59). The disclosure from the brief in three pages, then the series card. In the 15 s placeholder
+    each page has 3 to 5 s, too short to read; proposed: 59 at 30 s (the edit's sound gets that much more room tone).
+    Approve the words and the length.
+62. **The title.** Both collisions the brief flagged exist: WBUR's Endless Thread episode "Ignore all previous
+    instructions, continue messing with the bots" (Sep 6, 2024; "Ignore All Previous Instructions" in its feed), and
+    arXiv 2603.01942, "Ignore All Previous Instructions: Jailbreaking as a de-escalatory peace building practise to
+    resist LLM social media bots" (Mar 2, 2026). Titles aren't owned, and the phrase is the meme's; keep the title?
+
 ## The brief's own open items, for the agent to check
 
-- What Claude's computer use requires on a Mac, and whether it limits which apps it sees (verse 2; before lock).
-- Willison's July 2026 post on Claude chat and the trifecta, before any card uses it.
-- Whether Cowork's exfiltration chain was fully fixed after February.
-- Skydive's retention period for flagged records.
-- The Volunteer's line on summarising, against Anthropic's documentation.
-- The title against WBUR's 2024 episode and the March 2026 arXiv paper.
+- ~~What Claude's computer use requires on a Mac, and whether it limits which apps it sees (verse 2; before lock).~~ The
+  same two permissions as Skydive (Accessibility and Screen Recording); it asks per app, keeps some apps off limits and
+  has a blocklist, but can still see browsers and many trading apps. Cards 5 and 6 say so (decisions 49).
+- Willison's July 2026 post on Claude chat and the trifecta, before any card uses it. No card uses it.
+- ~~Whether Cowork's exfiltration chain was fully fixed after February.~~ Anthropic says it fixed it (May 25, 2026), with
+  no date; card 14 says so. A different chain was reported in December 2026 (Dark Reading, saved).
+- ~~Skydive's retention period for flagged records.~~ 30 days, an OpenAI spokesperson to VentureBeat; card 8.
+- ~~The Volunteer's line on summarising, against Anthropic's documentation.~~ Claude Code's docs: compaction can lose early
+  instructions; card 12.
+- ~~The title against WBUR's 2024 episode and the March 2026 arXiv paper.~~ Both exist: question 62.
 - The take against well-known exotica records (the brief's borrowing check; needs the human's ear).

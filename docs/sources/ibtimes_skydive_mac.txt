@@ -1,0 +1,150 @@
+INTERNATIONAL BUSINESS TIMES
+UK
+NEWSLETTER
+ARTIFICIAL INTELLIGENCE
+PLAY
+5.1K
+16-Year-Old Golden Retriever Left Outside NYC Trader Joe’s in Rain: ‘I Know What’s Best For My Dog’
+TECHNOLOGY  ARTIFICIAL INTELLIGENCE
+OpenAI's Skydive Signals a New Era of Working Life, Putting AI in Control of Your Mouse, Keyboard and Screen
+The desktop feature can open apps, move files and complete tasks, but raises fresh questions about privacy, permissions and human control
+By Dr. Sukhandeep Kaur Nannuan
+
+Published 15 December 2026, 9:02 AM GMT
+Share on Facebook
+Share on LinkedIn
+Share on Reddit
+Share on Flipboard
+Share on Pocket
+OpenAI's Skydive lets ChatGPT watch your screen and control your mouse and keyboard by voice. ANDREW NEEL/UNSPLASH
+
+OpenAI has launched Skydive, a new ChatGPT feature that lets artificial intelligence (AI) watch your screen and operate your mouse and keyboard while you talk. The tool arrived on 14 December 2026 and could reshape how people handle everyday computer tasks.
+
+Skydive sits inside the ChatGPT desktop app for Mac and responds to spoken or typed instructions. Instead of clicking through menus, users simply describe the result they want.
+
+How Does OpenAI's Skydive Work on a Mac?
+
+Earlier AI agents relied on taking one screenshot after another, which made them slow and clunky. Skydive instead follows a continuous live video of the desktop, much like a colleague looking over your shoulder.
+
+That lets it open apps, click buttons, type text and move through files as you speak. You can watch it work and change direction halfway through a task.
+
+The system works out the steps itself, so users no longer need to explain every click. According to OpenAI, the feature is 17 times faster than its existing computer use tool at default speed and up to 26 times faster on its fastest setting.
+
+Read more
+Rapper Azealia Banks' Music Pulled From Streaming Platforms in China After Racist Tirade About Murdered Chef Jacky Liang
+Netanyahu Is Out, But Could Gaza Face More of the Same Under Israel's New Leader Gadi Eisenkot?
+AI Cyberattacks Force 7 US States to Shut Down Unemployment Portals After Dead People's Names Used in Fraudulent Claims
+Magnesium Supplements May Just Make 'Expensive Urine', Experts Warn as Sleep and Anxiety Craze Grows
+Who Can Use Skydive and Why Accessibility Matters
+
+Skydive is rolling out in the ChatGPT Mac app, but Free, Go and Plus users are not included, per MacRumors. Access is limited to certain paid plans at launch.
+
+OpenAI showcased filmmaker Steve Way, who can no longer use a physical keyboard after a spinal injury. He cut, colour-graded and exported a video in Adobe Premiere entirely by voice.
+
+Voice-driven AI assistants like this could make computers easier to use for people who struggle with typing or using a mouse. Such tools may also appeal to busy professionals juggling several apps at once.
+
+OpenAI says human input always wins. Moving the mouse takes back control, while pressing Escape twice or clicking a stop button ends the session.
+
+Skydive also pauses for a few seconds before sensitive actions, such as sending a message or permanently deleting files, so users can review them.
+
+Privacy Concerns Over Skydive
+
+Because Skydive views the whole desktop, privacy is an obvious worry. OpenAI says it does not store screen images, video or audio, and does not plan to train its AI on that data.
+
+However, a transcript, a record of actions and a text summary of the screen may be kept if safety checks flag a concern, according to MacRumors.
+
+Skydive also needs macOS screen-recording permission to stay switched on while it runs, per CNET's reporting. Organisations may also wish to establish policies governing which applications AI agents can access.
+
+What Skydive Means for the Future of Work
+
+Skydive reflects a wider shift from chatbots that answer questions to AI agents that carry out tasks. If it works as promised, routine jobs such as editing clips, organising files or filling in forms could take far less time.
+
+It also puts pressure on rival tech firms to show off their own voice-and-screen assistants soon. Ultimately, the pace of this new era will depend on whether everyday workers feel comfortable handing over the controls.
+
+Writer's pick
+28 Sets of Human Remains Found in Stolen California Truck as Police Investigate
+Dutch Bros CEO Says Gen Z Workers Don't Want 'Thousands of Little Rules' After 780,000 Job Applications
+Israeli Lawmaker Warns Netanyahu 'Wants a Civil War' as Viral 'Coup' Rumours Sweep Tel Aviv Protests
+'I'm Very Lucky': Man Says ChatGPT Saved His Life After Spotting Mini-Stroke Warning Signs During Tech Support Chat
+FEATURED ARTIFICIAL INTELLIGENCE
+1
+The Rise of Virtual Influencers: How AI Is Reshaping Digital Marketing and Online Culture
+2
+How AI Image Generators Are Transforming Digital Creativity and Redefining Visual Production
+3
+At WOMBO, Cloud Efficiency Became Part of Talha Atta's Product Work
+4
+Kazakhstan Builds Hospitals and AI Data Centres in 2027 Infrastructure Push
+5
+Jingxin "Lele" Xu Built Clay Communities Around a New Kind of AI Work
+
+© Copyright IBTimes 2026. All rights reserved.
+
+Request a Correction
+Editorial Guidelines
+NEWS
+World
+UK News
+Markets
+Business
+SME
+Personal Finance
+Technology
+Entertainment
+Lifestyle
+Sports
+Reviews
+FEATURED
+E-retail
+Hospitality
+Healthcare
+Electrification of Auto
+Finance
+Cybersecurity
+Artificial intelligence
+Women in business
+esports
+New Cities
+Fintech
+Industry Reports
+ABOUT
+About us
+Contact us
+Terms & Conditions
+Privacy Policy
+Privacy Settings
+Cookie Policy
+Corrections
+Editorial Guidelines
+Fact-Check Policy
+EDITIONS
+Australia
+India
+Singapore
+United Kingdom
+United States
+FOLLOW US
+Facebook
+X
+LinkedIn
+Flipboard
+YouTube
+TikTok
+Instagram
+Threads
+WhatsApp
+Google News
+Reddit
+RSS
+© Copyright 2026 IBTimes LLC. All Rights Reserved.
+Welcome
+
+With our 183 partners, we wish to store and access information on your devices (cookies, pixels in emails, etc.), combine and share your personal data with our partners, whether collected on this website or in our emails, already held by some of us, or obtained later, including in other contexts.
+
+Processing this data (identifiers, browsing, preferences, purchases, loyalty programs, IP, postal addresses and emails, phone, precise geolocation, etc.) allows developing and offering you services, content, commercial offers and ads across your devices and screens (including by email, post, SMS, phone, audio, and video), personalising them, measuring their performance, and analysing audiences.
+
+You can "accept all" and withdraw your consent at any time via the "cookies" footer link. You can also "set detailed preferences" and object to processing activities not subject to consent. These choices remain valid for 6 months.
+
+powered by
+Set your choices
+Accept all

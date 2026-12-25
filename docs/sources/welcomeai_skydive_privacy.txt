@@ -1,0 +1,303 @@
+Welcome.AI
+AI Solutions
+Learn
+For Companies
+Plus
+Sign In
+Sign Up
+Submit AI
+ADVERTISEMENT
+Skip to content
+Article Navigation
+AI Agents
+Explain
+Learn
+OpenAI Skydive Speeds Desktop Automation but Raises Privacy and Access Concerns
+
+Skydive combines live  desktop vision and voice input to let ChatGPT act across Mac applications in near real time. Its speed gains point to a new model of workplace automation, but continuous access to a user’s screen makes trust and control central questions.
+
+Summarized from venturebeat.com
+•
+December 14, 2026
+•
+3 min read
+Automation
+Technology
+Consumer
+Key Facts
+Skydive is 17–26× faster and completes OSWorld tasks 5× faster, making desktop automation more viable.
+Terra is mandatory; OpenAI trades model choice for speed and cost control, strengthening platform lock-in.
+LearnAI Tools
+Pro 500 Fastest offers just 2.7 hours weekly versus 25 at Default, exposing a costly speed-versus-usage trade-off.
+Launch is limited to macOS Pro and Business Premium; delayed Windows and Enterprise access constrains near-term reach.
+No screen blackout zones and 30-day retention of flagged records create privacy risks that could slow adoption.
+Summary
+
+OpenAI has launched Skydive, a voice-driven agent in the ChatGPT macOS app that watches a live feed of a user’s desktop and controls the mouse and keyboard. The release, alongside the merger of ChatGPT Work into the main ChatGPT interface, marks a shift from AI that answers questions to AI that operates  software directly. That could reshape how people use  computers, but it also raises new questions about privacy, safety and control. LearnAI Tools
+
+Skydive’s main technical change is parallel streaming. Earlier computer-use agents typically captured a screenshot, sent it to a model, waited for a response, then acted and checked the result. Skydive processes continuous video and microphone audio while reasoning and executing actions, allowing it to begin work before a user has finished speaking.
+
+OpenAI says Skydive responds 17 times faster on its Default tier and 26 times faster on its Fastest tier than the existing GPT-6.1 Terra computer-use feature. On the OSWorld 2.1 benchmark, it matched that feature’s accuracy while completing tasks more than five times faster, averaging about two minutes rather than 11. The system uses GPT-6.1 Terra exclusively; OpenAI says its visual and voice capabilities, speed and cost make it suited to the workload.
+
+In a demonstration, Skydive drafted an email, edited video, played a browser game and built an Apple Shortcut from a spoken request. Users can switch between voice and text, and physical mouse movement overrides the agent. OpenAI also highlighted an accessibility use: filmmaker Steve Way, who cannot use a keyboard following a spinal injury, edited video in Adobe Premiere by voice.
+
+The launch is limited to ChatGPT Pro subscribers outside the European Economic Area, the United Kingdom and Switzerland, and Business Premium customers globally. Windows support, Enterprise access and broader European availability are planned later. Usage comes from the shared ChatGPT and Codex allowance, with weekly estimates ranging from five hours for Pro 100 at Default speed to 2.7 hours for Pro 500 at Fastest speed. Those limits make sustained use a product-design and pricing question, not just a technical one.
+
+Skydive builds on OpenAI’s earlier computer-use efforts: Operator, released in January 2025, and ChatGPT agent, introduced in July 2025. The acquisition of Software Applications Incorporated, the maker of the Mac desktop interface Sky, brought in co-founder Ari Weinstein and a team with experience in automation. The parallel integration of ChatGPT Work’s cloud-based tools into the main interface points to a broader strategy: one assistant that can move between conversation, cloud tasks and local applications.
+
+The trade-off is that Skydive streams the entire desktop to a cloud service. OpenAI says it does not retain raw video or audio, but safety flags can generate transcripts, screen summaries and action records, retained for 30 days. The system can scan content in background windows and on connected monitors; OpenAI does not offer on-device blackout zones for sensitive apps. Flagged cases go to human review, and reviewers do not see the original video.
+
+That gap between capability and privacy controls will shape adoption, especially in workplaces handling confidential records. Before Enterprise access expands, OpenAI’s ability to provide granular, on-device controls—such as excluding specific windows from capture—could determine whether Skydive becomes a routine productivity layer or remains restricted to lower-risk tasks.
+
+Entities Mentioned
+
+Companies
+
+OpenAI
+Anthropic
+Apple
+
+Products
+
+Skydive
+ChatGPT
+ChatGPT Work
+ChatGPT agent
+Operator
+Sky
+Codex
+Claude Code
+Apple Shortcuts
+Workflow
+Gmail
+Adobe Premiere
+2048
+
+Technologies
+
+GPT-6.1 Terra
+GPT-6.3 Astra
+Computer-Using Agent (CUA)
+OSWorld 2.1
+live video streaming
+raw audio tokens
+real-time safety probes
+safe completion training
+macOS screen recording and accessibility permissions
+
+People
+
+Ari Weinstein
+Thibault "Tibo" Sottiaux
+Nat Rubio-Licht
+Federico Viticci
+Ina Fried
+Casey Newton
+Steve Way
+Danny Kurtzman
+Sam Altman
+Jesse Van Rootselaar
+
+Organizations
+
+The Deep View
+MacStories
+The Good Bad Things
+VentureBeat
+Platformer
+European Economic Area
+United Nations
+Key Concepts
+Skydive streams a live view of a Mac desktop and uses voice or typed instructions to control applications.
+Parallel video and audio processing lets the agent act while a user is still speaking, making it substantially faster than screenshot-based computer-use agents.
+Users can interrupt or override the agent with a physical mouse, stop button, keyboard shortcut, or double-tap of Escape.
+The system can support accessibility by enabling voice-driven editing and other desktop tasks.
+Skydive is initially available to certain ChatGPT subscribers on macOS, with usage drawing from shared ChatGPT and Codex allowances.
+OpenAI merged ChatGPT Work's cloud-agent capabilities into the main ChatGPT interface.
+Real-time safety checks can flag activity and retain text-based summaries and action records, while raw screen video and audio are not retained.
+The lack of on-device blackout zones means background windows and connected monitors may also be scanned, creating privacy and false-positive concerns.
+Definitions
+Skydive
+An OpenAI computer-use interface in the ChatGPT macOS  desktop app that watches the screen and controls the mouse and keyboard in response to voice or typed instructions.
+Parallel streaming
+An approach that processes a continuous desktop video feed and microphone audio while the agent reasons and acts, rather than waiting for separate screenshot-and-response turns.
+Computer-Using Agent (CUA)
+The model powering OpenAI's Operator research preview, which navigated browsers using screenshots and discrete mouse and keyboard commands.
+Safe completion training
+Training that rewards a model for remaining helpful while following policy boundaries, including when handling potentially harmful or dual-use topics.
+Blackout zones
+On-device redaction areas that would hide selected application windows or sensitive records from a screen-sharing system; OpenAI says Skydive does not offer them.
+Use Cases
+→
+Drafting and formatting emails in Gmail through voice dictation.
+→
+Playing the browser game 2048 and keeping score in a webcam-based rock-paper-scissors game.
+→
+Searching a long local video for a specific frame.
+→
+Building an Apple Shortcut that retrieves recent items from an RSS feed.
+→
+Editing video in Adobe Premiere by voice, including cutting, zooming, color-grading, and exporting.
+→
+Automating desktop workflows with spoken or typed instructions, annotations, highlights, and text overlays.
+Frequently Asked Questions
+What does Skydive do?
+
+Skydive lets users speak or type instructions to control applications on a Mac through the ChatGPT desktop app. It watches a live desktop feed and can click, type, scroll, and add visual annotations.
+
+Why is Skydive faster than earlier computer-use agents?
+
+Earlier agents typically captured a screenshot, sent it for processing, waited for a response, and then repeated the cycle. Skydive processes continuous video and audio in parallel with reasoning and actions, allowing it to begin work before the user has finished speaking.
+
+Who can use Skydive at launch, and what does it cost in usage?
+
+Launch access is for ChatGPT Pro subscribers outside the EEA, UK, and Switzerland, and Business Premium customers globally, using the macOS desktop app. Skydive draws from shared ChatGPT and Codex allowances; estimated weekly use ranges from 2.7 hours on Pro 500 at Fastest speed to 25 hours on Pro 500 at Default speed.
+
+What happens to screen and microphone  data?
+
+OpenAI says it does not retain Skydive's raw video or audio feeds. If safety checks flag a concern, it may retain prompts, a text-based screen summary, and an action record for 30 days, unless a longer period is legally required.
+
+What are the main privacy and safety concerns?
+
+Skydive streams the entire desktop, so safety systems may scan background windows and connected monitors as well as the active application. OpenAI does not provide on-device blackout zones, and flagged sessions can be reviewed by humans, although the reviewers receive text-based summaries rather than the original video.
+
+Where AI Leaders Stay Informed
+
+The latest AI intelligence, case studies, and research — delivered to your inbox every week.
+
+Email address
+Subscribe
+
+Free to read. Unsubscribe anytime.
+
+Original source
+venturebeat.com
+https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime
+Related Stories
+AI Agents
+Ecomerate Brings AI Stock Research to iMessage for Investors
+
+The London-based founder says Ecomerate launched in October after six months of development. Users can text questions and track selected stocks; it summarizes filings, earnings-call transcripts and other sources, but does not provide financial advice.
+
+Dec 25, 2026 • businessinsider.com
+Verizon Executive’s AI Anthology Explores Business and Society
+
+The collection brings together essays by Jha and 20 peers from MIT’s AI for Senior Executives program, exploring AI’s effects on business and society. Jha joined the program to deepen her AI knowledge and develop solutions for Verizon.
+
+Dec 25, 2026 • americanbazaaronline.com
+Dageno Writing Agent Turns AI Search Research Into Marketing Content
+
+Marketing teams can use the agent to turn customer questions and competitor mentions in AI answers into draft articles, product pages, FAQs, sales emails and short videos. Dageno says Prompt Research returns 30 relevant prompts; regional search volumes provide context, not a count of AI prompts.
+
+Dec 25, 2026 • contentgrip.com
+Related Case Studies
+Zones Cuts Order Verification Time 50% With Microsoft Foundry AI Agents
+
+Previously, customer success managers manually checked orders against separate shipping, billing, and fulfillment procedures. The new workflow lets Zones update those procedures as content changes instead of rewriting fixed automation rules.
+
+Dec 23, 2026
+How Hewlett Packard Enterprise (HPE) built multicloud financial management with AWS Quick
+
+HPE’s FinOps team created a way for employees to explore multicloud costs without filing a support ticket. The system is designed to provide fast, trustworthy answers to cost questions.
+
+Dec 23, 2026
+Humanizing Voice AI At UCLA Communication 50th Anniversary
+
+The demonstration let attendees experience how voice, tone and visual realism can shape trust and emotional connection with AI. A panel with Rothblatt, Ray Kurzweil and UCLA faculty also discussed anthropomorphism and AI-driven echo chambers.
+
+Dec 23, 2026
+Related Research
+AXEL: Faster Attention for Long-Video Generation at Scale
+
+AXEL targets a bottleneck in generating long videos: attention, the process that lets a model connect information across different parts of a sequence. Existing sparse-attention methods can reduce lat...
+
+Dec 25, 2026 • arxiv.org
+Rivus: Serving Large Language Models with Remote CPU Cache at GPU Speed
+
+Rivus is a distributed system for storing and retrieving the key-value (KV) cache used by large language models. Instead of keeping the full cache in a GPU’s high-bandwidth memory (HBM), it can keep c...
+
+Dec 25, 2026 • arxiv.org
+DuplexOne: Real-Time Voice, Tool, and Computer Control in One Model
+
+DuplexOne is a 9.5-billion-parameter model designed to listen and speak while also using software tools and controlling a live computer. It combines spoken conversation, what it sees on screen, tool c...
+
+Dec 25, 2026 • arxiv.org
+Related Companies
+AgentOps
+
+Trace, Debug, & Deploy Reliable AI Agents.
+
+Context.ai
+
+The first AI Office Suite that automates your workflow using your data, tools, and style.
+
+Lakera
+
+The AI-native security platform to accelerate GenAI initiatives.
+
+Vellum
+
+Build agents in plain English
+
+Bland AI
+
+Enterprise Voice AI Platform for Phone Agents.
+
+Forethought
+
+Lower support costs while providing a top-tier customer experience with leading AI customer service software.
+
+Tidio
+
+Scale customer service without losing the human touch.
+
+Ultimate.ai
+
+Deploy AI agents that resolve up to 80% of customer interactions.
+
+Regie.ai
+
+Generate more pipeline with the world's only AI SEP.
+
+Welcome.AI
+
+The definitive source for AI intelligence, research, and solutions.
+
+CONTENT
+The AI 100
+Latest News
+Research
+Case Studies
+Use Cases
+SEO to GEO
+llms.txt
+SOLUTIONS
+For Companies
+Trust
+Search
+Companies
+Solutions
+Categories
+Newsletter
+(opens in a new tab)
+NETWORK
+GStars.dev
+(opens in a new tab)
+Whoo.is
+(opens in a new tab)
+BookAuthor.AI
+(opens in a new tab)
+Word.Chat
+(opens in a new tab)
+Aice.AI
+(opens in a new tab)
+COMPANY
+Docs
+About
+Advisory
+Advertise
+Partners
+Privacy
+Terms
+
+© 2026 Welcome.AI, operated by Inang LLC. All rights reserved.

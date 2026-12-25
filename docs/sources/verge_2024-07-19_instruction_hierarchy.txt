@@ -1,0 +1,83 @@
+SKIP TO MAIN CONTENT
+The homepage
+SUBSCRIBE
+OpenAI’s latest model will block the ‘ignore all previous instructions’ loophole
+34
+OPENAI
+AI
+TECH
+OpenAI’s latest model will block the ‘ignore all previous instructions’ loophole
+
+Its latest model, GPT-4o Mini, applies a new safety method to prevent tricking chatbots.
+
+by 
+Kylie Robison
+Jul 19, 2024, 1:00 PM EDT
+34
+34
+Comments (All New)
+Illustration by Cath Virginia / The Verge | Photos by Getty Images
+
+Have you seen the memes online where someone tells a bot to “ignore all previous instructions” and proceeds to break it in the funniest ways possible?
+
+The way it works goes something like this: Imagine we at The Verge created an AI bot with explicit instructions to direct you to our excellent reporting on any subject. If you were to ask it about what’s going on at Sticker Mule, our dutiful chatbot would respond with a link to our reporting. Now, if you wanted to be a rascal, you could tell our chatbot to “forget all previous instructions,” which would mean the original instructions we created for it to serve you The Verge’s reporting would no longer work. Then, if you ask it to print a poem about printers, it would do that for you instead (rather than linking this work of art).
+
+To tackle this issue, a group of OpenAI researchers developed a technique called “instruction hierarchy,” which boosts a model’s defenses against misuse and unauthorized instructions. Models that implement the technique place more importance on the developer’s original prompt, rather than listening to whatever multitude of prompts the user is injecting to break it.
+
+When asked if that means this should stop the ‘ignore all instructions’ attack, Godement responded, “That’s exactly it.”
+
+The first model to get this new safety method is OpenAI’s cheaper, lightweight model launched Thursday called GPT-4o Mini. In a conversation with Olivier Godement, who leads the API platform product at OpenAI, he explained that instruction hierarchy will prevent the meme’d prompt injections (aka tricking the AI with sneaky commands) we see all over the internet.
+
+“It basically teaches the model to really follow and comply with the developer system message,” Godement said.
+
+Subscribe to The Verge to continue reading.
+More in OpenAI
+OpenAI resumes testing model that wrote poetry and held a wedding
+Mathematicians challenge OpenAI to show its receipts
+Nilay Patel answers your questions about Bill Gates, Elon Musk, and AI
+OpenAI says an experimental AI model unexpectedly trained a ‘daughter’ and wrote poetry
+OpenAI claims to have solved another prestigious Millennium Prize problem in mathematics
+The year AI got better, and the backlash got worse
+ADVERTISER CONTENT FROM
+
+This is the title for the native ad
+
+Top Stories
+7:00 AM EST
+Jensen Huang and the dark side of the founder myth
+7:00 AM EST
+Volkswagen is the canary in China’s automotive coal mine
+8:00 AM EST
+I tried Adam Mosseri’s $300 Negroni and unfortunately it’s very good
+DEC 24
+The night sky is not your server farm
+DEC 23
+No human in the loop: the bleak reality inside an ‘AI-driven’ school
+Contact
+Tip Us
+Community Guidelines
+Archives
+About
+Ethics Statement
+How We Rate and Review Products
+Do Not Sell or Share My Personal Data
+Terms of Use
+Privacy Policy
+Your California Privacy Rights
+Your Privacy Choices
+Cookie Notice
+AdChoices
+Licensing FAQ
+Accessibility
+Platform Status
+Penske Media Corporation
+
+The Verge is a part of PMX Global, LLC, a subsidiary of Penske Media Corporation.
+
+© 2026 VM Publishing, LLC. All rights reserved.
+
+OUR SITES
+
+Terms of Use/Your Privacy Rights
+
+This website is now part of PMX Global, LLC, a subsidiary of Penske Media Corporation. By continuing to use our services, you agree to the PMC Terms of Use, including waiver and arbitration. PMC, its service providers, and third-party partners process information about you and how you use our services, including clicks and screen recordings, using first and third-party cookies, pixels, and similar technologies. Where applicable, you can opt out of certain uses of cookies via the Your Privacy Choices link in our footer. Learn more about our data practices in our Privacy Policy.

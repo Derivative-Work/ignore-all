@@ -1,0 +1,172 @@
+Topics
+Latest
+Editions
+Search
+Menu
+Editions
+Search
+Menu
+Back
+Close
+Search
+US
+-
+EN
+Topics
+News
+Features
+Opinion
+How-To
+Videos
+Blogs
+Buyer’s Guides
+BrandPosts
+Podcasts
+Events
+Newsletters
+Resources
+Topics
+Topics
+Analytics
+Android
+Apple
+Artificial Intelligence
+Augmented Reality
+Careers
+Cloud Computing
+Collaboration Software
+Commercial Content
+Computers and Peripherals
+Data Center
+Emerging Technology
+Enterprise Applications
+Enterprise Buyer’s Guides
+Generative AI
+Hybrid and Remote Work
+Industry
+IT Leadership
+IT Management
+IT Operations
+Mobile
+Networking
+Office Suites
+Open Source
+Operating Systems
+Productivity Software
+Security
+Vendors and Providers
+Windows
+Americas
+United States
+Asia
+India
+Korea (대한민국)
+Europe
+Germany (Deutschland)
+Netherlands
+Poland (Polska)
+Spain (España)
+Sweden (Sverige)
+United Kingdom
+Oceania
+Australia
+New Zealand
+
+
+
+
+Home
+Artificial Intelligence
+Generative AI
+by Viktor Eriksson
+Claude Code and Cowork can now use your computer
+News
+Mar 24, 2026
+1 min
+But because the feature can make mistakes, users are advised to avoid entering sensitive information.
+
+Credit: Anthropic
+
+Anthropic’s Claude is getting a new feature that allows the AI model to use your computer to perform tasks automatically. Both Cowork and Code can then navigate the screen by pointing, clicking, and scrolling, open files, use the browser, and run development tools without the need for special integrations.
+
+The feature also supports the recently launched Dispatch, which allows a user to assign tasks to Claude from their phone and have them executed on the computer.
+
+Anthropic emphasized that the system always requires a user’s approval before opening new applications, and that the process can be canceled at any time. However, the feature can make mistakes, runs slowly, and users are advised to avoid sensitive information.
+
+The computer control feature is currently available as a “research preview” for Claude Pro and Max subscribers on macOS.
+
+0 seconds of 18 minutes, 6 secondsVolume 0%
+ 
+Generative AI
+Artificial Intelligence
+
+by Viktor Eriksson
+
+More from this author 
+Show me more
+POPULAR
+ARTICLES
+PODCASTS
+VIDEOS
+OPINION
+It’s time for Microsoft to live up to its data center promises
+By Preston Gralla
+Dec 24, 2026
+6 mins
+Artificial Intelligence
+Microsoft
+Technology Industry
+PODCAST
+Sam Altman's RAM Backlash and Big Tech's Ownership Problem
+Nov 5, 2026
+28 mins
+Artificial Intelligence
+Generative AI
+VIDEO
+When technology serves corporate profits instead of customers
+Dec 10, 2026
+40 mins
+Banking
+Data Privacy
+Marketing and Advertising Industry
+About
+About Us
+Advertise
+Contact Us
+Editorial Ethics Policy
+Foundry Careers
+Reprints
+Newsletters
+Add Computerworld as a Preferred Source in Google Search
+Policies
+Terms of Service
+Privacy Policy
+Cookie Policy
+Copyright Notice
+Member Preferences
+About AdChoices
+Your California Privacy Rights
+Do Not Sell or Share My Personal Information
+Licensing & Eprints
+More
+News
+Features
+Opinion
+How-To
+Blogs
+BrandPosts
+Events
+Podcasts
+Videos
+Buyer’s Guides
+Our Network
+CIO
+CSO
+InfoWorld
+Network World
+Facebook
+X
+YouTube
+Google News
+LinkedIn
+© 2026 FoundryCo, Inc. All Rights Reserved.

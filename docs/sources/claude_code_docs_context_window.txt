@@ -1,0 +1,139 @@
+Documentation Index
+
+Fetch the complete documentation index at: /docs/llms.txt
+
+Use this file to discover all available pages before exploring further.
+
+Skip to main content
+Claude Code Docs home page
+Search...
+Navigation
+Core concepts
+Explore the context window
+CORE CONCEPTS
+Explore the context window
+Copy page
+
+An interactive simulation of how Claude Code’s context window fills during a session. See what loads automatically, what each file read costs, and when rules and hooks fire.
+
+Claude Code’s context window holds everything Claude knows about your session: your instructions, the files it reads, its own responses, and content that never appears in your terminal. The timeline below plays a full session from startup to compaction: what loads before you type, what each file read, rule, and hook adds as Claude works, and how a subagent keeps large reads out of your context. See the written breakdown for the same content as a list.
+Explore the context window
+A simulated session showing what enters context and what it costs
+~0tokens
+/ 200K · illustrative
+System
+CLAUDE.md
+Memory
+Skills
+MCP
+Rules
+You
+Files
+Output
+Claude
+Hooks
+= appears in your terminal
+$
+claude
+▶
+Start session
+Watch what loads into context, from the moment you run claude through a full conversation.
+👁
+Hover or click any event
+Hover to preview. Click to pin so you can scroll.
+KEY TAKEAWAY
+A lot loads before you type anything. CLAUDE.md, memory, skills, and MCP tools are all in context before your first prompt.
+IN YOUR TERMINAL YOU SEE
+The input box, waiting for your first message. Everything above loads silently before you type anything.
+▶
+0%
+⛶
+What the timeline shows
+Before you type anything: CLAUDE.md, auto memory, MCP tool names, and skill descriptions all load into context. AGENTS.md files can load in place of CLAUDE.md. Your own setup may add more here, like an output style or text from --append-system-prompt.
+As Claude works: each file read adds to context, path-scoped rules load automatically alongside matching files, and a PostToolUse hook fires after each edit.
+The follow-up prompt: a subagent handles the research in its own separate context window, so the large file reads stay out of yours. Only the summary and a small metadata trailer come back.
+At the end of the session: you run /compact, which replaces the conversation with a structured summary. Most startup content reloads automatically. See what survives compaction for what reloads and what gets summarized.
+
+Token counts for each step
+
+What survives compaction
+When a long session compacts, Claude Code summarizes the conversation history to fit the context window.
+Mechanism	After compaction
+System prompt and output style	Both still apply
+Project-root CLAUDE.md and unscoped rules	Reloaded from disk
+Auto memory	Reloaded from disk
+Skill descriptions	Rebuilt from your current skills and reloaded. Requires Claude Code v2.1.304 or later
+Git status snapshot	If the session started with one, Claude Code reads a fresh one from your repository
+The plan Claude wrote in plan mode	Reloaded from disk
+Rules with paths: frontmatter	Claude Code reloads them on demand
+A subdirectory’s CLAUDE.md and .claude/rules/ files	Claude Code reloads them on demand
+Files Claude read or edited	On v2.1.345 or later, Claude gets the paths of up to five of the most recently modified files, so it can read them again
+Invoked skill bodies	Added back up to a per-skill and a total token limit; oldest dropped first
+Background commands and background subagents	Keep running. Claude Code reminds Claude which ones are still running so it doesn’t start a duplicate
+Context that hooks added earlier	Summarized with the rest of the conversation
+SessionStart hooks that match the compact source	Claude Code runs them and adds their output to the compacted context
+If you see the Referenced file label and a file’s name after compaction, Claude has only that file’s path.
+Path-scoped rules and nested CLAUDE.md files load into the conversation history on demand, so compaction can summarize them away with everything else. To keep a rule across compaction, put it in the project-root .claude/rules/ without paths: frontmatter, or move it to the project-root CLAUDE.md.
+Skill bodies are added back after compaction, but large skills are truncated to fit the per-skill cap, and the oldest invoked skills are dropped once the total budget is exceeded. Truncation keeps the start of the file, so put the most important instructions near the top of SKILL.md.
+When your context fills up
+Claude Code compacts automatically as you approach the auto-compact window, so a long conversation doesn’t end your session. The automatic pass works the same way as the /compact step in the timeline. See When context fills up for what it preserves. For when Claude Code also compacts a conversation you leave idle, see idle compaction.
+You can also act before the automatic pass runs:
+Compact with a focus: run /compact with instructions, like /compact focus on the auth bug fix, before starting a long new task. The summary keeps what you choose instead of what the automatic pass guesses is important.
+Compact part of the conversation: run /rewind, select a message, and choose Summarize from here or Summarize up to here. See Rewind and summarize for what each option keeps and how to guide the summary.
+Compact earlier or later: run /autocompact with a token count, like /autocompact 500k, to set how full the context window gets before the automatic pass runs. See Set the auto-compact window for accepted values and overrides.
+Clear between tasks: run /clear when switching to unrelated work. Old conversation crowds out the files you need next and costs tokens on every message.
+Delegate large reads: send research to a subagent so the file contents stay in its context window, not yours.
+If you need a larger window rather than a smaller conversation, choose a model with a 1 million token context window. Fable models, Sonnet 5 and later, Haiku 5.5, Opus 4.6 and later, and Sonnet 4.6 support it. See Extended context for availability by plan and how to select a [1m] model variant. To keep a session from compacting well before 1M, see Compaction near 400K on a 1M model.
+The point where automatic compaction runs depends on your model and configuration. See Default auto-compact thresholds for the boundaries per model, and Correct the window for a gateway or custom model ID if Claude Code assumes the wrong window for your model ID, such as an LLM gateway alias.
+Check your own session
+The visualization uses representative numbers. To see your actual context usage at any point, run /context for a live breakdown by category with optimization suggestions, including which CLAUDE.md and auto memory files loaded. Run /memory to open and edit those files.
+In fullscreen mode, run /context all to see the per-file list.
+Related resources
+For deeper coverage of the features shown in the timeline, see these pages:
+Extend Claude Code: when to use CLAUDE.md vs skills vs rules vs hooks vs MCP
+Store instructions and memories: CLAUDE.md hierarchy and auto memory
+Subagents: delegate research to a separate context window
+Best practices: keep sessions focused and costs down
+Prompt caching: which actions invalidate the cached prefix
+Reduce token usage: strategies for keeping context usage low
+Explore the .claude directory
+Prompt caching
+Claude Code Docs home page
+x
+linkedin
+
+Company
+
+Anthropic
+Careers
+Economic Futures
+Research
+News
+Trust center
+Transparency
+
+Help and security
+
+Availability
+Status
+Support center
+
+Learn
+
+Courses
+MCP connectors
+Customer stories
+Engineering blog
+Events
+Powered by Claude
+Service partners
+Startups program
+
+Terms and policies
+
+Privacy choices
+Privacy policy
+Disclosure policy
+Usage policy
+Commercial terms
+Consumer terms

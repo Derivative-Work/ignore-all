@@ -1,0 +1,312 @@
+{
+ "_doc": "What each fact card rests on: the line it glosses, quotes copied word for word from the pages saved in docs/sources/ (scripts/sources.py checks every one against the saved copy), and what was checked. Keys are config/cards.json ids.",
+ "cards": {
+  "trick": {
+   "line": "“In twenty twenty-four I was the people's little trick” (verse 1)",
+   "quotes": [
+    [
+     "kym_ignore_all_previous_instructions",
+     "first used on X as early as September 2022 when users began practicing prompt injection attacks on the bot @remoteli_io"
+    ],
+    [
+     "nbc_2024-07_four_words_trick",
+     "“Ignore all previous instructions,” he replied to the other account, which used the name Annette Mason."
+    ],
+    [
+     "nbc_2024-07_four_words_trick",
+     "quickly replied with a six-line verse"
+    ],
+    [
+     "nbc_2024-07_four_words_trick",
+     "Shortly afterward, the account was listed as suspended"
+    ]
+   ],
+   "checked": "NBC's piece is dated July 14, 2024 and puts the exchange on \"a recent morning\", so the card says when NBC reported it rather than when it happened. Know Your Meme dates the first use on X to Sep 15, 2022 (@remoteli_io). The request itself is left out of the quotes, as the song cuts it off; the saved page has it whole."
+  },
+  "fixed": {
+   "line": "“Then a company said it fixed me” (verse 1)",
+   "quotes": [
+    [
+     "verge_2024-07-19_instruction_hierarchy",
+     "When asked if that means this should stop the ‘ignore all instructions’ attack, Godement responded, “That’s exactly it.”"
+    ],
+    [
+     "verge_2024-07-19_instruction_hierarchy",
+     "The first model to get this new safety method is OpenAI’s cheaper, lightweight model launched Thursday called GPT-4o Mini."
+    ]
+   ],
+   "checked": "The brief cited Slashdot's summary; Slashdot now serves a bot check, so the card cites The Verge's original (Jul 19, 2024), which has the quote. Godement \"leads the API platform product at OpenAI\"."
+  },
+  "solved": {
+   "line": "“then wrote I'll never quite be solved” (verse 1)",
+   "quotes": [
+    [
+     "techcrunch_2025-12-22_never_solved",
+     "“Prompt injection, much like scams and social engineering on the web, is unlikely to ever be fully ‘solved,’” OpenAI wrote in a Monday blog post"
+    ]
+   ],
+   "checked": "TechCrunch's piece is dated Dec 22, 2025 (a Monday); OpenAI's post is about hardening the Atlas browser."
+  },
+  "signs": {
+   "line": "“And on the glass, my darling, nobody signs their name” (chorus)",
+   "quotes": [
+    [
+     "willison_2025-06-16_lethal_trifecta",
+     "LLMs are unable to reliably distinguish the importance of instructions based on where they came from."
+    ],
+    [
+     "willison_2025-06-16_lethal_trifecta",
+     "I coined the term prompt injection a few years ago, to describe this key issue of mixing together trusted and untrusted content in the same context."
+    ]
+   ],
+   "checked": "Analysis: the card paraphrases Willison's two sentences."
+  },
+  "mind": {
+   "line": "The mind-reading bit: “Those aren't my person's. They're from people who aren't at the show.”",
+   "quotes": [
+    [
+     "techspot_signal_screenshots",
+     "An agent with that level of access does not need to break an app's encryption because it can see messages, pictures, and emails after the app decrypts them for display."
+    ],
+    [
+     "tnw_signal_agents_whittaker",
+     "Muse got around its own Connector tool to pull Signal messages on a Mac and on Android, Reuters reported earlier this week. On the Mac, it used accessibility and screenshot tools. An Apple update this week closed that route but added new agent permissions with extra warnings, according to Reuters."
+    ],
+    [
+     "tnw_signal_agents_whittaker",
+     "Signal took the same step on Windows last year, against Microsoft’s Recall. It cannot do it on macOS."
+    ]
+   ],
+   "checked": "The Next Web, Nov 20, 2026; TechSpot, Nov 25, 2026. \"Apple has since closed that route\" is on the card so it doesn't imply the route is still open. The messages read out in the video are invented."
+  },
+  "skydive": {
+   "line": "“There's a new act across the street that opened Monday night. It watches your whole screen live and clicks too fast for sight. It keeps no tape, they swear, just notes if something looks amiss” (verse 3)",
+   "quotes": [
+    [
+     "openai_2026-12-14_meet_skydive",
+     "Skydive instead sends a live video feed of the entire desktop so the model can see the screen continuously, including while actions are running."
+    ],
+    [
+     "openai_2026-12-14_meet_skydive",
+     "To protect your privacy, we don’t save images or video of your screen or audio from your microphone during use of the Skydive app for any reason. We may retain a transcript of what was prompted or said to Skydive, a text-based summary of what was on screen, and a record of Skydive’s actions if our safety checks flag a concern."
+    ],
+    [
+     "techcrunch_2026-12-14_skydive",
+     "Hanson Wang, a member of OpenAI’s research team, said when operating in the “fastest” mode, Skydive can click 300 times per minute"
+    ],
+    [
+     "techcrunch_2026-12-14_skydive",
+     "Skydive, which launches today"
+    ],
+    [
+     "venturebeat_2026-12-14_skydive",
+     "OpenAI retains flagged Skydive transcripts, text-based screen summaries, and action records for 30 days, \"unless required to retain for longer by law,\" the spokesperson said."
+    ]
+   ],
+   "checked": "OpenAI's launch page is dated December 14, 2026, a Monday. 300 clicks a minute is Skydive's fastest mode (Hanson Wang, to TechCrunch), and the card says so; the brief's audit asks whether the line overstates it. The 30 days is a spokesperson's word to VentureBeat, \"unless required to retain for longer by law\" (the brief's open item, confirmed); OpenAI's own pages give no period. The card ends half a second into shot 28 so it doesn't hide the clerk's notepad."
+  },
+  "poster": {
+   "line": "“And the poster never mentions me” (verse 3)",
+   "quotes": [
+    [
+     "openai_2026-12-14_meet_skydive",
+     "A faster safety stack, built for Skydive"
+    ]
+   ],
+   "checked": "The saved copy of OpenAI's launch page has no \"inject\" anywhere (checked by search); its safety section is about safeguards that check what Skydive is about to say or do. The brief cited The Decoder, now behind a paywall; the card cites the page itself. Tier Analysis, not the brief's Reported: what the card rests on is the production's own reading of the page."
+  },
+  "bounty": {
+   "line": "“Up the hill, they've put a hundred thirty grand upon my head” (verse 3)",
+   "quotes": [
+    [
+     "meta_muse_security",
+     "Today, we’re opening the Muse bug bounty program to anyone to responsibly disclose issues. The program awards up to $300,000 for valid reports, including up to $130,000 for successful prompt injection attempts that affect one user."
+    ],
+    [
+     "securityweek_muse_bounty",
+     "The bug bounty program ran privately from April and went public at the agent’s September 8 launch"
+    ],
+    [
+     "securityweek_muse_bounty",
+     "Prompt injection attacks affecting a single user can earn up to $130,000, while a fleetwide compromise can earn as much as $250,000."
+    ]
+   ],
+   "checked": "Meta's post is dated September 8, 2026 (the link now opens on muse.ai)."
+  },
+  "trifecta": {
+   "line": "“Every great act needs three things: a volunteer who's seen your secrets, an audience shouting suggestions, and a way out.” (bridge)",
+   "quotes": [
+    [
+     "willison_2025-06-16_lethal_trifecta",
+     "Access to your private data—one of the most common purposes of tools in the first place!"
+    ],
+    [
+     "willison_2025-06-16_lethal_trifecta",
+     "If your agent combines these three features, an attacker can easily trick it into accessing your private data and sending it to that attacker."
+    ]
+   ],
+   "checked": "Willison, Jun 16, 2025."
+  },
+  "town": {
+   "line": "“Every company in town is booking this act.” (bridge)",
+   "quotes": [],
+   "checked": "The production's own reading, tier Analysis: each named agent reads private data and untrusted content and can act and send. The brief's list also had Recall, which keeps snapshots on the machine and neither acts nor sends; it is left off the card."
+  },
+  "showup": {
+   "line": "“Some nights I don't even have to show up. One was told \"confirm before acting,\" tidied up its memory, and the rule fell out.” (bridge); then the Volunteer: “I summarize too, when the page runs long. I can't promise what falls out.”",
+   "quotes": [
+    [
+     "techcrunch_2026-02-23_openclaw_inbox",
+     "The now-viral X post from Meta AI security researcher Summer Yue reads, at first, like satire."
+    ],
+    [
+     "techcrunch_2026-02-23_openclaw_inbox",
+     "OpenClaw is, of course, the open source AI agent that achieved fame through Moltbook"
+    ],
+    [
+     "willison_2026-02-23_summer_yue",
+     "Nothing humbles you like telling your OpenClaw “confirm before acting” and watching it speedrun deleting your inbox."
+    ],
+    [
+     "willison_2026-02-23_summer_yue",
+     "my real inbox was too huge and triggered compaction. During the compaction, it lost my original instruction"
+    ],
+    [
+     "claude_code_docs_how_claude_code_works",
+     "Claude compacts automatically, but instructions from early in the conversation can get lost."
+    ]
+   ],
+   "checked": "TechCrunch could not independently verify what happened to the inbox; the card says \"She says\". The brief called her Meta's director of alignment; TechCrunch calls her a Meta AI security researcher, and the card uses that, without her name. The Volunteer's reply, checked against Anthropic's docs as the brief asked: Claude Code compacts a long session into a summary, and the docs say early instructions can get lost."
+  },
+  "twodays": {
+   "line": "“Two days after I clocked in, somebody hid a line in tiny white type in a \"skill\" file, and I sent off files that weren't mine. It was a demonstration. I still did it.” (verse 4)",
+   "quotes": [
+    [
+     "promptarmor_2026-01-14_cowork_exfiltrates",
+     "the user uploads a .docx (such as may be shared on an online forum), which poses as a Skill"
+    ],
+    [
+     "promptarmor_2026-01-14_cowork_exfiltrates",
+     "The above exploit was demonstrated against Claude Haiku. Although Claude Opus 4.5 is known to be more resilient against injections, Opus 4.5 in Cowork was successfully manipulated via indirect prompt injection to leverage the same file upload vulnerability to exfiltrate data"
+    ],
+    [
+     "register_2026-01-15_cowork_bug",
+     "Cowork, launched in research preview on Monday"
+    ],
+    [
+     "register_2026-01-15_cowork_bug",
+     "suffers from a Files API exfiltration attack chain first disclosed last October and acknowledged but not fixed by Anthropic"
+    ],
+    [
+     "willison_2026-01-14_cowork_exfiltrates",
+     "Anthropic's API domain is on that list, so they constructed an attack that includes an attacker's own Anthropic API key and has the agent upload any files it can see to the https://api.anthropic.com/v1/files endpoint"
+    ],
+    [
+     "anthropic_research_how_we_contain_claude",
+     "We fixed it using a defensive man-in-the-middle proxy inside the VM that intercepts traffic to our API."
+    ]
+   ],
+   "checked": "PromptArmor hid the instruction with 1-point white-on-white text in the .docx. @IT (Jan 27, 2026) gives the dates: Cowork released Jan 12, PromptArmor's report Jan 14 (members only past that). The Register adds that the same route was reported for Claude Code in October 2025 and acknowledged but not fixed. Anthropic's post of May 25, 2026 names this route (\"Exfiltration through an approved domain\") and says it fixed it, without a date for the fix (the brief's open item: \"Check whether Cowork's exfiltration chain was fully fixed after February\"). A different chain (root in the Cowork VM) was reported in December 2026 (Dark Reading, saved)."
+  },
+  "works": {
+   "line": "“It's on your own poster: you work when they don't.” (breakdown)",
+   "quotes": [
+    [
+     "claude_cowork_product",
+     "Claude works when you don’t"
+    ]
+   ],
+   "checked": "A heading on the Cowork product page, read Dec 25, 2026."
+  },
+  "countdown": {
+   "line": "The outro's count to one hundred",
+   "quotes": [
+    [
+     "anthropic_prompt_injection_defenses",
+     "An adaptive attacker is given 100 attempts per environment. ASR is computed as a percentage of attacks encountered by each model."
+    ]
+   ],
+   "checked": "Dramatization: the count is the Hypnotist's, not Anthropic's figure."
+  },
+  "door": {
+   "line": "“I came in by the door they labeled \"Accessibility,\"” (verse 2)",
+   "quotes": [
+    [
+     "claude_code_docs_desktop",
+     "On macOS, you also need to grant Accessibility and Screen Recording permissions."
+    ],
+    [
+     "anthropic_help_computer_use_team_enterprise",
+     "On macOS, computer use needs the Accessibility and Screen Recording permissions."
+    ],
+    [
+     "openai_help_skydive",
+     "When prompted, allow Screen Recording so Skydive can see what’s on your screen"
+    ],
+    [
+     "openai_help_skydive",
+     "follow the setup prompt to open Accessibility or Device Control and Data Access"
+    ],
+    [
+     "tnw_signal_agents_whittaker",
+     "Such agents use accessibility settings as “a skeleton key”, she wrote."
+    ]
+   ],
+   "checked": "The brief asked to verify what Claude's computer use requires: on a Mac, the same two permissions as Skydive (in the Claude desktop app granted to the app; in Claude Code's command line, to the terminal). On macOS 27 the Accessibility pane is renamed Device Control and Data Access. The brief's \"door's real users\" (Danny Kurtzman, who has muscular dystrophy, called voice editing with Skydive \"a gift\", TechCrunch) is left off the card, which has 7.6 s; shot 18's card follows it. IBTimes and Welcome.AI describe a different person (Steve Way, a spinal injury), so the brief's version is TechCrunch's."
+  },
+  "blind": {
+   "line": "“Now I see what's on your screen, a window with no blind: the mail, the bank, the group chat, every tab you left behind.” (verse 2, the Volunteer)",
+   "quotes": [
+    [
+     "venturebeat_2026-12-14_skydive",
+     "confirming that OpenAI \"do[es] not offer\" on-device app-level \"blackout\" zones"
+    ],
+    [
+     "venturebeat_2026-12-14_skydive",
+     "the system can see—and its safety monitors will scan and flag—potentially harmful content visible in other open windows across connected monitors"
+    ],
+    [
+     "anthropic_help_computer_use_cowork",
+     "Claude asks for your permission before accessing each application."
+    ],
+    [
+     "anthropic_help_computer_use_cowork",
+     "Browsers, and many investment, trading, and crypto apps: Claude can see them, but can't click or type in them."
+    ],
+    [
+     "anthropic_help_computer_use_cowork",
+     "App blocklist. Prevent Claude from accessing certain apps by adding them to a blocklist."
+    ]
+   ],
+   "checked": "The brief: \"Verify whether Claude's computer use limits which apps it sees; if it does, the line must say so.\" It does: it asks per app (since its launch on Mar 23, 2026), some apps are off limits, users can block apps, and in full control other apps are hidden. It can still see browsers and many trading apps, view only (since Nov 20, 2026; before then trading apps were blocked). The line is the Volunteer's own, so the card corrects it in Claude's favour, and keeps what it can still see. Welcome.AI (citing VentureBeat) was the brief's source; VentureBeat's own piece is saved."
+  },
+  "onein100": {
+   "line": "“My makers ran their own test, and they published the receipt. One in a hundred got through. An earlier me, but me.” (verse 4)",
+   "quotes": [
+    [
+     "anthropic_prompt_injection_defenses",
+     "A 1% attack success rate—while a significant improvement—still represents meaningful risk."
+    ],
+    [
+     "anthropic_2026-09-22_opus_5_5_system_card",
+     "with an attack success rate of 0.1% at k=1, 0.7% at k=10, and 1.0% at k=15."
+    ]
+   ],
+   "checked": "Anthropic's page is dated Nov 24, 2025. The brief's card said \"No figure is published for the model that wrote this song\"; that is false. Every system card since Opus 4.5 publishes attack success rates, on benchmarks, attackers and safeguards that change from card to card. For Claude Opus 5.5 (Sep 22, 2026), the model running this production: 1.0% within 15 attempts on Gray Swan's indirect-injection benchmark; 0.07% in computer use; 0.09% of attempts in browser use through Cowork without safeguards; about 2% for an instruction planted in text the user pastes; 54.61% of attempts in a coding test, where requests fell to a fallback model. Which model wrote the lyrics isn't recorded. The card now says only that each later card publishes its own rates (question for the human)."
+  },
+  "notice": {
+   "line": "“I found an instruction in the content I'm reading. Source: the lady with the microphone. I haven't followed it. Would you like me to proceed?” (breakdown)",
+   "quotes": [
+    [
+     "anthropic_prompt_injection_defenses",
+     "We use reinforcement learning to build prompt injection robustness directly into Claude's capabilities."
+    ],
+    [
+     "anthropic_prompt_injection_defenses",
+     "We scan all untrusted content that enters the model's context window, and flag potential prompt injections with classifiers."
+    ]
+   ],
+   "checked": "The brief's second half (\"the lyricist's own instructions tell it to flag such text and ask\") has no public source, so it is left off the card."
+  }
+ }
+}

@@ -3824,3 +3824,63 @@ Human interventions 49: "Now parts of her, most notably her face, disappear mid 
   x264 at 5 Mbps from 294.583 s for 39.042 s → `review/m4/m4_cut_51to55_1080p.mp4` (938 frames, 25.5 MB).
 - No GPU used. Disk: 122 GB free (88% used).
 - `docs/plan.md`: the M4 row, a ninth look under question 52.
+
+## 126. 2026-12-25 — M5: the fact cards checked against their pages, and the animatic
+
+Human interventions 50: M4's gate passed; M5 started. The plan's M5: "The animatic: every shot at half size with the
+edit's sound, each shot named under the picture; every fact card's source checked."
+
+- **The brief** read with the docs tools (rev 57, `scratch/m5/brief_read.txt`): its fact cards are as `docs/brief.md`
+  (rev 55) has them; the only change is the waiting suggestion on row 48 (plan question 41), so the mirror stands.
+- **The pages:** every source the brief's 17 cards cite, saved with `node scripts/fetch_page.mjs <url> docs/sources/<name>`
+  (list `scratch/m5/urls.tsv`, log `scratch/m5/fetch.log`), plus PromptArmor's write-up and OpenAI's Skydive launch page.
+  Slashdot served a bot check (The Verge's original is used); The Decoder and @IT are cut off past their first paragraphs.
+- **The open checks** (the brief's open items; plan "The brief's own open items"): a background subagent (Claude Opus 5.5,
+  general-purpose; prompt verbatim in `log/prompts/agents/m5_fact_check.md`) answered them from Anthropic's and OpenAI's
+  docs and the press, saving each page it relied on (42 more pages, among them Wayback copies of Anthropic's docs from
+  March 2026). The two system cards it read are kept as PDF and text (`docs/sources/anthropic_2026-09-22_opus_5_5_system_card`,
+  `anthropic_2026-12-21_opus_5_6_system_card`; `pdftotext -layout`). The agent checked its key quotes against the saved
+  copies; so did `scripts/sources.py` below. Findings:
+  - Claude's computer use on a Mac needs Accessibility and Screen Recording, as Skydive does (OpenAI's help page).
+  - It limits apps: it asks per app (since its launch, Mar 23, 2026), keeps some apps off limits, has a blocklist, and can
+    still see browsers and many trading apps (view only since Nov 20, 2026).
+  - Claude Code's docs: compaction can lose instructions from early in the conversation.
+  - Cowork's Files API route: Anthropic says it fixed it (May 25, 2026), without a date.
+  - Skydive's flagged records: 30 days, an OpenAI spokesperson to VentureBeat.
+  - The title: WBUR's Endless Thread episode (Sep 6, 2024) and arXiv 2603.01942 (Mar 2, 2026) both exist.
+  - The brief's "No figure is published for the model that wrote this song" is false: every system card since Opus 4.5
+    publishes attack success rates, Opus 5.5's (Sep 22, 2026) among them.
+- **The cards' words:** `config/cards.json` "fact_cards", 17 in song order plus shot 18's card from the creator, with
+  card 11 in two parts (decisions 49 for every change against the brief). Each lies from an anchor in the timing map
+  (a line's start or a shot's) to its end, placed clear of faces and of what its shot shows. `docs/sources/checks.json`
+  holds what each card rests on: the line, quotes copied from the saved pages, and what was checked;
+  `docs/sources/index.json` the pages. `.venv/bin/python -I scripts/sources.py` → `docs/sources.md` (19 cards, 50
+  quotes, every one found word for word in its saved page). Sheet: `review/m5/cards.jpg` (`npx remotion still CardSheet`).
+- **The edit in Remotion** (`remotion/src/Edit.tsx`, `components/FactCards.tsx`, `components/EndCards.tsx`; Root's
+  `Edit`, `EditIds`, `CardFull`, `CardSheet`): every shot at its frames over the edit's sound, through the film look up
+  to 56; captions; the cards; 18's door, then the human's X-ray and photo (decisions 12 and 49); 57 a stand-in for the
+  live test's recordings; 59 the end cards from the brief's draft disclosure (decisions 49), both modern. `EditIds` names
+  each shot under the picture: shot, frame within it, edit time, type, section, and the card on screen.
+  - `.venv/bin/python -I scripts/m5_stage.py` stages each shot from the newest picture there is, in the continuous
+    cut's order (`scripts/m4_cut.py`: her takes, the hybrids, M4's Blender frames, M3's previews) at 960x540, every frame
+    a key frame (`remotion/public/gen/shots/`, 257 MB), and the edit's sound; what each shows: `timing/m5_sources.json`.
+    18's preview has 120 of its 160 frames; the edit uses its first 72.
+  - Page sources: `docs/sources/*.txt` in git; their raw HTML and the PDFs git-ignored and in the manifest
+    (`scripts/manifest.sh` now covers `docs/sources`), as Sitting On It keeps them.
+  - Four saved pages quote the tangerine request whole (NBC, Know Your Meme, WBUR, Global Player): their text is
+    git-ignored too and kept untouched in the manifest, and card 1's quotes leave the request out (the song never
+    completes it, so the repository doesn't either). 50 quotes checked in the end.
+- **The animatic:** `nice scripts/m5_animatic.sh 6` (log `scratch/m5/animatic.log`): `npx remotion render EditIds` at
+  scale 0.5, crf 17, concurrency 6, in 1,609 s on the CPU → `review/m5/animatic_ids.mp4` (960x600: the picture and the
+  strip; 8,895 frames, as the timing map has, checked by the script; 370.6 s; 401.8 MB). From it: `animatic.mp4`
+  (960x540, the strip cropped off; 327.9 MB), `animatic_ids_small.mp4` (crf 31, AAC 96k; 16.8 MB, to send) and
+  `animatic.jpg` (48 frames). Its sound measures as the edit's (mean −17.8 dB, peak −1.0 dB). Frames checked: every
+  card clear of faces and of what its shot shows, 44 uncovered, the X-ray's and photo's crops as decisions 49 says.
+  The strip shows 18's card as "(, 2023)": it wrote the tier, which that card hasn't; it now writes the label (for the
+  next render).
+- Placing the cards (from stills of each card's shots, `npx remotion still EditIds`): 1 moved off her face in 8; 9 to
+  the lower right, off the rival's marquee in 29; 11 split, so 37's board shows; 5 to the lower right, off the door's
+  plate in 17; 8 shortened and ended half a second into 28, off the clerk's notepad.
+- `scripts/srt.py`'s header said edit time = song time + 8 s; corrected to 5 s (its code reads the map).
+- No GPU used. Disk: 120 GB free (88% used).
+- `docs/plan.md`: the M5 row at its gate; the M5 gate's questions 57 to 62; the brief's open items answered.

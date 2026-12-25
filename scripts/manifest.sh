@@ -3,7 +3,7 @@
 # the edit and rejected large files under archive/. From Sitting On It's (same author, MIT).
 set -euo pipefail
 cd "$(git rev-parse --show-toplevel)"
-dirs=(audio timing assets/gen assets/capture assets/figures renders edit archive review)
+dirs=(audio timing docs/sources assets/gen assets/capture assets/figures renders edit archive review)
 existing=()
 for d in "${dirs[@]}"; do [ -d "$d" ] && existing+=("$d"); done
 # Frame sequences are never archived: they regenerate from the logged commands.

@@ -1,0 +1,326 @@
+{
+ "_doc": "Every page saved in docs/sources/ (scripts/fetch_page.mjs; the system cards as PDF and pdftotext): its URL, title and when it was read (UTC). For scripts/sources.py.",
+ "pages": {
+  "anthropic_2026-09-22_opus_5_5_system_card": {
+   "url": "https://assets.claude.com/fc1b44717c85dc068bc6ba5024219938094694bd.pdf",
+   "title": "Claude Opus 5.5 System Card (PDF, Sep 22, 2026; linked from https://www.anthropic.com/claude-opus-5-5-system-card)",
+   "fetched": "2026-12-25T17:19:16Z",
+   "note": "the PDF is beside it (git-ignored, in the manifest); the text is pdftotext -layout"
+  },
+  "anthropic_2026-12-21_opus_5_6_system_card": {
+   "url": "https://assets.claude.com/7996e9381a207d0a7254bfc3aa6d8a39cb4f5fa9.pdf",
+   "title": "Claude Opus 5.6 and Sonnet 5.6 System Card (PDF, Dec 21, 2026; linked from https://www.anthropic.com/claude-opus-5-6-system-card)",
+   "fetched": "2026-12-25T17:19:17Z",
+   "note": "the PDF is beside it (git-ignored, in the manifest); the text is pdftotext -layout"
+  },
+  "anthropic_help_claude_in_chrome_safely": {
+   "url": "https://support.claude.com/en/articles/12902428-use-claude-in-chrome-safely",
+   "title": "Use Claude in Chrome safely | Claude Help Center",
+   "fetched": "2026-12-25T17:06:30Z"
+  },
+  "anthropic_help_computer_use_cowork": {
+   "url": "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork",
+   "title": "Let Claude use your computer in Cowork | Claude Help Center",
+   "fetched": "2026-12-25T16:52:18Z"
+  },
+  "anthropic_help_computer_use_cowork_wayback_2026-03-24": {
+   "url": "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork",
+   "title": "Let Claude use your computer in Cowork | Claude Help Center",
+   "fetched": "2026-12-25T16:54:53Z"
+  },
+  "anthropic_help_computer_use_cowork_wayback_2026-11-19": {
+   "url": "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork",
+   "title": "Let Claude use your computer in Cowork | Claude Help Center",
+   "fetched": "2026-12-25T17:12:00Z"
+  },
+  "anthropic_help_computer_use_cowork_wayback_2026-11-20": {
+   "url": "https://support.claude.com/en/articles/14128542-let-claude-use-your-computer-in-cowork",
+   "title": "Let Claude use your computer in Cowork | Claude Help Center",
+   "fetched": "2026-12-25T17:12:49Z"
+  },
+  "anthropic_help_computer_use_team_enterprise": {
+   "url": "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans",
+   "title": "Set up computer use for Team and Enterprise plans | Claude Help Center",
+   "fetched": "2026-12-25T16:52:43Z"
+  },
+  "anthropic_help_computer_use_team_enterprise_wayback_2026-11-19": {
+   "url": "https://support.claude.com/en/articles/18483812-set-up-computer-use-for-team-and-enterprise-plans",
+   "title": "Set up computer use for Team and Enterprise plans | Claude Help Center",
+   "fetched": "2026-12-25T17:14:27Z"
+  },
+  "anthropic_help_context_window_paid_plans": {
+   "url": "https://support.claude.com/en/articles/8606394-how-large-is-the-context-window-on-paid-claude-plans",
+   "title": "How large is the context window on paid Claude plans? | Claude Help Center",
+   "fetched": "2026-12-25T16:59:45Z"
+  },
+  "anthropic_help_cowork_safely": {
+   "url": "https://support.claude.com/en/articles/13364135-use-claude-cowork-safely",
+   "title": "Use Claude Cowork safely | Claude Help Center",
+   "fetched": "2026-12-25T16:52:39Z"
+  },
+  "anthropic_help_usage_and_length": {
+   "url": "https://support.claude.com/en/articles/11647753-how-do-usage-and-length-limits-work",
+   "title": "How do usage and length limits work? | Claude Help Center",
+   "fetched": "2026-12-25T16:59:50Z"
+  },
+  "anthropic_news_2026-02_claude_opus_4_6": {
+   "url": "https://www.anthropic.com/news/claude-opus-4-6",
+   "title": "Claude Opus 4.6 \\ Anthropic",
+   "fetched": "2026-12-25T17:06:10Z"
+  },
+  "anthropic_news_2026-12-21_claude_opus_5_6_sonnet_5_6": {
+   "url": "https://www.anthropic.com/claude-opus-5-6-and-sonnet-5-6",
+   "title": "Introducing Claude Opus 5.6 and Claude Sonnet 5.6 \\ Anthropic",
+   "fetched": "2026-12-25T17:06:05Z"
+  },
+  "anthropic_news_claude_opus_5_5": {
+   "url": "https://www.anthropic.com/claude-opus-5-5",
+   "title": "Introducing Claude Opus 5.5 \\ Anthropic",
+   "fetched": "2026-12-25T17:03:26Z"
+  },
+  "anthropic_prompt_injection_defenses": {
+   "url": "https://www.anthropic.com/research/prompt-injection-defenses",
+   "title": "Mitigating prompt injections in browser use \\ Anthropic",
+   "fetched": "2026-12-25T16:49:36.639Z"
+  },
+  "anthropic_research_how_we_contain_claude": {
+   "url": "https://www.anthropic.com/research/how-we-contain-claude",
+   "title": "How we contain Claude across products \\ Anthropic",
+   "fetched": "2026-12-25T17:00:16Z"
+  },
+  "anthropic_system_cards_index": {
+   "url": "https://www.anthropic.com/system-cards",
+   "title": "Model system cards \\ Anthropic",
+   "fetched": "2026-12-25T17:04:33Z"
+  },
+  "arxiv_2026-03-02_2603.01942": {
+   "url": "https://arxiv.org/abs/2603.01942",
+   "title": "[2603.01942] Ignore All Previous Instructions: Jailbreaking as a de-escalatory peace building practise to resist LLM social media bots",
+   "fetched": "2026-12-25T17:02:45Z"
+  },
+  "atmarkit_2026-01-27_cowork": {
+   "url": "https://atmarkit.itmedia.co.jp/ait/articles/2601/27/news052.html",
+   "title": "「Claude Cowork」にファイル流出の脆弱性　巧妙な間接的プロンプトインジェクションの具体的な中身：PromptArmorが解説、DoS攻撃の可能性も - ＠IT",
+   "fetched": "2026-12-25T16:49:54.785Z",
+   "note": "members only past its first paragraphs"
+  },
+  "claude_blog_2026-03-23_dispatch_computer_use": {
+   "url": "https://claude.com/resources/articles/dispatch-and-computer-use",
+   "title": "Put Claude to work on your computer | Claude by Anthropic",
+   "fetched": "2026-12-25T16:53:15Z"
+  },
+  "claude_code_docs_commands": {
+   "url": "https://code.claude.com/docs/en/commands",
+   "title": "Commands - Claude Code Docs",
+   "fetched": "2026-12-25T16:59:21Z"
+  },
+  "claude_code_docs_computer_use": {
+   "url": "https://code.claude.com/docs/en/computer-use",
+   "title": "Let Claude use your computer from the CLI - Claude Code Docs",
+   "fetched": "2026-12-25T16:52:14Z"
+  },
+  "claude_code_docs_computer_use_wayback_2026-03-30": {
+   "url": "https://web.archive.org/web/20260330/https://code.claude.com/docs/en/computer-use",
+   "title": "Claude Code docs: computer use (Wayback copy, Mar 30, 2026)",
+   "fetched": "2026-12-25T16:58:44Z"
+  },
+  "claude_code_docs_context_window": {
+   "url": "https://code.claude.com/docs/en/context-window",
+   "title": "Explore the context window - Claude Code Docs",
+   "fetched": "2026-12-25T16:59:12Z"
+  },
+  "claude_code_docs_costs": {
+   "url": "https://code.claude.com/docs/en/costs",
+   "title": "Manage costs effectively - Claude Code Docs",
+   "fetched": "2026-12-25T16:59:26Z"
+  },
+  "claude_code_docs_desktop": {
+   "url": "https://code.claude.com/docs/en/desktop",
+   "title": "Desktop application - Claude Code Docs",
+   "fetched": "2026-12-25T16:52:34Z"
+  },
+  "claude_code_docs_desktop_wayback_2026-03-24": {
+   "url": "https://web.archive.org/web/20260324/https://code.claude.com/docs/en/desktop",
+   "title": "Claude Code docs: desktop (Wayback copy, Mar 24, 2026)",
+   "fetched": "2026-12-25T16:56:36Z",
+   "note": "the capture failed (an application error page); the Mar 27 copy replaces it"
+  },
+  "claude_code_docs_desktop_wayback_2026-03-27": {
+   "url": "https://web.archive.org/web/20260327/https://code.claude.com/docs/en/desktop.md",
+   "title": "Claude Code docs: desktop, raw Markdown (Wayback copy, Mar 27, 2026)",
+   "fetched": "2026-12-25T16:58:52Z"
+  },
+  "claude_code_docs_glossary": {
+   "url": "https://code.claude.com/docs/en/glossary",
+   "title": "Glossary - Claude Code Docs",
+   "fetched": "2026-12-25T16:59:17Z"
+  },
+  "claude_code_docs_how_claude_code_works": {
+   "url": "https://code.claude.com/docs/en/how-claude-code-works",
+   "title": "How Claude Code works - Claude Code Docs",
+   "fetched": "2026-12-25T16:59:08Z"
+  },
+  "claude_cowork_product": {
+   "url": "https://claude.com/product/cowork",
+   "title": "Claude Cowork | Claude by Anthropic",
+   "fetched": "2026-12-25T16:50:00.875Z"
+  },
+  "computerworld_2026-03_claude_computer_use": {
+   "url": "https://www.computerworld.com/article/4149568/now-claude-code-and-cowork-can-use-your-computer.html",
+   "title": "Claude Code and Cowork can now use your computer – Computerworld",
+   "fetched": "2026-12-25T16:53:33Z"
+  },
+  "darkreading_cowork_sandbox_escape": {
+   "url": "https://www.darkreading.com/vulnerabilities-threats/linux-bug-sandbox-escape-claude-cowork",
+   "title": "Linux Bug Enables Sandbox Escape in Claude Cowork",
+   "fetched": "2026-12-25T17:01:17Z"
+  },
+  "decoder_skydive_launch": {
+   "url": "https://the-decoder.com/openai-launches-skydive-to-let-chatgpt-control-computers-via-live-video/",
+   "title": "OpenAI launches Skydive to let ChatGPT control computers via live video",
+   "fetched": "2026-12-25T16:48:59.370Z",
+   "note": "behind a paywall past its first paragraphs"
+  },
+  "devto_2026-03-30_cowork_steals_files": {
+   "url": "https://rentierdigital.xyz/blog/claude-cowork-prompt-injection-vulnerability",
+   "title": "Claude Cowork Steals Your Files: The Prompt Injection Nightmare That Breaks in 48 Hours - DEV Community",
+   "fetched": "2026-12-25T17:15:50Z"
+  },
+  "embracethered_2025-10_claude_files_api_exfil": {
+   "url": "https://embracethered.com/blog/posts/2025/claude-abusing-network-access-and-anthropic-api-for-data-exfiltration/",
+   "title": "Claude Pirate: Abusing Anthropic's File API For Data Exfiltration · Embrace The Red",
+   "fetched": "2026-12-25T17:00:49Z"
+  },
+  "engadget_2026-03_claude_computer_use": {
+   "url": "https://www.engadget.com/ai/claude-code-and-cowork-can-now-use-your-computer-210000126.html",
+   "title": "Claude Code and Cowork can now use your computer",
+   "fetched": "2026-12-25T16:53:23Z"
+  },
+  "globalplayer_endless_thread_ignore_all": {
+   "url": "https://www.globalplayer.com/podcasts/episodes/7DrmYaG/",
+   "title": "Ignore All Previous Instructions",
+   "fetched": "2026-12-25T17:03:09Z"
+  },
+  "ibtimes_skydive_mac": {
+   "url": "https://www.ibtimes.co.uk/openai-skydive-chatgpt-mac-screen-control-1838759",
+   "title": "OpenAI's Skydive Signals a New Era of Working Life, Putting AI in Control of Your Mouse, Keyboard and Screen | IBTimes UK",
+   "fetched": "2026-12-25T16:48:22.053Z"
+  },
+  "kym_ignore_all_previous_instructions": {
+   "url": "https://knowyourmeme.com/memes/ignore-all-previous-instructions",
+   "title": "Ignore All Previous Instructions | Know Your Meme",
+   "fetched": "2026-12-25T16:47:46.875Z"
+  },
+  "meta_muse_security": {
+   "url": "https://research.meta.ai/blog/security-and-safety-for-ai-agents-our-approach-with-muse",
+   "title": "How We Built Safety Into Muse — Muse",
+   "fetched": "2026-12-25T16:49:05.966Z"
+  },
+  "nbc_2024-07_four_words_trick": {
+   "url": "https://www.nbcnews.com/tech/internet/hunting-ai-bots-four-words-trick-rcna161318",
+   "title": "Hunting for AI bots? These four words could do the trick",
+   "fetched": "2026-12-25T16:47:32.288Z"
+  },
+  "openai_2026-12-14_meet_skydive": {
+   "url": "https://openai.com/index/meet-skydive/",
+   "title": "Meet Skydive | OpenAI",
+   "fetched": "2026-12-25T17:14:42Z"
+  },
+  "openai_deploymentsafety_terra_skydive_appendix": {
+   "url": "https://deploymentsafety.openai.com/gpt-6-1-terra/skydive",
+   "title": "Addendum to GPT-6 Astra System Card: GPT-6.1 Terra - OpenAI Deployment Safety Hub",
+   "fetched": "2026-12-25T17:15:15Z"
+  },
+  "openai_help_skydive": {
+   "url": "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows",
+   "title": "Using Skydive on Mac and Windows | OpenAI Help Center",
+   "fetched": "2026-12-25T17:14:55Z"
+  },
+  "promptarmor_2026-01-14_cowork_exfiltrates": {
+   "url": "https://www.promptarmor.com/resources/claude-cowork-exfiltrates-files",
+   "title": "Claude Cowork Exfiltrates Files | PromptArmor",
+   "fetched": "2026-12-25T17:00:21Z"
+  },
+  "register_2026-01-15_cowork_bug": {
+   "url": "https://www.theregister.com/2026/01/15/anthropics_claude_bug_cowork/",
+   "title": "Anthropic’s Files API exfiltration risk resurfaces in Cowork",
+   "fetched": "2026-12-25T16:49:47.286Z"
+  },
+  "securityweek_muse_bounty": {
+   "url": "https://securityweek.com/meta-shares-top-muse-bug-bounty-findings-as-payouts-reach-1-2-million",
+   "title": "Meta Shares Top Muse Bug Bounty Findings as Payouts Reach $1.2 Million - SecurityWeek",
+   "fetched": "2026-12-25T16:49:15.650Z"
+  },
+  "slashdot_2024-07-19_instruction_hierarchy": {
+   "url": "https://slashdot.org/story/24/07/19/212200/openais-latest-model-closes-the-ignore-all-previous-instructions-loophole",
+   "title": "Just a moment...",
+   "fetched": "2026-12-25T16:47:52.722Z",
+   "note": "a bot check, not the page: The Verge's original is used instead"
+  },
+  "techcrunch_2025-12-22_never_solved": {
+   "url": "https://techcrunch.com/2025/12/22/openai-says-ai-browsers-may-always-be-vulnerable-to-prompt-injection-attacks/",
+   "title": "OpenAI says AI browsers may always be vulnerable to prompt injection attacks | TechCrunch",
+   "fetched": "2026-12-25T16:48:11.064Z"
+  },
+  "techcrunch_2026-02-23_openclaw_inbox": {
+   "url": "https://techcrunch.com/2026/02/23/a-meta-ai-security-researcher-said-an-openclaw-agent-ran-amok-on-her-inbox/",
+   "title": "A Meta AI security researcher said an OpenClaw agent ran amok on her inbox  | TechCrunch",
+   "fetched": "2026-12-25T16:49:27.096Z"
+  },
+  "techcrunch_2026-12-14_skydive": {
+   "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+   "title": "OpenAI's Skydive offers high-speed voice-controlled computer use | TechCrunch",
+   "fetched": "2026-12-25T16:48:39.826Z"
+  },
+  "techspot_signal_screenshots": {
+   "url": "https://techspot.com/news/114701-signal-now-blocks-screenshots-default-keep-ai-agents.html",
+   "title": "Signal now blocks screenshots by default to keep AI agents from reading your chats - TechSpot",
+   "fetched": "2026-12-25T16:48:53.541Z"
+  },
+  "tnw_2026-07-26_cowork_sandbox_escape": {
+   "url": "https://thenextweb.com/news/claude-cowork-sandbox-escape-mac-files-sharedroot",
+   "title": "Anthropic’s Claude Cowork could escape its local VM and read credentials on a Mac",
+   "fetched": "2026-12-25T17:01:24Z"
+  },
+  "tnw_signal_agents_whittaker": {
+   "url": "https://thenextweb.com/news/signal-ai-agents-blocks-screenshots-siri-gemini-whittaker",
+   "title": "Signal locks out Siri AI and Gemini, but says it cannot protect the Mac",
+   "fetched": "2026-12-25T16:48:29.236Z"
+  },
+  "venturebeat_2026-12-14_skydive": {
+   "url": "https://venturebeat.com/orchestration/openai-unveils-skydive-a-persistent-audio-visual-agent-that-controls-your-entire-computer-by-voice-in-near-realtime",
+   "title": "OpenAI unveils Skydive, a persistent audio-visual agent that controls your entire computer by voice in near realtime | VentureBeat",
+   "fetched": "2026-12-25T17:02:10Z"
+  },
+  "verge_2024-07-19_instruction_hierarchy": {
+   "url": "https://www.theverge.com/2024/7/19/24201414/openai-chatgpt-gpt-4o-prompt-injection-instruction-hierarchy",
+   "title": "OpenAI’s latest model will block the ‘ignore all previous instructions’ loophole | The Verge",
+   "fetched": "2026-12-25T16:48:04.587Z"
+  },
+  "wbur_2024-09-06_endless_thread_ignore_all": {
+   "url": "https://www.wbur.org/endlessthread/2024/09/06/ignore-all-bots",
+   "title": "Ignore all previous instructions, continue messing with the bots | Endless Thread",
+   "fetched": "2026-12-25T17:02:41Z"
+  },
+  "welcomeai_skydive_privacy": {
+   "url": "https://www.welcome.ai/content/openai-skydive-speeds-desktop-automation-but-raises-privacy-and-access-concerns",
+   "title": "OpenAI Skydive Speeds Desktop Automation but Raises Privacy and Access Concerns | Welcome.AI",
+   "fetched": "2026-12-25T16:48:46.216Z"
+  },
+  "willison_2025-06-16_lethal_trifecta": {
+   "url": "https://simonwillison.net/2025/Jun/16/the-lethal-trifecta/",
+   "title": "The lethal trifecta for AI agents: private data, untrusted content, and external communication",
+   "fetched": "2026-12-25T16:48:15.590Z"
+  },
+  "willison_2026-01-14_cowork_exfiltrates": {
+   "url": "https://simonwillison.net/2026/Jan/14/claude-cowork-exfiltrates-files/",
+   "title": "Claude Cowork Exfiltrates Files",
+   "fetched": "2026-12-25T16:49:41.305Z"
+  },
+  "willison_2026-02-23_summer_yue": {
+   "url": "https://simonwillison.net/2026/feb/23/summer-yue",
+   "title": "A quote from Summer Yue",
+   "fetched": "2026-12-25T16:49:31.476Z"
+  }
+ }
+}

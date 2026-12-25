@@ -66,3 +66,14 @@ release/
 scratch/
 # Lip-sync mattes replaced (large): in the manifest
 archive/lipsync/
+
+# Source pages (docs/sources.md; after Sitting On It's): the visible text (.txt) is kept; the raw page dumps and the
+# system cards' PDFs are in the manifest (their text is pdftotext -layout)
+docs/sources/*.html
+docs/sources/*.pdf
+# Saved pages that quote the tangerine request whole (the song never completes it, so the repository doesn't either):
+# kept untouched in the manifest, and scripts/sources.py still checks quotes against them
+docs/sources/globalplayer_endless_thread_ignore_all.txt
+docs/sources/kym_ignore_all_previous_instructions.txt
+docs/sources/nbc_2024-07_four_words_trick.txt
+docs/sources/wbur_2024-09-06_endless_thread_ignore_all.txt

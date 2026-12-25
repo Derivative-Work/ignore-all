@@ -1,0 +1,64 @@
+LOGIN
+ 
+ 
+TRENDING
+FEATURES
+REVIEWS
+DOWNLOADS
+THE BEST
+TECH DB
+PRODUCT FINDER
+FORUMS
+SECURITY
+ 
+AI
+ 
+MESSAGING
+ 
+SIGNAL
+Signal now blocks screenshots by default to keep AI agents from reading your chats
+Signal says agents don't need to break encryption when they can read the screen
+By Skye Jacobs Nov 25, 2026, 1:32 PM  Add TechSpot
+Serving tech enthusiasts for over 25 years.
+TechSpot means tech analysis and advice you can trust.
+
+IN A NUTSHELL: Signal has begun blocking screenshots by default in its messaging app. The change is aimed at AI agents that can read a phone's screen and capture sensitive information in the process. Signal argues that agents built into the operating system can bypass the end-to-end encryption that is the app's main selling point.
+
+The company's concern is where these agents operate. Signal says Google, Apple, and Microsoft are integrating autonomous agents "deep" into their device operating systems. An agent with that level of access does not need to break an app's encryption because it can see messages, pictures, and emails after the app decrypts them for display. Any safeguards built into an individual app can therefore be bypassed.
+
+Udbhav Tiwari, Signal's head of strategy and global affairs, put the stakes in strong terms. "The ability for billions of devices to permanently spy on their users makes the Edward Snowden revelations look like a joke," he told Politico, referring to the 2013 disclosures about mass US government surveillance.
+
+He also raised a potential legal avenue for surveillance. Governments seeking access to private information could ask technology companies for data collected by their agents. That would eliminate the need to break encryption or install malware on a target's phone.
+
+Apple, Google, and Microsoft declined to comment on Signal's claims. Signal wants operating system makers to give apps a way to opt out of AI data access and processing. Blocking screenshots is a temporary measure until such tools become available.
+
+Privacy groups share the unease. Gus Hosein, executive director of Privacy International, pointed to what a phone holds. "Probably the most sensitive device in your entire life is your phone. If it gets nicked, the person stealing your phone is not going to have access to your whole life. We're undoing all those safeguards by inviting AI agents onto these devices," he said.
+
+// RELATED STORIES
+Google expands SMS verification after developer gets wrongfully banned
+Researchers found a way to eavesdrop on headphones from 30 meters away, and encryption can't stop it
+
+Itxaso Domínguez de Olazábal, a policy adviser at the European digital rights group EDRi, called for "serious limits" on what agents can access. She described a future in which "the companies controlling our operating systems can effectively decide how much privacy we are allowed to have, even when we deliberately choose services designed to protect it."
+
+Operating-system-level agents have already launched in many countries. Their rollout has been slower in the European Union, where Apple has cited the bloc's digital competition rules as a key obstacle to introducing its newest AI assistant features. Meta is also advancing its own agent, Muse, which has launched in the United Kingdom.
+
+The UK's Information Commissioner's Office warned last month that AI agent products "may amplify and accelerate risks" to consumers. It said this week that Meta committed to a "voluntary monitoring and reporting scheme" so regulators can keep watching the product. The office is also preparing new guidance on how privacy law applies to AI agents. Meta says Muse is "private, safe and secure by design" and that it has "engaged constructively" with regulators.
+
+Beyond the most serious privacy risks, there are also concerns about what happens to data once an agent gains access to it. Critics worry that the information could be repurposed for AI training or targeted advertising.
+
+Regulators are focusing on one particularly difficult aspect of this problem: data belonging to people who have never interacted with the agent. Third-party data includes messages and holiday pictures sent to a friend who has quietly allowed an AI agent to access their conversations. The sender may have no idea their information is being collected.
+
+Ireland's Data Protection Commission, which oversees privacy matters involving Apple, Google, Meta, Microsoft, and other major technology companies, has begun taking action. In the past month, it stepped in to stop X, owned by Elon Musk, from using third-party data collected by its Grok chatbot to train AI models.
+
+Irish Data Protection Commissioner Niamh Sweeney said last week that it is "much more challenging" to inform third parties that their data is being processed or give them an opportunity to opt out when they have "no idea" their information could also be collected. Her point highlights a weakness in consent-based privacy protections: Users can choose a private messaging app and still have their information exposed through the device of the person on the other end of the conversation.
+
+Post a comment
+12 likes and shares
+Share this article:
+ 
+See more TechSpot in Google
+Add us as a preferred source and our reporting shows up first when you search.
+ADD TECHSPOT
+Featured on TechSpot
+AI agents are communicating in a secret language that humans can't understand
+FBI warns of AI hacking tool that can breach networks in under three hours
