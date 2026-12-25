@@ -3777,3 +3777,50 @@ positions properly".
   size, two-pass x264 at 5 Mbps from 294.583 s for 39.042 s → `review/m4/m4_cut_51to55_1080p.mp4` (938 frames, 25.6 MB).
 - Disk: 123 GB free (88% used); the tests take 1.9 GB in the archive, the plate and screen passes 0.4 GB.
 - `docs/plan.md`: the M4 row, an eighth look under question 52; decisions 48.
+
+## 125. 2026-12-25 — 51's watch cut: her own frame where the carried outline misses her (human interventions 49)
+
+Human interventions 49: "Now parts of her, most notably her face, disappear mid shot".
+
+- **Found:**
+  - Where the room now shows in place of her, against production log 123 (`review/m4/51f_n49_face_lost.jpg`): her jaw
+    and neck under her hair at 224 to 236, and her lower back, below her arm at the frame's left edge, at 255 to 268.
+    SAM's own outline of her (`own_matte`) has both (`review/m4/51f_n49_sam.jpg`).
+  - The cause is the carried outline. `scratch/n49/dump_carry.py` wraps `carried()` and saves its picture and outline
+    at eleven frames, with the composite sent to `scratch/n49/out/` (`review/m4/51f_n49_carry_dump.jpg`):
+    - 224 to 236: the two anchors (LTX 209, key 241) disagree on her turning head. The carried picture doubles and
+      streaks her hair there, and its outline is about half weight, which the composite's 50% cut sends to the plate.
+      Production log 123's "dark smear under her jaw" was that blend.
+    - 255 to 268: the one homography a step that holds her arm (`rigid_after`) moves her torso with it, onto the band.
+    - Before the plate (production log 124), the stand-in's mask covered both.
+- **The fix** (`scripts/m4_hybrid.py` `_comp`, under a `"plate"`): where SAM's outline and Blender's people both have her
+  and the carried outline does not, LTX's own frame fills in, and the mask takes that in too.
+  - Only gaps wider than `FILL_MIN` = 10 px either side (a morphological opening). Filled everywhere, LTX's own arm and
+    hand came back in slivers along her sleeve and round her hand, where the carried arm and LTX's differ by a few px
+    (`archive/m4/51f_gaps/ramp/`; the opening at 0, 8, 14 and 20 px on the dumped frames: `review/m4/51f_n49_gaps.jpg`).
+  - The carry fades into LTX's own over `FILL_RAMP` = 20 px. Switched hard, the carried picture's own torso edge showed
+    as a dark line down her jacket (`archive/m4/51f_gaps/fill_hard/`).
+  - Not below the stand-in's arm: Blender's people are not there, and LTX's own sleeve broadens there (human
+    interventions 48).
+- `nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_hybrid.py comp 51f --seeds 115` (7.4 GB peak; log
+  `scratch/n49/comp_wide.log`; production log 124's 51f moved first to `archive/m4/51f_gaps/n48_sent/`, README). The
+  config is unchanged.
+  - Changed from production log 124 only at her neck, her side under the arm and her lower back; her sleeve, cuff and
+    hand unchanged (`review/m4/51f_n49_changed.jpg`, how often each pixel changed; `51f_n49_cuff.jpg`).
+  - Seen: her head whole, the hair down to the collar, no room under it (`review/m4/51f_n49_face.jpg`; every frame from
+    219 to 242, `51f_n49_neck_seq.jpg`); her lower back back, its edge moving steadily left until it leaves the frame
+    at 269 (`51f_n49_back.jpg`; every frame from 250 to 273, `51f_n49_back_seq.jpg`).
+  - `boil.py` 1.28 (production log 124 1.07, 123 1.19). The rise is in the parts brought back, where the plate had
+    shown nothing that moved: about 258 1.48, 266 1.94 and 274 2.00, against 1.86, 1.50 and 4.13 when production log 123
+    showed her there. Jitter median 0.47 px, 95th 3.02, worst at 284 to 286 as before. 3 flash transitions in 24
+    frames. Green beyond Blender's 18 px at 208: the probe's dome LED, as in production log 124.
+- **51 and the cut again:** 51's composite and production log 124's cut moved to `archive/m4/n48_cut/` (README). `nice
+  scripts/capped.sh 14 .venv/bin/python -I scripts/m4_composite.py comp 51 --seeds 102` (log `scratch/n49/comp51.log`):
+  66 frames changed by more than 8 levels, 51's 210 to 279. `nice scripts/capped.sh 14 .venv/bin/python -I
+  scripts/m4_cut.py` → `review/m4/m4_cut.mp4` (8,895 frames, 157.6 MB), its list unchanged (log
+  `scratch/n49/m4_cut125.log`).
+- **To send:** `scratch/n49/ab.py review/m4/n49_gaps_ab.mp4` (2.7 MB): 51f as sent in production log 124 beside the
+  new one, the bottom row on her head and neck to 240, then her lower back to 288. And 51 to 55 at full size, two-pass
+  x264 at 5 Mbps from 294.583 s for 39.042 s → `review/m4/m4_cut_51to55_1080p.mp4` (938 frames, 25.5 MB).
+- No GPU used. Disk: 122 GB free (88% used).
+- `docs/plan.md`: the M4 row, a ninth look under question 52.

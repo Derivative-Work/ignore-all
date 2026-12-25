@@ -53,6 +53,8 @@ with "track": "ltx" moves its anchors by LTX's own motion (LTXFlow) instead of B
 positions over σ frames about the joins between LTX's segments. Production log 124: "rigid_after" n, with "track":
 "ltx", moves the carry by one homography a step past frame n (LTXFlow), and "plate" (with "own_matte") lays her by
 LTX's own outline alone over Codex's plate of the room without her (<clip>/plate/), not over Blender's frame.
+Production log 125: under the plate, where SAM's outline and Blender's people both have her and the carried outline
+does not, LTX's own frame fills in.
 """
 import argparse
 import json
@@ -71,6 +73,8 @@ OUT = ROOT / "assets/gen/m4/hybrid"
 MASKS = ROOT / "assets/gen/stills/m4_masks"
 GROW, FEATHER = 8, 6
 RIGID_MIN = 800  # LTXFlow: the fewest points of the people's outline (8 px grid) to fit a step's homography to
+FILL_MIN = 10  # _comp(): under a "plate", the narrowest gap in the carried outline LTX's own frame fills, px either side
+FILL_RAMP = 20  # _comp(): under a "plate", how far the carry fades into LTX's own frame where it misses her, px
 OWN_NEAR = 32  # _comp(): how far LTX's own outline ("own_matte") may reach past Blender's people, px
 SHUTTER = 0.5  # shutter_frames(): a film camera's 180-degree shutter
 CHAIN_MIN, CHAIN_ROWS, CHAIN_TINT = 50, 30, 160  # chain_parts(): the least of a chain part (px); chain_shifts(): the
@@ -1022,6 +1026,7 @@ def _comp(clip, seeds, mix, beauty, plates=None):
                 full = b.copy()
                 full[12:1068] = g
                 full[:12], full[1068:] = g[:12][::-1], g[-12:][::-1]  # the rows LTX lacks, mirrored from its edge
+                raw = full  # LTX's own frame (the carry returns a new picture)
                 for c0, c1, get, _ in carry:
                     if c0 <= f <= c1:
                         full = get(f, full)
@@ -1031,7 +1036,7 @@ def _comp(clip, seeds, mix, beauty, plates=None):
                 if plate:  # the room without her (Codex m4_21; production log 124): no stand-in left to hide
                     under = cv2.imread(str(plates[i]))
                 if own_parts is not None:  # Blender's people and LTX's own, together
-                    o = own_at(f)
+                    o = sam = own_at(f)
                     for c0, c1, get, spec in carry:  # her outline carried with her picture (production log 121), but
                         if c0 <= f <= c1:            # only where the frame's own outline or Blender's has her too
                             moved = get(f, own_full(o), pics={a: own_full(own_at(a)) for _, a in spec["anchors"]},
@@ -1042,8 +1047,24 @@ def _comp(clip, seeds, mix, beauty, plates=None):
                     o = np.minimum(o, grown((m > 127).astype(np.uint8) * 255, OWN_NEAR)[12:1068])
                     m = m.copy()
                     if plate:  # her by LTX's own outline alone
+                        # and where the carried outline misses what SAM and Blender's people both have of her, LTX's own
+                        # frame: the carry's two anchors disagree on her turning head (224-236) and one homography moves
+                        # her torso with her arm (255-268); the plate showed through (human interventions 49). Not
+                        # below the stand-in's arm, where LTX's own sleeve broadens (human interventions 48)
+                        # Only gaps wider than FILL_MIN px either side: the slivers along her sleeve and round her hand,
+                        # where LTX's own arm and the carried one differ by a few px, stay the carry's (filled, the arm
+                        # changed again). The carry fades into LTX's own over FILL_RAMP px, so the carried picture's own
+                        # edge there, a dark line down her jacket, goes
+                        fill = np.minimum(sam, m[12:1068])
+                        gap = cv2.morphologyEx((fill > np.maximum(o, 127)).astype(np.uint8), cv2.MORPH_OPEN,
+                                               cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * FILL_MIN + 1,) * 2))
+                        if gap.any():
+                            near = cv2.distanceTransform(1 - gap, cv2.DIST_L2, 5)
+                            a = np.where(fill > 127, np.clip(near / FILL_RAMP, 0, 1), 1.0)[..., None]
+                            full = full.copy()
+                            full[12:1068] = (full[12:1068] * a + raw[12:1068] * (1 - a)).round().astype(np.uint8)
                         m[:] = 0
-                        m[12:1068] = o
+                        m[12:1068] = np.maximum(o, fill * gap)
                     else:
                         m[12:1068] = np.maximum(m[12:1068], o)
                 if HYB["clips"].get(clip, {}).get("comp_mask") == "edge":
