@@ -10,7 +10,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | M1 | **Done** 2026-12-20 (production log 5–7; decisions 7–9; AI changes 2) | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Passed 2026-12-20 (human interventions 6) | WhisperX |
 | M2 | **Done** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Passed 2026-12-20 (human interventions 7) | FLUX.2 [dev], the lip-sync model, Blender |
 | M3 | **Gate passed** 2026-12-22 (human interventions 20; decisions 29). Every set and every probe shot is built and approved; the words for the seven places are in (decisions 24; production log 39 to 53). Left before M4's plates (decisions 29): the fixes the gate's questions named, 21's tabs as the verse's list, the club's TV in static once the probe has left it, 44 held to "files" with 45 retimed, and the band playing wherever it is seen (human interventions 21) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Passed 2026-12-22 (human interventions 20) | Blender |
-| M4 | **At the gate again** 2026-12-25 (production log 54 to 121; decisions 37 to 46; human interventions 40 to 45): her eleven shots, her figure whole from wider masks and Codex's mattes; 51 in four cuts; 3, 22 and 35 carried by Blender's motion; 29 from her own face; 44's level hold; the new tangerines. Second reel `review/m4/m4_gate2_reel.mp4` (notes A to F, then questions 44 to 52) and the cut `review/m4/m4_cut.mp4`, both sent at 720p; the second look's four notes (human interventions 43) fixed in production log 119, with the cut again and `review/m4/n43_fixes_ab.mp4`; the third look's notes (human interventions 44) in production log 120, with `review/m4/n44_fixes_ab.mp4` and the cut's 51 to 55 at full size; the fourth look's (human interventions 45) in production log 121, with `review/m4/n45_fixes_ab.mp4` | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
+| M4 | **At the gate again** 2026-12-25 (production log 54 to 122; decisions 37 to 47; human interventions 40 to 46): her eleven shots, her figure whole from wider masks and Codex's mattes; 51 in four cuts; 3, 22 and 35 carried by Blender's motion; 29 from her own face; 44's level hold; the new tangerines. Second reel `review/m4/m4_gate2_reel.mp4` (notes A to F, then questions 44 to 52) and the cut `review/m4/m4_cut.mp4`, both sent at 720p; the second look's four notes (human interventions 43) fixed in production log 119, with the cut again and `review/m4/n43_fixes_ab.mp4`; the third look's notes (human interventions 44) in production log 120, with `review/m4/n44_fixes_ab.mp4` and the cut's 51 to 55 at full size; the fourth look's (human interventions 45) in production log 121, with `review/m4/n45_fixes_ab.mp4`; the fifth look's (human interventions 46) in production log 122, with `review/m4/n46_fixes_ab.mp4` | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
 | M5 | — | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
 | M6 | — | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
 | M7 | — | The fact check and conflict-of-interest audit by other labs' models, from the brief's checklist | Run the audits; resolve every flag | No |
@@ -187,6 +187,12 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
       and 35 (decisions 45). Her picture now changes 1.26 a frame once Blender's motion is taken out, against
       Blender's own 1.04 (2.86 before). The band LTX drew lit at the frame's edge no longer shows round her.
     - The watch in the probe's glass: question 56.
+    **Sixth look** (human interventions 46; production log 122): `review/m4/n46_fixes_ab.mp4` and the cut again, its 51 to
+    55 sent at full size; nothing outside 51's frames 201 to 325 changed.
+    - Her reflection in the glass was the rendered stand-in: now left out of every reflection (decisions 47).
+    - She looked rendered outside it too: 51f's keys redrawn at a stronger denoise with the singing take's photographed
+      still as a reference, new takes, carried again (s115). She now reads as photographed; her picture changes 2.15 a
+      frame once Blender's motion is taken out, against Blender's own 1.04 (4.04 uncarried).
 53. ~~**51's restaging.**~~ **a** (human interventions 41): with Codex (m4_15), then her still and LongCat take.
     The question was: ("51 is unnatural as a whole"). Now: eight cuts of about two seconds each. Crowd (1 to 61),
     the watch (62 to 107), the lens (108 to 154), her face (155 to 200), the watch (201 to 247), the lens (248 to 294),
@@ -220,8 +226,9 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     human interventions 45; decisions 46; production log 121). The probe had no window to reflect it: its lens is rough
     chrome round the lit iris. In 51f only, Codex fitted a curved glass window in the bezel, so the watch's gold back
     and chain now show in the glass beside the LED (`review/m4/51f_reflection.jpg`, `review/m4/n45_fixes_ab.mp4`). The
-    lens reads as clear dark glass there instead of smoky chrome, and the stand-in's sleeve in it has a dark cuff where
-    hers has three buttons. Keep it, or keep the reflection weaker and nearer the probe's look elsewhere?
+    lens reads as clear dark glass there instead of smoky chrome. Her own reflection is left out (decisions 47; human
+    interventions 46): it could only be the rendered stand-in. Keep it, or keep the reflection weaker and nearer the
+    probe's look elsewhere?
 
 ## The brief's own open items, for the agent to check
 

@@ -46,7 +46,7 @@ people of the frames named from key stills or LTX's own calmer frames, moved by 
 to <tag>-carry. Production log 119: "own_matte" (51f) lays LTX's people by their own SAM outline as well as Blender's
 (`own <clip> --seeds`, then comp, which writes to <tag>-own). Production log 120: "follow" (55) makes a clip's first
 key from the picked composite of the clip whose camera it continues across the cut, each guest moved onto their own
-outline (follow()). Production log 121: "edge" [grow, feather] sets a clip's mask edge in comp (default GROW, FEATHER);
+outline (follow()). Production log 122: "near_denoise" sets a clip's near-tier denoise (default 0.75). Production log 121: "edge" [grow, feather] sets a clip's mask edge in comp (default GROW, FEATHER);
 with "own_matte" and "carry" together, her outline is carried with her picture where the frame's own outline or
 Blender's has her too; LTX's own outline is kept within OWN_NEAR px of Blender's people.
 """
@@ -149,7 +149,7 @@ def plan(clips):
                     subj = subj.replace("{real}", extra + "{real}") if "{real}" in subj else subj + extra
                 items[base] = {"stage": "hybrid" if k == first else "hybrid_key", "style": "film", "size": [W, H],
                                "seeds": c["takes"] if k == first or len(c["takes"]) < 4 else c["takes"][:3],
-                               "init": beauty, "mask": mask.format("near"), "denoise": 0.75,
+                               "init": beauty, "mask": mask.format("near"), "denoise": c.get("near_denoise", 0.75),
                                **({"refs": refs} if refs else {}), "subject": subj.format(**fill), "for": note}
                 comp_item = base
             if cover["far"] >= MIN_MASK:

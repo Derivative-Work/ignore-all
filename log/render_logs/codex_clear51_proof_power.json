@@ -1,0 +1,56 @@
+{
+  "name": "codex_clear51_proof",
+  "run": {
+    "window": [
+      "2026-12-25T06:00:20-05:00",
+      "2026-12-25T06:01:06-05:00"
+    ],
+    "seconds": 46.0,
+    "gpu": {
+      "energy_wh": 0.662,
+      "samples": 47,
+      "peak_power_w": 124.66,
+      "mean_power_w": 51.3,
+      "peak_mem_mib": 4378.0,
+      "peak_util_pct": 97.0
+    },
+    "ups": {
+      "energy_wh": 2.413,
+      "samples": 44,
+      "failed_samples": 0,
+      "peak_power_w": 315.0,
+      "mean_power_w": 202.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T06:00:23-05:00",
+        "2026-12-25T06:01:03-05:00"
+      ],
+      "seconds": 40.0,
+      "gpu": {
+        "energy_wh": 0.558,
+        "samples": 40,
+        "peak_power_w": 124.66,
+        "mean_power_w": 51.9,
+        "peak_mem_mib": 4378.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 2.212,
+        "samples": 40,
+        "failed_samples": 0,
+        "peak_power_w": 315.0,
+        "mean_power_w": 206.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 timeout 4h bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home/antiai-aiclub/.cache --unshare-net --unshare-pid --die-with-parent --chdir /home/antiai-aiclub/Projects/ignore-all --dev-bind /dev/nvidia0 /dev/nvidia0 --dev-bind /dev/nvidiactl /dev/nvidiactl --dev-bind /dev/nvidia-uvm /dev/nvidia-uvm --dev-bind /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools --dev-bind /dev/nvidia-modeset /dev/nvidia-modeset --bind /home/antiai-aiclub/Projects/ignore-all/scratch /home/antiai-aiclub/Projects/ignore-all/scratch --bind /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender --bind /home/antiai-aiclub/Projects/ignore-all/review/m3 /home/antiai-aiclub/Projects/ignore-all/review/m3 --bind /home/antiai-aiclub/Projects/ignore-all/review/m4 /home/antiai-aiclub/Projects/ignore-all/review/m4 --bind /home/antiai-aiclub/.nv /home/antiai-aiclub/.nv --bind /home/antiai-aiclub/.cache/nvidia /home/antiai-aiclub/.cache/nvidia scratch/tools/blender-5.2.6-linux-x64/blender -b --factory-startup -setaudio None --python blender/restage_51.py -- job=clear51_proof views=51f mode=beauty picks=265,280,300,310,320,325 spp=64 out=scratch/clear51_proof device=gpu"
+    }
+  ]
+}

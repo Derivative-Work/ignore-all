@@ -1,0 +1,56 @@
+{
+  "name": "m4_n46b",
+  "run": {
+    "window": [
+      "2026-12-25T06:29:40-05:00",
+      "2026-12-25T06:39:47-05:00"
+    ],
+    "seconds": 606.2,
+    "gpu": {
+      "energy_wh": 83.742,
+      "samples": 607,
+      "peak_power_w": 567.29,
+      "mean_power_w": 496.6,
+      "peak_mem_mib": 30548.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 113.275,
+      "samples": 600,
+      "failed_samples": 1,
+      "peak_power_w": 765.0,
+      "mean_power_w": 681.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T06:29:49-05:00",
+        "2026-12-25T06:39:38-05:00"
+      ],
+      "seconds": 589.0,
+      "gpu": {
+        "energy_wh": 83.319,
+        "samples": 588,
+        "peak_power_w": 567.29,
+        "mean_power_w": 510.4,
+        "peak_mem_mib": 30548.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 112.213,
+        "samples": 589,
+        "failed_samples": 0,
+        "peak_power_w": 765.0,
+        "mean_power_w": 690.4,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/stills.py hyb_51f_k241 --seeds 108,109,110,111"
+    }
+  ]
+}

@@ -3555,3 +3555,94 @@ the GPU through `scripts/codex_gpu.sh`.
   `review/m4/51f_reflection.jpg` (Codex's, before and after with the probe enlarged).
 - `docs/plan.md`: the M4 row, a fifth look under question 52, and question 56 (the watch in the glass).
 - `scripts/m4_hybrid.py` docstring and `config/hybrid.json` `_doc` name the new options.
+
+## 122. 2026-12-25 — 51's watch cut: the stand-in out of the glass, and her keys redrawn to look photographed (human interventions 46)
+
+The human: "the watch shot is now showing a very rendered-looking hypnotist -- did you run it through the generation
+layer yet", then "it's not just that: she also looks CG outside of the reflection".
+
+- **Found** (`review/m4/51f_standin_in_glass.jpg`, 51's composite at 205 to 325; `scratch/n45/cg_230.jpg`,
+  `cg_265.jpg`, `keys_cg.jpg`):
+  - Her reflection in the probe's window (decisions 46) is Blender's stand-in, never generated: the composite lays the
+    generated woman only inside 51f's `people` pass, her direct view. In the clear window it is sharp: her sleeve and
+    hand from about 280, her whole figure and face at 325. Production log 121's check stopped at 320.
+  - Her direct view is generated, but its keys (denoise 0.75 over Blender's frame) kept the stand-in's waxy skin, smooth
+    shading and the jacket's fleck: from behind, most of what FLUX redraws is the render's plain jacket. LTX's takes keep
+    their keys' look, and the carry, smoother than LTX's own frames, shows it more.
+- **The stand-in out of the reflections: Codex m4_20,** resuming the club session. Brief
+  `log/prompts/codex/m4_20_standin_out_of_glass.md`; run `scratch/codex/run_m4_20.sh` (05:59 to 06:18); answer
+  `log/codex/m4_20_standin_out_of_glass_answer.md`; transcript `scratch/codex/m4_20.jsonl`.
+  - m4_19's beauty moved to `archive/m4/51f_beauty_standin_in_glass/` (README) first.
+  - `blender/restage_51.py`: for `views=51f`, all 21 of the stand-in's meshes kept out of glossy and transmission rays
+    on every frame (`show()` resets them), checked in `check()`; and an optional `stop=` for resumable batches.
+    `blender/standin_review.py` (new) and `blender/reflection_review.py` (generalised) check and make the sheet.
+  - Leaving her out of the rays changed her own directly seen hair and costume slightly (her self-reflections), so
+    Codex put m4_19's pixels back inside the `people` mask (`standin_review.py`): zero changed pixels inside it over the
+    125 frames, the rest of the room outside the probe and watch a mean 0.043 levels off. The composite covers her
+    direct view with the generated woman anyway.
+  - Proofs at 640 (47 s; job `clear51_proof`), then the full beauty in two jobs (`clear51_a`, stopped at frame 259,
+    and `clear51_b`): 125 frames, 1920x1080, 128 samples, 12 min 17 s. The three jobs: 781 s, GPU 35.1 Wh, UPS 78.8 Wh,
+    VRAM peak 4.5 GB, peak process memory 7.3 GB (`log/render_logs/codex_clear51_*`, `codex_gpu.tsv`). The depth, ids and
+    people passes unchanged (627 checksums).
+  - Codex's checks: no stand-in left in any reflection at any frame; watch glints at most two cycles a second; 489 green
+    pixels outside the LED, all the LED reflected in the gold; watch to probe at least 153 mm.
+  - Seen (`review/m4/51f_no_standin.jpg`): the glass shows the watch's gold back, its chain and the room at 265 to 325,
+    and none of her. Left: the chain's coils, wound round her fingers, still reflect as small loops at the top of the
+    glass at 320 to 325 with no hand in them.
+- **Her keys redrawn:**
+  - `scripts/m4_hybrid.py` `plan()` takes a clip's `"near_denoise"` (default 0.75; no other clip changes).
+    `config/hybrid.json` 51f: `"near_denoise": 0.85`, and `"refs": ["hyp_a", "m4_51sw80"]`: image 2 is the photographed
+    still behind 51's singing take (production log 114), the same woman in the same jacket on the same stage; the
+    subject asks for her "photographed as she is in image 2". `m4_hybrid.py plan 51f` rewrote the stills items
+    `hyb_51f` and `hyb_51f_k241` (key 241 also has key 201's pick as image 3).
+  - The old keys, takes, mattes, composites and review videos moved to `archive/m4/51f_cg_keys/` (README).
+  - Batch A: `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_n46a '.venv/bin/python -I scripts/stills.py
+    hyb_51f --seeds 108,109,110,111'` (log `scratch/m4_n46a.log`; `log/render_logs/m4_n46a_*`): 450 s; GPU 64.0 Wh
+    (mean 511 W, peak 581 W, VRAM peak 31.3 GB), UPS 87.0 Wh; lowest available RAM 31.6 GB, swap peak 6.0 GB; 35.9 GB
+    after.
+  - Seen (`scratch/n45/keys201_new.jpg`, `keys201_full.jpg` with Blender's outline): all four look photographed, real
+    cloth and hair, none of the old waxiness. s108 turns her face to us in three-quarter view (the shot keeps it away);
+    s109 loses her forearm and hand into black; s111's hair is too dark a red. **s110 picked:** it fills Blender's
+    outline from head to hand, her hand on the chain where the shot has it, red nails, the three cuff buttons, the
+    singing still's chestnut waves. `config/picks.json` stills `hyb_51f`: `hyb_51f_s110`.
+  - Batch B: `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_n46b '.venv/bin/python -I scripts/stills.py
+    hyb_51f_k241 --seeds 108,109,110,111'` (log `scratch/m4_n46b.log`): 606 s; GPU 83.7 Wh (peak VRAM 29.9 GB), UPS
+    113.3 Wh; lowest available RAM 31.6 GB. Seen (`scratch/n45/keys241_full.jpg`, `k241_close.jpg`): s108 and s111 bare
+    her forearm (the sleeve stops short of the wrist); s109 shows her profile, chin and red lips where Blender's stand-in
+    has it; s110 keeps her back to us, the same bob, cuff and bracelet as key 201.
+  - First s109 (`config/picks.json` stills `hyb_51f_k241`). Batch C (`m4_n46c`: `m4_guided.py hyb_51f hyb_51f_p2 --seeds
+    108,109,110,111`, then `m4_hybrid.py own 51f --seeds 108,109,110,111`; log `scratch/m4_n46c.log`): 236 s; GPU
+    24.9 Wh, UPS 36.6 Wh. Composited with the old anchors (`nice scripts/capped.sh 14 .venv/bin/python -I
+    scripts/m4_hybrid.py comp 51f --seeds 108,109,110,111`, 11.2 GB peak; log `scratch/n45/comp51f_n46.log`): people
+    change 1.70 to 1.78 against Blender's 1.04, but a ghost second hand at 229 to 235 in all four
+    (`scratch/n45/comp_n46.jpg`, `ghost2.jpg`): LTX's closed fist at 221 and key 241's open fingers crossfade; s110 also
+    shows LTX's cyan-lit drum under her arm at 258 to 270.
+  - Anchors every 5 to 6 frames from 209 to 241 (`config/hybrid.json` 51f `"carry"`: LTX 209, 215, 221, 226, 231, 236,
+    key 241, LTX 251, 262, 273, 284; LTX's 251 back in, its lit band member was s105's): the ghost hand gone
+    (`scratch/n45/ghost3.jpg`), but frame by frame (`seq226.jpg`) key 201's bob dissolves into key 241's upswept hair at
+    236 to 241. The keys disagree about her hair.
+  - **Key 241 s110 picked instead** (`config/picks.json` stills `hyb_51f_k241`: `hyb_51f_k241_s110`): the same bob from
+    behind. Batch D (`m4_n46d`: the same two stages, seeds 112 to 115; log `scratch/m4_n46d.log`): 233 s; GPU 24.7 Wh,
+    UPS 35.5 Wh; RAM back to 35.7 GB. Composited (`comp 51f --seeds 112,113,114,115`, 10.7 GB peak; log
+    `scratch/n45/comp51f_n46d.log`): people change 2.05 to 2.47 (Blender's 1.04), worst at 226 to 241 (3.5 to 4.8)
+    where LTX turns her head and opens her hand between the keys as the camera passes at 4 to 4.5 px a frame; jitter
+    median 0.17 to 0.22 px; 3 flash transitions in 24 frames; green beyond Blender's 4 to 144 px at 224 to 229 (the
+    probe's dome LED under her sleeve's outline).
+  - Baseline without the carry (s112, s115, carry taken out of the config for the one run, then restored): 4.09 and
+    4.04. With the photographed keys LTX redraws more texture each frame than with the old (2.86), and the carry halves it.
+  - **s115 picked** (`scratch/n45/sweep_n46d.jpg`, `seq226_s115.jpg`): the lowest change (2.15, less Blender's 1.04),
+    jitter median 0.17 px, 4 px of green. Her hair holds as one bob throughout. Left: at 234 to 240 the crossfade from
+    LTX's narrow black collar to key 241's broad satin one shows as a grey band under it, and at 240 to 241 LTX's band
+    silhouette touches her jaw where Blender's stand-in has a profile. `config/picks.json` `hyb_51f`: `s115-carry-own`.
+  - The tests' composites, takes and mattes in `archive/m4/51f_cg_keys/tests/` (README).
+- **51 and the cut again:** 51's composite and the fifth look's cut moved to `archive/m4/n45_cut/` (README). `nice
+  scripts/capped.sh 14 .venv/bin/python -I scripts/m4_composite.py comp 51 --seeds 102` (log `scratch/n45/comp51_n46.log`):
+  only frames 201 to 325 changed. Frames 288 to 325 checked for any of her in the glass: none
+  (`scratch/n45/sweep_288_325.jpg`). `nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_cut.py` →
+  `review/m4/m4_cut.mp4` (8,895 frames, 157.6 MB), its list unchanged (log `scratch/n45/m4_cut122.log`).
+- **To send:** `scratch/n46/ab.py review/m4/n46_fixes_ab.mp4` (5.2 s, 2.9 MB): 51f as sent in production log 121 beside
+  the new one, the bottom row on her, then on the probe's glass. And 51 to 55 at full size, two-pass x264 at 5 Mbps
+  from 294.583 s for 39.042 s → `review/m4/m4_cut_51to55_1080p.mp4` (25.5 MB).
+- Contact sheets kept: `review/m4/51f_standin_in_glass.jpg` (51's composite at 205 to 325, the stand-in in the glass)
+  and `review/m4/51f_no_standin.jpg` (Codex's, m4_19 beside m4_20 with the probe enlarged).
+- `docs/plan.md`: the M4 row, a sixth look under question 52, question 56 brought up to date; decisions 47.

@@ -1888,11 +1888,12 @@
    ],
    "init": "assets/gen/blender/m4/hybrid/51f/beauty/51f_201.png",
    "mask": "assets/gen/stills/m4_masks/hyb_51f_201_near.png",
-   "denoise": 0.75,
+   "denoise": 0.85,
    "refs": [
-    "hyp_a"
+    "hyp_a",
+    "m4_51sw80"
    ],
-   "subject": "In a dark supper club on the stage before a red velvet curtain, the band in silhouette behind, the same woman in the same place and the same pose, seen from behind over her right shoulder: the woman of image 1, with the same chestnut-red hair in short sculpted waves, in an ivory dinner jacket with three small black buttons near the cuff, her right arm held out before her in the jacket's sleeve, which reaches to her wrist, her bare, fair hand with red period nails closed round the chain of a gold pocket watch that hangs below it; her other arm down at her side, out of view; her face turned away from us, only the edge of her cheek showing; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "subject": "In a dark supper club on the stage before a red velvet curtain, the band in silhouette behind, the same woman in the same place and the same pose, seen from behind over her right shoulder: the woman of images 1 and 2, photographed as she is in image 2, the same woman in the same jacket on the same stage, with the same chestnut-red hair in short sculpted waves, in an ivory dinner jacket with three small black buttons near the cuff, her right arm held out before her in the jacket's sleeve, which reaches to her wrist, her bare, fair hand with red period nails closed round the chain of a gold pocket watch that hangs below it; her other arm down at her side, out of view; her face turned away from us, only the edge of her cheek showing; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
    "for": "51f: the hybrid (config/hybrid.json; production log 101)"
   },
   "m4_47w": {
@@ -2147,12 +2148,13 @@
    ],
    "init": "assets/gen/blender/m4/hybrid/51f/beauty/51f_241.png",
    "mask": "assets/gen/stills/m4_masks/hyb_51f_241_near.png",
-   "denoise": 0.75,
+   "denoise": 0.85,
    "refs": [
     "hyp_a",
+    "m4_51sw80",
     "hyb_51f"
    ],
-   "subject": "In a dark supper club on the stage before a red velvet curtain, the band in silhouette behind, the same woman in the same place and the same pose, seen from behind over her right shoulder: the woman of image 1, with the same chestnut-red hair in short sculpted waves, in an ivory dinner jacket with three small black buttons near the cuff, her right arm held out before her in the jacket's sleeve, which reaches to her wrist, her bare, fair hand with red period nails closed round the chain of a gold pocket watch that hangs below it; her other arm down at her side, out of view; her face turned away from us, only the edge of her cheek showing; image 2 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "subject": "In a dark supper club on the stage before a red velvet curtain, the band in silhouette behind, the same woman in the same place and the same pose, seen from behind over her right shoulder: the woman of images 1 and 2, photographed as she is in image 2, the same woman in the same jacket on the same stage, with the same chestnut-red hair in short sculpted waves, in an ivory dinner jacket with three small black buttons near the cuff, her right arm held out before her in the jacket's sleeve, which reaches to her wrist, her bare, fair hand with red period nails closed round the chain of a gold pocket watch that hangs below it; her other arm down at her side, out of view; her face turned away from us, only the edge of her cheek showing; image 3 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
    "for": "51f: the hybrid (config/hybrid.json; production log 101)"
   }
  }

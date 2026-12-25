@@ -105,18 +105,18 @@ def scan(folder,records):
     print(folder.name,folder.parent.name,counts,'green outside',len(outside),list(outside.items())[:3],flush=True)
     return dict(transitions=counts,green_outside=outside,frames=len(files),luma_motion=[min(delta),max(delta)])
 
-def unchanged():
-    paths=read(WORK/'before.json')
+def unchanged(work=WORK):
+    paths=read(work/'before.json')
     for p,ref in paths.items():
         assert hashlib.sha256((ROOT/p).read_bytes()).hexdigest()==ref,p
     print('Files matching pre-render hashes',len(paths),flush=True)
     return len(paths)
 
-def timing():
+def timing(prefix='glint_'):
     dt=datetime.datetime.fromisoformat
     rows=[]
     for line in (ROOT/'log/render_logs/codex_gpu.tsv').read_text().splitlines():
-        if '\tglint_' not in line:continue
+        if '\t'+prefix not in line:continue
         a,b,status,job,*_=line.split('\t')
         if b=='-' or status=='killed':continue  # the interrupted job also logged 143
         log=(ROOT/'scratch/codex_gpu'/f'{job}.log').read_text()
@@ -154,7 +154,8 @@ def verify():
     return result
 
 
-def sheet():
+def sheet(*, proofs=PROOFS, before=OLD, title='The watch in the probe', notes=None,
+          dest=ROOT/'review/m4/51f_reflection.jpg', work=WORK, source='Archived beauty'):
     """Keep the 1920x1080 fields unscaled. Zoom each pair about the same iris."""
     tracks=read(TRACK/'reprise_f2/track.json')
     dark='#100e13'
@@ -170,14 +171,14 @@ def sheet():
     row=1212
     header=208
     width=2*edge+2*group+gap
-    canvas=Image.new('RGB',(width,header+row*len(PROOFS)+edge),dark)
+    canvas=Image.new('RGB',(width,header+row*len(proofs)+edge),dark)
     draw=ImageDraw.Draw(canvas)
     def label(x,y,txt,ft,color=paper,anchor='lm'):
         draw.text((x,y),txt,font=ft,fill=color,anchor=anchor)
     label(edge,104,'51F',font(104,'-Bold'),honey)
-    label(edge+300,104,'The watch in the probe',font(92,'-Bold'))
+    label(edge+300,104,title,font(92,'-Bold'))
     label(width-edge,110,'BLENDER     /     42 mm     /     24 fps     /     1920 × 1080',font(52,'Mono'),muted,'rm')
-    captions={
+    captions=notes or {
         230:'The foreground case covers its reflection.',
         260:'A small gold back hangs to the right of the LED.',
         290:'The chain slopes down from the upper right.',
@@ -185,7 +186,7 @@ def sheet():
         310:'A glint catches the gold back beside the LED.',
         320:'Only the upper chain reads clearly.'
     }
-    for j,f in enumerate(PROOFS):
+    for j,f in enumerate(proofs):
         y=header+j*row
         draw.line((edge,y,width-edge,y),fill='#564341',width=3)
         cx,cy,_,scale=centers(f,tracks[str(f)])[0]
@@ -196,22 +197,21 @@ def sheet():
         top=max(0,min(1080-hh*2,round(cy)-hh))
         box=left,top,left+2*half,top+2*hh
         mag=crop_width/(2*half)
-        for i,(folder,name,color) in enumerate([(OLD,'BEFORE',muted),(NEW,'AFTER',honey)]):
+        for i,(folder,name,color) in enumerate([(before,'BEFORE',muted),(NEW,'AFTER',honey)]):
             x=edge+i*(group+gap)
             label(x,y+61,str(f),font(68,'Mono-Bold'),color)
             label(x+175,y+61,name,font(52,'-Bold'),color)
-            label(x+500,y+61,captions[f] if i else 'Archived beauty',font(45),paper if i else muted)
+            label(x+500,y+61,captions[f] if i else source,font(45),paper if i else muted)
             label(x+group,y+61,f'PROBE    {mag:.2f}×',font(46,'Mono'),color,'rm')
             with Image.open(png(folder,f)) as image:
                 assert image.size==(1920,1080)
                 canvas.paste(image,(x,y+106))
                 detail=image.crop(box).resize((crop_width,1080),Image.Resampling.LANCZOS)
                 canvas.paste(detail,(x+1934,y+106))
-    dest=ROOT/'review/m4/51f_reflection.jpg'
     canvas.save(dest,quality=96,subsampling=0)
     print(dest,canvas.size)
     canvas.thumbnail((1440,1600),Image.Resampling.LANCZOS)
-    canvas.save(WORK/'sheet_check.jpg',quality=94)
+    canvas.save(work/'sheet_check.jpg',quality=94)
 
 
 def watch_return(f,rec,y,x):
@@ -244,7 +244,7 @@ def watch_return(f,rec,y,x):
     links=np.linalg.norm(a+s[:,None]*b,axis=1)<.019
     return inside&(case|links)
 
-def additions(frames=FRAMES,low=16,bright=80):
+def additions(frames=FRAMES,low=16,bright=80,*,before_dir=OLD):
     """Positive luma change from the archived exposure cancels the swinging
     foreground. Also measure high-contrast excursions at native resolution.
     A high event must be preceded by a low state and separated by another low.
@@ -261,7 +261,7 @@ def additions(frames=FRAMES,low=16,bright=80):
     reflected_peak=[0]
     records=read(TRACK/'reprise_f2/track.json')
     for j,f in enumerate(frames):
-        with Image.open(png(OLD,f)) as before,Image.open(png(NEW,f)) as after:
+        with Image.open(png(before_dir,f)) as before,Image.open(png(NEW,f)) as after:
             diff=np.asarray(after.convert('L'),np.int16)-np.asarray(before.convert('L'),np.int16)
         np.maximum(diff,0,out=diff)
         for w,series in levels.items():

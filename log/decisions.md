@@ -711,3 +711,14 @@ All of these are four takes a shot, as the plan's M4 row asks.
   her stand-in's sleeve and hand), where it was smoky chrome. The bezel, the LED and the shell are as before. The arm
   in the glass is Blender's stand-in, with a dark cuff where LTX's sleeve has three buttons.
 - **Left to the human:** whether the window holds beside the probe in its other shots (`docs/plan.md` question 56).
+
+## 47. 2026-12-25 — 51f: her reflection left out of the probe's glass (human interventions 46)
+
+- **Asked:** "the watch shot is now showing a very rendered-looking hypnotist".
+- **Decided by the agent:** her stand-in is kept out of every reflection in 51f (Codex m4_20; production log 122). The
+  glass shows the watch's gold back, its chain and the room, and none of her.
+- **Why:** her reflection can only be rendered. The generated woman is laid only inside her direct outline, and a curved,
+  moving reflection is not something the video model can redraw steadily.
+- **A look change:** physically her sleeve and hand would show in the glass above the watch, and from 320 the chain's
+  coils, wound round her fingers, still reflect as small loops with no hand in them.
+- **Left to the human:** with question 56.

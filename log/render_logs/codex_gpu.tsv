@@ -461,3 +461,10 @@
 2026-12-25T05:27:16-05:00	2026-12-25T05:37:07-05:00	killed	glint_final	blender/restage_51.py	job=glint_final views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
 2026-12-25T05:37:20-05:00	-	started	glint_finish	blender/restage_51.py	job=glint_finish views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
 2026-12-25T05:37:20-05:00	2026-12-25T05:40:10-05:00	0	glint_finish	blender/restage_51.py	job=glint_finish views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T06:00:20-05:00	-	started	clear51_proof	blender/restage_51.py	job=clear51_proof views=51f mode=beauty picks=265,280,300,310,320,325 spp=64 out=scratch/clear51_proof device=gpu
+2026-12-25T06:00:20-05:00	2026-12-25T06:01:07-05:00	0	clear51_proof	blender/restage_51.py	job=clear51_proof views=51f mode=beauty picks=265,280,300,310,320,325 spp=64 out=scratch/clear51_proof device=gpu
+2026-12-25T06:01:27-05:00	-	started	clear51_a	blender/restage_51.py	job=clear51_a views=51f mode=beauty stop=265 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T06:01:27-05:00	2026-12-25T06:07:11-05:00	143	clear51_a	blender/restage_51.py	job=clear51_a views=51f mode=beauty stop=265 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T06:01:27-05:00	2026-12-25T06:07:11-05:00	killed	clear51_a	blender/restage_51.py	job=clear51_a views=51f mode=beauty stop=265 out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T06:07:34-05:00	-	started	clear51_b	blender/restage_51.py	job=clear51_b views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu
+2026-12-25T06:07:34-05:00	2026-12-25T06:14:07-05:00	0	clear51_b	blender/restage_51.py	job=clear51_b views=51f mode=beauty out=assets/gen/blender/m4/hybrid/51f device=gpu

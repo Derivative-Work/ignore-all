@@ -141,6 +141,13 @@ class Reprise(Take):
         a=self.actor
         self.body(f)
         a.show(visible)
+        if self.angle=='51f':
+            # show() resets glossy visibility every frame. The composite
+            # replaces only the camera view of this actor. Exclude her
+            # from both mirror paths and paths through either crystal.
+            for obj in a.parts:
+                obj.visible_glossy=False
+                obj.visible_transmission=False
         for o in self.timepiece:o.hide_render=not visible
         self.led=voice.drive(self.s,f)[1]
         root=self.watch.root
@@ -188,6 +195,19 @@ class Reprise(Take):
 
 def check(take,f):
     graph=bpy.context.evaluated_depsgraph_get()
+    if take.angle=='51f':
+        parts=take.actor.parts
+        assert parts.isdisjoint(take.timepiece)
+        assert {take.actor.skin,take.actor.suit,*take.actor.cuffs}<=parts
+        assert any('bob01' in o.name for o in parts)
+        actor=[o.evaluated_get(graph) for o in parts if o.type=='MESH']
+        assert all(o.hide_render for o in take.players['watch'].parts if o.type=='MESH')
+        assert all(o.visible_camera and not o.hide_render and not o.visible_glossy
+                   and not o.visible_transmission for o in actor)
+        props=[o.evaluated_get(graph) for o in take.timepiece if o.type in ('MESH','CURVE')]
+        take.track[f]['visibility']=dict(actor=len(actor),camera=sum(o.visible_camera for o in actor),
+            glossy=sum(o.visible_glossy for o in actor),transmission=sum(o.visible_transmission for o in actor),
+            timepiece=len(props),reflected=sum(o.visible_glossy and not o.hide_render for o in props))
     def points(items):
         return np.vstack([xyz(o,graph) for o in items if o.type=='MESH' and len(o.data.vertices)])
     actor=points(take.actor.parts)
@@ -248,6 +268,11 @@ def run(opts):
         crystal(take)
     if study.endswith('without'):
         for obj in take.timepiece:obj.visible_glossy=False
+    # Optional inclusive checkpoint for serial, resumable beauty batches.
+    if 'stop' in opts:
+        assert not proof and view=='51f' and opts['mode']=='beauty'
+        assert lo<=int(opts['stop'])<=hi
+        hi=int(opts['stop'])
     folder=out/('motion' if view=='sing' else 'beauty')
     folder.mkdir(exist_ok=True,parents=True)
     frames=list(map(int,opts['picks'].split(','))) if proof else range(lo,hi+1)
