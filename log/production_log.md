@@ -3972,3 +3972,19 @@ Human interventions 51; decisions 50 and 51.
   continuous cut and the live test's upload all take the reframes. `.venv/bin/python -I scripts/m5_stage.py 17 18 45 46`,
   then `37` → `remotion/public/gen/shots/s{17,18,37,45,46}.mp4`, `timing/m5_sources.json`.
 - **Archived:** the sent animatic to `archive/m5/notes51_before/` (with its `m5_sources.json` and a README).
+
+## 130. 2026-12-25 — M5's animatic again, with the cards placed and the reframes
+
+Human interventions 51 and 52; decisions 50 and 51.
+
+- **Command:** `scripts/m5_animatic.sh 6` (log `scratch/m5/animatic_n51.log`): staged (only 17, 18, 37, 45 and 46 had new
+  sources), rendered in 1,639 s at concurrency 6 → `review/m5/animatic_ids.mp4` (960x600, 8,895 frames, 6:10.6, 401.4 MB),
+  `animatic.mp4` (327.8 MB), `animatic_ids_small.mp4` (16.7 MB, sent), `review/m5/animatic.jpg`. Sound: mean −17.8 dB, peak
+  −1.0 dB, as before. The sent cut is in `archive/m5/notes51_before/`.
+- **Checked:** one to three frames of every card (`scratch/m5/place/animatic_n51_cards.jpg`, 26 frames): each clear of
+  what its shot is about, 37's board whole beside its card, 17's plate and 45's tube clear. Still covered, as plan question 64
+  says: the band's heads in 47 under card 14.
+- **The cards sheet:** `review/m5/cards.jpg` again (`npx remotion still CardSheet`), now 2500 x 2900 (`remotion/src/Root.tsx`):
+  at 2650 the 20th card was cut off.
+- **The strip:** `remotion/src/components/FactCards.tsx` leaves out an empty date (card 17 showed "(Dramatization, )"); in
+  the next render.

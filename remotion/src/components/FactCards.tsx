@@ -27,7 +27,7 @@ const span = (c: Card): [number, number] => [anchor(c.from, c.from_offset_s ?? 0
 /** The card on screen at an edit frame, as the animatic's strip names it. */
 export const cardAt = (frame: number): string | null => {
   const c = FACT.find((x) => { const [a, b] = span(x); return frame >= a && frame < b; });
-  return c ? `${c.n}  ${c.id}  (${c.label ?? c.tier}, ${c.date})` : null;
+  return c ? `${c.n}  ${c.id}  (${c.label ?? c.tier}${c.date ? `, ${c.date}` : ''})` : null;
 };
 
 export const FactCardFace: React.FC<{c: Card; frame?: number}> = ({c, frame}) => {

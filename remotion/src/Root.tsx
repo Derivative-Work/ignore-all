@@ -49,7 +49,7 @@ export const Root: React.FC = () => (
     <Composition id="EditIds" component={EditIds} width={W} height={H + STRIP} fps={FPS} durationInFrames={TOTAL_F} />
     <Composition id="CardFull" component={CardFull} width={1000} height={720} fps={FPS} durationInFrames={1} defaultProps={{id: 'trick'}} />
     <Composition id="CardMeasure" component={CardMeasure} width={3640} height={40 + 900 * 5} fps={FPS} durationInFrames={1} defaultProps={{widths: {}}} />
-    <Composition id="CardSheet" component={CardSheet} width={2500} height={2650} fps={FPS} durationInFrames={1} />
+    <Composition id="CardSheet" component={CardSheet} width={2500} height={2900} fps={FPS} durationInFrames={1} />
     <Composition id="LookTest" component={LookTest} width={W} height={H} fps={FPS} durationInFrames={LOOKTEST_F} defaultProps={{scope: false, film: 1}} />
     <Composition id="LookStill" component={LookStill} width={W} height={H} fps={FPS} durationInFrames={120} defaultProps={{} as StillProps} />
   </>
