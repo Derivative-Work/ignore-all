@@ -889,3 +889,26 @@ The finals, after the series' `song-release` skill and Chapter One's M6, in this
 6. **57 and 58,** the live test's recordings, when the human sends them; 57's stand-in until then.
 
 The human sees the first candidate with questions 47 to 51 and 65 to 68.
+
+## 54. 2026-12-25 — The Blender finals: 6 with the band v2, 38 held, 44 kept, nine hybrid plates to render again (agent)
+
+From Codex m6_01's check (production log 133):
+
+- **6 takes `band=v2`**, not the v1 Codex pinned to match the preview. The band shows only in 6's chrome, and v2 is the band
+  wherever it is seen (human interventions 26). The preview predates v2 being the default, so the check differs there by
+  up to 64 levels in the chrome and nowhere else.
+- **13 and 43 change from their previews:** the previews predate the collision repairs approved at production log 47 (the
+  ledger's leaves on the spine and the page turn; the time clock's carriage, slot and ribbon). The finals take the repairs.
+- **38 is held:** its scroll stops short of the wire clip, because M3's ticket roll for 42 (commit `6f27e8f`) reused the
+  scroll's constant `LEAD` in `blender/lib/gr_hotel.py` (250 mm overwritten with 141.545 mm). That's a regression, not a
+  choice: Codex gives the two their own constants, rebuilds the hotel library and checks 38 and 42 against their previews
+  (m6_02).
+- **44 keeps its 1080 frames** (`scratch/livetest/motion44`, 64 samples, production log 108). Three test frames at the
+  finals' settings match them to within one level.
+- **Samples:** Cycles on OptiX with adaptive sampling and OIDN, as each scene already had. The ceiling is 128 for the
+  street, verse 1, the backstage, the rivals, 39, 41, 45 and 48, and 96 for the rest. The consecutive-frame crops (9a, 31,
+  49, 26, 27) show no denoiser crawl.
+- **The hybrids:** nine have 960x540 Blender plates under them (4, 8, 12, 15, 23, 29, 36, 47, 50: 932 frames). Each needs a
+  full-size route in its plate script (`club_plates.py`, `verse1_plates.py`, `street_plates.py`, `poster_clean.py` fix 960
+  and 32 in code) before it is rendered at 1080: Codex, m6_02. The other fourteen hybrid and generated shots already have
+  1920x1080 sources at 128 samples. 7 and 51 are 720p composites over 1080 layers, so they are rebuilt at full size.

@@ -4040,3 +4040,32 @@ Decisions 53.
   subtitles, the credits) in `docs/plan.md`.
 - **Codex m6_01** (the Blender finals' script, its check and a timing test; `log/prompts/codex/m6_01_finals_script.md`,
   `scratch/codex/run_m6_01.sh`) started 16:47; its report is the next entry.
+
+## 133. 2026-12-25 — Codex m6_01: the Blender finals' script, its check against the previews, the timing test; the finals started (GPU: Blender)
+
+Decisions 53 and 54.
+
+- **Codex m6_01** (`log/prompts/codex/m6_01_finals_script.md`; `scratch/codex/run_m6_01.sh`, 16:46 to 17:35, resuming the club
+  session; answer `log/codex/m6_01_finals_script_answer.md`, its report `review/m6/report.md`):
+  - `scripts/m6_renders.sh` (new): every purely rendered shot's command in one table, as its approved preview had it, with
+    only the size, samples and output changed; jobs by shot or `all`, `SKIP=`, `CHECK=1`, `TEST=1`, `DRY_RUN=1`; resumable;
+    each job through `scripts/codex_gpu.sh render` (the GPU lock, the 18 GB cap, a 4 h timeout). Finals to
+    `assets/gen/blender/m6/<shot>/<shot>_NNN.png`.
+  - `scripts/m6_check.py` (new): each shot's middle frame rendered again at its preview's size and samples
+    (`scratch/m6check/`) against the preview's frame; sheets `review/m6/check_01.jpg` to `_05.jpg`, `check.csv`. Twenty-one
+    match within one level and all but three within two. 38 differs by 17.9 levels on average (the scroll, decisions 54), 43
+    by 4.8 and 13 by 2.9 (the repairs of production log 47). 27, 28, 30, 31, 39 and 42 rendered on the CPU match their CPU
+    previews to the pixel (`review/m6/cpu_controls.csv`).
+  - The timing test: three frames of each shot at 1920x1080 and the finals' samples (`scratch/m6test/`), 108 frames, plus
+    neighbouring frames for texture; sheet `review/m6/test_finals.jpg`, `fine_lines.jpg`, `timing.csv`, `grain.csv`,
+    `test_frames.csv`. Warm times from 1.9 s a frame (46) to 11.7 s (41); the set without 38 and 44, 4,049 frames, about
+    5 h 18 min. Peaks 10.2 GiB of RAM (41) and 6.1 GiB of video memory.
+  - The hybrids' Blender layers, audited without rendering (`review/m6/layers.md`; decisions 54).
+  - Green only on the probe and in its light or reflections (6, 17, 19, 24, 40, 41, 45, 46, 48, 53).
+  - Power over its 75 wrapper runs (`log/render_logs/codex_m6*_power.json`): GPU 43.9 Wh, UPS 236.0 Wh, 54.6 min of renders.
+- **Checked here:** the report, the check sheet, `38_scroll.jpg` and the test sheet, all viewed. `find -newer
+  scratch/codex/m6_01.start` shows Codex wrote only `scripts/m6_renders.sh`, `scripts/m6_check.py`, `review/m6/`, `scratch/`,
+  its answer and the wrapper's logs; no scene file changed (`git diff blender/` is empty).
+- **Changed here:** shot 6's recipe to `band=v2` (decisions 54).
+- **The finals started:** `scripts/power_run.sh m6_pure 'SKIP=38,44 scripts/m6_renders.sh all'` at 17:47 (log
+  `scratch/m6_pure.log`), 32 shots, 4,049 frames → `assets/gen/blender/m6/`; its results in the next entry.
