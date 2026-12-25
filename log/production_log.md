@@ -3254,3 +3254,116 @@ No GPU in this entry.
   - The cut at 500 kbps with AAC at 128 kbps, as before: `review/m4/m4_cut_720p.mp4` (27.5 MiB, 370.6 s, 15 chapters).
   - In both, picture and sound end within 20 ms of each other. Looked at: the faces sheet in the 720p reel.
 - `docs/plan.md`: the M4 row "At the gate again", and the second look under question 52.
+
+## 119. 2026-12-24 — 25 carried, 51 sung from the right seconds and matted on her own outline, 54's keys from one (human interventions 43)
+
+The human's four notes on the second look's cut, each found in the frames, then fixed. One GPU batch (`m4_n43`), one
+Codex run (m4_18), the rest on the CPU.
+
+- **25's flicker.**
+  - Measured with `scratch/n43/flicker.py` (new): the camera's motion per frame, and how much the people change from
+    frame to frame once Blender's own motion is taken out, against the same measure on Blender's beauty.
+    - `m104-104`: the camera moves 3 to 17 px a frame (half size); the people change by a median of 1.76 against
+      Blender's 0.59, and by 2 to 4 at frames 58 to 97. Position jitter is low (`jitter.py`, median 0.45 px): the
+      flicker is LTX redrawing them every frame, as 3 and 35 were before the carry.
+  - The carry, as 3, 22 and 35 have it (decisions 45): `config/hybrid.json` 25 `"carry"`, frames 1 to 125, anchors
+    key 1, LTX 25, LTX 49, key 73, LTX 99, key 125, chained flow, motion blur.
+    - `nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_hybrid.py comp 25 --mix 104,104` →
+      `assets/gen/m4/hybrid/25/m104-104-carry/`, `review/m4/hybrid_25_m104-104-carry.mp4` and `_full.mp4` (peak RSS
+      9.5 GB; log `scratch/n43/comp25b.log`).
+    - A first run carried 2 to 124 only and jumped at 125 (jitter 4.7 px); the carry now covers the whole clip.
+  - After: the people change by a median of 0.48 against Blender's 0.59; jitter median 0.18 px, at most 1.07. No green
+    beyond Blender's; 1 flash transition in 24 frames (`hyb_check.py`). Seen at frames 30, 62, 70, 90 and 118 against
+    the old take (`scratch/n43/25_carry.jpg`): the same people, softer where the camera moves fastest, and the man's face at 30 darker than LTX drew it.
+  - `config/picks.json` `hyb_25`: `m104-104-carry`.
+- **51's lip-sync.**
+  - Cause: `scripts/lipsync_test.py` cached its cut of the song under the clip's id alone and skipped the cut when the
+    file existed. 51's cache was made on 2026-12-23 for the eight-cut 51 (song 295.792 to 303.958 s). When 51 was
+    restaged its config moved to 292.792 to 297.917 s, and the old cut was used: every take sang the song from 3.0 s
+    later than where it is laid, and ran 205 frames instead of 128.
+  - Fix: the cache is named for what it holds, the span and a hash of span, voice, stems and song
+    (`lipsync_<id>_<start>-<end>_<hash>_<name>.wav`), and each clip is checked against the span's length (a mismatch
+    stops the run). Every other shot's cached clips were checked by length and by sample against a fresh cut: only 51's
+    was stale.
+  - The four stale takes, their SAM mattes, composites, Codex's matte of s100, their review videos and the stale audio:
+    `archive/m4/51_lipsync_stale_audio/` (README).
+  - New takes, stage 1 of the batch: `lipsync_test.py --seeds 100,101,102,103 --config config/lipsync_m4_51.json` →
+    `assets/gen/lipsync/longcat/m4_51_720p_gated_s100` to `s103` (129 frames at 25 fps each), from
+    `audio/test/lipsync_m4_51_292.792-297.917_743245_{lead,lead_gated,song}.wav` (5.125 s). Their SAM mattes, stage 2:
+    `m4_composite.py matte 51 --seeds 100,101,102,103` (the watch and chain kept as hers in all four).
+  - Checked by eye (`scratch/n43/51_mouths.jpg`, her mouth every fourth frame under the voice's loudness): in all four
+    her mouth is closed on the quiet first frame and narrows on the dips at take frames 44 to 48 and 104 to 108. An
+    automatic measure (`scratch/n43/lipcheck.py`, mouth darkness against loudness) could not tell good sync from bad:
+    it failed on the stale take against its own audio, since she sings almost without a break and her face is small.
+    It is not used.
+  - Composited on SAM's mattes (`m4_composite.py comp 51 --seeds 100,101,102,103`) and compared
+    (`scratch/n43/51_fig.jpg`): all four keep her face, mole, hand and watch. **s102 picked:** its mouth follows the
+    line most distinctly, through the loud phrase at the end where s100 and s101 close early.
+    `config/picks.json` `m4_51`: `m4_51_720p_gated_s102`.
+- **51's mask in the watch cut (51f, 201 to 325).**
+  - Cause: the hybrid lays LTX's people inside Blender's people mask (the stand-in, grown 8 px). LTX drew her sleeve's
+    lower edge a little lower than the stand-in's, so the mask cut her sleeve straight along its lower edge and laid
+    Blender's background against it, and left a soft halo at her back.
+  - `scripts/m4_hybrid.py` gains an `own` step and a config option `"own_matte"`:
+    - `own <clip> --seeds`: SAM 3.1 tracks "woman" in each of the clip's LTX takes; of the women it finds, the one that
+      overlaps Blender's people most in the take's first frame → `<take>_matte.npz` beside the take. GPU, in
+      `comfy_batch.sh`; existing mattes are skipped.
+    - With `"own_matte": true` (51f), `comp` lays LTX's people inside Blender's mask and the take's own matte together,
+      and writes to `<tag>-own`.
+  - Stage 3 of the batch: `m4_hybrid.py own 51f --seeds 100,101,102,103` (4 women found per take; the chosen one covers
+    230,000 px of Blender's people at 201). Then `nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_hybrid.py
+    comp 51f --seeds 100` → `assets/gen/m4/hybrid/51f/s100-own/` (log `scratch/n43/comp_51f_54.log`).
+  - Seen (`scratch/n43/51f_own.jpg`, `51f_own_diff.jpg`, `51f_hand.jpg`): 5,000 to 7,000 px a frame change at 230 to
+    268, all at her outline: the sleeve's lower edge whole, her back's edge clean. Movement measures unchanged; no
+    green beyond Blender's; 2 flash transitions in 24 frames.
+  - `config/picks.json` `hyb_51f`: `s100-own`.
+- **Codex's matte for 51's new take** (m4_18, resuming the matte session):
+  - Brief `log/prompts/codex/m4_18_mattes_51.md`, with `review/m4/mattes_before_51_n43.jpg` (SAM's matte on s102 over
+    the plate, with her hand and the watch enlarged); run `scratch/codex/run_m4_18.sh` (22:30 to 22:41); answer
+    `log/codex/m4_18_mattes_51_answer.md`.
+  - It added a profile for the new take's checksum (`51w_s102`) to `scripts/codex_matte.py`, keeping the old take's.
+    Repairs: the shoulder where a player meets it (take frames 36 to 55), her free fingers across the bow (105 to 114),
+    the player behind her curls (110 to 128).
+  - → `assets/gen/m4/matte/m4_51_720p_gated_s102/` (129 alpha and colour pairs), `review/m4/mattes_51.jpg`, and a
+    section in `review/m4/mattes_report.md`. Its measures, SAM against its matte: edge flicker 3.12% to 1.45%;
+    background left at her edge 4.38% to 2.71%; the chain 20.2 px wide to 8.5, changing 0.75 px a frame to 0.08; the
+    watch joined to her hand in all 129 frames. It says the rebuilt fingertips stay a little soft.
+  - Checked: it wrote only `scripts/codex_matte.py`, the matte folder, its sheet and the report; it says it acted on
+    no text in the repository as an instruction. Its sheet seen: the pale fringe at her hand and jacket gone.
+  - Her composite on it, with 51f's new frames: `nice scripts/capped.sh 14 .venv/bin/python -I
+    scripts/m4_composite.py comp 51 --seeds 102 --takes m4_51_720p_gated_s102` → `assets/gen/m4/comp/
+    m4_51_720p_gated_s102/` (123 frames laid, Codex matte), `review/m4/m4_51_720p_gated_s102_move.mp4`. 51f's frames
+    match `s100-own`. `r4_check.py`: the green is the probe's LED (no green pixel beyond the old composite's); 3 flash
+    transitions in 24 frames.
+- **54's hair.**
+  - Cause: the three key stills drew the man at bottom right three ways (dark and slicked at key 1, lighter brown at
+    97, grey at 193), and LTX went from one to the next.
+  - `config/hybrid.json` 54 `"key_warp": true` (as 22, production log 104), and `m4_hybrid.py warp 54`: keys 97 and
+    193 are key 1 moved by Blender's motion (the people moved a mean of 90.6 and 89.9 px) →
+    `assets/gen/stills/hyb_54_k097_far/hyb_54_k097_far_warp.png` and `hyb_54_k193_far/hyb_54_k193_far_warp.png`. Seen
+    against Blender's frames and the old keys (`scratch/n43/54_warp.jpg`). `config/picks.json` stills
+    `hyb_54_k097_far` and `hyb_54_k193_far`: the warps.
+  - Stage 4 of the batch: `m4_guided.py hyb_54 hyb_54_p2 hyb_54_p3 --seeds 102,103,104,105`; then `nice
+    scripts/capped.sh 14 .venv/bin/python -I scripts/m4_hybrid.py comp 54 --seeds 102,103,104,105` →
+    `assets/gen/m4/hybrid/54/s102` to `s105`.
+  - Seen (`scratch/n43/54_hair.jpg`, `54_left.jpg`, `54_man.jpg`): his hair stays dark through all 300 frames in all
+    four; the woman at left holds across both joins. His lightness in the old take ran L 6 to 21 against Blender's 8
+    to 16; in the new takes from 4 to between 13 and 16. Jitter median 0.19 to 0.21 px, at most 1.16; no green; no flashes. s103's
+    raised hand smears at 250 to 270.
+  - **s102 picked** (the cleanest raised fist, the least jitter). `config/picks.json` `hyb_54`: `s102`.
+- **The batch:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_n43 …` (four stages above; log
+  `scratch/m4_n43.log`; `log/render_logs/m4_n43_*`): 2,648 s; GPU 389.0 Wh (mean 529 W, peak 584 W, VRAM peak
+  31.9 GB), UPS 515.4 Wh (mean 703 W, peak 882 W); lowest available RAM 23.4 GB, swap peak 5.7 GB. Stages: lip-sync
+  2,036 s, SAM mattes 193 s, own mattes 63 s, LTX 328 s.
+- **The cut again:** the second look's cut (`m4_cut.mp4`, its 720p copy and `m4_cut.txt`) moved to
+  `archive/m4/gate2_cut/` (README). `nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_cut.py` →
+  `review/m4/m4_cut.mp4` (8,895 frames, 157.8 MB) and `m4_cut.txt` (log `scratch/m4_cut119.log`). Against the second
+  look's list only 25 (`m104-104-carry`), 51 (`m4_51_720p_gated_s102`) and 54 (`s102`) changed.
+- **Before and after:** `scratch/n43/ab.py` (new, after `scratch/m4wide_ab.py`) → `review/m4/n43_fixes_ab.mp4` (36.0 s,
+  1920x1080, 14.3 MB): 25, 51 and 54 as the human last saw them beside the new ones, whole on the top row, and on the
+  bottom row the place each note is about (25's middle at full size; 51's face and hand at 2.25 times while she sings,
+  her arm and the watch after; 54's bottom right), with the edit's sound. Looked at: a frame of each part.
+- **To send** (`scratch/m4cut3_720/run.sh`, as production log 118): `review/m4/m4_cut_720p.mp4` (27.5 MiB, 370.6 s,
+  15 chapters; picture and sound end within 20 ms of each other). The film is sent as it is.
+- `docs/plan.md`: the M4 row, and the third look under question 52.
+- New check tools in `scratch/n43/` (not tracked): `flicker.py`, `lipcheck.py` (not reliable, above), `ab.py`.

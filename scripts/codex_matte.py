@@ -33,6 +33,7 @@ UNCHANGED = ('29', '50')  # Available by explicit request only.
 PROFILES = {
     'cf57a6c133eb8cbee935': '47w', 'b0e12ebe9b5b91c468b1': '8w',
     'bcabecb05d135aaebc97': '51w', '964dafff0635b63aa01d': '4w',
+    'f158f2e074dc0c425c92': '51w_s102',
     'd3e768733ba98a7753a1': '7w', '4a42780aa267c2f980b9': '12w',
     'ea9935f9ec3e86f15ece': '15w', 'e5c23e8b4e1004cef9e5': '23w',
     'c790caefee7cd5602a1d': '36w',
@@ -179,6 +180,8 @@ NOTES = {
     '47w': 'seal card seams, interpolate collar against player and dark trouser edge',
     '8w': 'follow fingers and shadowed sleeve buttons against curtain, keep both arm gaps open',
     '51w': 'isolate gold links over black, track dial, interpolate across bow on free hand (35-105)',
+    '51w_s102': ('fit watch case and key hanging links over black, follow dark trouser seams, '
+                 'recover free fingers across bow (105-114), exclude player behind curls (110-128)'),
     '4w': 'trace hands at bottom crop and reject black player beside sleeve',
     '7w': 'recover hand over music stand (10-19), unmix sleeve by luminance and continue dark leg across player',
     '12w': 'local trimap for moving limbs, curtain gaps and shoe tips at 69-77 and 103-107',
@@ -461,6 +464,171 @@ def bridge_bow(im, m, x0, y0):
         m[603-y0+k, 548-x0:595-x0] |= (dx <= 0) & (cols >= 16)
 
 
+def free_hand_s102(t, i):
+    """Remove the take's bow only where it cuts through the swinging fingers.
+
+    Work in rows parallel to the bow. On approach and departure there is
+    skin on both sides, so follow the finger creases between those rows.
+    At the apex the tips are hidden. Align the visible tips just below the
+    bow in 107 to the moving knuckles and remaining ends of the fingers.
+    """
+    rect = np.s_[595-t.y:636-t.y, 559-t.x:615-t.x]
+    y, x = np.mgrid[595:636, 559:615].astype(np.float32)
+    v = y - (608 + .27*(x-569))
+    im = t.work[i][rect]
+
+    def fetch(frame, col, level):
+        line = np.stack([col-t.x, 608 + .27*(col-569) + level-t.y], axis=-1)
+        return warp(t.ims[frame], line.astype(np.float32)).astype(np.float32)
+
+    if 108 <= i <= 111:
+        dx, dy = {108: (7, 8), 109: (11, 14), 110: (11, 14), 111: (7, 12)}[i]
+        tips = fetch(107, x-dx, np.maximum(10.7, v+dy))
+        blend = unit((x-563)/4)*unit((v+5)/3)*unit((13-v)/3)
+        # The high side of the sloping bow is already beyond the
+        # fingertips. Keep it outside the restored silhouette.
+        right = 593+dx-.82*(v+dy-10)
+        blend *= unit((right+5-x)/3)
+    else:
+        # Horizontal shifts along the exposed finger edges from v=-4 to 13.
+        dx = {105: 1, 106: -2, 107: -6, 112: -5, 113: -2, 114: 2}[i]
+        f = unit((v+4)/17)
+        above = fetch(i, x-dx*f, -4)
+        below = fetch(i, x+dx*(1-f), 13)
+        tips = above + f[..., None]*(below-above)
+        blend = unit((x-563)/4)*unit((v+4)/2)*unit((13-v)/3)
+    im[:] = byte(im + blend[..., None]*(tips-im))
+
+
+def curl_s102(i, y):
+    start = np.interp(i, [110, 114, 117, 121, 124, 128], [395, 392, 391, 392, 394, 393])
+    return start + .022*np.maximum(y-197, 0)**2 + .005*np.maximum(188-y, 0)**2
+
+
+def masks_s102(t):
+    """Ownership for the corrected singing take, independent of 51w."""
+    y, x = np.ogrid[t.y:t.y+t.sam.shape[1], t.x:t.x+t.sam.shape[2]]
+    # Both trouser edges merge with players. Measure the left hip just
+    # below the hem and follow the visible right seam near the bottom.
+    hip = np.median(t.sam[:, 544-t.y:554-t.y].argmax(2), axis=1) + t.x
+    hip = ndi.gaussian_filter1d(hip, 1.3)
+    hem = np.array([np.median(last(m[675-t.y:710-t.y])) + t.x for m in t.sam])
+    # The tracker follows the musician's leg instead during the arm swing.
+    hem[105:116] = np.linspace(hem[104], hem[116], 13)[1:-1]
+    hem = ndi.gaussian_filter1d(ndi.median_filter(hem, 7), 2)
+
+    def mask(i):
+        if 105 <= i <= 114:
+            free_hand_s102(t, i)
+        im = t.work[i]
+        g, r = im[..., 1], im[..., 2]
+        m = close(t.sam[i], 3, 75)
+        hand = (y > 238) & (y < 335) & (x > 540) & (x < 651)
+        m[hand & (g > 108) & (g > .47*r) & (cv.dilate(m, disc(9)) > 0)] = 1
+        # Remove the old suspended prop from the trimap beyond the junction
+        # with the hand. Otherwise two mattes leave a faint second rim.
+        m[(x >= 565) & (y >= 335) & (y < 540) & ((y < 455) | (x >= 588) | (g < 38))] = 0
+        # SAM frequently loses a small curl beside the cheek, particularly
+        # alongside the moving mouth. Continue through dark auburn only as
+        # far as the first clear curtain or black silhouette on each row.
+        section = np.s_[150-t.y:212-t.y, 501-t.x:570-t.x]
+        lock = m[section]
+        red = r[section]
+        offset = np.arange(lock.shape[1])[None, :] - last(lock)[:, None]
+        edge = (offset > 0) & (offset <= 13)
+        barrier = np.cumsum(edge & ((red > 164) | (red < 24)), axis=1)
+        lock[edge & (barrier < 2) & (red < 144) & (red >= 32)] = 1
+        # The player's shoulder briefly meets the ivory shoulder. Follow
+        # the first lit jacket row up to the start of the satin collar.
+        if 36 <= i <= 55:
+            section = np.s_[229-t.y:262-t.y, 373-t.x:409-t.x]
+            top = np.argmax(g[section] > 124, axis=0)
+            m[section][np.arange(33)[:, None] < top] = 0
+        if i >= 110:
+            # A black silhouette rises behind the screen-left curl. It
+            # takes over the tracked hair outline near the end of the take.
+            section = (y >= 179) & (y < 216) & (x < 404)
+            m[section & (x < curl_s102(i, y))] = 0
+
+        left = (y >= 550) & (x < 402)
+        m[left] = (x >= hip[i]-.068*(y-550))[left]
+        # Keep the black cuff between jacket and bracelet. Below the
+        # bracelet the fingers start close to the trousers then lift clear.
+        seam = np.interp(i, [0, 9, 30, 52, 76, 91, 100, 105, 110, 114, 119, 125, 128],
+                        [526, 529, 529, 534, 534, 538, 540, 538, 534, 533, 532, 524, 523])
+        right = seam + (hem[i]-seam)*unit((y-626)/69)
+        free = (y >= 534) & (y <= 660) & (x >= 512) & (x <= 615)
+        free &= (y > 546) | (x < 582)
+        skin = free & (g > 84) & (g > .45*r) & (r > 112)
+        if 105 <= i <= 114:
+            # In the palm's shadow the red channel is the last to fade
+            # into the player. Keep this side up to the last lit finger,
+            # without including the red curtain on the far side.
+            end = last(skin)[:, None]+t.x
+            inside = (r > 46) & (x > 532) & (x <= end)
+            start = np.argmax(inside, axis=1)[:, None]+t.x
+            skin |= skin.any(1)[:, None] & (x >= start) & (x <= end) & (y >= 554) & (y <= 616)
+        else:
+            # Exclude a small solitary highlight on the tip of the bow.
+            skin &= x < 570
+        m[skin] = 1
+        lower = (x > 492) & (y >= 560)
+        m[lower] = ((x <= right) | skin)[lower]
+        m[-4:] = m[-5]
+        m = close(m, 5, 90)
+        # Keep the main subject. The fine pendant has its own support.
+        _, labels = cv.connectedComponents(m)
+        return (labels == labels[329-t.y, 431-t.x]).astype(np.uint8)
+
+    return list(t.pool.map(mask, t.frames))
+
+
+def pendant_s102(t, i):
+    """Track the case, top loop and both thin sides of the chain in s102."""
+    rect = np.s_[260-t.y:551-t.y, 560-t.x:661-t.x]
+    im = t.ims[i][rect].astype(np.float32)
+    b, g, r = cv.split(im)
+    y, x = np.mgrid[260:551, 560:661].astype(np.float32)
+    white = (g > 200) & (b > 144) & (y > 425) & (x >= 575)
+    _, _, stats, centres = cv.connectedComponentsWithStats(white.astype(np.uint8))
+    centre = centres[1+stats[1:, cv.CC_STAT_AREA].argmax()] + [560, 260]
+    # Reflections sometimes join the face to the rim. Fit its actual
+    # silhouette on radial scans, omitting the suspension ring at the top.
+    angle = np.linspace(-1.19, np.pi+1.19, 84)
+    rays = np.column_stack([np.cos(angle), np.sin(angle)])
+    for _ in range(2):
+        radii = np.arange(17, 30, .25)
+        pts = (centre-[560, 260]) + rays[:, None, :]*radii[None, :, None]
+        radial = warp(g, pts.astype(np.float32))
+        edge = 17 + .25*(radial >= 64).sum(axis=1)
+        keep = np.abs(edge-23.5) < 4
+        fit = np.column_stack([rays, np.ones(len(rays))])
+        dx, dy, radius = np.linalg.lstsq(fit[keep], edge[keep], rcond=None)[0]
+        centre += [dx, dy]
+    cx, cy = centre
+    d = np.hypot(x-cx, y-cy)
+    case = unit((np.clip(radius, 23, 24)+1.1-d)/2.2)
+
+    # The lower palm is the last wide skin-coloured row before the short
+    # loop. Keep a narrow search area beside the sleeve as the arm rises.
+    palm = 260 + np.flatnonzero((g[:90, 8:88] > 65).sum(1) > 34)[-1]
+    zone = (y >= palm+1) & (y <= cy-19) & (x >= 568) & ((y <= 455) | (x > cx-24))
+    zone |= d < 27
+    # Near-black behind the chain separates gold from red curtain and
+    # keeps the small spaces between strands open. Back the light key with
+    # local coverage so the darker metal between glints remains solid.
+    bright = unit((g-8)/192)
+    support = blur(unit((g-48)/96), .92)
+    links = np.maximum(bright, unit((support-.085)/.64))
+    links *= unit((g-.45*r+5)/16)
+    links *= unit((cy-19-y)/4)
+    metal = zone & ((g > 130) | (d < 24))
+    _, groups = cv.connectedComponents(cv.dilate(metal.astype(np.uint8), disc(7)))
+    keep = groups == groups[round(cy)-260, round(cx)-560]
+    links[~keep | (x > 643)] = 0
+    return rect, zone, np.maximum(links, case).astype(np.float32)
+
+
 def chain_key(t, i):
     """A tracked dial, and a light key restricted to the suspended links.
     There is no five-pixel-wide solid sample inside a three-pixel chain.
@@ -613,6 +781,13 @@ def solve(s, im, m, room, x0, y0):
     alpha[idx] = a
     alpha = blur(cv.medianBlur(alpha, 3), .74)
     sy, sx = np.ogrid[y0:y0+m.shape[0], x0:x0+m.shape[1]]
+    if s == '51w_s102':
+        # A moving curtain-to-black boundary passes just behind the
+        # thumb. Suppress the secondary edge only outside the hand.
+        box = np.s_[242-y0:289-y0, 530-x0:580-x0]
+        key = blur(unit((raw[box][..., 1]-90)/78), .85)
+        outside = unit(-d[box]/2)*unit((.65-alpha[box])/.3)
+        alpha[box] += outside*(np.minimum(alpha[box], key)-alpha[box])
     if s == '7':
         mix = unit((sy-358)/16)
         alpha += mix * (blur(m.astype(np.float32), .96)-alpha)
@@ -865,13 +1040,14 @@ class Take:
         self.s, self.path = s, path
         self.digest = fingerprint(path)
         self.profile = PROFILES.get(self.digest[:20])
-        if not self.profile or self.profile.rstrip('w') != s:
+        family = (self.profile or '').partition('_')[0]
+        if family.rstrip('w') != s:
             raise ValueError(f'No matching take profile for {path.stem} ({self.digest[:20]})')
         self.out = OUT / path.stem
         record = self.out / 'meta.json'
         if record.exists():
             prior = json.loads(record.read_text()).get('sha256')
-            if prior != self.digest and (prior or self.profile.endswith('w')):
+            if prior != self.digest and (prior or family.endswith('w')):
                 raise ValueError(f'Stale take under {self.out}')
         self.ltx = comp.is_ltx(path)
         mask = comp.load_matte(path.with_name(path.stem + '_matte.npz'))
@@ -897,8 +1073,12 @@ class Take:
 
     def prepare(self):
         self.work = [im.copy() for im in self.ims]
-        self.masks = list(self.pool.map(lambda i: anchor(self.profile, self.work[i], self.sam[i],
-                                                         self.x, self.y, i), self.frames))
+        if self.profile == '51w_s102':
+            self.masks = masks_s102(self)
+            self.gold = list(self.pool.map(lambda i: pendant_s102(self, i), self.frames))
+        else:
+            self.masks = list(self.pool.map(lambda i: anchor(self.profile, self.work[i], self.sam[i],
+                                                             self.x, self.y, i), self.frames))
         if self.profile == '47':
             uncover_47(self)
         if self.profile == '8':
@@ -938,13 +1118,21 @@ class Take:
         # Follow the repaired sleeves and cheek, not the motion of the
         # occluder. Evaluation still uses untouched source intensities.
         self.guide = ([cv.cvtColor(im, cv.COLOR_BGR2GRAY) for im in self.work]
-                      if self.profile in ('8', '47', '51w', '36w') else self.gray)
+                      if self.profile in ('8', '47', '51w', '51w_s102', '36w') else self.gray)
 
     def estimate(self, i):
         a, model = solve(self.profile, self.work[i], self.masks[i], self.room, self.x, self.y)
-        if self.profile == '51w':
+        if self.profile in ('51w', '51w_s102'):
             rect, zone, key = self.gold[i]
             a[rect][zone] = key[zone]
+        if self.profile == '51w_s102' and i >= 110:
+            # At contact the black silhouette gives no reliable colour
+            # line. Ease into the observed curve on both sides of it.
+            r = np.s_[174-self.y:218-self.y, 374-self.x:409-self.x]
+            y, x = np.ogrid[174:218, 374:409]
+            weight = unit((y-174)/10)*unit((218-y)/8)
+            edge = unit((x-curl_s102(i, y)+2.4)/4.8)
+            a[r] += weight * (edge-a[r])
         if self.profile == '7w':
             stand_crossing(self, i, a)
         if self.profile == '23w':
@@ -1043,7 +1231,7 @@ class Take:
             cuff = (y > 350) & (y < 500) & ((x < 388) | (x > 530))
             spill = unit((37.-fg[..., 1])/23) * cuff * (1-a)
             fg[..., 2] = byte(fg[..., 2] * (1-spill))
-        if self.profile == '51w':
+        if self.profile in ('51w', '51w_s102'):
             recover_gold(self, i, a, fg)
         if self.profile == '36w' and i in self.grip:
             rect, zone, key = self.grip[i]
@@ -1064,6 +1252,10 @@ class Take:
         # The palette excludes green. Bound codec speckle and any hue overshoot.
         fg[..., 1] = np.minimum(fg[..., 1], np.maximum(fg[..., 0], fg[..., 2]))
         mask = byte(a*255)
+        if self.profile == '51w_s102':
+            # Weak, detached SAM specks near brass and the original bow.
+            _, labels = cv.connectedComponents((mask > 0).astype(np.uint8))
+            mask[labels != labels[329-self.y, 431-self.x]] = 0
         fg[mask == 0] = 0
         for path, data in zip(self.filenames(i), (mask, fg)):
             if path.exists():
@@ -1189,6 +1381,27 @@ def chain_metrics(t, masks, lo, hi):
         return bool(body and np.count_nonzero(dial == body) > 800)
 
     keys = ('sam', 'edit', 'new')
+    if t.profile == '51w_s102':
+        # Require the same component to cover substantial areas of both
+        # palm and case. Limit the test to the pendant and hand, so the
+        # nearby sleeve cannot give a disconnected strand a second path.
+        def joined(m):
+            crop = m[240-t.y:548-t.y, 566-t.x:656-t.x]
+            result = []
+            for a in cv.split(crop):
+                _, ids = cv.connectedComponents((a >= 128).astype(np.uint8))
+                dial = np.bincount(ids[220:, 15:].ravel())[1:]
+                label = 1+int(dial.argmax()) if len(dial) else 0
+                hand = ids[26:86, :54]
+                result.append(bool(label and dial[label-1] >= 800 and
+                                   np.count_nonzero(hand == label) >= 800))
+            return result
+
+        counts = np.sum(list(t.pool.map(joined, masks)), axis=0).tolist()
+        return dict(mean_total_width_px=dict(zip(keys, widths.mean(axis=0))),
+                    mean_absolute_width_change_px=dict(zip(keys, changes)),
+                    dial_connected_frames=counts[2], connected_by_matte=dict(zip(keys, counts)),
+                    tested_frames=len(masks), width_rows=[363, 408])
     return dict(mean_total_width_px=dict(zip(keys, widths.mean(axis=0))),
                 mean_absolute_width_change_px=dict(zip(keys, changes)),
                 dial_connected_frames=sum(t.pool.map(connected, masks)))
@@ -1200,7 +1413,7 @@ def measure(t):
     # Follow consecutive native frames through the last one used, including
     # LongCat frames between adjacent samples of the 24 fps edit.
     lo, hi = min(t.edit.values()), max(t.edit.values())
-    if t.profile == '51w':
+    if t.profile in ('51w', '51w_s102'):
         t.chain = chain_metrics(t, masks, lo, hi)
     flick = np.sum(list(t.pool.map(lambda i: flicker(t, i, masks), range(lo+1, hi+1))), axis=0)
     spill = np.sum(list(t.pool.map(lambda f: contamination(t, f, masks), t.edit)), axis=0)
@@ -1227,6 +1440,9 @@ CROPS = {
     '51w': [(87, (447,164,226), (421,324,223)),
             (110,(582,301,179), (610,419,255)),
             (117,(544,568,214), (594,460,170))],
+    '51w_s102': [(90, (451,170,248), (405,299,210)),
+                 (140, (570,300,186), (611,422,260)),
+                 (183, (551,573,194), (609,473,155))],
     '4w': [(5, (892,202,279), (761,605,219)),
            (49, (889,216,303), (985,612,214)),
            (78, (786,472,220), (977,458,211))],
@@ -1338,7 +1554,7 @@ def process(s, path, pool):
                 first_index=0, alpha='a_%04d.png gray uint8', foreground='fg_%04d.png straight BGR uint8 (OpenCV)',
                 method=method, evaluated_take_indices=[min(t.edit.values()), max(t.edit.values())],
                 metrics=metrics(stats), timing=timing)
-    if t.profile == '51w':
+    if t.profile in ('51w', '51w_s102'):
         meta['chain'] = t.chain
     if extra.size:
         detail = metrics(np.concatenate([stats[:4], extra]))

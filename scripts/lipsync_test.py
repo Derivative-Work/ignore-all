@@ -18,6 +18,7 @@ Usage: .venv/bin/python -I scripts/lipsync_test.py [run ...] [--seeds 100,101] -
 """
 import argparse
 import datetime
+import hashlib
 import json
 import shutil
 import subprocess
@@ -43,8 +44,14 @@ def cut_clips():
     c = CFG["clip"]
     CLIPS.mkdir(parents=True, exist_ok=True)
     out = {}
+    # The cached clips are named for what they hold (the span, the voice spans and the stems), not only the clip's id: a
+    # config whose times changed once reused the old clip under the old name, and 51's takes sang the wrong seconds
+    # (human interventions 43; production log 119).
+    span = f"{c['start']:.3f}-{c['end']:.3f}"
+    what = json.dumps([c["start"], c["end"], c.get("voice"), CFG.get("drive", [CFG.get("lead_stem")]), CFG["song"]])
+    tag = f"{span}_{hashlib.sha1(what.encode()).hexdigest()[:6]}"
     for name, srcs in (("lead", CFG.get("drive", [CFG.get("lead_stem")])), ("song", [CFG["song"]])):
-        dest = CLIPS / f"lipsync_{c['id']}_{name}.wav"
+        dest = CLIPS / f"lipsync_{c['id']}_{tag}_{name}.wav"
         if not dest.exists():
             x = None
             for src in srcs:
@@ -55,7 +62,7 @@ def cut_clips():
             sf.write(dest, np.clip(x, -1, 1), sr, subtype="PCM_24")
         out[name] = dest
     if "voice" in c:
-        dest = CLIPS / f"lipsync_{c['id']}_lead_gated.wav"
+        dest = CLIPS / f"lipsync_{c['id']}_{tag}_lead_gated.wav"
         if not dest.exists():
             x, sr = sf.read(out["lead"], dtype="float32", always_2d=True)
             f = round(0.02 * sr)
@@ -67,6 +74,10 @@ def cut_clips():
                 g[b - f:b] = np.linspace(1, 0, f)
             sf.write(dest, x * g[:, None], sr, subtype="PCM_24")
         out["lead_gated"] = dest
+    for name, dest in out.items():  # each clip's length is the span's, whatever made it
+        got, want = sf.info(dest).duration, c["end"] - c["start"]
+        if abs(got - want) > 0.01:
+            raise SystemExit(f"{dest}: {got:.3f} s, the config's span is {want:.3f} s")
     return out
 
 

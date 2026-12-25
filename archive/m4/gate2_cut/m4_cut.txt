@@ -1,0 +1,61 @@
+0:00.00    1 K   120 f  M2's look test: the advisory card, in code
+0:05.00    2 B    79 f  M3 preview, 960x540: scratch/street_motion4
+0:08.29    3 B    69 f  M4 hybrid, take s100-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/3/s100-carry
+0:11.17    4 G    81 f  M4: the Hypnotist, take m4_4_720p_gated_s102 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_4_720p_gated_s102
+0:14.54    5 G   141 f  M4 hybrid, take s101: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/5/s101
+0:20.42    6 P    50 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
+0:22.50    7 G   109 f  M4: the Hypnotist, take m4_7_s101 (LTX-2.3), over the hybrid: assets/gen/m4/comp/m4_7_s101
+0:27.04    8 G   177 f  M4: the Hypnotist, take m4_8_720p_gated_s103 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_8_720p_gated_s103
+0:34.42    9 B   173 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
+0:41.62   9a B   283 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
+0:53.42   10 B    96 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
+0:57.42   11 B    70 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
+1:00.33   12 G   115 f  M4: the Hypnotist, take m4_12_s101 (LTX-2.3), over Codex's moving plate: assets/gen/m4/comp/m4_12_s101
+1:05.12   13 B   147 f  M3 preview (Codex), 640x360: scratch/ht/motion
+1:11.25   14 G    86 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/14/s100
+1:14.83   15 G    88 f  M4: the Hypnotist, take m4_15_720p_gated_s100 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_15_720p_gated_s100
+1:18.50  15b B   155 f  M4 hybrid, take s102: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/15b/s102
+1:24.96  15a G   104 f  M4 hybrid, take s102: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/15a/s102
+1:29.29   16 B   274 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
+1:40.71   17 P   118 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
+1:45.62   18 R   160 f  M3 preview, 640x360 (GPU), frames 1 to 120; then a card
+1:52.29   19 P   102 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
+1:56.54   20 B   178 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
+2:03.96   21 B   212 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
+2:12.79   22 P   382 f  M4 hybrid, take s103-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/22/s103-carry
+2:28.71   23 G    47 f  M4: the Hypnotist, take m4_23_720p_gated_s100 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_23_720p_gated_s100
+2:30.67   24 P   128 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
+2:36.00   25 B   125 f  M4 hybrid, take m104-104: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/25/m104-104
+2:41.21   26 B    95 f  M3 preview, 960x540: scratch/street_motion4
+2:45.17   27 B    93 f  M3 preview (Codex), 640x360: scratch/rv/motion2
+2:49.04   28 B    90 f  M3 preview (Codex), 640x360: scratch/rv/motion_words
+2:52.79   29 G   101 f  M4: the Hypnotist, take m4_29_720p_gated_s100 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_29_720p_gated_s100
+2:57.00   30 B    98 f  M3 preview (Codex), 640x360: scratch/rv/motion2
+3:01.08   31 B    49 f  M3 preview (Codex), 640x360: scratch/rv/motion31
+3:03.12   32 G    86 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/32/s100
+3:06.71   33 G   127 f  M4 hybrid, take s101: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/33/s101
+3:12.00   34 B   231 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
+3:21.62   35 B   211 f  M4 hybrid, take m103-105-105-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/35/m103-105-105-carry
+3:30.42   36 G    87 f  M4: the Hypnotist, take m4_36_s102 (LTX-2.3), over Codex's moving plate: assets/gen/m4/comp/m4_36_s102
+3:34.04   37 B    84 f  M3 preview (Codex), 640x360: scratch/ht/motion
+3:37.54   38 B   205 f  M3 preview, 640x360 (GPU): scratch/m3motion_r4
+3:46.08   39 B    88 f  M3 preview (Codex), 640x360: scratch/ht/motion_lens
+3:49.75   40 P   192 f  M3 preview (Codex), 640x360: scratch/cp/motion_fix/40
+3:57.75   41 P    94 f  M3 preview, 640x360 (GPU), the band v2: scratch/m3motion_r6
+4:01.67   42 B   252 f  M3 preview (Codex), 640x360: scratch/ho/motion42
+4:12.17   43 B    60 f  M3 preview (Codex), 640x360: scratch/ht/motion
+4:14.67   44 B   168 f  M3's 44 at 1920x1080 (the live test's render): scratch/livetest/motion44
+4:21.67   45 P   145 f  M3 preview (Codex), 640x360: scratch/cp/motion_fix/45
+4:27.71   46 P    63 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
+4:30.33   47 G   130 f  M4: the Hypnotist, take m4_47_720p_gated_s100 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_47_720p_gated_s100
+4:35.75   48 P   256 f  M3 preview (Codex), 960x540, the band v2: scratch/band/ab/v2_48
+4:46.42   49 B    90 f  M3 preview (Codex), 640x360: scratch/ci/motion_fix/49
+4:50.17   50 G   106 f  M4: the Hypnotist, take m4_50_720p_gated_s100 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_50_720p_gated_s100
+4:54.58   51 G   438 f  M4: the Hypnotist, take m4_51_720p_gated_s100 (LongCat), over the hybrid: assets/gen/m4/comp/m4_51_720p_gated_s100
+5:12.83   52 B    62 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
+5:15.42   53 P    25 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
+5:16.46   54 B   300 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/54/s100
+5:28.96   55 B   112 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/55/s100
+5:33.62   56 K    48 f  Cut to black mid-word; silence
+5:35.62   57 R   480 f  a card: not built yet
+5:55.62   59 K   360 f  a card: not built yet

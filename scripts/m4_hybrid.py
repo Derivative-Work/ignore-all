@@ -36,12 +36,14 @@ Usage: .venv/bin/python -I scripts/m4_hybrid.py prep 51a [--frame 33]
        .venv/bin/python -I scripts/m4_hybrid.py comp 51a --seeds 100,101 [--mix 100,102]
        .venv/bin/python -I scripts/m4_hybrid.py merge hyb_14 s103 owner:s100
        .venv/bin/python -I scripts/m4_hybrid.py warp 22
+       .venv/bin/python -I scripts/m4_hybrid.py own 51f --seeds 100     (in scripts/comfy_batch.sh: SAM on the GPU)
 Production log 104: "key_warp" in a clip's config makes its later keys from the first pick by Blender's motion (warp());
 "key_refs" adds references for one key only; "shutter" sets the room's motion blur (default SHUTTER); "relight"
 makes each guest's brightness follow Blender's light between the keys (relight_gains()). Production log 105: "chain"
 bends Blender's chain to leave her hand where LTX's does (51c-e, chain_fixed()). Production log 107: "carry" takes the
 people of the frames named from key stills or LTX's own calmer frames, moved by Blender's motion (carried()), and writes
-to <tag>-carry.
+to <tag>-carry. Production log 119: "own_matte" (51f) lays LTX's people by their own SAM outline as well as Blender's
+(`own <clip> --seeds`, then comp, which writes to <tag>-own).
 """
 import argparse
 import json
@@ -707,6 +709,46 @@ def warp(clip):
               f" on the people → {dest.relative_to(ROOT)}")
 
 
+def own(clip, seeds):
+    """config/hybrid.json "own_matte" (51f; human interventions 43): where LTX draws the person a little off Blender's
+    outline (51f: her arm lower, her body further left), a mask of Blender's people alone slices LTX's person, a straight
+    cut along the sleeve and half a hand. SAM 3.1 tracks the woman in each of the clip's LTX takes (of the women it finds,
+    the one that overlaps Blender's people most in the take's first frame) → <take>_matte.npz beside the take (1280x704,
+    packed as scripts/m4_composite.py packs hers), for _comp() to lay LTX's people by their own outline as well as
+    Blender's. Needs the GPU (run inside scripts/comfy_batch.sh); existing mattes are skipped."""
+    import shutil
+    import sys
+    sys.path.insert(0, str(ROOT / "scripts"))
+    import m4_composite as C
+    from PIL import Image
+    for cid, start in segments(clip):
+        for s in seeds:
+            take = CLIPS / cid / f"{cid}_s{s}.mp4"
+            dest = take.with_name(take.stem + "_matte.npz")
+            if not take.exists() or dest.exists():
+                continue
+            name = f"ignore-all_hybmatte_{take.name}"
+            shutil.copyfile(take, C.COMFY_INPUT / name)
+            outputs, secs = C.cc.run(C.track_graph(name, f"ignore-all/hybmatte/{take.stem}", ["woman"], 4), timeout=3600)
+            women = []
+            with tempfile.TemporaryDirectory() as tmp:
+                for k in range(4):
+                    ims = outputs.get(f"s0_{k}", {}).get("images", [])
+                    if ims:
+                        m = np.stack([np.asarray(Image.open(C.cc.download(im, Path(tmp) / f"{k}_{i}.png")).convert("L")) > 127
+                                      for i, im in enumerate(ims)])
+                        if m.any():
+                            women.append(m)
+            if not women:
+                raise SystemExit(f"{take.name}: SAM found no woman")
+            bm = cv2.imread(str(SRC / clip / "people" / f"{clip}_{start:03d}.png"), cv2.IMREAD_GRAYSCALE)[12:1068]
+            bm = cv2.resize(bm, (women[0].shape[2], women[0].shape[1]), interpolation=cv2.INTER_NEAREST) > 127
+            her = max(women, key=lambda m: int((m[0] & bm).sum()))
+            np.savez_compressed(dest, masks=np.packbits(her, axis=-1), shape=np.array(her.shape))
+            print(f"own {take.name}: {her.shape}, {len(women)} woman object(s), the chosen one {int((her[0] & bm).sum())} px "
+                  f"on Blender's people at {start} ({secs:.1f} s)", flush=True)
+
+
 def comp(clip, seeds, mix=None):
     with tempfile.TemporaryDirectory(dir=ROOT / "scratch") as btmp:  # on disk: /tmp is RAM here
         shutter = HYB["clips"].get(clip, {}).get("shutter", SHUTTER)
@@ -767,6 +809,13 @@ def _comp(clip, seeds, mix, beauty):
                 print(f"{clip} {tag}: frames {spec['frames'][0]}-{spec['frames'][1]} carried from {spec['anchors']}"
                       f" ({'rigid' if spec.get('rigid') else spec.get('flow', 'chain')})", flush=True)
             tag += "-carry"
+        own_parts = None
+        if HYB["clips"].get(clip, {}).get("own_matte"):  # 51f: LTX's people by their own outline too (own())
+            import sys
+            sys.path.insert(0, str(ROOT / "scripts"))
+            from m4_composite import load_matte
+            own_parts = [(start, load_matte(t.with_name(t.stem + "_matte.npz"))) for (_, start), t in zip(segs, takes)]
+            tag += "-own"
         take = takes[0]
         dest = OUT / clip / tag
         dest.mkdir(parents=True, exist_ok=True)
@@ -786,6 +835,12 @@ def _comp(clip, seeds, mix, beauty):
                         full = get(f, full)
                 m = cv2.imread(str(SRC / clip / "people" / bp.name), cv2.IMREAD_GRAYSCALE)
                 under = chain_fixed(b, m, shifts[i], tint) if shifts is not None else b  # what LTX's people go over
+                if own_parts is not None:  # Blender's people and LTX's own, together
+                    start, om = [p for p in own_parts if p[0] <= f][-1]
+                    o = cv2.resize(om[min(f - start, len(om) - 1)].astype(np.uint8) * 255, (W, 1056),
+                                   interpolation=cv2.INTER_NEAREST)
+                    m = m.copy()
+                    m[12:1068] = np.maximum(m[12:1068], o)
                 if HYB["clips"].get(clip, {}).get("comp_mask") == "edge":
                     m = edge_parts(m)
                 m = grown((m > 127).astype(np.uint8) * 255, GROW).astype(np.float32) / 255
@@ -808,7 +863,7 @@ def _comp(clip, seeds, mix, beauty):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["prep", "plan", "comp", "merge", "warp"])
+    ap.add_argument("step", choices=["prep", "plan", "comp", "merge", "warp", "own"])
     ap.add_argument("clip", nargs="*")
     ap.add_argument("--mix", help="comp: one seed per segment, in order")
     ap.add_argument("--seeds", default="100,101")
@@ -820,6 +875,9 @@ def main():
         plan(a.clip)
     elif a.step == "warp":
         warp(a.clip[0])
+    elif a.step == "own":
+        for clip in a.clip:
+            own(clip, [int(x) for x in a.seeds.split(",")])
     elif a.step == "merge":  # merge <item> s103 owner:s100 ...
         merge(a.clip[0], a.clip[1:])
     else:

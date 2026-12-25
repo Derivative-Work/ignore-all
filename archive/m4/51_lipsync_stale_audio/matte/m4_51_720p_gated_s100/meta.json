@@ -1,0 +1,59 @@
+{
+  "shot": "51",
+  "sha256": "bcabecb05d135aaebc97c4a5f80d91d57f691222e6fbe48f1ec409ca3ca85f28",
+  "profile": "51w",
+  "take": "assets/gen/lipsync/longcat/m4_51_720p_gated_s100.mp4",
+  "width": 1280,
+  "height": 720,
+  "frames": 205,
+  "fps": 25,
+  "y": 0,
+  "first_index": 0,
+  "alpha": "a_%04d.png gray uint8",
+  "foreground": "fg_%04d.png straight BGR uint8 (OpenCV)",
+  "method": "SAM trimap, shot-specific ownership fixes, two-scale local colour lines, bidirectional seven-frame DIS consensus and regularized straight-colour recovery, robust temporal background from uncovered pixels, isolate gold links over black, track dial, interpolate across bow on free hand (35-105)",
+  "evaluated_take_indices": [
+    0,
+    127
+  ],
+  "metrics": {
+    "flicker_pct": {
+      "sam": 3.9749285092863986,
+      "edit": 2.4556517752079317,
+      "new": 1.519539509735397
+    },
+    "source_pct": {
+      "edit": 4.082292108809006,
+      "new": 2.4963252581743784
+    },
+    "spill_levels": {
+      "edit": 1.0624297877588273,
+      "new": 0.6394877891497075
+    },
+    "coverage_pct": {
+      "edit": 67.03988867583193,
+      "new": 90.64655823179777
+    },
+    "band_samples": 3844329,
+    "spill_samples": 735674
+  },
+  "timing": {
+    "build_s": 4.717,
+    "measure_and_crops_s": 1.838,
+    "frames_written": 205,
+    "process_high_water_MiB": 2205.5
+  },
+  "chain": {
+    "mean_total_width_px": {
+      "sam": 12.257302989130437,
+      "edit": 18.44095668158568,
+      "new": 8.349062899616364
+    },
+    "mean_absolute_width_change_px": {
+      "sam": 0.6451557685724069,
+      "edit": 0.7068402574997814,
+      "new": 0.08753381530633475
+    },
+    "dial_connected_frames": 205
+  }
+}

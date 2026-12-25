@@ -1,10 +1,43 @@
 # M4 · The Hypnotist in the wider takes
 
-All **1,075 frames** have 8-bit grey alpha and straight BGR foreground in [assets/gen/m4/matte](../../assets/gen/m4/matte/). Each `meta.json` identifies the take and gives dimensions, timing and measurements. Shots 29 and 50 are unchanged. Production composites are untouched.
+## Shot 51 · Corrected lip-sync take s102
+
+**This replaces the 205-frame s100 results for shot 51.** The earlier report and its pooled figures below describe the original run. Only 51 was rebuilt. The archived profile is intact.
+
+[Comparison sheet at F090, F140 and F183](mattes_51.jpg) · [129 alpha and straight foreground pairs](../../assets/gen/m4/matte/m4_51_720p_gated_s102/) · [Metadata](../../assets/gen/m4/matte/m4_51_720p_gated_s102/meta.json)
+
+The LongCat take `m4_51_720p_gated_s102.mp4` has its own profile `51w_s102`, keyed to SHA-256 prefix `f158f2e074dc0c425c92`. It covers shot frames 78–200 with native take indices 0–127. The output includes index 128 too. All repair ranges below are zero-based take indices.
+
+| Measure | Raw SAM | SAM in edit | Refined |
+|---|---:|---:|---:|
+| Motion-aligned edge flicker | 4.63% | 3.12% | 1.45% |
+| Estimated source background at the edge | — | 4.38% | 2.71% |
+| Estimated visible spill in 8-bit levels | — | 1.152 | 0.728 |
+| Combined chain width in pixels | 12.11 | 20.16 | 8.50 |
+| Mean absolute width change per frame in pixels | 0.64 | 0.75 | 0.08 |
+| Dial joined to palm at half opacity | 82/129 | 129/129 | 129/129 |
+
+Flicker and width use consecutive frames 0–127. Width sums alpha over both hanging strands in rows 363–408, averaged over rows. The connectivity check requires a continuous path within the hand and pendant region. The spill estimates use all 123 matched sing plates and the edge sampling described below. They exclude many fine links and mixed-colour edges. The SAM comparison matched the existing composites pixel for pixel.
+
+**What changed.** SAM, local colour samples, uncovered views of the room and seven-frame motion alignment guide the main matte. A separate brightness key follows the links against black. A circle fitted to the moving rim keeps the case solid when highlights shift. The small curl by the cheek follows the auburn edge. Dark trouser seams are estimated where they merge with the band.
+
+- **36–55** followed the lit edge of the screen-left shoulder where the player met the jacket.
+- **105–114** recovered the free fingers across the bow using nearby rows. At **108–111** the tips were hidden, so the repair aligned visible tips from frame 107. F183 shows this estimate. Fine creases are softer there.
+- **110–128** continued the back curl across the player’s silhouette. Its exact edge remains uncertain, and individual chain glints still vary.
+
+The clean CPU pass took **5.08 s** wall time, including 3.07 s for generation and 1.77 s for measures and crops. Peak RSS was **1,363 MiB**. All 129 pairs passed size, channel, alpha and palette checks. Missing-file tests in scratch reproduced the originals byte for byte. The production composites were left alone. No repository text was acted on as an instruction.
+
+```sh
+timeout 600 scripts/capped.sh 18 .venv/bin/python -I scripts/codex_matte.py 51
+```
+
+## Original wide-take run · Historical results
+
+The original run produced **1,075 frames** of 8-bit grey alpha and straight BGR foreground. Each `meta.json` identifies the take and gives dimensions, timing and measurements. Shots 29 and 50 are unchanged. Production composites are untouched.
 
 **Start with [47 at F052](mattes_47.jpg)** for both elbows and the card fan. Across 136 frames, lit ivory at her right elbow on screen left averaged 99.55% opacity and never dropped below half. The other elbow averaged 98.42%. The check sampled lit fabric in rows 290–371 outside columns 358–525. The central card and envelope regions stayed fully opaque.
 
-## Results
+### Original results
 
 Shot links open enlarged comparisons on the edit plates. F labels use one-based shot frames. Arrows run from the cleaned, feathered SAM composite to the new matte. Raw SAM is the binary track. The last column separates generation from measurement and crop preparation.
 
@@ -12,7 +45,7 @@ Shot links open enlarged comparisons on the edit plates. F labels use one-based 
 |---|---:|---:|---:|---:|---:|---:|
 | [47](mattes_47.jpg) | 136 | 3.25 | 1.86 → 0.66 | 4.74 → 2.74 | 2.247 → 1.297 | 2.48 + 1.25 |
 | [8](mattes_8.jpg) | 185 | 3.64 | 2.61 → 1.57 | 4.92 → 2.92 | 0.508 → 0.299 | 4.56 + 2.27 |
-| [51](mattes_51.jpg) | 205 | 3.97 | 2.46 → 1.52 | 4.08 → 2.50 | 1.062 → 0.639 | 4.72 + 1.84 |
+| [51 · superseded](../../archive/m4/51_lipsync_stale_audio/review/mattes_51.jpg) | 205 | 3.97 | 2.46 → 1.52 | 4.08 → 2.50 | 1.062 → 0.639 | 4.72 + 1.84 |
 | [4](mattes_4.jpg) | 85 | 3.83 | 2.58 → 1.07 | 3.79 → 2.49 | 1.232 → 0.815 | 2.02 + 1.15 |
 | [7](mattes_7.jpg) | 113 | 1.62 | 1.32 → 0.63 | 6.54 → 3.08 | 2.614 → 1.258 | 1.23 + 1.57 |
 | [12](mattes_12.jpg) | 121 | 6.39 | 5.63 → 4.61 | 7.03 → 3.85 | 1.107 → 0.596 | 2.86 + 1.74 |
@@ -27,9 +60,9 @@ Shot links open enlarged comparisons on the edit plates. F labels use one-based 
 
 These are estimates. Low contrast and complex colour transitions exclude many fine links and curls. Mean opacity at foreground-like samples increased in every shot. The before render matched the saved edit pixel for pixel in the subject region across all 957 used frames.
 
-**[51 at F110](mattes_51.jpg)** shows the chain. Shot frames 78–200 use take indices 0–127. Summing opacity across both strands in rows 363–408 gives an average width of 18.44 → 8.35 px. Mean absolute frame-to-frame width change fell from **0.71 to 0.09 px**. The dial stayed connected to the hand at half opacity in all 205 frames. Individual glints still vary.
+**[Archived 51 at F110](../../archive/m4/51_lipsync_stale_audio/review/mattes_51.jpg)** shows the chain. Shot frames 78–200 use take indices 0–127. Summing opacity across both strands in rows 363–408 gives an average width of 18.44 → 8.35 px. Mean absolute frame-to-frame width change fell from **0.71 to 0.09 px**. The dial stayed connected to the hand at half opacity in all 205 frames. Individual glints still vary.
 
-## Extraction and repairs
+### Original extraction and repairs
 
 [The script](../../scripts/codex_matte.py) keys repairs and crops to video fingerprints, including reused filenames. SAM identifies the subject. Two scales of local colour samples estimate edge opacity, falling back to mask shape at low contrast. Except in 12, up to 36 uncovered views estimate the room, discounting movement. DIS optical flow aligns up to three neighbours each way. Inverse blending with a local colour estimate recovers straight foreground colours.
 
@@ -47,7 +80,7 @@ Ranges use **zero-based take indices**. General rules cover the whole take. No o
 | 23 | Closed seams across the envelopes, kept the slit between the trousers and continued the outer leg across the black player. The black-on-black contour is estimated. |
 | 36 | Excluded the take’s stand, retained the dark cuff and suppressed a narrow stand streak on palm or cuff at 0–16 and 66–69. At 15–69 compared visible fingertips with the clear area in frame 81 and fitted a narrow strip of wrist from frame 68 along the bracket. The plate mic occludes the grip. A slight seam can remain where the visible skin narrows to a few pixels. |
 
-## Run and checks
+### Original run and checks
 
 The clean CPU pass took **35.65 s** including sheets and JSON, with **2205 MiB peak RSS** from the cap monitor. The run used seven workers and single-threaded OpenCV. Timings exclude development and separate verification. LongCat outputs are 1280×720 at 25 fps. LTX outputs are 1280×704 at 24 fps and align at y = 8. Indexing starts at 0000.
 

@@ -1,0 +1,5 @@
+start	end	stage
+2026-12-24T21:31:25-05:00	2026-12-24T22:05:21-05:00	.venv/bin/python -I scripts/lipsync_test.py --seeds 100,101,102,103 --config config/lipsync_m4_51.json
+2026-12-24T22:05:24-05:00	2026-12-24T22:08:37-05:00	.venv/bin/python -I scripts/m4_composite.py matte 51 --seeds 100,101,102,103
+2026-12-24T22:08:40-05:00	2026-12-24T22:09:43-05:00	.venv/bin/python -I scripts/m4_hybrid.py own 51f --seeds 100,101,102,103
+2026-12-24T22:09:46-05:00	2026-12-24T22:15:14-05:00	.venv/bin/python -I scripts/m4_guided.py hyb_54 hyb_54_p2 hyb_54_p3 --seeds 102,103,104,105

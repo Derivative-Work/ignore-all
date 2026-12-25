@@ -25,7 +25,7 @@
 2:12.79   22 P   382 f  M4 hybrid, take s103-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/22/s103-carry
 2:28.71   23 G    47 f  M4: the Hypnotist, take m4_23_720p_gated_s100 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_23_720p_gated_s100
 2:30.67   24 P   128 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
-2:36.00   25 B   125 f  M4 hybrid, take m104-104: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/25/m104-104
+2:36.00   25 B   125 f  M4 hybrid, take m104-104-carry: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/25/m104-104-carry
 2:41.21   26 B    95 f  M3 preview, 960x540: scratch/street_motion4
 2:45.17   27 B    93 f  M3 preview (Codex), 640x360: scratch/rv/motion2
 2:49.04   28 B    90 f  M3 preview (Codex), 640x360: scratch/rv/motion_words
@@ -51,10 +51,10 @@
 4:35.75   48 P   256 f  M3 preview (Codex), 960x540, the band v2: scratch/band/ab/v2_48
 4:46.42   49 B    90 f  M3 preview (Codex), 640x360: scratch/ci/motion_fix/49
 4:50.17   50 G   106 f  M4: the Hypnotist, take m4_50_720p_gated_s100 (LongCat), over Codex's moving plate: assets/gen/m4/comp/m4_50_720p_gated_s100
-4:54.58   51 G   438 f  M4: the Hypnotist, take m4_51_720p_gated_s100 (LongCat), over the hybrid: assets/gen/m4/comp/m4_51_720p_gated_s100
+4:54.58   51 G   438 f  M4: the Hypnotist, take m4_51_720p_gated_s102 (LongCat), over the hybrid: assets/gen/m4/comp/m4_51_720p_gated_s102
 5:12.83   52 B    62 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
 5:15.42   53 P    25 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
-5:16.46   54 B   300 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/54/s100
+5:16.46   54 B   300 f  M4 hybrid, take s102: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/54/s102
 5:28.96   55 B   112 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/55/s100
 5:33.62   56 K    48 f  Cut to black mid-word; silence
 5:35.62   57 R   480 f  a card: not built yet
