@@ -3367,3 +3367,94 @@ Codex run (m4_18), the rest on the CPU.
   15 chapters; picture and sound end within 20 ms of each other). The film is sent as it is.
 - `docs/plan.md`: the M4 row, and the third look under question 52.
 - New check tools in `scratch/n43/` (not tracked): `flicker.py`, `lipcheck.py` (not reliable, above), `ab.py`.
+
+## 120. 2026-12-25 — 51's watch cut from two keys, 55's key from 54's last frame, the soft edges measured (human interventions 44)
+
+The human's three notes on the third look, each found in the frames. Two GPU batches (`m4_n44a`, `m4_n44b`), the rest
+on the CPU.
+
+- **51: "the hypnotist's face got cut off entirely".**
+  - Found in the watch cut (51f, shot frames 201 to 325; `scratch/n44/c51/sheet.jpg`, `f_head.jpg`, `rows.jpg`): as
+    the camera pushes forward past her right shoulder, Blender's stand-in keeps her head in the frame's top-left corner,
+    in profile, until about 257 (its people mask in the top-left 500x200 px: 74,000 px at 233, 13,000 at 257), but LTX
+    turned it into dark hair or a band member from about 236, and the composite laid that dark shape where her face
+    is. All four takes from the one key do the same (`scratch/n44/c51/takes.jpg`), so another seed would not mend it.
+  - A second key at 241, before LTX loses her: `config/hybrid.json` 51f `"keys": [201, 241]`, and
+    `m4_hybrid.py plan 51f` → stills item `hyb_51f_k241` (near tier, denoise 0.75, refs `hyb_a` and key 201's pick) and
+    the guided entries `hyb_51f` (201 to 241) and `hyb_51f_p2` (241 to 325).
+  - Key 201's pick moved by Blender's motion, as 54's keys (`m4_hybrid.py warp 51f`: a mean of 305 px on her in one DIS
+    step; and frame by frame, `scratch/n44/chainwarp.py`) pulled the band's dark silhouette behind her into her head
+    both ways (`scratch/n44/51f_k241.jpg`, `51f_k241_chain.jpg`). So key 241 is redrawn.
+  - Batch A, stage 1: `stills.py hyb_51f_k241 --seeds 100,101,102,103` (about 92 s each). Seen
+    (`scratch/n44/51f_k241_seeds.jpg`, `51f_k241_close.jpg`): all four draw her head in profile at the corner; in s100
+    and s102 a band silhouette crosses her cheek or mouth. **s103 picked:** its red waves are the nearest to key 201's,
+    and nothing crosses her profile. `config/picks.json` stills `hyb_51f_k241`: `hyb_51f_k241_s103`.
+  - The one-key takes, their mattes and composites, 51's whole composite as cut and the review videos moved to
+    `archive/m4/51f_one_key/` (README), with the two warps.
+  - Batch B: `m4_guided.py hyb_51f hyb_51f_p2 --seeds 104,105,106,107`, then `m4_hybrid.py own 51f --seeds
+    104,105,106,107` (3 women found in each first segment, 4 in each second; the chosen one covers 230,000 px of
+    Blender's people at 201 and 244,000 at 241). Then `nice scripts/capped.sh 14 .venv/bin/python -I
+    scripts/m4_hybrid.py comp 51f --seeds 104,105,106,107` → `assets/gen/m4/hybrid/51f/s104-own` to `s107-own` (log
+    `scratch/n44/comp51f.log`).
+  - Seen (`scratch/n44/51f_heads.jpg`, `51f_late.jpg`, `51f_join.jpg`): in all four her red hair, ear, earring, jaw and
+    profile stay in frame through 241 and leave with Blender's at about 250; the join at 241 does not jump. s106 draws
+    a dark streak along her jaw at 245 to 250; s104 a dark outlined shape at top left at 286.
+  - Checks: jitter median 0.77 to 0.94 px; the peaks (18 to 27 px) at 275 to 286 are the last strip of her sleeve
+    leaving the frame's top-left. Green on her beyond Blender's: 174 to 248 px at 223 to 228, the probe's own dome LED
+    where LTX's frame lies under her sleeve's outline (`scratch/n44/51f_green.jpg`): the LED, not green in the set.
+    2 flash transitions in 24 frames.
+  - **s105 picked** (the least jitter, no streak). `config/picks.json` `hyb_51f`: `s105-own`.
+  - 51 composited again: `nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_composite.py comp 51 --seeds 102` →
+    `assets/gen/m4/comp/m4_51_720p_gated_s102/` (log `scratch/n44/comp51.log`). Against the archived one, frames 1 to
+    200 and 289 to 438 are identical and 201 to 288 changed (after 288 her arm has left the frame); frame 233 matches
+    the hybrid's pick scaled to 1280x720 (mean difference 0.17).
+- **55: "54's head is now correct, but it changes when it goes to 55".**
+  - 55 continues 54's camera across the cut, with the same guest at bottom right (Blender's `moustache51`, id 21 in
+    both). 55's own key drew him with lighter, greyer hair (`scratch/n44/c5455.jpg`, `55_key.jpg`).
+  - `scripts/m4_hybrid.py` gains a `follow` step and a config option `"follow"`: the clip's first key is the picked
+    composite of the clip whose camera it continues, at the frame named, each figure that both clips' ids name moved
+    onto its outline here (an affine transform by ECC between the two id masks, started from their centroids and
+    areas), inside that outline (grown 8 px, feathered 6 px) over this clip's beauty frame.
+  - `config/hybrid.json` 55 `"follow": {"clip": "54", "frame": 300}`; `m4_hybrid.py follow 55`: moustache51 moved
+    from 54's `s102` at 300 by scale 0.996, shift (+15.9, +21.7) px, the outlines overlapping 0.988 after the move →
+    `assets/gen/stills/hyb_55_far/hyb_55_far_follow54.png`. `config/picks.json` stills `hyb_55_far`: that.
+  - Batch A, stage 2: `m4_guided.py hyb_55 --seeds 102,103,104,105`; then `nice scripts/capped.sh 14 .venv/bin/python
+    -I scripts/m4_hybrid.py comp 55 --seeds 102,103,104,105` → `assets/gen/m4/hybrid/55/s102` to `s105` (log
+    `scratch/n44/comp55.log`).
+  - Seen (`scratch/n44/55_takes.jpg`): in all four his hair is 54's dark hair from 55's first frame until his head
+    sinks below the frame at about 90; the old take's was lighter and greyer. Jitter median 0.28 to 0.35 px; the peaks
+    (2.55 to 10.4 px; the old take's 10.4) at 69 to 74 are his raised fist entering at the right edge
+    (`scratch/n44/55_jit.jpg`). No green on the people beyond Blender's; no flashes.
+  - **s105 picked** (the lowest peak, 2.55 px). `config/picks.json` `hyb_55`: `s105`.
+- **"Everywhere else, the masks seem very soft."**
+  - Measured (`scratch/n44/edges.py`, the width of the alpha's 10 to 90% band): her composites, on Codex's mattes at
+    1280x720, 2.9 to 4.5 px (about 4 to 7 px once the cut scales them to 1080p); the crowd hybrids' mask, grown 8 px
+    past Blender's outline and feathered 6 px at 1920x1080, 15.9 px, centred 8 px outside the stand-in.
+  - At full size (`scratch/n44/halo2.jpg`, 33 and 14 at frame 40) the people themselves are soft beside Blender's
+    sharp lamps and tables: LTX draws them at 1280x704, scaled 1.5 times into Blender's 1920x1080 room. Her shots are
+    1280x720 throughout, over plates rendered at 960x540. And the copy sent was 720p at 500 kbps (HEVC), to fit the
+    30 MiB limit, against 3.4 Mbps for the 1080p cut.
+  - Not changed at this gate. Proposed for M6's finals (`docs/plan.md` question 55): every generated source upscaled
+    x2 before the composite, as Twelve Months did (SeedVR2 7B sharp, its decisions 35, about 3.2 s a frame there;
+    `seedvr2_7b_sharp` and `ltx-2.3-spatial-upscaler-x2` are installed in ComfyUI), then the mattes at full size and the
+    hybrids' grow and feather brought in on the people's own SAM outlines (as 51f). A test on one hybrid and one of her
+    shots is offered now.
+- **The batches:** `flock -n scratch/locks/gpu.lock scripts/comfy_batch.sh m4_n44a …` (log `scratch/m4_n44a.log`;
+  `log/render_logs/m4_n44a_*`): 524 s; GPU 72.6 Wh (mean 499 W, peak 579 W, VRAM peak 31.3 GB), UPS 99.0 Wh (mean
+  671 W, peak 765 W); lowest available RAM 27.0 GB, swap peak 6.0 GB; stages: stills 377 s, LTX 125 s. `m4_n44b` (log
+  `scratch/m4_n44b.log`): 242 s; GPU 25.2 Wh (mean 375 W, peak 577 W, VRAM peak 31.2 GB), UPS 38.5 Wh (mean 578 W,
+  peak 900 W); lowest available RAM 27.4 GB, swap peak 6.0 GB; stages: LTX 146 s, own mattes 72 s. RAM back to 35.6 GB
+  after each.
+- **The cut again:** the third look's cut (`m4_cut.mp4`, its 720p copy and `m4_cut.txt`) moved to
+  `archive/m4/gate3_cut/` (README). `nice scripts/capped.sh 14 .venv/bin/python -I scripts/m4_cut.py` →
+  `review/m4/m4_cut.mp4` (8,895 frames, 158.0 MB) and `m4_cut.txt` (log `scratch/m4_cut120.log`). Against the third
+  look's list only 55's line changed (51 keeps its take's name; its frames 201 to 288 are new).
+- **To send:** `scratch/n44/ab.py review/m4/n44_fixes_ab.mp4` (11.9 s, 1920x1080, 4.9 MB): 51f, then 54's last two
+  seconds into 55, before beside after, the bottom row the place each note is about at full resolution. And the cut's
+  51 to 55 at full size, so the edges are not judged through the 500 kbps copy: two-pass x264 at 5 Mbps from
+  `m4_cut.mp4`, 294.583 s for 39.042 s → `review/m4/m4_cut_51to55_1080p.mp4` (937 frames, 25.4 MB). The 720p copy of
+  the whole cut is not made again: nothing outside 51 and 55 changed.
+- Contact sheets kept: `review/m4/hyb_51f_k241.jpg` (key 241's four stills, Blender's frame, key 201's pick),
+  `review/m4/hybrid_51f_heads_n44.jpg` (her head at 221 to 256, the old take, the four new ones, Blender's) and
+  `review/m4/hybrid_55_takes_n44.jpg` (the man at bottom right, 54's last frame beside 55's takes).
+- `docs/plan.md`: the M4 row, a fourth look under question 52, and question 55 (the soft edges).

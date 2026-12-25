@@ -59,7 +59,7 @@
   "hyb_54_far": "hyb_54_far_s102",
   "hyb_54_k097_far": "hyb_54_k097_far_warp",
   "hyb_54_k193_far": "hyb_54_k193_far_warp",
-  "hyb_55_far": "hyb_55_far_s102",
+  "hyb_55_far": "hyb_55_far_follow54",
   "hyb_5_k041": "hyb_5_k041_s100",
   "hyb_5_k097": "hyb_5_k097_s100",
   "hyb_22_k097": "hyb_22_k097_warp",
@@ -95,6 +95,7 @@
   "hyb_33_k044": "hyb_33_k044_s100",
   "m4_51s": "m4_51s_s100",
   "hyb_51f": "hyb_51f_s104",
+  "hyb_51f_k241": "hyb_51f_k241_s103",
   "m4_4w": "m4_4w_s102",
   "m4_7w": "m4_7w_s104",
   "m4_7w80": "m4_7w80_s102",
@@ -135,9 +136,9 @@
   "hyb_51d": "s100",
   "hyb_51e": "s100",
   "hyb_54": "s102",
-  "hyb_55": "s100",
+  "hyb_55": "s105",
   "hyb_3": "s100-carry",
   "hyb_33": "s101",
-  "hyb_51f": "s100-own"
+  "hyb_51f": "s105-own"
  }
 }

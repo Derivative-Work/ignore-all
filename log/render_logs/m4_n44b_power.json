@@ -1,0 +1,82 @@
+{
+  "name": "m4_n44b",
+  "run": {
+    "window": [
+      "2026-12-25T04:06:39-05:00",
+      "2026-12-25T04:10:40-05:00"
+    ],
+    "seconds": 241.7,
+    "gpu": {
+      "energy_wh": 25.206,
+      "samples": 242,
+      "peak_power_w": 577.09,
+      "mean_power_w": 375.1,
+      "peak_mem_mib": 32054.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 38.52,
+      "samples": 133,
+      "failed_samples": 1,
+      "peak_power_w": 900.0,
+      "mean_power_w": 578.1,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T04:06:50-05:00",
+        "2026-12-25T04:09:16-05:00"
+      ],
+      "seconds": 146.0,
+      "gpu": {
+        "energy_wh": 19.256,
+        "samples": 146,
+        "peak_power_w": 577.09,
+        "mean_power_w": 476.6,
+        "peak_mem_mib": 32054.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 27.661,
+        "samples": 82,
+        "failed_samples": 0,
+        "peak_power_w": 900.0,
+        "mean_power_w": 672.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_guided.py hyb_51f hyb_51f_p2 --seeds 104,105,106,107"
+    },
+    {
+      "window": [
+        "2026-12-25T04:09:19-05:00",
+        "2026-12-25T04:10:31-05:00"
+      ],
+      "seconds": 72.0,
+      "gpu": {
+        "energy_wh": 5.338,
+        "samples": 72,
+        "peak_power_w": 574.69,
+        "mean_power_w": 268.1,
+        "peak_mem_mib": 4860.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 8.979,
+        "samples": 41,
+        "failed_samples": 0,
+        "peak_power_w": 810.0,
+        "mean_power_w": 479.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m4_hybrid.py own 51f --seeds 104,105,106,107"
+    }
+  ]
+}

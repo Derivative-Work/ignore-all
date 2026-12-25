@@ -10,7 +10,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | M1 | **Done** 2026-12-20 (production log 5–7; decisions 7–9; AI changes 2) | Transcripts and the lyrics as sung; who sings what; bar lines; the timing map, with the 59 shots retimed to the take; the audio edit (the stops, the cut mid-word, the advisory's silence) | Passed 2026-12-20 (human interventions 6) | WhisperX |
 | M2 | **Done** 2026-12-20 (production log 9–15; decisions 10) | Look test: the three-strip colour look and the cards in code, The Glass Room blocked out (Codex, GPT-6.3 Astra), the Hypnotist's reference faces, and shot 4's lip-sync test from Twelve Months' shortlist | Passed 2026-12-20 (human interventions 7) | FLUX.2 [dev], the lip-sync model, Blender |
 | M3 | **Gate passed** 2026-12-22 (human interventions 20; decisions 29). Every set and every probe shot is built and approved; the words for the seven places are in (decisions 24; production log 39 to 53). Left before M4's plates (decisions 29): the fixes the gate's questions named, 21's tabs as the verse's list, the club's TV in static once the probe has left it, 44 held to "files" with 45 retimed, and the band playing wherever it is seen (human interventions 21) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Passed 2026-12-22 (human interventions 20) | Blender |
-| M4 | **At the gate again** 2026-12-24 (production log 54 to 119; decisions 37 to 45; human interventions 40 to 43): her eleven shots, her figure whole from wider masks and Codex's mattes; 51 in four cuts; 3, 22 and 35 carried by Blender's motion; 29 from her own face; 44's level hold; the new tangerines. Second reel `review/m4/m4_gate2_reel.mp4` (notes A to F, then questions 44 to 52) and the cut `review/m4/m4_cut.mp4`, both sent at 720p; the second look's four notes (human interventions 43) fixed in production log 119, with the cut again and `review/m4/n43_fixes_ab.mp4` | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
+| M4 | **At the gate again** 2026-12-25 (production log 54 to 120; decisions 37 to 45; human interventions 40 to 44): her eleven shots, her figure whole from wider masks and Codex's mattes; 51 in four cuts; 3, 22 and 35 carried by Blender's motion; 29 from her own face; 44's level hold; the new tangerines. Second reel `review/m4/m4_gate2_reel.mp4` (notes A to F, then questions 44 to 52) and the cut `review/m4/m4_cut.mp4`, both sent at 720p; the second look's four notes (human interventions 43) fixed in production log 119, with the cut again and `review/m4/n43_fixes_ab.mp4`; the third look's notes (human interventions 44) in production log 120, with `review/m4/n44_fixes_ab.mp4` and the cut's 51 to 55 at full size | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
 | M5 | — | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Approve timing and the cards' words | No |
 | M6 | — | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
 | M7 | — | The fact check and conflict-of-interest audit by other labs' models, from the brief's checklist | Run the audits; resolve every flag | No |
@@ -170,6 +170,16 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     - 51's mask in the watch cut (51f): the hybrid laid LTX's figure only inside the stand-in's outline, which cut her
       sleeve; her own outline from the take is now laid too.
     - 54's hair: keys 97 and 193 moved from key 1, as 22's were; new takes, s102 picked. His hair stays dark.
+
+    **Fourth look** (human interventions 44; production log 120): `review/m4/n44_fixes_ab.mp4`, both notes before and
+    after at full size, and the cut again (`review/m4/m4_cut.mp4`), its 51 to 55 sent at full size
+    (`review/m4/m4_cut_51to55_1080p.mp4`); nothing else in it changed.
+    - 51's face in the watch cut (51f): as the camera pushes past her shoulder, every LTX take from the one key turned
+      her head dark from about 236. A second key at 241, redrawn from Blender's frame with key 201's still as a
+      reference; new takes in two segments, s105 picked. Her hair and profile stay until the head leaves the frame.
+    - 54 into 55: 55's key is now 54's last frame, the man moved onto his outline at 55's first frame; new takes, s105
+      picked. His hair stays dark across the cut.
+    - The soft edges: question 55.
 53. ~~**51's restaging.**~~ **a** (human interventions 41): with Codex (m4_15), then her still and LongCat take.
     The question was: ("51 is unnatural as a whole"). Now: eight cuts of about two seconds each. Crowd (1 to 61),
     the watch (62 to 107), the lens (108 to 154), her face (155 to 200), the watch (201 to 247), the lens (248 to 294),
@@ -189,6 +199,16 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
     shots and her plates 8 and 12 rendered again with it (Codex m4_16). The question was: Codex's fruit against the reference (`review/m4/tangerine_ab.jpg`, six views old beside new;
     `review/m4/tangerine_peel_ab.jpg`, the peeled one enlarged). Take the new fruit? Verse 1's shots with fruit (8 to
     12, 52 and the close-ups) would be rendered again from the new library; otherwise M3's library goes back.
+
+55. **The soft edges** ("Everywhere else, the masks seem very soft", human interventions 44; production log 120).
+    Measured: her composites' edges are 3 to 4.5 px wide at 1280x720; the crowd hybrids' about 16 px at 1920x1080 (the
+    mask grown 8 px past the stand-in's outline and feathered 6 px, to cover where LTX draws off it). More of it is the
+    working size: LTX draws the people at 1280x704, scaled up into Blender's sharp 1920x1080 room, and her shots are
+    1280x720 throughout; and the copies sent were 720p at 500 kbps to fit the 30 MiB limit. Proposed for M6's finals:
+    every generated source upscaled x2 before the composite, as Twelve Months did (SeedVR2 7B sharp; its decisions 35;
+    installed here, with LTX-2.3's spatial upscaler), then the mattes at full size and the hybrids' grow and feather
+    brought in on the people's own outlines (as 51f). Leave it to M6, or test it on one hybrid and one of her shots
+    now (about 260 frames: 15 to 20 minutes of GPU at Twelve Months' 3.2 s a frame)?
 
 ## The brief's own open items, for the agent to check
 

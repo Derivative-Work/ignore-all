@@ -37,13 +37,16 @@ Usage: .venv/bin/python -I scripts/m4_hybrid.py prep 51a [--frame 33]
        .venv/bin/python -I scripts/m4_hybrid.py merge hyb_14 s103 owner:s100
        .venv/bin/python -I scripts/m4_hybrid.py warp 22
        .venv/bin/python -I scripts/m4_hybrid.py own 51f --seeds 100     (in scripts/comfy_batch.sh: SAM on the GPU)
+       .venv/bin/python -I scripts/m4_hybrid.py follow 55
 Production log 104: "key_warp" in a clip's config makes its later keys from the first pick by Blender's motion (warp());
 "key_refs" adds references for one key only; "shutter" sets the room's motion blur (default SHUTTER); "relight"
 makes each guest's brightness follow Blender's light between the keys (relight_gains()). Production log 105: "chain"
 bends Blender's chain to leave her hand where LTX's does (51c-e, chain_fixed()). Production log 107: "carry" takes the
 people of the frames named from key stills or LTX's own calmer frames, moved by Blender's motion (carried()), and writes
 to <tag>-carry. Production log 119: "own_matte" (51f) lays LTX's people by their own SAM outline as well as Blender's
-(`own <clip> --seeds`, then comp, which writes to <tag>-own).
+(`own <clip> --seeds`, then comp, which writes to <tag>-own). Production log 120: "follow" (55) makes a clip's first
+key from the picked composite of the clip whose camera it continues across the cut, each guest moved onto their own
+outline (follow()).
 """
 import argparse
 import json
@@ -709,6 +712,57 @@ def warp(clip):
               f" on the people → {dest.relative_to(ROOT)}")
 
 
+def follow(clip):
+    """config/hybrid.json "follow" (55; human interventions 44): a clip that continues another's camera across a cut
+    ({"clip": "54", "frame": 300}) takes its first key from that clip's picked composite at that frame instead of a
+    redraw, so a guest seen on both sides of the cut is the same picture. Each figure in this clip's ids at its first
+    frame that the other clip's ids name too is moved from there onto its outline here: an affine transform found by
+    ECC between the two id masks (blurred 4 px), started from their centroids and areas. Inside the figure's mask here
+    (grown GROW px, feathered FEATHER px) the moved composite, outside it this clip's beauty frame →
+    assets/gen/stills/<first key item>/<item>_follow<clip>.png, to name in config/picks.json."""
+    spec = HYB["clips"][clip]["follow"]
+    other, of = spec["clip"], spec["frame"]
+    stills = json.load(open(ROOT / "config/stills.json"))["items"]
+    picks = json.load(open(ROOT / "config/picks.json"))
+    first = int(frames(clip)[0].stem.split("_")[-1])
+    item = f"hyb_{clip}_far" if f"hyb_{clip}_far" in stills else f"hyb_{clip}"
+    src = cv2.imread(str(OUT / other / picks["takes"][f"hyb_{other}"] / f"{other}_{of:03d}.png"))
+    out = cv2.imread(str(SRC / clip / "beauty" / f"{clip}_{first:03d}.png")).astype(np.float32)
+    ids_here = cv2.imread(str(SRC / clip / "ids" / f"{clip}_{first:03d}.png"), cv2.IMREAD_UNCHANGED)
+    ids_there = cv2.imread(str(SRC / other / "ids" / f"{other}_{of:03d}.png"), cv2.IMREAD_UNCHANGED)
+    names_here = json.load(open(SRC / clip / "ids.json"))
+    names_there = {n: int(v) for v, n in json.load(open(SRC / other / "ids.json")).items()}
+    moved_any = False
+    for v, name in names_here.items():
+        here = (ids_here == int(v)).astype(np.uint8)
+        there = (ids_there == names_there.get(name, -1)).astype(np.uint8)
+        if here.sum() < 500 or there.sum() < 500:
+            continue
+        # warp maps this clip's pixel (x, y) to the other clip's: start from the masks' centroids and areas
+        mh, mt = cv2.moments(here, True), cv2.moments(there, True)
+        k = (mt["m00"] / mh["m00"]) ** 0.5
+        ch, ct = (mh["m10"] / mh["m00"], mh["m01"] / mh["m00"]), (mt["m10"] / mt["m00"], mt["m01"] / mt["m00"])
+        warp = np.array([[k, 0, ct[0] - k * ch[0]], [0, k, ct[1] - k * ch[1]]], np.float32)
+        tmpl = cv2.GaussianBlur(here.astype(np.float32), (0, 0), 4)  # ECC: tmpl(x) ~ img(warp(x))
+        img = cv2.GaussianBlur(there.astype(np.float32), (0, 0), 4)
+        _, warp = cv2.findTransformECC(tmpl, img, warp, cv2.MOTION_AFFINE,
+                                       (cv2.TERM_CRITERIA_EPS | cv2.TERM_CRITERIA_COUNT, 200, 1e-6), None, 5)
+        moved = cv2.warpAffine(src, warp, (W, H), flags=cv2.INTER_CUBIC | cv2.WARP_INVERSE_MAP,
+                               borderMode=cv2.BORDER_REPLICATE)
+        fit = cv2.warpAffine(there, warp, (W, H), flags=cv2.INTER_NEAREST | cv2.WARP_INVERSE_MAP)
+        iou = (fit & here).sum() / max((fit | here).sum(), 1)
+        al = cv2.GaussianBlur(grown(here * 255, GROW).astype(np.float32) / 255, (0, 0), FEATHER)[..., None]
+        out = moved * al + out * (1 - al)
+        moved_any = True
+        print(f"{clip} {name}: from {other} at {of}, scale {k:.3f}, shift ({warp[0, 2]:+.1f}, {warp[1, 2]:+.1f}) px, "
+              f"outlines overlap {iou:.3f} after the move")
+    assert moved_any, f"{clip}: nobody in both {clip} at {first} and {other} at {of}"
+    dest = ROOT / "assets/gen/stills" / item / f"{item}_follow{other}.png"
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    cv2.imwrite(str(dest), cv2.resize(out.round().astype(np.uint8), (W, 1072), interpolation=cv2.INTER_AREA))
+    print(f"{clip} key {first}: {dest.relative_to(ROOT)}")
+
+
 def own(clip, seeds):
     """config/hybrid.json "own_matte" (51f; human interventions 43): where LTX draws the person a little off Blender's
     outline (51f: her arm lower, her body further left), a mask of Blender's people alone slices LTX's person, a straight
@@ -863,7 +917,7 @@ def _comp(clip, seeds, mix, beauty):
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument("step", choices=["prep", "plan", "comp", "merge", "warp", "own"])
+    ap.add_argument("step", choices=["prep", "plan", "comp", "merge", "warp", "own", "follow"])
     ap.add_argument("clip", nargs="*")
     ap.add_argument("--mix", help="comp: one seed per segment, in order")
     ap.add_argument("--seeds", default="100,101")
@@ -875,6 +929,8 @@ def main():
         plan(a.clip)
     elif a.step == "warp":
         warp(a.clip[0])
+    elif a.step == "follow":
+        follow(a.clip[0])
     elif a.step == "own":
         for clip in a.clip:
             own(clip, [int(x) for x in a.seeds.split(",")])

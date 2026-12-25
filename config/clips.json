@@ -731,8 +731,31 @@
    "comp": "hyb_51f",
    "shot": "51f",
    "start": 201,
-   "frames": 129,
-   "shot_frames": 125,
+   "frames": 41,
+   "shot_frames": 41,
+   "depth": "assets/gen/blender/m4/hybrid/51f/depth",
+   "mask": "assets/gen/blender/m4/hybrid/51f/people",
+   "first_strength": 1.0,
+   "guide_strength": 1.0,
+   "ic_strength": 1.0,
+   "camera": "A shot in a late-1950s supper club during the act, photographed on 1950s three-strip color film. ",
+   "prompt": "Seen from behind over her right shoulder, a woman in an ivory dinner jacket holds her right arm out before her, a gold pocket watch on its chain swinging slowly from side to side below her hand, in front of a small black spherical machine with a round glass lens; the camera moves slowly forward past her shoulder toward the lens. Her hair and clothes stay the same throughout.",
+   "still_sentence": "Her face stays turned away from the camera.",
+   "for": "51f: the hybrid (config/hybrid.json; production log 101)",
+   "keys": [
+    {
+     "comp": "hyb_51f_k241",
+     "frame_idx": 40,
+     "strength": 1.0
+    }
+   ]
+  },
+  "hyb_51f_p2": {
+   "comp": "hyb_51f_k241",
+   "shot": "51f",
+   "start": 241,
+   "frames": 89,
+   "shot_frames": 85,
    "depth": "assets/gen/blender/m4/hybrid/51f/depth",
    "mask": "assets/gen/blender/m4/hybrid/51f/people",
    "first_strength": 1.0,

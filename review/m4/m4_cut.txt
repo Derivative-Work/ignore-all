@@ -55,7 +55,7 @@
 5:12.83   52 B    62 f  M3 preview (Codex), 640x360, the new tangerines: scratch/v1/motion_r5
 5:15.42   53 P    25 f  M3 preview, 640x360 (GPU): scratch/m3motion_r5
 5:16.46   54 B   300 f  M4 hybrid, take s102: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/54/s102
-5:28.96   55 B   112 f  M4 hybrid, take s100: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/55/s100
+5:28.96   55 B   112 f  M4 hybrid, take s105: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3): assets/gen/m4/hybrid/55/s105
 5:33.62   56 K    48 f  Cut to black mid-word; silence
 5:35.62   57 R   480 f  a card: not built yet
 5:55.62   59 K   360 f  a card: not built yet

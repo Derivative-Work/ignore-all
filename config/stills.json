@@ -2132,6 +2132,28 @@
    ],
    "subject": "On the stage of a late-1950s supper club, the deep red velvet curtain and the band in silhouette behind her, the woman of image 1, the same face: a woman of about forty-five with a long narrow face, a high forehead, a strong slightly crooked aquiline nose, deep-set grey eyes, thin arched brows and a small mole on her left cheek, chestnut hair in short sculpted waves swept off her forehead, the same ivory dinner jacket with a black satin shawl collar over a black silk blouse buttoned to the throat, with black trousers, seen from the thighs up in a three-quarter view, turned to her left toward something just beside her, her right arm held out before her at the height of her chest, the fine chain of a gold pocket watch wound twice round her fingers and the watch hanging still below her hand, her left hand at her side; a hypnotist's steady, intent gaze, her lips closed, about to sing",
    "_why": "m4_51sw at denoise 0.8, not 0.9 (production log 114): through the wider mask seven of its eight stills lost the watch held out toward the probe, which the human chose for this cut (human interventions 41); less noise keeps more of the stand-in's raised arm."
+  },
+  "hyb_51f_k241": {
+   "stage": "hybrid_key",
+   "style": "film",
+   "size": [
+    1920,
+    1080
+   ],
+   "seeds": [
+    100,
+    101,
+    102
+   ],
+   "init": "assets/gen/blender/m4/hybrid/51f/beauty/51f_241.png",
+   "mask": "assets/gen/stills/m4_masks/hyb_51f_241_near.png",
+   "denoise": 0.75,
+   "refs": [
+    "hyp_a",
+    "hyb_51f"
+   ],
+   "subject": "In a dark supper club on the stage before a red velvet curtain, the band in silhouette behind, the same woman in the same place and the same pose, seen from behind over her right shoulder: the woman of image 1, with the same chestnut-red hair in short sculpted waves, in an ivory dinner jacket with three small black buttons near the cuff, her right arm held out before her in the jacket's sleeve, which reaches to her wrist, her bare, fair hand with red period nails closed round the chain of a gold pocket watch that hangs below it; her other arm down at her side, out of view; her face turned away from us, only the edge of her cheek showing; image 2 is the same scene a moment earlier, and everyone wears exactly the same clothes, stoles and jewellery and has the same face and hair as there; real people photographed in the room, natural faces, hair and hands, real cloth, warm living skin catching the lamplight",
+   "for": "51f: the hybrid (config/hybrid.json; production log 101)"
   }
  }
 }
