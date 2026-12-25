@@ -531,3 +531,17 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   - The pocket watch should be seen reflected in the probe's glass where it swings in front of it (to be found: which
     shots, and why Blender's render does not show it now).
   - 55 and the soft edges (question 55) were not named; the upscale test is not asked for.
+
+## 46. 2026-12-25 — The watch cut's hypnotist looks rendered, in the glass and out of it
+
+- **Said:** "the watch shot is now showing a very rendered-looking hypnotist -- did you run it through the generation
+  layer yet", then, while the agent was answering: "it's not just that: she also looks CG outside of the reflection"
+- **On:** `review/m4/n45_fixes_ab.mp4`, `review/m4/m4_cut_51to55_1080p.mp4` and `review/m4/51f_reflection.jpg`
+  (production log 121).
+- **Read as:**
+  - Her reflection in the probe's new glass window (decisions 46) is Blender's stand-in, never generated: the composite
+    lays the generated woman only inside her direct outline. Sharp in the clear window: her sleeve and hand from about
+    280, her whole figure and face at 325 (`review/m4/51f_standin_in_glass.jpg`). The agent had checked only to 320.
+  - Her direct view is generated, but from keys drawn too close to the render (denoise 0.75 over Blender's frame, the
+    near tier): waxy skin, the stand-in's smooth shading and the jacket's fleck kept (`scratch/n45/keys_cg.jpg`,
+    `cg_230.jpg`, `cg_265.jpg`); the carry, smoother than LTX's own frames, shows it more.
