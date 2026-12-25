@@ -1,6 +1,6 @@
 """Refine picked M4 SAM tracks into straight foreground and opacity, then compare on the edit plates.
 
-timeout 1800 scripts/capped.sh 18 .venv/bin/python -I scripts/codex_matte.py 7 8 47 50
+timeout 1800 scripts/capped.sh 18 .venv/bin/python -I scripts/codex_matte.py 47 8 51 4 7 12 15 23 36
 """
 import sys
 sys.dont_write_bytecode = True
@@ -9,6 +9,7 @@ for key in ('OPENBLAS_NUM_THREADS', 'OMP_NUM_THREADS', 'MKL_NUM_THREADS', 'NUMEX
     os.environ[key] = '1'
 
 import argparse
+import hashlib
 import json
 import resource
 import time
@@ -25,7 +26,29 @@ import m4_composite as comp
 ROOT = comp.ROOT
 OUT = ROOT / 'assets/gen/m4/matte'
 REVIEW = ROOT / 'review/m4'
-SHOTS = '7 8 47 50 4 12 15 23 29 36'.split()
+SHOTS = '47 8 51 4 7 12 15 23 36'.split()
+UNCHANGED = ('29', '50')  # Available by explicit request only.
+# The wide redraws reuse some stems. Bind every authored correction and
+# crop to the video itself. A numeric key is an original (narrow) profile.
+PROFILES = {
+    'cf57a6c133eb8cbee935': '47w', 'b0e12ebe9b5b91c468b1': '8w',
+    'bcabecb05d135aaebc97': '51w', '964dafff0635b63aa01d': '4w',
+    'd3e768733ba98a7753a1': '7w', '4a42780aa267c2f980b9': '12w',
+    'ea9935f9ec3e86f15ece': '15w', 'e5c23e8b4e1004cef9e5': '23w',
+    'c790caefee7cd5602a1d': '36w',
+    '82abd0bb5dc1ffb24814': '29', '17c9332f8fb289b10fbb': '29',
+    '9152c7f31f8294939f88': '50',
+    '2f5c39235b614f63bfc6': '47', '52d423967d07bd7afaef': '8',
+    'ab018bf2a866808a8f5f': '4', '82caf394a9251801afe7': '7',
+    '08a0fd8c2e28d9c2f408': '12', 'bc746e107fac5f68a1ee': '15',
+    'ed530c87854740717238': '23', 'ed70f67e3e501b856267': '36',
+}
+
+
+def fingerprint(path):
+    return hashlib.sha256(path.read_bytes()).hexdigest()
+
+
 cv.setNumThreads(1)
 cv.ocl.setUseOpenCL(False)
 cv.setRNGSeed(json.loads((ROOT / 'config/seeds.json').read_text())['main'])
@@ -81,9 +104,11 @@ def last(mask):
     return mask.shape[1] - 1 - np.argmax(mask[:, ::-1], axis=1)
 
 
-def anchor(s, im, m, x0, y0):
+def anchor(s, im, m, x0, y0, i):
     """Repair ownership before building the narrow trimap. Coordinates are in the raw take."""
     y, x = np.ogrid[y0:y0+m.shape[0], x0:x0+m.shape[1]]
+    if s.endswith('w'):
+        return wide_anchor(s, im, m, x0, y0, i)
     m = close(m, 3, 60)
     if m[-8].any():
         m[-5:] = m[-6]
@@ -148,6 +173,351 @@ def anchor(s, im, m, x0, y0):
         left = np.median(np.argmax(m[547-y0:556-y0], axis=1))+x0
         m[(y >= 552) & (y < 615) & (x >= left + (y-552)*.10) & (x < 706)] = 1
     return m
+
+
+NOTES = {
+    '47w': 'seal card seams, interpolate collar against player and dark trouser edge',
+    '8w': 'follow fingers and shadowed sleeve buttons against curtain, keep both arm gaps open',
+    '51w': 'isolate gold links over black, track dial, interpolate across bow on free hand (35-105)',
+    '4w': 'trace hands at bottom crop and reject black player beside sleeve',
+    '7w': 'recover hand over music stand (10-19), unmix sleeve by luminance and continue dark leg across player',
+    '12w': 'local trimap for moving limbs, curtain gaps and shoe tips at 69-77 and 103-107',
+    '15w': 'local and temporal hair and shoulder edges',
+    '23w': 'seal envelope seams and interpolate dark leg where it merges with player',
+    '36w': 'recover fingertips over microphone, span wrist dropout at 15-69 using skin from 68',
+}
+
+
+def wide_anchor(s, im, sam, x0, y0, i):
+    """Corrections for the wide takes only, in native take coordinates."""
+    m = close(sam, 3, 50)
+    y, x = np.ogrid[y0:y0+m.shape[0], x0:x0+m.shape[1]]
+    g, red = im[..., 1], im[..., 2]
+    if s == '47w':
+        # Both forearms are in front of the jacket. Fill prop seams inside
+        # their span without widening or trimming the outside of either elbow.
+        solid = close(m, 7, 4200)
+        zone = (y >= 166) & (y <= 392)
+        m = np.where(zone, solid, m)
+        m[(y >= 231) & (y < 352) & (x >= 370) & (x <= 518)] = 1
+        # The bow and the black collar merge on screen left for a short time.
+        if 35 <= i <= 82:
+            height = np.argmax(g[191-y0:222-y0, 394-x0] > 72)+191
+            edge = 396 + .60*(203-y)
+            collar = (y >= 181) & (y < height) & (x <= 411) & (x >= 379)
+            m[collar] = (x >= edge)[collar]
+        # Below the hem SAM wanders along black-on-black. Carry the smooth
+        # taper from the visible hem to the lower crop, preserving its sway.
+        r = np.median(last(m)[567-y0:580-y0])+x0
+        right = np.interp(y, [564, 590, 660, 720], [r+1, r-1, 508, 505])
+        left = np.interp(y, [665, 700, 720], [371, 373, 374])
+        m[(y >= 564) & (x >= 455)] = (x <= right)[(y >= 564) & (x >= 455)]
+        m[(y >= 670) & (x < 455)] = (x >= left)[(y >= 670) & (x < 455)]
+    if s == '8w':
+        # Unlike the old take, both sleeves and wrists are present.
+        # Skin, ivory fabric and dark buttons all differ from saturated red.
+        near = cv.dilate(m, disc(23)) > 0
+        zone = near & (y >= 346) & (y < 530) & (x >= 492)
+        m[zone & ((g > 31) | (red < 39))] = 1
+        m = close(m, 3, 70)
+    if s == '51w':
+        # Small isolated prop detections appear beside the real links.
+        # Their entire hanging region is estimated explicitly below.
+        hand = (y > 225) & (y < 318) & (x > 542)
+        m[hand & (g > 74) & (cv.dilate(m, disc(11)) > 0)] = 1
+        m = close(m, 3, 90)
+        m[(x > 554) & (y > 326) & (y < 518) & (g < 40)] = 0
+        # Keep the second hand, including its separate fingertips.
+        skin = (y >= 537) & (y < 670) & (x >= 516) & (x < 586)
+        m[skin & (g > 70) & (red > 115)] = 1
+        if 35 <= i <= 105:
+            bridge_bow(im, m, x0, y0)
+        # The left trouser leg merges into the black player for most of
+        # its height. Derive the fall of the cloth from the last lit rows.
+        hip = np.median(np.argmax(m[550-y0:560-y0], axis=1))+x0
+        zone = (x < 402) & (y >= 560)
+        m[zone] = (x >= hip-.068*(y-555))[zone]
+        # Reject the isolated prop dots on the black suit. Only the dial,
+        # chain and hand are allowed to break away from the main component.
+        _, labels, stats, _ = cv.connectedComponentsWithStats(m)
+        m[stats[labels, cv.CC_STAT_AREA] < 120] = 0
+    if s == '4w':
+        # Solid satin and trousers up to the inner side of the hanging
+        # hand. A black stand-in from the room reaches the opposite side.
+        lit = (g > 42) & (x > 885) & (x < 1037) & (m > 0)
+        right = ndi.median_filter(last(lit), 3)[:, None]+x0
+        hem = (y >= 632) & (x > 900)
+        m[hem] = (x <= right)[hem]
+        m[(y >= 598) & (x >= 802) & (x <= 934)] = 1
+        fingers = (x < 800) & (y > 640)
+        m[fingers & (g > 91) & (red > 154)] = 1
+        curtain = (x >= 774) & (red > 115) & (red > 2.27*g) & (g < 85)
+        m[fingers & curtain] = 0
+        m[fingers & (g < 22) & (red < 55) & (x < 783)] = 0
+    if s == '7w':
+        # In the take the bassist touches the trousers immediately under the
+        # hand. Follow the straight seam down to the part clear of the bass.
+        right = np.interp(y, [323, 338, 385], [928, 929, 931])
+        zone = (y > 323) & (y < 385) & (x > 917)
+        m[zone] = (x <= right)[zone]
+        # The glint on the cable is fixed to the floor, past the shoe.
+        m[(y >= 485) | ((y >= 478) & (x > 912))] = 0
+        if 13 <= i <= 19:
+            hand = (x < 845) & (y > 166) & (y < 246)
+            m[hand & (g > 120) & (red > 210)] = 1
+            m[hand & (x <= 823)] = 0
+    if s == '23w':
+        solid = close(m, 7, 3200)
+        m = np.where((y >= 225) & (y < 391), solid, m)
+        m[(x > 299) & (x < 470) & (y >= 246) & (y < 385)] = 1
+        # The leg edge disappears into a moving black silhouette.
+        zone = (x > 425) & (y > 560)
+        m[zone] = (x <= np.interp(y, [560, 605, 720], [479, 477, 480]))[zone]
+    if s == '12w':
+        # Keep the slits of curtain clear when the elbows come in.
+        sleeve = (y > 218) & (y < 357) & (x < 752)
+        m[sleeve & (g < 39) & (red > 81) & (red > 3.6*g)] = 0
+        # A fast black toe separates from the bare ankle as it swings
+        # across the board and again over a brass ring. Stay inside the
+        # measured sweep. Only include the dark shoe, not the floor.
+        shoe = {
+            69: (672, 440, 706, 454), 70: (680, 446, 720, 461),
+            71: (698, 449, 746, 467), 72: (713, 455, 757, 471),
+            73: (727, 459, 771, 475), 74: (746, 469, 796, 487),
+            75: (765, 480, 807, 505), 76: (774, 493, 814, 522),
+            77: (776, 513, 813, 546),
+            103: (641, 533, 665, 559), 107: (687, 613, 711, 629),
+        }
+        if i in shoe:
+            l, top, end, btm = shoe[i]
+            toe = ((x-(l+end)/2)/((end-l)/2))**2 + ((y-(top+btm)/2)/((btm-top)/2))**2
+            m[(toe < 1) & (red < 32) & (cv.dilate(m, disc(41)) > 0)] = 1
+            m = close(m, 5, 50)
+        # In the three lowest-contrast frames the dark sole and its
+        # shadow are contiguous. Use the ankle and toe marks instead.
+        outlines = {
+            104: [(640,538), (652,546), (668,551), (675,564), (676,573),
+                  (666,569), (651,557), (640,546)],
+            105: [(646,555), (663,563), (677,573), (684,583), (680,590),
+                  (666,584), (655,574)],
+            106: [(656,572), (679,579), (691,596), (704,605), (702,612),
+                  (685,612), (672,599)],
+        }
+        if i in outlines:
+            cv.fillPoly(m, [np.int32(outlines[i])-[x0,y0]], 1)
+    if s == '36w':
+        # Do not promote a narrow strip of the microphone or its cable
+        # between the palm and the stand. The raised hand is solved below.
+        if i <= 16 or 66 <= i <= 69:
+            # A vertical line on the original stand crosses the palm,
+            # then turns into a light glint across the black cuff. Require
+            # matching skin or satin on both sides of the narrow streak.
+            patch = im[292-y0:355-y0, 601-x0:629-x0]
+            yy, xx = np.ogrid[292:355, 601:629]
+            if i <= 10:
+                clean = cv.morphologyEx(patch, cv.MORPH_CLOSE, np.ones((1, 5), np.uint8))
+                use = (xx >= 607) & (xx <= 612) & (yy >= 310)
+                use &= (clean[..., 1] > 109) & (clean[..., 2] > 134)
+            else:
+                clean = cv.morphologyEx(patch, cv.MORPH_OPEN, np.ones((1, 7), np.uint8))
+                use = (xx >= 612) & (xx <= 620) & (clean[..., 1] < 44) & (patch[..., 1] < 113)
+            patch[use] = clean[use]
+        m[(x <= 604) & (y <= 368)] = 0
+        if 15 <= i <= 69:
+            m[(x < 621) & (y < 311)] = 0
+        arm = (x > 606) & (x < 635) & (y < 312) & (y >= 281)
+        m[arm & (g < 49) & (red < 70)] = 1
+        if 15 <= i <= 69:
+            m[(x <= 616) & (y <= 309) & (y >= 269) & (g > 63)] = 0
+    if m[-8].any():
+        m[-4:] = m[-5]
+    return m
+
+
+def stand_crossing(t, i, a):
+    """Recover the very blurred hand crossing the black music stand in 7."""
+    if not 10 <= i <= 19:
+        return
+    # Measured wrist positions and vertical motion envelope of the sweep.
+    top, bottom, end = [
+        (252,282,835), (243,274,831), (232,263,829), (220,249,826),
+        (209,236,829), (202,229,832), (194,219,836), (191,215,839),
+        (179,204,844), (175,203,846)][i-10]
+    r = np.s_[top-t.y:bottom-t.y, 794-t.x:end-t.x]
+    c = t.ims[i][r].astype(np.float32)
+    bg = t.ims[6][r].astype(np.float32)
+    _, g, red = cv.split(c)
+    # Recover the translucent pink blur on black and the much less
+    # contrasted movement on red separately. Exclude the fixed stand.
+    light = unit((red-bg[..., 2]-10)/195) * unit((red-g-19)/46)
+    skin = unit((g-79)/69)*unit((red-175)/42)
+    key = blur(np.maximum(light, skin), .78)
+    yy, xx = np.indices(key.shape)
+    w = unit(np.minimum(yy, len(key)-yy)/3)*unit((end-794-xx)/3)
+    if 14 <= i <= 17:
+        # The pale wrist is still visible to the right of the stand. The
+        # green channel separates it from the similarly bright red curtain.
+        gain = g-bg[..., 1]
+        wrist = unit((g-87)/48)*unit((red-140)/59)*unit((gain+3)/20)
+        wrist *= unit((xx+794-817)/4)
+        key = np.maximum(key, blur(wrist, .91))
+    # On the rise, the hand sweeps up out of the stand. Keep the black
+    # cuff and reject glints from the stationary microphone to its left.
+    if i >= 15:
+        start, seam = [(819, 224), (821, 217), (828, 209),
+                       (830, 201), (831, 198)][i-15]
+        w *= unit((xx+794-start)/3)*unit((seam-yy-top)/4)
+        key = np.maximum(key, a[r]*.92)
+    elif i < 13:
+        key = np.maximum(key, a[r]*.80)
+    else:
+        key = np.maximum(key, a[r]*.88*unit((xx+794-817)/4))
+        # Motion trails over the stand are much darker than on the red.
+        key = np.maximum(key, blur(light, 2.05)*.88)
+    a[r] += w*(key-a[r])
+    mix = w*unit((1-key)*1.9)
+    if 14 <= i <= 17:
+        # Keep opaque satin where the recovered wrist meets the cuff.
+        start = [824, 825, 827, 831][i-14]
+        satin = unit((xx+794-start)/2)*unit((128-red)/56)
+        bridge = cv.morphologyEx(a, cv.MORPH_CLOSE, np.ones((1, 9), np.uint8))[r]
+        a[r] += satin*(bridge-a[r])
+        mix *= 1-satin
+    t.work[i][r] = byte(c + mix[..., None]*(np.float32([133,157,242])-c))
+
+
+def microphone_hand(t, i):
+    """Use the exposed curtain as a reference above the right mic bracket.
+    The grip stays behind the yoke. There are only a few visible skin pixels
+    between its outer edge and the band, sometimes completely erased.
+    """
+    r = np.s_[241-t.y:311-t.y, 603-t.x:641-t.x]
+    im = t.work[i][r]
+    c = im.astype(np.float32)
+    y, x = np.mgrid[241:311, 603:641].astype(np.float32)
+    bg = t.ims[81][r].astype(np.float32)
+    # Highlights on the nails and the darker, rolled-under fingertips
+    # both move in front of red. Keep the original microphone out.
+    diff = np.maximum(c[..., 1]-bg[..., 1], (bg[..., 2]-c[..., 2])*.72)
+    tips = (y <= 270) & (x >= 609) & (x < 635)
+    key = unit((diff-14)/32) * tips
+    key *= unit((c[..., 2]-c[..., 1]-13)/21)
+    bright = (c[..., 1] > 150) & tips
+    key *= cv.dilate(bright.astype(np.float32), disc(17))
+    key = blur(cv.morphologyEx(key, cv.MORPH_CLOSE, disc(3)), .68)
+    m = t.masks[i][r]
+    m[tips] = key[tips] > .38
+    if 15 <= i <= 69:
+        # Track the cuff's top and use an exposed strip from take frame 68
+        # on the narrow, right side of the yoke. Leave intact skin alone.
+        cuff = 280+np.argmax((c[39:, 15:26, 1] < 53).sum(1)>2)
+        side = np.interp(i, [15,17,20,25,30,60,64,66,67,69],
+                         [627,626,623,622,621,621,622,624,628,629])
+        v = unit((y-270)/(cuff-270))
+        left = 617 - 1.6*unit((277-y)/7)
+        right = side + (y-272)*.035 - .65*np.sin(v*np.pi)
+        u = unit((x-left)/(right-left))
+        src = np.stack((623+7*u-t.x, 284+10*v-t.y), axis=-1)
+        wrist = warp(t.ims[68], src.astype(np.float32)).astype(np.float32)
+        wrist *= (.71+.29*u)[..., None]
+        use = (x > left) & (x <= right) & (y >= 270) & (y < cuff)
+        if i in (15, 16, 68, 69):
+            use &= (y >= 277) & (x >= 620)
+        w = use * unit((171-c[..., 1])/32) * unit((c[..., 1]-50)/32)
+        im[:] = byte(c+(w[..., None]*(wrist-c)))
+        m[use] = 1
+        # A three-pixel strip of wrist can have no interior in a standard
+        # trimap. Keep a solid centre beside the mic and soften the joins.
+        if 17 <= i <= 67:
+            tips |= use
+            key[use] = (unit((right+.7-x)/1.5)*unit((x-left)/1.4))[use]
+            join = (x >= 613) & (x <= right+2) & (y >= 267) & (y <= 274)
+            joined = cv.morphologyEx(key, cv.MORPH_CLOSE, disc(5))
+            key[join] = blur(joined, .72)[join]
+            tips |= join
+    return r, tips, key
+
+
+def bridge_bow(im, m, x0, y0):
+    """The musician's bow cuts across about ten rows of the hanging hand.
+    Interpolate between intact rows at equal distances from the skin edge.
+    """
+    src = im[603-y0:627-y0, 548-x0:595-x0]
+    right = last(src[..., 1] > 99)
+    top, bot = np.median(right[:3]), np.median(right[-3:])
+    cols = np.arange(src.shape[1], dtype=np.float32)
+    for k in range(3, 21):
+        w = (k-2)/19
+        edge = top + w*(bot-top) + 1.2*4*w*(1-w)
+        if edge < 20:
+            continue
+        dx = cols-edge
+        upper = sample(src, np.column_stack([dx+top, np.full_like(dx, 2)]))
+        lower = sample(src, np.column_stack([dx+bot, np.full_like(dx, 21)]))
+        mix = unit((cols-16)/4)*min(1, (k-2)/3, (21-k)/3)
+        mix *= unit((6-dx)/3)
+        line = src[k]
+        line[:] = byte(line+mix[:, None]*((1-w)*upper+w*lower-line))
+        m[603-y0+k, 548-x0:595-x0] |= (dx <= 0) & (cols >= 16)
+
+
+def chain_key(t, i):
+    """A tracked dial, and a light key restricted to the suspended links.
+    There is no five-pixel-wide solid sample inside a three-pixel chain.
+    """
+    x0, y0 = 552, 250
+    rect = np.s_[y0-t.y:535-t.y, x0-t.x:665-t.x]
+    im = t.ims[i][rect].astype(np.float32)
+    g, r = im[..., 1], im[..., 2]
+    # The watch face is the largest near-white object in this part of the take.
+    _, _, stats, centres = cv.connectedComponentsWithStats((g[153:, 12:] > 212).astype(np.uint8))
+    obj = 1 + stats[1:, cv.CC_STAT_AREA].argmax()
+    cx, cy = centres[obj] + [12, 153]
+    yy, xx = np.indices(g.shape, dtype=np.float32)
+    palm = np.flatnonzero((g[:96, 16:96] > 65).sum(axis=1) > 34)[-1]
+    d = np.hypot(xx-cx, yy-cy)
+    zone = (xx >= 15) & (yy >= palm+2) & (yy <= cy+29)
+    zone |= d < 28
+    # Gold over the near-black band. Reject red curtain and codec noise.
+    light = unit((g-9)/188) * unit((g-.38*r+7)/22)
+    bright = cv.dilate(light, disc(3))
+    core = blur((g > 92).astype(np.float32), .85)
+    key = np.maximum(.91*light+.09*bright, unit((core-.10)/.67))
+    key = np.maximum(key, unit((np.minimum(r, g*1.5)-12)/240))
+    # A narrow wedge of curtain passes behind the rim on the swing.
+    # Isolate the metal above the dial, then end the key at the round case.
+    key *= unit((g-.47*r+4)/20)
+    key *= np.maximum(unit((cy-yy-20)/4), unit((25.1-d)/1.3))
+    key = np.maximum(key, unit((24.3-d)/1.8))
+    # The red curtain can enter the search rectangle as the player moves.
+    # A strand has a continuous path of highlights back to the watch.
+    metal = (zone & ((g > 130) | (d < 24))).astype(np.uint8)
+    _, groups = cv.connectedComponents(cv.dilate(metal, disc(7)))
+    keep = groups == groups[round(cy), round(cx)]
+    key[~keep] = 0
+    key[(xx+x0 > 638) & (yy < cy-28)] = 0
+    return rect, zone, key.astype(np.float32)
+
+
+def recover_gold(t, i, a, fg):
+    rect, zone, key = t.gold[i]
+    # Limit blur from the flow interpolation at subpixel glints. The temporal
+    # estimate can still damp small changes between neighbouring links.
+    opacity = a[rect]
+    opacity[zone] += .55*(key[zone]-opacity[zone])
+    c = t.ims[i][rect].astype(np.float32)
+    weight = opacity[..., None]
+    # Unmix against the dark surround. Use neighbouring lit metal as the
+    # prior for the very faint edge, preserving the dark marks on the dial.
+    support = (opacity > .86).astype(np.float32)
+    gold = blur(c*support[..., None], 1.6) / np.maximum(blur(support, 1.6)[..., None], .001)
+    gold[gold[..., 2] < 80] = [77, 182, 221]
+    reg = .06*(1-weight)**2
+    clean = (weight*c + reg*gold)/(weight**2+reg)
+    # The lower brass rim occasionally picks up the curtain's red as well.
+    rim = (c[..., 2] > 1.85*c[..., 1]) & (c[..., 2] > 115)
+    clean[rim] = .25*clean[rim] + .75*np.float32([17, 97, 156])
+    fg[rect][zone] = byte(clean[zone])
 
 
 def background(frames, masks):
@@ -252,6 +622,12 @@ def solve(s, im, m, room, x0, y0):
         sleeve = unit((sx-917)/8)*unit((sy-228)/7)*unit((298-sy)/10)
         key = blur(unit((raw[..., 1]-91)/133), .84)
         alpha += sleeve * (np.minimum(alpha, key) - alpha)
+    if s == '7w':
+        # The moving player exposes a narrow stripe of scarlet directly
+        # behind the elbow. Reject this second transition in the trimap.
+        sleeve = unit((sx-931)/6)*unit((sy-232)/10)*unit((285-sy)/9)
+        key = blur(unit((raw[..., 1]-55)/166), .62)
+        alpha += sleeve * (np.minimum(alpha, key)-alpha)
     if s == '23':
         # Keep the fine slit of lit curtain between the trouser legs open.
         slit = (sy > 610) & (sx > 378) & (sx < 404)
@@ -487,7 +863,16 @@ def uncover_47(t):
 class Take:
     def __init__(self, s, path, pool):
         self.s, self.path = s, path
+        self.digest = fingerprint(path)
+        self.profile = PROFILES.get(self.digest[:20])
+        if not self.profile or self.profile.rstrip('w') != s:
+            raise ValueError(f'No matching take profile for {path.stem} ({self.digest[:20]})')
         self.out = OUT / path.stem
+        record = self.out / 'meta.json'
+        if record.exists():
+            prior = json.loads(record.read_text()).get('sha256')
+            if prior != self.digest and (prior or self.profile.endswith('w')):
+                raise ValueError(f'Stale take under {self.out}')
         self.ltx = comp.is_ltx(path)
         mask = comp.load_matte(path.with_name(path.stem + '_matte.npz'))
         self.n, self.h, self.w = mask.shape
@@ -512,13 +897,13 @@ class Take:
 
     def prepare(self):
         self.work = [im.copy() for im in self.ims]
-        self.masks = list(self.pool.map(lambda i: anchor(self.s, self.work[i], self.sam[i],
-                                                         self.x, self.y), self.frames))
-        if self.s == '47':
+        self.masks = list(self.pool.map(lambda i: anchor(self.profile, self.work[i], self.sam[i],
+                                                         self.x, self.y, i), self.frames))
+        if self.profile == '47':
             uncover_47(self)
-        if self.s == '8':
+        if self.profile == '8':
             uncover_8(self)
-        if self.s == '29' and self.ltx:
+        if self.profile == '29' and self.ltx:
             # In profile SAM sometimes follows a fold into the satin lapel.
             # Find the first dark pixel after the striped marquee, then
             # continue the fabric through the entire width of the collar.
@@ -534,7 +919,7 @@ class Take:
                                                    (623, 405), (630, 428), (624, 442),
                                                    (610, 426), (551, 410), (531, 412)])
                                           - [self.x, self.y]], 1)
-        if self.s == '36':
+        if self.profile == '36':
             # Only the fingertips are visible on the left of the microphone
             # stand. The stand itself belongs to the plate, even inside her grip.
             tips = [(586,324,330), (583,324,333), (580,325,335),
@@ -543,26 +928,46 @@ class Take:
             for i, (x, y, bottom) in enumerate(tips, 80):
                 poly = [(x,y), (591,y+1), (592,bottom+1), (x+3,bottom), (x,y+5)]
                 cv.fillPoly(self.masks[i], [np.int32(poly)-[self.x,self.y]], 1)
+        if self.profile == '51w':
+            self.gold = [chain_key(self, i) for i in self.frames]
+        if self.profile == '36w':
+            self.grip = {i: microphone_hand(self, i) for i in range(15, 70)}
         self.room = None
-        if self.s != '12' and not (self.s == '29' and self.ltx):
+        if self.s != '12' and not (self.profile == '29' and self.ltx):
             self.room = background(self.ims, self.masks)
         # Follow the repaired sleeves and cheek, not the motion of the
         # occluder. Evaluation still uses untouched source intensities.
         self.guide = ([cv.cvtColor(im, cv.COLOR_BGR2GRAY) for im in self.work]
-                      if self.s in ('8', '47') else self.gray)
+                      if self.profile in ('8', '47', '51w', '36w') else self.gray)
 
     def estimate(self, i):
-        return solve(self.s, self.work[i], self.masks[i], self.room, self.x, self.y)
+        a, model = solve(self.profile, self.work[i], self.masks[i], self.room, self.x, self.y)
+        if self.profile == '51w':
+            rect, zone, key = self.gold[i]
+            a[rect][zone] = key[zone]
+        if self.profile == '7w':
+            stand_crossing(self, i, a)
+        if self.profile == '23w':
+            r = np.s_[631-self.y:, 384-self.x:398-self.x]
+            a[r] *= 1-blur(unit(self.ims[i][r][..., 2].astype(np.float32)/127), .55)
+        if self.profile == '36w' and i in self.grip:
+            rect, zone, key = self.grip[i]
+            a[rect][zone] = key[zone]
+        return a, model
 
     def plate(self, f):
         plate = comp.plate_frame(self.s, f)
         return (plate[8:712] if self.ltx else plate)[self.roi]
 
     def old(self, i):
-        if self.ltx and self.sam[i, -1].any():
+        # Current edit mirrors the top and bottom eight lines before eroding.
+        # All comparisons use the same native-size part as the saved matte.
+        if self.ltx and (self.sam[i, -1].any() or self.sam[i, 0].any()):
             m = close(self.sam[i], 11, 1500)
-            padded = cv.copyMakeBorder(m, 0, 8, 0, 0, cv.BORDER_CONSTANT)
-            return blur(cv.erode(padded*255, np.ones((3, 3), np.uint8)), 1.5)[:-8]
+            if self.s == '7':
+                m = comp.legs_only(m.astype(bool), self.ims[i]).astype(np.uint8)
+            pad = cv.copyMakeBorder(m, 8, 8, 0, 0, cv.BORDER_REFLECT)
+            return blur(cv.erode(pad*255, np.ones((3, 3), np.uint8)), 1.5)[8:-8]
         return baseline(self.s, self.sam[i], self.ims[i])
 
     def flow(self, pair):
@@ -607,19 +1012,19 @@ class Take:
     def save(self, i):
         a = self.stabilize(i)
         fg = straight(self.work[i], a, self.spatial[i][1])
-        if self.s == '7':
+        if self.profile == '7':
             y, x = np.ogrid[self.y:self.y+a.shape[0], self.x:self.x+a.shape[1]]
             sleeve = unit((x-917)/8)*unit((y-228)/7)*unit((298-y)/10)
             w = sleeve * unit((1-a)*2.4)
             cloth = self.work[i][:, 908-self.x:916-self.x].mean(1)
             fg = byte(fg + w[..., None]*(cloth[:, None]-fg))
-        if self.s == '50':
+        if self.profile == '50':
             y, x = np.ogrid[self.y:self.y+a.shape[0], self.x:self.x+a.shape[1]]
             # For fractional skin, reduce residual poster colours. Match the
             # chroma of adjacent unoccluded fingers even across a printed line.
             w = unit((x-621)/17)*unit((y-358)/20)*unit((624-y)/12)*unit((.96-a)*1.8)
             fg = byte(fg + w[..., None] * (np.array([82, 123, 205], np.float32)-fg)*.78)
-        if self.s == '36':
+        if self.profile == '36':
             # Unmix the haze through which the left trouser leg vanishes.
             y = np.arange(self.y, self.y+len(a))[:, None]
             dark = unit((y-533)/45) * unit((1-a)*1.35)
@@ -633,11 +1038,29 @@ class Take:
                 c = tips.astype(np.float32)
                 skin = ref + .87*(c[..., 1:2]-146)
                 tips[:] = byte(.63*skin + .37*c)
-        if self.s == '8':
+        if self.profile == '8':
             y, x = np.ogrid[self.y:self.y+a.shape[0], self.x:self.x+a.shape[1]]
             cuff = (y > 350) & (y < 500) & ((x < 388) | (x > 530))
             spill = unit((37.-fg[..., 1])/23) * cuff * (1-a)
             fg[..., 2] = byte(fg[..., 2] * (1-spill))
+        if self.profile == '51w':
+            recover_gold(self, i, a, fg)
+        if self.profile == '36w' and i in self.grip:
+            rect, zone, key = self.grip[i]
+            raw = self.work[i][rect][zone].astype(np.float32)
+            # Preserve shadows on the fingertips while suppressing red spill.
+            skin = np.float32([125, 168, 222]) + (raw[:, 1:2]-168)*.76
+            fg[rect][zone] = byte(.54*skin+.46*raw)
+        if self.profile == '7w' and 10 <= i <= 19:
+            r = np.s_[172-self.y:285-self.y, :838-self.x]
+            w = unit((self.work[i][r][..., 2].astype(np.float32)-123)/96)*unit((1-a[r])*2)
+            fg[r] = byte(fg[r]+w[..., None]*(self.work[i][r].astype(np.float32)-fg[r]))
+        if self.profile == '7w':
+            r = np.s_[232-self.y:285-self.y, 931-self.x:956-self.x]
+            y, x = np.ogrid[232:285, 931:956]
+            w = unit((x-931)/6)*unit((y-232)/10)*unit((285-y)/9)*unit((1-a[r])*2)
+            cloth = self.ims[i][232-self.y:285-self.y, 926-self.x:932-self.x].mean(1)
+            fg[r] = byte(fg[r]+w[..., None]*(cloth[:, None]-fg[r]))
         # The palette excludes green. Bound codec speckle and any hue overshoot.
         fg[..., 1] = np.minimum(fg[..., 1], np.maximum(fg[..., 0], fg[..., 2]))
         mask = byte(a*255)
@@ -733,7 +1156,7 @@ def contamination(t, f, masks):
     # Also report 8 away from the cuff repairs. At the former cut through
     # the sleeve the old two-colour model doesn't account for black satin.
     selections = [ok]
-    if t.s == '8':
+    if t.profile == '8':
         cuffs = (yy+t.y >= 340) & (yy+t.y < 510) & ((xx+t.x < 390) | (xx+t.x >= 510))
         selections.append(ok & ~cuffs)
     covered = [sel & (frac < .1) for sel in selections]
@@ -749,12 +1172,36 @@ def contamination(t, f, masks):
     return np.ravel(result)
 
 
+def chain_metrics(t, masks, lo, hi):
+    """Measure the exposed strands below the loop and above the watch.
+    Integrated opacity is independent of the chain's horizontal swing.
+    """
+    patch = np.s_[363-t.y:409-t.y, 570-t.x:637-t.x]
+    widths = np.array([m[patch].sum(axis=1).mean(axis=0)/255 for m in masks[lo:hi+1]])
+    changes = np.abs(np.diff(widths, axis=0)).mean(axis=0)
+
+    def connected(m):
+        # Check the dial belongs to the hand component on every native frame,
+        # including the unused tail. Both boxes stay inside the subject ROI.
+        _, ids = cv.connectedComponents((m[..., 2] >= 128).astype(np.uint8))
+        dial = ids[445-t.y:531-t.y, 573-t.x:651-t.x]
+        body = ids[329-t.y, 431-t.x]
+        return bool(body and np.count_nonzero(dial == body) > 800)
+
+    keys = ('sam', 'edit', 'new')
+    return dict(mean_total_width_px=dict(zip(keys, widths.mean(axis=0))),
+                mean_absolute_width_change_px=dict(zip(keys, changes)),
+                dial_connected_frames=sum(t.pool.map(connected, masks)))
+
+
 def measure(t):
     masks = list(t.pool.map(lambda i: cv.merge([255*t.sam[i], t.old(i),
                                               cv.imread(str(t.filenames(i)[0]), 0)[t.roi]]), t.frames))
     # Follow consecutive native frames through the last one used, including
     # LongCat frames between adjacent samples of the 24 fps edit.
     lo, hi = min(t.edit.values()), max(t.edit.values())
+    if t.profile == '51w':
+        t.chain = chain_metrics(t, masks, lo, hi)
     flick = np.sum(list(t.pool.map(lambda i: flicker(t, i, masks), range(lo+1, hi+1))), axis=0)
     spill = np.sum(list(t.pool.map(lambda f: contamination(t, f, masks), t.edit)), axis=0)
     return np.concatenate([flick, spill[:8]]), spill[8:]
@@ -771,6 +1218,31 @@ def metrics(stats):
 # Shot frames (1-based), crop centres and widths in take space. Each row
 # contains two matched comparisons. Titles live in the margins only.
 CROPS = {
+    '47w': [(20, (439,139,203), (382,317,206)),
+            (52, (439,304,285), (515,332,209)),
+            (100,(379,312,213), (465,289,212))],
+    '8w': [(60, (457,178,248), (372,407,238)),
+           (94, (481,167,228), (598,397,230)),
+           (140,(364,422,256), (565,417,248))],
+    '51w': [(87, (447,164,226), (421,324,223)),
+            (110,(582,301,179), (610,419,255)),
+            (117,(544,568,214), (594,460,170))],
+    '4w': [(5, (892,202,279), (761,605,219)),
+           (49, (889,216,303), (985,612,214)),
+           (78, (786,472,220), (977,458,211))],
+    '7w': [(15, (832,225,128), (900,159,130)),
+           (27, (842,200,110), (900,251,134)),
+           (73, (897,158,124), (915,300,142))],
+    '12w': [(15, (546,147,218), (554,320,202)),
+            (71, (545,315,184), (626,433,280)),
+            (96, (688,182,204), (813,324,159))],
+    '15w': [(10, (598,309,351), (437,519,222)),
+            (67, (606,309,358), (768,512,235))],
+    '23w': [(5, (396,154,231), (394,298,234)),
+            (32, (306,341,213), (464,341,216))],
+    '36w': [(17, (685,274,152), (612,298,126)),
+            (42, (615,282,120), (731,376,166)),
+            (69, (611,306,120), (692,275,126))],
     '7': [(12, (882, 213, 132), (858, 290, 131)),
           (37, (875, 220, 160), (893, 365, 147)),
           (73, (884, 210, 131), (906, 285, 127))],
@@ -802,7 +1274,7 @@ CROPS = {
 
 
 def comparison_rows(t):
-    key = '29_open' if t.s == '29' and t.ltx else t.s
+    key = '29_open' if t.profile == '29' and t.ltx else t.profile
     rows = []
     for f, *crops in CROPS[key]:
         i = t.edit[f]
@@ -812,7 +1284,8 @@ def comparison_rows(t):
         for dst, op, rgb in [(old, t.old(i), t.ims[i]), (new, a, fg)]:
             canvas = dst[8:712] if t.ltx else dst
             af = op.astype(np.float32)[..., None]/255
-            canvas[t.roi] = (canvas[t.roi]*(1-af) + rgb*af).astype(np.uint8)
+            mix = canvas[t.roi]*(1-af) + rgb*af
+            canvas[t.roi] = byte(mix) if dst is new else mix.astype(np.uint8)
         kind = 'LTX' if t.ltx else 'LongCat'
         row = np.full((552, 2058, 3), (22, 21, 23), np.uint8)
         for j, (cx, cy, side) in enumerate(crops):
@@ -854,15 +1327,19 @@ def process(s, path, pool):
               'bidirectional seven-frame DIS consensus and regularized straight-colour recovery')
     if s != '12' and not (s == '29' and t.ltx):
         method += ', robust temporal background from uncovered pixels'
-    if s == '8':
+    if t.profile == '8':
         method += ', curtain occlusions on cuffs filled from aligned take frames 184 and 23 (zero-based)'
-    if s == '47':
+    if t.profile == '47':
         method += ', cheek and shoulder occlusions filled from aligned take frames 21, 106 and 22 (zero-based)'
-    meta = dict(shot=s, take=str(path.relative_to(ROOT)), width=t.w, height=t.h,
+    if t.profile in NOTES:
+        method += ', ' + NOTES[t.profile]
+    meta = dict(shot=s, sha256=t.digest, profile=t.profile, take=str(path.relative_to(ROOT)), width=t.w, height=t.h,
                 frames=t.n, fps=24 if t.ltx else 25, y=8 if t.ltx else 0,
                 first_index=0, alpha='a_%04d.png gray uint8', foreground='fg_%04d.png straight BGR uint8 (OpenCV)',
                 method=method, evaluated_take_indices=[min(t.edit.values()), max(t.edit.values())],
                 metrics=metrics(stats), timing=timing)
+    if t.profile == '51w':
+        meta['chain'] = t.chain
     if extra.size:
         detail = metrics(np.concatenate([stats[:4], extra]))
         meta['outside_cuffs'] = {k: detail[k] for k in ('source_pct', 'spill_levels', 'spill_samples')}
@@ -880,7 +1357,12 @@ def complete(s):
         record = folder / 'meta.json'
         if not record.exists():
             return False
-        n = json.loads(record.read_text())['frames']
+        meta = json.loads(record.read_text())
+        digest = fingerprint(path)
+        legacy = s in UNCHANGED and 'sha256' not in meta and PROFILES.get(digest[:20]) == s
+        if not legacy and meta.get('sha256') != digest:
+            raise ValueError(f'Incompatible files under {folder}, separate them before rebuilding')
+        n = meta['frames']
         if not all((folder / f'{p}_{i:04d}.png').exists() for i in range(n) for p in ('a', 'fg')):
             return False
     return True
@@ -893,8 +1375,8 @@ def main():
     args = ap.parse_args()
     with ThreadPoolExecutor(7) as pool:
         for s in args.shots:
-            if s not in SHOTS:
-                ap.error(f'Expected a picked shot from {SHOTS}')
+            if s not in SHOTS and s not in UNCHANGED:
+                ap.error(f'Expected a picked shot from {SHOTS + list(UNCHANGED)}')
             if not args.review and complete(s):
                 print(f'{s}  already complete', flush=True)
                 continue

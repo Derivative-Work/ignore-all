@@ -10,3 +10,9 @@ same for her LTX takes' 8 rows).
   `hybrid_51f_s100.mp4` and `hybrid_51f_s100_full.mp4` from `review/m4/`. Made again with the fix: s100 is the pick.
 
 The other picked composites are made again when the next reel is cut; theirs move here first.
+
+Added in production log 117: the other picked composites, moved here before they were made again with the fix, each
+under `<clip>/<tag>/` with its review videos (`hybrid_<clip>_<tag>.mp4`, `_full.mp4`) beside it: 3 s100-carry, 5 s101,
+7 s100, 14 s100, 15a s102, 15b s102, 22 s103-carry, 25 m104-104, 32 s100, 33 s101, 35 m103-105-105-carry, 51a–51e s100,
+54 s100 and 55 s100. Inside the 12 rows at top and bottom the new frames match these exactly, except in 3's and 35's
+carried frames, whose motion blur reaches into those rows.

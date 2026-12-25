@@ -18,3 +18,8 @@ skip what exists, make new ones.
 
 29 and 50 keep their takes: 29's lip-sync still (`m4_29c`) was drawn through a generous mask from its composite, and 50's
 still through the wider mask is nearly the same picture as the old one.
+
+Added in production log 117: Codex's sheets of its mattes of the old takes (`review/mattes_<shot>.jpg` for 4, 7, 8, 12,
+15, 23, 36 and 47) and its report (`review/mattes_report.md`, which also covers 29 and 50), from `review/m4/`, so its
+run on the new takes writes new ones. `review/m4/mattes_29.jpg`, `mattes_50.jpg`, `mattes_before.jpg` and
+`mattes_ab.mp4` stay where they were.

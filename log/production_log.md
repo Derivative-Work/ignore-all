@@ -3119,3 +3119,77 @@ the left of the frame). Her elbow is missing." The agent had twice told them her
   from the wider masks. 29 and 50 keep theirs.
 - **Next:** Codex's mattes for the nine new picks (`review/m4/mattes_before_wide.jpg`: SAM's edges on 47, 8, 51 and
   36).
+
+## 117. 2026-12-24 — Codex's mattes for her wide-mask takes; the picked hybrids with their own edge rows
+
+- **Codex** (GPT-6.3 Astra, Extra High), resuming its matte session (m4_14), workspace sandbox, CPU only:
+  `scratch/codex/run_m4_17.sh`, 20:16 to 20:37.
+  - Brief `log/prompts/codex/m4_17_mattes_wide.md`, with `review/m4/mattes_before_wide.jpg` attached (SAM's edges on
+    47, 8, 51 and 36); answer verbatim in `log/codex/m4_17_mattes_wide_answer.md`.
+  - Before it ran, its old sheets and report moved to `archive/m4/her_narrow_masks/review/` (README).
+  - It changed `scripts/codex_matte.py` (+511 lines, now 1,396). Each authored repair and crop is now keyed to the
+    take's SHA-256 rather than its filename, since the new takes reuse old names. None of the old cuff, cheek, shoulder
+    or fingertip patches touch the new takes. New rules for the new takes:
+    - 47: seals the card fan's seams;
+    - 51: keys the watch and chain's gold against black, tracks the dial, and bridges the bow across her free hand at
+      take 35 to 105;
+    - 7: the hand over the stand at 10 to 19;
+    - 12: the shoe tips at 69 to 77 and 103 to 107;
+    - 36: drops the take's own stand and spans the wrist at 15 to 69 from frame 68.
+  - Command: `timeout 900 scripts/capped.sh 18 .venv/bin/python -I scripts/codex_matte.py 47 8 51 4 7 12 15 23 36`.
+  - Output: `assets/gen/m4/matte/<take>/` for the nine picks, 1,075 frames, 185 MB, plus `review/m4/mattes_<shot>.jpg`
+    and `review/m4/mattes_report.md`. Clean run 35.65 s, peak 2.2 GiB. 29's and 50's mattes untouched.
+  - Its run: 115 commands; 34.4 M input tokens (33.7 M cached), 84 k output.
+- **Codex's measurements** (edge flicker; background left inside her edge; SAM's composite → Codex's):
+
+  | Shot | Flicker % | Background left % |
+  | --- | --- | --- |
+  | 47 | 1.86 → 0.66 | 4.74 → 2.74 |
+  | 8 | 2.61 → 1.57 | 4.92 → 2.92 |
+  | 51 | 2.46 → 1.52 | 4.08 → 2.50 |
+  | 4 | 2.58 → 1.07 | 3.79 → 2.49 |
+  | 7 | 1.32 → 0.63 | 6.54 → 3.08 |
+  | 12 | 5.63 → 4.61 | 7.03 → 3.85 |
+  | 15 | 2.17 → 0.88 | 4.85 → 3.34 |
+  | 23 | 2.26 → 0.39 | 4.68 → 2.71 |
+  | 36 | 1.90 → 0.94 | 5.62 → 2.61 |
+  | All nine pooled | 2.61 → 1.48 | 5.06 → 2.94 |
+
+  - 47: her right elbow (screen left) averages 99.55% opacity over the shot, never under half.
+  - 51: the chain's summed width 18.44 → 8.35 px (SAM's halo gone); its change frame to frame 0.71 → 0.09 px; the dial
+    joined to her hand in all 205 take frames.
+  - Weak still, by Codex's account: 12's fast shoes and floor shadow; 7's blurred hand crossing the stand; a possible
+    thin seam at 36's wrist where the plate's microphone hides her grip.
+- **Checked by the agent:**
+  - The diff adds only `hashlib`. No new writes beyond `assets/gen/m4/matte/` and `review/m4/`; no network,
+    subprocesses, git, installs or deletes among its 115 commands.
+  - It reported no repository text acted on as an instruction.
+  - Its sheets of 47, 51, 36 and 8:
+    - 47's cards and both elbows clean;
+    - 51's chain without SAM's pale outline;
+    - 8's arm gaps open through the turn;
+    - 36's hand at the microphone, lost in SAM's matte, back, though pale and thin where it crosses the stand.
+- **The picked hybrids made again with their own edge rows** (production log 113), before her composites, since 7's
+  and 51's lie over them:
+  - The 18 old composites and review videos moved to `archive/m4/hybrid_edge_rows/` (README). The script overwrites
+    rather than skips.
+  - `scratch/hybrid_edge/run.sh` (log `scratch/hybrid_edge/run.log`), one clip at a time: `nice scripts/capped.sh 14
+    .venv/bin/python -I scripts/m4_hybrid.py comp <clip> --seeds <seed>`, or `--mix 104,104` for 25 and `--mix
+    103,105,105` for 35.
+    - Order: 7, 51a to 51e, 3, 5, 14, 15a, 15b, 22, 25, 32, 33, 35, 54 and 55. 51f was made with the fix in 113.
+    - 20:17 to 20:38. 18 to 38 s each, except 22's carry (538 s), 35's (152 s) and 25 (65 s). Peak RSS 5.4 GB (35).
+  - Against the old frames (every 7th): rows 12 to 1067 match exactly, except in 3's and 35's carried frames. There the
+    motion blur samples the rows that changed: 3 by at most 6 levels, 35 at its whips (frames 154 to 176 and 188 to
+    205) by up to 158 at the bottom edge. Side by side the two look the same (`scratch/hybrid_edge/35_172.jpg`).
+- **Her composites on Codex's mattes:**
+  - The nine picks' SAM composites and review videos moved to `archive/m4/comp_sam_mattes_wide/` (README).
+  - Remade one take at a time (`scratch/m4_comp117.sh`, log `scratch/m4_comp117.log`): `.venv/bin/python -I
+    scripts/m4_composite.py comp <shot> --seeds <seed> --takes <take>` for 47 s100, 8 s103, 51 s100, 4 s102, 7 s101,
+    12 s101, 15 s100, 23 s100 and 36 s102, each "Codex matte".
+  - 4 failed on the first pass: a child process read the loop's input and ate its line. Rerun with input from
+    `/dev/null`; the others' lines were whole.
+  - Checks (`scratch/m3rev/r4_check.py`): green, blue and flash transitions the same as on SAM's mattes. Green only
+    from the probe's LED; at most 3 flash transitions in any 24 frames (51's cuts).
+  - Whole frames: `review/m4/her_wide/comp_codex.jpg`, two frames of each. Her figure is whole in all nine, both arms
+    clear of her sides; 7's and 51's crowd cuts lie over the new hybrids.
+- **Next:** the reels again (the cut to the music, her shots, the hybrids, and one gate reel with everything to review).

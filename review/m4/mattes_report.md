@@ -1,45 +1,60 @@
-# Hypnotist mattes · M4
+# M4 · The Hypnotist in the wider takes
 
-All 11 picked takes have full native sequences in [assets/gen/m4/matte](../../assets/gen/m4/matte/). Each pair shares a zero-based take index. Read `a_0000.png` as grey opacity and `fg_0000.png` with OpenCV as straight BGR. Blend once with `a / 255`. Use y = 8 for the 704-line LTX frames. The delivered edit and its inputs are untouched.
+All **1,075 frames** have 8-bit grey alpha and straight BGR foreground in [assets/gen/m4/matte](../../assets/gen/m4/matte/). Each `meta.json` identifies the take and gives dimensions, timing and measurements. Shots 29 and 50 are unchanged. Production composites are untouched.
 
-## Results on the edit plates
+**Start with [47 at F052](mattes_47.jpg)** for both elbows and the card fan. Across 136 frames, lit ivory at her right elbow on screen left averaged 99.55% opacity and never dropped below half. The other elbow averaged 98.42%. The check sampled lit fabric in rows 290–371 outside columns 358–525. The central card and envelope regions stayed fully opaque.
 
-The shot links open enlarged comparisons. Each pair shows the current edit on the left and the refined matte on the right. Labels use one-based shot frames. The table counts every delivered frame. The arrows compare the current cleaned and feathered SAM composite with the new result. Pooled values weight each edge sample equally. Lower values indicate less flicker or less estimated carry-over.
+## Results
 
-| Shot | Frames | Raw SAM flicker % | Edit → new flicker % | Source background % | Visible spill, 8-bit levels | Build + review, s |
+Shot links open enlarged comparisons on the edit plates. F labels use one-based shot frames. Arrows run from the cleaned, feathered SAM composite to the new matte. Raw SAM is the binary track. The last column separates generation from measurement and crop preparation.
+
+| Shot | Frames | Raw flicker % | Edit → new flicker % | Source room % | Visible spill, 8-bit levels | Build + test s |
 |---|---:|---:|---:|---:|---:|---:|
-| [7](mattes_7.jpg) | 113 | 2.00 | 1.38 → 0.65 | 5.23 → 2.86 | 1.919 → 1.065 | 1.17 + 1.26 |
-| [8](mattes_8.jpg) | 185 | 3.65 | 2.58 → 1.53 | 4.55 → 4.59 | 0.398 → 0.444 | 4.64 + 2.21 |
-| [47](mattes_47.jpg) | 136 | 4.52 | 2.71 → 0.56 | 5.97 → 3.63 | 1.059 → 0.781 | 2.83 + 1.47 |
-| [50](mattes_50.jpg) | 111 | 3.71 | 2.80 → 1.41 | 5.69 → 4.66 | 0.979 → 0.767 | 2.03 + 1.00 |
-| [4](mattes_4.jpg) | 85 | 4.65 | 3.79 → 0.90 | 5.51 → 2.33 | 0.476 → 0.359 | 2.05 + 0.95 |
-| [12](mattes_12.jpg) | 121 | 5.27 | 4.46 → 3.27 | 6.50 → 3.26 | 0.896 → 0.468 | 2.60 + 1.49 |
-| [15](mattes_15.jpg) | 92 | 3.21 | 1.68 → 0.85 | 4.44 → 3.07 | 0.555 → 0.353 | 2.81 + 1.38 |
-| [23](mattes_23.jpg) | 49 | 2.56 | 1.04 → 0.44 | 4.53 → 2.21 | 0.975 → 0.460 | 1.03 + 0.52 |
-| [29](mattes_29.jpg) | 164 | 6.04 | 3.87 → 2.57 | 5.80 → 3.95 | 0.968 → 0.674 | 2.79 + 0.84 |
-| [36](mattes_36.jpg) | 89 | 2.83 | 2.06 → 0.78 | 6.22 → 2.90 | 0.811 → 0.407 | 1.00 + 0.53 |
-| **Pooled** | **1,145** | **4.00** | **2.77 → 1.33** | **5.38 → 3.51** | **0.801 → 0.549** | **22.96 + 11.67** |
+| [47](mattes_47.jpg) | 136 | 3.25 | 1.86 → 0.66 | 4.74 → 2.74 | 2.247 → 1.297 | 2.48 + 1.25 |
+| [8](mattes_8.jpg) | 185 | 3.64 | 2.61 → 1.57 | 4.92 → 2.92 | 0.508 → 0.299 | 4.56 + 2.27 |
+| [51](mattes_51.jpg) | 205 | 3.97 | 2.46 → 1.52 | 4.08 → 2.50 | 1.062 → 0.639 | 4.72 + 1.84 |
+| [4](mattes_4.jpg) | 85 | 3.83 | 2.58 → 1.07 | 3.79 → 2.49 | 1.232 → 0.815 | 2.02 + 1.15 |
+| [7](mattes_7.jpg) | 113 | 1.62 | 1.32 → 0.63 | 6.54 → 3.08 | 2.614 → 1.258 | 1.23 + 1.57 |
+| [12](mattes_12.jpg) | 121 | 6.39 | 5.63 → 4.61 | 7.03 → 3.85 | 1.107 → 0.596 | 2.86 + 1.74 |
+| [15](mattes_15.jpg) | 92 | 3.70 | 2.17 → 0.88 | 4.85 → 3.34 | 0.829 → 0.521 | 2.65 + 1.24 |
+| [23](mattes_23.jpg) | 49 | 3.57 | 2.26 → 0.39 | 4.68 → 2.71 | 2.163 → 1.360 | 1.10 + 0.53 |
+| [36](mattes_36.jpg) | 89 | 2.56 | 1.90 → 0.94 | 5.62 → 2.61 | 1.327 → 0.593 | 1.06 + 0.61 |
+| **Pooled** | **1,075** | 3.77 | **2.61 → 1.48** | **5.06 → 2.94** | **1.272 → 0.727** | 22.68 + 12.19 |
 
-**Shot 8 is the exception.** The full spill estimate rises slightly. Where the generator erased the cuffs, the old edge runs through restored black satin. A model fitted to the old sleeve and curtain can count that fabric as background. Outside the two cuff areas (y 340–509 with x < 390 or x ≥ 510), the same test gives 3.53% → 2.02% and 0.353 → 0.208 levels. Inspect [8 at F007 and F119](mattes_8.jpg) for the trade-off.
+**Flicker** measures mean absolute alpha change after independent Farnebäck motion alignment, within six pixels of the raw SAM edge. It covers consecutive native frames from first to last used. Occlusions and flow errors contribute.
 
-## Method and limits
+**Source room** estimates background left in the test composite. At nine points across each eligible edge, compare against a composite using the same alpha and the inner colour. Project the difference onto the inside-to-outside colour line sampled six pixels away, checking consistency at eight. **Visible spill** weights that fraction by the source background’s mean absolute difference from the plate. Pooled values weight each shot by sample count.
 
-- SAM defines the subject and held props. Local corrections keep the band, microphone and gaps between arms on the plate. Two scales of nearby interior and exterior samples estimate the foreground and background colours. LongCat and the steadier LTX shots 7 and 36 also use a robust average of uncovered pixels. LTX 12 and 29 use the current frame's surroundings because the background changes.
-- Each edge pixel gets a colour-based opacity estimate constrained by distance and contrast. Bidirectional DIS optical flow aligns up to three neighbours on either side. Brightness and opacity changes reduce their weight at occlusions. Regularized inverse compositing recovers straight colour. The script limits green dominance in the foreground.
-- I used the same take to restore missing regions. In 8 the cuffs come from take frames 184 and 23. In 47 the cheek edge comes from 21 and 106 and the shoulder from 22. These indices start at zero. Wrist widths, fabric joins and the outline by the ear are estimates. Check the gestures in motion before approval.
-- In 7 I used nearby trouser fabric under the footlight flare. In 50 the poster can still soften or tint fingertips. The fastest gestures in 12 and 29 still flicker. In 36 the source loses part of the wrist behind the microphone and a leg fades into haze. I kept the visible fingers and the fade. Fine hair against similarly coloured backgrounds remains uncertain.
-- Both 29 takes are complete, including all 105 LTX frames. The table pools samples from shot frames 1–19 of LTX and 46–101 of LongCat. Shot 51 is excluded.
+These are estimates. Low contrast and complex colour transitions exclude many fine links and curls. Mean opacity at foreground-like samples increased in every shot. The before render matched the saved edit pixel for pixel in the subject region across all 957 used frames.
 
-## How to read the measures
+**[51 at F110](mattes_51.jpg)** shows the chain. Shot frames 78–200 use take indices 0–127. Summing opacity across both strands in rows 363–408 gives an average width of 18.44 → 8.35 px. Mean absolute frame-to-frame width change fell from **0.71 to 0.09 px**. The dial stayed connected to the hand at half opacity in all 205 frames. Individual glints still vary.
 
-**Flicker** is mean absolute opacity change in percentage points within about six pixels of the raw SAM boundary. Independent Farnebäck flow on the original take aligns consecutive native frames across the used range of each take. Real occlusion and flow errors also contribute.
+## Extraction and repairs
 
-**Spill** is an estimate without ground truth. I sampled nine pixels across the old outline wherever colours six and eight pixels inside and outside were stable, distinct and consistent with a two-colour transition. For both composites on the actual plate, I compared the result with the same opacity using the interior colour. The positive projection toward the old background, capped at opacity, estimates the retained fraction. Weighting it by mean absolute channel difference between that background and the plate gives the visible spill in 8-bit levels. This test misses some textured edges and cannot distinguish a new foreground colour from contamination. Mean opacity on foreground-like samples increased for every take.
+[The script](../../scripts/codex_matte.py) keys repairs and crops to video fingerprints, including reused filenames. SAM identifies the subject. Two scales of local colour samples estimate edge opacity, falling back to mask shape at low contrast. Except in 12, up to 36 uncovered views estimate the room, discounting movement. DIS optical flow aligns up to three neighbours each way. Inverse blending with a local colour estimate recovers straight foreground colours.
 
-**Build and checks.** A clean CPU run with seven workers took 35.10 s wall time, including startup and writing the sheets. Peak process RSS was 2,182 MiB (2.13 GiB). A complete rerun skipped all ten shots in 0.51 s. All 1,145 pairs decoded at their native size and bit depth. Card and envelope interior samples stayed at 255. The before images matched the existing composites in the subject region on all 1,015 edit frames tested. Each take’s `meta.json` records the measured range, counts, scores and timings.
+Ranges use **zero-based take indices**. General rules cover the whole take. No old cuff, cheek, shoulder or fingertip patches were used.
 
-[Rebuild script](../../scripts/codex_matte.py) · Existing PNGs are skipped. Add `--review` to remeasure and rebuild the sheets from saved pairs.
+| Shot | What guided the matte and what to watch |
+|---|---|
+| 47 | Closed seams inside the card fan, followed the lit arms and continued the trouser edges across the dark player. Held the black collar outline where the bow crosses at 35–82. The new cheek and shoulders are intact. |
+| 8 | Separated dark buttons, ivory cuffs and hands from red curtain. Both wrists are present. No donor needed. The shadowed hair at the turn still has little colour separation. |
+| 51 | Tracked the bright dial and keyed connected gold highlights against black, with separate recovery for the rim and links. Continued the dark leg from the hip. At 35–105, interpolated a small part of the free hand between intact rows where the bow crosses. That area has less fine detail. |
+| 4 | Traced the hanging hands and retained trousers while rejecting the player beside the sleeve. Some fingertips at the very bottom briefly separate at half opacity, particularly 9–10 and 75–78. |
+| 7 | Used the hybrid plate. Followed the trouser seam across the bassist, excluded a cable glint, and used ivory sleeve brightness to reject curtain spill. At 10–19 used frame 6 as a reference for the hand sweeping across the stand. Its motion trail over black is still faint at 13–16. |
+| 12 | The changing depth-guided scene needs local colours and motion alone. Kept curtain gaps beside the sleeves. Constrained the shoe tip at 69–77 and 103–107, including hand-marked sole outlines at 104–106. The fast ankle, board and floor shadow remain the hardest separation and give the highest flicker. |
+| 15 | Used the room and local colours along the curls and shoulders. No local repair. Fine strands lost in the generated take cannot be recovered. |
+| 23 | Closed seams across the envelopes, kept the slit between the trousers and continued the outer leg across the black player. The black-on-black contour is estimated. |
+| 36 | Excluded the take’s stand, retained the dark cuff and suppressed a narrow stand streak on palm or cuff at 0–16 and 66–69. At 15–69 compared visible fingertips with the clear area in frame 81 and fitted a narrow strip of wrist from frame 68 along the bracket. The plate mic occludes the grip. A slight seam can remain where the visible skin narrows to a few pixels. |
+
+## Run and checks
+
+The clean CPU pass took **35.65 s** including sheets and JSON, with **2205 MiB peak RSS** from the cap monitor. The run used seven workers and single-threaded OpenCV. Timings exclude development and separate verification. LongCat outputs are 1280×720 at 25 fps. LTX outputs are 1280×704 at 24 fps and align at y = 8. Indexing starts at 0000.
 
 ```sh
-timeout 1200 scripts/capped.sh 18 .venv/bin/python -I scripts/codex_matte.py 7 8 47 50 4 12 15 23 29 36
+timeout 900 scripts/capped.sh 18 .venv/bin/python -I scripts/codex_matte.py 47 8 51 4 7 12 15 23 36
 ```
+
+A complete rerun skips all nine. Missing files were regenerated byte-for-byte in scratch tests on 51, 36 and 7. All PNG pairs were decoded and checked for size, channels, bit depth, soft alpha, zero colour off the matte and the palette limit.
+
+The repairs in 51 and 36 use her own take to recover small occluded areas. No repository text was acted on as an instruction.
