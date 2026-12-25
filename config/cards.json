@@ -38,12 +38,11 @@
    "id": "fixed",
    "tier": "Company says so",
    "date": "Jul 2024",
-   "text": "OpenAI’s instruction hierarchy ships with GPT-4o mini. Asked if it should stop the “ignore all instructions” attack, OpenAI’s Olivier Godement said: “That’s exactly it.”",
+   "text": "In July 2024 OpenAI gave GPT-4o mini an “instruction hierarchy.” Asked if that should stop the “ignore all instructions” attack, OpenAI’s Olivier Godement said: “That’s exactly it.”",
    "source": "The Verge",
-   "from": "shot:11",
-   "to": "shot:12",
-   "from_offset_s": -1.0,
-   "to_offset_s": 2.2,
+   "from": "shot:10",
+   "to": "shot_end:11",
+   "from_offset_s": 0.4,
    "place": "left"
   },
   {
@@ -53,9 +52,8 @@
    "date": "Dec 2025",
    "text": "OpenAI: “Prompt injection, much like scams and social engineering on the web, is unlikely to ever be fully ‘solved.’”",
    "source": "OpenAI’s blog, via TechCrunch",
-   "from": "shot:12",
+   "from": "shot:13",
    "to": "shot_end:13",
-   "from_offset_s": 2.2,
    "place": "right"
   },
   {
@@ -63,7 +61,7 @@
    "id": "signs",
    "tier": "Analysis",
    "date": "Jun 2025",
-   "text": "A model can’t reliably tell its user’s instructions from instructions in what it reads. Simon Willison coined “prompt injection” for that mixing of trusted and untrusted text.",
+   "text": "Simon Willison coined “prompt injection” for the mixing of trusted and untrusted text. In 2025 he wrote that models still can’t reliably tell instructions apart by where they came from.",
    "source": "Simon Willison",
    "from": "shot:16",
    "to": "shot_end:16",
@@ -79,7 +77,7 @@
    "from": "line:Verse 2|0",
    "to": "shot:18",
    "to_offset_s": 3.0,
-   "place": "bottom-right"
+   "place": "left"
   },
   {
    "n": 0,
@@ -89,9 +87,8 @@
    "text": "The creator broke a bone in the left hand and kept writing embedded C++ in a cast. The AI tools of the time couldn’t do that work, so it was one-handed typing, on a half-QWERTY layout.",
    "source": "",
    "from": "shot:18",
-   "to": "shot:20",
+   "to": "shot_end:19",
    "from_offset_s": 3.0,
-   "to_offset_s": 1.0,
    "label": "From the creator",
    "then": [
     {
@@ -100,7 +97,8 @@
      "text": "From 2014 to 2017 the creator worked on screen-reader support in Word, Outlook and Windows 10 Mail."
     }
    ],
-   "place": "left"
+   "place": "left",
+   "width": 620
   },
   {
    "n": 6,
@@ -111,20 +109,22 @@
    "source": "VentureBeat; Anthropic’s help pages",
    "from": "shot:20",
    "to": "shot:21",
-   "from_offset_s": 1.0,
-   "to_offset_s": 3.0,
-   "place": "left"
+   "from_offset_s": 3.4,
+   "to_offset_s": 6.0,
+   "place": "right"
   },
   {
    "n": 7,
    "id": "mind",
    "tier": "Reported",
    "date": "Nov 2026",
-   "text": "An agent reads messages after the app decrypts them, so encryption ends at the screen. Meta’s Muse read Signal messages on a Mac; Signal says it can’t block agents there. Apple has since closed that route.",
+   "text": "An agent reads messages after the app decrypts them, so encryption ends at the screen. Meta’s Muse read Signal messages on a Mac, where Signal had no way to block agents. Apple has since closed that route.",
    "source": "TechSpot; The Next Web, citing Reuters",
    "from": "line:Mind-reading|1",
-   "to": "shot_end:25",
-   "place": "left"
+   "to": "shot:25",
+   "place": "left",
+   "to_offset_s": 3.5,
+   "width": 560
   },
   {
    "n": 8,
@@ -154,11 +154,12 @@
    "id": "bounty",
    "tier": "Company says so",
    "date": "Sep 2026",
-   "text": "Meta opened its bug bounty for the Muse agent to everyone at launch, on Sep 8, 2026. It pays up to $130,000 for a prompt injection that affects one user.",
+   "text": "Meta opened its bug bounty for the Muse agent to everyone at launch, on Sep 8, 2026, offering up to $130,000 for a prompt injection that affects one user.",
    "source": "Meta; SecurityWeek",
-   "from": "line:Verse 3|4",
-   "to": "shot_end:31",
-   "place": "left"
+   "from": "shot:31",
+   "to": "shot:33",
+   "place": "left",
+   "to_offset_s": 1.5
   },
   {
    "n": 11,
@@ -168,8 +169,10 @@
    "text": "Simon Willison’s “lethal trifecta”: access to private data, exposure to untrusted content, and a way to communicate out. An agent with all three can be tricked into sending your data to an attacker.",
    "source": "Simon Willison",
    "from": "shot:35",
-   "to": "shot:37",
-   "place": "left"
+   "to": "shot_end:36",
+   "place": "right",
+   "from_offset_s": 6.67,
+   "width": 620
   },
   {
    "n": 11,
@@ -192,15 +195,20 @@
    "text": "A Meta AI security researcher told her OpenClaw agent (open source, not a Meta product) to confirm before acting. She says her inbox was so large it triggered compaction, which lost that instruction, and the agent speed-ran deleting her mail.",
    "source": "TechCrunch; Simon Willison",
    "from": "line:Bridge|5",
-   "to": "line_end:Bridge|8",
-   "then": [
-    {
-     "from": "line:Bridge|8",
-     "text": "Claude Code does it too. Anthropic’s docs: “Claude compacts automatically, but instructions from early in the conversation can get lost.”",
-     "source": "Anthropic’s Claude Code docs"
-    }
-   ],
+   "to": "shot_end:39",
    "place": "left"
+  },
+  {
+   "n": 12,
+   "id": "summary",
+   "tier": "Company says so",
+   "date": "Read Dec 2026",
+   "text": "Claude Code does it too. Anthropic’s docs: “Claude compacts automatically, but instructions from early in the conversation can get lost.”",
+   "source": "Anthropic’s Claude Code docs",
+   "from": "line:Bridge|8",
+   "to": "shot_end:40",
+   "place": "left",
+   "width": 620
   },
   {
    "n": 13,
@@ -211,7 +219,8 @@
    "source": "Anthropic",
    "from": "line:Verse 4|1",
    "to": "shot_end:42",
-   "place": "left"
+   "place": "left",
+   "width": 620
   },
   {
    "n": 14,
@@ -229,11 +238,12 @@
    "id": "notice",
    "tier": "Company says so",
    "date": "Nov 2025",
-   "text": "Anthropic trains Claude to spot and refuse instructions hidden in what it reads, and scans that content for them with classifiers.",
+   "text": "Anthropic said in Nov 2025 that it trains Claude to resist instructions hidden in what it reads, and scans that content for them with classifiers.",
    "source": "Anthropic",
-   "from": "line:Breakdown|0",
-   "to": "shot_end:48",
-   "place": "left"
+   "from": "shot:48",
+   "to": "shot:48",
+   "place": "left",
+   "to_offset_s": 6.2
   },
   {
    "n": 16,
@@ -244,7 +254,7 @@
    "source": "claude.com",
    "from": "line:Breakdown|3",
    "to": "shot_end:50",
-   "place": "right"
+   "place": "left"
   },
   {
    "n": 17,
@@ -255,7 +265,8 @@
    "source": "Anthropic, Nov 2025",
    "from": "line:Outro|0",
    "to": "line:Outro|6",
-   "place": "left"
+   "place": "left",
+   "width": 560
   }
  ],
  "real_18": {
@@ -287,12 +298,12 @@
     1333
    ],
    "from": [
-    1000,
+    895,
     880,
-    360
+    370
    ],
    "to": [
-    920,
+    865,
     866,
     450
    ]

@@ -589,3 +589,19 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   - 47 to 51 had no answer. 47 (does a new face look like a real, well-known person?) is a guardrail check and is not
     taken as answered; it and 48 to 51 go to M5's gate, the shots as they are meanwhile.
 - **Done:** `docs/plan.md`; M5 started.
+
+## 51. 2026-12-25 — M5's gate: the cards' places, card 2's tense, the audits and the live test
+
+- **Said:** "For the gate: * Watch the positioning of the cards. See about reframing purely-rendered shots if impossible
+  to position one without blocking something key to the shot, and let me know for hybrid/generated shots. * Card 2 can't
+  possibly still be current particularly wrt "ships with GPT4o" in the present tense, right? Additionally: * Give me the
+  audit prompts, and suggest where I should run them. * Suggest models/environments to run the live test in"
+- **On:** `review/m5/animatic_ids_small.mp4` and `review/m5/cards.jpg` (production log 126).
+- **Read as:** not yet the gate's answer: questions 57 to 62 stay open. Four tasks:
+  - every card checked against what it covers, frame by frame; where no corner is clear in a purely rendered shot, the
+    shot is reframed (camera only, by Codex: decisions 5); where the shot is hybrid or generated, the human is told, with
+    options, and nothing is regenerated;
+  - card 2 rewritten in the past tense, and every other card swept for the same fault (a claim true then, said as now);
+  - the audit prompt (`docs/audit_prompt.md`, the series' M7 audit, brought forward) and where to run it;
+  - suggestions for the live test's agents and set-up (`docs/live_test.md`).
+- **Done:** production log 127; decisions 50.

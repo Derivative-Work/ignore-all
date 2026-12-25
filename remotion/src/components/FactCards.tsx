@@ -1,7 +1,7 @@
 // The fact cards (config/cards.json "fact_cards"; the brief's 17, in song order): each a supper-club table card, the
 // tier on a red band with the date, the claim, the source. Each lies from its anchor to its end, both named in the
 // timing map's own terms ("line:<key>" its start, "line_end:<key>", "shot:<id>", "shot_end:<id>"), so a moved cut moves
-// it. A card's "then" adds a paragraph from its own anchor (12: the Volunteer's reply). Words only from config.
+// it. A card's "then" adds a paragraph from its own anchor (shot 18's card: the creator at Microsoft). Words only from config.
 import React from 'react';
 import {interpolate} from 'remotion';
 import {CARDS, FPS, MAP, PAL, SANS, SERIF, SHOTS, clamp, smoothT} from '../config';

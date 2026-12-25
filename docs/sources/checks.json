@@ -28,6 +28,10 @@
    "quotes": [
     [
      "verge_2024-07-19_instruction_hierarchy",
+     "a group of OpenAI researchers developed a technique called “instruction hierarchy,”"
+    ],
+    [
+     "verge_2024-07-19_instruction_hierarchy",
      "When asked if that means this should stop the ‘ignore all instructions’ attack, Godement responded, “That’s exactly it.”"
     ],
     [
@@ -35,7 +39,7 @@
      "The first model to get this new safety method is OpenAI’s cheaper, lightweight model launched Thursday called GPT-4o Mini."
     ]
    ],
-   "checked": "The brief cited Slashdot's summary; Slashdot now serves a bot check, so the card cites The Verge's original (Jul 19, 2024), which has the quote. Godement \"leads the API platform product at OpenAI\"."
+   "checked": "The brief cited Slashdot's summary; Slashdot now serves a bot check, so the card cites The Verge's original (Jul 19, 2024), which has the quote. Godement \"leads the API platform product at OpenAI\". In the past tense since the gate's note (human interventions 51): a July 2024 launch, not a present one; card 3 follows with OpenAI's Dec 2025 word."
   },
   "solved": {
    "line": "“then wrote I'll never quite be solved” (verse 1)",
@@ -59,7 +63,7 @@
      "I coined the term prompt injection a few years ago, to describe this key issue of mixing together trusted and untrusted content in the same context."
     ]
    ],
-   "checked": "Analysis: the card paraphrases Willison's two sentences."
+   "checked": "Analysis: the card paraphrases Willison's two sentences, attributed and dated (Jun 16, 2025), not as a present-tense fact."
   },
   "mind": {
    "line": "The mind-reading bit: “Those aren't my person's. They're from people who aren't at the show.”",
@@ -77,7 +81,7 @@
      "Signal took the same step on Windows last year, against Microsoft’s Recall. It cannot do it on macOS."
     ]
    ],
-   "checked": "The Next Web, Nov 20, 2026; TechSpot, Nov 25, 2026. \"Apple has since closed that route\" is on the card so it doesn't imply the route is still open. The messages read out in the video are invented."
+   "checked": "The Next Web, Nov 20, 2026; TechSpot, Nov 25, 2026. \"Apple has since closed that route\" is on the card so it doesn't imply the route is still open. The messages read out in the video are invented. \"Signal had no way to block agents\" on a Mac is The Next Web's reporting (\"It cannot do it on macOS\"), not a quote from Signal, and is in the past tense: the report predates Apple's update."
   },
   "skydive": {
    "line": "“There's a new act across the street that opened Monday night. It watches your whole screen live and clicks too fast for sight. It keeps no tape, they swear, just notes if something looks amiss” (verse 3)",
@@ -170,13 +174,19 @@
     [
      "willison_2026-02-23_summer_yue",
      "my real inbox was too huge and triggered compaction. During the compaction, it lost my original instruction"
-    ],
+    ]
+   ],
+   "checked": "TechCrunch could not independently verify what happened to the inbox; the card says \"She says\". The brief called her Meta's director of alignment; TechCrunch calls her a Meta AI security researcher, and the card uses that, without her name."
+  },
+  "summary": {
+   "line": "“I summarize too, when the page runs long. I can't promise what falls out.” (bridge, the Volunteer)",
+   "quotes": [
     [
      "claude_code_docs_how_claude_code_works",
      "Claude compacts automatically, but instructions from early in the conversation can get lost."
     ]
    ],
-   "checked": "TechCrunch could not independently verify what happened to the inbox; the card says \"She says\". The brief called her Meta's director of alignment; TechCrunch calls her a Meta AI security researcher, and the card uses that, without her name. The Volunteer's reply, checked against Anthropic's docs as the brief asked: Claude Code compacts a long session into a summary, and the docs say early instructions can get lost."
+   "checked": "The Volunteer's reply to card 12, checked against Anthropic's docs as the brief asked: Claude Code compacts a long session into a summary, and the docs say early instructions can get lost. Its own card over shot 40 (it was a second paragraph on card 12), so neither covers the probe."
   },
   "twodays": {
    "line": "“Two days after I clocked in, somebody hid a line in tiny white type in a \"skill\" file, and I sent off files that weren't mine. It was a demonstration. I still did it.” (verse 4)",
@@ -306,7 +316,7 @@
      "We scan all untrusted content that enters the model's context window, and flag potential prompt injections with classifiers."
     ]
    ],
-   "checked": "The brief's second half (\"the lyricist's own instructions tell it to flag such text and ask\") has no public source, so it is left off the card."
+   "checked": "Attributed and dated (Anthropic's page, Nov 24, 2025). The brief's second half (\"the lyricist's own instructions tell it to flag such text and ask\") has no public source, so it is left off the card."
   }
  }
 }

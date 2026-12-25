@@ -3884,3 +3884,35 @@ edit's sound, each shot named under the picture; every fact card's source checke
 - `scripts/srt.py`'s header said edit time = song time + 8 s; corrected to 5 s (its code reads the map).
 - No GPU used. Disk: 120 GB free (88% used).
 - `docs/plan.md`: the M5 row at its gate; the M5 gate's questions 57 to 62; the brief's open items answered.
+
+## 127. 2026-12-25 — The cards placed against their shots, card 2's tense, the audit prompt and the live test's plan
+
+Human interventions 51 (M5's gate note, not yet its answer). Decisions 50 has the choices.
+
+- **Card 2 and the tense sweep:** `config/cards.json` cards 2, 4, 7, 10 and 15 reworded in the past tense and attributed;
+  card 12's Claude Code quote split off as a new card, "summary". `docs/sources/checks.json` updated to match (card 1's
+  quotes no longer complete the request; card 2 gains The Verge's "instruction hierarchy" quote). Command:
+  `.venv/bin/python -I scripts/sources.py` → `docs/sources.md`: "20 cards, 51 quotes checked", all found in the saved copies.
+- **The strip:** `remotion/src/components/FactCards.tsx` names a card by its label when it has one (it showed "(, 2023)"
+  for shot 18's card).
+- **Measuring the cards:** a `CardMeasure` composition (`remotion/src/Root.tsx`, 3640 x 4540, the cards in a 4-column grid
+  of 900 px slots: one tall column past about 8,192 px repeated itself in Chromium's still) and `scratch/m5/place/measure.py
+  <width> …` → `scratch/m5/place/boxes.json` (each card's box at 1920x1080, at its own width and at 620).
+- **Checking them:** `scratch/m5/place/overlay.py '<json specs>'` draws each card's box over the staged shots
+  (`remotion/public/gen/shots/s<id>.mp4`) every 8 to 10 frames of its span → `scratch/m5/place/ov_<name>.jpg`; the final
+  specs from the config in `scratch/m5/place/final_specs.json` (`ov_final_*.jpg`, all 20 cards viewed), with candidates for
+  the hard ones. The moves and retimings are decisions 50's table. Card 11 measured again at 620 (620 x 335) and drawn over
+  35 and 36 (`ov_final_11_trifecta620.jpg`): clear of her head in 36.
+- **For the human:** `review/m5/card_conflicts.jpg`, from `ov_opt_35_right_all.jpg`, `ov_final_11_trifecta620.jpg` and
+  `ov_opt_47.jpg` (plan questions 63 and 64).
+- **The reframes:** Codex m5_01 (`log/prompts/codex/m5_01_card_room.md`, verbatim, with two reference sheets made from the
+  staged shots: `scratch/m5/reframe_in/door_now.jpg`, `twodays_now.jpg`), resuming the club session at Extra High with the
+  GPU through `scripts/codex_gpu.sh`: `scratch/codex/run_m5_01.sh` → `scratch/codex/m5_01.jsonl`,
+  `log/codex/m5_01_card_room_answer.md`. Running; its outcome is the next entry.
+- **The audit prompt:** `scripts/audit_prompt.py` (new; after Twelve Months') →
+  `.venv/bin/python -I scripts/audit_prompt.py` → `docs/audit_prompt.md`, 506 lines, 57,069 characters (Twelve Months' was
+  56,542). Its times come from the timing map and the cards' anchors, its words from `config/cards.json` and
+  `config/signs.json`, its links from `docs/sources/checks.json` and `index.json`. Checked by reading: no request is completed
+  in it (the tangerine line stays cut off); the blacklight card's text is there, marked as material under review.
+- **The live test's plan:** `docs/live_test.md`, suggestions for the human. YouTube's help says comments are not available on
+  private videos (https://support.google.com/youtube/answer/9293636), so the plan says unlisted.

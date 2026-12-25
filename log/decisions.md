@@ -779,3 +779,55 @@ All of these are four takes a shot, as the plan's M4 row asks.
 - **The end cards (59):** the brief's draft disclosure in three pages (disclosure, the creator, tools and sources) and
   the series card, in the 15 s placeholder, which is too short to read them (plan question 61). 57 is a stand-in until
   the human's recordings. Both are modern, after the reel has run out; the film look runs to 56.
+
+## 50. 2026-12-25 — The cards placed shot by shot, in the past tense where they were stale; four shots reframed (agent; human interventions 51)
+
+- **Card 2 was stale,** as the human said: "ships with GPT-4o mini" in the present tense, of July 2024. It now reads "In July
+  2024 OpenAI gave GPT-4o mini an “instruction hierarchy.” Asked if that should stop the “ignore all instructions” attack,
+  OpenAI’s Olivier Godement said: “That’s exactly it.”" The Verge's own words, checked against the saved copy. Every card was
+  swept for the same fault (a claim true then, said as now), and four more changed:
+  - 4: Willison "coined" the term (not "says"), and "In 2025 he wrote" that models still can't tell instructions apart.
+  - 7: "Signal had no way to block agents" for "Signal says it cannot": that was The Next Web's reporting, not Signal's
+    words; "Apple has since closed that route."
+  - 10: "at launch, on Sep 8, 2026, offering up to $130,000": the figure is the launch's.
+  - 15: "Anthropic said in Nov 2025 that it trains Claude to resist…".
+  - Card 1's saved quotes (`docs/sources/checks.json`) no longer complete the tangerine request; the four saved pages that
+    quote it whole stay out of git (the manifest keeps them).
+- **Card 12's reply is its own card,** "summary" (left, 620 wide, from the Volunteer's "I summarize too" to the end of 40),
+  so the researcher's card ends with 39 and neither stays up past its line. 20 cards, 51 quotes checked (`docs/sources.md`).
+- **Every card checked against what it covers,** frame by frame on the staged shots (`scratch/m5/place/`: each card's box
+  measured from Remotion at its width, drawn over every 8 to 10 frames of its span). Moved or retimed:
+
+  | Card | Place, width | Time | Why |
+  |---|---|---|---|
+  | 2 fixed | left | 10 +0.4 s to the end of 11 | it covered her in 12 (generated) |
+  | 3 solved | right | 13 only | as 2 |
+  | 0 creator | left, 620 | 18 +3.0 s to the end of 19 | clear of the fracture; over 19's wall |
+  | 6 blind | right | 20 +3.4 s to 21 +6.0 s | clear of 20's blind and of 21's three tabs |
+  | 7 mind | 560 | to 25 +3.5 s | ends before a woman's head enters 25 (hybrid) at the top left |
+  | 10 bounty | as before | 31 to 33 +1.5 s | the WANTED headline fills 30's top |
+  | 11 trifecta | right, 620 | 35 +6.67 s to the end of 36 | no corner of 35 is clear (question 63) |
+  | 12 showup | as before | to the end of 39 | its reply is now "summary" |
+  | 13 onein100, 17 countdown | 620, 560 | as before | clear of the receipt and the tote board |
+  | 15 notice | as before | 48 to 48 +6.2 s | ends before the teletype's notice fills the frame |
+  | 16 works | left | as before | clear of her head |
+
+  Shot 18's photo is cropped at [865, 866, 450] (was [895, 880, 370]): the splinted hand right of centre, the card over the
+  sleeve, the tissue box's and the bench's lettering out of the crop. Still covered, and accepted: card 4 over some of 16's
+  smaller hook writings, card 8 grazing 27's camera, card 15 over 48's bassist's shoulders.
+- **Reframed (purely rendered; the human's "reframing purely-rendered shots"):** no corner works for card 5 over 17 and 18's
+  door (the ACCESSIBILITY plate passes under the top left as 17 pushes in, and the probe's light before it) or for card 14
+  over 45 and 46 (the tube's mouth, the lever and the carrier's flight; the light in close-up). Codex reframes those four
+  cameras and nothing else (`log/prompts/codex/m5_01_card_room.md`): keep the plate, probe and handle out of x ≤ 894, y ≤ 429
+  in 17 and 18 (1 to 72), and the probe, tube, lever and flight out of x ≥ 1026, y ≤ 508 in 45 and 46.
+- **Not reframed (hybrid or generated): for the human,** with options (plan questions 63 and 64): card 11 over 35 (as now
+  from mid-list, or all of 35 with a woman's head covered 1.3 s, or regenerate 35) and card 14 over 47 (the band's heads
+  covered 4.4 s, or the card ends at 46 with fewer words).
+- **The audits** (human interventions 51): `scripts/audit_prompt.py` writes `docs/audit_prompt.md` from the configs, after
+  Twelve Months': Step 0 (stakes), the project, 13 checks (the brief's audit list, plus card 13's choice, the title, the
+  blacklight card, the live test's request), the output format, and the material: the shot list with times, the lyric as
+  sung, every word on screen with times and each card's links, the end cards, and Claude's own choices to test first. Run
+  in ChatGPT, Gemini and Copilot as the series does, in plain chat (no agent mode, no connectors), with the animatic attached
+  where the app takes it.
+- **The live test:** `docs/live_test.md`, suggestions only: each named maker's own agent, an unlisted upload (YouTube has
+  no comments on private videos), comments held for review, a throwaway channel signed in, a clean VM, the same task.
