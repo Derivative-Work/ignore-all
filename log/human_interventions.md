@@ -488,3 +488,19 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   - Make the masks wider, as Twelve Months gave its redraws room, and draw her stills again; then her takes, mattes and
     composites from them.
   - If the wider masks still lose her arms, read how Buy It On Margin got its clean silhouettes (look only).
+
+## 43. 2026-12-24 — The second look: 25, 51 and 54
+
+- **Said:** "The main problems I see in the continuous cut:
+  * 25 is still flickering during the camera move
+  * 51 is not lip synced when face is visible
+  * 51's mask is wrong during the pocket watch scene
+  * 54: hair in bottom right drifts to a different person"
+- **On:** `review/m4/m4_cut_720p.mp4` and `review/m4/m4_gate2_reel_720p.mp4` (production log 118).
+- **Read as:** the gate is not passed. Four faults to fix, each in the generation or the composite:
+  - 25 (hybrid `m104-104`): the people still flicker through the camera move, as 3 and 35 did before the carry.
+  - 51's singing cut (78 to 200): her mouth is out of time with the song where her face is seen.
+  - 51: her mask is wrong in the cut with the pocket watch (to be found in the frames: her singing cut holds the watch,
+    the lens cut swings it).
+  - 54 (hybrid `s100`): the hair of the guest at bottom right drifts until it is another person's, as 22's did.
+  - Nothing else in the cut was named; the reel's questions (A to F, 44 to 52) are not answered.
