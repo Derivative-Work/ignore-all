@@ -639,3 +639,23 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   e00f504, production log 133). The repository is private, as the human made it. This entry is pushed with it. Later
   pushes wait for the human's word, each time (the series' conventions); the large files stay out of git, in
   `MANIFEST.sha256`.
+
+## 55. 2026-12-26 — Skydive's set-up as material; 51's hand after the upscale
+
+- **Said:** "I don't have all of the live tests yet (waiting for this machine to be free so I can use it to run local
+  inference for OpenClaw), but the process of actually setting up Skydive seems very compelling before or in place of the
+  "ACCESSIBILITY" door. I recorded the whole procedure; see attached shot for the scariest part. Suggest some options for
+  incorporating this." And: "Don't start on this yet (wait for Sugar Push to finish its current step): the hypnotist's
+  hand at the pocket watch scene seems to have regressed with the upscaling"
+- **On:** rc1 (production log 140), and the human's own recording of setting Skydive up on the live test's Mac. One still
+  came with the message: Skydive's five steps beside macOS's "System & App Protection Override" warning ("Your Mac will not
+  be able to protect your data from “Skydive”", "Read, Change, Delete, and Export All Your Data"). Kept, private, at
+  `assets/capture/skydive_setup/override_warning_still.webp` (git-ignored, as 18's photos are).
+- **Read as:** (1) options, not yet a change: the set-up before 17's door or in its place. (2) 51's hand at the watch got
+  worse in rc1's SeedVR2 layer than in M4's; to be looked at once Sugar Push's current step is done (its ComfyUI held the
+  GPU, 24 GB, when the message came). Nothing heavy until then.
+- **Checked first:** the warning isn't Skydive's alone. macOS 27.3 renamed the Accessibility permission "System & App
+  Protection Override" and added warnings (St. Clair Software's blog, Dec 14, 2026), and Claude Code's computer-use docs
+  send Claude's users to the same pane and its "Override System Protections" button. Card 5, which calls the permission
+  Accessibility, is out of date.
+- **Done:** the options as question 70 in `docs/plan.md`.
