@@ -912,3 +912,26 @@ From Codex m6_01's check (production log 133):
   full-size route in its plate script (`club_plates.py`, `verse1_plates.py`, `street_plates.py`, `poster_clean.py` fix 960
   and 32 in code) before it is rendered at 1080: Codex, m6_02. The other fourteen hybrid and generated shots already have
   1920x1080 sources at 128 samples. 7 and 51 are 720p composites over 1080 layers, so they are rebuilt at full size.
+
+## 55. 2026-12-25 — The generated layers at full size: SeedVR2 at 1.5x on the takes and on her composites (agent)
+
+From the SeedVR2 test (production log 135): the 7B "sharp" model of Twelve Months' decisions 35 and 36, as
+`scripts/m6_upscale.py` runs it.
+
+- **The hybrids** (3, 5, 14, 15a, 15b, 22, 25, 32, 33, 35, 54, 55, and the hybrid cuts under 7 and 51): the picked LTX
+  takes, 1280x704, go through SeedVR2 at 1.5x to 1920x1056, and `scripts/m4_hybrid.py` composites them again from those
+  in place of its own cubic scaling, with everything else as picked (the carry, the relight, the keys, the masks). The
+  room outside the people is Blender's 1080 beauty already, so only the people change. Restoring the finished 1080
+  composites at 1x instead was tested on 33 and gains less: it starts from a picture already scaled up, and it would
+  pass Blender's room through the model too.
+- **Her shots** (4, 7, 8, 12, 15, 23, 29, 36, 47, 50, 51): each picked M4 composite, 1280x720, through SeedVR2 at 1.5x;
+  she is laid from that, through Codex's matte scaled to 1080, over the Blender plate rendered at 1080 (Codex m6_02)
+  or over the hybrid rebuilt at 1080 where she stands in one (7, 51). The model sees her in her own scene, as in the
+  test, rather than cut out on black, and the set around her is the full-size render, not the model's guess at it.
+- **Why SeedVR2 and not plain scaling:** on 47 her face, hair, the mole and the card backs come out sharper and the
+  same person (`review/m6/upscale_test.jpg`); six consecutive frames show no drift in the face
+  (`review/m6/upscale_test_47_strip.jpg`). It adds about 0.3 levels of frame-to-frame change, most of it the sharper
+  detail moving with her; in still areas of the plate it adds 0.4 (the reason the plate under her comes from Blender).
+  No letters drawn, colour within 1 level.
+- **33's coupe** (question 50) is the human's to answer. The upscale makes the mint glint at 48 to 52 a little stronger
+  (49 to 70 mint pixels at 48; `review/m6/upscale_test_33_coupe.jpg`); the answer applies to the full-size version.

@@ -1,0 +1,82 @@
+{
+  "name": "m6_upscale_test",
+  "run": {
+    "window": [
+      "2026-12-25T22:49:25-05:00",
+      "2026-12-25T22:53:25-05:00"
+    ],
+    "seconds": 240.1,
+    "gpu": {
+      "energy_wh": 13.639,
+      "samples": 241,
+      "peak_power_w": 534.54,
+      "mean_power_w": 203.9,
+      "peak_mem_mib": 17916.0,
+      "peak_util_pct": 93.0
+    },
+    "ups": {
+      "energy_wh": 28.192,
+      "samples": 227,
+      "failed_samples": 0,
+      "peak_power_w": 783.0,
+      "mean_power_w": 432.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T22:49:35-05:00",
+        "2026-12-25T22:51:37-05:00"
+      ],
+      "seconds": 122.0,
+      "gpu": {
+        "energy_wh": 6.824,
+        "samples": 122,
+        "peak_power_w": 517.12,
+        "mean_power_w": 201.9,
+        "peak_mem_mib": 17308.0,
+        "peak_util_pct": 92.0
+      },
+      "ups": {
+        "energy_wh": 14.958,
+        "samples": 122,
+        "failed_samples": 0,
+        "peak_power_w": 783.0,
+        "mean_power_w": 443.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m6_upscale.py assets/gen/m4/hybrid/33/s101 scratch/m6_upscale_test/33 --factor 1 --frames 40:88"
+    },
+    {
+      "window": [
+        "2026-12-25T22:51:40-05:00",
+        "2026-12-25T22:53:17-05:00"
+      ],
+      "seconds": 97.0,
+      "gpu": {
+        "energy_wh": 6.431,
+        "samples": 97,
+        "peak_power_w": 534.54,
+        "mean_power_w": 239.4,
+        "peak_mem_mib": 17916.0,
+        "peak_util_pct": 93.0
+      },
+      "ups": {
+        "energy_wh": 11.645,
+        "samples": 89,
+        "failed_samples": 0,
+        "peak_power_w": 783.0,
+        "mean_power_w": 451.1,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/m6_upscale.py assets/gen/m4/comp/m4_47_720p_gated_s100 scratch/m6_upscale_test/47 --factor 1.5 --frames 1:49"
+    }
+  ]
+}

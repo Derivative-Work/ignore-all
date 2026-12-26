@@ -4092,3 +4092,29 @@ Decisions 53 and 54.
 - **The cut picks them up:** `assets/gen/blender/m6` is first in `scripts/m3_cut.py`'s list of motion folders, so the staging
   (`scripts/m5_stage.py`) takes the 32 finals; checked by listing every shot's source: 38 still comes from its preview,
   44 from `scratch/livetest/motion44`, the hybrids and her shots from their M4 composites.
+
+## 135. 2026-12-25 — The SeedVR2 test on 33 and 47; Codex m6_02 started (GPU: ComfyUI)
+
+Decisions 55.
+
+- **The script:** `scripts/m6_upscale.py` (new; Twelve Months' `upscale_sources.py`, same author, MIT, cut down to one
+  source a call): SeedVR2 7B sharp on a folder of frames or an mp4 at a factor, in pieces of 49 frames overlapping by 8
+  and cross-faded, the VAE in 1536 px tiles, colour matched in Lab, seed `main`; resumable; `upscale.json` beside the
+  frames.
+- **The test:** `scripts/comfy_batch.sh m6_upscale_test '.venv/bin/python -I scripts/m6_upscale.py
+  assets/gen/m4/hybrid/33/s101 scratch/m6_upscale_test/33 --factor 1 --frames 40:88' '.venv/bin/python -I
+  scripts/m6_upscale.py assets/gen/m4/comp/m4_47_720p_gated_s100 scratch/m6_upscale_test/47 --factor 1.5 --frames 1:49'`
+  (log `scratch/m6_upscale_test.log`), 22:49 to 22:53: 33 at 1920x1080 in 116 s (2.4 s a frame), 47 from 1280x720 to
+  1920x1080 in 92 s (1.9 s a frame). Power (`log/render_logs/m6_upscale_test_power.json`): GPU 13.6 Wh, peak 535 W; UPS
+  28.2 Wh. Peak video memory 17.9 GB; lowest available RAM 20.3 GB, swap up from 6.0 to 12.0 GB; RAM back to 35.2 GB
+  after the server stopped.
+- **Checked:** `.venv/bin/python -I scripts/m6_upscale_check.py` (new) → `review/m6/upscale_test.jpg` (1:1 crops against
+  Lanczos), `upscale_test_47_strip.jpg` (six consecutive frames of her face), `upscale_test_33_coupe.jpg` (the coupe at
+  44 to 54). 47: her face, the mole, her hair and the card backs sharper, the same face from frame to frame; 33 at 1x a
+  smaller gain. Frame-to-frame change up about 0.3 levels (33: median 1.55 to 1.86; 47: 0.67 to 0.98; correlation with
+  the source's 0.972 and 0.986); in 47's still curtain 0.06 to 0.41. Mean colour within 1.1 levels. No letters drawn.
+  The coupe's mint pixels at 48: 49 in s101, 70 after (question 50). All viewed.
+- **Codex m6_02** (`log/prompts/codex/m6_02_scroll_plates.md`, `scratch/codex/run_m6_02.sh`): 38's scroll constant and
+  full-size routes for the nine plates, started 22:56; its report is a later entry. Its script keeps frames that are
+  there, so m6_01's check and test frames of the hotel shots (13, 21, 37, 38, 39, 42, 43, 44) went from
+  `scratch/m6check/` and `scratch/m6test/` to `scratch/m6_01_hotel/` first, so a check after the fix renders afresh.
