@@ -1,8 +1,6 @@
 {
  "_doc": "The creator's screen recording of setting up Skydive inside the film (decisions 56; human interventions 59), for scripts/m6_capture.py. The recording: assets/capture/skydive_setup/frames24/rec_NNNN.png (private, git-ignored), the source from 1.0 s at 24 fps with the account's name filled in (delogo, production log 141), so rec frame k is the preview's k/24 s. Times are edit seconds unless named; anchors are timing/map.json words, {\"word\": [line, index], \"edge\": \"start\"|\"end\", \"offset_s\": s}. Boxes are [x, y, width] in the recording's 2032x1352 pixels, 16:9 (or 4:3 where said). Spots are ellipses [cx, cy, rx, ry] in the same pixels.",
  "rec": "assets/capture/skydive_setup/frames24",
- "offset_frames": 2633,
- "_why_offset": "edit frame = rec frame + 2633 (109.708 s) before the hold: the warning's list of apps (rec 14.4 s) comes in on \"The mail\" (2:04.1) and the warning itself (rec 11.3 s) at 2:01.0, under \"a window with no blind\" (production log 143).",
  "hold": {
   "rec_frame": 401,
   "until": {
@@ -12,53 +10,27 @@
    ],
    "edge": "end"
   },
-  "_why": "rec 16.71 s, the last frame before the list scrolls: the first two items granted, all twelve icons in view, the cursor clear of Mail, Messages, Safari and Chrome. It starts at edit frame 3034, just before \"group\" (3034.75), and lasts to the end of \"behind\" (decisions 56)."
- },
- "tv20": {
-  "passes": "assets/gen/blender/m6/20_tv",
-  "out": "assets/gen/m6/capture/20",
-  "handover_width": 1000,
-  "crossfade_frames": [
-   89,
-   95
-  ],
-  "_why": "Codex m6_03's white, black and uv passes of 20 (log/prompts/codex/m6_03_blind_and_tv.md). The tube shows the recording through phosphor()'s own picture curve (the luminance to 0.77, x 2.939, + 0.059, over the white level 2.998) and its 13-tap halo; frames 89 to 95, where the glass fills the frame, cross to the recording itself in colour. The 16:9 region the tube shows is set so that at frame 95 the frame sees handover_width pixels of the recording, centred on the guide and the warning."
+  "_why": "rec 16.71 s, the last frame before the list scrolls: the first two items granted, all twelve icons in view, the cursor clear of Mail, Messages, Safari and Chrome. Reached at edit frame 3031 (2:06.29), held to the end of \"behind\" (decisions 56, 58)."
  },
  "full20a": {
   "out": "assets/gen/m6/capture/20a",
   "boxes": [
    {
     "at": "start",
-    "box": "handover"
-   },
-   {
-    "at": {
-     "word": [
-      "Verse 2|2",
-      11
-     ],
-     "edge": "start",
-     "offset_s": 0.12
-    },
     "box": [
-     323,
-     347,
-     1490
+     170,
+     110,
+     1775
     ]
    },
    {
     "at": {
-     "word": [
-      "Verse 2|2",
-      11
-     ],
-     "edge": "end",
-     "offset_s": 0.8
+     "time": 123.0
     },
     "box": [
-     330,
-     350,
-     1480
+     175,
+     113,
+     1765
     ]
    },
    {
@@ -179,7 +151,7 @@
    }
   ],
   "sharpen": 0.35,
-  "_why": "Human interventions 59: zoom and pan, and the apps picked out as the line names them: Mail on \"mail\", Messages on \"group\", Safari and Chrome together on \"every\" (\"every tab you left behind\"). Human interventions 61: circled in red, not a spotlight. The red is the palette's lipstick (#c8142b): the honest card's band is oxblood (#7c0f1d), too dark to read on the recording's dark grey. Each ring is drawn on like a marker over draw_frames, from start_deg round sweep degrees (past the start, as a hand overshoots), its radius wobbling by wobble (seeded from config/seeds.json main), width output pixels whatever the zoom; the rings stay, so all four apps are ringed by \"behind\", and fade over off_frames from the end of \"behind\", as the list scrolls. The boxes (human interventions 62, room for the honest card, top left, 600 px): from the tube's handover out to 1.3x, the guide and the warning right of the card (the card over Skydive's own window; the frame stops above the dock at the recording's y 1192), then in to the first item's list of apps at 2.2x (the card over System Settings' sidebar), drifting toward each ringed app, then out to the dialog for the scroll and the OKs, then onto the TV's picture.",
+  "_why": "Human interventions 59: zoom and pan, and the apps picked out as the line names them: Mail on \"mail\", Messages on \"group\", Safari and Chrome together on \"every\" (\"every tab you left behind\"). Human interventions 61: circled in red, not a spotlight. The red is the palette's lipstick (#c8142b): the honest card's band is oxblood (#7c0f1d), too dark to read on the recording's dark grey. Each ring is drawn on like a marker over draw_frames, from start_deg round sweep degrees (past the start, as a hand overshoots), its radius wobbling by wobble (seeded from config/seeds.json main), width output pixels whatever the zoom; the rings stay, so all four apps are ringed by \"behind\", and fade over off_frames from the end of \"behind\", as the list scrolls. The boxes (human interventions 62, 63; room for the honest card, top left, 600 px): wide from the blind's reveal (1.08x: Skydive's window, its title about 60 px clear of the card, the guide and System Settings beside it; the card over the browser, YouTube's logo under it; the frame's foot above the dock at the recording's y 1192), held with a slow creep through the cut; from the cut in to the first item's list of apps at 2.2x by \"The\" (the card over System Settings' sidebar, the four apps and their rings clear of it), drifting toward each ringed app; out to the dialog for the scroll; then onto the TV's picture.",
   "circles": [
    {
     "what": "Mail",
@@ -255,54 +227,29 @@
   }
  },
  "tv22": {
-  "src": "assets/gen/m6/hybrid/22/s103-carry",
-  "out": "assets/gen/m6/capture/22",
-  "quad": [
-   [
-    868,
-    715
-   ],
-   [
-    1058,
-    668
-   ],
-   [
-    1058,
-    892
-   ],
-   [
-    868,
-    976
-   ]
-  ],
   "region": [
    1150,
    515,
    760
   ],
-  "pull_back": {
-   "to": {
-    "word": [
-     "Verse 2|4",
-     4
-    ],
-    "edge": "start"
-   },
-   "zoom_from": 2.5,
-   "subframes": 4,
-   "shutter": 0.5
-  },
-  "off": {
-   "word": [
-    "Verse 2|4",
-    9
-   ],
-   "edge": "end"
-  },
-  "roll_frames": 5,
   "black": 30,
   "white": 185,
-  "dark_skip": 30,
-  "_why": "Superseded by decisions 57 for the pull-back; kept for its region and levels, which 20a's fade to grey and 22's frozen frame use. 22's camera is still (under 0.25 px over its length), so one outline serves: the owner's TV screen read off its static, the sides fitted by eye to the glass (the left and right edges upright, the top and bottom converging), the corners rounded and the knob on its left side cut out (scratch/capture20a/). Region: the 4:3 part of the recording the TV shows, the dialog and the Settings window round it (wider, it took in the Mac's photo wallpaper, which reads as static in black and white). The pull-back runs from 22's first frame to \"screen\" (\"The person at this screen\"), 2.1 s, from a 2.5x zoom on the TV, the recording shrinking from full frame into the screen as the room zooms out with it (both in the room's own coordinates), a half-frame shutter and turning black and white, like the club's TV in 5, 6 and 35. The TV keeps the recording, through Allow (2:17.7), to the end of \"for.\" (\"...who I'm working for.\"), then rolls to the static it has now. black and white: the tube's levels in sRGB; dark_skip: pixels darker than this in 22's own frame are the owner's shoulder over the screen's corner and are left alone."
+  "_why": "The owner's TV in 22 (decisions 57): region, the 4:3 part of the recording it shows ([x, y, width] in the recording's pixels: the warning's dialog and System Settings round it; wider, it took in the Mac's photo wallpaper, which reads as static in black and white); black and white, its levels in sRGB, placeholders until Codex renders 22's screen. 20a's fade to grey ends on this picture and 22's TV holds it. (Production log 143's 2D pull-back out of the TV, set aside for a render, is in git history.)"
+ },
+ "segments": [
+  {
+   "edit_frame": 2824,
+   "rec_frame": 48
+  },
+  {
+   "edit_time": 123.0,
+   "rec_frame": 322
+  }
+ ],
+ "_why_segments": "Where the recording runs (human interventions 63; decisions 58), at real speed in each: from 20's frame 28, the blind's snap on \"see\", at the recording's 2.0 s (frame 48: Skydive's own window up, \"Skydive works with macOS\", before its Allow is clicked at 3.0 s); System Settings opens beside it at 2:00.6 and the window turns into the guide from 2:01.1, under \"a window with no blind\". At 2:03.0 one cut, from 7.33 s (the guide at step 1) to 13.42 s (frame 322: the warning up, the guide at step 4), so the warning's list of apps is in (14.4 s) at 2:04.0, before \"mail\". Then the hold (below) and on to the end.",
+ "blind20": {
+  "passes": "assets/gen/blender/m6/20_blind/rgba",
+  "out": "assets/gen/m6/capture/20",
+  "_why": "Codex m6_05's 20 (log/prompts/codex/m6_05_blind_reveal.md): the camera pushes into the blind until it fills the frame, and the blind snaps up on \"see\" over a pass transparent wherever the camera would see past it. Under it, the recording as 20a opens on it (20a's first box), so the blind uncovers it directly and 20a carries straight on."
  }
 }

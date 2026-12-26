@@ -750,3 +750,15 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Read as:** (1) and (2) approved: the card's words are now the human's draft with "paused once and enlarged". (3) waits
   until the human has seen the picture the TV will hold.
 - **Done:** production log 144.
+
+## 63. 2026-12-26 — The guide doesn't read as Skydive's: the blind uncovers the recording
+
+- **Said:** "hm it's not coming across that the guide on the left is coming from Skydive. You can get more time for this by
+  zooming in on the blinds shot until the blind completely covers the frame, then pull the blind to directly reveal the
+  capture"
+- **On:** the preview `review/m6/n60_capture_card_preview_send.mp4` (production log 144): 20 through the neighbour's
+  tube, 20a from the recording's 8.3 s, framed for the card, which sat over Skydive's own window and its title.
+- **Read as:** 20 no longer goes to the neighbour's TV. The camera pushes into the blind until it fills the frame, and the
+  blind snaps up on the recording itself, so the recording starts at "see" (1:57.96), not at "with" (2:00.50, 20's old
+  end), and from Skydive's own window ("Skydive works with macOS", before Allow), seen turning into the guide.
+- **Done:** decisions 58; Codex m6_05 (`log/prompts/codex/m6_05_blind_reveal.md`); production log 145.

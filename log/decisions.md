@@ -1008,3 +1008,27 @@ Human interventions 60, 61; production log 143. Changes decisions 56 where it sa
     left for the whole of 20a, the recording framed to its right, at about 1.3x where the guide and the warning show
     (the card over Skydive's own window) and 2.2x rather than 3x on the apps (the card over the guide's left edge and
     System Settings' sidebar). The frame keeps the dock and its real app icons out, as now. Open with the human.
+
+## 58. 2026-12-26 — The blind uncovers the recording; one cut in it; the card says so (human interventions 63)
+
+- **20 (34 frames, from 1:56.54 to the blind's snap on "see").** Codex m6_05 renders a push into the blind until its
+  cloth fills the frame (frames 1 to 24, a creep after), keeping m6_03's snap (frames 28 to 33), and one RGBA pass,
+  transparent wherever the camera would see past the blind. The agent composites the recording under it as 20a opens on
+  it, so the blind uncovers the recording directly (`scripts/m6_capture.py blind20`). Codex never sees the recording.
+  The neighbour's room, TV and tube (m6_03's zoom and passes) are no longer used; they stay in
+  `assets/gen/blender/m6/20_tv/` and `archive/m6/capture_r144/`.
+- **20a (356 frames, 1:57.96 to 2:12.79; was 295).** The recording from its 2.0 s: Skydive's own window, its title and
+  logo, the two Allow rows, the first Allow clicked (3.0 s); System Settings opening beside it (4.9 s); the window
+  turning into the numbered guide under its own title (5.4 s). Framed wide (1.08x), the card top left over the browser
+  and YouTube's logo, Skydive's window and title clear of it.
+- **One cut, at 2:03.0** (from the recording's 7.33 s to 13.42 s, the guide at step 1 to the warning up and the guide at
+  step 4). From the reveal at "see" to "The mail" there are 6.3 s; the recording needs 12.4 s from Skydive's window to
+  the warning's list. The other ways: start later (losing the window turning into the guide, the point of human
+  interventions 63) or speed up the first part (slow menus run fast read as fake). A cut, in the same framing, reads as
+  the warning popping up over the guide, which it does. Then the zoom in to the list (2.2x by "The"), the hold
+  (16.71 s, from 2:06.29 to the end of "behind"), the rings and the fade to grey as before.
+- **The card's words.** "Paused once and enlarged" no longer covers it. The agent proposes "cut once, paused once and
+  enlarged". It goes to the human with the preview; the card is not in a final render until the human settles it.
+- **The card from 0.3 s into 20a** (was 0.8 s), so it covers YouTube's logo as the blind clears.
+- **22** is unchanged by this: it still opens on the owner's TV holding 20a's last picture (decisions 57). Codex m6_04
+  waits for the human, as before.

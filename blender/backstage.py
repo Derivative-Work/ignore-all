@@ -24,7 +24,8 @@ OPEN, FILL = 20, 48
 KEY, CLOSING, GONE = 56, 62, 80
 SNAP, UP, SETTLE = 75, 78, 110  # original blind studies
 SNAP20, UP20, SETTLE20 = 28, 31, 63
-FILL20 = 89
+FILL20 = 24
+TV_FILL, TV_FRAMES = 89, 95  # previous TV passes, selected only by screen=
 CUES = {"16": SIGN, "17": READ, "18": OPEN, "19": KEY, "20": UP20, "34": CROWD}
 HALL_VIEWS = {
     "17",
@@ -183,9 +184,22 @@ def broadcast(frame, width, study=False):
 
 
 def push20(f):
+    """From the approved first camera to a square-on view of the holland."""
+    q = ease(f, 1, FILL20)
+    wall = V(b.SASH)
+    # The pull swings back down as the reel pays out. Leave headroom for
+    # that return above the picture even at the end of the shutter on 33.
+    eye = wall + V((-2.538, 0.041, 1.495)).lerp(V((-1.69, -0.06, 1.318)), q)
+    aim = wall + V((3.345, -0.027, 1.483)).lerp(V((3.345, -0.06, 1.318)), q)
+    # Ease in stops, bringing in the slow optical creep before the dolly stops.
+    lens = 19.1 * (36 / 19.1) ** q * exp(0.004 * (f - FILL20) * q**3)
+    return eye, aim, lens
+
+
+def push_tv(f):
     """Return eye, aim, focal length and approximate fraction of width occupied by glass."""
-    t = ease(f, 1, SHOTS["20"]["frames"])
-    q = ease(f, UP20, FILL20)
+    t = ease(f, 1, TV_FRAMES)
+    q = ease(f, UP20, TV_FILL)
     # The middle of the curved CRT in cabinet space, with the camera
     # finishing on its normal. Keep the original track along the room.
     tube = O["Phosphor"].matrix_world
@@ -199,7 +213,7 @@ def push20(f):
     # Interpolate focal length in stops. Blend in the last 0.24% per frame
     # before the end of the zoom so there is no stop or jump at frame 89.
     short = 19.1 + 1.15 * t
-    lens = short * (300 / short) ** q * exp(0.0024 * (f - FILL20) * q**3)
+    lens = short * (300 / short) ** q * exp(0.0024 * (f - TV_FILL) * q**3)
     fraction = 0.44 * lens / (36 * (centre - eye).length)
     return eye, aim, lens, fraction
 
@@ -221,7 +235,7 @@ def action(view, f, screen=None):
             if screen in (None, "white"):
                 # Fade the lines in proportion to the new projected tube width.
                 nodes["Scan contrast"].outputs[0].default_value = 0.081 * ease(
-                    width * push20(f)[3], 315, 840
+                    width * push_tv(f)[3], 315, 840
                 )
     if "Holland" in O:
         raised = view in WINDOW_VIEWS and view not in ("cord", "closed")
@@ -310,15 +324,57 @@ def spring(f, snap=SNAP, up=UP, settle=SETTLE):
     )
 
 
-def camera(view, f):
+def holland_density():
+    """Let the backlight pick up the holland's existing yarns at close range."""
+    # Local to this sheet. The lath and the drum also use the library linen.
+    cloth = O["Holland"]
+    cloth.active_material = cloth.active_material.copy()
+    p = b.Patina(cloth.active_material)
+    weave = p.tree.nodes["Bump"].inputs["Height"].links[0].from_socket
+    # Slight variations along the warp and weft. Preserve the rail shadow
+    # and average transmission. This changes radiance, never coverage.
+    warp = p.noise(410, (1, 1, 0.08))
+    weft = p.noise(610, (0.06, 1, 1))
+    slubs = p.l("SUBTRACT", p.l("ADD", warp, weft), 1)
+    fibres = p.l("SUBTRACT", p.noise(690, (1, 1, 1.67)), 0.5)
+    variation = p.l("MULTIPLY_ADD", slubs, 0.68, p.l("MULTIPLY", fibres, 0.72))
+    relief = p.l("MULTIPLY_ADD", weave, 0.29, variation)
+    gain = p.node("Value").outputs[0]
+    strength = p.bs.inputs["Emission Strength"]
+    p.set(strength, p.l("MULTIPLY", strength.links[0].from_socket,
+                        p.l("MULTIPLY_ADD", gain, relief, 1)))
+    return gain
+
+
+def key_blind(length):
+    """Cycles evaluates animated transforms and the bent spline inside the shutter."""
+    for ob in bpy.data.collections["Blind"].all_objects:
+        if ob.type in ("CURVE", "MESH"):
+            ob.cycles.motion_steps = 3
+    for step in range(4 * (SNAP20 - 1), 4 * length + 2):
+        f = step / 4
+        spring(f, SNAP20, UP20, SETTLE20)
+        O["Blind hem"].keyframe_insert("location", index=2, frame=f)
+        O["Holland"].keyframe_insert("scale", index=2, frame=f)
+        for name in ("Roller", "Recoil"):
+            O[name].keyframe_insert("rotation_euler", index=0, frame=f)
+        for key in ("location", "rotation_euler"):
+            O["Ring and pull"].keyframe_insert(key, frame=f)
+        for knot in O["Blind cord"].data.splines[0].points:
+            knot.keyframe_insert("co", frame=f)
+
+
+def camera(view, f, screen=None):
     if view in WINDOW_VIEWS:
 
         def world(p):
             return V(b.SASH) + V((p[1], -p[0], p[2]))
 
         if view == "20":
-            eye, aim, lens, _ = push20(f)
-            focus = b.SASH[0] - 0.26 - eye.x if f < UP20 else (O["Phosphor"].matrix_world @ V((-0.037, 0.17, 0.946)) - eye).length
+            eye, aim, lens = push_tv(f)[:3] if screen else push20(f)
+            focus = b.SASH[0] - 0.26 - eye.x
+            if screen and f >= UP20:
+                focus = (O["Phosphor"].matrix_world @ V((-0.037, 0.17, 0.946)) - eye).length
             return k.camera(view, eye, aim, lens, 8, focus)
         p, w, d, lens, stop = {
             "b_blind": ((0, -0.246, 2.257), 2.5, (-0.179, -1, 0.136), 41, 11),
@@ -544,7 +600,10 @@ def render(opts):
         if not any(d.use for d in prefs.devices):
             raise RuntimeError("OptiX unavailable")
         cy.device = "GPU"
-    length = SHOTS.get(view, {}).get("frames", 1)
+    reveal, screen = opts.get("reveal"), opts.get("screen")
+    if reveal is not None and (view != "20" or reveal != "alpha" or screen is not None):
+        raise ValueError("reveal=alpha is for 20 only and excludes screen=")
+    length = TV_FRAMES if screen and view == "20" else SHOTS.get(view, {}).get("frames", 1)
     scene.frame_end = length
     last = 60 if view == "18" else length
     a, z = map(int, opts.get("frames", f"1:{last}").split(":"))
@@ -558,7 +617,12 @@ def render(opts):
     out = Path(opts["out"]).resolve()
     if not 1 <= min(frames) <= max(frames) <= length or (len(frames) > 1 and out.suffix == ".png"):
         raise ValueError("Invalid frames or path")
-    screen = opts.get("screen")
+    if reveal:
+        # Keep the approved opening and its bounced light. PNG stores straight alpha.
+        b.screen_variant(O["Phosphor"], "white")
+        r.image_settings.color_mode = "RGBA"
+        density = holland_density()
+        key_blind(length)
     if screen is not None:
         if view != "20" or screen not in ("black", "white", "uv"):
             raise ValueError("screen=white|black|uv is for 20 only")
@@ -607,22 +671,36 @@ def render(opts):
             else out / (f"{view}_{f:03}.png" if view in SHOTS else view + ".png")
         )
         if (
-            (len(frames) > 1 or screen)
+            (len(frames) > 1 or screen or reveal)
             and path.exists() and path.stat().st_size
             and (view != "18" or path.with_name(path.stem + "_mask.png").exists())
         ):
             continue
         start = time.monotonic()
         scene.frame_set(f)
-        action(view, f, screen)
-        cam = camera(view, f)
+        if reveal:
+            # By the time the hem moves, the field lies entirely inside the
+            # cloth. Keep the room and trim on the wide shot, then let primary
+            # rays through the opening reach transparent film. Secondary rays
+            # still see all of the window and the apartment.
+            moving = f >= SNAP20
+            r.use_motion_blur = r.film_transparent = moving
+            # A 45 degree shutter keeps the fast-moving ring legible.
+            r.motion_blur_shutter = 0.125
+            density.default_value = ease(f, 11, FILL20)
+            for name in ("Sash", "Neighbour"):
+                for ob in bpy.data.collections[name].all_objects:
+                    if ob.type in ("MESH", "CURVE"):
+                        ob.visible_camera = not moving
+        action(view, f, "white" if reveal else screen)
+        cam = camera(view, f, screen)
         if screen == "uv":
             cam.data.dof.use_dof = False
         path.parent.mkdir(parents=True, exist_ok=True)
-        target = path.with_name("." + path.name) if screen else path
+        target = path.with_name("." + path.name) if screen or reveal else path
         r.filepath = str(target)
         bpy.ops.render.render(write_still=True)
-        if screen:
+        if screen or reveal:
             target.replace(path)
         if view == "18":
             import subprocess

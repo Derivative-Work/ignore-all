@@ -14,8 +14,10 @@
 #   TEST=1 scripts/m6_renders.sh plates   # scratch/m6test/<job>
 #   TEST=1 scripts/m6_renders.sh tvwhite  # 1,31,60,89,95 at 640x360, 16 spp
 #   scripts/m6_renders.sh tv              # tvwhite tvblack tvuv in m6/20_tv
+#   TEST=1 scripts/m6_renders.sh blind    # 1,12,24,28,30,32 at 640x360, 16 spp
+#   scripts/m6_renders.sh blind           # 34 straight RGBA frames in m6/20_blind/rgba
 # The original 178-frame 20 is retained in --list for the M5 comparison.
-# Its finals are read-only. Use the separate tv jobs for the new 95-frame edit.
+# Its finals are read-only. The current 20 uses blind. Both blind and tv are outside all.
 # "all" remains pure shots. --list-plates lists the separate plate group.
 # Finals -> assets/gen/blender/m6/<shot>/<shot>_NNN.png. Keep existing frames.
 # Moving plates mirror the M4 plates/<shot>/<folder> tree beneath M6.
@@ -97,6 +99,7 @@ tv=(tvwhite tvblack tvuv)
 recipe[tvwhite]="95 backstage 640x360 16 128 screen=white"
 recipe[tvblack]="95 backstage 640x360 16 128 screen=black"
 recipe[tvuv]="95 backstage 640x360 1 1 screen=uv"
+recipe[blind]="34 backstage 640x360 16 128 reveal=alpha"
 known() { [[ $1 =~ ^[a-z0-9]+$ && -n ${recipe[$1]:-} ]]; }
 IFS=, read -ra skipped <<< "${SKIP:-}"
 for id in "${skipped[@]}"; do
@@ -161,6 +164,8 @@ job() {
         ranges=1:$last
         if [[ $id == tv* ]]; then
             shot=20 dest=20_tv/${id#tv}
+        elif [[ $id == blind ]]; then
+            shot=20 dest=20_blind/rgba
         fi
     fi
     read -ra flags <<< "$options"
@@ -168,7 +173,7 @@ job() {
     first=${ranges%%:*} last=${ranges##*:}
     mid=$(( (first+last)/2 ))
     if [[ $mode != m6check ]]; then size=${RES:-1920x1080}; samples=${SPP:-$final}; fi
-    if [[ $mode == m6test && $id == tv* ]]; then
+    if [[ $mode == m6test && ( $id == tv* || $id == blind ) ]]; then
         size=640x360 samples=16
         if [[ $id == tvuv ]]; then samples=1; fi
     fi
@@ -183,6 +188,9 @@ job() {
     if [[ $mode == m6test && $id == tv* && -z ${FRAMES:-} ]]; then
         frames=(1 31 60 89 95)
     fi
+    if [[ $mode == m6test && $id == blind && -z ${FRAMES:-} ]]; then
+        frames=(1 12 24 28 30 32)
+    fi
     if [[ $mode == m6test && ${PAIR:-0} == 1 && -z ${FRAMES:-} ]]; then
         case $id in
             2|26|9a|31|49) frames=(1 "$mid" "$((mid+1))" "$last");;
@@ -196,10 +204,10 @@ job() {
     done
     if (( ! ${#needed[@]} )); then echo "$id complete, skipped" >&2; return; fi
     if [[ $id == 20 && $mode == m6 && $dir == assets/gen/blender/m6/20 ]]; then
-        die "The old 20 is incomplete. Use tv for the retimed shot, leaving the old finals untouched."
+        die "The old 20 is incomplete. Use blind for the retimed shot, leaving the old finals untouched."
     fi
     name=${mode}_s$id
-    if [[ $id == p* || $id == tv* ]]; then name=${mode}_$id; fi
+    if [[ $id == p* || $id == tv* || $id == blind ]]; then name=${mode}_$id; fi
     if [[ $mode == m6check && $options == *warmup=* ]]; then name+=_warm; fi
     if [[ -n ${FRAMES:-} ]]; then name+=_f${frames[0]}; fi
     if [[ $mode == m6test && ${#needed[@]} -lt ${#frames[@]} ]]; then

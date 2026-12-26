@@ -4471,3 +4471,42 @@ Human interventions 62; decisions 57.
   10 .venv/bin/python -I scripts/m6_capture.py full20a --jobs 5` (peak 1.6 GB); `.venv/bin/python -I scripts/m5_stage.py
   --hd 20a`; `npx remotion render Final review/m6/n60_capture_card_preview.mp4 --frames=2760-3186 --crf=18
   --color-space=bt709 --concurrency=4`, then `ffmpeg ... -b:v 10M` → `review/m6/n60_capture_card_preview_send.mp4`.
+
+## 145. 2026-12-26 — The blind uncovers the recording: 20 pushed into the blind (Codex m6_05), 20a from Skydive's own window, one cut (GPU, CPU)
+
+Human interventions 63; decisions 58.
+
+- **Timing** (`config/shots.json`): 20's cut moved to "see" + 0.14 s (`["Verse 2|2", 2]`): 34 frames, 1:56.54 to 1:57.92;
+  20a 356 frames, 1:57.96 to 2:12.79; 22 unchanged (3187). `scripts/timing_map.py`; `scripts/audio_edit.py` (the edit's
+  sound unchanged, sha256 0ca6da4b89b54a8e…). 20's and 20a's descriptions rewritten.
+- **Codex m6_05** (`log/prompts/codex/m6_05_blind_reveal.md`, run by `scratch/codex/run_m6_05.sh`, resuming the club
+  session at xhigh; answer `log/codex/m6_05_blind_reveal_answer.md`): in `blender/backstage.py`, view 20's camera
+  dollies and zooms from the approved frame 1 (19.1 mm) to square on the blind at frame 24 (36 mm), the cloth filling
+  the frame, an optical creep to 37.5 mm by 34; the blind's weave brought up in the backlight (a copy of its material,
+  local to this pass); m6_03's spring unchanged (SNAP 28, UP 31, SETTLE 63), keyed at quarter frames with a 45° shutter;
+  the option `reveal=alpha`, transparent film from frame 28 with the window, the sash and the neighbour's flat hidden from
+  camera rays (still lighting the room). m6_03's TV passes kept behind `screen=` (TV_FILL 89, TV_FRAMES 95).
+  `scripts/m6_renders.sh blind` (outside `all`) → `assets/gen/blender/m6/20_blind/rgba/20_001..034.png`, straight RGBA,
+  1920x1080, 128 samples: frames 1–27 opaque, 28–30 the hem, cord and ring, 31–34 clear. Three 640x360 tests, two detail
+  tests, the run (stopped after frame 23 and resumed): 213 s of GPU in all, 5.2 Wh GPU, 16.6 Wh UPS; peak 3.5 GB RAM,
+  4.1 GB VRAM (`log/render_logs/codex_m6*blind*`). Sheet `review/m6/20_blind.jpg`. Checked: the diff touches only view
+  20 and the blind job, adds no process, network or removal, and doesn't open the recording; the frames' alpha as
+  described.
+- **The recording's timeline** (`config/capture.json` `segments`, replacing `offset_frames`): from edit frame 2824 (20's
+  frame 28, the snap) at the recording's 2.0 s; one cut at 2:03.0 to its 13.42 s; the hold on 16.71 s from 2:06.29 to the
+  end of "behind", as before. `tv20` and production log 143's tv22 settings removed (only the TV's region and levels
+  kept); `scripts/m6_capture.py` rewritten for two parts, `blind20` (Codex's frames over the recording as 20a opens on
+  it) and `full20a`; anchors may now be a plain edit time.
+- **20a's framing:** wide from the reveal ([170, 110, 1775], 1.08x: Skydive's window and its title about 60 px clear of
+  the card, the card over the browser and YouTube's logo, the dock out), a creep to the cut ([175, 113, 1765]), in to
+  2.2x by "The"; on as production log 144.
+- **The card:** from 0.3 s into 20a (was 0.8 s); the proposed words "…live test, cut once, paused once and enlarged."
+  in the preview, for the human to settle (decisions 58).
+- Runs: production log 144's 20 and 20a moved to `archive/m6/capture_r144/` (README); `scripts/capped.sh 14 nice -n 10
+  .venv/bin/python -I scripts/m6_capture.py full20a --jobs 5` (peak 1.6 GB; a first framing, never reviewed, left in
+  `scratch/tmp/`), then `... blind20 --jobs 5` (peak 0.6 GB); `.venv/bin/python -I scripts/m5_stage.py --hd 20 20a`;
+  `npx remotion render Final review/m6/n63_blind_reveal_preview.mp4 --frames=2760-3186 --crf=18 --color-space=bt709
+  --concurrency=4`, then `ffmpeg ... -b:v 10M` → `review/m6/n63_blind_reveal_preview_send.mp4` (sent). Contact sheet
+  `review/m6/20_20a_blind_reveal.jpg`.
+- **For the human:** the snap crosses the full frame in about two frames (the approved spring); the card's words; the
+  chat titles in the sidebar at the left of the wide part (about 5 s).

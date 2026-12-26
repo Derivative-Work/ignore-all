@@ -294,14 +294,14 @@
    "type": "B",
    "method": "Blender set",
    "shot": "A roller blind snaps up on a window",
-   "notes": "\"a window with no blind\"; the zoom carries on into the neighbour's TV, which shows the creator's recording (decisions 56)",
+   "notes": "\"Now I see what's on your screen\": the camera pushes into the blind until it fills the frame; it snaps up on \"see\" and uncovers the creator's recording behind it, full frame (human interventions 63; decisions 58)",
    "cut": {
     "word": [
      "Verse 2|2",
-     9
+     2
     ],
-    "offset_s": 0.0,
-    "note": "on \"with\": the blind snaps on \"see\" and the zoom ends in the neighbour's TV (decisions 56)"
+    "offset_s": 0.14,
+    "note": "34 frames: the blind's hem has left the frame; the recording carries on in 20a (decisions 58)"
    }
   },
   {
@@ -309,8 +309,8 @@
    "section": "Verse 2",
    "type": "R",
    "method": "Real footage",
-   "shot": "Through the window and the neighbour's TV: the creator's screen recording of setting up Skydive, its guide beside System Settings and macOS's override warning, zoomed and panned; a follow-spot picks out Mail, Messages, Safari and Chrome as the line names them",
-   "notes": "Insert (human interventions 59; decisions 56): \"The mail, the bank, the group chat, every tab you left behind\" over the warning's own list",
+   "shot": "Behind the blind: the creator's screen recording of setting up Skydive (Skydive's own window, its Allow, System Settings opening beside it, the window turning into the guide; then macOS's override warning), zoomed and panned; red rings round Mail, Messages, Safari and Chrome as the line names them",
+   "notes": "Insert (human interventions 59, 61, 63; decisions 56 to 58): \"The mail, the bank, the group chat, every tab you left behind\" over the warning's own list",
    "insert": true,
    "cut": {
     "line": "Verse 2|4",

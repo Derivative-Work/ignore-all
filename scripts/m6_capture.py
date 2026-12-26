@@ -1,22 +1,20 @@
-"""M6: the creator's screen recording of setting up Skydive, inside the film (decisions 56; human interventions 59).
+"""M6: the creator's screen recording of setting up Skydive, inside the film (decisions 56 to 58; human interventions 59 to 63).
 
-Three parts, each written as its shot's frames, which scripts/m5_stage.py stages before any other source for that shot:
-  tv20     20 (95 frames): Codex m6_03's retimed blind and zoom (assets/gen/blender/m6/20_tv/), the recording laid on the
-           neighbour's tube from its white, black and uv passes through phosphor()'s own picture curve and halo; where
-           the glass fills the frame (89 to 95) it crosses to the recording itself, in colour, at the same framing.
-  full20a  20a (295 frames): the recording full frame, zoomed and panned, held on the list of apps, the apps ringed in red
-           as the line names them: Mail, Messages, and Safari with Chrome (human interventions 61).
-  tv22     22 (382 frames): a pull-back out of the owner's TV, the recording shrinking into its screen and turning black
-           and white; the TV keeps it to the end of "for.", then rolls to the static it has now.
+Two parts, each written as its shot's frames, which scripts/m5_stage.py stages before any other source for that shot:
+  blind20  20 (34 frames): Codex m6_05's push into the blind and its snap (assets/gen/blender/m6/20_blind/rgba/, transparent
+           wherever the camera sees past the blind), over the recording as 20a opens on it, so the blind uncovers it.
+  full20a  20a (356 frames): the recording full frame, zoomed and panned, cut once and held once, the apps ringed in red as
+           the line names them (Mail, Messages, and Safari with Chrome), ending in a fade to grey onto the picture the
+           owner's TV holds in 22.
 Settings and their reasons: config/capture.json. The recording (assets/capture/skydive_setup/frames24/) is private and
-git-ignored; so are these frames (assets/gen/m6/capture/<shot>/<shot>_NNN.png).
-Usage: .venv/bin/python -I scripts/m6_capture.py [tv20] [full20a] [tv22] [--frames A:B] [--jobs N]
-  (no part: all three, in that order; --frames: only the shot's frames A to B, for tests)
+git-ignored; so are these frames (assets/gen/m6/capture/<shot>/<shot>_NNN.png). Production log 143's parts (20 through
+the neighbour's tube, 22's 2D pull-back) are in git history.
+Usage: .venv/bin/python -I scripts/m6_capture.py [blind20] [full20a] [--frames A:B] [--jobs N]
+  (no part: both; --frames: only the shot's frames A to B, for tests)
 """
 import argparse
 import json
 import math
-import os
 from functools import lru_cache
 from multiprocessing import Pool
 from pathlib import Path
@@ -37,21 +35,29 @@ SW, SH = 2032, 1352  # the recording's size
 
 
 def anchor(a):
-    """An anchor (config/capture.json) as an edit frame (float)."""
+    """An anchor (config/capture.json) as an edit frame (float): a word's edge plus offset_s, or a plain edit time."""
+    if "time" in a:
+        return a["time"] * FPS
     w = LINES[a["word"][0]]["words"][a["word"][1]]
     return (w[a.get("edge", "start")] + a.get("offset_s", 0.0)) * FPS
 
 
-OFF = CFG["offset_frames"]
+SEGS = sorted((s["edit_frame"] if "edit_frame" in s else round(s["edit_time"] * FPS), s["rec_frame"]) for s in CFG["segments"])
 HOLD_K = CFG["hold"]["rec_frame"]
-HOLD_E0 = HOLD_K + OFF
+HOLD_E0 = SEGS[-1][0] + HOLD_K - SEGS[-1][1]  # where the last segment reaches the held frame
 HOLD_E1 = round(anchor(CFG["hold"]["until"]))
-HOLD_N = HOLD_E1 - HOLD_E0
 
 
 def rec_frame(e):
-    """The recording's frame shown at edit frame e: real speed, held on HOLD_K from HOLD_E0 to HOLD_E1."""
-    k = e - OFF if e < HOLD_E0 else HOLD_K if e < HOLD_E1 else e - OFF - HOLD_N
+    """The recording's frame shown at edit frame e: real speed within each segment (from its edit frame, at its recording
+    frame), the last held on HOLD_K from HOLD_E0 to HOLD_E1. Before the first segment, its first frame."""
+    e0, k0 = SEGS[0]
+    for s in SEGS:
+        if e >= s[0]:
+            e0, k0 = s
+    k = k0 + max(0, e - e0)
+    if (e0, k0) == SEGS[-1] and e >= HOLD_E0:
+        k = HOLD_K if e < HOLD_E1 else HOLD_K + (e - HOLD_E1)
     return int(min(max(k, 0), NREC - 1))
 
 
@@ -92,77 +98,21 @@ def out_dir(part):
     return d
 
 
-# ---------------------------------------------------------------------------------------------------- the tube's uv
-TV20 = CFG["tv20"]
-PASSES = ROOT / TV20["passes"]
-
-
-def uv_pass(f):
-    """Codex's uv pass at 20's frame f: (u, v, coverage), each HxW float."""
-    p = PASSES / "uv" / f"20_{f:03d}.png"
-    if p.exists():
-        a = cv2.imread(str(p), cv2.IMREAD_UNCHANGED).astype(np.float32)
-        a = a / (65535.0 if a.max() > 255 else 255.0)
-    else:  # an EXR, if Codex chose one
-        a = cv2.imread(str(p.with_suffix(".exr")), cv2.IMREAD_UNCHANGED).astype(np.float32)
-    return a[..., 2], a[..., 1], a[..., 0]  # BGR order: R = u, G = v, B = coverage
-
-
-def frame_uv_box(f):
-    """The part of the tube's picture (u0, u1, v0, v1) the frame sees at 20's frame f, from the covered pixels at its
-    edges (the glass fills the frame there)."""
-    u, v, c = uv_pass(f)
-    ok = c > 0.99
-    rows = [u[ok].min(), u[ok].max(), v[ok].min(), v[ok].max()]
-    return rows
-
-
-@lru_cache(maxsize=1)
-def tube_region():
-    """The 16:9 region of the recording [x, y, w, h] the tube's picture shows, set so that at 20's last frame the frame
-    sees handover_width pixels of the recording centred on the guide and the warning (decisions 56)."""
-    n = SHOT["20"]["frames"]
-    u0, u1, v0, v1 = frame_uv_box(n)
-    hw = TV20["handover_width"]
-    cx, cy = 1340.0, 781.0  # between the guide's left edge (870) and the dialog's right (1810); the dialog's middle
-    rw = hw / (u1 - u0)
-    rh = rw * 9 / 16
-    x0 = cx - hw / 2 - u0 * rw
-    y0 = cy - (hw * 9 / 16) / 2 - (1 - v1) * rh
-    return x0, y0, rw, rh
-
-
-def uv_to_box(f):
-    """The recording's box [x, y, w] the frame sees at 20's frame f (through the tube)."""
-    x0, y0, rw, rh = tube_region()
-    u0, u1, v0, v1 = frame_uv_box(f)
-    return [x0 + u0 * rw, y0 + (1 - v1) * rh, (u1 - u0) * rw]
-
-
 # ---------------------------------------------------------------------------------------------- the full-frame view
 F20A = CFG["full20a"]
 
 
-def handover_box():
-    n = SHOT["20"]["frames"]
-    if (PASSES / "uv" / f"20_{n:03d}.png").exists() or (PASSES / "uv" / f"20_{n:03d}.exr").exists():
-        return uv_to_box(n), [a - b for a, b in zip(uv_to_box(n), uv_to_box(n - 1))]
-    hw = TV20["handover_width"]
-    return [1340 - hw / 2, 781 - hw * 9 / 32, hw], [0.0, 0.0, 0.0]
-
-
 @lru_cache(maxsize=1)
 def box_keys():
-    """[(edit frame, [x, y, w]), ...] and the velocity at the first (the tube's creep, carried on)."""
+    """[(edit frame, [x, y, w]), ...]."""
     s0 = SHOT["20a"]["start_frame"]
     s1 = s0 + SHOT["20a"]["frames"]
-    hb, hv = handover_box()
     keys = []
     for k in F20A["boxes"]:
         at = k["at"]
         e = s0 if at == "start" else s1 - 1 if at == "end" else s1 - 1 - F20A["to_tv"]["frames"] if at == "fade" else anchor(at)
-        keys.append((e, hb if k["box"] == "handover" else tv_box() if k["box"] == "tv" else k["box"]))
-    return keys, hv
+        keys.append((e, tv_box() if k["box"] == "tv" else k["box"]))
+    return keys
 
 
 def tv_box():
@@ -174,22 +124,16 @@ def tv_box():
 
 
 def box_at(e):
-    """The view's box at edit frame e: each step eased in and out (centre linear, width geometric), the first leaving with
-    the tube's creep so the zoom carries through the handover."""
-    keys, hv = box_keys()
+    """The view's box at edit frame e: each step eased in and out, the centre linear, the width geometric."""
+    keys = box_keys()
     if e <= keys[0][0]:
         return list(keys[0][1])
     for (e0, b0), (e1, b1) in zip(keys, keys[1:]):
         if e <= e1:
-            t = (e - e0) / (e1 - e0)
+            t = smooth((e - e0) / (e1 - e0))
             c0 = np.array([b0[0] + b0[2] / 2, b0[1] + b0[2] * 9 / 32, math.log(b0[2])])
             c1 = np.array([b1[0] + b1[2] / 2, b1[1] + b1[2] * 9 / 32, math.log(b1[2])])
-            if e0 == keys[0][0] and any(hv):  # cubic Hermite: the tube's velocity at the start, still at the end
-                v0 = np.array([hv[0] + hv[2] / 2, hv[1] + hv[2] * 9 / 32, hv[2] / b0[2]]) * (e1 - e0)
-                h00, h10, h01 = 2 * t**3 - 3 * t**2 + 1, t**3 - 2 * t**2 + t, -2 * t**3 + 3 * t**2
-                c = h00 * c0 + h10 * v0 + h01 * c1
-            else:
-                c = c0 + (c1 - c0) * smooth(t)
+            c = c0 + (c1 - c0) * t
             w = math.exp(c[2])
             return [c[0] - w / 2, c[1] - w * 9 / 32, w]
     return list(keys[-1][1])
@@ -286,69 +230,27 @@ def do_full20a(f):
     cv2.imwrite(str(out_dir("full20a") / f"20a_{f:03d}.png"), img, [cv2.IMWRITE_PNG_COMPRESSION, 1])
 
 
-# ------------------------------------------------------------------------------------------------------- tv20
-def tube_picture(k):
-    """phosphor()'s picture for recording frame k, relative to a white picture: the luminance, its halo, the shoulder.
-    The shader's halo is 12 taps (0.135 of the light, 1.8 to 12.8 picture pixels out at 1280x720); magnified 2.3 times
-    as the glass fills the frame, each tap of bright text on the dark screen shows as a copy of it. Here the same share
-    of light is one smooth Gaussian of about the taps' spread (sigma 5 picture pixels), the glow the taps stand for."""
-    x0, y0, rw, rh = tube_region()
-    Y = luma(rec(k))
-    lvl = 0.865 * Y + 0.135 * cv2.GaussianBlur(Y, (0, 0), 5.0 * rw / 1280)
-    return (np.power(np.clip(lvl, 0, None), 0.77) * 2.939 + 0.059) / 2.998
+# ------------------------------------------------------------------------------------------------------- blind20
+B20 = CFG["blind20"]
 
 
-def do_tv20(f):
+def do_blind20(f):
+    """20's frame f: Codex's frame (straight alpha) over the recording as 20a opens on it."""
     e = SHOT["20"]["start_frame"] + f - 1
-    k = rec_frame(e)
-    white = lin(cv2.imread(str(PASSES / "white" / f"20_{f:03d}.png")))
-    black = lin(cv2.imread(str(PASSES / "black" / f"20_{f:03d}.png")))
-    u, v, c = uv_pass(f)
-    x0, y0, rw, rh = tube_region()
-    mx, my = (x0 + u * rw).astype(np.float32), (y0 + (1 - v) * rh).astype(np.float32)
-    a, b = TV20["crossfade_frames"]
-    t = smooth((f - a + 1) / (b - a + 1)) if f >= a else 0.0
-    if t > 0:  # the glass fills the frame: both pictures morph from the tube's curve to the flat framing 20a starts from
-        bx, by, bw = uv_to_box(f)
-        sc = W / bw
-        ax = (bx + (np.arange(W, dtype=np.float32) + 0.5) / sc)[None, :].repeat(H, 0)
-        ay = (by + (np.arange(H, dtype=np.float32) + 0.5) / sc)[:, None].repeat(W, 1)
-        mx, my = mx * (1 - t) + ax * t, my * (1 - t) + ay * t
-    rel = cv2.remap(tube_picture(k), mx, my, cv2.INTER_LINEAR, borderMode=cv2.BORDER_CONSTANT, borderValue=0.059 / 2.998)
-    cov = np.clip(c, 0, 1)
-    seen = cov > 0.5
-    mean = float(rel[seen].mean()) if seen.any() else 0.1
-    rel = cov * rel + (1 - cov) * mean  # off the tube: its spill and bloom, at the picture's mean
-    img = srgb(black + (white - black) * rel[..., None])
-    if t > 0:  # ... and the tube gives way to the recording itself, in colour
-        if f == b:
-            clean = full_frame(e, uv_to_box(f))
-        else:
-            clean = cv2.remap(rec(k), mx, my, cv2.INTER_LANCZOS4, borderMode=cv2.BORDER_CONSTANT)
-            soft = cv2.GaussianBlur(clean, (0, 0), 0.6 * sc)
-            clean = cv2.addWeighted(clean, 1 + F20A["sharpen"], soft, -F20A["sharpen"], 0)
-        img = (img.astype(np.float32) * (1 - t) + clean.astype(np.float32) * t).round().astype(np.uint8)
-    cv2.imwrite(str(out_dir("tv20") / f"20_{f:03d}.png"), img, [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    a = cv2.imread(str(ROOT / B20["passes"] / f"20_{f:03d}.png"), cv2.IMREAD_UNCHANGED)
+    if a.dtype == np.uint16:
+        a = (a.astype(np.float32) / 257).round().astype(np.uint8)
+    rgb, al = a[..., :3].astype(np.float32), (a[..., 3:4].astype(np.float32) / 255)
+    if al.min() >= 1:
+        img = a[..., :3]
+    else:
+        behind = full_frame(e, box_at(SHOT["20a"]["start_frame"])).astype(np.float32)
+        img = (rgb * al + behind * (1 - al)).round().clip(0, 255).astype(np.uint8)
+    cv2.imwrite(str(out_dir("blind20") / f"20_{f:03d}.png"), img, [cv2.IMWRITE_PNG_COMPRESSION, 1])
 
 
-# ------------------------------------------------------------------------------------------------------- tv22
+# ------------------------------------------------------------------------------------------------------- the TV
 T22 = CFG["tv22"]
-Q = np.array(T22["quad"], np.float32)
-SRC22 = ROOT / T22["src"]
-
-
-@lru_cache(maxsize=1)
-def screen22():
-    """The owner's TV screen at full size: the quad with its corners rounded, the knob on its left cut out."""
-    poly = np.zeros((H, W), np.uint8)
-    cv2.fillPoly(poly, [Q.round().astype(np.int32)], 1)
-    rounded = cv2.morphologyEx(poly, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (41, 41)))
-    mean = np.mean([cv2.imread(str(SRC22 / f"22_{f:03d}.png")).astype(np.float32) for f in range(1, 21)], 0)
-    hsv = cv2.cvtColor(mean.clip(0, 255).astype(np.uint8), cv2.COLOR_BGR2HSV)
-    knob = ((hsv[..., 1] > 70) & (rounded > 0)).astype(np.uint8)
-    knob = cv2.dilate(cv2.morphologyEx(knob, cv2.MORPH_OPEN, np.ones((3, 3), np.uint8)), np.ones((3, 3), np.uint8))
-    m = (rounded & (1 - knob)).astype(np.float32)
-    return cv2.GaussianBlur(m, (0, 0), 0.8)
 
 
 def tv_look(img8):
@@ -359,74 +261,7 @@ def tv_look(img8):
     return np.repeat(g[..., None], 3, 2)
 
 
-def rect(b):
-    x, y, w = b[:3]
-    h = b[3] if len(b) > 3 else w * 9 / 16
-    return np.array([[x, y], [x + w, y], [x + w, y + h], [x, y + h]], np.float32)
-
-
-def render22(e, t, base):
-    """22 at edit frame e, t = 0 (the recording full frame) .. 1 (in the owner's TV)."""
-    s22 = SHOT["22"]["start_frame"]
-    k = rec_frame(e)
-    ez = smooth(t)
-
-    def zoom(e):
-        S = 1 + (T22["pull_back"]["zoom_from"] - 1) * (1 - e)
-        c = Q.mean(0)
-        d = (1 - e) * (np.array([W / 2, H / 2], np.float32) - c)
-        return np.array([[S, 0, c[0] - S * c[0] + d[0]], [0, S, c[1] - S * c[1] + d[1]]], np.float32)
-
-    Z, Z0 = zoom(ez), zoom(0.0)
-    bg = cv2.warpAffine(base, Z, (W, H), flags=cv2.INTER_CUBIC, borderMode=cv2.BORDER_REFLECT)
-    full = np.array([[0, 0], [W, 0], [W, H], [0, H]], np.float32)
-    room0 = (full - Z0[:, 2]) / Z0[0, 0]  # the frame's corners at the start, in the room's own pixels
-    P = ((1 - ez) * room0 + ez * Q) @ Z[:, :2].T + Z[:, 2]  # the picture's corners move in the room, the room zooms out
-    b_end = box_at(s22)
-    r0 = rect(b_end)
-    r1 = rect(T22["region"] + [T22["region"][2] * 3 / 4])
-    R = (1 - ez) * r0 + ez * r1
-    src = rec(k)
-    col = src if ez < 1e-3 else (src.astype(np.float32) * (1 - ez) + tv_look(src).astype(np.float32) * ez).round().astype(np.uint8)
-    Hm = cv2.getPerspectiveTransform(R, P)
-    pic = cv2.warpPerspective(col, Hm, (W, H), flags=cv2.INTER_LANCZOS4 if ez < 0.5 else cv2.INTER_AREA,
-                              borderMode=cv2.BORDER_CONSTANT)
-    quad = cv2.warpPerspective(np.ones((SH, SW), np.float32), Hm, (W, H), flags=cv2.INTER_LINEAR)
-    scr = cv2.warpAffine(screen22(), Z, (W, H), flags=cv2.INTER_LINEAR)
-    dark = cv2.warpAffine((cv2.cvtColor(base, cv2.COLOR_BGR2GRAY) < T22["dark_skip"]).astype(np.float32), Z, (W, H),
-                          flags=cv2.INTER_LINEAR)
-    r = smooth((ez - 0.7) / 0.3)  # the screen's rounded corners, its knob and the shoulder over it, only near the end
-    alpha = quad * (1 - r + r * scr) * (1 - r * dark * scr)
-    return bg.astype(np.float32) * (1 - alpha[..., None]) + pic.astype(np.float32) * alpha[..., None], alpha
-
-
-def do_tv22(f):
-    s22 = SHOT["22"]["start_frame"]
-    e = s22 + f - 1
-    e_to = anchor(T22["pull_back"]["to"])
-    e_off = round(anchor(T22["off"]))
-    roll = T22["roll_frames"]
-    out = out_dir("tv22") / f"22_{f:03d}.png"
-    base = cv2.imread(str(SRC22 / f"22_{f:03d}.png"))
-    if e >= e_off + roll:
-        cv2.imwrite(str(out), base, [cv2.IMWRITE_PNG_COMPRESSION, 1])
-        return
-    span = e_to - s22
-    if e < e_to:  # the pull-back, with a shutter's blur from subframes
-        n, sh = T22["pull_back"]["subframes"], T22["pull_back"].get("shutter", 1.0)
-        acc = np.zeros((H, W, 3), np.float32)
-        for j in range(n):
-            acc += render22(e, max(0.0, (e - s22 + sh * ((j + 0.5) / n - 0.5)) / span), base)[0]
-        img = acc / n
-    else:
-        img, alpha = render22(e, 1.0, base)
-        if e >= e_off:  # rolls to the static: the picture slips up and fades out
-            w = (e - e_off + 1) / (roll + 1)
-            img = base.astype(np.float32) * w + img * (1 - w)
-    cv2.imwrite(str(out), img.round().clip(0, 255).astype(np.uint8), [cv2.IMWRITE_PNG_COMPRESSION, 1])
-
-
-PARTS = {"tv20": ("20", do_tv20), "full20a": ("20a", do_full20a), "tv22": ("22", do_tv22)}
+PARTS = {"blind20": ("20", do_blind20), "full20a": ("20a", do_full20a)}
 
 
 def main():
@@ -435,14 +270,12 @@ def main():
     ap.add_argument("--frames")
     ap.add_argument("--jobs", type=int, default=6)
     a = ap.parse_args()
-    print(f"hold: rec frame {HOLD_K} from edit frame {HOLD_E0} to {HOLD_E1} ({HOLD_N} frames); rec frames {NREC}")
+    print(f"segments {SEGS}; hold: rec frame {HOLD_K} from edit frame {HOLD_E0} to {HOLD_E1} ({HOLD_E1 - HOLD_E0} frames); rec frames {NREC}")
     for part in a.parts:
         sid, fn = PARTS[part]
         n = SHOT[sid]["frames"]
         lo, hi = (int(x) for x in a.frames.split(":")) if a.frames else (1, n)
         frames = list(range(lo, min(hi, n) + 1))
-        if part == "tv20":
-            print(f"tube region {[round(v, 1) for v in tube_region()]}; handover box {[round(v, 1) for v in handover_box()[0]]}")
         with Pool(a.jobs) as p:
             p.map(fn, frames, chunksize=4)
         print(f"{part}: {len(frames)} frames -> {CFG[part]['out']}", flush=True)

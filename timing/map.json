@@ -673,37 +673,37 @@
    "section": "Verse 2",
    "type": "B",
    "start_frame": 2797,
-   "end_frame": 2892,
-   "frames": 95,
+   "end_frame": 2831,
+   "frames": 34,
    "start": 116.5417,
-   "end": 120.5,
-   "dur": 3.9583,
+   "end": 117.9583,
+   "dur": 1.4167,
    "song_start": 111.542,
-   "song_end": 115.5,
+   "song_end": 112.958,
    "insert": false,
    "placeholder": false,
    "cut": {
     "word": [
      "Verse 2|2",
-     9
+     2
     ],
-    "offset_s": 0.0,
-    "note": "on \"with\": the blind snaps on \"see\" and the zoom ends in the neighbour's TV (decisions 56)"
+    "offset_s": 0.14,
+    "note": "34 frames: the blind's hem has left the frame; the recording carries on in 20a (decisions 58)"
    },
    "shot": "A roller blind snaps up on a window",
-   "notes": "\"a window with no blind\"; the zoom carries on into the neighbour's TV, which shows the creator's recording (decisions 56)"
+   "notes": "\"Now I see what's on your screen\": the camera pushes into the blind until it fills the frame; it snaps up on \"see\" and uncovers the creator's recording behind it, full frame (human interventions 63; decisions 58)"
   },
   {
    "id": "20a",
    "section": "Verse 2",
    "type": "R",
-   "start_frame": 2892,
+   "start_frame": 2831,
    "end_frame": 3187,
-   "frames": 295,
-   "start": 120.5,
+   "frames": 356,
+   "start": 117.9583,
    "end": 132.7917,
-   "dur": 12.2917,
-   "song_start": 115.5,
+   "dur": 14.8333,
+   "song_start": 112.958,
    "song_end": 127.792,
    "insert": true,
    "placeholder": false,
@@ -711,8 +711,8 @@
     "line": "Verse 2|4",
     "offset_s": -0.15
    },
-   "shot": "Through the window and the neighbour's TV: the creator's screen recording of setting up Skydive, its guide beside System Settings and macOS's override warning, zoomed and panned; a follow-spot picks out Mail, Messages, Safari and Chrome as the line names them",
-   "notes": "Insert (human interventions 59; decisions 56): \"The mail, the bank, the group chat, every tab you left behind\" over the warning's own list"
+   "shot": "Behind the blind: the creator's screen recording of setting up Skydive (Skydive's own window, its Allow, System Settings opening beside it, the window turning into the guide; then macOS's override warning), zoomed and panned; red rings round Mail, Messages, Safari and Chrome as the line names them",
+   "notes": "Insert (human interventions 59, 61, 63; decisions 56 to 58): \"The mail, the bank, the group chat, every tab you left behind\" over the warning's own list"
   },
   {
    "id": "22",
