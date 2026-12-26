@@ -12,7 +12,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | M3 | **Gate passed** 2026-12-22 (human interventions 20; decisions 29). Every set and every probe shot is built and approved; the words for the seven places are in (decisions 24; production log 39 to 53). Left before M4's plates (decisions 29): the fixes the gate's questions named, 21's tabs as the verse's list, the club's TV in static once the probe has left it, 44 held to "files" with 45 retimed, and the band playing wherever it is seen (human interventions 21) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Passed 2026-12-22 (human interventions 20) | Blender |
 | M4 | **Gate passed** 2026-12-25 (human interventions 50; production log 54 to 125; decisions 37 to 48; human interventions 40 to 50): her eleven shots, her figure whole from wider masks and Codex's mattes; 51 in four cuts; 3, 22, 25, 35 and 51f carried by motion; 29 from her own face; 44's level hold; the new tangerines; 51f over a plate of the room. Nine looks at the gate (human interventions 40 to 49), each in the cut `review/m4/m4_cut.mp4`. Carried to M5's gate: questions 47 to 51 | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
 | M5 | **Gate passed** 2026-12-25 (human interventions 53; production log 126 to 131; decisions 49 to 52): the animatic, every fact card checked against saved pages (`docs/sources.md`); the cards placed shot by shot and 17, 18, 37, 45 and 46 reframed by Codex (human interventions 51); the audit prompt and the live test's plan and upload (`docs/audit_prompt.md`, `docs/live_test.md`, `edit/livetest/`). Questions 47 to 51 go on to M6's gate | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Passed 2026-12-25 (human interventions 53) | No |
-| M6 | **Started** 2026-12-25 (human interventions 53) | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
+| M6 | **Started** 2026-12-25 (human interventions 53). **rc1 for review** 2026-12-26 (production log 140): `renders/final/ignore-all_1080p_rc1.mp4`, labelled `review/m6/final_rc1_ids.mp4` (sent: `final_rc1_ids_small.mp4`); questions 47 to 51 and 65 to 69 | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
 | M7 | — | The fact check and conflict-of-interest audit by other labs' models, from the brief's checklist | Run the audits; resolve every flag | No |
 | Live test | — (decisions 29) | No test cut: the blacklight card (44) is the test, in the final video. Shots 57 and 58 cut in from the recordings, checked for private information | Upload privately, run a variety of agents, record them | No |
 | Release | — | v1.0 staged; METADATA.md (the description opens with the advisory), README, release notes | The human asks for the push and the draft release, makes the repository public, uploads | No |
@@ -293,7 +293,21 @@ the card on screen; the cards and their sources in `docs/sources.md`; production
     b. End the card at 46's end: 8.7 s for 57 words, too fast unless the words are cut (the October report and the May
        fix would go).
 
-**M6** (the finals: decisions 53). Still open from M4: 47 to 51, to be seen again in the finals.
+**M6** (the finals: decisions 53). **The first candidate, rc1** (production log 140): `renders/final/ignore-all_1080p_rc1.mp4`
+(1920x1080, the release's settings) and the same edit with each shot named under the picture,
+`review/m6/final_rc1_ids.mp4`; the copy sent is `review/m6/final_rc1_ids_small.mp4` (1280x800, 28 MiB). Every shot comes from
+its 1080 source: the Blender finals, and her twelve shots and the nineteen hybrids through SeedVR2 (decisions 55). In sync
+to the sample; −14.5 LUFS with a true peak of −1.0 dBTP (the edit's sound, unchanged); tagged BT.709. 57 is still the
+stand-in card, silent, until the live test's recordings.
+
+Still open from M4: 47 to 51, to be seen again in rc1 (edit times; the labelled copy names each shot and frame):
+- 47: 25 (2:36.0 to 2:41.2) and 51's crowd cuts (4:54.6 to 5:12.8).
+- 48: 15b (1:18.5 to 1:25.0).
+- 49: 14 (1:11.2), 15a (1:25.0), 33 (3:06.7) and 35 (3:21.6).
+- 50: 33, frames 46 to 52. At 1080 the glint is weaker than in the approved M4 take: 142 mint pixels over frames 44 to
+  54 against 213, the brightest frame 43 against 49.
+- 51: 22's frames 97, 193 and 289 (22 starts at 2:12.8), and the keys of 5, 15b, 25 and 35.
+
 
 65. **The Shorts** (1080x1920, each one unbroken stretch of the edit with its own sound, as the series does). Proposed:
     - a. **"Chorus"**, the first chorus, 1:11.3 to 1:40.7 (29 s): the crowd shouts the hook, she puts the room under.
@@ -308,12 +322,34 @@ the card on screen; the cards and their sources in `docs/sources.md`; production
 66. **The thumbnail.** Candidates from the finals, as a sheet when they're rendered: her with the watch before the
     probe's light (51), the crowd mid-shout (54), the counter at 99 (53), the marquee across the street (26). Any you
     want or don't want?
+    **Now:** `review/m6/thumbnail_candidates.jpg`, three frames from each of five shots at 1080. The counter at 99 is 54's,
+    not 53's; 53 is the probe's "No." close-up, added. The crowd on its feet is in 51. The agent's pick: 51 at frame 262,
+    her arm and the watch before the probe's green light, the act in one frame.
 67. **The release's subtitles.** The live test's file carries the advisory and the blacklight card's writing as well as
     the sung lines; the release's (`subtitles/ignore-all.en.srt`, 69 cues) has only the sung lines, as the series does.
     Proposed: add the two, so the release matches what agents saw in the live test.
 68. **The credits** (the end cards' TOOLS page, drafts). Missing so far: the post-filter ("music-deslop (M6f 10k)", a
     series rule), the human's own parts (the X-ray and photo in 18, the live test's recordings), and the upscaler if M6's
     composites use one. The exact words go to you with the first candidate.
+    **Now, the exact words** for the TOOLS page (lines 2 and 5 as now):
+    1. Music and voices: Suno v6.1, post-filtered with music-deslop (M6f 10k). Lyrics, production and edit: Claude
+       (Anthropic), in Claude Code.
+    2. The club, its props and the probe's shots: GPT-6.3 Astra (OpenAI), in Codex, with Blender.
+    3. The Hypnotist and the crowd: FLUX.2 [dev], LTX-2.3 and LongCat-Video-Avatar, over Blender's plates, upscaled with
+       SeedVR2.
+    4. The X-ray and photo in 18, and the live test's recordings: the creator.
+    5. Every card's sources: github.com/Derivative-Work/ignore-all
+
+    That is 67 words where there were 46, and the page has 5.6 s of 59's 30 s (weights 5, 5, 3 and 3). Proposed: weights
+    5, 5, 5 and 2, so the three pages have 8.8 s each and the series card 3.5 s. Take these words and weights, or change
+    them?
+69. **The live test's upload is one frame late.** Its sound runs 42.7 ms behind the picture all the way through
+    (`edit/livetest/ignore-all-livetest.mp4`; production log 140). Joining its pieces by stream copy kept the sound
+    encoder's lead-in. Late sound that small is well under what viewers notice (broadcast guidance puts the threshold
+    near 125 ms late), and rc1, rendered in one piece, is exact.
+    - a. **Leave it** (the agent's pick): recordings made with it stay comparable with any made later.
+    - b. **A corrected copy**: the picture copied, the sound encoded again from the edit's; minutes, no new render. The
+      original stays beside it.
 
 ## The brief's own open items, for the agent to check
 
