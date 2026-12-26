@@ -19,10 +19,18 @@
    Where Codex has made a take's matte (scripts/codex_matte.py → assets/gen/m4/matte/<take>/: a_NNNN.png her alpha,
    fg_NNNN.png her colours with the take's own background taken out, by the take's frame from 0; production log 110),
    comp lays those instead, as they are: no closing, trouser cut, erosion or feather, which Codex's matte has done.
-Usage: .venv/bin/python -I scripts/m4_composite.py matte|comp [shot ...] [--seeds 100,101] [--takes stem,stem]
+M6 (decisions 55), `comp --hd`: the same frames and choices at 1920x1080. Under her, the plate rendered at 1080
+(assets/gen/blender/m6/plates/<shot>/<the plate's folder>/, Codex m6_02) or the hybrid composited again at 1080
+(assets/gen/m6/hybrid/, scripts/m4_hybrid.py comp --hd); 51's beauty and sing sources are 1080 already. Over it, the
+take's M4 composite through SeedVR2 at 1.5x (assets/gen/m6/comp_up/<take>/, scripts/m6_upscale_jobs.py), laid by
+Codex's matte scaled to 1080, grown HD_GROW px and feathered HD_FEATHER px, so that the matte's soft edge falls on the
+set, where both layers show the same frame, and her own edge is the upscaled picture's. 29's first frames come from the
+working take's HD composite. → assets/gen/m6/comp/<take>/<shot>_NNN.png and review/m6/<take>_move.mp4.
+Usage: .venv/bin/python -I scripts/m4_composite.py matte|comp [shot ...] [--seeds 100,101] [--takes stem,stem] [--hd]
 """
 import argparse
 import json
+import os
 import shutil
 import subprocess
 import sys
@@ -47,6 +55,14 @@ SOUND = ROOT / "edit/audio/ignore-all-edit-nofallback.wav"
 COMFY_INPUT = Path.home() / "ComfyUI/input"
 SAM3 = "sam3.1_multiplex_fp16.safetensors"
 W, H = 1280, 720
+HD = False  # comp --hd (M6, decisions 55)
+HD_W, HD_H, HD_GROW, HD_FEATHER = 1920, 1080, 3, 1.5
+HD_COMP, HD_UP, HD_HYB = ROOT / "assets/gen/m6/comp", ROOT / "assets/gen/m6/comp_up", ROOT / "assets/gen/m6/hybrid"
+HD_PLATES = ROOT / "assets/gen/blender/m6/plates"
+HD_REVIEW = ROOT / "review/m6"
+if os.environ.get("M6_TEST_DIR"):  # a dry run of --hd on stand-in layers, all under one scratch folder
+    HD_COMP, HD_UP, HD_HYB, HD_PLATES, HD_REVIEW = (Path(os.environ["M6_TEST_DIR"]) / d
+                                                    for d in ("comp", "comp_up", "hybrid", "plates", "review"))
 PROPS = {"23": ["envelopes"], "29": ["binoculars"], "47": ["playing cards"], "51": ["pocket watch", "gold chain"]}
 # how far (px) from her matte a prop may start and still be hers: 51's watch hangs on its chain a hand's length below
 # her fingers (production log 115); such a prop must be under PROP_MAX of the frame (not the probe's round lens)
@@ -246,7 +262,9 @@ def hybrid_frame(shot, f):
     picks = json.load(open(ROOT / "config/picks.json")).get("takes", {})
     for clip, v in json.load(open(HYBRID_MANIFEST)).items():
         if isinstance(v, dict) and v.get("shot") == shot and v["first"] <= f <= v["last"] and f"hyb_{clip}" in picks:
-            p = ROOT / "assets/gen/m4/hybrid" / clip / picks[f"hyb_{clip}"] / f"{clip}_{f:03d}.png"
+            p = (HD_HYB if HD else ROOT / "assets/gen/m4/hybrid") / clip / picks[f"hyb_{clip}"] / f"{clip}_{f:03d}.png"
+            if HD:
+                assert p.exists(), f"no HD hybrid frame {p.relative_to(ROOT)}"
             if p.exists():
                 return p
     return None
@@ -263,6 +281,12 @@ def plate_frame(shot, f):
     else:  # the newest of Codex's renders of the plate: 50's motion_r2 hides the stand-in from the poster's glass
         newest = sorted(PLATES.joinpath(shot).glob("motion_r[0-9]*"), key=lambda d: int(d.name.split("_r")[1]))
         p = (newest[-1] if newest else PLATES / shot / "motion") / f"{shot}_{f:03d}.png"
+    if HD:  # the same plate rendered at 1080 (Codex m6_02), under the same folder names; 51's and the hybrids' are 1080
+        if p.is_relative_to(PLATES):
+            p = HD_PLATES / p.relative_to(PLATES)
+        im = cv2.imread(str(p))
+        assert im is not None and im.shape[:2] == (HD_H, HD_W), f"{p}: no 1920x1080 frame"
+        return im
     return cv2.resize(cv2.imread(str(p)), (W, H), interpolation=cv2.INTER_CUBIC)
 
 
@@ -284,7 +308,7 @@ def opening(shot, take):
     if shot != "29" or is_ltx(take):
         return None
     pick = json.load(open(ROOT / "config/picks.json")).get("takes", {}).get("m4_29_open", "m4_29_s100")
-    return COMP / pick
+    return (HD_COMP if HD else COMP) / pick
 
 
 def codex_matte(take, k):
@@ -302,7 +326,10 @@ def comp(shot, take, seed):
     m = load_matte(take.with_name(take.stem + "_matte.npz"))
     frames = read_frames(take)
     codex = (CODEX_MATTE / take.stem / "meta.json").exists()
-    out = COMP / take.stem
+    out = (HD_COMP if HD else COMP) / take.stem
+    if HD:
+        assert codex, f"{take.stem}: --hd lays only Codex's mattes"
+        up = HD_UP / take.stem
     out.mkdir(parents=True, exist_ok=True)
     inside, head = set(window(shot, take)), opening(shot, take)
     for f in range(1, MAP[shot]["frames"] + 1):
@@ -315,10 +342,17 @@ def comp(shot, take, seed):
         if f in inside and codex and 0 <= k < min(len(frames), len(m)):
             a, im = codex_matte(take, k)
             if is_ltx(take):  # 1280x704 at y 8 of the 1280x720 frame
-                full_im, full_a = base.copy(), np.zeros((H, W), np.float32)
+                full_im = np.zeros((H, W, 3), np.uint8) if HD else base.copy()  # in HD only the matte is used
+                full_a = np.zeros((H, W), np.float32)
                 full_im[8:712], full_a[8:712] = im, a
                 full_im[:8], full_im[712:], full_a[:8], full_a[712:] = im[:8][::-1], im[-8:][::-1], a[:8][::-1], a[-8:][::-1]
                 im, a = full_im, full_a
+            if HD:  # her from the SeedVR2 frame of the M4 composite, by the matte at 1080 (decisions 55)
+                im = cv2.imread(str(up / f"{shot}_{f:03d}.png"))
+                assert im is not None and im.shape[:2] == (HD_H, HD_W), f"{up.name}: no 1920x1080 frame {f}"
+                a = np.clip(cv2.resize(a, (HD_W, HD_H), interpolation=cv2.INTER_CUBIC), 0, 1)
+                disk = cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * HD_GROW + 1,) * 2)
+                a = cv2.GaussianBlur(cv2.dilate(a, disk), (0, 0), HD_FEATHER)
             a = a[..., None]
             base = (base * (1 - a) + im.astype(np.float32) * a).round().clip(0, 255).astype(np.uint8)
         elif f in inside and 0 <= k < min(len(frames), len(m)):
@@ -336,7 +370,8 @@ def comp(shot, take, seed):
             base = (base * (1 - a) + im.astype(np.float32) * a).astype(np.uint8)
         cv2.imwrite(str(out / f"{shot}_{f:03d}.png"), base)
     s = MAP[shot]
-    review = ROOT / f"review/m4/{take.stem}_move.mp4"
+    review = (HD_REVIEW if HD else ROOT / "review/m4") / f"{take.stem}_move.mp4"
+    review.parent.mkdir(parents=True, exist_ok=True)
     subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-i", str(out / f"{shot}_%03d.png"),
                     "-ss", f"{s['start_frame'] / 24:.6f}", "-t", f"{s['frames'] / 24:.6f}", "-i", str(SOUND),
                     "-map", "0:v", "-map", "1:a", "-c:v", "libx264", "-crf", "18", "-pix_fmt", "yuv420p",
@@ -350,7 +385,10 @@ def main():
     ap.add_argument("shots", nargs="*", default=sorted(LIPSYNC | LTX, key=lambda x: int(x)))
     ap.add_argument("--seeds", default="100,101")
     ap.add_argument("--takes", default="", help="only these takes (stems, comma-separated)")
+    ap.add_argument("--hd", action="store_true", help="comp at 1920x1080 for M6 (decisions 55)")
     a = ap.parse_args()
+    global HD
+    HD = a.hd and a.step == "comp"
     seeds = [int(s) for s in a.seeds.split(",")]
     only = set(filter(None, a.takes.split(",")))
     for shot in a.shots:

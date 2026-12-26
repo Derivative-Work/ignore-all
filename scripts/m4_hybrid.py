@@ -33,11 +33,15 @@ ending on the next key's, so the pieces meet on the same picture. `comp` joins a
 frame they share; --mix picks a seed per segment (written to m<seed>-<seed>-...).
 Usage: .venv/bin/python -I scripts/m4_hybrid.py prep 51a [--frame 33]
        .venv/bin/python -I scripts/m4_hybrid.py plan [clip ...]
-       .venv/bin/python -I scripts/m4_hybrid.py comp 51a --seeds 100,101 [--mix 100,102]
+       .venv/bin/python -I scripts/m4_hybrid.py comp 51a --seeds 100,101 [--mix 100,102] [--hd]
        .venv/bin/python -I scripts/m4_hybrid.py merge hyb_14 s103 owner:s100
        .venv/bin/python -I scripts/m4_hybrid.py warp 22
        .venv/bin/python -I scripts/m4_hybrid.py own 51f --seeds 100     (in scripts/comfy_batch.sh: SAM on the GPU)
        .venv/bin/python -I scripts/m4_hybrid.py follow 55
+M6 (decisions 55): `comp --hd` reads each take's frames from SeedVR2's 1920x1056 version
+(assets/gen/m6/clips/<segment>/<segment>_s<seed>/, scripts/m6_upscale_jobs.py) instead of the mp4, so the scaling to
+1920x1056 below leaves them as they are; everything else as picked (LTX's own outlines still from beside the mp4). It
+writes to assets/gen/m6/hybrid/<clip>/<tag>/ and its review videos to review/m6/.
 Production log 104: "key_warp" in a clip's config makes its later keys from the first pick by Blender's motion (warp());
 "key_refs" adds references for one key only; "shutter" sets the room's motion blur (default SHUTTER); "relight"
 makes each guest's brightness follow Blender's light between the keys (relight_gains()). Production log 105: "chain"
@@ -58,6 +62,7 @@ does not, LTX's own frame fills in.
 """
 import argparse
 import json
+import os
 import re
 import subprocess
 import tempfile
@@ -70,6 +75,10 @@ ROOT = Path(__file__).resolve().parents[1]
 SRC = ROOT / "assets/gen/blender/m4/hybrid"
 CLIPS = ROOT / "assets/gen/clips"
 OUT = ROOT / "assets/gen/m4/hybrid"
+HD_CLIPS, HD_OUT, HD_REVIEW = ROOT / "assets/gen/m6/clips", ROOT / "assets/gen/m6/hybrid", ROOT / "review/m6"  # comp --hd
+if os.environ.get("M6_TEST_DIR"):  # a dry run of --hd on stand-in takes, all under one scratch folder
+    HD_CLIPS, HD_OUT, HD_REVIEW = (Path(os.environ["M6_TEST_DIR"]) / d for d in ("clips", "hybrid", "review"))
+HD = False
 MASKS = ROOT / "assets/gen/stills/m4_masks"
 GROW, FEATHER = 8, 6
 RIGID_MIN = 800  # LTXFlow: the fewest points of the people's outline (8 px grid) to fit a step's homography to
@@ -344,6 +353,16 @@ def clip_start(clip):
 
 
 def take_frames(path):
+    if HD:  # SeedVR2's frames of the take (M6, decisions 55), as many as the mp4 has
+        d = HD_CLIPS / path.parent.name / path.stem
+        fs = sorted(d.glob(f"{path.stem}_[0-9][0-9][0-9].png"))
+        n = int(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
+                                "stream=nb_read_packets", "-of", "csv=p=0", str(path)], capture_output=True, text=True,
+                               check=True).stdout.strip().rstrip(","))
+        assert len(fs) == n, f"{d}: {len(fs)} upscaled frames, the take has {n}"
+        out = [cv2.imread(str(q)) for q in fs]
+        assert all(im is not None and im.shape[:2] == (1056, W) for im in out), f"{d}: not all 1920x1056"
+        return out
     cap = cv2.VideoCapture(str(path))
     out = []
     while True:
@@ -1013,8 +1032,10 @@ def _comp(clip, seeds, mix, beauty, plates=None):
                 return pic
             tag += "-own"
         take = takes[0]
-        dest = OUT / clip / tag
+        dest = (HD_OUT if HD else OUT) / clip / tag
         dest.mkdir(parents=True, exist_ok=True)
+        if HD:
+            HD_REVIEW.mkdir(parents=True, exist_ok=True)
         with tempfile.TemporaryDirectory(dir=ROOT / "scratch") as tmp:
             for i, bp in enumerate(beauty):
                 b = cv2.imread(str(bp))
@@ -1076,10 +1097,10 @@ def _comp(clip, seeds, mix, beauty, plates=None):
                 cv2.imwrite(str(dest / bp.name), c)
                 row = np.hstack([cv2.resize(x, (640, 360), interpolation=cv2.INTER_AREA) for x in (b, full, c)])
                 cv2.imwrite(f"{tmp}/{i:04d}.png", row)
-            review = ROOT / "review/m4" / f"hybrid_{clip}_{tag}.mp4"
+            review = (HD_REVIEW if HD else ROOT / "review/m4") / f"hybrid_{clip}_{tag}.mp4"
             subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-i", f"{tmp}/%04d.png", "-c:v", "libx264",
                             "-crf", "16", "-pix_fmt", "yuv420p", str(review)], check=True)
-        full = ROOT / "review/m4" / f"hybrid_{clip}_{tag}_full.mp4"
+        full = (HD_REVIEW if HD else ROOT / "review/m4") / f"hybrid_{clip}_{tag}_full.mp4"
         subprocess.run(["ffmpeg", "-v", "error", "-y", "-framerate", "24", "-start_number", beauty[0].stem.split("_")[-1],
                         "-i", str(dest / f"{clip}_%03d.png"), "-ss", f"{clip_start(clip) / 24:.6f}",
                         "-t", f"{len(beauty) / 24:.6f}", "-i", str(SOUND), "-map", "0:v", "-map", "1:a", "-c:v", "libx264",
@@ -1095,7 +1116,10 @@ def main():
     ap.add_argument("--mix", help="comp: one seed per segment, in order")
     ap.add_argument("--seeds", default="100,101")
     ap.add_argument("--frame", type=int, help="prep: the frame whose masks to make (a keyframe's); default the clip's first")
+    ap.add_argument("--hd", action="store_true", help="comp: from SeedVR2's 1920x1056 takes, to assets/gen/m6/hybrid (M6)")
     a = ap.parse_args()
+    global HD
+    HD = a.hd and a.step == "comp"
     if a.step == "prep":
         prep(a.clip[0], a.frame)
     elif a.step == "plan":

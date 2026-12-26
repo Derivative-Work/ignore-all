@@ -40,10 +40,13 @@ M4_LABEL = {"14": "M4 (Codex): the crowd, in Blender", "15a": "M4 (Codex): the c
 
 
 def her_take(i):
-    """The working take's composite of shot i, if it is whole."""
+    """The working take's composite of shot i, if it is whole: M6's at 1080 (decisions 55) before M4's."""
     pick = PICKS.get(f"m4_{i}")
-    d = pick and C.COMP / pick
     n = cut.MAP["shots"][IDS.index(i)]["frames"]
+    hd = pick and C.HD_COMP / pick
+    if hd and len(list(hd.glob(f"{i}_[0-9][0-9][0-9].png"))) >= n:
+        return hd, f"M6: the Hypnotist, take {pick} through SeedVR2, over the set at 1080"
+    d = pick and C.COMP / pick
     if d and len(list(d.glob(f"{i}_[0-9][0-9][0-9].png"))) >= n:
         kind = "LTX-2.3" if (C.CLIPS / f"m4_{i}" / f"{pick}.mp4").exists() else "LongCat"
         under = "the hybrid" if any(C.hybrid_frame(i, f) for f in range(1, n + 1)) else "Codex's moving plate"
@@ -57,6 +60,9 @@ def hybrid_shot(i):
     for clip, v in json.load(open(C.HYBRID_MANIFEST)).items():
         tag = PICKS.get(f"hyb_{clip}")
         if isinstance(v, dict) and v.get("shot") == i and v["first"] == 1 and v["last"] == n and tag and clip == i:
+            hd = ROOT / "assets/gen/m6/hybrid" / clip / tag  # M6 at 1080 (decisions 55)
+            if len(list(hd.glob(f"{i}_[0-9][0-9][0-9].png"))) >= n:
+                return hd, f"M6 hybrid, take {tag}: Codex's room at 1080, the people through SeedVR2"
             d = ROOT / "assets/gen/m4/hybrid" / clip / tag
             if len(list(d.glob(f"{i}_[0-9][0-9][0-9].png"))) >= n:
                 return d, f"M4 hybrid, take {tag}: Codex's room and staging, the people redrawn (FLUX.2, LTX-2.3)"

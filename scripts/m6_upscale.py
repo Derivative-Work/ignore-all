@@ -6,8 +6,9 @@ Twelve Months'), and the frames wanted.
 
 Pieces of `segment` frames overlapping by `overlap`, cross-faded on assembly (each piece's weight ramps from its ends);
 the VAE's tiles and the temporal chunks' overlap as Twelve Months found best (1536 px, 2 latent frames). The PNGs
-SeedVR2 makes are moved out of ComfyUI's output folder into <out>/_pieces/<a>_<b>/, and the assembled frames are
-<out>/<stem>_NNN.png with the source's own numbers. Resumable: a piece whose PNGs are all there is not run again, an
+SeedVR2 makes are moved out of ComfyUI's output folder into scratch/m6_upscale_pieces/<out, as one name>/<a>_<b>/,
+and the assembled frames are <out>/<stem>_NNN.png with the source's own numbers. An .mp4 source is first decoded whole
+by ffmpeg into scratch/m6_upscale_src/<stem>/ (OpenCV's seek by frame number is not exact in H.264). Resumable: a piece whose PNGs are all there is not run again, an
 assembled frame that is there is kept. <out>/upscale.json records the source, model, factor, pieces and seconds.
 
 Usage (inside scripts/comfy_batch.sh; --assemble needs no server):
@@ -32,6 +33,7 @@ sys.path.insert(0, str(ROOT / "scripts"))
 import comfy_client as cc  # noqa: E402
 
 COMFY_OUT = Path.home() / "ComfyUI/output"
+PIECES, DECODED = ROOT / "scratch/m6_upscale_pieces", ROOT / "scratch/m6_upscale_src"
 SEED = json.load(open(ROOT / "config/seeds.json"))["main"]
 CFG = {
     "models": {"3b": "seedvr2_3b_int8_convrot.safetensors", "7b_sharp": "seedvr2_7b_sharp_int8_convrot.safetensors"},
@@ -57,7 +59,15 @@ def source_frames(src, frames):
         n = int(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
                                 "stream=nb_read_packets", "-of", "csv=p=0", str(src)], capture_output=True, text=True,
                                check=True).stdout.strip().rstrip(","))
-        have = {i + 1: (src, i) for i in range(n)}
+        d = DECODED / src.stem
+        if len(list(d.glob(f"{src.stem}_[0-9][0-9][0-9].png"))) != n:
+            d.mkdir(parents=True, exist_ok=True)
+            subprocess.run(["ffmpeg", "-v", "error", "-y", "-i", str(src), "-vsync", "0", "-start_number", "1",
+                            str(d / f"{src.stem}_%03d.png")], check=True)
+        have = {i: d / f"{src.stem}_{i:03d}.png" for i in range(1, n + 1)}
+        missing = [i for i, q in have.items() if not q.exists()]
+        if missing:
+            sys.exit(f"{src}: ffmpeg gave {n - len(missing)} of {n} frames")
         stem, width = src.stem, 3
     a, b = (min(have), max(have)) if not frames else map(int, frames.split(":"))
     missing = [f for f in range(a, b + 1) if f not in have]
@@ -113,20 +123,21 @@ def graph(video, model, factor, prefix):
 
 
 def read(v):
-    if isinstance(v, Path):
-        return cv2.imread(str(v))
-    cap = cv2.VideoCapture(str(v[0]))
-    cap.set(cv2.CAP_PROP_POS_FRAMES, v[1])
-    ok, im = cap.read()
-    cap.release()
+    im = cv2.imread(str(v))
+    if im is None:
+        sys.exit(f"cannot read {v}")
     return im
 
 
+def pieces_dir(out):
+    return PIECES / str(out.resolve().relative_to(ROOT)).replace("/", "__")
+
+
 def run_piece(src, out, a, b, model, factor, log):
-    dest = out / "_pieces" / f"{a:05d}_{b:05d}"
+    dest = pieces_dir(out) / f"{a:05d}_{b:05d}"
     if all((dest / f"{x:05d}.png").exists() for x in range(a, b + 1)):
         return
-    tmp = out / "_in" / f"{a:05d}_{b:05d}.mkv"
+    tmp = pieces_dir(out) / "_in" / f"{a:05d}_{b:05d}.mkv"
     tmp.parent.mkdir(parents=True, exist_ok=True)
     with subprocess.Popen(["ffmpeg", "-v", "error", "-y", "-f", "rawvideo", "-pix_fmt", "bgr24", "-s",
                            f"{read(src[a]).shape[1]}x{read(src[a]).shape[0]}", "-r", "24", "-i", "-", "-an", "-c:v",
@@ -160,7 +171,7 @@ def assemble(out, stem, width, a, b, ps):
                 continue
             ov = CFG["overlap"]
             w = min(1.0, (f - pa + 1) / (ov + 1) if pa > a else 1.0, (pb - f + 1) / (ov + 1) if pb < b else 1.0)
-            im = cv2.imread(str(out / "_pieces" / f"{pa:05d}_{pb:05d}" / f"{f:05d}.png")).astype(np.float32)
+            im = cv2.imread(str(pieces_dir(out) / f"{pa:05d}_{pb:05d}" / f"{f:05d}.png")).astype(np.float32)
             acc = im * w if acc is None else acc + im * w
             wsum += w
         cv2.imwrite(str(dest), np.clip(acc / wsum + 0.5, 0, 255).astype(np.uint8))

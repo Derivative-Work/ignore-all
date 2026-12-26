@@ -4118,3 +4118,32 @@ Decisions 55.
   full-size routes for the nine plates, started 22:56; its report is a later entry. Its script keeps frames that are
   there, so m6_01's check and test frames of the hotel shots (13, 21, 37, 38, 39, 42, 43, 44) went from
   `scratch/m6check/` and `scratch/m6test/` to `scratch/m6_01_hotel/` first, so a check after the fix renders afresh.
+
+## 136. 2026-12-25 — The 1080 routes for the generated layers, tested on stand-ins (CPU)
+
+Decisions 55.
+
+- **SeedVR2's jobs:** `scripts/m6_upscale_jobs.py` (new): every picked LTX take of the hybrids (34 segments of 19 clips,
+  2,562 frames, 1280x704 → 1920x1056 → `assets/gen/m6/clips/`) and every picked M4 composite of her shots, 29's opening
+  take included (12, 1,580 frames, 1280x720 → 1920x1080 → `assets/gen/m6/comp_up/`), at 1.5x in one ComfyUI session:
+  46 jobs, 4,142 frames, about 2 h 20 min at the test's speed. `--list` prints them. `scripts/m6_upscale.py` now decodes
+  an mp4 whole with ffmpeg first (OpenCV's seek by frame number is not exact in H.264) and keeps its pieces in
+  `scratch/m6_upscale_pieces/`, not beside the frames.
+- **The hybrids:** `scripts/m4_hybrid.py comp <clip> --hd` reads each take's frames from SeedVR2's version (checked: as
+  many as the mp4, all 1920x1056), so its scaling to 1920x1056 leaves them as they are; LTX's own outlines still come
+  from beside the mp4. → `assets/gen/m6/hybrid/<clip>/<tag>/`, reviews to `review/m6/`.
+- **Her shots:** `scripts/m4_composite.py comp <shot> --hd`: the same frames, windows and cuts at 1920x1080; under her
+  the 1080 plate (`assets/gen/blender/m6/plates/`, the M4 plate's folder names) or the 1080 hybrid (7, 51; 51's sing
+  plate and beauty are 1080 already: 123 and 315 frames); over it the SeedVR2 composite, by Codex's matte scaled to 1080,
+  grown 3 px and feathered 1.5 px, so the matte's soft edge falls on the set and her edge is the upscaled picture's.
+  Only Codex's mattes (all twelve picked takes have one). → `assets/gen/m6/comp/<take>/`.
+- **The order:** `scripts/m6_comp.py` (new): the 19 hybrid composites with the arguments their picks were made with,
+  then the 12 of her takes, 29's opening before 29. `--list` prints them.
+- **The cut:** `scripts/m4_cut.py`'s `her_take` and `hybrid_shot` take the M6 folder once it is whole, M4's until then.
+- **Tested** with stand-ins, `M6_TEST_DIR=scratch/m6_hdtest` (a test-only switch in both scripts that puts every M6
+  folder under it):
+  - 33's hybrid from its takes scaled to 1920x1056 the way M4 scales them: all 127 frames bit-exact with the picked
+    `assets/gen/m4/hybrid/33/s101`, so the route changes nothing but the take's pixels.
+  - 47, 29 (its opening take, then its LongCat take with the opera glasses' cut) and 7 (over the hybrid), from their
+    M4 plates and composites scaled to 1080: brought back to 720, each within 0.25 to 0.56 levels of its M4 composite on
+    average (resampling), every frame there.
