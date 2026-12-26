@@ -4510,3 +4510,17 @@ Human interventions 63; decisions 58.
   `review/m6/20_20a_blind_reveal.jpg`.
 - **For the human:** the snap crosses the full frame in about two frames (the approved spring); the card's words; the
   chat titles in the sidebar at the left of the wide part (about 5 s).
+
+## 146. 2026-12-26 — 20a holds one framing from "The" to the fade (CPU)
+
+Human interventions 65 (and 64: the reveal, the snap and the card's words "cut once, paused once and enlarged" accepted).
+
+- `config/capture.json` full20a boxes: the drifts toward each ringed app and the move out for the scroll removed; the
+  view holds [967, 611, 873] (2.2x: the four apps and their rings and the whole list clear of the card, the scroll's last
+  rows inside the frame's foot) from "The" + 0.2 s (2:04.26) to the fade (2:12.08), then settles on the TV's picture as
+  before.
+- Runs: production log 145's 20a moved to `archive/m6/capture_r145/` (README); `scripts/capped.sh 14 nice -n 10
+  .venv/bin/python -I scripts/m6_capture.py full20a --jobs 4` (peak 1.2 GB); `.venv/bin/python -I scripts/m5_stage.py
+  --hd 20a`; `npx remotion render Final review/m6/n65_hold_preview.mp4 --frames=2930-3186 --crf=18 --color-space=bt709
+  --concurrency=2` (beside Codex m6_04 on the GPU, at nice 15), then `ffmpeg ... -b:v 10M` →
+  `review/m6/n65_hold_preview_send.mp4` (sent).

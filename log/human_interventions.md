@@ -762,3 +762,24 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   blind snaps up on the recording itself, so the recording starts at "see" (1:57.96), not at "with" (2:00.50, 20's old
   end), and from Skydive's own window ("Skydive works with macOS", before Allow), seen turning into the guide.
 - **Done:** decisions 58; Codex m6_05 (`log/prompts/codex/m6_05_blind_reveal.md`); production log 145.
+
+## 64. 2026-12-26 — The blind's reveal accepted; the card's words; 22's render
+
+- **Said:** "* Snap is fine. If a viewer caught the window, it reads as blinds; otherwise it reads as wipe. Both work.
+  * Wording is good. * Chat titles are the audits for other Derivative Work videos. It's fine. Keep going."
+- **On:** the preview `review/m6/n63_blind_reveal_preview_send.mp4` (production log 145) and the questions with it: the
+  snap's speed, the card's words "cut once, paused once and enlarged", the chat titles at the left of the wide part, and
+  whether to start Codex on 22's opening on the TV (m6_04).
+- **Read as:** 20 and 20a stand as previewed; the card's words are settled (decisions 58); the titles stay. "Keep going"
+  answers the last question: Codex m6_04 starts.
+- **Done:** Codex m6_04 started (`log/prompts/codex/m6_04_tv22_open.md`, its opening lines brought up to date after
+  m6_05); production log 147.
+
+## 65. 2026-12-26 — One framing at 20a's end
+
+- **Said:** "wait one last thing on it: the moves at the end are very small and slightly distracting -- just find one
+  framing there and stick to it"
+- **On:** 20a in `review/m6/n63_blind_reveal_preview_send.mp4`: from "The" its view drifted a few pixels toward each
+  ringed app, then moved out a little for the list's scroll.
+- **Read as:** one framing from the zoom in ("The") to the fade onto the TV's picture; the zoom in and the fade stay.
+- **Done:** production log 146.

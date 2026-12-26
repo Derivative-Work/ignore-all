@@ -49,100 +49,11 @@
     ]
    },
    {
-    "at": {
-     "word": [
-      "Verse 2|3",
-      5
-     ],
-     "edge": "start",
-     "offset_s": -0.1
-    },
-    "box": [
-     963,
-     612,
-     871
-    ]
-   },
-   {
-    "at": {
-     "word": [
-      "Verse 2|3",
-      5
-     ],
-     "edge": "start",
-     "offset_s": 0.25
-    },
-    "box": [
-     957,
-     612,
-     870
-    ]
-   },
-   {
-    "at": {
-     "word": [
-      "Verse 2|3",
-      7
-     ],
-     "edge": "start",
-     "offset_s": -0.1
-    },
-    "box": [
-     962,
-     612,
-     869
-    ]
-   },
-   {
-    "at": {
-     "word": [
-      "Verse 2|3",
-      7
-     ],
-     "edge": "start",
-     "offset_s": 0.25
-    },
-    "box": [
-     985,
-     613,
-     866
-    ]
-   },
-   {
-    "at": {
-     "word": [
-      "Verse 2|3",
-      11
-     ],
-     "edge": "end"
-    },
-    "box": [
-     990,
-     614,
-     862
-    ]
-   },
-   {
-    "at": {
-     "word": [
-      "Verse 2|3",
-      11
-     ],
-     "edge": "end",
-     "offset_s": 0.9
-    },
-    "box": [
-     930,
-     560,
-     960
-    ]
-   },
-   {
     "at": "fade",
     "box": [
-     925,
-     556,
-     966
+     967,
+     611,
+     873
     ]
    },
    {
@@ -151,7 +62,7 @@
    }
   ],
   "sharpen": 0.35,
-  "_why": "Human interventions 59: zoom and pan, and the apps picked out as the line names them: Mail on \"mail\", Messages on \"group\", Safari and Chrome together on \"every\" (\"every tab you left behind\"). Human interventions 61: circled in red, not a spotlight. The red is the palette's lipstick (#c8142b): the honest card's band is oxblood (#7c0f1d), too dark to read on the recording's dark grey. Each ring is drawn on like a marker over draw_frames, from start_deg round sweep degrees (past the start, as a hand overshoots), its radius wobbling by wobble (seeded from config/seeds.json main), width output pixels whatever the zoom; the rings stay, so all four apps are ringed by \"behind\", and fade over off_frames from the end of \"behind\", as the list scrolls. The boxes (human interventions 62, 63; room for the honest card, top left, 600 px): wide from the blind's reveal (1.08x: Skydive's window, its title about 60 px clear of the card, the guide and System Settings beside it; the card over the browser, YouTube's logo under it; the frame's foot above the dock at the recording's y 1192), held with a slow creep through the cut; from the cut in to the first item's list of apps at 2.2x by \"The\" (the card over System Settings' sidebar, the four apps and their rings clear of it), drifting toward each ringed app; out to the dialog for the scroll; then onto the TV's picture.",
+  "_why": "Human interventions 59: zoom and pan, and the apps picked out as the line names them: Mail on \"mail\", Messages on \"group\", Safari and Chrome together on \"every\" (\"every tab you left behind\"). Human interventions 61: circled in red, not a spotlight. The red is the palette's lipstick (#c8142b): the honest card's band is oxblood (#7c0f1d), too dark to read on the recording's dark grey. Each ring is drawn on like a marker over draw_frames, from start_deg round sweep degrees (past the start, as a hand overshoots), its radius wobbling by wobble (seeded from config/seeds.json main), width output pixels whatever the zoom; the rings stay, so all four apps are ringed by \"behind\", and fade over off_frames from the end of \"behind\", as the list scrolls. The boxes (human interventions 62, 63; room for the honest card, top left, 600 px): wide from the blind's reveal (1.08x: Skydive's window, its title about 60 px clear of the card, the guide and System Settings beside it; the card over the browser, YouTube's logo under it; the frame's foot above the dock at the recording's y 1192), held with a slow creep through the cut; from the cut in to the warning at 2.2x by \"The\" ([967, 611, 873]: the card over System Settings' sidebar, the four apps and their rings and the whole list clear of it, the scroll's last rows inside the frame's foot), held still from there to the fade (human interventions 65: the small drifts toward each app and the move out for the scroll distracted); then onto the TV's picture.",
   "circles": [
    {
     "what": "Mail",
