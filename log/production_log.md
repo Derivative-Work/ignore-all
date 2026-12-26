@@ -4182,3 +4182,32 @@ Decisions 54 and 55.
   m6_01's log names, so their `_power.json` spans both runs; their share here is summed from the 1 s samples after 22:56.
 - **Next:** 8 and 12 at 1080 are raw Cycles, as Codex left them; their thin moving edges get the same test for chatter as at
   M4 once rendered, and the smoothing only if they need it.
+
+## 138. 2026-12-26 — SeedVR2 on every generated layer (GPU: ComfyUI)
+
+Decisions 55; production logs 135 and 136.
+
+- **Run:** `scripts/comfy_batch.sh m6_upscale '.venv/bin/python -I scripts/m6_upscale_jobs.py'`, 23:31 to 02:09 (9,502 s),
+  exit 0, no errors. All 46 jobs whole (`--list`): 34 hybrid take segments, 2,562 frames, 1920x1056 →
+  `assets/gen/m6/clips/<segment>/<segment>_s<seed>/`; 12 of her composites, 1,580 frames, 1920x1080 →
+  `assets/gen/m6/comp_up/<take>/` (7.7 GB). 2.3 s a frame with the pieces' overlaps. The pieces (7.8 GB,
+  `scratch/m6_upscale_pieces/`) and the decoded takes (1.3 GB, `scratch/m6_upscale_src/`) are scratch.
+- **Memory:** lowest available 19.3 GB, peak swap 6.2 GB, peak video memory 16.9 GB; 34.2 GB available after the stop.
+- **Power:** GPU 641.3 Wh (mean 242.5 W, peak 581.7 W), UPS 1,069.5 Wh (mean 408.1 W, peak 774 W; 40 UPS samples failed),
+  `log/render_logs/m6_upscale_*`.
+- **Check:** `.venv/bin/python -I scripts/m6_upscale_sheet.py` (new) → `review/m6/upscale_batch.csv`, `upscale_batch.jpg`
+  (every job's middle frame), `upscale_batch_crops.jpg` (1:1, source beside upscale, eight jobs).
+  - Every upscale has its source's frames, one for one. Brought back to the source's size, 1.1 to 4.3 levels from it on
+    average, and no frame more than 2.1 levels above its job's mean (3's second segment, frame 2): no bad piece, no seam
+    at the cross-fades.
+  - About one level darker (red 0.5 to 1.2, green and blue 0.05 to 1.1).
+  - Frame to frame, the upscale changes 0.3 to 1.9 levels more than its source (the detail it adds). The most is in the
+    fast moves: 3 (7.8 → 9.7), 51f's second segment (7.9 → 8.8) and 25's second (6.4 → 7.5). The worst single steps are
+    the sources' own cuts (51's 72.9 → 73.2, 29's 81.0 → 82.0). 3 and 25 are the camera moves that flickered at M4 (human
+    interventions 38, 43): to be watched in motion once composited.
+  - Viewed: sharper hair, fabric, the cards, the flap numerals, 29's posters; no shape changed. The grey bassist in 51e's
+    take is in its LTX take as it was; the hybrid takes only the people from it, as at M4 (to be checked on the 1080 comp).
+- **Also:** `scripts/m6_antialias.py` (new), the chatter test and smoothing of `blender/verse1_antialias.py` (production
+  log 81) for any frame size, for 8's and 12's plates at 1080. Report mode on the approved M4 plates (`8/motion_r2`,
+  `12/motion_r2`, `12/motion`): peak 3, no pixel over 3, as at M4.
+- **Next:** 38 and the ten plates at 1080 (started 02:10), and the hybrids' composites on the CPU beside them.
