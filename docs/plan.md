@@ -351,36 +351,42 @@ Still open from M4: 47 to 51, to be seen again in rc1 (edit times; the labelled 
     - a. **Leave it** (the agent's pick): recordings made with it stay comparable with any made later.
     - b. **A corrected copy**: the picture copied, the sound encoded again from the edit's; minutes, no new render. The
       original stays beside it.
-70. **Skydive's set-up** (human interventions 55): "very compelling before or in place of the ACCESSIBILITY door". The
-    human's recording shows Skydive's five steps and macOS's warning, "Your Mac will not be able to protect your data from
-    “Skydive”", over "Read, Change, Delete, and Export All Your Data... as well as anything added in the future".
-    **First, a fact that shapes every option:** the warning is not Skydive's alone. It is the Accessibility permission
-    itself, renamed "System & App Protection Override" in macOS 27.3 with more warnings to click through ([St. Clair
-    Software, Dec 14, 2026](https://www.stclairsoft.com/blog/2026/12/14/system-app-protection-override-in-macos-27-3/)).
-    Claude's own computer use goes through the same pane and button ([Claude Code's docs](https://code.claude.com/docs/en/computer-use):
-    "click Override System Protections, which lets your terminal app control your whole Mac"). So the door in 17 now
-    carries this label, for the Volunteer as for the act across the street. Shown with only Skydive's name, it would read
-    as a point against Anthropic's rival made by Anthropic's model. Recording Claude's set-up on the same Mac would show
-    both.
-    - a. **Card 5 brought up to date** (needed whichever else is chosen): it calls the permission Accessibility. New words
-      to come to you exactly before any render, along the lines of: macOS 27.3 renamed the permission in December, and both
-      agents ask for it, with the warning quoted from the creator's recording as a second paragraph.
-    - b. **The door in the film's own terms** (Codex, Blender only, no generation): 17 keeps its ACCESSIBILITY plate for
-      the line. In 19 ("...and for some, the only key") the probe passes through, and the door's inside shows a new plate
-      screwed over the old, SYSTEM & APP PROTECTION OVERRIDE, a red house notice ("THE HOUSE WILL NOT BE ABLE TO PROTECT
-      YOUR VALUABLES", words from code), and five bolts drawn back, one for each warning. One shot rendered again; no
-      shot's timing moves.
-    - c. **The real recording in 57**, where real screens already belong: the live test opens on the set-up, sped up, from
-      the + to "Allow System & App Protection Override", then the agents watching. It is dated and true, and keeps Apple's
-      interface out of the film's body. 57 is silent and after the song, so it can grow a few seconds if needed. Before
-      use, the recording is checked for anything personal.
-    - d. **The real warning in the film's body**, cropped and through the look, in 17's place or as 18's door opens. The
-      strongest jolt, but it puts Apple's interface and the ChatGPT, Chrome and Claude icons in the club, against the
-      brief's rule on trade dress. It would need an exception like the blacklight card's (decisions 24), and it takes the
-      place of the door that the line names or of the creator's photo. Not recommended.
+70. **Skydive's set-up** (human interventions 55, 56). What stood out is the guide: the window Skydive opens beside System
+    Settings and the way it talks the user through the override, step by step, the current step lit, "Read and click OK
+    for each warning" ("almost felt like an extension of the hypnotist, talking to the user"). Whether Claude's set-up
+    does anything like it is not known yet: the human's recording of it, if possible, will say. The song already says the
+    Volunteer is no better ("Don't think I'm any better than the act across the street", verse 4).
+    **Two things shape every option.**
+    - The warning behind the guide is not Skydive's alone. It is the Accessibility permission itself, renamed "System &
+      App Protection Override" in macOS 27.3 with more warnings to click through ([St. Clair Software, Dec 14,
+      2026](https://www.stclairsoft.com/blog/2026/12/14/system-app-protection-override-in-macos-27-3/)). Claude's own
+      computer use goes through the same pane and button ([Claude Code's docs](https://code.claude.com/docs/en/computer-use)).
+      Card 5, which calls the permission Accessibility, is out of date.
+    - **The guide's words are requests:** click +, choose the app, override the protections, click OK, enter the password.
+      Legible in the picture they would be a second set of words asking something of a reader, beside the blacklight card
+      (the brief's rule; decisions 24). They would also be a working route for a watching agent to switch off a Mac's
+      protections. So in every option below the steps are numbers, light and gesture, never readable instructions. The
+      warning itself ("Your Mac will not be able to protect your data") asks nothing and can be read.
 
-    The agent's pick: a, b and c together. Which of them, and can you record Claude's set-up on the same Mac? Where is the
-    recording? It would go in `assets/capture/` (private, never in git).
+    - a. **Card 5 brought up to date** (needed whichever else is chosen): macOS 27.3's rename, both agents asking for it,
+      and a second paragraph from the creator's recording saying, without quoting the steps, that Skydive's set-up opens a
+      window of its own beside System Settings and walks the user through each warning. The exact words come to you before
+      any render.
+    - b. **Her guide beside the door** (Codex, Blender only; the agent's pick). In 17 ("I came in by the door they labeled
+      'Accessibility'"), a vaudeville annunciator stands beside the door: five numbered cards on an easel, each with its
+      lamp. As the probe glides up, the lamps light one to five on the beat, the lit one picked out the way the guide picks
+      out its step. Her shadow is thrown on the wall from off-screen, a pose from the figure library, with her hand
+      pointing to each card in turn. No words but the numbers and the door's plate. In 19 ("...and for some, the only
+      key") the inside of the door has five bolts drawn back. One or two shots rendered again; no timing moves.
+    - c. **Her, guiding, in person** (a new generated shot): she stands at the door with a guest from the crowd, counts the
+      steps off on her fingers and leans in as the guest draws the bolts. Closest to your reading, but it adds a generated
+      shot at M6 (masks, drift and faces have been the hardest part of this video), and verse 2 is the Volunteer's to sing.
+    - d. **The real set-up in 57** when the recording comes: the live test opens on it, sped up, the guide window beside
+      Settings stepping through and the warning legible. The guide's step text is blurred, for the reason above. It is
+      dated and true, and real screens already belong in 57. Checked for anything personal first; if Claude's set-up is
+      recorded too, both are shown.
+
+    The agent's pick: a and b now, d when the recording comes, c only if b doesn't carry it. Which?
 
 ## The brief's own open items, for the agent to check
 

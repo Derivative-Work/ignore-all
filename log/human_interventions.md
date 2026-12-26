@@ -659,3 +659,15 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   send Claude's users to the same pane and its "Override System Protections" button. Card 5, which calls the permission
   Accessibility, is out of date.
 - **Done:** the options as question 70 in `docs/plan.md`.
+
+## 56. 2026-12-26 — It's the guide, not only the warning
+
+- **Said:** "The part that stood out to me wasn't just the warning -- it was how Skydive handles it. The window it pops up
+  next to System Settings to guide the user through it almost felt like an extension of the hypnotist, talking to the
+  user. (I have no idea if Claude does anything similar. I'll get you the recording when I can.)"
+- **On:** question 70's first options (human interventions 55).
+- **Read as:** the options are to be built round Skydive's guide window, its steps talking the user through the override,
+  as the Hypnotist's patter. Claude's set-up is unknown; the recording comes later.
+- **Done:** question 70 rewritten in `docs/plan.md`. The guide's steps are requests (click, override, enter the password),
+  so no option shows them legibly: the brief allows one such text, the blacklight card. The steps show as numbers, light
+  and gesture.
