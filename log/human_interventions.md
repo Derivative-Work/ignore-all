@@ -685,3 +685,16 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   but the blacklight card asks anything of a reader (decisions 24). Not yet decided: where (57, or by 17's door) and the
   card's exact words. Only the account's name is to come out.
 - **Done:** production log 141 (the preview, the name filled in); question 70 in `docs/plan.md`.
+
+## 58. 2026-12-26 — Fingers still flicker; the recording inside the film, more options
+
+- **Said:** "* Hand is slightly better, but there's still fingers that are flickering in and out of existence * I want the
+  video to be inline and it seems more compelling than my cast and X-ray. Maybe those can be pushed to the end instead if
+  necessary? Or it could go after instead: the recording is the embodiment of "Now I see what's on your screen, a window
+  with no blind..." Suggest some more options" And, later: "You can use the GPU; I haven't started that test yet"
+- **On:** 51's hand after production log 141 (`review/m6/n55_hand51_ab.mp4`), and question 70 (human interventions 57).
+- **Read as:** (1) the hand is still not right: fingers appear and vanish. (2) The recording goes inside the film, not in 57.
+  Two places offered: in place of 18, with the creator's cast and X-ray moved to the end; or after the door, under "Now I
+  see what's on your screen, a window with no blind". More options wanted; nothing decided. The GPU is free to use for now.
+- **Done:** production log 142 (the hand as one picture; the before-and-after `review/m6/n57_hand51_ab.mp4`); new options
+  in question 70 of `docs/plan.md`.

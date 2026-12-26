@@ -605,6 +605,40 @@ def key_image(clip, k):
     return cv2.resize(img, (W, H), interpolation=cv2.INTER_CUBIC)
 
 
+def hand_pictures(clip, spec):
+    """config/hybrid.json "hand" (51f, M6 only; human interventions 58): her hand on its key still, as three 1920x1080
+    pictures for carried(): the key itself, the hand's alpha (skin, nails and the chain's loops on it, inside "box" and on
+    the fingers' side of the "wrist" line [x, y, dx, dy] (a point and the forearm's direction), the chain below
+    "chain_below" and the key's own curtain left out; its own edge soft over 1 px, the wrist cut faded over 10 px), and the zone round it ("zone"
+    px), where her outline is the hand's alone."""
+    from scipy import ndimage
+    k = key_image(clip, spec["anchor"])
+    hsv = cv2.cvtColor(k, cv2.COLOR_BGR2HSV)
+    skin = (hsv[..., 0] < 25) & (hsv[..., 1] > 30) & (hsv[..., 1] < 175) & (hsv[..., 2] > 120)
+    nails = ((hsv[..., 0] < 10) | (hsv[..., 0] > 168)) & (hsv[..., 1] > 120) & (hsv[..., 2] > 70)
+    gold = (hsv[..., 0] >= 12) & (hsv[..., 0] <= 32) & (hsv[..., 1] > 90) & (hsv[..., 2] > 60)
+    yy, xx = np.mgrid[:H, :W].astype(np.float32)
+    x0, y0, x1, y1 = spec["box"]
+    wx, wy, dx, dy = spec["wrist"]
+    d = ((xx - wx) * dx + (yy - wy) * dy) / float(np.hypot(dx, dy))  # px past the wrist line, toward the fingers
+    hand = (skin | nails | (gold & (yy < spec["chain_below"]))) & (xx >= x0) & (xx <= x1) & (yy >= y0) & (yy <= y1) & (d > -6)
+    hand = cv2.morphologyEx(hand.astype(np.uint8), cv2.MORPH_CLOSE, np.ones((5, 5), np.uint8))
+    n, lab, st, _ = cv2.connectedComponentsWithStats(hand)
+    hand = (lab == 1 + np.argmax(st[1:, cv2.CC_STAT_AREA])).astype(np.uint8)
+    hand = cv2.morphologyEx(hand, cv2.MORPH_CLOSE, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (11, 11)))
+    hand = ndimage.binary_fill_holes(hand).astype(np.uint8)
+    hand = cv2.morphologyEx(hand, cv2.MORPH_OPEN, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (5, 5)))
+    # the key's own curtain (dark red, value about 61) left out, where filling the outline took it in: between the
+    # fingers, in the chain's gaps and under the palm, where it showed over the plate's brighter curtain as a dark blob
+    curtain = (hsv[..., 2] < 85) & ((hsv[..., 0] < 10) | (hsv[..., 0] > 168))
+    alpha = cv2.GaussianBlur((hand & ~curtain).astype(np.float32), (0, 0), 1.0) * np.clip(d / 10, 0, 1)
+    z = spec.get("zone", 30)
+    zone = cv2.GaussianBlur(cv2.dilate(hand, cv2.getStructuringElement(cv2.MORPH_ELLIPSE, (2 * z + 1,) * 2)).astype(np.float32),
+                            (0, 0), 4) * np.clip(d / 12, 0, 1)
+    pic = lambda a: np.repeat((a * 255).round().astype(np.uint8)[..., None], 3, 2)
+    return k, pic(alpha), pic(zone)
+
+
 def people_luma(clip, f):
     """Blender's people at frame f, their mean brightness in linear light (the people mask eroded 4 px)."""
     m = cv2.erode((cv2.imread(str(SRC / clip / "people" / f"{clip}_{f:03d}.png"), cv2.IMREAD_GRAYSCALE) > 127)
@@ -980,6 +1014,7 @@ def _comp(clip, seeds, mix, beauty, plates=None):
             del fulls
             print(f"{clip} {tag}: chain bent {shifts.min():+.1f}..{shifts.max():+.1f} px, tinted BGR {tint.round(0)} at the fist")
         carry = []  # (first, last, get, spec) for each of the clip's "carry" spans (carried(); production log 107)
+        hand = None  # (first, last, get, alpha pics, zone pics): 51f's hand in M6 (hand_pictures())
         if HYB["clips"].get(clip, {}).get("carry"):
             fl = BlenderFlow(clip)
 
@@ -1017,6 +1052,20 @@ def _comp(clip, seeds, mix, beauty, plates=None):
                                  spec.get("rigid_after"))
                          if spec.get("track") == "ltx" else fl)  # production logs 123 and 124
                 carry.append((*spec["frames"], carried(clip, spec, anchors, track), spec))
+                hspec = HYB["clips"][clip].get("hand") if HD else None
+                if hspec and spec.get("track") == "ltx" and any(f == hspec["anchor"] for _, f in spec["anchors"]):
+                    # 51f's hand (M6; human interventions 58): key 241's alone, carried exactly as the span carries that
+                    # anchor (the same LTXFlow, steps and settling), but from 201 too and never mixed with 209's frame,
+                    # whose fingers lie otherwise: the mix faded a fingernail out at 225 and ghosted another
+                    hand_track = (LTXFlow(clip, lambda f: ltx_full(f, motion), [start for start, _ in parts[1:]], outline,
+                                          spec.get("rigid_after")))
+                    hk, ha, hz = hand_pictures(clip, hspec)
+                    hand = (*hspec["frames"], carried(clip, {**spec, "frames": hspec["frames"],
+                                                               "anchors": [["key", hspec["anchor"]]]},
+                                                      {hspec["anchor"]: hk}, hand_track), {hspec["anchor"]: ha},
+                            {hspec["anchor"]: hz})
+                    print(f"{clip} {tag}: her hand {hspec['frames'][0]}-{hspec['frames'][1]} from key {hspec['anchor']} alone",
+                          flush=True)
                 print(f"{clip} {tag}: frames {spec['frames'][0]}-{spec['frames'][1]} carried from {spec['anchors']}"
                       f" ({'rigid' if spec.get('rigid') else spec.get('flow', 'chain')}"
                       f"{', along LTX' if spec.get('track') == 'ltx' else ''}"
@@ -1095,6 +1144,17 @@ def _comp(clip, seeds, mix, beauty, plates=None):
                             full[12:1068] = (full[12:1068] * a + raw[12:1068] * (1 - a)).round().astype(np.uint8)
                         m[:] = 0
                         m[12:1068] = np.maximum(o, fill * gap)
+                        if hand is not None and hand[0] <= f <= hand[1]:
+                            # her hand as one picture (M6; human interventions 58): inside the zone round it, her outline
+                            # is the hand's own, carried, not SAM's or the fill's frame by frame, which let fingertips and
+                            # smudges of LTX's own come and go (253, 258 to 260, 265, 267)
+                            zero = np.zeros((H, W, 3), np.uint8)
+                            hz = hand[2](f, zero, pics=hand[4], plain=True)[..., 0].astype(np.float32) / 255
+                            ha = hand[2](f, zero, pics=hand[3], plain=True)[..., 0].astype(np.float32)
+                            m = m.astype(np.float32)
+                            m[12:1068] = m[12:1068] * (1 - hz[12:1068]) + ha[12:1068] * hz[12:1068]
+                            full = (full.astype(np.float32) * (1 - hz[..., None])
+                                    + hand[2](f, raw).astype(np.float32) * hz[..., None]).round().astype(np.uint8)
                     else:
                         m[12:1068] = np.maximum(m[12:1068], o)
                 if HYB["clips"].get(clip, {}).get("comp_mask") == "edge":

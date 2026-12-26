@@ -407,6 +407,58 @@ Still open from M4: 47 to 51, to be seen again in rc1 (edit times; the labelled 
       same "Override System Protections" button; whether Claude's set-up has a guide like Skydive's is not known). Then a
       decision records this as the second exception to the rule on words that ask something of a reader.
 
+    **Inside the film** (human interventions 58): the recording goes inline, not in 57. Times are the edit's; the
+    recording's are the preview's own (production log 142: Skydive's window at 1.7 s, the guide beside System Settings at
+    4.9, the warning at 11.3 with its list in at 14.4, Allow at 24.2, the password at 26.2). None of these changes the
+    edit's length (d, in 57, added about 27.5 s). In each, the honest card sits in the dark band above System Settings, top
+    right, while the recording shows, and the guide's and the warning's words stay legible.
+
+    - e. **Through the blind** (the agent's pick), 2:00.0 to 2:12.8, 12.8 s. 20 plays as it is to its snap (frames 75 to
+      77, on "a window"); at frame 83 the cut goes through the open window to the recording, at real speed from 11.4 to
+      24.2. The warning arrives as the line ends ("...with no blind:"), and "The mail, the bank, the group chat, every tab you
+      left behind" is sung over its own list being clicked through (messages, emails, photos, browsing "including bank and
+      medical accounts", "Read and Monitor Everything"). The guide is beside it throughout, its step 4 lit: "Read and click
+      OK for each warning". Allow is pressed on the cut to 22, "The person at this screen is who I'm working for." Keeps 17,
+      18 with the creator's two lines as they are, and 19. Goes: 20's push to her on the neighbour's TV (decisions 26) and
+      21's counters (decisions 29), both your picks. Card 6 moves to 22, which has none.
+    - f. **The door opens on it**, 1:53.3 to 2:12.8, 19.5 s. 19 keeps its first second, the probe reaching the door; then
+      the recording at real speed from 4.7 to 24.2, with no cut. The guide pops up beside System Settings and lights its
+      steps in turn (click +, choose Skydive, override), the warning arrives at 1:59.9 under "Now I see what's on your
+      screen", the list under "The mail, the bank...", Allow on the cut to 22. This shows most of the guide talking the user
+      through. Goes: the rest of 19, all of 20 and 21. The cards round it are already full, so card 5 (brought up to date)
+      moves to 22 with card 6 after it, and the creator's card starts with 18 rather than 3 s in, keeping the 8 s it has now.
+    - g. **In place of 18, the cast and X-ray to the end** (your first idea), 1:45.6 to 1:56.5 (18 and 19), 10.9 s, from
+      4.7 to 15.6: the guide's steps and the warning's arrival, under "Built for hands that hurt to type, and for some, the
+      only key". The permission built for disability is shown under its new name. But the cut comes a second after the list
+      is in, so the warning can't be read. The line also loses the hand it is about: the photos and the creator's two lines
+      would come after the live test, with the end cards, with no song under them.
+    - h. **All of it, 18 to 21**, 1:45.6 to 2:12.8, 27.2 s: the preview whole, 0.3 to 27.5, at real speed. 18's door opens on
+      it, Skydive's own window at 1:47.0, the guide at 1:50.2 under "Built for hands that hurt to type", and the warning
+      lands at 1:56.6, on "Now I see what's on your screen". Then the list under "The mail, the bank...", Allow at 2:09.5,
+      the password, and the cut to 22. Everything can be read. Goes: four shots and both your picks above; the cast and X-ray
+      to the end, as in g; card 5 to 22.
+    - Verse 3's 27 and 28 ("It watches your whole screen live and clicks too fast for sight. / It keeps no tape..."), her
+      own lines about the rival, come closest to "an extension of the hypnotist", but their 7.6 s can't hold the warning.
+      Not offered.
+
+    Two things hold for all of them:
+    - **Verse 2 is the Volunteer's.** Claude sings "Now I see what's on your screen" over Skydive's set-up. The card's second
+      sentence keeps that fair (Claude's computer use asks for the same override). If your recording of Claude's set-up
+      shows the same warning, a few seconds of it before 22 would put the Volunteer on the same footing ("Don't think I'm any
+      better than the act across the street", verse 4).
+    - **Real marks inside the song.** The brief keeps real logos and products out of the film. So far 18's photo is the
+      only real footage inside the song, and 57 comes after the cut to black. Inline, the recording brings in macOS's System
+      Settings, Skydive's window and the warning's own list of real apps with their icons (Messages, Mail, Safari, Chrome,
+      ChatGPT, Claude and others). That makes a second exception, beside the one for words that ask something of a reader,
+      and the decision would record both. The crop can be tightened to leave out the chat app's window at the left, with
+      its sidebar's chat titles; the icons are part of the warning and stay.
+
+    The agent's pick: **e**. It is your reading, the window with no blind. It shows the whole warning at real speed with the
+    guide beside it, under the lines that list what the warning unlocks, and it keeps the door, your cast and X-ray, and
+    their cards as they are. Choose f if seeing the guide light its steps in turn matters more than 20 and 21. Either way
+    the change is in the edit only: 20 cut at frame 83, the recording as insert 20a, 21 retired, with no new generation or
+    set render. It would go into rc2 with the hand (production log 142). Which, and are the card's words right?
+
 ## The brief's own open items, for the agent to check
 
 - ~~What Claude's computer use requires on a Mac, and whether it limits which apps it sees (verse 2; before lock).~~ The

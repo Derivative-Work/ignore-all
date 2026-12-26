@@ -4334,3 +4334,52 @@ Human interventions 55 to 57; production logs 124, 125, 139, 140.
     libx264 -crf 16 -preset slow` (BT.709 tags) → `review/m6/n56_skydive_setup_preview.mp4`: the guide window and the
     warning in full, at real speed, the name filled in from the sidebar round it (nothing of it left). The warning's text
     reads at 1080. No card yet: its words go to the human first.
+
+## 142. 2026-12-26 — 51's hand as one picture; Skydive's set-up inside the film, options (CPU)
+
+Human interventions 58; production logs 121, 124, 141.
+
+- **The hand:** "Hand is slightly better, but there's still fingers that are flickering in and out of existence" (human
+  interventions 58). The GPU was offered (the human's own test hadn't started); the work needed only the CPU.
+  - Found, frame by frame against M4's composite: production log 141 brought 51's hand back to M4's, and M4's has the
+    flicker too, in two ways. From 201 to 240, 51f's carry mixes its two anchors, LTX's frame 209 and key 241, whose fingers
+    lie otherwise: the index fingernail fades out about 225, the top nail ghosts pink from 214 to 229. From 241 to 275 the
+    picture is key 241's alone, but her outline is SAM's, Blender's mask and the gap fill, frame by frame, and lets LTX's own
+    fingertips and smudges come and go (253, 258 to 260, 265, 267).
+  - Changed: her hand is now one picture. `config/hybrid.json` 51f gets "hand" (key 241, frames 201 to 278, the hand's box
+    and wrist line in the key's pixels). `scripts/m4_hybrid.py` `hand_pictures()` cuts the hand out of key 241 once (skin,
+    nails and the chain's loops on it; the chain hanging below and the key's own curtain left out). In HD the composite
+    carries that picture, its alpha and a 30 px zone round it, exactly as the span carries key 241 (the same LTXFlow along
+    LTX's motion, rigid after 241, settled at the joins), but from 201 and never mixed with frame 209. Inside the zone her
+    outline is the hand's own and the picture is the hand's; outside it nothing changes. M4 (no `--hd`) is unchanged.
+  - Runs: production log 141's composites moved to `archive/m6/51_hand_r141/` (README); then `scripts/capped.sh 12 nice
+    -n 10 .venv/bin/python -I scripts/m6_comp.py --only hyb 51f` (175 s, 125 frames, peak 10.1 GB) and `... --only her 51`
+    (35 s, 438 frames, peak 2.6 GB). Viewed: one shape throughout, but a dark round blob under the wrist from 258 to 266, the
+    key's own curtain taken in when the outline was filled, showing over the plate's brighter curtain. That try moved to
+    `archive/m6/51_hand_r142a/` (README); curtain-coloured pixels (value under 85, red) left out of the alpha; the same two
+    commands again (171 s, peak 10.0 GB; 34 s, peak 2.6 GB) → `assets/gen/m6/hybrid/51f/s115-carry-own/`,
+    `assets/gen/m6/comp/m4_51_720p_gated_s102/`.
+  - Check: every other frame from 202 to 274 around the hand, and 1:1 crops under the wrist from 258 to 270, against
+    production log 141's. The same fingers and nails in every frame, nothing fading or ghosting, no stubs or specks, no
+    blob; the wrist joins the forearm with no seam; the chain hanging from the fist meets the plate's chain. Side by side at
+    half speed, production log 141's and now, frames 190 to 300: `review/m6/n57_hand51_ab.mp4` (labels drawn with PIL,
+    `ffmpeg -framerate 12 ... -crf 18`, BT.709 tags).
+- **Skydive's set-up inside the film** (human interventions 58: "I want the video to be inline"): options worked out from
+  `timing/map.json`, `config/cards.json`, `config/shots.json`, the sheet of 20 and the preview (production log 141).
+  - 20's blind is held to frame 74 and snaps up from 75 to 77 (the window's mean brightness 186.6 → 49.8, from
+    `assets/gen/blender/m6/20/`), at 1:59.6, on "a window". After it the camera pushes through to the neighbour's TV with
+    her singing (decisions 26).
+  - The recording's beats, in the preview's own time (`review/m6/n56_skydive_setup_preview.mp4`, the source from 1.0 s),
+    from the mean change frame to frame over its right half at 480x270 (numpy, inline) and a strip of a frame a second:
+    the chat app to 1.7 s; Skydive's own window 1.7; its guide beside System Settings 4.9 (steps lit in turn); the "Choose
+    Apps" dialog 9.3; the warning 11.3, its list in at 14.4; scrolling and OK on each item 16.9 to 23.7; Allow 24.2; the
+    password 26.2. Production log 141's beats (1 to 28 s and so on) were in the source's time, read off by eye.
+  - Inline places, edit time: through the blind, 2:00.0 to 2:12.8 (12.8 s: preview 11.4 to 24.2, the whole warning to Allow
+    at real speed); the door, 19 to 21, 1:53.3 to 2:12.8 (19.5 s: 4.7 to 24.2, the guide's steps and the warning, no cut);
+    in place of 18 and 19, 1:45.6 to 1:56.5 (10.9 s: 4.7 to 15.6); 18 to 21, 1:45.6 to 2:12.8 (27.2 s: 0.3 to 27.5, all of
+    it; the warning arrives at 1:56.6, on "Now I see"); verse 3's 27 and 28 (7.6 s, too short). None changes the edit's
+    length; d (in 57) adds about 27.5 s.
+  - Seen in the preview's frames: the warning's own list shows real apps with their icons (Messages, Mail, Safari, Chrome,
+    ChatGPT, Claude and others). The chat app's window at the left shows chat titles in its sidebar. The dark band above
+    System Settings, top right, is free for the card.
+  - Written up as question 70's new options in `docs/plan.md`.
