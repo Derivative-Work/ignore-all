@@ -673,68 +673,46 @@
    "section": "Verse 2",
    "type": "B",
    "start_frame": 2797,
-   "end_frame": 2975,
-   "frames": 178,
+   "end_frame": 2892,
+   "frames": 95,
    "start": 116.5417,
-   "end": 123.9583,
-   "dur": 7.4167,
+   "end": 120.5,
+   "dur": 3.9583,
    "song_start": 111.542,
-   "song_end": 118.958,
+   "song_end": 115.5,
    "insert": false,
    "placeholder": false,
    "cut": {
-    "line": "Verse 2|3",
-    "offset_s": -0.1
+    "word": [
+     "Verse 2|2",
+     9
+    ],
+    "offset_s": 0.0,
+    "note": "on \"with\": the blind snaps on \"see\" and the zoom ends in the neighbour's TV (decisions 56)"
    },
    "shot": "A roller blind snaps up on a window",
-   "notes": "\"a window with no blind\""
+   "notes": "\"a window with no blind\"; the zoom carries on into the neighbour's TV, which shows the creator's recording (decisions 56)"
   },
   {
-   "id": "21",
+   "id": "20a",
    "section": "Verse 2",
-   "type": "B",
-   "start_frame": 2975,
+   "type": "R",
+   "start_frame": 2892,
    "end_frame": 3187,
-   "frames": 212,
-   "start": 123.9583,
+   "frames": 295,
+   "start": 120.5,
    "end": 132.7917,
-   "dur": 8.8333,
-   "song_start": 118.958,
+   "dur": 12.2917,
+   "song_start": 115.5,
    "song_end": 127.792,
-   "insert": false,
+   "insert": true,
    "placeholder": false,
    "cut": {
     "line": "Verse 2|4",
     "offset_s": -0.15
    },
-   "shot": "Quick cuts: hotel mail slots, a bank teller's cage, a telephone switchboard, a spike of bar tabs",
-   "notes": "One beat each: mail, bank, group chat, tabs",
-   "parts": [
-    {
-     "what": "the mail",
-     "start": 123.961,
-     "frame": 2975,
-     "song_s": 118.961
-    },
-    {
-     "what": "the bank",
-     "start": 125.184,
-     "frame": 3004,
-     "song_s": 120.184
-    },
-    {
-     "what": "the group chat",
-     "start": 126.167,
-     "frame": 3028,
-     "song_s": 121.167
-    },
-    {
-     "what": "every tab",
-     "start": 127.711,
-     "frame": 3065,
-     "song_s": 122.711
-    }
-   ]
+   "shot": "Through the window and the neighbour's TV: the creator's screen recording of setting up Skydive, its guide beside System Settings and macOS's override warning, zoomed and panned; a follow-spot picks out Mail, Messages, Safari and Chrome as the line names them",
+   "notes": "Insert (human interventions 59; decisions 56): \"The mail, the bank, the group chat, every tab you left behind\" over the warning's own list"
   },
   {
    "id": "22",

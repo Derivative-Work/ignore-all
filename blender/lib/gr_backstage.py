@@ -2656,6 +2656,34 @@ def phosphor():
     return m
 
 
+def screen_variant(tube, variant):
+    """Change the local append of the cached CRT shader, never the library."""
+    shader = Shader(tube.active_material)
+    nodes = shader.tree.nodes
+    strength = nodes["Principled BSDF"].inputs["Emission Strength"]
+    if variant == "black":
+        shader.tree.links.remove(strength.links[0])
+        strength.default_value = 0
+    elif variant == "white":
+        # Replace the sum of the 13 picture taps just before the shoulder.
+        # Leave edge loss, scan modulation, glass and coat connected.
+        shoulder, = (n for n in nodes if n.type == "MATH" and n.operation == "POWER")
+        level = shoulder.inputs[0]
+        shader.tree.links.remove(level.links[0])
+        level.default_value = 1
+        nodes["Programme"].inputs[0].default_value = 1
+    elif variant == "uv":
+        # Follow the unshifted image socket back to pos in phosphor().
+        pos, = (n.inputs[0].links[0].from_node for n in nodes
+                if n.label == "Broadcast" and n.inputs[0].links[0].from_node.type == "COMBXYZ")
+        pos.inputs[2].default_value = 1
+        emit = shader.node("Emission")
+        shader.set(emit.inputs[0], pos.outputs[0])
+        shader.set(nodes["Material Output"].inputs[0], emit.outputs[0])
+    else:
+        raise ValueError(variant)
+
+
 def television():
     from gr_props import television as cabinet
 

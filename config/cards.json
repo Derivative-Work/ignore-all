@@ -107,11 +107,11 @@
    "date": "Dec 2026",
    "text": "Skydive streams the whole desktop, other windows and monitors included, with no blackout zones for sensitive apps. Claude’s computer use asks before using each app and lets you block apps, but can still see browsers and many trading apps.",
    "source": "VentureBeat; Anthropic’s help pages",
-   "from": "shot:20",
-   "to": "shot:21",
-   "from_offset_s": 3.4,
-   "to_offset_s": 6.0,
-   "place": "right"
+   "from": "shot:22",
+   "to": "shot:22",
+   "from_offset_s": 2.3,
+   "to_offset_s": 14.3,
+   "place": "left"
   },
   {
    "n": 7,

@@ -826,3 +826,18 @@
 2026-12-26T03:25:33-05:00	2026-12-26T03:36:17-05:00	0	m6_p47	blender/club_plates.py	shot=47 mode=m6 band=v2 frames=1:130 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/47/motion device=gpu
 2026-12-26T03:36:18-05:00	-	started	m6_p50	blender/poster_clean.py	shot=50 mode=m6 frames=1:106 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/50/motion_r2 device=gpu
 2026-12-26T03:36:18-05:00	2026-12-26T03:50:44-05:00	0	m6_p50	blender/poster_clean.py	shot=50 mode=m6 frames=1:106 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/50/motion_r2 device=gpu
+2026-12-26T10:32:33-05:00	-	started	m6test_tvwhite	blender/backstage.py	shot=20 screen=white picks=1,31,60,89,95 res=640x360 spp=16 out=scratch/m6test/tvwhite device=gpu
+2026-12-26T10:32:33-05:00	2026-12-26T10:32:51-05:00	0	m6test_tvwhite	blender/backstage.py	shot=20 screen=white picks=1,31,60,89,95 res=640x360 spp=16 out=scratch/m6test/tvwhite device=gpu
+2026-12-26T10:33:20-05:00	-	started	m6test_tvuv_f31	blender/backstage.py	shot=20 screen=uv picks=31,89,95 res=640x360 spp=1 out=scratch/m6test/tvuv device=gpu
+2026-12-26T10:33:20-05:00	2026-12-26T10:33:33-05:00	0	m6test_tvuv_f31	blender/backstage.py	shot=20 screen=uv picks=31,89,95 res=640x360 spp=1 out=scratch/m6test/tvuv device=gpu
+2026-12-26T10:34:21-05:00	-	started	m6_tvwhite	blender/backstage.py	shot=20 screen=white frames=1:95 res=1920x1080 spp=128 out=assets/gen/blender/m6/20_tv/white device=gpu
+2026-12-26T10:34:21-05:00	2026-12-26T10:39:24-05:00	143	m6_tvwhite	blender/backstage.py	shot=20 screen=white frames=1:95 res=1920x1080 spp=128 out=assets/gen/blender/m6/20_tv/white device=gpu
+2026-12-26T10:34:21-05:00	2026-12-26T10:39:24-05:00	killed	m6_tvwhite	blender/backstage.py	shot=20 screen=white frames=1:95 res=1920x1080 spp=128 out=assets/gen/blender/m6/20_tv/white device=gpu
+2026-12-26T10:39:53-05:00	-	started	m6_tvwhite_r74	blender/backstage.py	shot=20 screen=white frames=1:95 res=1920x1080 spp=128 out=assets/gen/blender/m6/20_tv/white device=gpu
+2026-12-26T10:39:53-05:00	2026-12-26T10:41:29-05:00	0	m6_tvwhite_r74	blender/backstage.py	shot=20 screen=white frames=1:95 res=1920x1080 spp=128 out=assets/gen/blender/m6/20_tv/white device=gpu
+2026-12-26T10:41:33-05:00	-	started	m6_tvblack_a	blender/backstage.py	shot=20 screen=black frames=1:50 res=1920x1080 spp=128 out=assets/gen/blender/m6/20_tv/black device=gpu
+2026-12-26T10:41:33-05:00	2026-12-26T10:44:26-05:00	0	m6_tvblack_a	blender/backstage.py	shot=20 screen=black frames=1:50 res=1920x1080 spp=128 out=assets/gen/blender/m6/20_tv/black device=gpu
+2026-12-26T10:44:30-05:00	-	started	m6_tvblack_b	blender/backstage.py	shot=20 screen=black frames=51:95 res=1920x1080 spp=128 out=assets/gen/blender/m6/20_tv/black device=gpu
+2026-12-26T10:44:30-05:00	2026-12-26T10:48:09-05:00	0	m6_tvblack_b	blender/backstage.py	shot=20 screen=black frames=51:95 res=1920x1080 spp=128 out=assets/gen/blender/m6/20_tv/black device=gpu
+2026-12-26T10:48:14-05:00	-	started	m6_tvuv	blender/backstage.py	shot=20 screen=uv frames=1:95 res=1920x1080 spp=1 out=assets/gen/blender/m6/20_tv/uv device=gpu
+2026-12-26T10:48:14-05:00	2026-12-26T10:50:06-05:00	0	m6_tvuv	blender/backstage.py	shot=20 screen=uv frames=1:95 res=1920x1080 spp=1 out=assets/gen/blender/m6/20_tv/uv device=gpu

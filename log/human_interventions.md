@@ -713,3 +713,30 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   chat", Safari and Chrome on "every tab you left behind". The recording may be zoomed and panned, even at some cost in
   sharpness. Not answered: the honest card's exact words (question 70).
 - **Done:** decisions 56.
+
+## 60. 2026-12-26 — 22 opens on the TV, re-rendered; a preview first
+
+- **Said:** "Not quite: at the beginning of that shot, the camera should be facing at the TV. Transition into it by fading to
+  gray, then freeze-frame the TV where you stop the screen capture. Proceed into the scene by moving the camera back to
+  where it was before. Don't try to motion track it. Just re-render." And: "Send me the video of what you have leading up
+  to it so I can judge before the long render"
+- **On:** the plan for 22's transition out (decisions 56: a 2D pull-back out of the owner's TV, the recording running on it
+  to "for."), which was being composited when 22's camera turned out to drift (production log 143).
+- **Read as:** 20a ends by fading to grey; 22 opens on the owner's TV, its screen holding the recording's last frame,
+  frozen; the camera then goes back to 22's own camera. 22 is rendered again for that, not tracked in 2D. Before the long
+  render, a preview of everything up to the cut into 22.
+- **Done:** the tracked try set aside (`archive/m6/capture_22_tracked/`); Codex's brief for 22 written
+  (`log/prompts/codex/m6_04_tv22_open.md`), not started until the preview is judged; the preview
+  `review/m6/n58_capture_preview_send.mp4` sent (production log 143).
+
+## 61. 2026-12-26 — Red circles, not a spotlight; the honest card's words
+
+- **Said:** "Circle the apps in a visible color (the same red as the honest card?) instead of using the spotlight. The
+  honest card text is good."
+- **On:** the preview `review/m6/n58_capture_preview_send.mp4` (20a's follow-spot) and the card's draft in question 70 of
+  `docs/plan.md`.
+- **Read as:** (1) Mail, Messages, and Safari with Chrome are circled in red as the line names them; the spotlight goes.
+  The card's red is its oxblood band, too dark to show on the recording's dark grey, so the circles take the palette's
+  brighter lipstick red. (2) The draft's words are approved, with one thing left to settle: they say "in real time", and
+  20a now pauses the recording, zooms it and circles on it (decisions 57).
+- **Done:** production log 143 (the rings); the question about "in real time" to the human.

@@ -4383,3 +4383,65 @@ Human interventions 58; production logs 121, 124, 141.
     ChatGPT, Claude and others). The chat app's window at the left shows chat titles in its sidebar. The dark band above
     System Settings, top right, is free for the card.
   - Written up as question 70's new options in `docs/plan.md`.
+
+## 143. 2026-12-26 — Skydive's set-up inside the film: the shot list, 20 through the tube, 20a with red rings (GPU by Codex; CPU)
+
+Human interventions 59 to 61; decisions 56, 57.
+
+- **The shot list** (decisions 56): `config/shots.json` gives 20 its cut on "with" (`["Verse 2|2", 9]`), inserts **20a** (R,
+  real footage, to `Verse 2|4` −0.15 s) and moves 21 to a new top-level "retired" with its reasons (`_doc` says so).
+  `.venv/bin/python -I scripts/timing_map.py` → `timing/map.json`: 20 2797–2891 (95 frames, 1:56.54–2:00.50), 20a
+  2892–3186 (295, to 2:12.79), 22 unchanged from 3187; 9,255 frames in all, as before. `.venv/bin/python -I
+  scripts/audio_edit.py` again: `edit/ignore-all-edit-nofallback.wav` identical (hash 0ca6da4b89b54a8e, −14.5 LUFS, −1.0
+  dBTP); `edit/audio_edl.md` names the new shots. Card 6 ("blind") moves to 22, 2.3 s to 14.3 s in, top left, its words
+  unchanged (`config/cards.json`).
+- **The recording** at 24 fps, the account's name filled in as in production log 141: `ffmpeg -ss 1.0 -t 27.5 -i
+  assets/capture/skydive_setup/skydive_setup_2026-12-25.mov -vf "delogo=x=680:y=998:w=142:h=38,fps=24" -start_number 0
+  assets/capture/skydive_setup/frames24/rec_%04d.png` (660 frames, 2032x1352, 539 MB, private and git-ignored). Frame k
+  is the preview's k/24 s.
+- **Codex m6_03** (`log/prompts/codex/m6_03_blind_and_tv.md`, verbatim; `bash scratch/codex/run_m6_03.sh`, resuming the
+  club session at Extra High; answer `log/codex/m6_03_blind_and_tv_answer.md`). 20's old check and test frames were moved
+  first to `archive/m6/20_before_capture/` (README), so its checks render again.
+  - Changed: `blender/backstage.py` gives view 20 its own SNAP 28, UP 31, SETTLE 63 (the blind, cord and ring are the
+    approved ones 47 frames earlier, checked pose by pose) and a zoom from 31 that fills the frame with the tube by 87
+    (lens 19.4 mm at 31, 76.6 at 60, 300 at 89, 304 at 95, the camera moving 4.46 → 6.73 m toward the TV) and creeps on
+    to 95; `blender/lib/gr_backstage.py` `screen_variant()` (white through phosphor()'s own path at level 1, black with
+    the emission off, uv from its `pos` coordinates); `scripts/m6_renders.sh` jobs `tvwhite`, `tvblack`, `tvuv` (outside
+    `all`). The ring leaves the frame at 56 with the faster push.
+  - Rendered through `scripts/codex_gpu.sh`, 1920x1080: white and black at 128 samples, uv at 1 (16-bit linear PNG, red
+    u, green v upward, blue coverage) → `assets/gen/blender/m6/20_tv/{white,black,uv}/20_001..095.png`. 15 min of GPU in
+    all; peak 3.5 GB RAM, 4.1 GB VRAM; 41.6 Wh GPU, 105 Wh at the UPS (`log/render_logs/codex_m6_tv*_power.json`,
+    `codex_m6test_tv*`). The white job stopped after frame 73 and resumed.
+  - Checked: the diff touches only `blender/` and `scripts/m6_renders.sh`, with no subprocess, network or file removal;
+    `assets/capture/` not opened; the sheets `review/m6/20_tv.jpg` and `review/m6/20_blind_match.jpg` (the snap and the
+    pendulum frame for frame against the approved ones), `review/m6/20_tv.json` (the frame's corners in picture
+    coordinates at 89 and 95, centred on 0.5, 0.5; 0.032 px reprojection error).
+- **`scripts/m6_capture.py`** (new; settings and reasons in `config/capture.json`). Edit frame = recording frame + 2633
+  until the hold; recording frame 401 (16.71 s) held from edit frame 3034 to 3125 (91 frames, "group" to the end of
+  "behind"); then on. `scripts/m5_stage.py` now takes `assets/gen/m6/capture/<id>/` first when it has the shot's frames.
+  - **20** (`tv20`): the recording on the neighbour's tube from the three passes, in linear light, black + (white −
+    black) × phosphor()'s picture curve (luminance, its halo, to the 0.77, × 2.939 + 0.059, over 2.998). The tube shows
+    the recording's x 808–1872, y 366–1196 (the guide and the whole dialog). Two fixes on viewing: the tube's curve
+    strays up to 14 px from a flat framing, which doubled the text in the crossfade to colour (89 to 95), so both pictures
+    now share one geometry morphing from the curve to the flat framing 20a starts from; and the shader's 12-tap halo,
+    magnified 2.3 times on bright text on near-black, showed as a copy 28 px off, so the same share of light (0.135) is
+    one Gaussian of the taps' spread. Tries in `archive/m6/capture_20_try1/` (README).
+  - **20a** (`full20a`): the recording full frame, zoomed and panned (from the tube's handover to the guide and the
+    warning, in to the first item's apps at about 3x, slightly soft, drifting to each, out to the dialog for the scroll).
+    First with a follow-spot; the human asked for red circles instead (human interventions 61): rings in the palette's
+    lipstick (#c8142b), 7 px, drawn on over 7 frames as a marker would, staying as the next is drawn and fading after
+    "behind": Mail on "mail", Messages on "group", Safari and Chrome in one ring on "every". Earlier tries in
+    `archive/m6/capture_try1/` and `archive/m6/capture_20a_spot/`.
+  - **22** (`tv22`): the recording shrinking into the owner's TV and held there to "for.". Set aside: 22's camera drifts
+    (the TV moves down and right and shrinks from 190 to 151 px wide over frames 1 to 160, found by tracking its cabinet
+    with optical flow, a check only), and the human wants 22 rendered again instead, opening on the TV (human
+    interventions 60). `archive/m6/capture_22_tracked/` (README).
+  - Runs: `scripts/capped.sh 14 nice -n 10 .venv/bin/python -I scripts/m6_capture.py <part> --jobs 5`, 40 to 60 s a
+    part, peak 4.3 GB.
+- **Previews**, 1:55.0 to the cut into 22 (edit frames 2760–3186), after `.venv/bin/python -I scripts/m5_stage.py --hd
+  19 20 20a`: `npx remotion render Final ... --frames=2760-3186 --crf=18 --color-space=bt709 --concurrency=3` (482 s)
+  then `ffmpeg ... -b:v 10M` to send. `review/m6/n58_capture_preview_send.mp4` (20 still the old render, the follow-spot;
+  sent); `review/m6/n58b_capture_preview_send.mp4` (the new 20 through the tube, the rings). No honest card in either.
+- **Codex m6_04** written, not started: `log/prompts/codex/m6_04_tv22_open.md`, `scratch/codex/run_m6_04.sh`. 22 opens
+  on the owner's TV (a lens zoom from 22's own eye, joining its camera at 61) with the screen's white, black and uv
+  passes and both cameras, for the frozen frame (decisions 57). It waits for the human's word on the preview.

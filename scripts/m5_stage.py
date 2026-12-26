@@ -1,6 +1,7 @@
 """M5: each shot's picture staged for the animatic (remotion/src/Edit.tsx), from the newest there is: the same sources,
 in the same order, as the continuous cut at the M4 gate (scripts/m4_cut.py: her working take's composite, the
-hybrid's picked composite, M4's Blender frames, M3's previews). After Chapter One's scripts/m5_stage.py (same author,
+hybrid's picked composite, M4's Blender frames, M3's previews), after M6's composites of the creator's screen
+recording (assets/gen/m6/capture/<id>/, scripts/m6_capture.py), which come first. After Chapter One's scripts/m5_stage.py (same author,
 MIT), with this project's sources.
 
 Each shot goes to remotion/public/gen/shots/s<id>.mp4 at 960x540, every frame a key frame so Remotion can take any
@@ -39,6 +40,9 @@ CODE = {"1": "the advisory card, in code", "56": "black: the cut mid-word", "57"
 def source(s):
     """(frames folder, label) for shot s, in the continuous cut's order."""
     i, n = s["id"], s["frames"]
+    cap = ROOT / "assets/gen/m6/capture" / i  # the recording inside the film (scripts/m6_capture.py; decisions 56)
+    if count(cap, i) >= n:
+        return cap, "M6: the creator's screen recording, composited (scripts/m6_capture.py)"
     found = m4_cut.her_take(i) or m4_cut.hybrid_shot(i)
     if not found:
         d = lt.m4_frames(i)

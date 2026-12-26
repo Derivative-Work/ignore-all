@@ -1,5 +1,5 @@
 {
- "_doc": "The brief's shot list (rev 28), verbatim in shot, method and notes, with two inserts proposed at M1 (9a, 15a; decisions 8). type: B Blender set, P the probe (Blender), G generated performer over a Blender plate, K code (Remotion), R real footage. cut = where the shot ENDS on this take, as an anchor that scripts/timing_map.py resolves: a lyric line's first word (line), a word (word: [line, index]), a line's end (line_end), each with offset_s; the pulse nearest a song time (pulse_near); an edit-list segment's edge; or a length (dur_s). parts = cuts or cues inside a shot, at anchors of the same kinds. Each shot starts where the one before ends; shot 1 starts at edit time 0. IDs never change: inserts take a letter suffix, removals retire their ID.",
+ "_doc": "The brief's shot list (rev 28), verbatim in shot, method and notes, with two inserts proposed at M1 (9a, 15a; decisions 8). type: B Blender set, P the probe (Blender), G generated performer over a Blender plate, K code (Remotion), R real footage. cut = where the shot ENDS on this take, as an anchor that scripts/timing_map.py resolves: a lyric line's first word (line), a word (word: [line, index]), a line's end (line_end), each with offset_s; the pulse nearest a song time (pulse_near); an edit-list segment's edge; or a length (dur_s). parts = cuts or cues inside a shot, at anchors of the same kinds. Each shot starts where the one before ends; shot 1 starts at edit time 0. IDs never change: inserts take a letter suffix, removals retire their ID. retired: IDs taken out of the map, with why.",
  "shots": [
   {
    "id": "1",
@@ -294,65 +294,28 @@
    "type": "B",
    "method": "Blender set",
    "shot": "A roller blind snaps up on a window",
-   "notes": "\"a window with no blind\"",
+   "notes": "\"a window with no blind\"; the zoom carries on into the neighbour's TV, which shows the creator's recording (decisions 56)",
    "cut": {
-    "line": "Verse 2|3",
-    "offset_s": -0.1
+    "word": [
+     "Verse 2|2",
+     9
+    ],
+    "offset_s": 0.0,
+    "note": "on \"with\": the blind snaps on \"see\" and the zoom ends in the neighbour's TV (decisions 56)"
    }
   },
   {
-   "id": "21",
+   "id": "20a",
    "section": "Verse 2",
-   "type": "B",
-   "method": "Blender set",
-   "shot": "Quick cuts: hotel mail slots, a bank teller's cage, a telephone switchboard, a spike of bar tabs",
-   "notes": "One beat each: mail, bank, group chat, tabs",
+   "type": "R",
+   "method": "Real footage",
+   "shot": "Through the window and the neighbour's TV: the creator's screen recording of setting up Skydive, its guide beside System Settings and macOS's override warning, zoomed and panned; a follow-spot picks out Mail, Messages, Safari and Chrome as the line names them",
+   "notes": "Insert (human interventions 59; decisions 56): \"The mail, the bank, the group chat, every tab you left behind\" over the warning's own list",
+   "insert": true,
    "cut": {
     "line": "Verse 2|4",
     "offset_s": -0.15
-   },
-   "parts": [
-    {
-     "what": "the mail",
-     "at": {
-      "word": [
-       "Verse 2|3",
-       0
-      ],
-      "offset_s": -0.1
-     }
-    },
-    {
-     "what": "the bank",
-     "at": {
-      "word": [
-       "Verse 2|3",
-       2
-      ],
-      "offset_s": -0.1
-     }
-    },
-    {
-     "what": "the group chat",
-     "at": {
-      "word": [
-       "Verse 2|3",
-       4
-      ],
-      "offset_s": -0.1
-     }
-    },
-    {
-     "what": "every tab",
-     "at": {
-      "word": [
-       "Verse 2|3",
-       7
-      ],
-      "offset_s": -0.1
-     }
-    }
-   ]
+   }
   },
   {
    "id": "22",
@@ -931,6 +894,16 @@
    "shot": "Optional: the production agent's log from reading the lyric sheet",
    "method": "Real footage",
    "why": "Only if the creator chooses; not placed in the map"
+  }
+ },
+ "retired": {
+  "21": {
+   "section": "Verse 2",
+   "type": "B",
+   "method": "Blender set",
+   "shot": "Quick cuts: hotel mail slots, a bank teller's cage, a telephone switchboard, a spike of bar tabs",
+   "notes": "One beat each: mail, bank, group chat, tabs",
+   "why": "Retired for 20a, the creator's recording (human interventions 59; decisions 56). Its renders stay where they are."
   }
  }
 }

@@ -22,8 +22,10 @@ SIGN, CROWD = 197, 201
 STOP, TILT, READ = 55, 78, 95
 OPEN, FILL = 20, 48
 KEY, CLOSING, GONE = 56, 62, 80
-SNAP, UP, SETTLE = 75, 78, 110
-CUES = {"16": SIGN, "17": READ, "18": OPEN, "19": KEY, "20": UP, "34": CROWD}
+SNAP, UP, SETTLE = 75, 78, 110  # original blind studies
+SNAP20, UP20, SETTLE20 = 28, 31, 63
+FILL20 = 89
+CUES = {"16": SIGN, "17": READ, "18": OPEN, "19": KEY, "20": UP20, "34": CROWD}
 HALL_VIEWS = {
     "17",
     "18",
@@ -180,19 +182,53 @@ def broadcast(frame, width, study=False):
     print("Broadcast", frame, source, flush=True)
 
 
-def action(view, f):
+def push20(f):
+    """Return eye, aim, focal length and approximate fraction of width occupied by glass."""
+    t = ease(f, 1, SHOTS["20"]["frames"])
+    q = ease(f, UP20, FILL20)
+    # The middle of the curved CRT in cabinet space, with the camera
+    # finishing on its normal. Keep the original track along the room.
+    tube = O["Phosphor"].matrix_world
+    centre = tube @ V((-0.037, 0.17, 0.946))
+    normal = (tube.to_3x3() @ V((0, 1, 0))).normalized()
+    y = -2.538 + 0.441 * t + 1.94 * q
+    wall = V(b.SASH)
+    eye = wall + V((y, 0.041, 1.495))
+    eye = eye.lerp(centre + normal * ((eye.x - centre.x) / normal.x), q)
+    aim = (wall + V((3.345, -0.027, 1.483))).lerp(centre, q * (2 - q))
+    # Interpolate focal length in stops. Blend in the last 0.24% per frame
+    # before the end of the zoom so there is no stop or jump at frame 89.
+    short = 19.1 + 1.15 * t
+    lens = short * (300 / short) ** q * exp(0.0024 * (f - FILL20) * q**3)
+    fraction = 0.44 * lens / (36 * (centre - eye).length)
+    return eye, aim, lens, fraction
+
+
+def action(view, f, screen=None):
     if "Phosphor" in O and view in WINDOW_VIEWS:
-        if view == "20" and f < TV_START:
-            O["Phosphor"].active_material.node_tree.nodes["Programme"].inputs[0].default_value = 0.0
+        width = bpy.context.scene.render.resolution_x
+        if view != "20":
+            broadcast(178, width, view == "b_neighbour")
         else:
-            broadcast(
-                f if view == "20" else 178,
-                bpy.context.scene.render.resolution_x,
-                view == "b_neighbour",
-            )
+            nodes = O["Phosphor"].active_material.node_tree.nodes
+            if not screen:
+                # The original broadcast keeps the same phase at the reveal.
+                original = f + (UP - UP20)
+                if original < TV_START:
+                    nodes["Programme"].inputs[0].default_value = 0.0
+                else:
+                    broadcast(original, width)
+            if screen in (None, "white"):
+                # Fade the lines in proportion to the new projected tube width.
+                nodes["Scan contrast"].outputs[0].default_value = 0.081 * ease(
+                    width * push20(f)[3], 315, 840
+                )
     if "Holland" in O:
         raised = view in WINDOW_VIEWS and view not in ("cord", "closed")
-        spring(f if view == "20" else SETTLE if raised else 1)
+        if view == "20":
+            spring(f, SNAP20, UP20, SETTLE20)
+        else:
+            spring(SETTLE if raised else 1)
     if "Rouge 16" in O:
         crowded = view in ("34", "b_mirror")
         O["Rouge 16"].hide_render = crowded
@@ -232,28 +268,28 @@ def action(view, f):
         k.refresh()
 
 
-def spring(f):
+def spring(f, snap=SNAP, up=UP, settle=SETTLE):
     """Holland blind. Torsion release, stop, then a damped free pendulum.
     A travelling bend in the line lags behind the rail by up to two frames.
     """
-    t = ease(f, SNAP - 1, UP)
-    age = max(0, f - UP)
-    swing = exp(-age * 0.066) * (1 - ease(f, SETTLE - 8, SETTLE))
+    t = ease(f, snap - 1, up)
+    age = max(0, f - up)
+    swing = exp(-age * 0.066) * (1 - ease(f, settle - 8, settle))
     height = b.DOWN + t * b.RISE
     O["Blind hem"].location.z = height
     O["Holland"].scale.z = b.ROLLER - height
     O["Roller"].rotation_euler.x = t * b.RISE / 0.041
     # Spring end caps coast after the batten reaches its stop. Give the
     # pull an extra 42 cm of line from the small reel in the batten.
-    coast = min(1, max(0, (f - SNAP + 1) / (UP + 6 - SNAP + 1)))
+    coast = min(1, max(0, (f - snap + 1) / (up + 6 - snap + 1)))
     O["Recoil"].rotation_euler.x = 2 * pi * 2.05 * (1 - (1 - coast) ** 1.24)
-    length = 0.138 + 0.421 * ease(f, SNAP - 1, UP + 3)
+    length = 0.138 + 0.421 * ease(f, snap - 1, up + 3)
     cord = O["Blind cord"].data.splines[0].points
     tip = V((0, 0, 0))
     for j, knot in enumerate(cord):
         u = j / (len(cord) - 1)
         a = (
-            0.49 * sin((f - SNAP + 1 - u) * 0.86) * ease(f, SNAP - 1, UP) * (1 - ease(f, UP, UP + 4))
+            0.49 * sin((f - snap + 1 - u) * 0.86) * ease(f, snap - 1, up) * (1 - ease(f, up, up + 4))
             + swing
             * (
                 0.59 * sin(0.326 * (age - 1.21 * u) + 0.42)
@@ -261,7 +297,7 @@ def spring(f):
             )
             * t
         )
-        curl = -0.42 * exp(-age * 0.201) * t * (1 - ease(f, SETTLE - 6, SETTLE))
+        curl = -0.42 * exp(-age * 0.201) * t * (1 - ease(f, settle - 6, settle))
         if j:
             tip += length / (len(cord) - 1) * V((sin(a) * cos(curl), sin(curl), -cos(a) * cos(curl)))
         knot.co = (*tip, 1)
@@ -281,18 +317,9 @@ def camera(view, f):
             return V(b.SASH) + V((p[1], -p[0], p[2]))
 
         if view == "20":
-            t = ease(f, 1, SHOTS[view]["frames"])
-            q = ease(f, UP, SHOTS[view]["frames"])
-            eye = (-0.041 + 0.246 * q, -2.538 + 0.441 * t + 1.94 * q, 1.495 - 0.127 * q)
-            aim = (0.027 + 0.269 * q, 3.345, 1.483 - 0.218 * q)
-            return k.camera(
-                view,
-                world(eye),
-                world(aim),
-                19.1 + 1.15 * t + 111 * q,
-                8,
-                ((-0.26 - eye[1]) if f < UP else (3.345 - eye[1])),
-            )
+            eye, aim, lens, _ = push20(f)
+            focus = b.SASH[0] - 0.26 - eye.x if f < UP20 else (O["Phosphor"].matrix_world @ V((-0.037, 0.17, 0.946)) - eye).length
+            return k.camera(view, eye, aim, lens, 8, focus)
         p, w, d, lens, stop = {
             "b_blind": ((0, -0.246, 2.257), 2.5, (-0.179, -1, 0.136), 41, 11),
             "b_roll": ((0, -0.139, 2.296), 2.241, (-0.116, -1, 0.202), 34, 11),
@@ -439,6 +466,36 @@ def prepare(view):
         passage(view)
 
 
+def data_pass(scene):
+    """Trace only the primary hit. Clear panes pass the ray without tinting UV."""
+    r, cy = scene.render, scene.cycles
+    r.use_compositing = r.use_motion_blur = False
+    r.filter_size = 0.01
+    r.dither_intensity = 0
+    cy.use_denoising = cy.use_adaptive_sampling = False
+    cy.max_bounces = 0
+    scene.world.color = (0, 0, 0)
+    scene.view_settings.exposure = 0
+    # Keep Standard for display. Bypass its sRGB transfer for the data file.
+    fmt = r.image_settings
+    fmt.color_depth = "16"
+    fmt.color_management = "OVERRIDE"
+    fmt.view_settings.view_transform = "Raw"
+    fmt.view_settings.exposure = 0
+    black = b.paint("#000000")
+    sh = g.Shader(black)
+    sh.set(sh.tree.nodes["Material Output"].inputs[0], sh.node("Emission").outputs[0])
+    sh.tree.nodes["Emission"].inputs["Strength"].default_value = 0
+    for obj in scene.objects:
+        if obj == O["Phosphor"]:
+            continue
+        if obj.type == "LIGHT" or obj.name.startswith(("Crown glass", "Old glass", "Dry wipe")):
+            obj.hide_render = True
+        else:
+            for slot in obj.material_slots:
+                slot.material = black
+
+
 def render(opts):
     view = opts["shot"]
     scene = bpy.context.scene
@@ -501,6 +558,13 @@ def render(opts):
     out = Path(opts["out"]).resolve()
     if not 1 <= min(frames) <= max(frames) <= length or (len(frames) > 1 and out.suffix == ".png"):
         raise ValueError("Invalid frames or path")
+    screen = opts.get("screen")
+    if screen is not None:
+        if view != "20" or screen not in ("black", "white", "uv"):
+            raise ValueError("screen=white|black|uv is for 20 only")
+        b.screen_variant(O["Phosphor"], screen)
+        if screen == "uv":
+            data_pass(scene)
     prepare(view)
     if view in TABLE_VIEWS and "White bounce" not in O:
         # Two small bounces off the lower surround for the cosmetics insert.
@@ -543,18 +607,23 @@ def render(opts):
             else out / (f"{view}_{f:03}.png" if view in SHOTS else view + ".png")
         )
         if (
-            len(frames) > 1
-            and path.exists()
+            (len(frames) > 1 or screen)
+            and path.exists() and path.stat().st_size
             and (view != "18" or path.with_name(path.stem + "_mask.png").exists())
         ):
             continue
         start = time.monotonic()
         scene.frame_set(f)
-        action(view, f)
+        action(view, f, screen)
         cam = camera(view, f)
+        if screen == "uv":
+            cam.data.dof.use_dof = False
         path.parent.mkdir(parents=True, exist_ok=True)
-        r.filepath = str(path)
+        target = path.with_name("." + path.name) if screen else path
+        r.filepath = str(target)
         bpy.ops.render.render(write_still=True)
+        if screen:
+            target.replace(path)
         if view == "18":
             import subprocess
 
