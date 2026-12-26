@@ -308,6 +308,8 @@ class Verse(cp.Take):
 
 def run(s, opts):
     mode = opts.get("mode", "all")
+    if mode == "m6":
+        return cp.m6_motion(Verse(s, opts), opts)
     start = time.monotonic()
     out = Path(opts["out"]).resolve() / s
     out.mkdir(parents=True, exist_ok=True)

@@ -4147,3 +4147,38 @@ Decisions 55.
   - 47, 29 (its opening take, then its LongCat take with the opera glasses' cut) and 7 (over the hybrid), from their
     M4 plates and composites scaled to 1080: brought back to 720, each within 0.25 to 0.56 levels of its M4 composite on
     average (resampling), every frame there.
+
+## 137. 2026-12-25 — Codex m6_02: 38's scroll fixed, full-size routes for the ten plates (GPU: Blender)
+
+Decisions 54 and 55.
+
+- **Run:** `scratch/codex/run_m6_02.sh` (resuming the club session, Extra High, the GPU through `scripts/codex_gpu.sh` and the
+  auto-reviewer; brief `log/prompts/codex/m6_02_scroll_plates.md`), 22:56 to 23:26, exit 0; the session's totals 695.9M input
+  tokens (686.6M cached), 1.11M output (240.5k reasoning). Answer `log/codex/m6_02_scroll_plates_answer.md`, report
+  `review/m6/plates.md`.
+- **38:** `blender/lib/gr_hotel.py` now names the scroll's lead `SCROLL_LEAD` (250 mm) and the ticket roll's `TICKET_LEAD`
+  (141.545 mm); `blender/hotel.py` uses the first; `assets/gen/blender/lib/hotel.blend` rebuilt (the old library, the same
+  file as in the manifest, in `archive/m6/hotel_lib_before_m6_02/`). 38's middle frame against its preview: 17.9 levels on
+  average before, 0.00003 after; frames 1, 103 and 205 within one level (`review/m6/38_scroll_fixed.jpg`, viewed: the paper
+  reaches its clip). 42 unchanged (0.0507 before and after), and the middle frames of 13, 21, 37, 39, 43 and 44 within one
+  level of m6_01's checks (`review/m6/hotel_check.jpg`, `hotel_vs_m6_01.csv`): no hotel final changes.
+- **The plates:** `club_plates.py`, `verse1_plates.py`, `street_plates.py` and `poster_clean.py` take `mode=m6` (1920x1080, 128
+  samples, an output folder), the defaults as before. `scripts/m6_renders.sh` has a `plates` group, apart from `all`: p4, p8,
+  p12, p15, p23, p29, p29pov, p36, p47, p50, 932 frames (29's 75 street frames and 26 opera-glasses frames the edit uses), each to
+  `assets/gen/blender/m6/plates/<shot>/<the M4 plate's folder>/`, the names `scripts/m4_composite.py --hd` maps to (checked with
+  `DRY_RUN=1`). `scripts/m6_check.py` checks plates as well (`--list-plates`).
+  - Check at 960x540 and 32 samples against the approved plates (`review/m6/plates_check.jpg`, `plates_check.csv`): all within
+    0.006 levels on average; 12 has 56 pixels over 24, 8 none, because their M4 plates were smoothed after Blender
+    (`blender/verse1_antialias.py`, production log 81); against the unsmoothed renders both match within one level. 36 has four
+    pixels at the probe's arm in the haze up to 8 levels. Codex reproduced M4's render order for the check (the keys before the
+    motion) with an in-memory warm-up, same seed and scene.
+  - Test at 1920x1080 and 128 samples, three frames each (`review/m6/plates_test.jpg`, viewed: each plate as approved, green only
+    at the probe): 3.1 to 7.7 s a frame; peaks 6.9 GB of RAM and 5.7 GB of video memory; estimate 1 h 22 min for the plates,
+    1 h 36 min with 38.
+- **Checked here:** the report and the three sheets viewed; `find -newer scratch/codex/m6_02.start` shows Codex wrote only the
+  six Blender files, `scripts/m6_renders.sh`, `scripts/m6_check.py`, the library, `review/m6/`, `scratch/` and its answer; its
+  diff has no process, network or delete calls beyond a temp file of its own.
+- **GPU:** 38 wrapper calls, one at a time, about 19.5 Wh GPU and 83 Wh UPS in 18 min of rendering. The eight hotel checks reused
+  m6_01's log names, so their `_power.json` spans both runs; their share here is summed from the 1 s samples after 22:56.
+- **Next:** 8 and 12 at 1080 are raw Cycles, as Codex left them; their thin moving edges get the same test for chatter as at
+  M4 once rendered, and the smoothing only if they need it.

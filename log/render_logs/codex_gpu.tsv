@@ -728,3 +728,79 @@
 2026-12-25T22:37:55-05:00	2026-12-25T22:40:32-05:00	0	m6_s52	blender/verse1.py	shot=52 frames=1:62 res=1920x1080 spp=128 out=assets/gen/blender/m6/52 device=gpu
 2026-12-25T22:40:33-05:00	-	started	m6_s53	blender/club_probe.py	shot=53 frames=1:25 res=1920x1080 spp=96 out=assets/gen/blender/m6/53 device=gpu
 2026-12-25T22:40:33-05:00	2026-12-25T22:41:34-05:00	0	m6_s53	blender/club_probe.py	shot=53 frames=1:25 res=1920x1080 spp=96 out=assets/gen/blender/m6/53 device=gpu
+2026-12-25T23:02:06-05:00	-	started	m6check_s38	blender/hotel.py	shot=38 picks=103 res=640x360 spp=16 out=scratch/m6check/38 device=gpu
+2026-12-25T23:02:06-05:00	2026-12-25T23:02:23-05:00	0	m6check_s38	blender/hotel.py	shot=38 picks=103 res=640x360 spp=16 out=scratch/m6check/38 device=gpu
+2026-12-25T23:02:25-05:00	-	started	m6check_s42	blender/hotel.py	shot=42 picks=126 res=640x360 spp=16 out=scratch/m6check/42 device=gpu
+2026-12-25T23:02:25-05:00	2026-12-25T23:02:38-05:00	0	m6check_s42	blender/hotel.py	shot=42 picks=126 res=640x360 spp=16 out=scratch/m6check/42 device=gpu
+2026-12-25T23:02:43-05:00	-	started	m6check_s38_f1	blender/hotel.py	shot=38 picks=1,205 res=640x360 spp=16 out=scratch/m6check/38 device=gpu
+2026-12-25T23:02:43-05:00	2026-12-25T23:03:04-05:00	0	m6check_s38_f1	blender/hotel.py	shot=38 picks=1,205 res=640x360 spp=16 out=scratch/m6check/38 device=gpu
+2026-12-25T23:03:07-05:00	-	started	m6check_s13	blender/hotel.py	shot=13 picks=74 res=640x360 spp=16 out=scratch/m6check/13 device=gpu
+2026-12-25T23:03:07-05:00	2026-12-25T23:03:18-05:00	0	m6check_s13	blender/hotel.py	shot=13 picks=74 res=640x360 spp=16 out=scratch/m6check/13 device=gpu
+2026-12-25T23:03:21-05:00	-	started	m6check_s21	blender/hotel.py	shot=21 picks=106 res=640x360 spp=16 out=scratch/m6check/21 device=gpu
+2026-12-25T23:03:21-05:00	2026-12-25T23:03:38-05:00	0	m6check_s21	blender/hotel.py	shot=21 picks=106 res=640x360 spp=16 out=scratch/m6check/21 device=gpu
+2026-12-25T23:03:40-05:00	-	started	m6check_s37	blender/hotel.py	shot=37 picks=42 res=640x360 spp=16 out=scratch/m6check/37 device=gpu
+2026-12-25T23:03:40-05:00	2026-12-25T23:03:51-05:00	0	m6check_s37	blender/hotel.py	shot=37 picks=42 res=640x360 spp=16 out=scratch/m6check/37 device=gpu
+2026-12-25T23:03:53-05:00	-	started	m6check_s39	blender/hotel.py	shot=39 picks=44 res=640x360 spp=16 out=scratch/m6check/39 device=gpu
+2026-12-25T23:03:53-05:00	2026-12-25T23:04:42-05:00	0	m6check_s39	blender/hotel.py	shot=39 picks=44 res=640x360 spp=16 out=scratch/m6check/39 device=gpu
+2026-12-25T23:04:45-05:00	-	started	m6check_s43	blender/hotel.py	shot=43 picks=30 res=640x360 spp=16 out=scratch/m6check/43 device=gpu
+2026-12-25T23:04:45-05:00	2026-12-25T23:04:56-05:00	0	m6check_s43	blender/hotel.py	shot=43 picks=30 res=640x360 spp=16 out=scratch/m6check/43 device=gpu
+2026-12-25T23:04:58-05:00	-	started	m6check_s44	blender/hotel.py	shot=44 picks=84 res=1920x1080 spp=64 out=scratch/m6check/44 device=gpu
+2026-12-25T23:04:58-05:00	2026-12-25T23:05:12-05:00	0	m6check_s44	blender/hotel.py	shot=44 picks=84 res=1920x1080 spp=64 out=scratch/m6check/44 device=gpu
+2026-12-25T23:05:19-05:00	-	started	m6check_p4	blender/club_plates.py	shot=4 mode=m6 band=v2 picks=41 res=960x540 spp=32 out=scratch/m6check/p4 device=gpu
+2026-12-25T23:05:19-05:00	2026-12-25T23:05:44-05:00	0	m6check_p4	blender/club_plates.py	shot=4 mode=m6 band=v2 picks=41 res=960x540 spp=32 out=scratch/m6check/p4 device=gpu
+2026-12-25T23:05:46-05:00	-	started	m6check_p8	blender/verse1_plates.py	shot=8 mode=m6 picks=89 res=960x540 spp=32 out=scratch/m6check/p8 device=gpu
+2026-12-25T23:05:46-05:00	2026-12-25T23:06:03-05:00	0	m6check_p8	blender/verse1_plates.py	shot=8 mode=m6 picks=89 res=960x540 spp=32 out=scratch/m6check/p8 device=gpu
+2026-12-25T23:06:05-05:00	-	started	m6check_p12	blender/verse1_plates.py	shot=12 mode=m6 picks=58 res=960x540 spp=32 out=scratch/m6check/p12 device=gpu
+2026-12-25T23:06:05-05:00	2026-12-25T23:06:20-05:00	0	m6check_p12	blender/verse1_plates.py	shot=12 mode=m6 picks=58 res=960x540 spp=32 out=scratch/m6check/p12 device=gpu
+2026-12-25T23:06:23-05:00	-	started	m6check_p15	blender/club_plates.py	shot=15 mode=m6 band=v2 picks=44 res=960x540 spp=32 out=scratch/m6check/p15 device=gpu
+2026-12-25T23:06:23-05:00	2026-12-25T23:06:56-05:00	0	m6check_p15	blender/club_plates.py	shot=15 mode=m6 band=v2 picks=44 res=960x540 spp=32 out=scratch/m6check/p15 device=gpu
+2026-12-25T23:06:58-05:00	-	started	m6check_p23	blender/club_plates.py	shot=23 mode=m6 band=v2 picks=24 res=960x540 spp=32 out=scratch/m6check/p23 device=gpu
+2026-12-25T23:06:58-05:00	2026-12-25T23:07:31-05:00	0	m6check_p23	blender/club_plates.py	shot=23 mode=m6 band=v2 picks=24 res=960x540 spp=32 out=scratch/m6check/p23 device=gpu
+2026-12-25T23:07:33-05:00	-	started	m6check_p29	blender/street_plates.py	shot=29 mode=m6 picks=51 res=960x540 spp=32 out=scratch/m6check/p29 device=gpu
+2026-12-25T23:07:33-05:00	2026-12-25T23:08:14-05:00	0	m6check_p29	blender/street_plates.py	shot=29 mode=m6 picks=51 res=960x540 spp=32 out=scratch/m6check/p29 device=gpu
+2026-12-25T23:08:16-05:00	-	started	m6check_p29pov	blender/street_plates.py	shot=29 mode=m6 pov=1 picks=32 res=960x540 spp=32 out=scratch/m6check/p29pov device=gpu
+2026-12-25T23:08:16-05:00	2026-12-25T23:08:59-05:00	0	m6check_p29pov	blender/street_plates.py	shot=29 mode=m6 pov=1 picks=32 res=960x540 spp=32 out=scratch/m6check/p29pov device=gpu
+2026-12-25T23:09:02-05:00	-	started	m6check_p36	blender/club_plates.py	shot=36 mode=m6 band=v2 picks=44 res=960x540 spp=32 out=scratch/m6check/p36 device=gpu
+2026-12-25T23:09:02-05:00	2026-12-25T23:09:35-05:00	0	m6check_p36	blender/club_plates.py	shot=36 mode=m6 band=v2 picks=44 res=960x540 spp=32 out=scratch/m6check/p36 device=gpu
+2026-12-25T23:09:37-05:00	-	started	m6check_p47	blender/club_plates.py	shot=47 mode=m6 band=v2 picks=65 res=960x540 spp=32 out=scratch/m6check/p47 device=gpu
+2026-12-25T23:09:37-05:00	2026-12-25T23:10:10-05:00	0	m6check_p47	blender/club_plates.py	shot=47 mode=m6 band=v2 picks=65 res=960x540 spp=32 out=scratch/m6check/p47 device=gpu
+2026-12-25T23:10:12-05:00	-	started	m6check_p50	blender/poster_clean.py	shot=50 mode=m6 picks=53 res=960x540 spp=32 out=scratch/m6check/p50 device=gpu
+2026-12-25T23:10:12-05:00	2026-12-25T23:10:51-05:00	0	m6check_p50	blender/poster_clean.py	shot=50 mode=m6 picks=53 res=960x540 spp=32 out=scratch/m6check/p50 device=gpu
+2026-12-25T23:10:57-05:00	-	started	m6control_p4_64	blender/m6_plate_control.py	shot=4 width=64 band=v2 out=scratch/m602/control4_64 device=gpu
+2026-12-25T23:10:57-05:00	2026-12-25T23:11:30-05:00	0	m6control_p4_64	blender/m6_plate_control.py	shot=4 width=64 band=v2 out=scratch/m602/control4_64 device=gpu
+2026-12-25T23:11:32-05:00	-	started	m6control_p29_64	blender/m6_plate_control.py	shot=29 width=64 out=scratch/m602/control29_64 device=gpu
+2026-12-25T23:11:32-05:00	2026-12-25T23:12:33-05:00	0	m6control_p29_64	blender/m6_plate_control.py	shot=29 width=64 out=scratch/m602/control29_64 device=gpu
+2026-12-25T23:12:39-05:00	-	started	m6check_p4_warm	blender/club_plates.py	shot=4 mode=m6 band=v2 warmup=128 picks=41 res=960x540 spp=32 out=scratch/m6check/p4 device=gpu
+2026-12-25T23:12:39-05:00	2026-12-25T23:13:07-05:00	0	m6check_p4_warm	blender/club_plates.py	shot=4 mode=m6 band=v2 warmup=128 picks=41 res=960x540 spp=32 out=scratch/m6check/p4 device=gpu
+2026-12-25T23:13:09-05:00	-	started	m6check_p15_warm	blender/club_plates.py	shot=15 mode=m6 band=v2 warmup=128 picks=44 res=960x540 spp=32 out=scratch/m6check/p15 device=gpu
+2026-12-25T23:13:09-05:00	2026-12-25T23:13:44-05:00	0	m6check_p15_warm	blender/club_plates.py	shot=15 mode=m6 band=v2 warmup=128 picks=44 res=960x540 spp=32 out=scratch/m6check/p15 device=gpu
+2026-12-25T23:13:46-05:00	-	started	m6check_p23_warm	blender/club_plates.py	shot=23 mode=m6 band=v2 warmup=128 picks=24 res=960x540 spp=32 out=scratch/m6check/p23 device=gpu
+2026-12-25T23:13:46-05:00	2026-12-25T23:14:21-05:00	0	m6check_p23_warm	blender/club_plates.py	shot=23 mode=m6 band=v2 warmup=128 picks=24 res=960x540 spp=32 out=scratch/m6check/p23 device=gpu
+2026-12-25T23:14:23-05:00	-	started	m6check_p29_warm	blender/street_plates.py	shot=29 mode=m6 warmup=128 picks=51 res=960x540 spp=32 out=scratch/m6check/p29 device=gpu
+2026-12-25T23:14:23-05:00	2026-12-25T23:15:10-05:00	0	m6check_p29_warm	blender/street_plates.py	shot=29 mode=m6 warmup=128 picks=51 res=960x540 spp=32 out=scratch/m6check/p29 device=gpu
+2026-12-25T23:15:13-05:00	-	started	m6check_p29pov_warm	blender/street_plates.py	shot=29 mode=m6 pov=1 warmup=128 picks=32 res=960x540 spp=32 out=scratch/m6check/p29pov device=gpu
+2026-12-25T23:15:13-05:00	2026-12-25T23:16:00-05:00	0	m6check_p29pov_warm	blender/street_plates.py	shot=29 mode=m6 pov=1 warmup=128 picks=32 res=960x540 spp=32 out=scratch/m6check/p29pov device=gpu
+2026-12-25T23:16:01-05:00	-	started	m6check_p36_warm	blender/club_plates.py	shot=36 mode=m6 band=v2 warmup=128 picks=44 res=960x540 spp=32 out=scratch/m6check/p36 device=gpu
+2026-12-25T23:16:01-05:00	2026-12-25T23:16:38-05:00	0	m6check_p36_warm	blender/club_plates.py	shot=36 mode=m6 band=v2 warmup=128 picks=44 res=960x540 spp=32 out=scratch/m6check/p36 device=gpu
+2026-12-25T23:16:40-05:00	-	started	m6check_p47_warm	blender/club_plates.py	shot=47 mode=m6 band=v2 warmup=128 picks=65 res=960x540 spp=32 out=scratch/m6check/p47 device=gpu
+2026-12-25T23:16:40-05:00	2026-12-25T23:17:15-05:00	0	m6check_p47_warm	blender/club_plates.py	shot=47 mode=m6 band=v2 warmup=128 picks=65 res=960x540 spp=32 out=scratch/m6check/p47 device=gpu
+2026-12-25T23:17:18-05:00	-	started	m6test_p4	blender/club_plates.py	shot=4 mode=m6 band=v2 picks=1,41,81 res=1920x1080 spp=128 out=scratch/m6test/p4 device=gpu
+2026-12-25T23:17:18-05:00	2026-12-25T23:17:54-05:00	0	m6test_p4	blender/club_plates.py	shot=4 mode=m6 band=v2 picks=1,41,81 res=1920x1080 spp=128 out=scratch/m6test/p4 device=gpu
+2026-12-25T23:17:56-05:00	-	started	m6test_p8	blender/verse1_plates.py	shot=8 mode=m6 picks=1,89,177 res=1920x1080 spp=128 out=scratch/m6test/p8 device=gpu
+2026-12-25T23:17:56-05:00	2026-12-25T23:18:21-05:00	0	m6test_p8	blender/verse1_plates.py	shot=8 mode=m6 picks=1,89,177 res=1920x1080 spp=128 out=scratch/m6test/p8 device=gpu
+2026-12-25T23:18:23-05:00	-	started	m6test_p12	blender/verse1_plates.py	shot=12 mode=m6 picks=1,58,115 res=1920x1080 spp=128 out=scratch/m6test/p12 device=gpu
+2026-12-25T23:18:23-05:00	2026-12-25T23:18:46-05:00	0	m6test_p12	blender/verse1_plates.py	shot=12 mode=m6 picks=1,58,115 res=1920x1080 spp=128 out=scratch/m6test/p12 device=gpu
+2026-12-25T23:18:49-05:00	-	started	m6test_p15	blender/club_plates.py	shot=15 mode=m6 band=v2 picks=1,44,88 res=1920x1080 spp=128 out=scratch/m6test/p15 device=gpu
+2026-12-25T23:18:49-05:00	2026-12-25T23:19:34-05:00	0	m6test_p15	blender/club_plates.py	shot=15 mode=m6 band=v2 picks=1,44,88 res=1920x1080 spp=128 out=scratch/m6test/p15 device=gpu
+2026-12-25T23:19:36-05:00	-	started	m6test_p23	blender/club_plates.py	shot=23 mode=m6 band=v2 picks=1,24,47 res=1920x1080 spp=128 out=scratch/m6test/p23 device=gpu
+2026-12-25T23:19:36-05:00	2026-12-25T23:20:21-05:00	0	m6test_p23	blender/club_plates.py	shot=23 mode=m6 band=v2 picks=1,24,47 res=1920x1080 spp=128 out=scratch/m6test/p23 device=gpu
+2026-12-25T23:20:23-05:00	-	started	m6test_p29	blender/street_plates.py	shot=29 mode=m6 picks=1,51,101 res=1920x1080 spp=128 out=scratch/m6test/p29 device=gpu
+2026-12-25T23:20:23-05:00	2026-12-25T23:21:20-05:00	0	m6test_p29	blender/street_plates.py	shot=29 mode=m6 picks=1,51,101 res=1920x1080 spp=128 out=scratch/m6test/p29 device=gpu
+2026-12-25T23:21:22-05:00	-	started	m6test_p29pov	blender/street_plates.py	shot=29 mode=m6 pov=1 picks=20,32,45 res=1920x1080 spp=128 out=scratch/m6test/p29pov device=gpu
+2026-12-25T23:21:22-05:00	2026-12-25T23:22:22-05:00	0	m6test_p29pov	blender/street_plates.py	shot=29 mode=m6 pov=1 picks=20,32,45 res=1920x1080 spp=128 out=scratch/m6test/p29pov device=gpu
+2026-12-25T23:22:25-05:00	-	started	m6test_p36	blender/club_plates.py	shot=36 mode=m6 band=v2 picks=1,44,87 res=1920x1080 spp=128 out=scratch/m6test/p36 device=gpu
+2026-12-25T23:22:25-05:00	2026-12-25T23:23:12-05:00	0	m6test_p36	blender/club_plates.py	shot=36 mode=m6 band=v2 picks=1,44,87 res=1920x1080 spp=128 out=scratch/m6test/p36 device=gpu
+2026-12-25T23:23:16-05:00	-	started	m6test_p47	blender/club_plates.py	shot=47 mode=m6 band=v2 picks=1,65,130 res=1920x1080 spp=128 out=scratch/m6test/p47 device=gpu
+2026-12-25T23:23:16-05:00	2026-12-25T23:23:59-05:00	0	m6test_p47	blender/club_plates.py	shot=47 mode=m6 band=v2 picks=1,65,130 res=1920x1080 spp=128 out=scratch/m6test/p47 device=gpu
+2026-12-25T23:24:02-05:00	-	started	m6test_p50	blender/poster_clean.py	shot=50 mode=m6 picks=1,53,106 res=1920x1080 spp=128 out=scratch/m6test/p50 device=gpu
+2026-12-25T23:24:02-05:00	2026-12-25T23:25:01-05:00	0	m6test_p50	blender/poster_clean.py	shot=50 mode=m6 picks=1,53,106 res=1920x1080 spp=128 out=scratch/m6test/p50 device=gpu

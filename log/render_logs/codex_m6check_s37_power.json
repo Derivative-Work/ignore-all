@@ -3,23 +3,23 @@
   "run": {
     "window": [
       "2026-12-25T16:55:19-05:00",
-      "2026-12-25T16:55:29-05:00"
+      "2026-12-25T23:03:50-05:00"
     ],
-    "seconds": 10.0,
+    "seconds": 22111.2,
     "gpu": {
-      "energy_wh": 0.111,
-      "samples": 11,
-      "peak_power_w": 81.94,
-      "mean_power_w": 38.6,
-      "peak_mem_mib": 3817.0,
-      "peak_util_pct": 37.0
+      "energy_wh": 196.707,
+      "samples": 22,
+      "peak_power_w": 102.42,
+      "mean_power_w": 43.4,
+      "peak_mem_mib": 4079.0,
+      "peak_util_pct": 41.0
     },
     "ups": {
-      "energy_wh": 0.595,
-      "samples": 10,
+      "energy_wh": 1464.877,
+      "samples": 20,
       "failed_samples": 0,
       "peak_power_w": 360.0,
-      "mean_power_w": 262.8,
+      "mean_power_w": 260.6,
       "statuses": [
         "ONLINE"
       ]
@@ -28,24 +28,24 @@
   "stages": [
     {
       "window": [
-        "2026-12-25T16:55:22-05:00",
-        "2026-12-25T16:55:25-05:00"
+        "2026-12-25T23:03:43-05:00",
+        "2026-12-25T23:03:46-05:00"
       ],
       "seconds": 3.0,
       "gpu": {
-        "energy_wh": 0.011,
+        "energy_wh": 0.015,
         "samples": 3,
-        "peak_power_w": 29.6,
-        "mean_power_w": 20.8,
-        "peak_mem_mib": 2311.0,
-        "peak_util_pct": 1.0
+        "peak_power_w": 34.9,
+        "mean_power_w": 27.5,
+        "peak_mem_mib": 2573.0,
+        "peak_util_pct": 7.0
       },
       "ups": {
-        "energy_wh": 0.121,
+        "energy_wh": 0.095,
         "samples": 4,
         "failed_samples": 0,
-        "peak_power_w": 234.0,
-        "mean_power_w": 234.0,
+        "peak_power_w": 252.0,
+        "mean_power_w": 231.8,
         "statuses": [
           "ONLINE"
         ]

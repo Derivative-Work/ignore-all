@@ -223,6 +223,8 @@ class Pavement(cp.Take):
 
 def run(s,opts):
     take=Pavement(s,opts)
+    if opts.get('mode')=='m6':
+        return cp.m6_motion(take,opts,pov=opts.get('pov')=='1')
     out=Path(opts['out']).resolve()/s
     out.mkdir(exist_ok=True,parents=True)
     mode=opts.get('mode','all')

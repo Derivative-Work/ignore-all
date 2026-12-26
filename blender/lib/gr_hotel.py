@@ -1489,7 +1489,7 @@ def keys():
 
 PARTS.update({"Desk": (desk, DESK), "Keys": (keys, (-1080, 1790, 0))})
 
-HINGE, LEAD, PANEL, PAIRS = -155, 250, 121, 9
+HINGE, SCROLL_LEAD, PANEL, PAIRS = -155, 250, 121, 9
 PAD_Z, EDGE, DEPTH = 7, -49, 258
 STEPS, ACROSS = 32, 28
 
@@ -1501,12 +1501,12 @@ def scroll():
         print_stock("type"),
         n,
         ACROSS,
-        lambda u, v: (HINGE - LEAD + u * (LEAD + 2 * PANEL * PAIRS), EDGE + v * DEPTH, PAD_Z),
+        lambda u, v: (HINGE - SCROLL_LEAD + u * (SCROLL_LEAD + 2 * PANEL * PAIRS), EDGE + v * DEPTH, PAD_Z),
         0.13,  # thin bond, thinner than the inside radius of a closed pleat
     )
     for item in roll.data.uv_layers.active.data:
         u = item.uv.x * (1 + PAIRS * 2)
-        item.uv = item.uv.y, 1 - (min(u, 1) * LEAD + max(0, u - 1) * PANEL) / (LEAD + 2 * PANEL * PAIRS)
+        item.uv = item.uv.y, 1 - (min(u, 1) * SCROLL_LEAD + max(0, u - 1) * PANEL) / (SCROLL_LEAD + 2 * PANEL * PAIRS)
 
     def rule():
         def stock(u, v):
@@ -2332,7 +2332,7 @@ GUIDE_X, GUIDE_Z, GUIDE_R = -TICKET_PITCH / 2, 10.25, 9.19
 STEP = 0.54 / tau
 SPAN = hypot(GUIDE_X - REEL_X, REEL_Z - GUIDE_Z)
 CONTACT = atan2(REEL_Z - GUIDE_Z, GUIDE_X - REEL_X) + asin((REEL_R + GUIDE_R) / SPAN)
-LEAD = sqrt(SPAN**2 - (REEL_R + GUIDE_R) ** 2) + GUIDE_R * CONTACT
+TICKET_LEAD = sqrt(SPAN**2 - (REEL_R + GUIDE_R) ** 2) + GUIDE_R * CONTACT
 
 
 def ticket_band():
@@ -2348,10 +2348,10 @@ def ticket_band():
         # Measure along the paper from the underside of the guide.
         s = (x + 19) * TICKET_PITCH / 38
         y *= TICKET_WIDTH / 68
-        if s < -LEAD:
+        if s < -TICKET_LEAD:
             # Integrate r d(theta) on an Archimedean spiral to keep the pitch
             # of the perforations constant as the reel fills up.
-            r = sqrt(REEL_R**2 + 2 * STEP * (s + LEAD))
+            r = sqrt(REEL_R**2 + 2 * STEP * (s + TICKET_LEAD))
             a = CONTACT + (r - REEL_R) / STEP
             return REEL_X + r * sin(a), y, REEL_Z + r * cos(a)
         q = s + GUIDE_R * CONTACT
@@ -2515,7 +2515,7 @@ def spindle():
     kraft = finish("#b47643", 0.95, 0.83, depth=0.00008, discolour="#804528")
     band = finish("#531b33", 0.82, 0.64)
     axis = (REEL_X, 0, REEL_Z)
-    outer = sqrt(REEL_R**2 + 2 * STEP * (LEAD - (FIRST_FLAT - 1) * TICKET_PITCH)) - 0.41
+    outer = sqrt(REEL_R**2 + 2 * STEP * (TICKET_LEAD - (FIRST_FLAT - 1) * TICKET_PITCH)) - 0.41
     bore = outer - 6
     lathe(
         "Kraft core", axis, [(bore, -24), (outer, -24), (outer, 24), (bore, 24), (bore, -24)], kraft, 144

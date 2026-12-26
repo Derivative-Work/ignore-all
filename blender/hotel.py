@@ -323,12 +323,12 @@ CLIP_RELEASE = 182
 def profile(f):
     w = h.PANEL
     rotation = 0.53 * ease(f, LIFT, FELL) - 0.43 * ease(f, FELL, LAST_PAIR)
-    x = h.HINGE - h.LEAD * cos(rotation)
-    z = h.PAD_Z + h.LEAD * sin(rotation)
+    x = h.HINGE - h.SCROLL_LEAD * cos(rotation)
+    z = h.PAD_Z + h.SCROLL_LEAD * sin(rotation)
     out = []
     for i in range(h.STEPS + 1):
         t = i / h.STEPS
-        out.append((x + h.LEAD * t * cos(rotation), z - h.LEAD * t * sin(rotation), -rotation))
+        out.append((x + h.SCROLL_LEAD * t * cos(rotation), z - h.SCROLL_LEAD * t * sin(rotation), -rotation))
     x, z = h.HINGE, h.PAD_Z
     for i in range(h.PAIRS):
         start = TIDY + i * (LAST_PAIR - TIDY - 12) / (h.PAIRS - 1)

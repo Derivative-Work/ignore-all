@@ -427,7 +427,7 @@ class Take:
             (out/'cuts.json').write_text(json.dumps(crowd_cuts(),indent=2)+'\n')
 
     def render(self,path,width,samples,visible=False,shadow=False):
-        if path.exists():
+        if path is not None and path.exists():
             return
         r=self.scene.render
         self.actor.show(visible or self.insert,self.insert,shadow)
@@ -437,6 +437,9 @@ class Take:
                 part.visible_glossy=False
         r.resolution_x,r.resolution_y=width,width*9//16
         self.scene.cycles.samples=samples
+        if path is None:
+            bpy.ops.render.render(write_still=False)
+            return
         path.parent.mkdir(parents=True,exist_ok=True)
         r.filepath=str(path)
         start=time.monotonic()
@@ -444,8 +447,54 @@ class Take:
         print('Plate',path.name,width,samples,round(time.monotonic()-start,3),flush=True)
 
 
+def m6_motion(take,opts,*,render=None,**pose_args):
+    """Motion PNGs only, directly in out. Keep local numbers across cut gaps."""
+    out=Path(opts['out']).resolve()
+    if not any(out.is_relative_to(k.ROOT/d) for d in ('scratch','assets/gen/blender/m6/plates')):
+        raise ValueError('Use scratch or the M6 plates tree')
+    width,height=map(int,opts['res'].split('x'))
+    samples=int(opts['spp'])
+    if width<=0 or height*16!=width*9 or samples<1:
+        raise ValueError('Expected 16:9 resolution and positive spp')
+    frames=[]
+    if 'picks' in opts:
+        frames=list(map(int,opts['picks'].split(',')))
+    else:
+        for span in opts['frames'].split(','):
+            first,last=map(int,span.split(':'))
+            if last<first:
+                raise ValueError(span)
+            frames.extend(range(first,last+1))
+    if not frames or min(frames)<1 or max(frames)>take.length:
+        raise ValueError(f'Outside shot {take.s}')
+    out.mkdir(parents=True,exist_ok=True)
+    draw=render or take.render
+    warmup=int(opts.get('warmup',0))
+    for f in frames:
+        path=out/f'{take.s}_{f:03}.png'
+        if path.is_file() and path.stat().st_size:
+            continue
+        if warmup:
+            # M4 rendered 128-sample keys before these 32-sample sequences.
+            # Cycles retains sampling data across renders. Recreate that state
+            # for CHECK only, without writing a key or changing the seed.
+            take.pose(1)
+            take.render(None,64,warmup)
+            warmup=0
+        start=time.monotonic()
+        take.pose(f,**pose_args)
+        # Publish only complete frames. An interrupted render can be restarted.
+        tmp=out/('.'+path.name)
+        tmp.unlink(missing_ok=True)
+        draw(tmp,width,samples)
+        tmp.replace(path)
+        print('Rendered',path,round(time.monotonic()-start,3),'s',flush=True)
+
+
 def run(shot,opts):
     mode=opts.get('mode','all')
+    if mode=='m6':
+        return m6_motion(Take(shot,opts),opts)
     out=Path(opts['out']).resolve()
     if mode in ('check','proof') or ',' in opts['shot']:
         out=out/shot

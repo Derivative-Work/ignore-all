@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # M6 • Club finals, one shot per job. Usage from the repository root:
 #   scripts/m6_renders.sh 9a 37 s48   # or all
-#   SKIP=38,44 scripts/m6_renders.sh all  # hold the scroll and reuse the HD card
+#   SKIP=44 scripts/m6_renders.sh all    # reuse the HD card
 #   CHECK=1 scripts/m6_renders.sh all # approved midpoint -> scratch/m6check/<shot>
 #   TEST=1 scripts/m6_renders.sh all  # ends and midpoint -> scratch/m6test/<shot>
 #   TEST=1 PAIR=1 scripts/m6_renders.sh all  # also test adjacent frames for
@@ -9,7 +9,12 @@
 #   TEST=1 FRAMES=116,117 scripts/m6_renders.sh 34
 #   DRY_RUN=1 scripts/m6_renders.sh all  # exact pending wrapper calls
 #   scripts/m6_renders.sh --list        # machine-readable recipes
+#   scripts/m6_renders.sh 38 plates    # scroll, then all ten moving plates
+#   CHECK=1 scripts/m6_renders.sh plates  # or individual p4, p29, p29pov, ...
+#   TEST=1 scripts/m6_renders.sh plates   # scratch/m6test/<job>
+# "all" remains pure shots. --list-plates lists the separate plate group.
 # Finals -> assets/gen/blender/m6/<shot>/<shot>_NNN.png. Keep existing frames.
+# Moving plates mirror the M4 plates/<shot>/<folder> tree beneath M6.
 # RES and SPP override finals/test defaults. Use OUT to isolate experiments.
 # codex_gpu.sh owns the lock, ComfyUI check, 18 GB cap, four-hour timeout
 # and logging (scratch/codex_gpu/<name>.log, log/render_logs/codex_<name>_mem.log).
@@ -59,23 +64,44 @@ recipes() {
 53 25 club_probe 640x360 16 96
 JOBS
 }
+# Job, shot, relative folder, local ranges in the cut, script, final spp, flags.
+# Both 29 cameras keep the original 29_NNN.png names. No unused guide frames.
+plate_recipes() {
+    cat <<'PLATES'
+p4 4 motion 1:81 club_plates 128 band=v2
+p8 8 motion_r2 1:177 verse1_plates 128
+p12 12 motion_r2 1:115 verse1_plates 128
+p15 15 motion 1:88 club_plates 128 band=v2
+p23 23 motion 1:47 club_plates 128 band=v2
+p29 29 motion 1:19,46:101 street_plates 128
+p29pov 29 pov/motion 20:45 street_plates 128 pov=1
+p36 36 motion 1:87 club_plates 128 band=v2
+p47 47 motion 1:130 club_plates 128 band=v2
+p50 50 motion_r2 1:106 poster_clean 128
+PLATES
+}
 die() { echo "$*" >&2; exit 2; }
 if [[ ${1:-} == --list ]]; then recipes; exit 0; fi
-(( $# )) || die 'Usage: scripts/m6_renders.sh all | <shot> ...'
+if [[ ${1:-} == --list-plates ]]; then plate_recipes; exit 0; fi
+(( $# )) || die 'Usage: scripts/m6_renders.sh all | plates | <job> ...'
 declare -A recipe skip
 all=()
+plates=()
 while read -r id args; do recipe[$id]=$args; all+=("$id"); done < <(recipes)
+while read -r id args; do recipe[$id]=$args; plates+=("$id"); done < <(plate_recipes)
+known() { [[ $1 =~ ^[a-z0-9]+$ && -n ${recipe[$1]:-} ]]; }
 IFS=, read -ra skipped <<< "${SKIP:-}"
 for id in "${skipped[@]}"; do
     id=${id#s}
-    [[ $id =~ ^[0-9]+a?$ && -n ${recipe[$id]:-} ]] || die "Unknown SKIP job: $id"
+    known "$id" || die "Unknown SKIP job: $id"
     skip[$id]=1
 done
 jobs=()
 for arg in "$@"; do
     if [[ $arg == all ]]; then jobs+=("${all[@]}"); continue; fi
+    if [[ $arg == plates ]]; then jobs+=("${plates[@]}"); continue; fi
     id=${arg#s}
-    [[ $id =~ ^[0-9]+a?$ && -n ${recipe[$id]:-} ]] || die "Unknown job: $arg"
+    known "$id" || die "Unknown job: $arg"
     jobs+=("$id")
 done
 mode=m6
@@ -88,30 +114,55 @@ if [[ -n ${FRAMES:-} ]]; then
     [[ $mode != m6 && ${#jobs[@]} == 1 && $FRAMES =~ ^[1-9][0-9]{0,2}(,[1-9][0-9]{0,2})*$ ]] ||
         die 'FRAMES needs one CHECK/TEST shot and comma-separated frame numbers'
 fi
+in_edit() {
+    local span
+    for span in "${spans[@]}"; do
+        if (( $1 >= ${span%:*} && $1 <= ${span#*:} )); then return 0; fi
+    done
+    return 1
+}
 complete() {
     local p
-    printf -v p '%s/%s_%03d' "$dir" "$id" "$1"
+    printf -v p '%s/%s_%03d' "$dir" "$shot" "$1"
     [[ -s $p.png && ( $id != 18 || -s ${p}_mask.png ) ]]
 }
 run() {
     local name=$1 selection=$2 IFS=' '
-    local -a cmd=(scripts/codex_gpu.sh render "$name" "blender/$script.py" "shot=$id"
+    local -a cmd=(scripts/codex_gpu.sh render "$name" "blender/$script.py" "shot=$shot"
                   "${flags[@]}" "$selection" "res=$size" "spp=$samples" "out=$dir")
     if [[ ${DRY_RUN:-0} == 1 ]]; then printf '%s\n' "${cmd[*]}"; return; fi
     "${cmd[@]}" || return $?
 }
 job() {
     local id=$1 last script size samples final mid dir f name options start end
-    local -a flags frames needed
+    local shot=$1 dest=$1 folder ranges span first
+    local -a flags frames needed spans
     if [[ ${skip[$id]:-} == 1 ]]; then echo "$id omitted by SKIP" >&2; return; fi
-    read -r last script size samples final options <<< "${recipe[$id]}"
+    if [[ $id == p* ]]; then
+        read -r shot folder ranges script final options <<< "${recipe[$id]}"
+        size=960x540 samples=32 dest=plates/$shot/$folder
+        options="mode=m6 $options"
+        # The M4 club and street jobs started with full-quality keys. The
+        # motion_r2 replacements for 8, 12 and 50 ran as motion only.
+        if [[ $mode == m6check && $folder != motion_r2 ]]; then
+            options+=" warmup=128"
+        fi
+    else
+        read -r last script size samples final options <<< "${recipe[$id]}"
+        ranges=1:$last
+    fi
     read -ra flags <<< "$options"
-    mid=$(( (1+last)/2 ))
+    IFS=, read -ra spans <<< "$ranges"
+    first=${ranges%%:*} last=${ranges##*:}
+    mid=$(( (first+last)/2 ))
     if [[ $mode != m6check ]]; then size=${RES:-1920x1080}; samples=${SPP:-$final}; fi
     case $mode in
-        m6)      dir=${OUT:-assets/gen/blender/m6}/$id; mapfile -t frames < <(seq "$last");;
+        m6)      dir=${OUT:-assets/gen/blender/m6}/$dest
+                 for span in "${spans[@]}"; do
+                     for ((f=${span%:*}; f<=${span#*:}; f++)); do frames+=("$f"); done
+                 done;;
         m6check) dir=${OUT:-scratch/m6check}/$id; IFS=, read -ra frames <<< "${FRAMES:-$mid}";;
-        m6test)  dir=${OUT:-scratch/m6test}/$id; IFS=, read -ra frames <<< "${FRAMES:-1,$mid,$last}";;
+        m6test)  dir=${OUT:-scratch/m6test}/$id; IFS=, read -ra frames <<< "${FRAMES:-$first,$mid,$last}";;
     esac
     if [[ $mode == m6test && ${PAIR:-0} == 1 && -z ${FRAMES:-} ]]; then
         case $id in
@@ -121,18 +172,19 @@ job() {
     fi
     needed=()
     for f in "${frames[@]}"; do
-        (( f <= last )) || die "Outside edit: $id / $f"
+        in_edit "$f" || die "Outside edit: $id / $f"
         if ! complete "$f"; then needed+=("$f"); fi
     done
     if (( ! ${#needed[@]} )); then echo "$id complete, skipped" >&2; return; fi
     name=${mode}_s$id
+    if [[ $id == p* ]]; then name=${mode}_$id; fi
+    if [[ $mode == m6check && $options == *warmup=* ]]; then name+=_warm; fi
     if [[ -n ${FRAMES:-} ]]; then name+=_f${frames[0]}; fi
     if [[ $mode == m6test && ${#needed[@]} -lt ${#frames[@]} ]]; then
         name+=_f${needed[0]}  # retain earlier timing logs on a partial resume
     fi
     if [[ $mode == m6 ]]; then
-        # All seven scripts resume multi-frame ranges internally, including the door matte.
-        run "$name" "frames=1:$last"
+        run "$name" "frames=$ranges"
     elif [[ $script == street ]]; then
         # Street only accepts continuous ranges. Keep adjacent frames together.
         start=${needed[0]}; end=$start

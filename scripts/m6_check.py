@@ -2,6 +2,7 @@
 Run .venv/bin/python -I scripts/m6_check.py after CHECK=1 scripts/m6_renders.sh all.
 Optionally select shots or override the local frame with shot:frame, e.g. 18 39:68.
 Use --test after TEST=1 for contact sheets, measurements and the time budget.
+Use --plates (or --plates --test) for the separate moving plate group.
 """
 import argparse
 import csv
@@ -28,8 +29,34 @@ def recipes():
         s, n, script, size, preview, final, *flags = row.split()
         count = int(n)
         assert s not in jobs and count == (72 if s == '18' else OLD[s]['frames']), row
-        jobs[s] = dict(n=count, mid=(count+1)//2, script=script, size=tuple(map(int, size.split('x'))),
+        jobs[s] = dict(shot=s, source=OLD[s]['source'], frames=range(1,count+1),
+                       n=count, mid=(count+1)//2, script=script, size=tuple(map(int, size.split('x'))),
                        preview=int(preview), final=int(final), flags=flags)
+    return jobs
+
+
+def plate_recipes():
+    rows = subprocess.check_output([ROOT/'scripts/m6_renders.sh','--list-plates'], text=True)
+    jobs = {}
+    plates = Path('assets/gen/blender/m4/plates')
+    cuts = json.loads((ROOT/plates/'29/cuts.json').read_text())['cuts']
+    for row in rows.splitlines():
+        name, s, folder, ranges, script, final, *flags = row.split()
+        frames = []
+        for span in ranges.split(','):
+            a,b = map(int,span.split(':'))
+            frames.extend(range(a,b+1))
+        if s == '29':
+            camera = 'pov' if folder.startswith('pov/') else '29'
+            expected = [f for cut in cuts if cut['plate']==camera
+                        for f in range(cut['first'],cut['last']+1)]
+        else:
+            expected = list(range(1,OLD[s]['frames']+1))
+        assert frames==expected and name not in jobs, row
+        jobs[name] = dict(shot=s, source=str(plates/s/folder), frames=frames, n=len(frames),
+                          mid=(frames[0]+frames[-1])//2, script=script, size=(960,540),
+                          preview=32, final=int(final), flags=['mode=m6',*flags],
+                          check_flags=[] if folder=='motion_r2' else ['warmup=128'])
     return jobs
 
 
@@ -57,9 +84,20 @@ def table(path, rows):
         out.writerows(rows)
 
 
+def plate_metadata(path, job, f, spp):
+    # Blender stamps the local frame, camera and Cycles count on every PNG.
+    ref = frame(ROOT/job['source'], job['shot'], f)
+    with Image.open(ref) as old, Image.open(path) as new:
+        for im,count in ((old,job['preview']), (new,spp)):
+            if (int(im.text['Frame']) != f or im.text['Camera'] != old.text['Camera']
+                    or int(im.text['cycles.ViewLayer.samples']) != count):
+                raise ValueError(f'Frame, camera or sample count mismatch on {im.filename}')
+        return new.text['Camera']
+
+
 def compare(s, f, job, mask=False):
-    old = frame(ROOT/OLD[s]['source'], s, f)
-    new = frame(SCRATCH/'m6check'/s, s, f)
+    old = frame(ROOT/job['source'], job['shot'], f)
+    new = frame(SCRATCH/'m6check'/s, job['shot'], f)
     def pixels(path):
         if mask:
             return read(path.with_name(path.stem+'_mask.png'), job['size'], 'L').convert('RGB')
@@ -68,19 +106,22 @@ def compare(s, f, job, mask=False):
     d = np.abs(np.asarray(a, dtype=np.int16)-np.asarray(b, dtype=np.int16))
     peak = d.max(axis=2)
     stats = dict(shot=s, frame=f, mean=float(d.mean()), pct_over_24=float(100*(peak>24).mean()),
-                 max_channel=int(peak.max()), source=OLD[s]['source'], size='x'.join(map(str,job['size'])),
+                 max_channel=int(peak.max()), source=job['source'], size='x'.join(map(str,job['size'])),
                  samples=job['preview'], script=job['script'], flags=' '.join(job['flags']))
+    if 'check_flags' in job:
+        stats['flags'] = ' '.join(job['flags']+job['check_flags'])
+        stats['camera'] = plate_metadata(new, job, f, job['preview'])
     diff = Image.fromarray(np.minimum(d*4,255).astype(np.uint8))
     return stats, [im.resize((640,360), Image.Resampling.LANCZOS) for im in (a,b,diff)]
 
 
-def checks(jobs, requests):
+def checks(jobs, requests, plates=False):
     results = []
     for req in requests or jobs:
         shot, _, number = req.removeprefix('s').partition(':')
         job = jobs[shot]
         f = int(number) if number else job['mid']
-        if not 1 <= f <= job['n']:
+        if f not in job['frames']:
             raise ValueError(req)
         results.append(compare(shot, f, job))
         if shot == '18':
@@ -90,15 +131,20 @@ def checks(jobs, requests):
     for row,_ in results:
         print('{shot:>4}  {frame:03}   {mean:8.5f}  {pct_over_24:9.5f} {max_channel:3}  {source}'.format(**row))
     tag = 'check' if not requests else 'check_selected'
+    if plates:
+        tag = 'plates_'+tag
     table(REVIEW/f'{tag}.csv', [r for r,_ in results])
     # Keep preview detail on the pages. The overview is for finding outliers.
     pages = []
-    for off in range(0,len(results),7):
-        part = results[off:off+7]
+    step = len(results) if plates else 7
+    for off in range(0,len(results),step):
+        part = results[off:off+step]
         page = Image.new('RGB',(1984,124+len(part)*416),BG)
-        caption(page,20,16,'M6    /    Camera and scene checks',32,INK,True)
+        title = 'Moving plate checks' if plates else 'Camera and scene checks'
+        caption(page,20,16,'M6    /    '+title,32,INK,True)
         caption(page,1630,23,f'Sorted by mean    •    {off//7+1:02}',21,DIM)
-        for i,title in enumerate(('Approved M5 preview','M6 at preview settings','Absolute difference   ×4')):
+        reference = 'Approved M4 plate' if plates else 'Approved M5 preview'
+        for i,title in enumerate((reference,'M6 at preview settings','Absolute difference   ×4')):
             caption(page,20+i*652,71,title,23,GOLD,True)
         for i,(r,images) in enumerate(part):
             y = 112+i*416
@@ -106,6 +152,9 @@ def checks(jobs, requests):
             caption(page,1324,y,'Mean  {mean:.5f}       {pct_over_24:.5f}% over 24'.format(**r),21)
             for j,pic in enumerate(images):
                 page.paste(pic,(20+652*j,y+33))
+        if plates:
+            page.save(REVIEW/f'{tag}.jpg',quality=95,subsampling=0)
+            return
         page.save(REVIEW/f'{tag}_{off//7+1:02}.jpg',quality=94,subsampling=0)
         pages.append(page.resize((992,page.height//2),Image.Resampling.LANCZOS))
     overview = Image.new('RGB',(992,sum(p.height for p in pages)),BG)
@@ -118,20 +167,20 @@ def checks(jobs, requests):
 
 # For street.py each discontinuous pick needs its own Blender load. PAIR=1
 # captures a second sample inside the middle process to measure warm throughput.
-def timings(jobs):
+def timings(jobs, plates=False):
     db = ROOT/'log/render_logs'
     runs = {}
     for line in (db/'codex_gpu.tsv').read_text().splitlines():
         fields = line.split('\t')
-        if len(fields)<6 or fields[2]!='0' or not fields[3].startswith('m6test_s'):
+        if len(fields)<6 or fields[2]!='0' or not fields[3].startswith('m6test_p' if plates else 'm6test_s'):
             continue
         a,b,_,name,script,args = fields[:6]
         opts = dict(x.split('=',1) for x in args.split())
-        shot = opts['shot']
+        shot = Path(opts['out']).name
         if shot not in jobs or opts.get('out')!=f'scratch/m6test/{shot}':
             continue
         job = jobs[shot]
-        if (opts['res']!='1920x1080' or int(opts['spp'])!=job['final']
+        if (opts['shot']!=job['shot'] or opts['res']!='1920x1080' or int(opts['spp'])!=job['final']
                 or script!=f"blender/{job['script']}.py" or not set(job['flags']) <= set(args.split())):
             continue
         runs[name] = (shot,(datetime.fromisoformat(b)-datetime.fromisoformat(a)).total_seconds())
@@ -157,11 +206,12 @@ def timings(jobs):
                 video.extend(map(int,re.findall(r',\s*(\d+) MiB,',gpu_log.read_text())))
             cold.append(duration - sum(float(sec) for _,_,sec in saved[1:]))
             for i,(stem,f,sec) in enumerate(saved):
-                assert stem==s
+                assert stem==job['shot']
                 times[int(f)] = float(sec)
                 if i:
                     steady[int(f)] = float(sec)
-        main = [1,mid,n]
+        first,last = job['frames'][0],job['frames'][-1]
+        main = [first,mid,last]
         if set(main)-times.keys():
             raise ValueError(f'{s} needs completed TEST runs including {sorted(set(main)-times.keys())}')
         # Include the first-frame sync in the raw three-pick mean. Count
@@ -171,16 +221,17 @@ def timings(jobs):
         warm = np.mean(list(steady.values())) if steady else per
         once = float(np.mean(cold))
         estimate = once + warm*(n-1)
-        rows.append(dict(shot=s,frames=n,spp=job['final'],first_s=times[1],middle_s=times[mid],
-                         last_s=times[n],mean_s=round(per,3),warm_s=round(warm,3),once_s=round(once,3),
+        rows.append(dict(shot=s,frames=n,spp=job['final'],first_s=times[first],middle_s=times[mid],
+                         last_s=times[last],mean_s=round(per,3),warm_s=round(warm,3),once_s=round(once,3),
                          estimate_s=round(estimate,1),rss_mib=max(ram),vram_mib=max(video),
                          test_wall_s=sum(wall),test_count=len(times)))
-    table(REVIEW/'timing.csv',rows)
+    table(REVIEW/('plates_timing.csv' if plates else 'timing.csv'),rows)
     for r in rows:
         print('{shot:>3} {frames:3} × {spp:3}    {mean_s:6.2f} avg  {warm_s:6.2f} warm   '
               '{rss_mib:5} RSS   {vram_mib:5} VRAM    {estimate_s:7.1f} s'.format(**r))
-    print('Full set, hours',sum(r['estimate_s'] for r in rows)/3600,
-          'without 44',sum(r['estimate_s'] for r in rows if r['shot']!='44')/3600)
+    print('Full set, hours',sum(r['estimate_s'] for r in rows)/3600)
+    if not plates:
+        print('Without 44',sum(r['estimate_s'] for r in rows if r['shot']!='44')/3600)
     return rows
 
 
@@ -277,20 +328,49 @@ def finals(jobs):
     page.save(REVIEW/'test_finals.jpg',quality=97,subsampling=0)
 
 
+def plate_tests(jobs):
+    page = Image.new('RGB',(1984,100+len(jobs)*416),BG)
+    caption(page,20,16,'M6    /    Moving plates at full quality',34,INK,True)
+    caption(page,20,65,'1920 × 1080   /   shown at one third     •     First, middle and last local frames',22,DIM)
+    scans = []
+    for i,(name,job) in enumerate(jobs.items()):
+        y = 112+i*416
+        frames = job['frames']
+        for j,f in enumerate([frames[0],job['mid'],frames[-1]]):
+            path = frame(SCRATCH/'m6test'/name,job['shot'],f)
+            im = read(path,(1920,1080))
+            r,g,b = np.asarray(im,dtype=np.int16).transpose(2,0,1)
+            yy,xx = np.nonzero((g>60)&(g>r+25)&(g>b+15))
+            box = '' if not xx.size else f'{xx.min()} {yy.min()} {xx.max()} {yy.max()}'
+            camera = plate_metadata(path, job, f, job['final'])
+            scans.append(dict(job=name,frame=f,camera=camera,file=str(path.relative_to(ROOT)),
+                              green_pixels=xx.size,bounds=box))
+            x = 20+j*652
+            caption(page,x,y,f'{name}    /    {f:03}',22,GOLD,True)
+            caption(page,x+465,y+1,f"{job['final']} samples",20,DIM)
+            page.paste(im.resize((640,360),Image.Resampling.LANCZOS),(x,y+34))
+    page.save(REVIEW/'plates_test.jpg',quality=96,subsampling=0)
+    table(REVIEW/'plates_test_frames.csv',scans)
+
+
 def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('shots',nargs='*')
     parser.add_argument('--test',action='store_true')
+    parser.add_argument('--plates',action='store_true',help='use the ten moving plate jobs')
     args=parser.parse_args()
-    jobs=recipes()
+    jobs=plate_recipes() if args.plates else recipes()
     REVIEW.mkdir(exist_ok=True,parents=True)
     if args.test:
         if args.shots:
             parser.error('Use --test for the complete timing run')
-        finals(jobs)
-        timings(jobs)
+        if args.plates:
+            plate_tests(jobs)
+        else:
+            finals(jobs)
+        timings(jobs,args.plates)
     else:
-        checks(jobs,args.shots)
+        checks(jobs,args.shots,args.plates)
 
 
 if __name__ == '__main__':

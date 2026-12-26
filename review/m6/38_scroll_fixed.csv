@@ -1,0 +1,4 @@
+shot,frame,mean,pct_over_24,max_channel,source,size,samples,script,flags
+38,1,1.4467592592592593e-05,0.0,1,scratch/m3motion_r4,640x360,16,hotel,
+38,103,2.8935185185185186e-05,0.0,1,scratch/m3motion_r4,640x360,16,hotel,
+38,205,2.170138888888889e-05,0.0,1,scratch/m3motion_r4,640x360,16,hotel,

@@ -1,0 +1,56 @@
+{
+  "name": "codex_m6check_p29_warm",
+  "run": {
+    "window": [
+      "2026-12-25T23:14:23-05:00",
+      "2026-12-25T23:15:09-05:00"
+    ],
+    "seconds": 46.0,
+    "gpu": {
+      "energy_wh": 0.49,
+      "samples": 47,
+      "peak_power_w": 162.15,
+      "mean_power_w": 38.2,
+      "peak_mem_mib": 5271.0,
+      "peak_util_pct": 85.0
+    },
+    "ups": {
+      "energy_wh": 2.752,
+      "samples": 45,
+      "failed_samples": 0,
+      "peak_power_w": 351.0,
+      "mean_power_w": 229.8,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-25T23:14:26-05:00",
+        "2026-12-25T23:15:06-05:00"
+      ],
+      "seconds": 40.0,
+      "gpu": {
+        "energy_wh": 0.39,
+        "samples": 40,
+        "peak_power_w": 162.15,
+        "mean_power_w": 37.3,
+        "peak_mem_mib": 5271.0,
+        "peak_util_pct": 85.0
+      },
+      "ups": {
+        "energy_wh": 2.247,
+        "samples": 41,
+        "failed_samples": 0,
+        "peak_power_w": 324.0,
+        "mean_power_w": 227.2,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 timeout 4h bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home/antiai-aiclub/.cache --unshare-net --unshare-pid --die-with-parent --chdir /home/antiai-aiclub/Projects/ignore-all --dev-bind /dev/nvidia0 /dev/nvidia0 --dev-bind /dev/nvidiactl /dev/nvidiactl --dev-bind /dev/nvidia-uvm /dev/nvidia-uvm --dev-bind /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools --dev-bind /dev/nvidia-modeset /dev/nvidia-modeset --bind /home/antiai-aiclub/Projects/ignore-all/scratch /home/antiai-aiclub/Projects/ignore-all/scratch --bind /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender --bind /home/antiai-aiclub/Projects/ignore-all/review/m3 /home/antiai-aiclub/Projects/ignore-all/review/m3 --bind /home/antiai-aiclub/Projects/ignore-all/review/m4 /home/antiai-aiclub/Projects/ignore-all/review/m4 --bind /home/antiai-aiclub/.nv /home/antiai-aiclub/.nv --bind /home/antiai-aiclub/.cache/nvidia /home/antiai-aiclub/.cache/nvidia scratch/tools/blender-5.2.6-linux-x64/blender -b --factory-startup -setaudio None --python blender/street_plates.py -- shot=29 mode=m6 warmup=128 picks=51 res=960x540 spp=32 out=scratch/m6check/p29 device=gpu"
+    }
+  ]
+}

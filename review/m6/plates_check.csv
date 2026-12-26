@@ -1,0 +1,11 @@
+shot,frame,mean,pct_over_24,max_channel,source,size,samples,script,flags,camera
+p12,58,0.005407664609053498,0.01080246913580247,63,assets/gen/blender/m4/plates/12/motion_r2,960x540,32,verse1_plates,mode=m6,Locked 12
+p8,89,0.00022119341563786008,0.0,18,assets/gen/blender/m4/plates/8/motion_r2,960x540,32,verse1_plates,mode=m6,8
+p36,44,0.00016010802469135801,0.0,8,assets/gen/blender/m4/plates/36/motion,960x540,32,club_plates,mode=m6 band=v2 warmup=128,Locked 36
+p50,53,2.5720164609053497e-05,0.0,1,assets/gen/blender/m4/plates/50/motion_r2,960x540,32,poster_clean,mode=m6,Locked 50
+p29pov,32,2.3148148148148147e-05,0.0,1,assets/gen/blender/m4/plates/29/pov/motion,960x540,32,street_plates,mode=m6 pov=1 warmup=128,Locked pov
+p4,41,2.2505144032921812e-05,0.0,1,assets/gen/blender/m4/plates/4/motion,960x540,32,club_plates,mode=m6 band=v2 warmup=128,Locked 4
+p15,44,2.05761316872428e-05,0.0,1,assets/gen/blender/m4/plates/15/motion,960x540,32,club_plates,mode=m6 band=v2 warmup=128,Locked 15
+p23,24,1.993312757201646e-05,0.0,1,assets/gen/blender/m4/plates/23/motion,960x540,32,club_plates,mode=m6 band=v2 warmup=128,Locked 23
+p47,65,1.993312757201646e-05,0.0,1,assets/gen/blender/m4/plates/47/motion,960x540,32,club_plates,mode=m6 band=v2 warmup=128,Locked 47
+p29,51,1.54320987654321e-05,0.0,1,assets/gen/blender/m4/plates/29/motion,960x540,32,street_plates,mode=m6 warmup=128,Locked 29

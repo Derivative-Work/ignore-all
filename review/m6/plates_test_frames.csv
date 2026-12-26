@@ -1,0 +1,31 @@
+job,frame,camera,file,green_pixels,bounds
+p4,1,Locked 4,scratch/m6test/p4/4_001.png,0,
+p4,41,Locked 4,scratch/m6test/p4/4_041.png,0,
+p4,81,Locked 4,scratch/m6test/p4/4_081.png,0,
+p8,1,8,scratch/m6test/p8/8_001.png,0,
+p8,89,8,scratch/m6test/p8/8_089.png,0,
+p8,177,8,scratch/m6test/p8/8_177.png,0,
+p12,1,Locked 12,scratch/m6test/p12/12_001.png,0,
+p12,58,Locked 12,scratch/m6test/p12/12_058.png,0,
+p12,115,Locked 12,scratch/m6test/p12/12_115.png,0,
+p15,1,Locked 15,scratch/m6test/p15/15_001.png,0,
+p15,44,Locked 15,scratch/m6test/p15/15_044.png,0,
+p15,88,Locked 15,scratch/m6test/p15/15_088.png,0,
+p23,1,Locked 23,scratch/m6test/p23/23_001.png,4352,1335 583 1490 835
+p23,24,Locked 23,scratch/m6test/p23/23_024.png,4355,1335 583 1494 835
+p23,47,Locked 23,scratch/m6test/p23/23_047.png,4357,1335 583 1501 835
+p29,1,Locked 29,scratch/m6test/p29/29_001.png,0,
+p29,51,Locked 29,scratch/m6test/p29/29_051.png,0,
+p29,101,Locked 29,scratch/m6test/p29/29_101.png,0,
+p29pov,20,Locked pov,scratch/m6test/p29pov/29_020.png,0,
+p29pov,32,Locked pov,scratch/m6test/p29pov/29_032.png,0,
+p29pov,45,Locked pov,scratch/m6test/p29pov/29_045.png,0,
+p36,1,Locked 36,scratch/m6test/p36/36_001.png,497,1273 545 1317 628
+p36,44,Locked 36,scratch/m6test/p36/36_044.png,460,1274 545 1316 628
+p36,87,Locked 36,scratch/m6test/p36/36_087.png,500,1273 545 1317 628
+p47,1,Locked 47,scratch/m6test/p47/47_001.png,13459,1361 584 1583 891
+p47,65,Locked 47,scratch/m6test/p47/47_065.png,4236,1439 592 1552 826
+p47,130,Locked 47,scratch/m6test/p47/47_130.png,4243,1439 592 1552 826
+p50,1,Locked 50,scratch/m6test/p50/50_001.png,0,
+p50,53,Locked 50,scratch/m6test/p50/50_053.png,0,
+p50,106,Locked 50,scratch/m6test/p50/50_106.png,0,
