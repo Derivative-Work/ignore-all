@@ -783,3 +783,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   ringed app, then moved out a little for the list's scroll.
 - **Read as:** one framing from the zoom in ("The") to the fade onto the TV's picture; the zoom in and the fade stay.
 - **Done:** production log 146.
+
+## 66. 2026-12-26 — 22's opening on the TV accepted; rc2
+
+- **Said:** "That's great, keep going"
+- **On:** the preview `review/m6/n66_tv22_preview_send.mp4` (production log 147): 20a bending into the owner's TV, 22
+  opening on it frozen and pulling back; and the question whether to start rc2. The same message carried, unanswered,
+  the proposals in plan questions 67 (the honest card's line for agents in the release's subtitles) and 68 (the
+  recording in the credits' line 4).
+- **Read as:** 20, 20a and 22 stand as previewed; rc2 starts. 67 and 68 stay proposals until the human answers them;
+  rc2 carries the end cards as they are.
+- **Done:** `scripts/m6_final.sh rc2` (production log 148).
