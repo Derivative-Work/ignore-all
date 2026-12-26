@@ -698,3 +698,18 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   see what's on your screen, a window with no blind". More options wanted; nothing decided. The GPU is free to use for now.
 - **Done:** production log 142 (the hand as one picture; the before-and-after `review/m6/n57_hand51_ab.mp4`); new options
   in question 70 of `docs/plan.md`.
+
+## 59. 2026-12-26 — The hand accepted; option e, with its transitions and highlights
+
+- **Said:** "The hand is much better now. Let's go with "e" for the video. Transition in from the window blind (may need to
+  adjust the timing of both the zoom and when it opens). Transition out via the TV ("the person at this screen").
+  Highlight "mail" (Mail), "group chat" (Messages), "every tab you left behind" (Safari, Chrome) in the screen capture. It
+  may be necessary to zoom and pan on the recording (even if it gets slightly blurry) to get the point across."
+- **On:** `review/m6/n57_hand51_ab.mp4` (production log 142) and question 70's options e to h (`docs/plan.md`).
+- **Read as:** (1) 51's hand as it is now. (2) Skydive's set-up goes in at 20 and 21 (option e). In: 20's blind snaps up
+  and its zoom carries on to the neighbour's TV, which shows the recording, and into its screen; the blind and the zoom
+  may both be retimed to give the recording its time. Out: into the owner's TV in 22, as "The person at this screen" is
+  sung. In the recording, the apps the line names are picked out as it names them: Mail on "mail", Messages on "group
+  chat", Safari and Chrome on "every tab you left behind". The recording may be zoomed and panned, even at some cost in
+  sharpness. Not answered: the honest card's exact words (question 70).
+- **Done:** decisions 56.

@@ -935,3 +935,39 @@ From the SeedVR2 test (production log 135): the 7B "sharp" model of Twelve Month
   No letters drawn, colour within 1 level.
 - **33's coupe** (question 50) is the human's to answer. The upscale makes the mint glint at 48 to 52 a little stronger
   (49 to 70 mint pixels at 48; `review/m6/upscale_test_33_coupe.jpg`); the answer applies to the full-size version.
+
+## 56. 2026-12-26 — Skydive's set-up inside the film: 20, a new 20a, 22; 21 retired (the human's pick e)
+
+Human interventions 55 to 59; question 70.
+
+- **The choice is the human's** (option e, human interventions 59). It makes two exceptions to the brief, both raised in
+  question 70 before the pick:
+  - **Words that ask something of a reader:** the guide's five steps and the warning's buttons stay legible, real, with an
+    honest card on the recording ("REAL CAPTURE", the agent line in the advisory's form). It is the second such exception
+    after the blacklight card (decisions 24). The card's exact words go to the human before any render that shows it.
+  - **Real marks inside the song:** macOS's System Settings, Skydive's window and the warning's list of real apps with
+    their icons. Until now 18's photo was the only real footage inside the song and 57 came after the cut to black. The
+    framing keeps the chat app's window and its sidebar's chat titles out where the zooms allow. The account's name stays
+    filled in (human interventions 57).
+- **The shot list** (`config/shots.json`):
+  - **20** ends on "with" ("a window with no blind", `Verse 2|2` word 9): 95 frames, 1:56.54 to 2:00.51. Its blind snaps up
+    on "see" (1:57.8) instead of "a window" (1:59.6). The zoom then runs in 2.6 s instead of 4.2, on to the neighbour's TV
+    and into its screen until the glass fills the frame. The TV shows the recording in place of her broadcast
+    (decisions 26 no longer applies to 20). Codex retimes the blind and the zoom and renders the passes for the screen
+    (Codex m6_03).
+  - **20a** (new insert, R, real footage) runs from "with" to 22, 295 frames, 2:00.51 to 2:12.79: the recording full frame,
+    zoomed and panned. The apps are picked out by a follow-spot, the rest of the screen dimmed, as the stage spots snap on
+    in 35: Mail on "mail" (2:04.30), Messages on "group" (2:06.45), Safari and Chrome together on "every" (2:07.81).
+  - **21** is retired: its counters (decisions 29) give way to the recording, as option e said. Its renders stay where
+    they are.
+  - **22** keeps its cut. Its first 1.6 s pull back out of the owner's TV, which shows the recording until "...who I'm
+    working for." ends (2:19.2), then the static it has now.
+- **The recording's time** (the preview's own time, production log 142): it runs at real speed, edit time = its time + 109.7 s.
+  It is 8.1 s in (the app chooser, the guide's step 2 lit) as the blind snaps; the "Choose Apps" dialog comes during the
+  zoom, the warning arrives at 2:01.0, and its list of apps is in on "The mail" (2:04.1).
+  - It is **held at 16.7 s for 3.8 s**, from "group" to the end of "behind" (2:06.40 to 2:10.20). Left to run, the list
+    scrolls away 0.2 s after "group", before Messages, Safari and Chrome are named. 16.7 s is the last frame before the
+    scroll: the first two items granted, all twelve icons in view, the cursor clear of the four.
+  - Then it runs on from 16.7 s, through the scroll and the OKs, to Allow at 2:17.7 on the owner's TV. The card says the
+    production paused and enlarged it.
+- **Card 6** moves to 22, 1.8 s to 13.8 s in, unchanged in words. Its place is checked against 22's probe before the render.
