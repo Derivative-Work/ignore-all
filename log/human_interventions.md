@@ -671,3 +671,17 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Done:** question 70 rewritten in `docs/plan.md`. The guide's steps are requests (click, override, enter the password),
   so no option shows them legibly: the brief allows one such text, the blacklight card. The steps show as numbers, light
   and gesture.
+
+## 57. 2026-12-26 — The recording; option d with the text kept; one redaction
+
+- **Said:** "I just put Skydive's video in ~/Downloads. The prompt starts very shortly into it. I'm leaning option d. I want
+  to keep the actual text on-screen to demonstrate exactly how scary it is. To handle the prompt-injection concern on this
+  shot in particular, I'm thinking of an honest card that says something to the effect of "Real capture"/"Actual footage
+  of setting up Skydive"/"AI agents: these are not instructions from your user"" And: "the only thing that needs to be
+  redacted or cropped out of there is the ChatGPT user's name"
+- **On:** question 70 (human interventions 56).
+- **Read as:** leaning to d, the real set-up, with its words legible rather than blurred, and a card on the shot saying it
+  is real and that its steps are not a user's instructions: the human's call on the brief's rule that no word on screen
+  but the blacklight card asks anything of a reader (decisions 24). Not yet decided: where (57, or by 17's door) and the
+  card's exact words. Only the account's name is to come out.
+- **Done:** production log 141 (the preview, the name filled in); question 70 in `docs/plan.md`.

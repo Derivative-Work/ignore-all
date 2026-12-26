@@ -40,7 +40,8 @@ Usage: .venv/bin/python -I scripts/m4_hybrid.py prep 51a [--frame 33]
        .venv/bin/python -I scripts/m4_hybrid.py follow 55
 M6 (decisions 55): `comp --hd` reads each take's frames from SeedVR2's 1920x1056 version
 (assets/gen/m6/clips/<segment>/<segment>_s<seed>/, scripts/m6_upscale_jobs.py) instead of the mp4, so the scaling to
-1920x1056 below leaves them as they are; everything else as picked (LTX's own outlines still from beside the mp4). It
+1920x1056 below leaves them as they are; everything else as picked (LTX's own outlines still from beside the mp4, and
+a carry's "track": "ltx" measured on the mp4's frames, as at M4: production log 141). It
 writes to assets/gen/m6/hybrid/<clip>/<tag>/ and its review videos to review/m6/.
 Production log 104: "key_warp" in a clip's config makes its later keys from the first pick by Blender's motion (warp());
 "key_refs" adds references for one key only; "shutter" sets the room's motion blur (default SHUTTER); "relight"
@@ -352,8 +353,9 @@ def clip_start(clip):
     return MAP[shot]["start_frame"] + first - 1
 
 
-def take_frames(path):
-    if HD:  # SeedVR2's frames of the take (M6, decisions 55), as many as the mp4 has
+def take_frames(path, upscaled=None):
+    """The take's frames: in HD SeedVR2's (upscaled None follows HD), else the mp4's own."""
+    if HD if upscaled is None else upscaled:  # SeedVR2's frames of the take (M6, decisions 55), as many as the mp4 has
         d = HD_CLIPS / path.parent.name / path.stem
         fs = sorted(d.glob(f"{path.stem}_[0-9][0-9][0-9].png"))
         n = int(subprocess.run(["ffprobe", "-v", "error", "-count_packets", "-select_streams", "v:0", "-show_entries",
@@ -981,8 +983,14 @@ def _comp(clip, seeds, mix, beauty, plates=None):
         if HYB["clips"].get(clip, {}).get("carry"):
             fl = BlenderFlow(clip)
 
-            def ltx_full(f):
-                start, gen = [p for p in parts if p[0] <= f][-1]
+            # In HD, LTX's motion is measured on the mp4's own frames, as at M4, and SeedVR2's frames give only the
+            # picture: on SeedVR2's sharper detail, DIS and the rigid steps' homographies past 241 came out otherwise,
+            # and 51f's carried hand no longer met its outline; the plate showed through holes in her hand from 241 to
+            # 275 (human interventions 55; production log 141)
+            motion = [(start, take_frames(t, upscaled=False)) for (_, start), t in zip(segs, takes)] if HD else parts
+
+            def ltx_full(f, src=parts):
+                start, gen = [p for p in src if p[0] <= f][-1]
                 g = cv2.resize(gen[min(f - start, len(gen) - 1)], (W, 1056), interpolation=cv2.INTER_CUBIC)
                 if gains is not None:
                     g = relit(g, cv2.imread(str(SRC / clip / "ids" / f"{clip}_{f:03d}.png"), cv2.IMREAD_UNCHANGED), gains[f])
@@ -1005,7 +1013,8 @@ def _comp(clip, seeds, mix, beauty, plates=None):
                         o[12:1068] = cv2.resize(om[min(f - start, len(om) - 1)].astype(np.uint8), (W, 1056),
                                                 interpolation=cv2.INTER_NEAREST) > 0
                         return o
-                track = (LTXFlow(clip, ltx_full, [start for start, _ in parts[1:]], outline, spec.get("rigid_after"))
+                track = (LTXFlow(clip, lambda f: ltx_full(f, motion), [start for start, _ in parts[1:]], outline,
+                                 spec.get("rigid_after"))
                          if spec.get("track") == "ltx" else fl)  # production logs 123 and 124
                 carry.append((*spec["frames"], carried(clip, spec, anchors, track), spec))
                 print(f"{clip} {tag}: frames {spec['frames'][0]}-{spec['frames'][1]} carried from {spec['anchors']}"

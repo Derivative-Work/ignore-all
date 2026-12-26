@@ -4301,3 +4301,36 @@ Decisions 55; production logs 132, 139.
   20, 16, 11], 142. The glint is weaker at 1080 than in the approved M4 hybrid. The test in production log 135, which
   upscaled the finished composite, had it stronger (49 → 70).
 - **Next:** the M6 gate in `docs/plan.md` with rc1, and the labelled small copy to the human.
+
+## 141. 2026-12-26 — 51's hand at the watch mended at 1080; Skydive's set-up cut for a preview (CPU)
+
+Human interventions 55 to 57; production logs 124, 125, 139, 140.
+
+- **The hand:** "the hypnotist's hand at the pocket watch scene seems to have regressed with the upscaling" (human
+  interventions 55). Started once Sugar Push's ComfyUI had left the GPU, as asked: a watch on its process and the GPU
+  (free for two minutes from 09:08), CPU only after it.
+  - Found: in rc1's 51 (`assets/gen/m6/comp/m4_51_720p_gated_s102/`), from 250 to 275 the plate shows through jagged holes
+    in her hand where the chain crosses it, with a loose piece of skin beside it at 258. Over her hand, against M4's
+    composite brought to 1080: within 1.4 levels to 240, then 12 to 28 from 245 to 269 (`scratch/` sheets).
+  - Cause: the watch cut is hybrid clip 51f (not her take, which is laid only in the face cut). Its carry ("track": "ltx",
+    "rigid_after": 241) measured LTX's motion on the frames it was given, at M6 SeedVR2's. Past 241 each step is one
+    homography fitted to the DIS field, and on the sharper frames the fit came out otherwise: the carried hand (key 241's
+    picture) no longer met its outline.
+  - Fixed: `scripts/m4_hybrid.py` in HD measures the carry's motion on the mp4's own frames, as at M4 (`take_frames(path,
+    upscaled=False)`), and takes only the picture from SeedVR2's. rc1's composites moved to `archive/m6/51_hand_rc1/`
+    (README). `scripts/capped.sh 10 nice -n 10 .venv/bin/python -I scripts/m6_comp.py --only hyb 51f` (127 s, 125 frames,
+    peak 8.1 GB), then `... --only her 51` (34 s, 438 frames, 123 laid, peak 2.6 GB).
+  - Check: over her hand, the new 51 is within 0.2 to 0.3 levels of M4's from 241 to 280 (rc1 12 to 28), and within 1.4
+    everywhere in the watch cut; whole frames within 1.2. Viewed: the hand whole, as M4's, no loose piece. Side by side at
+    half speed, rc1 and the fix, frames 225 to 290: `review/m6/n55_hand51_ab.mp4`.
+- **Skydive's set-up:** the human's screen recording, `~/Downloads/Screen Recording 2026-12-25 at 23.41.40.mov` (151.8 s,
+  2032x1352, variable frame rate about 43 fps, no sound, BT.709), copied to `assets/capture/skydive_setup/` (private,
+  git-ignored). Viewed every 5 s, and every second over the first 30: Skydive's window, then its guide beside System
+  Settings and the override (1 to 28 s), the password (25 to 28 s), Screen Recording (30 to 90 s), "Press … to start
+  Skydive" (95 to 110 s), done. The account's name and initials in the chat app's sidebar, the one thing to take out
+  (human interventions 57), stay at one place throughout.
+  - Preview: `ffmpeg -ss 1.0 -t 27.5 -i assets/capture/skydive_setup/skydive_setup_2026-12-25.mov -vf
+    "delogo=x=680:y=998:w=142:h=38,crop=1440:810:590:335,scale=1920:1080:flags=lanczos,fps=24,format=yuv420p" -an -c:v
+    libx264 -crf 16 -preset slow` (BT.709 tags) → `review/m6/n56_skydive_setup_preview.mp4`: the guide window and the
+    warning in full, at real speed, the name filled in from the sidebar round it (nothing of it left). The warning's text
+    reads at 1080. No card yet: its words go to the human first.
