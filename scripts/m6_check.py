@@ -17,7 +17,7 @@ from PIL import Image, ImageDraw, ImageFont
 
 ROOT = Path(__file__).resolve().parents[1]
 REVIEW = ROOT / 'review/m6'
-OLD = json.loads((ROOT/'timing/m5_sources.json').read_text())['shots']
+OLD = json.loads((ROOT/'timing/m5_animatic_sources.json').read_text())['shots']  # the approved previews (M5)
 SCRATCH = ROOT / 'scratch'
 BG, INK, DIM, GOLD = '#151215', '#fff2dc', '#c2afb1', '#ffca68'
 

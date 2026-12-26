@@ -22,7 +22,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 # Shot, edit length, Blender script, approved resolution and spp, final spp, flags.
-# Sources in timing/m5_sources.json. M3 street_motion4, verse1 r5, r4/5/6,
+# Sources in timing/m5_animatic_sources.json (the M5 previews). M3 street_motion4, verse1 r5, r4/5/6,
 # scratch/gate CPU previews, the M5 reframes and the held version of 44.
 # 6 takes band=v2 (decisions 54): the band shows only in its chrome, and v2 is the band wherever it is seen (human
 # interventions 26); its preview had the then-default v1, so CHECK=1 shows a small difference there (max 64 levels).

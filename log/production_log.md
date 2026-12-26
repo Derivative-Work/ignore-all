@@ -4250,3 +4250,54 @@ Decisions 55; production logs 136 to 138.
     and cuts; 47's right arm whole through the shot (frames 10 to 128); 51e's band stays black silhouettes. Her edge at
     2x (7) has the soft rim of the M4 composite's own edge against the silhouettes, sharper, no wider.
 - **Next:** the first candidate, `scripts/m6_final.sh rc1`.
+
+## 140. 2026-12-26 — The first release candidate, checked; the live test's upload is one frame late (CPU)
+
+Decisions 55; production logs 132, 139.
+
+- **Render:** `scripts/m6_final.sh rc1`, 03:58 to 07:09, exit 0. The staging (`scripts/m5_stage.py --hd`, then at half size)
+  took every shot from its M6 source: the 32 Blender finals and 38 from `assets/gen/blender/m6/`, her twelve shots from
+  `assets/gen/m6/comp/`, the nineteen hybrids from `assets/gen/m6/hybrid/`; 44 is the approved 1080 staging of the live
+  test's upload (production log 131), kept because it is newer than its source.
+  - `renders/final/ignore-all_1080p_rc1.mp4`: 5,806 s at concurrency 6. 9,255 frames, as the timing map has; 1920x1080
+    H.264 CRF 16 (37.5 Mbit/s), yuv420p, tagged BT.709; AAC 48 kHz 317 kbit/s; 385.643 s (the picture 385.625 s); 1,822 MB.
+  - `review/m6/final_rc1_ids.mp4` (EditIds, each shot named under the picture, 1920x1200 from the half-size staging):
+    5,512 s. `review/m6/final_rc1.jpg`, 48 frames.
+  - The script's small copy (CRF 31 at full size) came to 41.4 MB, over the 30 MiB a file can be sent. A two-pass copy at
+    500 kbit/s, 1920 wide, was 27 MiB, but blocked the dark shots and lost the cards' fade-ins (shot 20's card 6, viewed).
+    `review/m6/final_rc1_ids_small.mp4` is now 1280x800, two passes at 520 kbit/s with AAC 96 kbit/s: 28.1 MiB, the fade
+    held. Both others are in `scratch/send_rc1/`. `scripts/m6_final.sh` makes the 1280 copy from now on.
+  - Memory: lowest available 13.5 GB, peak swap 7.3 GB, peak load 20.3 (`log/render_logs/m6_final_rc1_mem.log`); a CPU
+    render, so no power log. `log/render_logs/m6_final_rc1.out` (Remotion's zod version warning again, harmless as
+    before).
+- **Sound:** −14.5 LUFS integrated, true peak −1.0 dBTP, LRA 6.2 LU, the same as the edit's sound
+  (`remotion/public/gen/edit.wav`), whose +1.9 dB of gain stops at the peak half a decibel short of the series' −14
+  (production logs 7, 57).
+- **Sync:** `.venv/bin/python -I scripts/av_check.py renders/final/ignore-all_1080p_rc1.mp4 0 9255 1 2 5 20 75 150 240 320 330`:
+  lag 0.000 ms at every point, level within 0.03 dB, correlation at least 0.9996. From 336 s the edit's sound is digital
+  silence (the live test's placeholder and the end cards), and rc1's is too (−91 dB).
+  - `scripts/av_check.py` came from the setup template and had not been run on this project. It assumed 30 fps and
+    `mix.wav`, and looked only ±40 ms either way, under one frame at 24 fps. Now 24 fps (the timing map's), the edit's
+    sound, and ±200 ms.
+- **The live test's upload:** `.venv/bin/python -I scripts/av_check.py edit/livetest/ignore-all-livetest.mp4 0 8775 5 60 150 240 320`:
+  the sound is **42.667 ms late** (2,048 samples at 48 kHz) at every point, correlation at least 0.9998, level within
+  0.02 dB. The unjoined film piece (`scratch/livetest_upload/bt601_pieces/film.mp4`) measures 0.000 ms, so the join in
+  `scripts/livetest_upload.sh` (ffmpeg's concat demuxer with stream copy) kept AAC priming it should have trimmed. Not
+  changed: the human has had the file since production log 131 and may already be recording with it. Question 69.
+- **Viewed:** the sheet; 30 frames at full size from 3, 7, 15b, 25, 29, 47, 50, 51, 54 and 55, with 1:1 crops of her
+  edges in 7, 47 and 50: clean against the curtain and the posters, no halo, the mole in each; 47's right arm whole; the
+  cards, the sung line and the labels in place.
+- **The M5 sources kept:** `timing/m5_animatic_sources.json` (new) is `timing/m5_sources.json` as at commit 2cf6483, what
+  the M5 animatic showed when the gate passed. `m5_stage.py` rewrites `m5_sources.json` with each staging, and rc1's
+  staging did (it now lists the M6 sources). `scripts/m6_sheets.py` and `scripts/m6_check.py` compare the finals with the
+  frozen copy; `scripts/m6_renders.sh`'s comment says so.
+- **The thumbnail (question 66):** `.venv/bin/python -I scripts/m6_thumb_sheet.py` (new) → `review/m6/thumbnail_candidates.jpg`,
+  three frames from each of five shots at 1080: 51's watch before the probe (frames 215, 262, 300), 51's crowd on its
+  feet (30, 60, 380), 54's tote board at 99 (40, 150, 260), 53's "No." (5, 13, 22) and 26's marquee (30, 60, 90). The
+  plan's "counter at 99 (53)" is 54's; 53 is the probe's close-up.
+- **The coupe (question 50):** mint pixels (green over 1.1 times red and 1.05 times blue, and over 90) in 33's box
+  (1150, 500, 1370, 720), frames 44 to 54, counted inline with numpy from `assets/gen/m4/hybrid/33/s101` and
+  `assets/gen/m6/hybrid/33/s101`: M4 [0, 0, 0, 27, 49, 41, 37, 29, 19, 8, 3], 213 in all; M6 [0, 0, 0, 0, 43, 16, 13, 23,
+  20, 16, 11], 142. The glint is weaker at 1080 than in the approved M4 hybrid. The test in production log 135, which
+  upscaled the finished composite, had it stronger (49 → 70).
+- **Next:** the M6 gate in `docs/plan.md` with rc1, and the labelled small copy to the human.

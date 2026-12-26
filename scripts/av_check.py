@@ -1,7 +1,7 @@
 """Checks a release render against the edit (decisions 36, after Effective Immediately's final check): its size, frame
-rate, frame count and duration (ffprobe), and its sound against the staged mix (remotion/public/gen/mix.wav, the
-composition's own audio from its frame 0). At each check time a 1 s window of the render's sound is cross-correlated
-with the mix within +-40 ms: the lag (ms, to a fraction of a sample; positive: the render's sound is late) and the
+rate, frame count and duration (ffprobe), and its sound against the staged sound (remotion/public/gen/edit.wav, the
+composition's own audio from its frame 0; scripts/audio_edit.py). At each check time a 1 s window of the render's sound is cross-correlated
+with the sound within +-200 ms: the lag (ms, to a fraction of a sample; positive: the render's sound is late) and the
 level difference (dB). A Short's <first frame> is its first frame on the edit's timeline (scripts/shorts_srt.py prints
 it); pick its times clear of its fades.
 Usage: .venv/bin/python -I scripts/av_check.py <render.mp4> <first frame> <expected frames> <t> [t ...]
@@ -17,8 +17,8 @@ from scipy.signal import correlate
 
 ROOT = Path(__file__).resolve().parents[1]
 SR = 48000
-FPS = 30
-REACH_S = 0.04
+FPS = 24  # this project's timing (timing/map.json); the template had 30
+REACH_S = 0.2  # +-200 ms: the template's +-40 ms could not see a one-frame offset (production log 140)
 
 
 def pcm(path):
@@ -46,7 +46,7 @@ def main():
           f"({'as expected' if n == want else f'EXPECTED {want}'}), {float(p['format']['duration']):.3f} s, "
           f"{int(p['format']['size']) / 1e6:.1f} MB, video {int(v.get('bit_rate', 0)) / 1e6:.1f} Mbit/s; "
           f"{a['codec_name']} {a['sample_rate']} Hz {int(a.get('bit_rate', 0)) / 1e3:.0f} kbit/s")
-    R, M = pcm(src), pcm(ROOT / "remotion/public/gen/mix.wav")
+    R, M = pcm(src), pcm(ROOT / "remotion/public/gen/edit.wav")
     off = first / FPS
     L, W = int(REACH_S * SR), SR
     worst = 0.0

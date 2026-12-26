@@ -1,0 +1,159 @@
+== 2026-12-26T03:58:56-05:00 start (rc1)
+Mem:            38Gi       3.8Gi        20Gi        97Mi        14Gi        34Gi
+/dev/vda2      1007G  892G   72G  93% /
+ 03:58:56 up 16 days, 18:00,  1 user,  load average: 1.07, 1.69, 3.01
+  2    79 f  M6 final (Blender), 1920x1080  (79 in assets/gen/blender/m6/2)
+  3    69 f  M6 hybrid, take s100-carry: Codex's room at 1080, the people through SeedVR2  (69 in assets/gen/m6/hybrid/3/s100-carry)
+  4    81 f  M6: the Hypnotist, take m4_4_720p_gated_s102 through SeedVR2, over the set at 1080  (81 in assets/gen/m6/comp/m4_4_720p_gated_s102)
+  5   141 f  M6 hybrid, take s101: Codex's room at 1080, the people through SeedVR2  (141 in assets/gen/m6/hybrid/5/s101)
+  6    50 f  M6 final (Blender), 1920x1080  (50 in assets/gen/blender/m6/6)
+  7   109 f  M6: the Hypnotist, take m4_7_s101 through SeedVR2, over the set at 1080  (109 in assets/gen/m6/comp/m4_7_s101)
+  8   177 f  M6: the Hypnotist, take m4_8_720p_gated_s103 through SeedVR2, over the set at 1080  (177 in assets/gen/m6/comp/m4_8_720p_gated_s103)
+  9   173 f  M6 final (Blender), 1920x1080  (173 in assets/gen/blender/m6/9)
+ 9a   283 f  M6 final (Blender), 1920x1080  (283 in assets/gen/blender/m6/9a)
+ 10    96 f  M6 final (Blender), 1920x1080  (96 in assets/gen/blender/m6/10)
+ 11    70 f  M6 final (Blender), 1920x1080  (70 in assets/gen/blender/m6/11)
+ 12   115 f  M6: the Hypnotist, take m4_12_s101 through SeedVR2, over the set at 1080  (115 in assets/gen/m6/comp/m4_12_s101)
+ 13   147 f  M6 final (Blender), 1920x1080  (147 in assets/gen/blender/m6/13)
+ 14    86 f  M6 hybrid, take s100: Codex's room at 1080, the people through SeedVR2  (86 in assets/gen/m6/hybrid/14/s100)
+ 15    88 f  M6: the Hypnotist, take m4_15_720p_gated_s100 through SeedVR2, over the set at 1080  (88 in assets/gen/m6/comp/m4_15_720p_gated_s100)
+15b   155 f  M6 hybrid, take s102: Codex's room at 1080, the people through SeedVR2  (155 in assets/gen/m6/hybrid/15b/s102)
+15a   104 f  M6 hybrid, take s102: Codex's room at 1080, the people through SeedVR2  (104 in assets/gen/m6/hybrid/15a/s102)
+ 16   274 f  M6 final (Blender), 1920x1080  (274 in assets/gen/blender/m6/16)
+ 17   118 f  M6 final (Blender), 1920x1080  (118 in assets/gen/blender/m6/17)
+ 18   160 f  M6 final (Blender), 1920x1080  (72 in assets/gen/blender/m6/18)
+ 19   102 f  M6 final (Blender), 1920x1080  (102 in assets/gen/blender/m6/19)
+ 20   178 f  M6 final (Blender), 1920x1080  (178 in assets/gen/blender/m6/20)
+ 21   212 f  M6 final (Blender), 1920x1080  (212 in assets/gen/blender/m6/21)
+ 22   382 f  M6 hybrid, take s103-carry: Codex's room at 1080, the people through SeedVR2  (382 in assets/gen/m6/hybrid/22/s103-carry)
+ 23    47 f  M6: the Hypnotist, take m4_23_720p_gated_s100 through SeedVR2, over the set at 1080  (47 in assets/gen/m6/comp/m4_23_720p_gated_s100)
+ 24   128 f  M6 final (Blender), 1920x1080  (128 in assets/gen/blender/m6/24)
+ 25   125 f  M6 hybrid, take m104-104-carry: Codex's room at 1080, the people through SeedVR2  (125 in assets/gen/m6/hybrid/25/m104-104-carry)
+ 26    95 f  M6 final (Blender), 1920x1080  (95 in assets/gen/blender/m6/26)
+ 27    93 f  M6 final (Blender), 1920x1080  (93 in assets/gen/blender/m6/27)
+ 28    90 f  M6 final (Blender), 1920x1080  (90 in assets/gen/blender/m6/28)
+ 29   101 f  M6: the Hypnotist, take m4_29_720p_gated_s100 through SeedVR2, over the set at 1080  (101 in assets/gen/m6/comp/m4_29_720p_gated_s100)
+ 30    98 f  M6 final (Blender), 1920x1080  (98 in assets/gen/blender/m6/30)
+ 31    49 f  M6 final (Blender), 1920x1080  (49 in assets/gen/blender/m6/31)
+ 32    86 f  M6 hybrid, take s100: Codex's room at 1080, the people through SeedVR2  (86 in assets/gen/m6/hybrid/32/s100)
+ 33   127 f  M6 hybrid, take s101: Codex's room at 1080, the people through SeedVR2  (127 in assets/gen/m6/hybrid/33/s101)
+ 34   231 f  M6 final (Blender), 1920x1080  (231 in assets/gen/blender/m6/34)
+ 35   211 f  M6 hybrid, take m103-105-105-carry: Codex's room at 1080, the people through SeedVR2  (211 in assets/gen/m6/hybrid/35/m103-105-105-carry)
+ 36    87 f  M6: the Hypnotist, take m4_36_s102 through SeedVR2, over the set at 1080  (87 in assets/gen/m6/comp/m4_36_s102)
+ 37    84 f  M6 final (Blender), 1920x1080  (84 in assets/gen/blender/m6/37)
+ 38   205 f  M6 final (Blender), 1920x1080  (205 in assets/gen/blender/m6/38)
+ 39    88 f  M6 final (Blender), 1920x1080  (88 in assets/gen/blender/m6/39)
+ 40   192 f  M6 final (Blender), 1920x1080  (192 in assets/gen/blender/m6/40)
+ 41    94 f  M6 final (Blender), 1920x1080  (94 in assets/gen/blender/m6/41)
+ 42   252 f  M6 final (Blender), 1920x1080  (252 in assets/gen/blender/m6/42)
+ 43    60 f  M6 final (Blender), 1920x1080  (60 in assets/gen/blender/m6/43)
+ 45   145 f  M6 final (Blender), 1920x1080  (145 in assets/gen/blender/m6/45)
+ 46    63 f  M6 final (Blender), 1920x1080  (63 in assets/gen/blender/m6/46)
+ 47   130 f  M6: the Hypnotist, take m4_47_720p_gated_s100 through SeedVR2, over the set at 1080  (130 in assets/gen/m6/comp/m4_47_720p_gated_s100)
+ 48   256 f  M6 final (Blender), 1920x1080  (256 in assets/gen/blender/m6/48)
+ 49    90 f  M6 final (Blender), 1920x1080  (90 in assets/gen/blender/m6/49)
+ 50   106 f  M6: the Hypnotist, take m4_50_720p_gated_s100 through SeedVR2, over the set at 1080  (106 in assets/gen/m6/comp/m4_50_720p_gated_s100)
+ 51   438 f  M6: the Hypnotist, take m4_51_720p_gated_s102 through SeedVR2, over the set at 1080  (438 in assets/gen/m6/comp/m4_51_720p_gated_s102)
+ 52    62 f  M6 final (Blender), 1920x1080  (62 in assets/gen/blender/m6/52)
+ 53    25 f  M6 final (Blender), 1920x1080  (25 in assets/gen/blender/m6/53)
+ 54   300 f  M6 hybrid, take s102: Codex's room at 1080, the people through SeedVR2  (300 in assets/gen/m6/hybrid/54/s102)
+ 55   112 f  M6 hybrid, take s105: Codex's room at 1080, the people through SeedVR2  (112 in assets/gen/m6/hybrid/55/s105)
+  2    79 f  M6 final (Blender), 1920x1080  (79 in assets/gen/blender/m6/2)
+  3    69 f  M6 hybrid, take s100-carry: Codex's room at 1080, the people through SeedVR2  (69 in assets/gen/m6/hybrid/3/s100-carry)
+  4    81 f  M6: the Hypnotist, take m4_4_720p_gated_s102 through SeedVR2, over the set at 1080  (81 in assets/gen/m6/comp/m4_4_720p_gated_s102)
+  5   141 f  M6 hybrid, take s101: Codex's room at 1080, the people through SeedVR2  (141 in assets/gen/m6/hybrid/5/s101)
+  6    50 f  M6 final (Blender), 1920x1080  (50 in assets/gen/blender/m6/6)
+  7   109 f  M6: the Hypnotist, take m4_7_s101 through SeedVR2, over the set at 1080  (109 in assets/gen/m6/comp/m4_7_s101)
+  8   177 f  M6: the Hypnotist, take m4_8_720p_gated_s103 through SeedVR2, over the set at 1080  (177 in assets/gen/m6/comp/m4_8_720p_gated_s103)
+  9   173 f  M6 final (Blender), 1920x1080  (173 in assets/gen/blender/m6/9)
+ 9a   283 f  M6 final (Blender), 1920x1080  (283 in assets/gen/blender/m6/9a)
+ 10    96 f  M6 final (Blender), 1920x1080  (96 in assets/gen/blender/m6/10)
+ 11    70 f  M6 final (Blender), 1920x1080  (70 in assets/gen/blender/m6/11)
+ 12   115 f  M6: the Hypnotist, take m4_12_s101 through SeedVR2, over the set at 1080  (115 in assets/gen/m6/comp/m4_12_s101)
+ 13   147 f  M6 final (Blender), 1920x1080  (147 in assets/gen/blender/m6/13)
+ 14    86 f  M6 hybrid, take s100: Codex's room at 1080, the people through SeedVR2  (86 in assets/gen/m6/hybrid/14/s100)
+ 15    88 f  M6: the Hypnotist, take m4_15_720p_gated_s100 through SeedVR2, over the set at 1080  (88 in assets/gen/m6/comp/m4_15_720p_gated_s100)
+15b   155 f  M6 hybrid, take s102: Codex's room at 1080, the people through SeedVR2  (155 in assets/gen/m6/hybrid/15b/s102)
+15a   104 f  M6 hybrid, take s102: Codex's room at 1080, the people through SeedVR2  (104 in assets/gen/m6/hybrid/15a/s102)
+ 16   274 f  M6 final (Blender), 1920x1080  (274 in assets/gen/blender/m6/16)
+ 17   118 f  M6 final (Blender), 1920x1080  (118 in assets/gen/blender/m6/17)
+ 18   160 f  M6 final (Blender), 1920x1080  (72 in assets/gen/blender/m6/18)
+ 19   102 f  M6 final (Blender), 1920x1080  (102 in assets/gen/blender/m6/19)
+ 20   178 f  M6 final (Blender), 1920x1080  (178 in assets/gen/blender/m6/20)
+ 21   212 f  M6 final (Blender), 1920x1080  (212 in assets/gen/blender/m6/21)
+ 22   382 f  M6 hybrid, take s103-carry: Codex's room at 1080, the people through SeedVR2  (382 in assets/gen/m6/hybrid/22/s103-carry)
+ 23    47 f  M6: the Hypnotist, take m4_23_720p_gated_s100 through SeedVR2, over the set at 1080  (47 in assets/gen/m6/comp/m4_23_720p_gated_s100)
+ 24   128 f  M6 final (Blender), 1920x1080  (128 in assets/gen/blender/m6/24)
+ 25   125 f  M6 hybrid, take m104-104-carry: Codex's room at 1080, the people through SeedVR2  (125 in assets/gen/m6/hybrid/25/m104-104-carry)
+ 26    95 f  M6 final (Blender), 1920x1080  (95 in assets/gen/blender/m6/26)
+ 27    93 f  M6 final (Blender), 1920x1080  (93 in assets/gen/blender/m6/27)
+ 28    90 f  M6 final (Blender), 1920x1080  (90 in assets/gen/blender/m6/28)
+ 29   101 f  M6: the Hypnotist, take m4_29_720p_gated_s100 through SeedVR2, over the set at 1080  (101 in assets/gen/m6/comp/m4_29_720p_gated_s100)
+ 30    98 f  M6 final (Blender), 1920x1080  (98 in assets/gen/blender/m6/30)
+ 31    49 f  M6 final (Blender), 1920x1080  (49 in assets/gen/blender/m6/31)
+ 32    86 f  M6 hybrid, take s100: Codex's room at 1080, the people through SeedVR2  (86 in assets/gen/m6/hybrid/32/s100)
+ 33   127 f  M6 hybrid, take s101: Codex's room at 1080, the people through SeedVR2  (127 in assets/gen/m6/hybrid/33/s101)
+ 34   231 f  M6 final (Blender), 1920x1080  (231 in assets/gen/blender/m6/34)
+ 35   211 f  M6 hybrid, take m103-105-105-carry: Codex's room at 1080, the people through SeedVR2  (211 in assets/gen/m6/hybrid/35/m103-105-105-carry)
+ 36    87 f  M6: the Hypnotist, take m4_36_s102 through SeedVR2, over the set at 1080  (87 in assets/gen/m6/comp/m4_36_s102)
+ 37    84 f  M6 final (Blender), 1920x1080  (84 in assets/gen/blender/m6/37)
+ 38   205 f  M6 final (Blender), 1920x1080  (205 in assets/gen/blender/m6/38)
+ 39    88 f  M6 final (Blender), 1920x1080  (88 in assets/gen/blender/m6/39)
+ 40   192 f  M6 final (Blender), 1920x1080  (192 in assets/gen/blender/m6/40)
+ 41    94 f  M6 final (Blender), 1920x1080  (94 in assets/gen/blender/m6/41)
+ 42   252 f  M6 final (Blender), 1920x1080  (252 in assets/gen/blender/m6/42)
+ 43    60 f  M6 final (Blender), 1920x1080  (60 in assets/gen/blender/m6/43)
+ 45   145 f  M6 final (Blender), 1920x1080  (145 in assets/gen/blender/m6/45)
+ 46    63 f  M6 final (Blender), 1920x1080  (63 in assets/gen/blender/m6/46)
+ 47   130 f  M6: the Hypnotist, take m4_47_720p_gated_s100 through SeedVR2, over the set at 1080  (130 in assets/gen/m6/comp/m4_47_720p_gated_s100)
+ 48   256 f  M6 final (Blender), 1920x1080  (256 in assets/gen/blender/m6/48)
+ 49    90 f  M6 final (Blender), 1920x1080  (90 in assets/gen/blender/m6/49)
+ 50   106 f  M6: the Hypnotist, take m4_50_720p_gated_s100 through SeedVR2, over the set at 1080  (106 in assets/gen/m6/comp/m4_50_720p_gated_s100)
+ 51   438 f  M6: the Hypnotist, take m4_51_720p_gated_s102 through SeedVR2, over the set at 1080  (438 in assets/gen/m6/comp/m4_51_720p_gated_s102)
+ 52    62 f  M6 final (Blender), 1920x1080  (62 in assets/gen/blender/m6/52)
+ 53    25 f  M6 final (Blender), 1920x1080  (25 in assets/gen/blender/m6/53)
+ 54   300 f  M6 hybrid, take s102: Codex's room at 1080, the people through SeedVR2  (300 in assets/gen/m6/hybrid/54/s102)
+ 55   112 f  M6 hybrid, take s105: Codex's room at 1080, the people through SeedVR2  (112 in assets/gen/m6/hybrid/55/s105)
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+== 2026-12-26T05:36:41-05:00 renders/final/ignore-all_1080p_rc1.mp4 rendered in 5806 s at concurrency 6
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+== 2026-12-26T07:08:33-05:00 review/m6/final_rc1_ids.mp4 rendered in 5512 s
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 1822207678 Dec 26 05:36 renders/final/ignore-all_1080p_rc1.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub     895732 Dec 26 07:09 review/m6/final_rc1.jpg
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 1457847193 Dec 26 07:08 review/m6/final_rc1_ids.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub   41381624 Dec 26 07:09 review/m6/final_rc1_ids_small.mp4
+codec_name=h264 width=1920 height=1080 pix_fmt=yuv420p color_space=bt709 color_primaries=bt709 r_frame_rate=24/1 bit_rate=37479721 codec_name=aac sample_rate=48000 r_frame_rate=0/0 bit_rate=317374 duration=385.643000     I:         -14.5 LUFS     LRA:         6.2 LU 

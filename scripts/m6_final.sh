@@ -5,8 +5,8 @@
 # renders remotion/src/Edit.tsx's Final composition (the look, the fact cards, the sung line burned in, 57 and the end
 # cards) with the edit's sound: CRF 16, AAC 320 kbit/s, BT.709 and tagged (left to itself Remotion encodes BT.601
 # without a tag, which a player takes for BT.709 and shows too red; production log 132). Then the same edit at half size
-# with each shot named under the picture (EditIds, from the half-size staging; for notes), a copy of that small enough to
-# send, and a sheet of frames. CPU only; never beside a Blender or ComfyUI job. An output that is there is kept, so a
+# with each shot named under the picture (EditIds, from the half-size staging; for notes), a 1280x800 copy of that small
+# enough to send, and a sheet of frames. CPU only; never beside a Blender or ComfyUI job. An output that is there is kept, so a
 # stopped run restarts with the same command.
 # Usage: scripts/m6_final.sh [tag, default rc1] [concurrency, default 6]
 #   -> renders/final/ignore-all_1080p_<tag>.mp4, review/m6/final_<tag>_ids.mp4, final_<tag>_ids_small.mp4,
@@ -41,7 +41,16 @@ if [ ! -f $IDS ]; then
   mv review/m6/part_$TAG.mp4 $IDS
   echo "== $(date -Is) $IDS rendered in $(( $(date +%s) - T0 )) s" | tee -a $LOG
 fi
-[ -f review/m6/final_${TAG}_ids_small.mp4 ] || ffmpeg -loglevel error -y -i $IDS -c:v libx264 -crf 31 -preset slow -pix_fmt yuv420p -c:a aac -b:a 96k review/m6/final_${TAG}_ids_small.mp4
+# The copy to send: 1280x800, two passes at 520 kbit/s with AAC 96 kbit/s, about 28 MiB for the 6:26 edit, under the
+# 30 MiB a file can be sent. CRF 31 at full size made 41 MB, and at 500 kbit/s 1920 wide lost the cards' fade-ins to
+# blocks (production log 140).
+SMALL=review/m6/final_${TAG}_ids_small.mp4
+if [ ! -f $SMALL ]; then
+  PL=scratch/send_$TAG; mkdir -p $PL
+  X="-vf scale=1280:800:flags=lanczos -c:v libx264 -preset slow -b:v 520k -passlogfile $PL/x"
+  nice ffmpeg -loglevel error -y -i $IDS $X -pass 1 -an -f null /dev/null
+  nice ffmpeg -loglevel error -y -i $IDS $X -pass 2 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart $SMALL
+fi
 ffmpeg -loglevel error -y -i $MAIN -vf "select='not(mod(n,$(( WANT / 48 + 1 ))))',scale=480:-1,tile=8x6" -frames:v 1 -q:v 3 review/m6/final_$TAG.jpg
 ls -la $MAIN review/m6/final_${TAG}*.mp4 review/m6/final_$TAG.jpg | tee -a $LOG
 ffprobe -v error -show_entries stream=codec_name,width,height,pix_fmt,color_space,color_primaries,r_frame_rate,sample_rate,bit_rate:format=duration -of default=nw=1 $MAIN | tr '\n' ' ' | tee -a $LOG; echo
