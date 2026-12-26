@@ -4069,3 +4069,26 @@ Decisions 53 and 54.
 - **Changed here:** shot 6's recipe to `band=v2` (decisions 54).
 - **The finals started:** `scripts/power_run.sh m6_pure 'SKIP=38,44 scripts/m6_renders.sh all'` at 17:47 (log
   `scratch/m6_pure.log`), 32 shots, 4,049 frames → `assets/gen/blender/m6/`; its results in the next entry.
+
+## 134. 2026-12-25 — The Blender finals at 1080: 32 shots, 4,049 frames, checked against their previews (GPU: Blender)
+
+- **The render:** `scripts/power_run.sh m6_pure 'SKIP=38,44 scripts/m6_renders.sh all'`, 17:36 to 22:41 (5 h 05 min; log
+  `scratch/m6_pure.log`), every job through `scripts/codex_gpu.sh render` → `assets/gen/blender/m6/<shot>/<shot>_NNN.png`,
+  1920x1080, Cycles on the GPU at the recipes' sample ceilings (96 or 128, adaptive, denoised). Every shot whole: 4,049
+  frames, and 18's 72 door mattes. 8.7 GB. Power (`log/render_logs/m6_pure_power.json`): GPU 876.6 Wh, mean 172 W, peak
+  435 W; UPS 2,129.9 Wh, mean 414 W (127 of 18,125 UPS readings failed); peak video memory 6.1 GB, lowest available RAM
+  24.3 GB, swap unchanged at 6.0 GB. 38 waits for the scroll fix (decisions 54); 44 keeps its 1080 render.
+- **Checked:** `.venv/bin/python -I scripts/m6_sheets.py` (new) → a sheet per shot, `review/m6/<shot>.jpg` (eight frames,
+  each over the approved preview's same frame), `review/m6/finals.jpg` (every middle frame) and `review/m6/finals.csv`.
+  - Brightness: every shot within 0.1 to 2.2 levels of its preview, all a little darker (37 the most).
+  - Motion: each shot's frame-to-frame change follows its preview's (correlation 0.997 to 1.000 over 17 shots, the final never
+    more than 1 level above the preview on any frame), so the jumps in the table are the shots' own cuts and moves (21, 42), not
+    flicker or fireflies.
+  - Green only where the probe is: 6, 17, 19, 24, 40, 41, 45, 46, 48 and 53 (at most 7.5% of the frame, in 46's close-up; the
+    LED and its light, as on 24's envelope).
+  - 1:1 crops of eight shots (`review/m6/finals_crops.jpg`): the lettering, the fur, the switchboard's metal and the
+    typewriter's page clean and sharp, no smearing from the denoiser.
+  - All sheets viewed.
+- **The cut picks them up:** `assets/gen/blender/m6` is first in `scripts/m3_cut.py`'s list of motion folders, so the staging
+  (`scripts/m5_stage.py`) takes the 32 finals; checked by listing every shot's source: 38 still comes from its preview,
+  44 from `scratch/livetest/motion44`, the hybrids and her shots from their M4 composites.
