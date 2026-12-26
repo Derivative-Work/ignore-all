@@ -740,3 +740,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   brighter lipstick red. (2) The draft's words are approved, with one thing left to settle: they say "in real time", and
   20a now pauses the recording, zooms it and circles on it (decisions 57).
 - **Done:** production log 143 (the rings); the question about "in real time" to the human.
+
+## 62. 2026-12-26 — The card's wording, room for it; the TV's picture before 22's render
+
+- **Said:** "Do 1 and 2 so I can see what will actually be on the owner's TV before you start on3"
+- **On:** the three questions after production log 143: (1) "paused once and enlarged" in place of "in real time" on the
+  honest card, (2) 20a reframed to leave room for the card (`review/m6/n59_card_room_mockup.jpg`), (3) Codex re-rendering
+  22 to open on the owner's TV.
+- **Read as:** (1) and (2) approved: the card's words are now the human's draft with "paused once and enlarged". (3) waits
+  until the human has seen the picture the TV will hold.
+- **Done:** production log 144.

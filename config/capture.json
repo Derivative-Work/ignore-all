@@ -37,13 +37,28 @@
       "Verse 2|2",
       11
      ],
-     "edge": "end",
-     "offset_s": 1.0
+     "edge": "start",
+     "offset_s": 0.12
     },
     "box": [
-     860,
-     520,
-     900
+     323,
+     347,
+     1490
+    ]
+   },
+   {
+    "at": {
+     "word": [
+      "Verse 2|2",
+      11
+     ],
+     "edge": "end",
+     "offset_s": 0.8
+    },
+    "box": [
+     330,
+     350,
+     1480
     ]
    },
    {
@@ -56,9 +71,9 @@
      "offset_s": 0.2
     },
     "box": [
-     1200,
-     650,
-     640
+     967,
+     611,
+     873
     ]
    },
    {
@@ -71,9 +86,9 @@
      "offset_s": -0.1
     },
     "box": [
-     1190,
-     652,
-     632
+     963,
+     612,
+     871
     ]
    },
    {
@@ -86,9 +101,9 @@
      "offset_s": 0.25
     },
     "box": [
-     1170,
-     652,
-     630
+     957,
+     612,
+     870
     ]
    },
    {
@@ -101,9 +116,9 @@
      "offset_s": -0.1
     },
     "box": [
-     1176,
-     653,
-     622
+     962,
+     612,
+     869
     ]
    },
    {
@@ -116,9 +131,9 @@
      "offset_s": 0.25
     },
     "box": [
-     1262,
-     655,
-     618
+     985,
+     613,
+     866
     ]
    },
    {
@@ -130,9 +145,9 @@
      "edge": "end"
     },
     "box": [
-     1272,
-     658,
-     600
+     990,
+     614,
+     862
     ]
    },
    {
@@ -145,22 +160,26 @@
      "offset_s": 0.9
     },
     "box": [
-     1150,
-     590,
-     820
+     930,
+     560,
+     960
+    ]
+   },
+   {
+    "at": "fade",
+    "box": [
+     925,
+     556,
+     966
     ]
    },
    {
     "at": "end",
-    "box": [
-     1140,
-     588,
-     840
-    ]
+    "box": "tv"
    }
   ],
   "sharpen": 0.35,
-  "_why": "Human interventions 59: zoom and pan, and the apps picked out as the line names them: Mail on \"mail\", Messages on \"group\", Safari and Chrome together on \"every\" (\"every tab you left behind\"). Human interventions 61: circled in red, not a spotlight. The red is the palette's lipstick (#c8142b): the honest card's band is oxblood (#7c0f1d), too dark to read on the recording's dark grey. Each ring is drawn on like a marker over draw_frames, from start_deg round sweep degrees (past the start, as a hand overshoots), its radius wobbling by wobble (seeded from config/seeds.json main), width output pixels whatever the zoom; the rings stay, so all four apps are ringed by \"behind\", and fade over off_frames from the end of \"behind\", as the list scrolls. The boxes: from the tube's handover on to the guide and the warning, then in to the first item's list of apps (3x, slightly soft), drifting toward each ringed app, then out to the dialog for the scroll and the OKs.",
+  "_why": "Human interventions 59: zoom and pan, and the apps picked out as the line names them: Mail on \"mail\", Messages on \"group\", Safari and Chrome together on \"every\" (\"every tab you left behind\"). Human interventions 61: circled in red, not a spotlight. The red is the palette's lipstick (#c8142b): the honest card's band is oxblood (#7c0f1d), too dark to read on the recording's dark grey. Each ring is drawn on like a marker over draw_frames, from start_deg round sweep degrees (past the start, as a hand overshoots), its radius wobbling by wobble (seeded from config/seeds.json main), width output pixels whatever the zoom; the rings stay, so all four apps are ringed by \"behind\", and fade over off_frames from the end of \"behind\", as the list scrolls. The boxes (human interventions 62, room for the honest card, top left, 600 px): from the tube's handover out to 1.3x, the guide and the warning right of the card (the card over Skydive's own window; the frame stops above the dock at the recording's y 1192), then in to the first item's list of apps at 2.2x (the card over System Settings' sidebar), drifting toward each ringed app, then out to the dialog for the scroll and the OKs, then onto the TV's picture.",
   "circles": [
    {
     "what": "Mail",
@@ -226,6 +245,13 @@
    "sweep": 385,
    "start_deg": 205,
    "wobble": 0.045
+  },
+  "to_tv": {
+   "frames": 16,
+   "height": 0.9,
+   "surround": 0.22,
+   "corner": 0.09,
+   "_why": "Human interventions 60: the recording fades to grey and freezes on the owner's TV in 22. Over 20a's last 16 frames the view moves onto the part of the recording the TV shows (tv22 region, 4:3, framed at 0.9 of the frame's height, where 22 opens), its colour gives way to the TV's black and white (tv22 black and white), and what lies outside it dims to surround, behind a rounded edge like the glass's (corner, a share of the region's height). The recording runs to the last frame; 22's TV holds that frame."
   }
  },
  "tv22": {
@@ -277,6 +303,6 @@
   "black": 30,
   "white": 185,
   "dark_skip": 30,
-  "_why": "22's camera is still (under 0.25 px over its length), so one outline serves: the owner's TV screen read off its static, the sides fitted by eye to the glass (the left and right edges upright, the top and bottom converging), the corners rounded and the knob on its left side cut out (scratch/capture20a/). Region: the 4:3 part of the recording the TV shows, the dialog and the Settings window round it (wider, it took in the Mac's photo wallpaper, which reads as static in black and white). The pull-back runs from 22's first frame to \"screen\" (\"The person at this screen\"), 2.1 s, from a 2.5x zoom on the TV, the recording shrinking from full frame into the screen as the room zooms out with it (both in the room's own coordinates), a half-frame shutter and turning black and white, like the club's TV in 5, 6 and 35. The TV keeps the recording, through Allow (2:17.7), to the end of \"for.\" (\"...who I'm working for.\"), then rolls to the static it has now. black and white: the tube's levels in sRGB; dark_skip: pixels darker than this in 22's own frame are the owner's shoulder over the screen's corner and are left alone."
+  "_why": "Superseded by decisions 57 for the pull-back; kept for its region and levels, which 20a's fade to grey and 22's frozen frame use. 22's camera is still (under 0.25 px over its length), so one outline serves: the owner's TV screen read off its static, the sides fitted by eye to the glass (the left and right edges upright, the top and bottom converging), the corners rounded and the knob on its left side cut out (scratch/capture20a/). Region: the 4:3 part of the recording the TV shows, the dialog and the Settings window round it (wider, it took in the Mac's photo wallpaper, which reads as static in black and white). The pull-back runs from 22's first frame to \"screen\" (\"The person at this screen\"), 2.1 s, from a 2.5x zoom on the TV, the recording shrinking from full frame into the screen as the room zooms out with it (both in the room's own coordinates), a half-frame shutter and turning black and white, like the club's TV in 5, 6 and 35. The TV keeps the recording, through Allow (2:17.7), to the end of \"for.\" (\"...who I'm working for.\"), then rolls to the static it has now. black and white: the tube's levels in sRGB; dark_skip: pixels darker than this in 22's own frame are the owner's shoulder over the screen's corner and are left alone."
  }
 }

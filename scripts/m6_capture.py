@@ -159,9 +159,18 @@ def box_keys():
     hb, hv = handover_box()
     keys = []
     for k in F20A["boxes"]:
-        e = s0 if k["at"] == "start" else s1 if k["at"] == "end" else anchor(k["at"])
-        keys.append((e, hb if k["box"] == "handover" else k["box"]))
+        at = k["at"]
+        e = s0 if at == "start" else s1 - 1 if at == "end" else s1 - 1 - F20A["to_tv"]["frames"] if at == "fade" else anchor(at)
+        keys.append((e, hb if k["box"] == "handover" else tv_box() if k["box"] == "tv" else k["box"]))
     return keys, hv
+
+
+def tv_box():
+    """The view [x, y, w] with the owner's TV's picture (tv22 region, 4:3) at to_tv height of the frame, centred."""
+    x, y, w = CFG["tv22"]["region"]
+    h = w * 3 / 4
+    s = F20A["to_tv"]["height"] * H / h
+    return [x - (W / s - w) / 2, y - (H / s - h) / 2, W / s]
 
 
 def box_at(e):
@@ -245,9 +254,36 @@ def full_frame(e, box=None):
     return draw_circles(img, e, box)
 
 
+def to_tv(img, e, box):
+    """20a's last frames: the colour gives way to the TV's black and white, the view outside its picture dims."""
+    s1 = SHOT["20a"]["start_frame"] + SHOT["20a"]["frames"] - 1
+    tt = F20A["to_tv"]
+    t = smooth((e - (s1 - tt["frames"])) / tt["frames"])
+    if t <= 0:
+        return img
+    x, y, w = box
+    sc = W / w
+    rx, ry, rw = CFG["tv22"]["region"]
+    rh = rw * 3 / 4
+    x0, y0, x1, y1 = (rx - x) * sc, (ry - y) * sc, (rx + rw - x) * sc, (ry + rh - y) * sc
+    r = tt["corner"] * (y1 - y0)
+    m = np.zeros((H, W), np.float32)
+    cv2.rectangle(m, (int(x0 + r), int(y0)), (int(x1 - r), int(y1)), 1, -1)
+    cv2.rectangle(m, (int(x0), int(y0 + r)), (int(x1), int(y1 - r)), 1, -1)
+    for cx, cy in ((x0 + r, y0 + r), (x1 - r, y0 + r), (x0 + r, y1 - r), (x1 - r, y1 - r)):
+        cv2.circle(m, (int(cx), int(cy)), int(r), 1, -1)
+    m = cv2.GaussianBlur(m, (0, 0), 4)
+    grey = tv_look(img).astype(np.float32)
+    out = img.astype(np.float32) * (1 - t) + grey * t
+    dim = 1 - t * (1 - tt["surround"]) * (1 - m)
+    return (out * dim[..., None]).round().clip(0, 255).astype(np.uint8)
+
+
 def do_full20a(f):
-    s0 = SHOT["20a"]["start_frame"]
-    cv2.imwrite(str(out_dir("full20a") / f"20a_{f:03d}.png"), full_frame(s0 + f - 1), [cv2.IMWRITE_PNG_COMPRESSION, 1])
+    e = SHOT["20a"]["start_frame"] + f - 1
+    box = box_at(e)
+    img = to_tv(full_frame(e, box), e, box)
+    cv2.imwrite(str(out_dir("full20a") / f"20a_{f:03d}.png"), img, [cv2.IMWRITE_PNG_COMPRESSION, 1])
 
 
 # ------------------------------------------------------------------------------------------------------- tv20
