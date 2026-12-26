@@ -1,0 +1,52 @@
+== 2026-12-26T13:18:56-05:00 start (rc2)
+Mem:            38Gi       4.2Gi        13Gi       193Mi        21Gi        34Gi
+/dev/vda2      1007G  866G   99G  90% /
+ 13:18:56 up 17 days,  3:20,  3 users,  load average: 0.34, 0.28, 1.18
+ 51   438 f  M6: the Hypnotist, take m4_51_720p_gated_s102 through SeedVR2, over the set at 1080  (438 in assets/gen/m6/comp/m4_51_720p_gated_s102)
+ 20    34 f  M6: the creator's screen recording, composited (scripts/m6_capture.py)  (34 in assets/gen/m6/capture/20)
+20a   356 f  M6: the creator's screen recording, composited (scripts/m6_capture.py)  (356 in assets/gen/m6/capture/20a)
+ 22   382 f  M6: the creator's screen recording, composited (scripts/m6_capture.py)  (382 in assets/gen/m6/capture/22)
+ 51   438 f  M6: the Hypnotist, take m4_51_720p_gated_s102 through SeedVR2, over the set at 1080  (438 in assets/gen/m6/comp/m4_51_720p_gated_s102)
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+== 2026-12-26T14:52:38-05:00 renders/final/ignore-all_1080p_rc2.mp4 rendered in 5614 s at concurrency 6
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+== 2026-12-26T16:24:15-05:00 review/m6/final_rc2_ids.mp4 rendered in 5497 s
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 1800114591 Dec 26 14:52 renders/final/ignore-all_1080p_rc2.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub     903218 Dec 26 16:25 review/m6/final_rc2.jpg
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 1436038899 Dec 26 16:24 review/m6/final_rc2_ids.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub   29418946 Dec 26 16:24 review/m6/final_rc2_ids_small.mp4
+codec_name=h264 width=1920 height=1080 pix_fmt=yuv420p color_space=bt709 color_primaries=bt709 r_frame_rate=24/1 bit_rate=37021384 codec_name=aac sample_rate=48000 r_frame_rate=0/0 bit_rate=317374 duration=385.643000     I:         -14.5 LUFS     LRA:         6.2 LU 

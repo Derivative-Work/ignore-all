@@ -12,7 +12,7 @@ work waits until it is idle (`CLAUDE.md`, memory plan).
 | M3 | **Gate passed** 2026-12-22 (human interventions 20; decisions 29). Every set and every probe shot is built and approved; the words for the seven places are in (decisions 24; production log 39 to 53). Left before M4's plates (decisions 29): the fixes the gate's questions named, 21's tabs as the verse's list, the club's TV in static once the probe has left it, 44 held to "files" with 45 retimed, and the band playing wherever it is seen (human interventions 21) | The Blender sets and props, and the probe's shots with its LED on the Volunteer's voice (Codex, GPT-6.3 Astra); a preview and contact sheet for each | Passed 2026-12-22 (human interventions 20) | Blender |
 | M4 | **Gate passed** 2026-12-25 (human interventions 50; production log 54 to 125; decisions 37 to 48; human interventions 40 to 50): her eleven shots, her figure whole from wider masks and Codex's mattes; 51 in four cuts; 3, 22, 25, 35 and 51f carried by motion; 29 from her own face; 44's level hold; the new tangerines; 51f over a plate of the room. Nine looks at the gate (human interventions 40 to 49), each in the cut `review/m4/m4_cut.mp4`. Carried to M5's gate: questions 47 to 51 | The generated performer and crowd shots over the sets' plates, four takes each, every prompt and seed logged | Pick takes | ComfyUI |
 | M5 | **Gate passed** 2026-12-25 (human interventions 53; production log 126 to 131; decisions 49 to 52): the animatic, every fact card checked against saved pages (`docs/sources.md`); the cards placed shot by shot and 17, 18, 37, 45 and 46 reframed by Codex (human interventions 51); the audit prompt and the live test's plan and upload (`docs/audit_prompt.md`, `docs/live_test.md`, `edit/livetest/`). Questions 47 to 51 go on to M6's gate | The animatic: every shot at half size with the edit's sound, each shot named under the picture; every fact card's source checked | Passed 2026-12-25 (human interventions 53) | No |
-| M6 | **Started** 2026-12-25 (human interventions 53). **rc1 for review** 2026-12-26 (production log 140): `renders/final/ignore-all_1080p_rc1.mp4`, labelled `review/m6/final_rc1_ids.mp4` (sent: `final_rc1_ids_small.mp4`); questions 47 to 51 and 65 to 69. **Since rc1:** 51's hand (production log 142); Skydive's set-up in 20, 20a and 22 (question 70; production logs 143 to 147); rc2 next | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
+| M6 | **Started** 2026-12-25 (human interventions 53). **rc1 for review** 2026-12-26 (production log 140): `renders/final/ignore-all_1080p_rc1.mp4`, labelled `review/m6/final_rc1_ids.mp4` (sent: `final_rc1_ids_small.mp4`); questions 47 to 51 and 65 to 69. **Since rc1:** 51's hand (production log 142); Skydive's set-up in 20, 20a and 22 (question 70; production logs 143 to 147). **rc2 for review** 2026-12-26 (production log 148): `renders/final/ignore-all_1080p_rc2.mp4`, labelled `review/m6/final_rc2_ids.mp4` (sent: `final_rc2_ids_small.mp4`); against rc1 only 20, 20a, 22 and 51 changed | Finals, captions and an SRT, the thumbnail, end cards and credits | Approve the finals | Blender |
 | M7 | — | The fact check and conflict-of-interest audit by other labs' models, from the brief's checklist | Run the audits; resolve every flag | No |
 | Live test | — (decisions 29) | No test cut: the blacklight card (44) is the test, in the final video. Shots 57 and 58 cut in from the recordings, checked for private information | Upload privately, run a variety of agents, record them | No |
 | Release | — | v1.0 staged; METADATA.md (the description opens with the advisory), README, release notes | The human asks for the push and the draft release, makes the repository public, uploads | No |
@@ -299,15 +299,18 @@ once Sugar Push's current step is done. **The first candidate, rc1** (production
 `review/m6/final_rc1_ids.mp4`; the copy sent is `review/m6/final_rc1_ids_small.mp4` (1280x800, 28 MiB). Every shot comes from
 its 1080 source: the Blender finals, and her twelve shots and the nineteen hybrids through SeedVR2 (decisions 55). In sync
 to the sample; −14.5 LUFS with a true peak of −1.0 dBTP (the edit's sound, unchanged); tagged BT.709. 57 is still the
-stand-in card, silent, until the live test's recordings.
+stand-in card, silent, until the live test's recordings. **The second candidate, rc2** (production log 148):
+`renders/final/ignore-all_1080p_rc2.mp4` and `review/m6/final_rc2_ids.mp4` (sent: `final_rc2_ids_small.mp4`, 28 MiB), with
+51's hand mended and Skydive's set-up in 20, 20a and 22. Frame by frame against rc1, nothing else changed; the same
+loudness, sync and tags.
 
-Still open from M4: 47 to 51, to be seen again in rc1 (edit times; the labelled copy names each shot and frame):
+Still open from M4: 47 to 51, to be seen again in rc1, and now rc2 (edit times; the labelled copy names each shot and frame):
 - 47: 25 (2:36.0 to 2:41.2) and 51's crowd cuts (4:54.6 to 5:12.8).
 - 48: 15b (1:18.5 to 1:25.0).
 - 49: 14 (1:11.2), 15a (1:25.0), 33 (3:06.7) and 35 (3:21.6).
 - 50: 33, frames 46 to 52. At 1080 the glint is weaker than in the approved M4 take: 142 mint pixels over frames 44 to
   54 against 213, the brightest frame 43 against 49.
-- 51: 22's frames 97, 193 and 289 (22 starts at 2:12.8), and the keys of 5, 15b, 25 and 35.
+- 51: 22's frames 97, 193 and 289 (22 starts at 2:12.8; in rc2 frame 97 has the recording on the TV), and the keys of 5, 15b, 25 and 35.
 
 
 65. **The Shorts** (1080x1920, each one unbroken stretch of the edit with its own sound, as the series does). Proposed:

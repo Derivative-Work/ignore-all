@@ -133,20 +133,20 @@
    "source_frames": 102
   },
   "20": {
-   "source": "assets/gen/blender/m6/20",
-   "what": "M6 final (Blender), 1920x1080",
-   "frames": 178,
-   "source_frames": 178
+   "source": "assets/gen/m6/capture/20",
+   "what": "M6: the creator's screen recording, composited (scripts/m6_capture.py)",
+   "frames": 34,
+   "source_frames": 34
   },
-  "21": {
-   "source": "assets/gen/blender/m6/21",
-   "what": "M6 final (Blender), 1920x1080",
-   "frames": 212,
-   "source_frames": 212
+  "20a": {
+   "source": "assets/gen/m6/capture/20a",
+   "what": "M6: the creator's screen recording, composited (scripts/m6_capture.py)",
+   "frames": 356,
+   "source_frames": 356
   },
   "22": {
-   "source": "assets/gen/m6/hybrid/22/s103-carry",
-   "what": "M6 hybrid, take s103-carry: Codex's room at 1080, the people through SeedVR2",
+   "source": "assets/gen/m6/capture/22",
+   "what": "M6: the creator's screen recording, composited (scripts/m6_capture.py)",
    "frames": 382,
    "source_frames": 382
   },

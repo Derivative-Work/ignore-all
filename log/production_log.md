@@ -4558,3 +4558,35 @@ Human interventions 60, 62, 64; decisions 57, 59.
   scripts/m5_stage.py --hd 20a 22`; `npx remotion render Final review/m6/n66_tv22_preview.mp4 --frames=3100-3420
   --crf=18 --color-space=bt709 --concurrency=4`, then `ffmpeg ... -b:v 10M` → `review/m6/n66_tv22_preview_send.mp4`
   (sent). Contact sheet `review/m6/22_capture.jpg`.
+
+## 148. 2026-12-26 — The second release candidate, checked: Skydive's set-up and 51's hand (CPU)
+
+Production logs 140, 142, 145 to 147; human interventions 66.
+
+- **Render:** `nice -n 5 scripts/m6_final.sh rc2 6`, 13:19 to 16:25, exit 0. The staging took 20, 20a and 22 from
+  `assets/gen/m6/capture/` and 51 from `assets/gen/m6/comp/m4_51_720p_gated_s102` (production log 142), every other shot
+  from the same source as rc1; `timing/m5_sources.json` rewritten by the staging, as with rc1.
+  - `renders/final/ignore-all_1080p_rc2.mp4`: 5,614 s at concurrency 6. 9,255 frames, as the timing map has; 1920x1080
+    H.264 (37.0 Mbit/s), yuv420p, tagged BT.709; AAC 48 kHz 317 kbit/s; 385.643 s (the picture 385.625 s); 1,800 MB.
+  - `review/m6/final_rc2_ids.mp4` (EditIds, 1920x1200 from the half-size staging): 5,497 s. `review/m6/final_rc2.jpg`,
+    48 frames. `review/m6/final_rc2_ids_small.mp4`, 1280x800 at 521 kbit/s: 28.1 MiB (sent).
+  - Memory: lowest available 13.9 GB (14:52, the encode), peak load 19.1 (`log/render_logs/m6_final_rc2_mem.log`).
+    Swap rose from 7.4 GB to 23.4 GB between 13:38 and 13:51, while the human installed the live test's local models,
+    and was 8.1 GB at the end; the render was not affected. Not on the GPU (`nvidia-smi`: the desktop's two programs
+    only). `log/render_logs/m6_final_rc2.out` (Remotion's zod warning, harmless as before).
+- **Sound:** −14.5 LUFS integrated, true peak −1.0 dBTP, LRA 6.2 LU (ffmpeg's ebur128 with true peak), as rc1.
+- **Sync:** `.venv/bin/python -I scripts/av_check.py renders/final/ignore-all_1080p_rc2.mp4 0 9255 1 2 5 20 75 150 240 320 330`:
+  lag 0.000 ms at every point, level within 0.03 dB, correlation at least 0.9996.
+- **Against rc1:** `.venv/bin/python -I scripts/rc_diff.py renders/final/ignore-all_1080p_rc1.mp4
+  renders/final/ignore-all_1080p_rc2.mp4` (new: both decoded to 192x108 grey, the mean absolute difference per frame,
+  grouped by the timing map's shots). Only four shots changed by more than half a level: 20 (mean 51.9), 20a
+  (66.8), 22 (13.9) and 51 (0.44, at most 3.7, around its frames 261 to 265, the hand). Everywhere else at most 0.43, the
+  encoder's noise. 22 differs to its end because the Skydive card ("Skydive streams the whole desktop …") is on it now:
+  rc1 had it over 20 and 21, and production log 143 moved it to 22 (2.3 s to 14.3 s in); seen side by side at 22's frame
+  300, the card is the only change.
+- **Viewed:** the sheet; 30 frames at full size from 1:56.5 to 2:19.5 (edit frames 2796 to 3348): 19's last frame, the
+  push into the blind and its snap at 2824, 20a from Skydive's own window with the card, the cut at 123.0 s, the three
+  red rings at the hold, the scroll on to the fade, the recording bent onto 22's glass (3175 to 3186), 22's frame 1 equal
+  to it, the pull back to the room, the card, and the TV's roll to snow at 3340 to 3348. As the previews the human
+  approved (human interventions 63 to 66). Question 51's frame 97 of 22 now has the recording on the TV.
+- **Next:** the M6 gate with rc2: questions 47 to 51 and 65 to 69 to the human.
