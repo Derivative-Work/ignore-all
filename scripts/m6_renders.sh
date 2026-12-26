@@ -16,6 +16,8 @@
 #   scripts/m6_renders.sh tv              # tvwhite tvblack tvuv in m6/20_tv
 #   TEST=1 scripts/m6_renders.sh blind    # 1,12,24,28,30,32 at 640x360, 16 spp
 #   scripts/m6_renders.sh blind           # 34 straight RGBA frames in m6/20_blind/rgba
+#   TEST=1 scripts/m6_renders.sh tv22white  # 1,7,30,61,100 at 640x360, 16 spp
+#   scripts/m6_renders.sh tv22              # tv22white tv22black tv22uv, outside all
 # The original 178-frame 20 is retained in --list for the M5 comparison.
 # Its finals are read-only. The current 20 uses blind. Both blind and tv are outside all.
 # "all" remains pure shots. --list-plates lists the separate plate group.
@@ -100,6 +102,10 @@ recipe[tvwhite]="95 backstage 640x360 16 128 screen=white"
 recipe[tvblack]="95 backstage 640x360 16 128 screen=black"
 recipe[tvuv]="95 backstage 640x360 1 1 screen=uv"
 recipe[blind]="34 backstage 640x360 16 128 reveal=alpha"
+tv22=(tv22white tv22black tv22uv)
+recipe[tv22white]="160 club_tv_open 640x360 16 128 camera=open screen=white"
+recipe[tv22black]="160 club_tv_open 640x360 16 128 camera=open screen=black"
+recipe[tv22uv]="160 club_tv_open 640x360 1 1 camera=open screen=uv"
 known() { [[ $1 =~ ^[a-z0-9]+$ && -n ${recipe[$1]:-} ]]; }
 IFS=, read -ra skipped <<< "${SKIP:-}"
 for id in "${skipped[@]}"; do
@@ -111,6 +117,7 @@ jobs=()
 for arg in "$@"; do
     if [[ $arg == all ]]; then jobs+=("${all[@]}"); continue; fi
     if [[ $arg == tv ]]; then jobs+=("${tv[@]}"); continue; fi
+    if [[ $arg == tv22 ]]; then jobs+=("${tv22[@]}"); continue; fi
     if [[ $arg == plates ]]; then jobs+=("${plates[@]}"); continue; fi
     id=${arg#s}
     known "$id" || die "Unknown job: $arg"
@@ -162,7 +169,9 @@ job() {
     else
         read -r last script size samples final options <<< "${recipe[$id]}"
         ranges=1:$last
-        if [[ $id == tv* ]]; then
+        if [[ $id == tv22* ]]; then
+            shot=22 dest=22_tv/${id#tv22}
+        elif [[ $id == tv* ]]; then
             shot=20 dest=20_tv/${id#tv}
         elif [[ $id == blind ]]; then
             shot=20 dest=20_blind/rgba
@@ -175,7 +184,7 @@ job() {
     if [[ $mode != m6check ]]; then size=${RES:-1920x1080}; samples=${SPP:-$final}; fi
     if [[ $mode == m6test && ( $id == tv* || $id == blind ) ]]; then
         size=640x360 samples=16
-        if [[ $id == tvuv ]]; then samples=1; fi
+        if [[ $id == tvuv || $id == tv22uv ]]; then samples=1; fi
     fi
     case $mode in
         m6)      dir=${OUT:-assets/gen/blender/m6}/$dest
@@ -186,7 +195,8 @@ job() {
         m6test)  dir=${OUT:-scratch/m6test}/$id; IFS=, read -ra frames <<< "${FRAMES:-$first,$mid,$last}";;
     esac
     if [[ $mode == m6test && $id == tv* && -z ${FRAMES:-} ]]; then
-        frames=(1 31 60 89 95)
+        if [[ $id == tv22* ]]; then frames=(1 7 30 61 100)
+        else frames=(1 31 60 89 95); fi
     fi
     if [[ $mode == m6test && $id == blind && -z ${FRAMES:-} ]]; then
         frames=(1 12 24 28 30 32)

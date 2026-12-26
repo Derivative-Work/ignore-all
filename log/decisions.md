@@ -1032,3 +1032,21 @@ Human interventions 60, 61; production log 143. Changes decisions 56 where it sa
 - **The card from 0.3 s into 20a** (was 0.8 s), so it covers YouTube's logo as the blind clears.
 - **22** is unchanged by this: it still opens on the owner's TV holding 20a's last picture (decisions 57). Codex m6_04
   waits for the human, as before.
+
+## 59. 2026-12-26 — 20a ends on 22's own glass; the TV's picture from the passes (agent)
+
+- **The join.** 22's first frame (Codex m6_04) sees the owner's TV at an angle, its glass 90% of the frame's height but
+  narrow, the picture foreshortened and curved. A flat 4:3 window (production log 144's stand-in) can't meet it: a
+  dissolve between the two shows the warning's text twice. So 20a's last 16 frames bend the recording onto 22's frame-1
+  glass, the sampling moving from the flat view to the uv pass's mapping (and, off the glass, its best homography), and
+  everything off the glass goes to black (the stand-in dimmed it to 0.22; bent, that showed a skewed trapezoid of the
+  recording with a black gap). 20a's last frame is 22's frame 1, pixel for pixel; 22 then dissolves the set in around the
+  glass over 7 frames. The cost: the picture shrinks about 2.2 times and tilts in 0.67 s, one larger move where the
+  stand-in made a small one.
+- **The picture's level.** The white pass (the raster at 1, 12 times the snow's mean) clips to 255 on the glass, so it
+  gives no level there; the picture is the black pass plus 0.6 of full white at the recording's signal (its luminance to
+  the 0.77, as before), with the tube's corner falloff from `gr_club_tv.snow()`. Off the glass, the white pass still
+  gives the TV's light on the bezel and table, at the picture's mean.
+- **The owner** is carried from 22's approved composite by the cameras' homography (the same eye, so exact at every
+  depth), inside his Blender mask grown 4 px; the room comes from the passes where the zoom is past 1.6x and crosses to
+  the carried composite by 1.15x. From frame 61 the composite stands, only the glass replaced.

@@ -132,20 +132,41 @@
   "to_tv": {
    "frames": 16,
    "height": 0.9,
-   "surround": 0.22,
+   "surround": 0.0,
    "corner": 0.09,
    "_why": "Human interventions 60: the recording fades to grey and freezes on the owner's TV in 22. Over 20a's last 16 frames the view moves onto the part of the recording the TV shows (tv22 region, 4:3, framed at 0.9 of the frame's height, where 22 opens), its colour gives way to the TV's black and white (tv22 black and white), and what lies outside it dims to surround, behind a rounded edge like the glass's (corner, a share of the region's height). The recording runs to the last frame; 22's TV holds that frame."
   }
  },
  "tv22": {
+  "passes": "assets/gen/blender/m6/22_tv",
+  "src": "assets/gen/m6/hybrid/22/s103-carry",
+  "people": "assets/gen/blender/m4/hybrid/22/people",
+  "out": "assets/gen/m6/capture/22",
   "region": [
    1150,
    515,
    760
   ],
+  "gain": 0.6,
   "black": 30,
   "white": 185,
-  "_why": "The owner's TV in 22 (decisions 57): region, the 4:3 part of the recording it shows ([x, y, width] in the recording's pixels: the warning's dialog and System Settings round it; wider, it took in the Mac's photo wallpaper, which reads as static in black and white); black and white, its levels in sRGB, placeholders until Codex renders 22's screen. 20a's fade to grey ends on this picture and 22's TV holds it. (Production log 143's 2D pull-back out of the TV, set aside for a render, is in git history.)"
+  "new_until": 61,
+  "room_blend": [
+   1.15,
+   1.6
+  ],
+  "people_grow": 4,
+  "people_feather": 2.5,
+  "dissolve_frames": 7,
+  "off": {
+   "word": [
+    "Verse 2|4",
+    9
+   ],
+   "edge": "end"
+  },
+  "roll_frames": 5,
+  "_why": "The owner's TV in 22 (decisions 57; human interventions 60), from Codex m6_04's passes. region: the recording's [x, y, width] the glass shows across its whole u range, at the face's own proportions (the warning's dialog and System Settings round it; wider, it took in the Mac's photo wallpaper, which reads as static in black and white). gain: the picture's full white as a share of the white pass (the white pass is the raster at 1, 12 times the snow's mean). black and white: stand-in levels for 20a's fade, used only until the passes exist. new_until: the first frame of the old camera; before it the room comes from the passes where the zoom is past room_blend (from 1.15x to 1.6x it crosses to the composite, carried) and the owner from the composite by the cameras' homography, his mask grown people_grow px and feathered. dissolve_frames: 22 opens by dissolving out of 20a's last frame. off: the TV keeps the picture to the end of \"for.\", then rolls back to its snow over roll_frames."
  },
  "segments": [
   {

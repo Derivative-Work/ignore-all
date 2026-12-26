@@ -208,7 +208,10 @@ def reverse(opts,s):
     def pose(view,f):
         sc.frame_set(f)
         gr_band.perform(band,view,f)
-        sc.camera=renderer.camera(view,f)
+        if s=='22' and 'screen' in opts:
+            sc.camera=renderer.camera(view,f,opening=opts.get('camera')=='open',screen=opts['screen'])
+        else:
+            sc.camera=renderer.camera(view,f)
         if s=='32' and sc.view_layers[0].material_override:
             for obj in stage.dishes.children_recursive:obj.pass_index=43 if f>=stage.GRIP else 0
         bpy.context.view_layer.update()

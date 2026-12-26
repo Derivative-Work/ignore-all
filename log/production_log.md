@@ -4524,3 +4524,37 @@ Human interventions 65 (and 64: the reveal, the snap and the card's words "cut o
   --hd 20a`; `npx remotion render Final review/m6/n65_hold_preview.mp4 --frames=2930-3186 --crf=18 --color-space=bt709
   --concurrency=2` (beside Codex m6_04 on the GPU, at nice 15), then `ffmpeg ... -b:v 10M` →
   `review/m6/n65_hold_preview_send.mp4` (sent).
+
+## 147. 2026-12-26 — 22 opens on the owner's TV (Codex m6_04); 20a ends on its glass; the TV holds the picture to "for." (GPU, CPU)
+
+Human interventions 60, 62, 64; decisions 57, 59.
+
+- **Codex m6_04** (`log/prompts/codex/m6_04_tv22_open.md`, its opening lines brought up to date after m6_05; run by
+  `scratch/codex/run_m6_04.sh`, resuming the club session at xhigh; answer `log/codex/m6_04_tv22_open_answer.md`):
+  `blender/club_probe.py` and `blender/lib/gr_club_probe.py` (view 22's opening: the same eye as `over_shoulder` every
+  frame, aim and lens eased from the TV's glass at 90% of the frame's height, 136.5 mm, held to frame 7, to the old
+  camera at 61, 42.2 mm), `blender/lib/gr_club_tv.py` (`tune(..., variant=white|black|uv)`),
+  `blender/lib/gr_hybrid_scenes.py`, the new `blender/club_tv_open.py`, and the job group `tv22` in
+  `scripts/m6_renders.sh` → `assets/gen/blender/m6/22_tv/{white,black,uv}/22_001..160.png` (white and black at 128
+  samples in club_hybrid's view-22 look; uv linear 16-bit) and `cameras.json` (both cameras, frames 1 to 61). Frame 100's
+  black pass against the M4 beauty outside the screen: 0.125/255 mean, 2/255 at the 99th percentile. Tests, the three
+  passes, one resumed render and 18 uv frames re-rendered for stray background pixels: 1,988 s of GPU, 83.7 Wh GPU,
+  189.3 Wh UPS; peak 4.6 GB RAM, 4.5 GB VRAM (`log/render_logs/codex_m6*22*`). Sheet `review/m6/22_tv.jpg`. Checked: the
+  diff touches view 22's camera, the TV's variants and the job group only; no process, network or file removal (the one
+  `remove` is a Blender camera datablock); nothing written under `assets/gen/blender/m4/`; the recording not opened.
+- **`scripts/m6_capture.py tv22`** (`config/capture.json` tv22, rewritten): the TV's glass through the uv pass shows the
+  recording's frame 462 (20a's last) over tv22 region at the face's own proportions, between the black pass and 0.6 of
+  white, with the tube's corner falloff; frames 1 to 60 build the room from the passes (past 1.6x zoom) or the carried
+  composite (below 1.15x), the owner carried by the cameras' homography inside his grown mask; from 61, 22's composite
+  with the glass replaced; frames 1 to 7 dissolve out of 20a's last frame; from the end of "for." (frame 154) a 5-frame
+  roll back to the snow, then the composite as it was. Checked: the homography maps the new glass's centre to the old
+  TV's (963, 808); frames 61 and 62 meet.
+- **20a's last 16 frames** (`to_tv`): bent onto 22's frame-1 glass and its levels, off the glass to black (`surround`
+  0.0, was 0.22); the zoom's end box the flat fit to that glass ([649.1, 300.6, 1811.1]). Production log 146's last 17
+  frames moved to `archive/m6/capture_r146_end/` (README); two tries in `scratch/tmp/` (the room seen faintly round the
+  glass; the bent recording at 0.22 round it).
+- Runs: `scripts/capped.sh 14 nice -n 10 .venv/bin/python -I scripts/m6_capture.py full20a --frames 340:356 --jobs 4`
+  (peak 1.3 GB); `... tv22 --jobs 4` (peak 1.6 GB) → `assets/gen/m6/capture/22/` (382 frames); `.venv/bin/python -I
+  scripts/m5_stage.py --hd 20a 22`; `npx remotion render Final review/m6/n66_tv22_preview.mp4 --frames=3100-3420
+  --crf=18 --color-space=bt709 --concurrency=4`, then `ffmpeg ... -b:v 10M` → `review/m6/n66_tv22_preview_send.mp4`
+  (sent). Contact sheet `review/m6/22_capture.jpg`.

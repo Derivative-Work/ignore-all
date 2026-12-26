@@ -72,8 +72,10 @@ def snow(frame):
     return field
 
 
-def tune(shot, frame, link=None):
+def tune(shot, frame, link=None, *, variant=None):
     """One selector for the club and plates. Call after posing, before rendering."""
+    if variant is not None and (shot != "22" or variant not in ("white", "black", "uv")):
+        raise ValueError("Screen plates belong to shot 22")
     if "TV" not in bpy.data.collections:
         return
     live = connected(shot)
@@ -82,11 +84,33 @@ def tune(shot, frame, link=None):
     if live:
         return
     face = next(o for o in bpy.data.collections["TV"].objects if o.name.startswith("Phosphor"))
-    screen = bpy.data.materials.get("Grey snow")
+    name = "Grey snow" if variant is None else "TV 22 " + variant
+    screen = bpy.data.materials.get(name)
     if screen is None:
         screen = picture().active_material
-        screen.name = "Grey snow"
+        screen.name = name
+        if variant:
+            # Keep the same shader as snow, including glass, specular and
+            # beam strength. Only replace the signal feeding the glass.
+            sh = g.Shader(screen)
+            glass = sh.tree.nodes["Principled BSDF"]
+            if variant == "uv":
+                raster = sh.node("UVMap", uv_map="Raster")
+                signal = sh.node("VectorMath", operation="ADD")
+                sh.set(signal.inputs[0], raster.outputs[0])
+                sh.set(signal.inputs[1], (0, 0, 1))
+                emit = sh.node("Emission")
+                sh.set(emit.inputs[0], signal.outputs[0])
+                sh.set(sh.tree.nodes["Material Output"].inputs[0], emit.outputs[0])
+            else:
+                colour = glass.inputs["Emission Color"]
+                sh.tree.links.remove(colour.links[0])
+                colour.default_value = (1, 1, 1, 1)
+                if variant == "black":
+                    glass.inputs["Emission Strength"].default_value = 0
     face.active_material = screen
+    if variant:
+        return
     texture = next(n for n in screen.node_tree.nodes if n.type == "TEX_IMAGE")
     # Cycles with persistent data reuses the previous buffer if we only
     # update pixels in place. Swap the source before recycling its storage.

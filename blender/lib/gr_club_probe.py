@@ -190,12 +190,33 @@ def owner_table():
         club.light(p, role, w, d, target).visible_glossy = False
 
 
-def over_shoulder(turn, push, drift):
-    rig = bpy.data.objects["probe"]
-    rig.rotation_euler = (-.04 + .135*turn, 0, .43 - 1.17*turn)
+def shoulder_camera(push, drift, opening=None):
+    """Shot 22 optics only. Both framings share the same moving nodal point."""
     eye = V((-2.48 - .08*push + .06*drift, -.43 + .21*push - .16*drift, 1.55 + .05*drift))
     target = V((-.06 + .11*push - .09*drift, 3.27, .86 + .047*push + .021*drift))
-    return k.camera("Across his shoulder", eye, target, 41 + 5*push - 3*drift, 32, 3.5)
+    lens = 41 + 5*push - 3*drift
+    if opening is not None and opening < 61:
+        # Centre of the curved phosphor in the instanced cabinet. Interpolate
+        # unit sight lines so the distant target doesn't pull the pan early.
+        tv = bpy.data.objects["TV"]
+        face = next(o for o in tv.instance_collection.objects if o.name.startswith("Phosphor"))
+        centre = tv.matrix_world @ (face.matrix_world @ V((-.037, .17, .946))
+                                    - tv.instance_collection.instance_offset)
+        q = ease(opening, 7, 61)
+        # Let the widening field lead the pan slightly so the lower bezel
+        # stays in shot as the camera tilts back up to the stage.
+        pan = q - .16*q*(1-q)
+        target = eye + (centre-eye).normalized().lerp((target-eye).normalized(), pan)
+        # Carry the very slight outward creep into the start of the zoom.
+        close = 136.5 * exp(-.0015 * (opening-1) * (1-q)**3)
+        lens = close * (lens / close)**q
+    return k.camera("Across his shoulder", eye, target, lens, 32, 3.5)
+
+
+def over_shoulder(turn, push, drift, opening=None):
+    rig = bpy.data.objects["probe"]
+    rig.rotation_euler = (-.04 + .135*turn, 0, .43 - 1.17*turn)
+    return shoulder_camera(push, drift, opening)
 
 
 def paper(role="cream"):

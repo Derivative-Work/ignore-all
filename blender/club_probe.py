@@ -116,10 +116,14 @@ def setup(view, scene):
             raise FileNotFoundError(im.filepath)
 
 
-def camera(view, f):
+def shoulder_move(f):
+    return ease(f, 1, WHATEVER), ease(f, WHATEVER, LENGTH["22"])
+
+
+def camera(view, f, *, opening=False, screen=None):
     shot, f = DETAIL.get(view, (view, f))
     sing, led = drive(shot, f)
-    stage.club.tv.tune(shot, f)
+    stage.club.tv.tune(shot, f, variant=screen)
     if shot in ("6","22","41"):
         from gr_seated_hands import owner
         owner(bpy.data.collections["Owner" if shot=="41" else "Owner reverse"],f)
@@ -134,7 +138,7 @@ def camera(view, f):
             stage.club.signal.pose(sing, turn)
         return stage.club.camera(f)
     if shot == "22":
-        return stage.over_shoulder(ease(f, PERSON, SCREEN), ease(f, 1, WHATEVER), ease(f, WHATEVER, LENGTH["22"]))
+        return stage.over_shoulder(ease(f, PERSON, SCREEN), *shoulder_move(f), f if opening else None)
     if shot == "24":
         return stage.mind_reading(
             view,
