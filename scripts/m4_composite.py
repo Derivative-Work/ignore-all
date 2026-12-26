@@ -282,7 +282,7 @@ def plate_frame(shot, f):
         newest = sorted(PLATES.joinpath(shot).glob("motion_r[0-9]*"), key=lambda d: int(d.name.split("_r")[1]))
         p = (newest[-1] if newest else PLATES / shot / "motion") / f"{shot}_{f:03d}.png"
     if HD:  # the same plate rendered at 1080 (Codex m6_02), under the same folder names; 51's and the hybrids' are 1080
-        if p.is_relative_to(PLATES):
+        if p.is_relative_to(PLATES) and shot != "51":  # 51's sources stay where they are (frame51)
             p = HD_PLATES / p.relative_to(PLATES)
         im = cv2.imread(str(p))
         assert im is not None and im.shape[:2] == (HD_H, HD_W), f"{p}: no 1920x1080 frame"

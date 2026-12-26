@@ -4211,3 +4211,42 @@ Decisions 55; production logs 135 and 136.
   log 81) for any frame size, for 8's and 12's plates at 1080. Report mode on the approved M4 plates (`8/motion_r2`,
   `12/motion_r2`, `12/motion`): peak 3, no pixel over 3, as at M4.
 - **Next:** 38 and the ten plates at 1080 (started 02:10), and the hybrids' composites on the CPU beside them.
+
+## 139. 2026-12-26 — 38 and the ten plates at 1080; every generated layer composited at 1080 (GPU: Blender; CPU)
+
+Decisions 55; production logs 136 to 138.
+
+- **Render:** `scripts/power_run.sh m6_scroll_plates 'scripts/m6_renders.sh 38 plates'`, 02:10 to 03:50 (6,037 s), exit 0:
+  38 (205 frames, 864 s) → `assets/gen/blender/m6/38/`, then the ten plates, 932 frames →
+  `assets/gen/blender/m6/plates/<shot>/<folder>/`, all whole. GPU 267.2 Wh (mean 159.3 W, peak 412.7 W, peak 5.7 GB of
+  video memory), UPS 615.4 Wh (mean 347.6 W, peak 675 W; 34 samples failed); lowest available RAM 21.8 GB, peak swap
+  7.3 GB (the composites ran beside it). `log/render_logs/m6_scroll_plates_*`, `codex_m6_s38_*`, `codex_m6_p*_*`.
+- **38:** `.venv/bin/python -I scripts/m6_sheets.py` again, now with 38 → `review/m6/38.jpg`, `finals.csv`, `finals.jpg`:
+  1.3 levels darker than its preview, no spikes, no green. Viewed: as the preview, the paper reaching its clip.
+- **The plates:** `.venv/bin/python -I scripts/m6_plate_sheets.py` (new) → `review/m6/plates/<shot>_<folder>.jpg` (the
+  1080 plate over the approved M4 plate, eight frames each) and `review/m6/plates_final.csv`. All within 0.54 levels of
+  M4's (29's opera glasses the most), their frame-to-frame curves correlated 0.986 to 1.000, green only at the probe
+  (at most 0.66% of 47's frame). Viewed: as approved, the band moving.
+- **8 and 12:** `scripts/m6_antialias.py` (production log 138) on `8/motion_r2` and `12/motion_r2` at 1080: peak 5, 30 and
+  274 pixels over three (raw Cycles chatters on the thin moving edges, as at M4). With `--publish`: 8 clean after three
+  passes, 12 after one; 27,399 and 25,995 pixels changed in all (at most 349 and 1,405 in a frame); tested again, both peak
+  3 with no pixel over. The raw frames are in `scratch/m6aa/before_aa/`.
+- **The hybrids:** `scripts/capped.sh 10 nice -n 10 .venv/bin/python -I scripts/m6_comp.py --only hyb`, 02:19 to 02:50, all
+  19 whole (`assets/gen/m6/hybrid/<clip>/<tag>/`, reviews `review/m6/hybrid_*.mp4`); peak memory 9.9 GB, under the cap.
+- **Her shots:** `scripts/capped.sh 14 nice -n 10 .venv/bin/python -I scripts/m6_comp.py --only her` (7 and 51 after the
+  hybrids, the others as their plates landed), all 12 whole (`assets/gen/m6/comp/<take>/`, reviews
+  `review/m6/<take>_move.mp4`); peak memory 2.6 GB. 51 stopped first: `m4_composite.py --hd` sent its sing plate to the
+  M6 plates' folder, but 51's sources are already 1080 and stay where they are; fixed (one line in `plate_frame`).
+- **Check:** `.venv/bin/python -I scripts/m6_comp_check.py` (new) → `review/m6/comp_check_hyb.csv/.jpg`,
+  `comp_check_her.csv/.jpg` (each 1080 composite brought back to M4's size against M4's, and 1:1 crops where they differ
+  most).
+  - Hybrids: 0.04 to 4.1 levels from M4 on average, at most 1.5% of a frame more than 24 levels off (15a's guests);
+    frame-to-frame change at most 0.8 levels above M4's (15a), and no single step more than 1.7 levels above it.
+    3 and 25, the camera moves that flickered at M4 (human interventions 38, 43): 0.06 and 0.52 levels from M4, their
+    change 7.79 → 7.81 and 4.91 → 5.02. The room is Codex's 1080 beauty as before; only the people's pixels change.
+  - Her shots: 1.1 to 4.4 levels from M4 (29's and 50's the most), at most 1.6% of a frame more than 24 levels off;
+    frame-to-frame change at most 0.3 levels above M4's, no single step more than 1.1 above it.
+  - Viewed: sharper faces, hair, nails, cloth, the cards and the watch chain; the same faces (the mole in every one), poses
+    and cuts; 47's right arm whole through the shot (frames 10 to 128); 51e's band stays black silhouettes. Her edge at
+    2x (7) has the soft rim of the M4 composite's own edge against the silhouettes, sharper, no wider.
+- **Next:** the first candidate, `scripts/m6_final.sh rc1`.

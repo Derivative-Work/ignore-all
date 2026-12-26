@@ -804,3 +804,25 @@
 2026-12-25T23:23:16-05:00	2026-12-25T23:23:59-05:00	0	m6test_p47	blender/club_plates.py	shot=47 mode=m6 band=v2 picks=1,65,130 res=1920x1080 spp=128 out=scratch/m6test/p47 device=gpu
 2026-12-25T23:24:02-05:00	-	started	m6test_p50	blender/poster_clean.py	shot=50 mode=m6 picks=1,53,106 res=1920x1080 spp=128 out=scratch/m6test/p50 device=gpu
 2026-12-25T23:24:02-05:00	2026-12-25T23:25:01-05:00	0	m6test_p50	blender/poster_clean.py	shot=50 mode=m6 picks=1,53,106 res=1920x1080 spp=128 out=scratch/m6test/p50 device=gpu
+2026-12-26T02:10:13-05:00	-	started	m6_s38	blender/hotel.py	shot=38 frames=1:205 res=1920x1080 spp=96 out=assets/gen/blender/m6/38 device=gpu
+2026-12-26T02:10:13-05:00	2026-12-26T02:25:48-05:00	0	m6_s38	blender/hotel.py	shot=38 frames=1:205 res=1920x1080 spp=96 out=assets/gen/blender/m6/38 device=gpu
+2026-12-26T02:25:49-05:00	-	started	m6_p4	blender/club_plates.py	shot=4 mode=m6 band=v2 frames=1:81 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/4/motion device=gpu
+2026-12-26T02:25:49-05:00	2026-12-26T02:33:03-05:00	0	m6_p4	blender/club_plates.py	shot=4 mode=m6 band=v2 frames=1:81 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/4/motion device=gpu
+2026-12-26T02:33:04-05:00	-	started	m6_p8	blender/verse1_plates.py	shot=8 mode=m6 frames=1:177 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/8/motion_r2 device=gpu
+2026-12-26T02:33:04-05:00	2026-12-26T02:44:06-05:00	0	m6_p8	blender/verse1_plates.py	shot=8 mode=m6 frames=1:177 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/8/motion_r2 device=gpu
+2026-12-26T02:44:07-05:00	-	started	m6_p12	blender/verse1_plates.py	shot=12 mode=m6 frames=1:115 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/12/motion_r2 device=gpu
+2026-12-26T02:44:07-05:00	2026-12-26T02:50:42-05:00	0	m6_p12	blender/verse1_plates.py	shot=12 mode=m6 frames=1:115 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/12/motion_r2 device=gpu
+2026-12-26T02:50:43-05:00	-	started	m6_p15	blender/club_plates.py	shot=15 mode=m6 band=v2 frames=1:88 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/15/motion device=gpu
+2026-12-26T02:50:43-05:00	2026-12-26T02:58:13-05:00	0	m6_p15	blender/club_plates.py	shot=15 mode=m6 band=v2 frames=1:88 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/15/motion device=gpu
+2026-12-26T02:58:14-05:00	-	started	m6_p23	blender/club_plates.py	shot=23 mode=m6 band=v2 frames=1:47 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/23/motion device=gpu
+2026-12-26T02:58:14-05:00	2026-12-26T03:02:42-05:00	0	m6_p23	blender/club_plates.py	shot=23 mode=m6 band=v2 frames=1:47 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/23/motion device=gpu
+2026-12-26T03:02:43-05:00	-	started	m6_p29	blender/street_plates.py	shot=29 mode=m6 frames=1:19,46:101 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/29/motion device=gpu
+2026-12-26T03:02:43-05:00	2026-12-26T03:12:50-05:00	0	m6_p29	blender/street_plates.py	shot=29 mode=m6 frames=1:19,46:101 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/29/motion device=gpu
+2026-12-26T03:12:52-05:00	-	started	m6_p29pov	blender/street_plates.py	shot=29 mode=m6 pov=1 frames=20:45 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/29/pov/motion device=gpu
+2026-12-26T03:12:52-05:00	2026-12-26T03:16:33-05:00	0	m6_p29pov	blender/street_plates.py	shot=29 mode=m6 pov=1 frames=20:45 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/29/pov/motion device=gpu
+2026-12-26T03:16:34-05:00	-	started	m6_p36	blender/club_plates.py	shot=36 mode=m6 band=v2 frames=1:87 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/36/motion device=gpu
+2026-12-26T03:16:34-05:00	2026-12-26T03:25:32-05:00	0	m6_p36	blender/club_plates.py	shot=36 mode=m6 band=v2 frames=1:87 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/36/motion device=gpu
+2026-12-26T03:25:33-05:00	-	started	m6_p47	blender/club_plates.py	shot=47 mode=m6 band=v2 frames=1:130 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/47/motion device=gpu
+2026-12-26T03:25:33-05:00	2026-12-26T03:36:17-05:00	0	m6_p47	blender/club_plates.py	shot=47 mode=m6 band=v2 frames=1:130 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/47/motion device=gpu
+2026-12-26T03:36:18-05:00	-	started	m6_p50	blender/poster_clean.py	shot=50 mode=m6 frames=1:106 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/50/motion_r2 device=gpu
+2026-12-26T03:36:18-05:00	2026-12-26T03:50:44-05:00	0	m6_p50	blender/poster_clean.py	shot=50 mode=m6 frames=1:106 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/50/motion_r2 device=gpu

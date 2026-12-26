@@ -1,0 +1,56 @@
+{
+  "name": "codex_m6_s38",
+  "run": {
+    "window": [
+      "2026-12-26T02:10:13-05:00",
+      "2026-12-26T02:25:47-05:00"
+    ],
+    "seconds": 933.3,
+    "gpu": {
+      "energy_wh": 35.422,
+      "samples": 934,
+      "peak_power_w": 297.1,
+      "mean_power_w": 136.5,
+      "peak_mem_mib": 4165.0,
+      "peak_util_pct": 98.0
+    },
+    "ups": {
+      "energy_wh": 93.328,
+      "samples": 914,
+      "failed_samples": 1,
+      "peak_power_w": 576.0,
+      "mean_power_w": 340.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-26T02:10:16-05:00",
+        "2026-12-26T02:25:44-05:00"
+      ],
+      "seconds": 928.0,
+      "gpu": {
+        "energy_wh": 35.31,
+        "samples": 927,
+        "peak_power_w": 297.1,
+        "mean_power_w": 137.2,
+        "peak_mem_mib": 4165.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 93.022,
+        "samples": 912,
+        "failed_samples": 1,
+        "peak_power_w": 576.0,
+        "mean_power_w": 340.6,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/capped.sh 18 timeout 4h bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home/antiai-aiclub/.cache --unshare-net --unshare-pid --die-with-parent --chdir /home/antiai-aiclub/Projects/ignore-all --dev-bind /dev/nvidia0 /dev/nvidia0 --dev-bind /dev/nvidiactl /dev/nvidiactl --dev-bind /dev/nvidia-uvm /dev/nvidia-uvm --dev-bind /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools --dev-bind /dev/nvidia-modeset /dev/nvidia-modeset --bind /home/antiai-aiclub/Projects/ignore-all/scratch /home/antiai-aiclub/Projects/ignore-all/scratch --bind /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender --bind /home/antiai-aiclub/Projects/ignore-all/review/m3 /home/antiai-aiclub/Projects/ignore-all/review/m3 --bind /home/antiai-aiclub/Projects/ignore-all/review/m4 /home/antiai-aiclub/Projects/ignore-all/review/m4 --bind /home/antiai-aiclub/.nv /home/antiai-aiclub/.nv --bind /home/antiai-aiclub/.cache/nvidia /home/antiai-aiclub/.cache/nvidia scratch/tools/blender-5.2.6-linux-x64/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=38 frames=1:205 res=1920x1080 spp=96 out=assets/gen/blender/m6/38 device=gpu"
+    }
+  ]
+}

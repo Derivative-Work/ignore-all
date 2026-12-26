@@ -1,0 +1,56 @@
+{
+  "name": "m6_scroll_plates",
+  "run": {
+    "window": [
+      "2026-12-26T02:10:10-05:00",
+      "2026-12-26T03:50:47-05:00"
+    ],
+    "seconds": 6037.1,
+    "gpu": {
+      "energy_wh": 267.165,
+      "samples": 6036,
+      "peak_power_w": 412.71,
+      "mean_power_w": 159.3,
+      "peak_mem_mib": 5747.0,
+      "peak_util_pct": 99.0
+    },
+    "ups": {
+      "energy_wh": 615.387,
+      "samples": 5819,
+      "failed_samples": 34,
+      "peak_power_w": 675.0,
+      "mean_power_w": 347.6,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-26T02:10:13-05:00",
+        "2026-12-26T03:50:45-05:00"
+      ],
+      "seconds": 6032.0,
+      "gpu": {
+        "energy_wh": 267.117,
+        "samples": 6030,
+        "peak_power_w": 412.71,
+        "mean_power_w": 159.4,
+        "peak_mem_mib": 5747.0,
+        "peak_util_pct": 99.0
+      },
+      "ups": {
+        "energy_wh": 615.085,
+        "samples": 5815,
+        "failed_samples": 34,
+        "peak_power_w": 675.0,
+        "mean_power_w": 347.7,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m6_renders.sh 38 plates"
+    }
+  ]
+}
