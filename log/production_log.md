@@ -5171,3 +5171,11 @@ Human interventions 78; plan questions 66 and 73.
 - **`Plain`** (`remotion/src/Root.tsx`; `Edit` gains `cards`): the edit's picture with the look, without cards or sung
   line, for the thumbnail. `npx remotion still Plain` at 15 frames of 15b, 51, 7 and 5 → `review/m6/thumbnail_options.jpg`
   (viewed, sent).
+
+## 170. 2026-12-27 — Gemini's note reworded on Google's "not working properly" (CPU)
+
+The human's note after human interventions 78: the clause to stress is the one on products shown "not working properly".
+`config/cards.json` `live_test.words_only.gemini.note` now reads "Its screen isn’t shown: Google’s brand guidelines for
+film and video say “Don’t show our products not working properly,” and ask for approval first. (Read Dec 27, 2026)",
+quoting the start of line 50 of `docs/sources/terms/google_brand_guidance_entertainment.txt` (the approval: line 21).
+Still of `Final` at 8480 → `scratch/m7/fixes/gemini_words_2.png` (viewed, sent).
