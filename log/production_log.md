@@ -5116,7 +5116,7 @@ The brief's live-test item ("each vendor's terms on publishing results"); human 
 - **Read by a Claude subagent** (Opus 5.5, briefed by the agent; it wrote only to `docs/sources/terms/` and one scratch
   file, read `~/llm` without opening its keys): the terms, usage policies, brand and trademark pages, and the local models'
   licences, for every product and model in the live test, each saved with `node scripts/fetch_page.mjs <url>
-  docs/sources/terms/<name>` (63 pages; the visible text in git, the raw pages ignored like `docs/sources/`'s and listed in
+  docs/sources/terms/<name>` (53 pages; the visible text in git, the raw pages ignored like `docs/sources/`'s and listed in
   `MANIFEST.sha256`). Its findings, every clause quoted with its file and line: `docs/vendor_terms.md`.
 - **Checked by the agent:** all 72 block quotes found on their cited lines (a script over the file); the decisive clauses
   read in their pages: Google's entertainment page (line 21) and product-visuals list ("Entertainment (TV, film,
