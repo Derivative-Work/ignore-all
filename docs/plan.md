@@ -522,7 +522,11 @@ Still open from M4: 47 to 51, to be seen again in rc1, and now rc2 (edit times; 
     tars; Chapter One left its frames out). Here `assets/gen` is 68 GB, more than the disk has free to stage (59 GB):
     - SeedVR2's upscales (`m6/clips`, `m6/comp_up`): 7.8 GB. **Out.**
     - The composites the logged scripts make from the takes, the plates and the mattes (`m4/hybrid` 21 GB, `m4/comp`
-      5.4, `m6/hybrid` 4.6, `m6/comp` 3.1): 34.1 GB.
+      5.4, `m6/hybrid` 4.6, `m6/comp` 3.1): 34.1 GB. None of M4's is in the final video: the takes not picked (58 of
+      the people's, 32 of hers, about 22 GB) and the picked ones at the M4 gate's size (about 6 GB), which M6's replaced.
+      M6's hold only the picked takes, every frame on screen (4,046 frames): the final's picture before the look, the
+      cards and the sung line, made from the upscales, so without these or the upscales only SeedVR2 makes them again.
+      Every take they come from, picked or not, is in the last group (`assets/gen/clips`, `lipsync`) as generated.
     - Blender's renders, the frames, plates and passes (`blender/m2`, `m3`, `m4`, `m6`): 23.6 GB, made again from the
       libraries by `scripts/m6_renders.sh` and the M2 to M4 scripts.
     - The screen recordings' composites (`m6/capture`, 1.1 GB) and the live test's crops (`m6/livetest`): made from

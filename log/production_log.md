@@ -5226,3 +5226,11 @@ Human interventions 79 (the upscales left out). `du -sh` over `assets/gen`: 68 G
 `m6/hybrid` 4.6, `m6/comp` 3.1) 34.1 GB; Blender's renders (`blender/m2` 0.15, `m3` 1.1, `m4` 8.3, `m6` 14) 23.6 GB;
 the capture's composites (`m6/capture`) 1.1 GB; the generated takes and inputs (`stills` 0.66, `clips` 0.24, `lipsync`
 0.13, `m4/matte` 0.21, `blender/lib` 1.2) about 2.4 GB. Plan question 74 proposes the last group only in the tars.
+
+## 174. 2026-12-27 — What the composites hold that the final video doesn't (CPU)
+
+The human asked. Against `config/picks.json` (a script over the folders, sizes in GB of 10^9 bytes):
+`assets/gen/m4/hybrid` the 19 picked takes 4.7, the other 58 17.6; `m4/comp` the 12 picked 1.5, the other 32 4.2;
+`m6/hybrid` the 19 picked 4.9 and nothing else; `m6/comp` the 12 picked 3.3 and nothing else. M6's 4,046 frames all
+fall within their shots' lengths. The takes themselves, picked or not, are in `assets/gen/clips` (40 entries, every
+seed's mp4) and `assets/gen/lipsync`. Plan question 74 updated.
