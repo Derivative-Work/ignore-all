@@ -1,0 +1,56 @@
+{
+  "name": "m6_credits_postfilter",
+  "run": {
+    "window": [
+      "2026-12-26T23:48:21-05:00",
+      "2026-12-26T23:48:45-05:00"
+    ],
+    "seconds": 24.0,
+    "gpu": {
+      "energy_wh": 1.364,
+      "samples": 25,
+      "peak_power_w": 553.93,
+      "mean_power_w": 197.9,
+      "peak_mem_mib": 4346.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 2.757,
+      "samples": 21,
+      "failed_samples": 0,
+      "peak_power_w": 792.0,
+      "mean_power_w": 418.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-26T23:48:24-05:00",
+        "2026-12-26T23:48:42-05:00"
+      ],
+      "seconds": 18.0,
+      "gpu": {
+        "energy_wh": 1.266,
+        "samples": 18,
+        "peak_power_w": 553.93,
+        "mean_power_w": 256.3,
+        "peak_mem_mib": 4346.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 2.396,
+        "samples": 16,
+        "failed_samples": 0,
+        "peak_power_w": 792.0,
+        "mean_power_w": 477.0,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/postfilter.sh audio/credits/ignore-all-credits-mono.wav audio/credits/ignore-all-credits-mono-m6f10k m6_credits_postfilter"
+    }
+  ]
+}

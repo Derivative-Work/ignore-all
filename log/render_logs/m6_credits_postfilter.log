@@ -1,0 +1,8 @@
+music-deslop bb374a4 (0 uncommitted files); weights sha256 8ec6156dfdad3a95…; 2026-12-26T23:48:24-05:00
+input ignore-all-credits-mono.wav sha256 e3e08c5d772146ed…
+== nofallback
+/home/antiai-aiclub/Projects/ignore-all/audio/credits/ignore-all-credits-mono.wav -> /home/antiai-aiclub/Projects/ignore-all/audio/credits/ignore-all-credits-mono-m6f10k-nofallback.wav (77.1 s, strength 1.0, latent null)
+elapsed 9.62 s, peak RSS 3384060 kB
+== fallback
+/home/antiai-aiclub/Projects/ignore-all/audio/credits/ignore-all-credits-mono.wav -> /home/antiai-aiclub/Projects/ignore-all/audio/credits/ignore-all-credits-mono-m6f10k-fallback.wav (77.1 s, strength 1.0, latent null)
+elapsed 8.41 s, peak RSS 3421064 kB

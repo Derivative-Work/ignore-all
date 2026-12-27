@@ -25,7 +25,7 @@ Made in code (`scripts/sfx_reel.py`; decisions 31), laid on the edit after the p
 | --- | --- | --- | --- | --- | --- | --- | --- | --- |
 | `reel_open` | `audio/sfx/reel_open.wav` | 0:00.00 | 0 | 8.00 | 1 | -4.5 | out 3.0 s | a projector starting under the advisory card, across the room, and running on under the take's first bars (decisions 31, 32) |
 | `reel_close` | `audio/sfx/reel_close.wav` | 5:27.62 | 7863 | 8.00 | 54 | -6.5 | out 0.05 s | fading in under the last shouts, so it is already running when the music cuts out inside INSTRUC-; then the tail runs out and slaps the reel, and it runs down in 56's black (decisions 31 to 33) |
-| `credits_music` | `audio/sfx/credits_music.wav` | 5:35.62 | 8055 | 77.12 | 57 | -0.8 | out 0.05 s | the credits music (human interventions 69; log/prompts/m6_credits_suno.md), folded to mono (scripts/credits_music.py), from 57's first frame to its own end, under the live test and the credits; not yet post-filtered (the GPU was in use). Its gain keeps its true peak under the edit's -1 dBTP after the master gain, so the song's level is unchanged; it sits about 4 LU under the song. |
+| `credits_music` | `audio/sfx/credits_music.wav` | 5:35.62 | 8055 | 77.12 | 57 | -0.8 | out 0.05 s | the credits music (human interventions 69; log/prompts/m6_credits_suno.md), folded to mono (scripts/credits_music.py) and post-filtered like the song (scripts/postfilter.sh, M6f 10k without the fallback; the plain fold under the unfiltered master), from 57's first frame to its own end, under the live test and the credits. Its gain keeps its true peak, and the typing's on top of it, under the edit's -1 dBTP after the master gain, so the song's level is unchanged; it sits about 4 LU under the song. |
 
 ## Shots
 

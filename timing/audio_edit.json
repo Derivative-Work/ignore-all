@@ -11,7 +11,7 @@
   "gain_db": 1.9,
   "after_gain": {
    "lufs_i": -14.7,
-   "lra": 6.4,
+   "lra": 6.3,
    "true_peak_dbtp": -1.0
   }
  },

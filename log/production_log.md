@@ -4735,3 +4735,21 @@ Human interventions 69; decisions 61; plan questions 71 and 72 (new).
   `review/m6/n69_closing_mock.jpg`. Viewed: the sheet, and frames at the first key (29.9 s of the music) and the bell.
 - `.venv/bin/python -I scripts/m6_livetest.py --sheet`: the stills sheet and Qwen 3.8's ring close-up redrawn with its
   7-pixel pad (production log 151).
+
+## 154. 2026-12-26 — The credits music post-filtered (GPU)
+
+Human interventions 70; decisions 60.
+
+- **The GPU free:** the human's local model server had closed; nothing else on the GPU (580 MiB, the desktop), 33 GB of
+  RAM available, 71 GB of disk. Under `scratch/locks/gpu.lock`.
+- **Run:** `flock -n scratch/locks/gpu.lock scripts/power_run.sh m6_credits_postfilter 'scripts/postfilter.sh
+  audio/credits/ignore-all-credits-mono.wav audio/credits/ignore-all-credits-mono-m6f10k m6_credits_postfilter'`.
+  `scripts/postfilter.sh` now takes an input, an output prefix and a log name (the song's run is its default). music-deslop
+  `bb374a4` (clean), weights `8ec6156dfdad3a95…`, as for the song → `audio/credits/ignore-all-credits-mono-m6f10k-
+  nofallback.wav` and `-fallback.wav` (two channels, as for the song). 9.6 and 8.4 s; whole run 24 s, GPU 1.36 Wh (peak
+  554 W, 4.2 GB of video memory), UPS 2.76 Wh; lowest RAM available 31.5 GB. Logs: `log/render_logs/m6_credits_postfilter*`.
+- **Checked:** the same length, no delay (cross-correlation lag 0), the change −40.3 dB against the fold (the song's was
+  −39.6 dB), sample peak −2.68 dBFS against −2.76.
+- **In the edit:** `config/edl.json`'s `credits_music` takes the post-filtered file, and the plain fold under the
+  unfiltered master (`path_by_master`, new in `scripts/timing_map.py` and `scripts/audio_edit.py`). `timing_map.py`, then
+  `audio_edit.py nofallback` and `unfiltered`: master gain +1.9 dB as before, −14.7 and −14.8 LUFS, −1.0 dBTP.

@@ -480,8 +480,7 @@ Still open from M4: 47 to 51, to be seen again in rc1, and now rc2 (edit times; 
       the record too.
     - b. **Its level:** about 4 LU under the song, so the song's level is unchanged without a limiter (decisions 60). Say
       if it should sit louder.
-    - c. **The post-filter** waits for the GPU: your local model server from the live test (`llama-server`) holds 576 MiB
-      of it. Close it when you're done with it, or say the agent may run the post-filter beside it.
+    - c. ~~**The post-filter** waits for the GPU~~ **Done** (human interventions 70; production log 154).
 72. **The typed credits** (decisions 61; a mock-up). One line each, typed on every sixteenth, the bell on the last chord.
     The words (`config/cards.json` "credits_typed"), drafts: WORDS, PRODUCTION AND EDIT: CLAUDE / THE VOLUNTEER IS
     CLAUDE, TOO. / ANTHROPIC SELLS COMPUTER USE. // MUSIC AND VOICES: SUNO V6.1 / SET: GPT-6.3 ASTRA (OPENAI), CODEX /
