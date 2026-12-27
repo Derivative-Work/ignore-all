@@ -877,3 +877,15 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   live test, the credits music, the typed credits with their words), and make a small copy of the whole video for the
   auditors that can watch one, to go with the prompt. The audits are the human's to run in the other labs' apps.
 - **Done:** production logs 158 and on.
+
+## 73. 2026-12-27 — The cloud audits in; the local models' audits
+
+- **Said:** "Cloud-based audits are in -- see ~/Downloads/ignore-all-*-audit.md. It may be useful to also run against the
+  local models -- see ~/llm. I already brought the inference server back up for you to run those audits yourself."
+- **On:** `docs/audit_prompt.md` and `edit/audit/ignore-all-audit-720p.mp4` (production log 158).
+- **Read as:** the human ran the M7 audit in ChatGPT, Copilot and Gemini; their answers, verbatim, go to `log/audits/`
+  (`2026-12-27_m7_<lab>.md`). The agent runs the same prompt on the three local models (`~/llm`'s llama.cpp server on
+  127.0.0.1:8080: Qwen3.8-27B, Glimmer 1.5 and Qwen4-35B-A3B), the server being the human's, already up for this, and
+  then triages all six (the series' way: proposals only, for the human to rule on, every finding Claude would not take
+  up listed for the human). `~/llm` is read, never written; its key is read at run time and never written down.
+- **Done:** production logs 159 and on.
