@@ -1,0 +1,166 @@
+== 2026-12-27T13:31:24-05:00 start: chorus newact twodays hundredth (concurrency 4; 34 GB available)
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+capped.sh: peak RSS 5324 MB
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+capped.sh: peak RSS 6317 MB
+== 2026-12-27T13:38:11-05:00 chorus in 407 s: renders/shorts/ignore-all_short_chorus_rc4.mp4 55310031 review/m6/short_chorus_rc4_ids.mp4 2686195 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=707 codec_name=aac nb_frames=1383 duration=29.461000 
+    I:         -14.5 LUFS     LRA:         2.9 LU 
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+capped.sh: peak RSS 6921 MB
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+capped.sh: peak RSS 7944 MB
+== 2026-12-27T13:47:28-05:00 newact in 557 s: renders/shorts/ignore-all_short_newact_rc4.mp4 84387019 review/m6/short_newact_rc4_ids.mp4 4481325 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=970 codec_name=aac nb_frames=1897 duration=40.427000 
+    I:         -14.2 LUFS     LRA:         4.9 LU 
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+capped.sh: peak RSS 6544 MB
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+capped.sh: peak RSS 7571 MB
+== 2026-12-27T13:56:09-05:00 twodays in 521 s: renders/shorts/ignore-all_short_twodays_rc4.mp4 87348237 review/m6/short_twodays_rc4_ids.mp4 4130208 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=912 codec_name=aac nb_frames=1784 duration=38.016000 
+    I:         -13.1 LUFS     LRA:         4.7 LU 
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+capped.sh: peak RSS 9408 MB
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+capped.sh: peak RSS 10422 MB
+== 2026-12-27T14:09:45-05:00 hundredth in 816 s: renders/shorts/ignore-all_short_hundredth_rc4.mp4 76419111 review/m6/short_hundredth_rc4_ids.mp4 3982187 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=1437 codec_name=aac nb_frames=2809 duration=59.883000 
+    I:         -13.3 LUFS     LRA:         7.3 LU 
+== 2026-12-27T14:09:45-05:00 done

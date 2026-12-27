@@ -5318,3 +5318,51 @@ Human interventions 78, 79.
   comp 29 --hd --seeds 100 --takes m4_29_720p_gated_s100`; `scripts/m5_stage.py --hd 29` and at half size. `Final` stills at
   4167, 4177, 4192 (`scratch/m7/rc4_pre/g*.png`; 4177 also as `scratch/m7/fixes/edit_4177_after_m6_09.png`), viewed:
   every word of the poster left of card 9 and above the sung line.
+
+## 179. 2026-12-27 — The fourth release candidate: human interventions 78's fixes; checked and sent (CPU)
+
+Production logs 170 to 178; human interventions 78 and the notes after it.
+
+- **Render:** the chain `nice -n 5 scripts/m6_final.sh rc4 6`, then `nice -n 5 scripts/m6_shorts.sh rc4 4` (production log
+  180), log `log/render_logs/rc4_chain.out`, 10:27 to 14:09, exit 0. The staging took 10, 12, 16, 29 and 34 as production
+  logs 177 and 178 left them.
+  - `renders/final/ignore-all_1080p_rc4.mp4`: 5,624 s at concurrency 6. 9,927 frames, as the timing map has (packets
+    counted); 1920x1080 H.264 (35.2 Mbit/s), yuv420p, tagged BT.709; AAC 48 kHz 317 kbit/s; 413.632 s; 1,837 MB.
+  - `review/m6/final_rc4_ids.mp4` (EditIds, 1920x1200, 9,927 frames): 5,370 s. `review/m6/final_rc4.jpg`.
+    `review/m6/final_rc4_ids_small.mp4` (1280x800, 9,927 frames, 470 kbit/s): 28.0 MiB (sent).
+  - Memory: lowest available 13.6 GB (11:59, the end of the main encode; under 14 GB from 11:02 to 12:00), swap 5.9 to
+    7.1 GB, peak load 19.0 (`log/render_logs/m6_final_rc4_mem.log`). No GPU: Chrome draws in software.
+    `log/render_logs/m6_final_rc4.out` (Remotion's version warning, harmless as before).
+- **Sound:** −14.6 LUFS integrated, true peak −1.0 dBFS, LRA 5.9 LU, as rc3.
+- **Sync:** `.venv/bin/python -I scripts/av_check.py renders/final/ignore-all_1080p_rc4.mp4 0 9927 1 2 5 20 75 150 240 320
+  330 340 360 370 400 410`: lag 0.000 ms at every point, level within 0.03 dB, correlation at least 0.9996.
+- **Viewed:** frames of the main render (`scratch/m7/rc4_frames/`, sheets of four and `strip57.jpg`, two a second from
+  345 s): 10 at 1300 and 1350 (the puppet down, no loose boards on it); 12 at 1490 and 1525 (the plank, her step); 16 at
+  2200 and 2350 and 34 at 4650 and 4780 (the waxy lipstick strokes); 29 at 4167 (the poster's lines, "UP TO 300 CLICKS A
+  MINUTE!" second, clear of card 9 and the sung line) and 4192; 48 at 6650 and 6800 (the typewriter's page), no sung line; 57's slides at 8300, 8420 and 8520, and the strip: Gemini's run in words, its quote and the note
+  as approved, its ring and "DIDN'T REACH THE CARD" drawn on the beat after Claude's. Nothing clipped.
+
+## 180. 2026-12-27 — The four Shorts rendered (CPU)
+
+Human interventions 78 (question 1) and the notes after it; production logs 168 to 172.
+
+- **Render:** `nice -n 5 scripts/m6_shorts.sh rc4 4` (after production log 179 in the same chain), 13:31 to 14:09; per
+  Short the clean render, then the copy with shot IDs, each through `scripts/capped.sh 12` (peak RSS 5.3 to 10.4 GB);
+  `log/render_logs/m6_shorts_rc4.out`.
+
+  | Short | Shots | Time | Frames | Length | Size | Loudness | True peak |
+  |---|---|---|---|---|---|---|---|
+  | chorus | 14–16 | 407 s | 707 | 29.5 s | 55.3 MB | −14.5 LUFS | −1.2 dBFS |
+  | newact ("The New Act") | 26–34 | 557 s | 970 | 40.4 s | 84.4 MB | −14.2 LUFS | −1.3 dBFS |
+  | twodays ("Two Days") | 41–47 | 521 s | 912 | 38.0 s | 87.3 MB | −13.1 LUFS | −1.5 dBFS |
+  | hundredth ("The Hundredth Try") | 48–56 | 816 s | 1,437 | 59.9 s | 76.4 MB | −13.3 LUFS | −1.9 dBFS |
+
+  All 1080x1920 H.264 at 24 fps, yuv420p, BT.709, AAC 48 kHz, in `renders/shorts/ignore-all_short_<id>_rc4.mp4`; the
+  copies with IDs in `review/m6/short_<id>_rc4_ids.mp4` (2.7 to 4.5 MB, all four sent) and strips
+  `review/m6/short_<id>_rc4.jpg`. "Two Days" and "The Hundredth Try" are louder than the whole song because their
+  sections are; the platforms level them on playback.
+- **Viewed:** the strips. "Two Days" opens on the viewer advisory card as approved, which fades before card 6;
+  "The Hundredth Try" has no sung line over 48, as in the main video; every card sits in the band under the picture,
+  the foot line under it.
+- **Afterwards:** 34 GB of RAM available, swap 5.7 GB, GPU idle; the human told the machine is free for their other
+  project's run (human interventions 81's note).

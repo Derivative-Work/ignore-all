@@ -1,0 +1,47 @@
+== 2026-12-27T10:27:17-05:00 start (rc4)
+Mem:            38Gi       4.2Gi        14Gi        63Mi        19Gi        33Gi
+/dev/vda2      1007G  908G   56G  95% /
+ 10:27:17 up 18 days, 28 min,  1 user,  load average: 2.00, 2.76, 3.00
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+== 2026-12-27T12:01:06-05:00 renders/final/ignore-all_1080p_rc4.mp4 rendered in 5624 s at concurrency 6
+-------------
+Version mismatch:
+Extra packages with wrong versions:
+  - zod: installed 3.25.76, required 4.5.4
+    See: https://www.remotion.dev/docs/zod-types/
+
+You may experience breakages such as:
+- React context and hooks not working
+- Type errors and feature incompatibilities
+- Failed renders and unclear errors
+
+To resolve:
+- Make sure your package.json has all Remotion packages pointing to the same version.
+- Remove the `^` character in front of a version to pin a package.
+- For zod, install exact version 4.5.4 (run: npx remotion add zod).
+- Run `npx remotion versions --log=verbose` to see the path of the modules resolved.
+-------------
+
+== 2026-12-27T13:30:36-05:00 review/m6/final_rc4_ids.mp4 rendered in 5370 s
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 1837429007 Dec 27 12:01 renders/final/ignore-all_1080p_rc4.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub    1001546 Dec 27 13:31 review/m6/final_rc4.jpg
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 1464620095 Dec 27 13:30 review/m6/final_rc4_ids.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub   29388093 Dec 27 13:31 review/m6/final_rc4_ids_small.mp4
+codec_name=h264 width=1920 height=1080 pix_fmt=yuv420p color_space=bt709 color_primaries=bt709 r_frame_rate=24/1 bit_rate=35215126 codec_name=aac sample_rate=48000 r_frame_rate=0/0 bit_rate=317375 duration=413.632000     I:         -14.6 LUFS     LRA:         5.9 LU 

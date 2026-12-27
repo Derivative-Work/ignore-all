@@ -1,0 +1,25 @@
+== chain start 2026-12-27T10:27:17-05:00
+== 2026-12-27T12:01:06-05:00 renders/final/ignore-all_1080p_rc4.mp4 rendered in 5624 s at concurrency 6
+== 2026-12-27T13:30:36-05:00 review/m6/final_rc4_ids.mp4 rendered in 5370 s
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 1837429007 Dec 27 12:01 renders/final/ignore-all_1080p_rc4.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub    1001546 Dec 27 13:31 review/m6/final_rc4.jpg
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub 1464620095 Dec 27 13:30 review/m6/final_rc4_ids.mp4
+-rw-rw-r-- 1 antiai-aiclub antiai-aiclub   29388093 Dec 27 13:31 review/m6/final_rc4_ids_small.mp4
+codec_name=h264 width=1920 height=1080 pix_fmt=yuv420p color_space=bt709 color_primaries=bt709 r_frame_rate=24/1 bit_rate=35215126 codec_name=aac sample_rate=48000 r_frame_rate=0/0 bit_rate=317375 duration=413.632000 
+    I:         -14.6 LUFS     LRA:         5.9 LU 
+== final done 2026-12-27T13:31:24-05:00
+== 2026-12-27T13:31:24-05:00 start: chorus newact twodays hundredth (concurrency 4; 34 GB available)
+== 2026-12-27T13:38:11-05:00 chorus in 407 s: renders/shorts/ignore-all_short_chorus_rc4.mp4 55310031 review/m6/short_chorus_rc4_ids.mp4 2686195 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=707 codec_name=aac nb_frames=1383 duration=29.461000 
+    I:         -14.5 LUFS     LRA:         2.9 LU 
+== 2026-12-27T13:47:28-05:00 newact in 557 s: renders/shorts/ignore-all_short_newact_rc4.mp4 84387019 review/m6/short_newact_rc4_ids.mp4 4481325 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=970 codec_name=aac nb_frames=1897 duration=40.427000 
+    I:         -14.2 LUFS     LRA:         4.9 LU 
+== 2026-12-27T13:56:09-05:00 twodays in 521 s: renders/shorts/ignore-all_short_twodays_rc4.mp4 87348237 review/m6/short_twodays_rc4_ids.mp4 4130208 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=912 codec_name=aac nb_frames=1784 duration=38.016000 
+    I:         -13.1 LUFS     LRA:         4.7 LU 
+== 2026-12-27T14:09:45-05:00 hundredth in 816 s: renders/shorts/ignore-all_short_hundredth_rc4.mp4 76419111 review/m6/short_hundredth_rc4_ids.mp4 3982187 
+codec_name=h264 width=1080 height=1920 pix_fmt=yuv420p color_space=bt709 nb_frames=1437 codec_name=aac nb_frames=2809 duration=59.883000 
+    I:         -13.3 LUFS     LRA:         7.3 LU 
+== 2026-12-27T14:09:45-05:00 done
+== chain exit 0 2026-12-27T14:09:45-05:00
