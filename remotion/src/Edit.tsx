@@ -12,8 +12,10 @@ import {Fonts} from './Fonts';
 import {Film} from './components/Film';
 import {Advisory, Caption} from './components/Cards';
 import {FactCards, cardAt} from './components/FactCards';
-import {EndCards} from './components/EndCards';
 import {LiveTest} from './components/LiveTest';
+import {CreditsTyped} from './components/CreditsTyped';
+import credits from '../../config/credits.json';
+const CREDITS = credits as any;
 
 const MODERN = new Set(['57', '59']); // after the reel runs out: no film look
 const fill: React.CSSProperties = {width: W, height: H, objectFit: 'cover'};
@@ -60,7 +62,7 @@ export const ShotBody: React.FC<{shot: any}> = ({shot}) => {
   if (id === '1') return <Advisory />;
   if (id === '56') return <AbsoluteFill style={{backgroundColor: '#000'}} />;
   if (id === '57') return <LiveTest frames={shot.frames} />;
-  if (id === '59') return <EndCards frames={shot.frames} />;
+  if (id === '59') return <CreditsTyped from={CREDITS.start} />; // the typed credits (human interventions 69 and 72)
   if (id === '18') return <Real18 />;
   return <Picture id={id} />;
 };

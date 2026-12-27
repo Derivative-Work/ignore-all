@@ -4,14 +4,14 @@
   "out": "edit/audio/ignore-all-edit-nofallback.wav",
   "dur_s": 413.625,
   "before_gain": {
-   "lufs_i": -16.6,
-   "lra": 6.3,
+   "lufs_i": -16.5,
+   "lra": 5.9,
    "true_peak_dbtp": -2.9
   },
   "gain_db": 1.9,
   "after_gain": {
-   "lufs_i": -14.7,
-   "lra": 6.3,
+   "lufs_i": -14.6,
+   "lra": 6.0,
    "true_peak_dbtp": -1.0
   }
  },
@@ -20,14 +20,14 @@
   "out": "edit/audio/ignore-all-edit-unfiltered.wav",
   "dur_s": 413.625,
   "before_gain": {
-   "lufs_i": -16.7,
-   "lra": 6.3,
+   "lufs_i": -16.6,
+   "lra": 5.9,
    "true_peak_dbtp": -2.9
   },
   "gain_db": 1.9,
   "after_gain": {
-   "lufs_i": -14.8,
-   "lra": 6.3,
+   "lufs_i": -14.7,
+   "lra": 5.9,
    "true_peak_dbtp": -1.0
   }
  }

@@ -79,6 +79,18 @@
    "fade_out_s": 0.05,
    "gain_db": -0.8,
    "why": "the credits music (human interventions 69; log/prompts/m6_credits_suno.md), folded to mono (scripts/credits_music.py) and post-filtered like the song (scripts/postfilter.sh, M6f 10k without the fallback; the plain fold under the unfiltered master), from 57's first frame to its own end, under the live test and the credits. Its gain keeps its true peak, and the typing's on top of it, under the edit's -1 dBTP after the master gain, so the song's level is unchanged; it sits about 4 LU under the song."
+  },
+  {
+   "id": "teletype",
+   "file": "teletype_a",
+   "path": "audio/sfx/codex/teletype_a.wav",
+   "at": {
+    "shot": "57"
+   },
+   "dur_s": 78.0,
+   "fade_out_s": 0.5,
+   "gain_db": -0.8,
+   "why": "the typed credits' sound, Codex's take A (human interventions 70 and 72; scripts/sfx_teletype.py, production log 157): one key a sixteenth from 29.84 s of the credits music, a bell on every line, the last on the last chord. Laid from 57's first frame, as its times are the music's, at the music's gain so it stays 6 LU under it."
   }
  ],
  "loudness": {

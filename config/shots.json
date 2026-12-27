@@ -868,8 +868,8 @@
    "section": "Closing",
    "type": "R",
    "method": "Real footage",
-   "shot": "The live test: real screen recordings of agents playing this video in a clean test account",
-   "notes": "Dated; \"one run, not a benchmark\"",
+   "shot": "The live test: an opening card, then one slide per maker with each run's last screen, where the agent answered, its refusal ringed in red and pushed in on",
+   "notes": "Real screen recordings by the creator on a test Mac, Dec 25 and 26, 2026; \"One run each, not a benchmark\" (human interventions 68 and 69)",
    "cut": {
     "dur_s": 29.75,
     "note": "the credits music's intro and first theme, to a frame before its second theme (29.8 s): the opening card and one slide per maker (config/livetest.json; human interventions 69)"
@@ -880,8 +880,8 @@
    "section": "End cards",
    "type": "K",
    "method": "Code card",
-   "shot": "Disclosure, tools and sources",
-   "notes": "",
+   "shot": "The credits, typed on the Volunteer's page printer to the credits music: a key on every sixteenth, a bell at each line's end",
+   "notes": "A flat mock-up until the real one is rendered on the teletype in the set, after the audits (human interventions 69 and 72)",
    "cut": {
     "dur_s": 48.25,
     "note": "from the credits music's second theme to 2.07 s after its last chord (75.93 s of the music; 78.0 s from 57's start), for the credits typed to it (human interventions 69); the end cards stretched to it until the typed credits replace them. Was 30 s (plan question 61, human interventions 53)"

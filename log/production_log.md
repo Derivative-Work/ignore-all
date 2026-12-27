@@ -4808,3 +4808,39 @@ Human interventions 70 and 71.
   `review/m6/n70_typing_audition.m4a` (82 s, git-ignored): the first lines (29.5 to 41.5 s of the music) and the ending
   (71.5 to 78 s) at the edit's levels, for Codex's A, B and C and then the agent's, a second's silence between takes. The
   agent's own sums to −0.97 dBFS there.
+
+## 158. 2026-12-27 — Take A in the edit; the typed credits in 59; the audit prompt for the whole video; the auditors' copy (CPU)
+
+Human interventions 72.
+
+- **Take A in the edit:** `config/edl.json` gains the sound `teletype` (`audio/sfx/codex/teletype_a.wav`, at shot 57's first
+  frame, 78 s, a 0.5 s fade, −0.8 dB like the credits music, so it stays 6 LU under it). `.venv/bin/python -I
+  scripts/timing_map.py` → `timing/map.json`; `.venv/bin/python -I scripts/audio_edit.py` →
+  `edit/audio/ignore-all-edit-nofallback.wav` and `-unfiltered.wav` (413.625 s): the master gain stays +1.9 dB (the
+  song's level unchanged), −14.6 and −14.7 LUFS, −1.0 dBTP (`timing/audio_edit.json`, `edit/audio_edl.md`).
+- **59 is the typed credits** in the edit (`remotion/src/Edit.tsx`: `CreditsTyped` from `config/credits.json`'s start,
+  where the stretched end cards were; their component stays for the M5 words). Still the mock-up's flat page, marked
+  MOCK-UP, until the teletype's render after the audits. `config/shots.json`: 57's and 59's descriptions say what they
+  are now (the IDs unchanged).
+- **The audit prompt:** `scripts/audit_prompt.py` (its M5 text in git) → `docs/audit_prompt.md` (574 lines, 74,918
+  characters). The times are now the whole edit's (6:53.6), as in the auditors' copy; section D is the closing: D1 the
+  live test (the opening card, each slide and ring at its time with its two lines, then all nine runs from
+  `docs/live_test_results.md`, run 9 marked as left out, and what the stills keep out), D2 the typed credits with the
+  time each line starts (`timing/credits_typing.json`), D3 the M5 end cards they replace, whose words go to the
+  description. Step 0 adds the live test's makers (Alibaba for Qwen; Glimmer 1.5 unattributed, as the records have no
+  maker), YouTube, macOS in 20a, Codex's typing sounds and the credits music. The project notes say the closing's words
+  are Claude's drafts, ahead of the human's approval. New and changed checks: 4 (the live test's slides), 5 (the closing
+  shows every agent that reached the card refusing), 9 (card 0's line to agents), 10 (20a and the screenshots are real
+  interfaces, shown as records), 11 (the shorter on-screen disclosure, the repository private until release), 13 (the
+  credits music and the bell on every line, against the 1950 typewriter piece, described and not named), 14 (the live
+  test: its lines against the record, the selection, "None posted", privacy, the services' terms). Section E adds the
+  closing's drafts as Claude's own choices to test first; F adds 20a and the stills' redactions.
+- **The auditors' copy:** `bash scripts/audit_video.sh` (new; 44 s): `renders/final/ignore-all_1080p_rc2.mp4`'s first
+  8,055 frames (shots 1 to 56; the timing map's start frames and lengths through 56 are unchanged since production log
+  148, and no card, sign or shot file before 57 has changed) and `scratch/tmp/closing_mock_v2.mp4` (production log 157),
+  scaled to 1280x720, two-pass x264, with the new edit's sound (nofallback) as AAC mono, no metadata. At 850 kb/s and
+  96 kb/s it came to 49.2 MB, over the 30 MiB a file can be sent to the human (moved to `archive/m6/audit_850k/`); at
+  470 kb/s and 64 kb/s → `edit/audit/ignore-all-audit-720p.mp4` (9,927 frames, 6:53.6, 27.9 MB, −14.8 LUFS;
+  git-ignored), the script's default now. The two compared at a fact card (1:40), 44's card and the OpenClaw slide's
+  rings: as legible. Checked: `review/m6/n72_audit_video.jpg` (from the first; the advisory, a captioned frame, 44's
+  card, 56's black, the live test's card and two slides, the credits at the start and the end).

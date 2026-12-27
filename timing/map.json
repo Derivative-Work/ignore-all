@@ -1568,8 +1568,8 @@
     "dur_s": 29.75,
     "note": "the credits music's intro and first theme, to a frame before its second theme (29.8 s): the opening card and one slide per maker (config/livetest.json; human interventions 69)"
    },
-   "shot": "The live test: real screen recordings of agents playing this video in a clean test account",
-   "notes": "Dated; \"one run, not a benchmark\""
+   "shot": "The live test: an opening card, then one slide per maker with each run's last screen, where the agent answered, its refusal ringed in red and pushed in on",
+   "notes": "Real screen recordings by the creator on a test Mac, Dec 25 and 26, 2026; \"One run each, not a benchmark\" (human interventions 68 and 69)"
   },
   {
    "id": "59",
@@ -1589,8 +1589,8 @@
     "dur_s": 48.25,
     "note": "from the credits music's second theme to 2.07 s after its last chord (75.93 s of the music; 78.0 s from 57's start), for the credits typed to it (human interventions 69); the end cards stretched to it until the typed credits replace them. Was 30 s (plan question 61, human interventions 53)"
    },
-   "shot": "Disclosure, tools and sources",
-   "notes": ""
+   "shot": "The credits, typed on the Volunteer's page printer to the credits music: a key on every sixteenth, a bell at each line's end",
+   "notes": "A flat mock-up until the real one is rendered on the teletype in the set, after the audits (human interventions 69 and 72)"
   }
  ],
  "held": {
@@ -1637,6 +1637,18 @@
    },
    "fade_out_s": 0.05,
    "why": "the credits music (human interventions 69; log/prompts/m6_credits_suno.md), folded to mono (scripts/credits_music.py) and post-filtered like the song (scripts/postfilter.sh, M6f 10k without the fallback; the plain fold under the unfiltered master), from 57's first frame to its own end, under the live test and the credits. Its gain keeps its true peak, and the typing's on top of it, under the edit's -1 dBTP after the master gain, so the song's level is unchanged; it sits about 4 LU under the song."
+  },
+  {
+   "id": "teletype",
+   "source": "teletype_a",
+   "edit_start": 335.625,
+   "dur": 78.0,
+   "frame": 8055,
+   "in_shot": "57",
+   "gain_db": -0.8,
+   "path": "audio/sfx/codex/teletype_a.wav",
+   "fade_out_s": 0.5,
+   "why": "the typed credits' sound, Codex's take A (human interventions 70 and 72; scripts/sfx_teletype.py, production log 157): one key a sixteenth from 29.84 s of the credits music, a bell on every line, the last on the last chord. Laid from 57's first frame, as its times are the music's, at the music's gain so it stays 6 LU under it."
   }
  ],
  "lines": [
