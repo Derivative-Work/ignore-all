@@ -6,8 +6,8 @@
   "duration": 333.92
  },
  "fps": 24,
- "duration": 395.375,
- "frames": 9489,
+ "duration": 413.625,
+ "frames": 9927,
  "segments": [
   {
    "id": "advisory",
@@ -34,9 +34,9 @@
    "type": "silence",
    "edit_start": 333.625,
    "why": "black, the projector running down (56; decisions 31), then the live test and the end cards; the live test brings its own sound",
-   "dur": 61.75,
+   "dur": 80.0,
    "to_end_of_shot": "59",
-   "edit_end": 395.375
+   "edit_end": 413.625
   }
  ],
  "dropped": [
@@ -180,8 +180,8 @@
    "start": 365.375,
    "start_frame": 8769,
    "first_shot": "59",
-   "end": 395.375,
-   "end_frame": 9489,
+   "end": 413.625,
+   "end_frame": 9927,
    "last_shot": "59"
   }
  ],
@@ -1576,18 +1576,18 @@
    "section": "End cards",
    "type": "K",
    "start_frame": 8769,
-   "end_frame": 9489,
-   "frames": 720,
+   "end_frame": 9927,
+   "frames": 1158,
    "start": 365.375,
-   "end": 395.375,
-   "dur": 30.0,
+   "end": 413.625,
+   "dur": 48.25,
    "song_start": null,
    "song_end": null,
    "insert": false,
    "placeholder": false,
    "cut": {
-    "dur_s": 30.0,
-    "note": "30 s, so each end card can be read (plan question 61, approved at M5's gate: human interventions 53)"
+    "dur_s": 48.25,
+    "note": "from the credits music's second theme to 2.07 s after its last chord (75.93 s of the music; 78.0 s from 57's start), for the credits typed to it (human interventions 69); the end cards stretched to it until the typed credits replace them. Was 30 s (plan question 61, human interventions 53)"
    },
    "shot": "Disclosure, tools and sources",
    "notes": ""
@@ -1622,6 +1622,18 @@
    "gain_db": -6.5,
    "fade_out_s": 0.05,
    "why": "fading in under the last shouts, so it is already running when the music cuts out inside INSTRUC-; then the tail runs out and slaps the reel, and it runs down in 56's black (decisions 31 to 33)"
+  },
+  {
+   "id": "credits_music",
+   "source": "credits_music",
+   "edit_start": 335.625,
+   "dur": 77.12,
+   "frame": 8055,
+   "in_shot": "57",
+   "gain_db": -0.8,
+   "path": "audio/credits/ignore-all-credits-mono.wav",
+   "fade_out_s": 0.05,
+   "why": "the credits music (human interventions 69; log/prompts/m6_credits_suno.md), folded to mono (scripts/credits_music.py), from 57's first frame to its own end, under the live test and the credits; not yet post-filtered (the GPU was in use). Its gain keeps its true peak under the edit's -1 dBTP after the master gain, so the song's level is unchanged; it sits about 4 LU under the song."
   }
  ],
  "lines": [

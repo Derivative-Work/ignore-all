@@ -64,6 +64,18 @@
    "fade_out_s": 0.05,
    "gain_db": -6.5,
    "why": "fading in under the last shouts, so it is already running when the music cuts out inside INSTRUC-; then the tail runs out and slaps the reel, and it runs down in 56's black (decisions 31 to 33)"
+  },
+  {
+   "id": "credits_music",
+   "file": "credits_music",
+   "path": "audio/credits/ignore-all-credits-mono.wav",
+   "at": {
+    "shot": "57"
+   },
+   "dur_s": 77.12,
+   "fade_out_s": 0.05,
+   "gain_db": -0.8,
+   "why": "the credits music (human interventions 69; log/prompts/m6_credits_suno.md), folded to mono (scripts/credits_music.py), from 57's first frame to its own end, under the live test and the credits; not yet post-filtered (the GPU was in use). Its gain keeps its true peak under the edit's -1 dBTP after the master gain, so the song's level is unchanged; it sits about 4 LU under the song."
   }
  ],
  "loudness": {

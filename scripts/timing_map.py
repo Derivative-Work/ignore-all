@@ -145,7 +145,7 @@ def main():
         shot = next(x["id"] for x in shots if x["start"] - 1e-6 <= t0 < x["end"])
         r = {"id": s["id"], "source": s["file"], "edit_start": round(t0, 4), "dur": round(dur, 4), "frame": frame(t0),
              "in_shot": shot, "gain_db": s.get("gain_db", 0)}
-        for k in ("fade_in_s", "fade_out_s", "why"):
+        for k in ("path", "fade_in_s", "fade_out_s", "why"):
             if k in s:
                 r[k] = s[k]
         sounds.append(r)

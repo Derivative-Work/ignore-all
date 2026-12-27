@@ -1050,3 +1050,42 @@ Human interventions 60, 61; production log 143. Changes decisions 56 where it sa
 - **The owner** is carried from 22's approved composite by the cameras' homography (the same eye, so exact at every
   depth), inside his Blender mask grown 4 px; the room comes from the passes where the zoom is past 1.6x and crosses to
   the carried composite by 1.15x. From frame 61 the composite stands, only the glass replaced.
+
+## 60. 2026-12-26 — The credits music in the edit, folded but not yet post-filtered; its level (agent)
+
+- **Placed** from 57's first frame to its own end (77.12 s), under the live test and the credits (human interventions 69:
+  "the credits music I'd like you to try"), as an added sound in `config/edl.json`; 59 grows from 30 s to 48.25 s so the
+  edit ends 2.07 s after the last chord, on the typed page. The edit runs 9,927 frames (6:53.6).
+- **Folded to mono** like the song (`scripts/credits_music.py`), so the film's sound stays mono and the series'
+  post-filter can take it. **Not yet post-filtered:** by the project's rule (`scripts/codex_gpu.sh` busy(): any process
+  holding over 500 MiB of video memory), the GPU was taken: the human's local model server from the live test
+  (`llama-server`, 576 MiB, idle) was still up, and it isn't the agent's to stop. The fold is used meanwhile, and the
+  post-filter follows when the GPU is free (`scripts/postfilter.sh`, the same M6f 10k without the fallback). Any change
+  to the music is still made before the fold and the post-filter.
+- **Its level:** −0.8 dB before the edit's master gain (+1.9 dB, unchanged), so its true peak, and the typing's on top of
+  it, stay under the edit's −1 dBTP and the song's level doesn't move. The music then sits near −19 LUFS, about 4 LU under
+  the song; with the mock-up's typing the closing measures −15.5 LUFS. A limiter would let it sit higher, but the edit has
+  none (one gain only).
+
+## 61. 2026-12-26 — The credits typed to the music: format and timing, a mock-up (agent)
+
+- **The format** (the planning chat's message 30; human interventions 69): one line a credit, in capitals as a period page
+  printer printed them, in groups with a blank line between: who made it and the conflict of interest (Claude wrote,
+  produced and edited it, is the Volunteer, and Anthropic sells computer use), the tools (Suno, Astra in Codex, the
+  picture models), the creator's Microsoft years, then where the full disclosure and the sources are, and the series'
+  name. 299 characters where the end cards had about 1,300 words' worth of space; the end cards' full words go to the
+  video's description. Drafts, for the human (`config/cards.json` "credits_typed").
+- **The timing** (`scripts/credits_typing.py`): a character on every sixteenth of the music's tracked beats (about 9 a
+  second, a 1950s teletype's 100 words a minute), spaces included, so every key falls on the music's grid; a return of
+  three sixteenths, the next line from the next beat; nothing typed through the held note at 44.2 to 46.7 s, the next line
+  coming in with the first theme's return; the last line typed so its last character and the one bell land on the last
+  chord (75.93 s of the music). The time left over is shared at the blank lines. The bell is tuned to the chord's root (F).
+  The beat tracker follows the off-beat for a stretch after 32 s and after 71 s (2/4 with strong off-beats): the keys stay
+  on the sixteenth grid either way; only where the lines start moves by half a beat.
+- **The sound, made in code** like the reel sounds: a struck burst for each key (lighter for a space), the carriage's
+  rattle and thunk and the feed's ratchet at each return, the motor's hum, the bell, in a small room; about 6 LU under the
+  music. No recording of a real teletype is used.
+- **The picture, a stand-in:** `remotion/src/components/CreditsTyped.tsx` draws the paper flat, close, in the prop's
+  colours, the type head running along the line. The real version is shot 48's teletype in Blender (Codex's set),
+  rendered after the audits with the same timing file; its paper would need to be wider for 37 columns, or the type
+  smaller. Until the human approves, the edit's 59 keeps the end cards, stretched to 48.25 s.

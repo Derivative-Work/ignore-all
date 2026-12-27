@@ -2,8 +2,8 @@
 
 Reads timing/map.json (scripts/timing_map.py): the song segments are copied sample for sample onto the edit timeline
 with their fades (never stretched), folded to exactly one signal in both channels (decisions 4), the added sounds are
-laid on top, and one gain brings the song to the series' -14 LUFS integrated if the true peak allows (config/edl.json
-loudness; no limiter). Also writes a cut-check copy with a tick on every shot cut.
+laid on top (from audio/sfx/, or from the "path" a sound names: the credits music, human interventions 69), and one gain
+brings the song to the series' -14 LUFS integrated if the true peak allows (config/edl.json loudness; no limiter). Also writes a cut-check copy with a tick on every shot cut.
 From Chapter One's (same author, MIT), with the mono fold.
 Usage: .venv/bin/python -I scripts/audio_edit.py [nofallback|unfiltered ...]      (CPU, a few seconds each)
 """
@@ -61,7 +61,7 @@ def build(name):
                            dtype="float64", always_2d=True)
             y = fade(y, int(0.01 * SR), int(s.get("fade_out_ms", 0) * SR / 1000))
         else:
-            y, _ = sf.read(str(ROOT / f"audio/sfx/{s['source']}.wav"), dtype="float64", always_2d=True)
+            y, _ = sf.read(str(ROOT / s.get("path", f"audio/sfx/{s['source']}.wav")), dtype="float64", always_2d=True)
             y = np.repeat(y, 2, axis=1) if y.shape[1] == 1 else y
             want = int(round(s["dur"] * SR))
             if want > len(y):

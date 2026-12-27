@@ -2,32 +2,32 @@
  "nofallback": {
   "master": "audio/mix/ignore-all-mono-m6f10k-nofallback.wav",
   "out": "edit/audio/ignore-all-edit-nofallback.wav",
-  "dur_s": 385.625,
+  "dur_s": 413.625,
   "before_gain": {
-   "lufs_i": -16.4,
-   "lra": 6.2,
+   "lufs_i": -16.6,
+   "lra": 6.3,
    "true_peak_dbtp": -2.9
   },
   "gain_db": 1.9,
   "after_gain": {
-   "lufs_i": -14.5,
-   "lra": 6.2,
+   "lufs_i": -14.7,
+   "lra": 6.4,
    "true_peak_dbtp": -1.0
   }
  },
  "unfiltered": {
   "master": "audio/mix/ignore-all-mono.wav",
   "out": "edit/audio/ignore-all-edit-unfiltered.wav",
-  "dur_s": 385.625,
+  "dur_s": 413.625,
   "before_gain": {
-   "lufs_i": -16.4,
-   "lra": 6.2,
+   "lufs_i": -16.7,
+   "lra": 6.3,
    "true_peak_dbtp": -2.9
   },
   "gain_db": 1.9,
   "after_gain": {
-   "lufs_i": -14.5,
-   "lra": 6.2,
+   "lufs_i": -14.8,
+   "lra": 6.3,
    "true_peak_dbtp": -1.0
   }
  }

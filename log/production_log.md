@@ -4684,3 +4684,24 @@ Human interventions 69.
   `edit/audio_edl.md`.
 - **Contact sheet:** `review/m6/57_livetest_slides.jpg` (frames 100, 300, 410, 490, 560 and 700 of the composition
   `LiveTest`, rendered as stills); the stills sheet `review/m6/57_livetest_stills.jpg` redrawn with the new rings.
+
+## 152. 2026-12-26 — The credits music folded, timed and laid under 57 and the credits (CPU)
+
+Human interventions 69; decisions 60.
+
+- **The fold and the timing:** `OMP_NUM_THREADS=4 nice .venv/bin/python -I scripts/credits_music.py` (new) →
+  `audio/credits/ignore-all-credits-mono.wav` ((L + R) / 2, as `scripts/mono_mix.py` folds the song) and
+  `timing/credits_music.json`. The fold: L/R correlation 0.62, side 6.25 dB under the mid, the mono 0.92 dB under the two
+  channels' mean (little lost; the song's fold lost more). The mono: −20.1 LUFS, LRA 5.2, true peak −2.8 dBTP. 136.0 bpm
+  (a beat every 0.441 s; 171 beats); entrances after rests at 6.63 s (the first theme), 29.77 (the second, the bass coming
+  back) and 46.71 (the first again, after a held note over a rest from 44.18); the button ending's hits from 73.91 and its
+  last chord at 75.93 s, silent from 76.86. The last chord is the last entrance before the end, at its onset's peak; the
+  strongest onset there (74.86, a staccato hit) was the first try and was wrong.
+- **In the edit:** `config/edl.json` gains the sound `credits_music` (the mono, from 57's first frame, 77.12 s, −0.8 dB);
+  `scripts/timing_map.py` and `scripts/audio_edit.py` take a sound's `path` outside `audio/sfx/`. 59 is 48.25 s
+  (`config/shots.json`; was 30 s), so the edit ends 2.07 s after the last chord: 9,927 frames, 6:53.6. `.venv/bin/python -I
+  scripts/timing_map.py`, then `scripts/audio_edit.py nofallback` and `unfiltered` → `edit/audio/` (both: master gain +1.9
+  dB as before, −14.7 LUFS integrated where rc2 had −14.5, −1.0 dBTP). The song's level is unchanged: the gain is still
+  set by its true peak.
+- **Not post-filtered yet:** the GPU counted as busy by the project's rule (the human's `llama-server` from the live test
+  holds 576 MiB; it isn't the agent's to stop). The post-filter follows when the GPU is free.
