@@ -823,3 +823,22 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   already in 20a.
 - **Done:** copied to `assets/capture/livetest/raw/` (private, git-ignored; the originals left in Downloads); production
   log 149.
+
+## 69. 2026-12-26 — Shot 57 tightened; credits music from the planning chat; the credits on the typewriter
+
+- **Said:** "Check the boxes; they're still not quite lined up right. Also pull the planning chat again -- it has an idea
+  for the credits music I'd like you to try. I just downloaded the generation. It's short, so it will be necessary to
+  tighten these: * Shorten the duration for all of them * Remove the Qwen 4 one * Put the ones from the same vendor on
+  the same slide (Codex/Skydive, the remaining OpenClaws) The credits themselves will need to be redone to match the
+  typewriter format. It might look good to actually render them in on the typewriter itself so the clacks and bells
+  actually match something. (Only mock this up for now; the actual render depends on the audits to be run first.)"
+- **On:** the first cut of shot 57 (`review/m6/n68_livetest57.mp4`, production log 149) and its questions; the planning
+  chat, where the human has since asked for credits music (its messages 23 to 30, Dec 27 UTC: a player-piano rag, then
+  exit music, then a 1950s light-orchestral novelty piece with the typing added in the edit); and a new download,
+  `~/Downloads/Ignore All Previous Instructions(1).wav` (77.12 s, 48 kHz stereo).
+- **Read as:** the rings fitted to their passages exactly; 57 shorter throughout, without Qwen 4's run, one slide per
+  maker (ChatGPT: Codex and Skydive; Claude; Gemini; OpenClaw: the four runs left); the new piece as the music after the
+  song, under 57 and the credits; the credits rewritten to the typewriter's format and, as a mock-up only, typed on the
+  Volunteer's typewriter so its keys, returns and bell land on the music's. The real credits wait for the M7 audits. The
+  first cut's questions 1, 2 and 4 are overtaken; 3 (the quote blurred) stands as done until the human says otherwise.
+- **Done:** production logs 150 and on.
