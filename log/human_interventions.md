@@ -1000,3 +1000,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   - The release's archive leaves out the SeedVR2 upscales (assets/gen/m6/clips, assets/gen/m6/comp_up). The rest of
     what it holds: plan question 74.
 - **Done:** production logs 168 to 172, and 173.
+
+## 80. 2026-12-27 — The release's archive: what can't be made again, only
+
+- **Asked,** after human interventions 79: "What's in the composites that's not shown in the final video" (production log
+  174 has the answer: M4's are the takes not picked and the picked ones before the upscale; M6's are the final's frames).
+- **Said:** "Yes, just the 2.4 GB group".
+- **Decided:** plan question 74. The release's takes are the FLUX.2 stills, the LTX and LongCat takes, Codex's mattes and
+  the Blender libraries (`assets/gen/stills`, `clips`, `lipsync`, `m4/matte`, `blender/lib`); the upscales, composites
+  and renders stay out, listed in the manifest.
+- **Done:** production log 175.

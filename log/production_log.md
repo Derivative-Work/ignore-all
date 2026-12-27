@@ -5234,3 +5234,18 @@ The human asked. Against `config/picks.json` (a script over the folders, sizes i
 `m6/hybrid` the 19 picked 4.9 and nothing else; `m6/comp` the 12 picked 3.3 and nothing else. M6's 4,046 frames all
 fall within their shots' lengths. The takes themselves, picked or not, are in `assets/gen/clips` (40 entries, every
 seed's mp4) and `assets/gen/lipsync`. Plan question 74 updated.
+
+## 175. 2026-12-27 — The release script and notes, drafted (CPU)
+
+Human interventions 80 (plan question 74).
+
+- **`scripts/release.sh`** (new; after Twelve Months' and Chapter One's): stages `release/` with the rc4 video, the four
+  Shorts (`renders/shorts/ignore-all_short_<id>_rc4.mp4`), the SRT, the thumbnail (`renders/final/ignore-all_thumbnail.
+  {jpg,png}`, to make), `inputs-suno.tar` (the take, its 11 stems, the credits take), `inputs-mix.tar` (the edit's
+  soundtrack, the mono folds post-filtered, the credits' folds, `audio/sfx` without its trials; about 670 MB) and the
+  takes in tars of at most 1.9 GB (3,727 files, 2.49 GB: two tars), with SHA256SUMS; checks every tar against
+  `MANIFEST.sha256`, that none holds `assets/capture` or `assets/gen/m6/`, and that the manifest still matches. `--create`
+  makes the draft release with `gh`: only when the human asks. Syntax checked (`bash -n`); not run (rc4, the Shorts and
+  the thumbnail first).
+- **`docs/release_notes.md`** (new; after Chapter One's): what it is, the advisory, the stakes and the audits, the files,
+  what's left out, the licences. The thumbnail's line and the watch link wait.

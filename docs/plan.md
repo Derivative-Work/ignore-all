@@ -517,7 +517,7 @@ Still open from M4: 47 to 51, to be seen again in rc1, and now rc2 (edit times; 
     without authorization; the test was run, and the card is harmless, so that is about the test, not the publishing.
     How to go on: as it is; ask Google through the hub before the upload; or change 57 (Gemini's run as words only, or the
     Chrome and YouTube chrome cropped away), which means a new release candidate.
-74. **The release's archive** (human interventions 79: the SeedVR2 upscales left out). The series' releases hold the
+74. **The release's archive**: **the last group only** (human interventions 80; `scripts/release.sh`). Was: (human interventions 79: the SeedVR2 upscales left out). The series' releases hold the
     takes in tars of under GitHub's 2 GiB a file (Twelve Months: all of `assets/gen` but its upscale tests, 9.1 GB in five
     tars; Chapter One left its frames out). Here `assets/gen` is 68 GB, more than the disk has free to stage (59 GB):
     - SeedVR2's upscales (`m6/clips`, `m6/comp_up`): 7.8 GB. **Out.**
