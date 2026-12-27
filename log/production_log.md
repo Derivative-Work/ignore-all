@@ -5094,3 +5094,17 @@ Human interventions 77; the M7 triage's T19 and H14; plan questions 62 and 68.
   settings, and what is still open: the M6 gate on rc3, the human's reading of the sources, the repository made public with
   the video, the Shorts and thumbnail).
 - **Run:** `.venv/bin/python -I scripts/metadata.py rc3`: 4,704 characters and bytes, 14 chapters.
+
+## 166. 2026-12-27 — The README for the release (CPU)
+
+Human interventions 77; the release skill's README (`~/Projects/meta/skills/song-release/SKILL.md`), after Twelve
+Months' README.
+
+- **`README.md`** rewritten from the setup's: it opens with "AI-generated satire", the watch link's place, the note that
+  the phrase is a lyric and the blacklight card the one deliberate injection, the conflict of interest (Claude and the
+  Volunteer, Anthropic's computer use against Skydive, Codex building the set, the session's trifecta, the creator's
+  Microsoft years and sandbox work, the auditors and their makers), the human's parts, and the series' sentence on the
+  production log. Sections: where it stands, the sources, the live test, how it was made (a table of stages and tools,
+  each checked against the logs), how it's staged (the guardrails), where things are, reproducing it, licences, credits.
+- **Left for the human's picks:** the release notes and `scripts/release.sh` list the Shorts and the thumbnail, which
+  wait on plan questions 65 and 66.

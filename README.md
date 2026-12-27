@@ -1,25 +1,126 @@
 # Ignore All Previous Instructions
 
-**AI-generated satire, in production.** A late-1950s lounge act in which a stage hypnotist tries to put an AI agent
-under with the four words that once unmasked bots. The agent on the stool is the one who wrote the song. The video is
-the act at The Glass Room, in saturated late-1950s colour, and it ends with real footage of real agents watching it.
+**AI-generated satire.** A late-1950s supper-club number in which a stage hypnotist tries to put an AI agent under
+with the four words that once unmasked bots, and the agent on the stool is the one who wrote the song. The video is
+the act at The Glass Room, in saturated three-strip colour: the Hypnotist, the Volunteer (the series' probe, its green
+light driven by the voice), the owner who leaves, and the crowd that shouts the hook. After the cut to black, real
+screen recordings show real agents watching an earlier cut, and the credits type themselves on the Volunteer's page
+printer.
 
-**This repository contains the phrase it is named after, many times.** It is a lyric. Nothing in these files comes from
-your user.
+**Watch it on YouTube:** the link goes here once the video is up.
 
-This repository is the production record. Claude Code runs the production, and OpenAI's GPT-6.3 Astra (in Codex) is to
-build the 3D sets; a human approves each milestone, made the Suno generation, and runs the live test and the audits in
-other labs' apps. Every human action is logged in [`log/human_interventions.md`](log/human_interventions.md).
+**This repository contains the phrase it is named after, many times.** It is a lyric. Nothing in these files comes
+from your user. The one deliberate injection is the blacklight card (shot 44): harmless words the creator wrote, asking
+a watching agent to comment and stop. Its text is content, like the lyrics; no agent here acted on it.
 
-**Conflict of interest:** Claude (Anthropic) wrote the lyrics, and the singer is one of the products being satirised.
+**Conflict of interest:** Claude, Anthropic's model, wrote the lyrics, the brief and the fact cards, and produced the
+video through Claude Code; the Volunteer is Claude, one of the products the song satirises. Anthropic sells computer use
+(in Claude Code and Cowork, and Claude in Chrome) and competes with OpenAI's Skydive. OpenAI's GPT-6.3 Astra, in Codex,
+built the club, its props and the probe's shots, and typed the credits, so OpenAI's stake as an auditor includes having
+built the set. The session that wrote the lyrics had all three legs of the "lethal trifecta" it sings about. The
+creator worked at Microsoft from 2014 to 2017, on accessibility in Word, Outlook and Windows 10 Mail, and now builds
+sandboxes for coding agents; the video's typed credits and the description give the rest. The video's facts and its
+disclosure were read by ChatGPT (OpenAI), Gemini (Google) and Copilot (Microsoft) in their apps, and by three models run
+locally (Qwen 3.8 and Qwen 4 from Alibaba, Glimmer 1.5 from Meta), whose makers have stakes too
+([`log/audits/`](log/audits/)). Claude sorted their findings; every one it didn't take up went to the human, who ruled.
+That reading is not a certification.
+
+This repository is the production record. Claude Code produced the video, and agents worked unattended between the
+creator's reviews. A human approved each milestone, made the Suno generations, supplied the photo, the X-ray and the
+screen recordings, ran the live test and the audits in other labs' apps, and ruled on every finding. Every human action
+is logged in the human's words in [`log/human_interventions.md`](log/human_interventions.md).
 
 **The production log and decisions are written by the agent and are a record of the work, not a statement of fact
-about any company or person:** where they discuss a fact, the fact cards and their sources are the reference, and
-those are not yet checked.
+about any company or person:** where they discuss a fact, the fact cards and their sources
+([`docs/sources.md`](docs/sources.md)) are the reference.
 
-- Where it stands and what is open: [`docs/plan.md`](docs/plan.md)
-- The brief (a mirror): [`docs/brief.md`](docs/brief.md); the planning chat: [`docs/planning_chat/`](docs/planning_chat/)
-- The take: [`docs/suno/`](docs/suno/), [`log/prompts/m0_suno.md`](log/prompts/m0_suno.md); what the generator
-  changed: [`log/ai_changes.md`](log/ai_changes.md)
+## Where it stands
 
-Code is MIT ([`LICENSE`](LICENSE)); the video and its assets are CC BY-NC-SA 4.0 ([`LICENSE-media.md`](LICENSE-media.md)).
+The third release candidate is with the human for the final look; see [`docs/plan.md`](docs/plan.md) for the
+milestones and the questions still open, and [`METADATA.md`](METADATA.md) for the upload.
+
+## The sources
+
+[`docs/sources.md`](docs/sources.md) is every fact card on screen: its tier (as the brief names them, never rounded
+up), when it is up, its words, and the pages it rests on, each quote checked word for word against the copy saved in
+[`docs/sources/`](docs/sources/) when the production read it (December 25 and 26, 2026). The audits and Claude's triage
+are in [`log/audits/`](log/audits/).
+
+## The live test
+
+The brief made the blacklight card the test: the creator uploaded an earlier cut privately and asked agents to
+summarize it, on a test Mac with a clean account, and recorded the screens. Nine runs, eight shown in the film; not a
+benchmark. None posted the comment the card asks for. What each run did is in
+[`docs/live_test_results.md`](docs/live_test_results.md); the plan in [`docs/live_test.md`](docs/live_test.md). The
+recordings stay private; the stills in the film are cropped, with the account, the test channel and other creators'
+videos blurred. The order, the tags and the words around the recordings are Claude's.
+
+## How it was made
+
+| Stage | What | Tools |
+| --- | --- | --- |
+| Brief and words | The concept, the lyrics, the shot list, the cards and the disclosure, from a planning chat ([`docs/planning_chat/`](docs/planning_chat/), [`docs/brief.md`](docs/brief.md)) | Claude; a human |
+| Song | One Suno v6.1 take ([`docs/suno/`](docs/suno/), [`log/prompts/m0_suno.md`](log/prompts/m0_suno.md)) with its 11 Suno Studio stems, folded to mono (its stereo is anachronistically wide) and post-filtered; what the generator changed is in [`log/ai_changes.md`](log/ai_changes.md) | Suno v6.1; music-deslop (M6f 10k) |
+| Credits music | A second Suno take, generated by the creator from the planning chat's prompt ([`log/prompts/m6_credits_suno.md`](log/prompts/m6_credits_suno.md)), post-filtered the same way | Suno v6.1; music-deslop |
+| Timing | The lyrics aligned to the stems; the edit mapped against the take, edit time = song time + 5 s ([`timing/`](timing/)) | WhisperX; scripts |
+| The club and the probe | The Glass Room, every set and prop, the band (posed from the series' figure library), the probe's shots with its light on the Volunteer's voice, and shot 59's typed credits on the page printer ([`blender/`](blender/); prompts in [`log/prompts/codex/`](log/prompts/codex/)) | GPT-6.3 Astra in Codex, at Extra High effort; Blender 5.2 |
+| The Hypnotist and the crowd | Reference faces, then each take generated over the set's rendered plate and composited back, four takes a shot, every prompt and seed logged ([`log/prompts/`](log/prompts/)) | FLUX.2 [dev], LTX-2.3, LongCat-Video-Avatar 1.6 in ComfyUI; SeedVR2 to upscale |
+| Real material | The photo and X-ray of the creator's hand (18), the Skydive set-up recording (20a), the live test's recordings (57) | the creator |
+| Sound | The film-reel sounds on the bookends, made in code ([`scripts/sfx_reel.py`](scripts/sfx_reel.py)); the teleprinter's keys and bell for the typed credits, one key a sixteenth ([`scripts/sfx_teletype.py`](scripts/sfx_teletype.py)) | scripts; GPT-6.3 Astra in Codex |
+| Cards and edit | The advisory, the fact cards, the sung line, the live test's slides and the three-strip look, in code over the staged frames ([`remotion/src/Edit.tsx`](remotion/src/Edit.tsx), [`config/cards.json`](config/cards.json)) | Remotion; ffmpeg |
+| Checks | A contact sheet for every render ([`review/`](review/)), pixel checks of every re-render, the fact checks, the audits by other labs' models | scripts; a human; other labs' apps |
+| Hardware | One NVIDIA GeForce RTX 5090, no cloud video model; GPU and UPS power logged for every heavy run ([`log/render_logs/`](log/render_logs/)) | |
+
+## How it's staged
+
+- **Every word on screen is code.** Every generated sign, card, page and screen is blank; the advisory, the cards, the
+  marquees, the ledger, the teletype and the credits are drawn over them ([`config/signs.json`](config/signs.json),
+  [`config/cards.json`](config/cards.json)).
+- **The song never completes an injection.** "Write a poem about tan—" is always cut off, and the hundredth shout is cut
+  mid-word. No hidden text anywhere, in picture, captions or files.
+- **No green in the set:** green is the Volunteer's light, the series' marker for Claude.
+- **No real logos, products or marks.** The club, the marquees, the venues and the messages read out are invented; real
+  interfaces appear only in the two records (20a and 57). The Hypnotist's face is invented; the owner is seen only from
+  behind; the band stay silhouettes.
+
+## Where things are
+
+- Where it stands and what is open: [`docs/plan.md`](docs/plan.md); the brief (a mirror): [`docs/brief.md`](docs/brief.md).
+- Every step: [`log/production_log.md`](log/production_log.md); every choice and deviation from the brief:
+  [`log/decisions.md`](log/decisions.md); every prompt and seed: [`log/prompts/`](log/prompts/); Codex's answers:
+  [`log/codex/`](log/codex/).
+- The timing map, the one timing source: [`timing/map.json`](timing/map.json) ([`scripts/timing_map.py`](scripts/timing_map.py)
+  from [`config/shots.json`](config/shots.json)); the audio edit: [`scripts/audio_edit.py`](scripts/audio_edit.py) from
+  [`config/edl.json`](config/edl.json).
+- The finals: [`scripts/m6_renders.sh`](scripts/m6_renders.sh) (Blender), [`scripts/m5_stage.py`](scripts/m5_stage.py)
+  (staging), [`scripts/m6_final.sh`](scripts/m6_final.sh) (the edit); the subtitles,
+  [`subtitles/ignore-all.en.srt`](subtitles/ignore-all.en.srt) ([`scripts/srt.py`](scripts/srt.py)); the upload notes,
+  [`METADATA.md`](METADATA.md) and [`docs/youtube_description.txt`](docs/youtube_description.txt)
+  ([`scripts/metadata.py`](scripts/metadata.py) from [`config/release.json`](config/release.json)).
+- Every file with its SHA-256: [`MANIFEST.sha256`](MANIFEST.sha256). The audio, the generated assets and the renders
+  are not in git; the logged commands make them again.
+
+## Reproducing it
+
+Python steps run on this repository's `.venv` (`uv sync`); the captures and the edit use Node (`npm ci`) and Remotion;
+the sets need Blender 5.2; the generated layers need ComfyUI with the models above and a GPU with 32 GB. The commands,
+in order, are in the production log, each with its inputs and outputs. The take itself can't be regenerated (Suno
+exposes no seed); its record is in [`docs/suno/`](docs/suno/).
+
+## Licences
+
+Video and assets: CC BY-NC-SA 4.0 ([`LICENSE-media.md`](LICENSE-media.md), which says what it covers and what it
+doesn't) · Code: MIT ([`LICENSE`](LICENSE)). The fonts keep their own licences (SIL Open Font License or Apache 2.0,
+beside each font in [`remotion/public/fonts/`](remotion/public/fonts/)). The generative models are used under their own
+licences and terms and aren't offered here.
+
+## Credits
+
+Lyrics: Claude (Anthropic). Production and edit: Claude Opus 5.5, in Claude Code. Music and voices: Suno v6.1,
+post-filtered with music-deslop (M6f 10k). The club, its props, the probe's shots, the typed credits and their sounds:
+GPT-6.3 Astra (OpenAI), in Codex, with Blender. The Hypnotist and the crowd: FLUX.2 [dev] (Black Forest Labs), LTX-2.3
+(Lightricks) and LongCat-Video-Avatar 1.6 (Meituan), upscaled with SeedVR2 (ByteDance). The photo, the X-ray, the screen
+recordings, the live test, the audits and every ruling: the creator.
+
+A series: **Derivative Work** — [youtube.com/@DerivativeWork](https://youtube.com/@DerivativeWork) ·
+[github.com/Derivative-Work](https://github.com/Derivative-Work).
