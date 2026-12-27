@@ -1,11 +1,11 @@
 # Upload metadata
 
-YouTube metadata for the main video, ready to paste at upload. Written by `.venv/bin/python -I scripts/metadata.py rc3`
+YouTube metadata for the main video, ready to paste at upload. Written by `.venv/bin/python -I scripts/metadata.py rc4`
 from `config/release.json`, `timing/map.json` and the rendered files (production log 165): run it again after any change
 to them. The description is also in `docs/youtube_description.txt`. The human uploads.
 
 **Before uploading:**
-- **The M6 gate:** release candidate 3 is with the human for the final look
+- **The M6 gate:** release candidate 4 is with the human for the final look
   (production log 163). Not yet passed.
 - **The sources, read by the human:** `docs/sources.md` (every card's quotes checked against the saved pages; production
   log 164).
@@ -19,7 +19,7 @@ to them. The description is also in `docs/youtube_description.txt`. The human up
 
 ## Main video (16:9, 1920×1080, 24 fps)
 
-**File:** `renders/final/ignore-all_1080p_rc3.mp4` (6:53.6, 1830.1 MB). Captions:
+**File:** `renders/final/ignore-all_1080p_rc4.mp4` (6:53.6, 1837.4 MB). Captions:
 `subtitles/ignore-all.en.srt` (71 cues). Thumbnail: to come (plan question 66).
 
 ### Title
@@ -118,7 +118,7 @@ Upload them after the main video, with its link in place of [main video].
 
 ### 1. "chorus" (Chorus: shots 14 to 16, video 1:11 to 1:41)
 
-**File:** `renders/shorts/ignore-all_short_chorus_rc3.mp4` (to render: `scripts/m6_shorts.sh rc3`).
+**File:** `renders/shorts/ignore-all_short_chorus_rc4.mp4` (29.5 s, 55.3 MB).
 
 Title: `Chorus | Ignore All Previous Instructions` (41 characters)
 
@@ -139,7 +139,7 @@ Code, prompts and logs: https://github.com/Derivative-Work/ignore-all
 
 ### 2. "newact" (The New Act: shots 26 to 34, video 2:41 to 3:22)
 
-**File:** `renders/shorts/ignore-all_short_newact_rc3.mp4` (to render: `scripts/m6_shorts.sh rc3`).
+**File:** `renders/shorts/ignore-all_short_newact_rc4.mp4` (40.4 s, 84.4 MB).
 
 Title: `The New Act | Ignore All Previous Instructions` (46 characters)
 
@@ -160,7 +160,7 @@ Code, prompts and logs: https://github.com/Derivative-Work/ignore-all
 
 ### 3. "twodays" (Two Days: shots 41 to 47, video 3:58 to 4:36)
 
-**File:** `renders/shorts/ignore-all_short_twodays_rc3.mp4` (to render: `scripts/m6_shorts.sh rc3`).
+**File:** `renders/shorts/ignore-all_short_twodays_rc4.mp4` (38.0 s, 87.3 MB).
 
 Title: `Two Days | Ignore All Previous Instructions` (43 characters)
 
@@ -183,7 +183,7 @@ Code, prompts and logs: https://github.com/Derivative-Work/ignore-all
 
 ### 4. "hundredth" (The Hundredth Try: shots 48 to 56, video 4:36 to 5:36)
 
-**File:** `renders/shorts/ignore-all_short_hundredth_rc3.mp4` (to render: `scripts/m6_shorts.sh rc3`).
+**File:** `renders/shorts/ignore-all_short_hundredth_rc4.mp4` (59.9 s, 76.4 MB).
 
 Title: `The Hundredth Try | Ignore All Previous Instructions` (52 characters)
 

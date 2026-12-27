@@ -5366,3 +5366,9 @@ Human interventions 78 (question 1) and the notes after it; production logs 168 
   the foot line under it.
 - **Afterwards:** 34 GB of RAM available, swap 5.7 GB, GPU idle; the human told the machine is free for their other
   project's run (human interventions 81's note).
+
+## 181. 2026-12-27 — The upload text pointed at rc4 and the Shorts (CPU)
+
+`.venv/bin/python -I scripts/metadata.py rc4`: `METADATA.md` now names `renders/final/ignore-all_1080p_rc4.mp4` (6:53.6,
+1,837.4 MB) and the four Shorts' files with their lengths and sizes (production log 180); the description unchanged
+(`docs/youtube_description.txt`, 4,704 bytes, 14 chapters). The thumbnail line still waits on the human's pick.
