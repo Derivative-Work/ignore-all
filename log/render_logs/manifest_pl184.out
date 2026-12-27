@@ -1,0 +1,24 @@
+95654 files in MANIFEST.sha256
+	Command being timed: "ionice -c3 nice -n 19 scripts/manifest.sh"
+	User time (seconds): 107.72
+	System time (seconds): 73.51
+	Percent of CPU this job got: 90%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 3:21.35
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 23832
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 4
+	Minor (reclaiming a frame) page faults: 42714452
+	Voluntary context switches: 477942
+	Involuntary context switches: 8975
+	Swaps: 0
+	File system inputs: 306334928
+	File system outputs: 21904
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
