@@ -866,3 +866,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   cause: the picture's centre was kept inside the picture at every frame, so a side that still fitted stayed centred
   until the zoom made it overflow, and only then began to travel.
 - **Done:** production log 155.
+
+## 72. 2026-12-27 — Take A; the audit prompt and a small video for the auditors
+
+- **Said:** "Let's go with A. Make me an updated version of the audit prompt as well a small version of the video I can
+  include for models that can watch videos"
+- **On:** Codex m6_06's three takes of the typing's sounds and the agent's (production log 157; `review/m6/
+  n70_typing_audition.m4a`), and the closing's preview with take A (`review/m6/n70_closing_codex_a.mp4`).
+- **Read as:** Codex's take A is the typing's sound. Bring the audit prompt up to date with the cut as it is now (57's
+  live test, the credits music, the typed credits with their words), and make a small copy of the whole video for the
+  auditors that can watch one, to go with the prompt. The audits are the human's to run in the other labs' apps.
+- **Done:** production logs 158 and on.
