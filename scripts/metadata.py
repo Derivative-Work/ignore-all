@@ -25,6 +25,7 @@ SHOT = {s["id"]: s for s in MAP["shots"]}
 REPO = REL["repo"]
 VIDEO = REL.get("video")  # the main video, once uploaded (human interventions 83): it replaces [main video] in the Shorts' descriptions
 RC_LOG = {"rc3": 163, "rc4": 179}  # the production log that rendered each candidate
+GATE = {"rc4": 86}  # the human intervention that passed M6 with this candidate
 LIMIT, TAGS_LIMIT, TITLE_LIMIT = 5000, 500, 100
 
 
@@ -111,6 +112,11 @@ pick_line = (f"- **The thumbnail and the title,** set on the upload by the human
              f"(production log 182)." if PICK and THUMBS.get("pick") else
              "- **The thumbnail:** options to A/B test in `renders/thumbnails/` (production log 182); the first pick and the title\n"
              "  wait on plan questions 66 and 66b.")
+n = TAG[2:] if TAG.startswith("rc") else TAG
+gate_line = (f"- **The M6 gate:** passed with release candidate {n}, the final (production log {RC_LOG.get(TAG, '?')};\n"
+             f"  human interventions {GATE[TAG]})." if TAG in GATE else
+             f"- **The M6 gate:** release candidate {n} is with the human for the final look\n"
+             f"  (production log {RC_LOG.get(TAG, '?')}). Not yet passed.")
 up_head = "**Uploaded, private:** " + VIDEO + " (human interventions 83). **Before it goes public:**" if VIDEO else "**Before uploading:**"
 shorts_link = ("Upload them after the main video is public; their descriptions link it." if VIDEO
                else "Upload them after the main video, with its link in place of [main video].")
@@ -121,8 +127,7 @@ from `config/release.json`, `timing/map.json` and the rendered files (production
 to them. The description is also in `docs/youtube_description.txt`. The human uploads.
 
 {up_head}
-- **The M6 gate:** release candidate {TAG[2:] if TAG.startswith('rc') else TAG} is with the human for the final look
-  (production log {RC_LOG.get(TAG, '?')}). Not yet passed.
+{gate_line}
 - **The sources:** `docs/sources.md` (every card's quotes checked against the saved pages; production log 164). Read by
   the human: "Facts check out" (human interventions 84).
 - **The repository public at the same moment as the video** (the M7 triage, T19): the description links it and its

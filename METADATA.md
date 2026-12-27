@@ -5,8 +5,8 @@ from `config/release.json`, `timing/map.json` and the rendered files (production
 to them. The description is also in `docs/youtube_description.txt`. The human uploads.
 
 **Uploaded, private:** https://www.youtube.com/watch?v=bFBvv-UqrNI (human interventions 83). **Before it goes public:**
-- **The M6 gate:** release candidate 4 is with the human for the final look
-  (production log 179). Not yet passed.
+- **The M6 gate:** passed with release candidate 4, the final (production log 179;
+  human interventions 86).
 - **The sources:** `docs/sources.md` (every card's quotes checked against the saved pages; production log 164). Read by
   the human: "Facts check out" (human interventions 84).
 - **The repository public at the same moment as the video** (the M7 triage, T19): the description links it and its

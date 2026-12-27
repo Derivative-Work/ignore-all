@@ -1057,3 +1057,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   until the human makes it public with the video. The M6 gate (rc4 as the final) was asked in the same message and is
   not taken as answered.
 - **Done:** production log 186.
+
+## 86. 2026-12-27 — M6 passed: rc4 is the final
+
+- **Said,** while the draft release uploaded (production log 186): "yes m6 is passed"
+- **Decided:** the M6 gate is passed with rc4 (`renders/final/ignore-all_1080p_rc4.mp4`, production log 179), the file
+  uploaded to YouTube and staged in the release. Plan questions 47 to 51, carried from M4 to this gate, close as they
+  stand in rc4.
+- **Done:** `docs/plan.md` (the M6 row, questions 47 to 51) and `scripts/metadata.py`'s gate line;
+  `.venv/bin/python -I scripts/metadata.py rc4` → `METADATA.md` (the description unchanged, 4,704 bytes).
