@@ -89,6 +89,7 @@ class Verse(cp.Take):
         v.OBJ = bpy.data.objects
         v.suit = v.trace = None
         self.s = self.angle = s
+        self.fit_take = s == "12" and opts.get("shadow") == "take"
         self.scene = bpy.context.scene
         self.start = SHOTS[s]["start_frame"]
         self.length = SHOTS[s]["frames"]
@@ -251,6 +252,12 @@ class Verse(cp.Take):
             incline = (1 - t) * hatch.rotation_euler.x
             rotation = Matrix.Rotation(incline, 4, "X") @ Matrix.Rotation(WALK, 4, "Z")
             pitch = (0.52 * (1 - ease(f, OVER - 7, OVER)) - 0.048 if lead else 1.18) * h
+            if self.fit_take and not lead:
+                # The take turns the supporting toe towards camera. Keep the
+                # heel on the hatch as it rocks, then unwind at lift-off.
+                plant = 1 - ease(f, FOLLOW, FOLLOW+6)
+                base += Matrix.Rotation(incline, 3, "X") @ V((.026,.041,0)) * plant
+                rotation = rotation @ Matrix.Rotation(-.848 * plant, 4, "Z")
             self.shoes[side].matrix_world = (
                 T(base) @ rotation @ around(0.099 * Z, V((1, 0, 0)), pitch)
             )
@@ -309,6 +316,11 @@ class Verse(cp.Take):
 def run(s, opts):
     mode = opts.get("mode", "all")
     if mode == "m6":
+        if s == "12" and opts.get("shadow") == "take":
+            from functools import partial
+            import gr_crossing
+            take = Verse(s, opts)
+            return cp.m6_motion(take, opts, render=partial(gr_crossing.render, take))
         return cp.m6_motion(Verse(s, opts), opts)
     start = time.monotonic()
     out = Path(opts["out"]).resolve() / s

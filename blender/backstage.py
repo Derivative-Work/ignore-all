@@ -738,6 +738,13 @@ def load_set(view):
 def main():
     opts = dict(s.split("=", 1) for s in sys.argv[sys.argv.index("--") + 1 :])
     load_set(opts["shot"])
+    if opts["shot"] in ("16", "34"):
+        master = b.LIB.with_name(f"drag{opts['shot']}.png")
+        if not master.exists():
+            import subprocess
+            subprocess.run([str(k.ROOT / ".venv/bin/python"), "-B",
+                            str(k.ROOT / "blender/lib/gr_wax_strokes.py")], check=True)
+        b.replace_deposit(int(opts["shot"]))
     render(opts)
 
 

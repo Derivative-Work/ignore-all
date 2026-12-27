@@ -569,6 +569,9 @@ def stage(view):
         names.append("Mic")
     with bpy.data.libraries.load(str(g.library)) as (_, data):
         data.collections = names
+    if view in ("10", "12"):
+        import gr_gaffer
+        gr_gaffer.seat(bpy.data.collections["Deck"])
     # Keep the cloth. The fly rail and the bullion at house level are out of frame.
     drop = next(o for o in bpy.data.collections["Drop"].objects if o.name.startswith("Pinch"))
     g.attach(drop)

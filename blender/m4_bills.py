@@ -37,7 +37,7 @@ def bill():
     title(im,spec,spec['head'],1200,252,2000,178,PAPER,True)
     for i,line in enumerate(spec['lines']):
         y=543+i*214
-        title(im,spec,line,1200,y,[1840,1510,1640,1160,2070][i],127 if i!=4 else 105,INK if i%2==0 else RED)
+        title(im,spec,line,1200,y,[1840,1930,1640,1160,2070][i],127 if i!=4 else 105,INK if i%2==0 else RED)
         if i<4:
             d.line((237,y+110,2163,y+110),INK,6)
     stock(im,'m4_bill')

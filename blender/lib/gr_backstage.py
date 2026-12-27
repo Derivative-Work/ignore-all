@@ -886,11 +886,12 @@ CENTRE = 1.51
 TOP = 0.794
 
 
-def wax(number):
+def wax(number, drawn=False):
     m = paint("#c11728", 0.372)
     sh = Shader(m)
     bs = sh.tree.nodes["Principled BSDF"]
-    tex = sh.node("TexImage", image=bpy.data.images.load(str(LIB.with_name(f"rouge{number}.png"))))
+    master = "drag" if drawn else "rouge"
+    tex = sh.node("TexImage", image=bpy.data.images.load(str(LIB.with_name(f"{master}{number}.png"))))
     tex.image.pack()
     plane = sh.node("SeparateXYZ")
     sh.set(plane.inputs[0], sh.node("TexCoord").outputs["Object"])
@@ -918,6 +919,32 @@ def wax(number):
     o = wax_surface(tex.image, number, m)
     o.visible_shadow = False
     o.hide_render = number == 34
+    if drawn:
+        # Only part of a ridge is actually in contact with the glass.
+        # Retain the real reflection but lighten its dark reverse.
+        back = sh.node("NewGeometry").outputs["Backfacing"]
+        area = sh.math("MULTIPLY_ADD", back, -0.45, 1)
+        sh.set(mix.inputs[0], sh.math("MULTIPLY", pressure, area))
+        sh.set(bs.inputs["Coat Weight"], 0.18)
+        sh.set(bs.inputs["Coat Roughness"], 0.31)
+        sh.set(bs.inputs["Specular IOR Level"], 0.33)
+        sh.set(relief.inputs["Distance"], 0.00014)
+    return o
+
+
+def replace_deposit(number):
+    # Keep the appended object's transform, visibility and light linking.
+    # Replace only its deposit, leaving the cached library and its other
+    # mirror views alone.
+    old = bpy.data.objects[f"Rouge {number}"]
+    previous = g.current
+    try:
+        g.current = old.users_collection[0]
+        deposit = wax(number, drawn=True)
+        old.data = deposit.data
+        bpy.data.objects.remove(deposit, do_unlink=True)
+    finally:
+        g.current = previous
 
 
 def mirror():

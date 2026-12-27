@@ -935,3 +935,50 @@
 2026-12-27T04:10:14-05:00	2026-12-27T04:10:25-05:00	0	m6check_s46	blender/club_probe.py	shot=46 picks=32 res=640x360 spp=16 out=scratch/m6check/46 device=gpu
 2026-12-27T04:10:26-05:00	-	started	m6check_s53	blender/club_probe.py	shot=53 picks=13 res=640x360 spp=16 out=scratch/m6check/53 device=gpu
 2026-12-27T04:10:26-05:00	2026-12-27T04:10:37-05:00	0	m6check_s53	blender/club_probe.py	shot=53 picks=13 res=640x360 spp=16 out=scratch/m6check/53 device=gpu
+2026-12-27T08:35:07-05:00	-	started	m608_test10	blender/verse1.py	shot=10 picks=1,48,96 res=640x360 spp=16 out=scratch/m6test/10 device=gpu
+2026-12-27T08:35:07-05:00	2026-12-27T08:35:24-05:00	0	m608_test10	blender/verse1.py	shot=10 picks=1,48,96 res=640x360 spp=16 out=scratch/m6test/10 device=gpu
+2026-12-27T08:35:37-05:00	-	started	m608_check10	blender/verse1.py	shot=10 picks=48 res=1920x1080 spp=128 out=scratch/m6check/10 device=gpu
+2026-12-27T08:35:37-05:00	2026-12-27T08:35:54-05:00	0	m608_check10	blender/verse1.py	shot=10 picks=48 res=1920x1080 spp=128 out=scratch/m6check/10 device=gpu
+2026-12-27T08:38:06-05:00	-	started	m608_final10	blender/verse1.py	shot=10 frames=1:96 res=1920x1080 spp=128 out=assets/gen/blender/m6/10 device=gpu
+2026-12-27T08:38:06-05:00	2026-12-27T08:43:26-05:00	0	m608_final10	blender/verse1.py	shot=10 frames=1:96 res=1920x1080 spp=128 out=assets/gen/blender/m6/10 device=gpu
+2026-12-27T08:43:31-05:00	-	started	m608_control9a	blender/verse1.py	shot=9a picks=142 res=1920x1080 spp=128 out=scratch/codex/m6_08/controls/9a device=gpu
+2026-12-27T08:43:31-05:00	2026-12-27T08:43:48-05:00	0	m608_control9a	blender/verse1.py	shot=9a picks=142 res=1920x1080 spp=128 out=scratch/codex/m6_08/controls/9a device=gpu
+2026-12-27T08:43:51-05:00	-	started	m608_control11	blender/verse1.py	shot=11 picks=35 res=1920x1080 spp=96 out=scratch/codex/m6_08/controls/11 device=gpu
+2026-12-27T08:43:51-05:00	2026-12-27T08:44:06-05:00	0	m608_control11	blender/verse1.py	shot=11 picks=35 res=1920x1080 spp=96 out=scratch/codex/m6_08/controls/11 device=gpu
+2026-12-27T08:44:12-05:00	-	started	m608_test12	blender/verse1_plates.py	shot=12 mode=m6 shadow=take picks=1,30,52,70,90,115 res=640x360 spp=16 out=scratch/codex/m6_08/test/p12 device=gpu
+2026-12-27T08:44:12-05:00	2026-12-27T08:44:38-05:00	0	m608_test12	blender/verse1_plates.py	shot=12 mode=m6 shadow=take picks=1,30,52,70,90,115 res=640x360 spp=16 out=scratch/codex/m6_08/test/p12 device=gpu
+2026-12-27T08:45:58-05:00	-	started	m608_test12b	blender/verse1_plates.py	shot=12 mode=m6 shadow=take picks=1,30,52,70,90,115 res=640x360 spp=16 out=scratch/codex/m6_08/testb/p12 device=gpu
+2026-12-27T08:45:58-05:00	2026-12-27T08:46:23-05:00	0	m608_test12b	blender/verse1_plates.py	shot=12 mode=m6 shadow=take picks=1,30,52,70,90,115 res=640x360 spp=16 out=scratch/codex/m6_08/testb/p12 device=gpu
+2026-12-27T08:46:30-05:00	-	started	m608_check12	blender/verse1_plates.py	shot=12 mode=m6 shadow=take picks=1,70,90,115 res=1920x1080 spp=128 out=scratch/codex/m6_08/check/p12 device=gpu
+2026-12-27T08:46:30-05:00	2026-12-27T08:47:00-05:00	0	m608_check12	blender/verse1_plates.py	shot=12 mode=m6 shadow=take picks=1,70,90,115 res=1920x1080 spp=128 out=scratch/codex/m6_08/check/p12 device=gpu
+2026-12-27T08:47:07-05:00	-	started	m608_final12	blender/verse1_plates.py	shot=12 mode=m6 shadow=take frames=1:115 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/12/motion_r3 device=gpu
+2026-12-27T08:47:07-05:00	2026-12-27T08:54:21-05:00	0	m608_final12	blender/verse1_plates.py	shot=12 mode=m6 shadow=take frames=1:115 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/12/motion_r3 device=gpu
+2026-12-27T08:54:24-05:00	-	started	m608_test16	blender/backstage.py	shot=16 picks=1,137,274 res=640x360 spp=16 out=scratch/m6test/16 device=gpu
+2026-12-27T08:54:24-05:00	2026-12-27T08:54:43-05:00	1	m608_test16	blender/backstage.py	shot=16 picks=1,137,274 res=640x360 spp=16 out=scratch/m6test/16 device=gpu
+2026-12-27T08:54:56-05:00	-	started	m608_test16b	blender/backstage.py	shot=16 picks=1,137,274 res=640x360 spp=16 out=scratch/m6test/16 device=gpu
+2026-12-27T08:54:56-05:00	2026-12-27T08:55:25-05:00	0	m608_test16b	blender/backstage.py	shot=16 picks=1,137,274 res=640x360 spp=16 out=scratch/m6test/16 device=gpu
+2026-12-27T08:54:56-05:00	2026-12-27T08:55:25-05:00	killed	m608_test16b	blender/backstage.py	shot=16 picks=1,137,274 res=640x360 spp=16 out=scratch/m6test/16 device=gpu
+2026-12-27T08:55:28-05:00	-	started	m608_test34b	blender/backstage.py	shot=34 picks=1,116,231 res=640x360 spp=16 out=scratch/m6test/34 device=gpu
+2026-12-27T08:55:28-05:00	2026-12-27T08:55:59-05:00	0	m608_test34b	blender/backstage.py	shot=34 picks=1,116,231 res=640x360 spp=16 out=scratch/m6test/34 device=gpu
+2026-12-27T08:56:11-05:00	-	started	m608_check16	blender/backstage.py	shot=16 picks=1,137 res=1920x1080 spp=128 out=scratch/m6check/16 device=gpu
+2026-12-27T08:56:11-05:00	2026-12-27T08:56:46-05:00	0	m608_check16	blender/backstage.py	shot=16 picks=1,137 res=1920x1080 spp=128 out=scratch/m6check/16 device=gpu
+2026-12-27T08:56:49-05:00	-	started	m608_check34	blender/backstage.py	shot=34 picks=1,116 res=1920x1080 spp=128 out=scratch/m6check/34 device=gpu
+2026-12-27T08:56:49-05:00	2026-12-27T08:57:26-05:00	0	m608_check34	blender/backstage.py	shot=34 picks=1,116 res=1920x1080 spp=128 out=scratch/m6check/34 device=gpu
+2026-12-27T08:58:13-05:00	-	started	m608_stroke16	blender/backstage.py	shot=16 picks=1,137,274 res=640x360 spp=16 out=scratch/m6test/16 device=gpu
+2026-12-27T08:58:13-05:00	2026-12-27T08:58:44-05:00	0	m608_stroke16	blender/backstage.py	shot=16 picks=1,137,274 res=640x360 spp=16 out=scratch/m6test/16 device=gpu
+2026-12-27T08:58:47-05:00	-	started	m608_stroke34	blender/backstage.py	shot=34 picks=1,116,231 res=640x360 spp=16 out=scratch/m6test/34 device=gpu
+2026-12-27T08:58:47-05:00	2026-12-27T08:59:18-05:00	0	m608_stroke34	blender/backstage.py	shot=34 picks=1,116,231 res=640x360 spp=16 out=scratch/m6test/34 device=gpu
+2026-12-27T08:59:30-05:00	-	started	m608_crop16	blender/backstage.py	shot=16 picks=1,137 res=1920x1080 spp=128 out=scratch/m6check/16 device=gpu
+2026-12-27T08:59:30-05:00	2026-12-27T09:00:07-05:00	0	m608_crop16	blender/backstage.py	shot=16 picks=1,137 res=1920x1080 spp=128 out=scratch/m6check/16 device=gpu
+2026-12-27T09:00:10-05:00	-	started	m608_crop34	blender/backstage.py	shot=34 picks=1,116 res=1920x1080 spp=128 out=scratch/m6check/34 device=gpu
+2026-12-27T09:00:10-05:00	2026-12-27T09:00:47-05:00	0	m608_crop34	blender/backstage.py	shot=34 picks=1,116 res=1920x1080 spp=128 out=scratch/m6check/34 device=gpu
+2026-12-27T09:00:58-05:00	-	started	m608_final16	blender/backstage.py	shot=16 frames=1:274 res=1920x1080 spp=128 out=assets/gen/blender/m6/16 device=gpu
+2026-12-27T09:00:58-05:00	2026-12-27T09:36:09-05:00	0	m608_final16	blender/backstage.py	shot=16 frames=1:274 res=1920x1080 spp=128 out=assets/gen/blender/m6/16 device=gpu
+2026-12-27T09:36:13-05:00	-	started	m608_final34	blender/backstage.py	shot=34 frames=1:231 res=1920x1080 spp=128 out=assets/gen/blender/m6/34 device=gpu
+2026-12-27T09:36:13-05:00	2026-12-27T10:08:28-05:00	0	m608_final34	blender/backstage.py	shot=34 frames=1:231 res=1920x1080 spp=128 out=assets/gen/blender/m6/34 device=gpu
+2026-12-27T10:08:32-05:00	-	started	m608_testpov	blender/street_plates.py	shot=29 mode=m6 pov=1 picks=20,32,45 res=640x360 spp=16 out=scratch/m6test/m6_08/p29pov device=gpu
+2026-12-27T10:08:32-05:00	2026-12-27T10:09:21-05:00	0	m608_testpov	blender/street_plates.py	shot=29 mode=m6 pov=1 picks=20,32,45 res=640x360 spp=16 out=scratch/m6test/m6_08/p29pov device=gpu
+2026-12-27T10:09:34-05:00	-	started	m608_checkpov	blender/street_plates.py	shot=29 mode=m6 pov=1 picks=32 res=1920x1080 spp=128 out=scratch/m6check/m6_08/p29pov device=gpu
+2026-12-27T10:09:34-05:00	2026-12-27T10:10:17-05:00	0	m608_checkpov	blender/street_plates.py	shot=29 mode=m6 pov=1 picks=32 res=1920x1080 spp=128 out=scratch/m6check/m6_08/p29pov device=gpu
+2026-12-27T10:10:33-05:00	-	started	m608_finalpov	blender/street_plates.py	shot=29 mode=m6 pov=1 frames=20:45 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/29/pov/motion device=gpu
+2026-12-27T10:10:33-05:00	2026-12-27T10:14:12-05:00	0	m608_finalpov	blender/street_plates.py	shot=29 mode=m6 pov=1 frames=20:45 res=1920x1080 spp=128 out=assets/gen/blender/m6/plates/29/pov/motion device=gpu

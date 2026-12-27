@@ -422,11 +422,13 @@ def deck():
     box("Recess", (-1.53, 3.092, 0.451), (0.103, 0.102, 0.003), dark, 0.001)
     rod((-1.549, 3.133, 0.459), (-1.511, 3.133, 0.459), 0.009, brass)
     ring((-1.53, 3.092, 0.457), 0.041, 0.005, brass)
+    import gr_gaffer
+    tape = gr_gaffer.cloth()
     for x in (-0.15, 0.34, 0.72):
         box(
             "Gaffer",
-            (x, 3.33 + 0.102 * sin((x + 0.24) / 0.011 * 0.13), 0.459),
-            (0.043, 0.124, 0.003),
-            dark,
-            0.001,
+            (x, 3.33 + 0.102 * sin((x + 0.24) / 0.011 * 0.13), gr_gaffer.CENTRE),
+            (0.043, 0.124, gr_gaffer.THICKNESS),
+            tape,
+            gr_gaffer.BEVEL,
         )

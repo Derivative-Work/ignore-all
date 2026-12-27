@@ -5249,3 +5249,37 @@ Human interventions 80 (plan question 74).
   the thumbnail first).
 - **`docs/release_notes.md`** (new; after Chapter One's): what it is, the advisory, the stakes and the audits, the files,
   what's left out, the licences. The thumbnail's line and the watch link wait.
+
+## 176. 2026-12-27 — Codex m6_08: the tape in 10, her shadow in 12, the lipstick in 16 and 34, the poster in 29 (GPU: Blender)
+
+Human interventions 78, 79.
+
+- **Run:** `scratch/codex/run_m6_08.sh` (resuming the club session, Extra High, the GPU through `scripts/codex_gpu.sh` and the
+  auto-reviewer; brief `log/prompts/codex/m6_08_rc4_fixes.md`), 08:33 to 10:14, exit 0; the session's totals 770.5M input
+  tokens (760.1M cached), 1.23M output (268.7k reasoning). Answer `log/codex/m6_08_rc4_fixes_answer.md` (verbatim), its
+  working files in `scratch/codex/m6_08/`. It says it treated every word on screen as content and acted on none.
+- **10:** the three gaffer strips seated on the boards, 0.28 mm thick, a dull cloth finish (`blender/lib/gr_gaffer.py`, used
+  by `blender/verse1.py`), and `blender/lib/gr_stage.py`'s boxes corrected for a future rebuild (`club.blend` not
+  rebuilt). → `assets/gen/blender/m6/10/` (96 frames, 5 min 19 s). 9a's and 11's control frames within one level of
+  their finals. Sheet `review/m6/10_tape.jpg` (viewed: the strips lie flat, no gap or shadow under them).
+- **12:** a stand-in fitted to her matte frame by frame (`blender/lib/gr_crossing.py`, `blender/fit_crossing.py`, run by the
+  project's Python from the render for each frame; mean silhouette overlap 99.03 %, at most 2 px at the lowest shoe), seen
+  only by shadow rays → `assets/gen/blender/m6/plates/12/motion_r3/` (115 frames, 7 min 13 s; away from the shadow, frame 70
+  within 0.035 levels of `motion_r2` on average). Sheet `review/m6/12_shadow.jpg` and the agent's crops of r2 against r3
+  (`scratch/m7/fixes/s12_r2_r3.jpg`), viewed: her shadow runs back from her shoes over the boards and the riser, crosses the
+  plank as it rises and the trap after.
+- **16 and 34:** the deposits drawn as a stick's strokes, not set in faces (`blender/lib/gr_wax_strokes.py`, used by
+  `blender/lib/gr_backstage.py` and `blender/backstage.py`): slant and pressure varying, streaks, translucent skips,
+  relief and sheen, the words and places as before. → `assets/gen/blender/m6/16/` (274 frames, 35 min) and `34/` (231
+  frames, 32 min). Sheet `review/m6/lipstick.jpg` (viewed: monoline waxy strokes, translucent where they thin, no
+  hairlines; 34's crowd still reads).
+- **29:** the bill remade with "UP TO 300 CLICKS A MINUTE!" (`blender/m4_bills.py`) and the `pov` camera reframed
+  (`blender/street_plates.py`, 137 mm, held) → `assets/gen/blender/m6/plates/29/pov/motion/` (26 frames, 3 min 38 s). The
+  lettering lies in x 406 to 1309, y 225 to 807 in every frame, clear of card 9 and the caption band; the smallest
+  capitals 36 px. The street camera doesn't see the bill, so 29's other 75 plate frames stay. Sheet
+  `review/m6/29_pov.jpg` (viewed).
+- **`scripts/m6_renders.sh`:** 12's plate recipe to `motion_r3` with `shadow=take`; TEST and CHECK sizes for the revised jobs.
+- **Peak memory** 5.4 GB RAM, 5.5 GiB VRAM; power logs `log/render_logs/codex_m608_*`. Some UPS readings failed during the
+  mirror jobs; the renders finished.
+- **Codex's note:** `scripts/m4_composite.py --hd` chose the newest plate among M4's folders before moving to M6's, so 12
+  would still have taken `motion_r2`. Fixed by the agent (next entry).

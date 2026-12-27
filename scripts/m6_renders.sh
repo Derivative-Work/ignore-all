@@ -20,6 +20,10 @@
 #   scripts/m6_renders.sh tv22              # tv22white tv22black tv22uv, outside all
 #   .venv/bin/python -B blender/credits_printer.py   # rebuild 59 master if the page changes
 #   TEST=1 scripts/m6_renders.sh 59        # seven typing proofs
+#   The M6 revisions use TEST for framing, CHECK for final-size crops.
+#   Keep checks for the shared deck and the two revised plates separate
+#   from any legacy previews. The p12 job registers its shadow mesh
+#   to the local generated matte with project Python each frame.
 #   CHECK=1 scripts/m6_renders.sh 59       # final page, full size
 #   CHECK=1 RES=1920x1080 SPP=128 OUT=scratch/codex/m6_07/check scripts/m6_renders.sh 48
 #   scripts/m6_renders.sh 59               # credits, outside all
@@ -83,7 +87,7 @@ plate_recipes() {
     cat <<'PLATES'
 p4 4 motion 1:81 club_plates 128 band=v2
 p8 8 motion_r2 1:177 verse1_plates 128
-p12 12 motion_r2 1:115 verse1_plates 128
+p12 12 motion_r3 1:115 verse1_plates 128 shadow=take
 p15 15 motion 1:88 club_plates 128 band=v2
 p23 23 motion 1:47 club_plates 128 band=v2
 p29 29 motion 1:19,46:101 street_plates 128
@@ -195,6 +199,15 @@ job() {
         size=640x360 samples=16
         if [[ $id == tvuv || $id == tv22uv ]]; then samples=1; fi
     fi
+    case $id in
+        9a|10|11|16|34|p12|p29pov)
+            if [[ $mode == m6test && $id != 9a && $id != 11 ]]; then size=640x360 samples=16; fi
+            if [[ $mode == m6check ]]; then
+                size=1920x1080 samples=$final
+                options=${options% warmup=128}
+                read -ra flags <<< "$options"
+            fi;;
+    esac
     case $mode in
         m6)      dir=${OUT:-assets/gen/blender/m6}/$dest
                  for span in "${spans[@]}"; do
@@ -203,6 +216,11 @@ job() {
         m6check) dir=${OUT:-scratch/m6check}/$id; IFS=, read -ra frames <<< "${FRAMES:-$mid}";;
         m6test)  dir=${OUT:-scratch/m6test}/$id; IFS=, read -ra frames <<< "${FRAMES:-$first,$mid,$last}";;
     esac
+    if [[ -z ${OUT:-} && $mode != m6 ]]; then
+        case $mode:$id in
+            m6check:9a|m6check:11|*:p12|*:p29pov) dir=scratch/$mode/m6_08/$id;;
+        esac
+    fi
     if [[ $id == 59 && $mode != m6 ]]; then
         dir=${OUT:-scratch/codex/m6_07/$mode}/59
         if [[ -z ${FRAMES:-} ]]; then
