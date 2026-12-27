@@ -5108,3 +5108,23 @@ Months' README.
   each checked against the logs), how it's staged (the guardrails), where things are, reproducing it, licences, credits.
 - **Left for the human's picks:** the release notes and `scripts/release.sh` list the Shorts and the thumbnail, which
   wait on plan questions 65 and 66.
+
+## 167. 2026-12-27 — The vendors' terms on publishing the live test (CPU; web)
+
+The brief's live-test item ("each vendor's terms on publishing results"); human interventions 77.
+
+- **Read by a Claude subagent** (Opus 5.5, briefed by the agent; it wrote only to `docs/sources/terms/` and one scratch
+  file, read `~/llm` without opening its keys): the terms, usage policies, brand and trademark pages, and the local models'
+  licences, for every product and model in the live test, each saved with `node scripts/fetch_page.mjs <url>
+  docs/sources/terms/<name>` (63 pages; the visible text in git, the raw pages ignored like `docs/sources/`'s and listed in
+  `MANIFEST.sha256`). Its findings, every clause quoted with its file and line: `docs/vendor_terms.md`.
+- **Checked by the agent:** all 72 block quotes found on their cited lines (a script over the file); the decisive clauses
+  read in their pages: Google's entertainment page (line 21) and product-visuals list ("Entertainment (TV, film,
+  video)" against "Informational uses"), OpenAI's Sharing & Publication Policy (line 84) and "unsolicited safety testing"
+  (Usage Policies, line 120, undefined), Anthropic's trademark guidelines (line 15) and Usage Policy (line 198), Google's
+  Terms of Service (line 98).
+- **The reading:** allowed on their text for Alibaba's Qwen and Meta's Glimmer (Apache 2.0), OpenClaw (MIT) and OpenAI;
+  unclear for Anthropic's trademark guidelines and two OpenAI points; restricted on its face for Google's product visuals
+  in entertainment, which cover the Chrome and YouTube interface in every still of 57. Not read: YouTube's brand site
+  (served no text), regional versions, Apple's interface. Put to the human as plan question 73.
+- **`.gitignore`:** `docs/sources/terms/*.html`.

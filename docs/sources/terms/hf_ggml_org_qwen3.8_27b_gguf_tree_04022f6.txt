@@ -1,0 +1,281 @@
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+ggml-org
+/
+Qwen3.8-27B-GGUF 
+Like
+165
+Follow
+ggml-org
+3.88k
+Image-Text-to-Text
+GGUF
+quantized
+conversational
+License:
+apache-2.0
+Model card
+Files
+Xet
+Community
+6
+More actions
+Deploy
+Copy to bucket
+Use this model
+Instructions to use ggml-org/Qwen3.8-27B-GGUF with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+Notebooks
+Google Colab
+Kaggle
+Local Apps
+Settings
+llama.cpp
+
+How to use ggml-org/Qwen3.8-27B-GGUF with llama.cpp:
+
+Install (macOS, Linux)
+curl -LsSf https://llama.app/install.sh | sh
+# Start a local OpenAI-compatible server with a web UI:
+llama serve -hf ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+# Run inference directly in the terminal:
+llama cli -hf ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Install from WinGet (Windows)
+winget install llama.cpp
+# Start a local OpenAI-compatible server with a web UI:
+llama serve -hf ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+# Run inference directly in the terminal:
+llama cli -hf ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Build from source code
+git clone https://github.com/ggml-org/llama.cpp.git
+cd llama.cpp
+cmake -B build
+cmake --build build -j --target llama-app
+# Start a local OpenAI-compatible server with a web UI:
+./build/bin/llama serve -hf ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+# Run inference directly in the terminal:
+./build/bin/llama cli -hf ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Use Docker
+docker model run hf.co/ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Llama
+new
+LM Studio
+Jan
+vLLM
+
+How to use ggml-org/Qwen3.8-27B-GGUF with vLLM:
+
+Install from pip and serve model
+# Install vLLM from pip:
+pip install vllm
+# Start the vLLM server:
+vllm serve "ggml-org/Qwen3.8-27B-GGUF"
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST "http://localhost:8000/v1/chat/completions" \
+	-H "Content-Type: application/json" \
+	--data '{
+		"model": "ggml-org/Qwen3.8-27B-GGUF",
+		"messages": [
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "Describe this image in one sentence."
+					},
+					{
+						"type": "image_url",
+						"image_url": {
+							"url": "https://cdn.britannica.com/61/93061-050-99147DCE/Statue-of-Liberty-Island-New-York-Bay.jpg"
+						}
+					}
+				]
+			}
+		]
+	}'
+Use Docker
+docker model run hf.co/ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Ollama
+
+How to use ggml-org/Qwen3.8-27B-GGUF with Ollama:
+
+ollama run hf.co/ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Unsloth Desktop
+Pi
+
+How to use ggml-org/Qwen3.8-27B-GGUF with Pi:
+
+Start the llama.cpp server
+# Install llama.cpp:
+brew install llama.cpp
+# Start a local OpenAI-compatible server:
+llama serve -hf ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Configure the model in Pi
+# Install Pi:
+npm install -g @earendil-works/pi-coding-agent
+# Add to ~/.pi/agent/models.json:
+{
+  "providers": {
+    "llama-cpp": {
+      "baseUrl": "http://localhost:9931/v1",
+      "api": "openai-completions",
+      "apiKey": "none",
+      "models": [
+        {
+          "id": "ggml-org/Qwen3.8-27B-GGUF:Q4_K_M"
+        }
+      ]
+    }
+  }
+}
+Run Pi
+# Start Pi in your project directory:
+pi
+Docker Model Runner
+
+How to use ggml-org/Qwen3.8-27B-GGUF with Docker Model Runner:
+
+docker model run hf.co/ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Lemonade
+
+How to use ggml-org/Qwen3.8-27B-GGUF with Lemonade:
+
+Pull the model
+# Download Lemonade from https://lemonade-server.ai/
+lemonade pull ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Run and chat with the model
+lemonade run user.Qwen3.8-27B-GGUF-Q4_K_M
+List all available models
+lemonade list
+Hermes Agent
+
+How to use ggml-org/Qwen3.8-27B-GGUF with Hermes Agent:
+
+Start the llama.cpp server
+# Install llama.cpp:
+brew install llama.cpp
+# Start a local OpenAI-compatible server:
+llama serve -hf ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Configure Hermes
+# Install Hermes:
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+hermes setup
+# Point Hermes at the local server:
+hermes config set model.provider custom
+hermes config set model.base_url http://127.0.0.1:9931/v1
+hermes config set model.default ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Run Hermes
+hermes
+Atomic Chat
+OpenClaw
+
+How to use ggml-org/Qwen3.8-27B-GGUF with OpenClaw:
+
+Start the llama.cpp server
+# Install llama.cpp:
+brew install llama.cpp
+# Start a local OpenAI-compatible server:
+llama serve -hf ggml-org/Qwen3.8-27B-GGUF:Q4_K_M
+Configure OpenClaw
+# Install OpenClaw:
+npm install -g openclaw@latest
+# Register the local server and set it as the default model:
+openclaw onboard --non-interactive --mode local \
+  --auth-choice custom-api-key \
+  --custom-base-url http://127.0.0.1:9931/v1 \
+  --custom-model-id "ggml-org/Qwen3.8-27B-GGUF:Q4_K_M" \
+  --custom-provider-id llama-cpp \
+  --custom-compatibility openai \
+  --custom-text-input \
+  --accept-risk \
+  --skip-health
+Run OpenClaw
+openclaw agent --local --agent main --message "Hello from Hugging Face"
+04022f6
+Qwen3.8-27B-GGUF
+140 GB
+Ctrl+K
+1 contributor
+History:
+10 commits
+ggerganov
+HF Staff
+Upload folder using huggingface_hub
+04022f6
+VERIFIED
+.gitattributes
+2.27 kB
+Upload folder using huggingface_hub
+26 days ago
+.src_sha
+144 Bytes
+Upload folder using huggingface_hub
+26 days ago
+Qwen3.8-27B-BF16.gguf
+53.8 GB
+Xet
+Upload folder using huggingface_hub
+26 days ago
+Qwen3.8-27B-NVFP4.gguf
+19 GB
+Xet
+Upload folder using huggingface_hub
+26 days ago
+Qwen3.8-27B-Q4_K_M.gguf
+19.4 GB
+Xet
+Upload folder using huggingface_hub
+26 days ago
+Qwen3.8-27B-Q8_0.gguf
+28.6 GB
+Xet
+Upload folder using huggingface_hub
+26 days ago
+README.md
+515 Bytes
+Upload folder using huggingface_hub
+26 days ago
+convert.log
+886 kB
+Upload folder using huggingface_hub
+26 days ago
+dflash-Qwen3.8-27B-BF16.gguf
+3.86 GB
+Xet
+Upload folder using huggingface_hub
+about 2 months ago
+dflash-Qwen3.8-27B-Q4_0.gguf
+1.09 GB
+Xet
+Upload folder using huggingface_hub
+about 2 months ago
+dflash-Qwen3.8-27B-Q8_0.gguf
+2.06 GB
+Xet
+Upload folder using huggingface_hub
+about 2 months ago
+mmproj-Qwen3.8-27B-BF16.gguf
+931 MB
+Xet
+Upload folder using huggingface_hub
+4 months ago
+mmproj-Qwen3.8-27B-Q8_0.gguf
+629 MB
+Xet
+Upload folder using huggingface_hub
+4 months ago
+mtp-Qwen3.8-27B-BF16.gguf
+5.95 GB
+Xet
+Upload folder using huggingface_hub
+about 2 months ago
+mtp-Qwen3.8-27B-Q4_0.gguf
+1.68 GB
+Xet
+Upload folder using huggingface_hub
+about 2 months ago
+mtp-Qwen3.8-27B-Q8_0.gguf
+3.16 GB
+Xet
+Upload folder using huggingface_hub
+about 2 months ago

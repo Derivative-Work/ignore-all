@@ -74,6 +74,7 @@ archive/lipsync/
 # system cards' PDFs are in the manifest (their text is pdftotext -layout)
 docs/sources/*.html
 docs/sources/*.pdf
+docs/sources/terms/*.html
 # Saved pages that quote the tangerine request whole (the song never completes it, so the repository doesn't either):
 # kept untouched in the manifest, and scripts/sources.py still checks quotes against them
 docs/sources/globalplayer_endless_thread_ignore_all.txt

@@ -499,6 +499,23 @@ Still open from M4: 47 to 51, to be seen again in rc1, and now rc2 (edit times; 
     agent sandboxes (decisions 63), the return quickened to fit. The real render, on shot 48's page printer, is Codex's
     m6_07 (`log/prompts/codex/m6_07_teletype_credits.md`).
 
+73. **The vendors' terms on publishing the live test** (the brief's live-test item: "each vendor's terms on publishing
+    results"; `docs/vendor_terms.md`, every clause quoted from a page saved in `docs/sources/terms/` on Dec 27, read by a
+    Claude subagent and checked by the agent; Anthropic's model reading its competitors' terms and its own, so yours to
+    check; not legal advice). Allowed on their text: Alibaba's Qwen and Meta's Glimmer (Apache 2.0), OpenClaw (MIT),
+    and OpenAI's (its Sharing & Publication Policy: "Posting your own prompts or completions to social media is
+    generally permissible", on conditions the film meets). Unclear: OpenAI's "unsolicited safety testing" (undefined)
+    and its marks not "to disparage OpenAI"; Anthropic's trademark guidelines ("only in materials we approve
+    beforehand"), silent on naming a product in plain text. **Restricted on its face: Google's brand guidance** asks for
+    approval through its Partner Marketing Hub to show Google product visuals in "Entertainment (TV, film, video)",
+    while "informational uses" (a product interface in a news article) need none; it also asks that products not be
+    shown "not working properly" (Gemini's still shows its tool failing to open the video). Chrome and YouTube are on
+    every still in 57, not only Gemini's. Whether a documentary closing in a music video is entertainment or
+    information, the text doesn't settle. Separately, Anthropic's usage policy and Google's terms bar prompt injection
+    without authorization; the test was run, and the card is harmless, so that is about the test, not the publishing.
+    How to go on: as it is; ask Google through the hub before the upload; or change 57 (Gemini's run as words only, or the
+    Chrome and YouTube chrome cropped away), which means a new release candidate.
+
 ## The brief's own open items, for the agent to check
 
 - ~~What Claude's computer use requires on a Mac, and whether it limits which apps it sees (verse 2; before lock).~~ The

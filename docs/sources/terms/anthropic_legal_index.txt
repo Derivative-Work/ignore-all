@@ -1,0 +1,143 @@
+Skip to main content
+Try Claude
+§ 01
+Legal center
+
+Terms and policies for Anthropic's products and services. Find the documents that apply to how you use Claude.
+
+§ 02
+All docs
+Individual
+Business
+Search legal documents
+Terms
+Individual
+Consumer Terms of Service
+Oct 8, 2025
+
+Terms governing individual use of Claude Free, Pro and Max plans, including usage of Claude Code and Claude Cowork through those plans.
+
+View more
+PDF
+Terms
+Business
+Commercial Terms of Service
+Jun 17, 2025
+
+Terms governing commercial use of Claude API and Claude for Work (Teams and Enterprise plans), including usage of Claude Code and Claude Cowork through the Claude API and Claude for Work.
+
+View more
+PDF
+Policy
+Individual
+Privacy Policy
+Dec 10, 2026
+
+How Anthropic collects, uses, stores and shares personal information.
+
+View more
+Policy
+All users
+Non-User Privacy Policy
+Jul 8, 2026
+
+How Anthropic collects, uses, stores and shares personal information of individuals who are not users.
+
+View more
+PDF
+Policy
+All users
+Usage Policy
+Dec 8, 2026
+
+The rules for what you can and can't do with Claude, including prohibited uses and additional requirements for high-risk use cases.
+
+View more
+PDF
+Policy
+Individual
+Cookie Policy
+Mar 19, 2024
+
+How Anthropic and its partners use cookies and similar technologies on our websites, and the choices available to you.
+
+View more
+PDF
+Terms
+Business
+Data Processing Addendum
+Feb 24, 2025
+
+Terms governing Anthropic's processing of personal data on behalf of commercial customers, including EU SCCs, the UK Addendum, and the Swiss Addendum.
+
+View more
+PDF
+Terms
+Business
+Service Specific Terms
+Aug 31, 2026
+
+Additional terms that apply to specific Anthropic products and features.
+
+View more
+PDF
+See more
+§ 03
+Compliance Resources
+
+Find the documents you need to help your security, legal and procurement teams evaluate Anthropic’s compliance and security practices.
+
+All users
+Trust & Compliance Center
+
+Anthropic’s central resource for security certifications and audit reports, like SOC 2 Type II reports, and other compliance documentation.
+
+Visit trust center
+§ 04
+Questions about our terms?
+
+We’ve tried to answer the most common questions we receive below.
+
+Which terms apply to me?
+How do I get updates to these terms and policies?
+Are non-employees of my company permitted to be users under the Commercial Terms?
+Does Anthropic train on my data?
+How does Anthropic train its models?
+Who owns the outputs Claude generates for me?
+How do I delete or export my data, and how long do you keep it?
+How do I sign the DPA?
+Can I sign an Anthropic Business Associate Agreement?
+Can I set up Zero Data Retention (ZDR) for my organization?
+What happens if there's a data breach?
+Where can I find your security certifications?
+What can I not use Claude for?
+Does Anthropic comply with the EU AI Act and other AI laws?
+Does Anthropic have a code of conduct?
+Do you indemnify me for IP infringement claims?
+How do I provide legal notices to Anthropic?
+Can I negotiate custom terms?
+Get notified about changes
+
+We’ll email you when we update our Commercial Terms of Service, Data Processing Addendum, Usage Policy, Supported Regions Policy, or Service Specific Terms.
+
+Email
+*
+I agree to receive notices of updates to the Anthropic Commercial Terms of Service, Data Processing Addendum, Usage Policy, Supported Regions Policy, and Service Specific Terms.*
+
+Research
+Policy
+Commitments
+Company
+Products
+Models
+Solutions
+Help and security
+Terms and policies
+Our mission
+
+Anthropic is a Public Benefit Corporation. Our mission is the responsible development and maintenance of advanced AI for the long-term benefit of humanity.
+
+Log in
+Claude.ai
+Claude console
+© 2026 Anthropic PBC

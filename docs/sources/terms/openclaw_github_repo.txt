@@ -1,0 +1,846 @@
+Skip to content
+Navigation Menu
+Sign in
+openclaw
+openclaw
+Repository navigation
+Code
+Issues
+5k+
+ (5k+)
+Pull requests
+3.7k
+ (3.7k)
+Actions
+Projects
+More
+items
+openclaw
+Public
+Sponsor
+Notifications
+Fork83.3k
+ (83.3k)
+Star397k
+ (397k)
+main
+Go to file
+Code
+Latest commit
+obviyus
+test(ios): isolate desktop command tests from saved gateways (#234055)
+f07adea
+ · 
+History
+Folders and files
+Name	Last commit message	Last commit date
+
+.agents
+	
+fix(ios): pair simulators in worktrees with long temporary paths (#23…
+	
+
+
+.claude
+	
+fix: keep source-only sessions free of dependency installs (#149587)
+	
+
+
+.github
+	
+fix(ci): preserve plugin build evidence across transient GitHub reads (…
+	
+
+
+.openclaw/worktree-profiles
+	
+feat(worktrees): select repository-defined source checkouts (#149581)
+	
+
+
+.vscode
+	
+feat(DX): Add Out-of-the-Box Support for Debugging in VSCode-Based ID…
+	
+
+
+CHANGELOG
+	
+docs: add OpenClaw 2026.12.21 full release notes (#230878)
+	
+
+
+apps
+	
+test(ios): isolate desktop command tests from saved gateways (#234055)
+	
+
+
+config
+	
+fix: keep follow-up messages from timing out during reply delivery (#…
+	
+
+
+contributing
+	
+fix: stop new helper results from making other chats wait on a long c…
+	
+
+
+crates
+	
+ci(iroh-node): build, pack and publish the iroh binding as npm platfo…
+	
+
+
+custodian-skills
+	
+fix: correct skill guidance for dashboards, vaults, logs and packaging (
+	
+
+
+deploy
+	
+refactor: remove the bundled GBrain adapter (#207924)
+	
+
+
+docs
+	
+fix(config): repair old settings in the main file beside an unrelated…
+	
+
+
+examples
+	
+docs: isolate business case work from gateway administration (#217689)
+	
+
+
+extensions
+	
+fix: stop Slack buttons answering "not authorized" when the channel l…
+	
+
+
+git-hooks
+	
+chore: block restricted literals in local commits (#132223)
+	
+
+
+packages
+	
+fix(gateway): remove an unused capability export (#234031)
+	
+
+
+patches
+	
+chore(whatsapp): let Baileys acknowledge status updates (#234032)
+	
+
+
+qa
+	
+fix(deps): update the QA credential broker Convex CLI (#233547)
+	
+
+
+scripts
+	
+perf(pr): reuse the validated file list during review initialization (#…
+	
+
+
+security
+	
+refactor(canvas)!: retire A2UI widgets and content-kind hooks (#182109)
+	
+
+
+skills
+	
+docs(apple-notes): correct Memo commands and access expectations (#18…
+	
+
+
+src
+	
+fix: keep a model's earlier reasoning when a chat switches back to it (…
+	
+
+
+test
+	
+perf(pr): reuse the validated file list during review initialization (#…
+	
+
+
+tools/solid-lint
+	
+chore(deps): refresh dependencies to the 2026-10-31 cutoff (#194544)
+	
+
+
+ui
+	
+improve: preview five pull requests in session Details (#218935)
+	
+
+
+.ci-policy.md
+	
+fix(ci): scan attribute-only pull requests with CodeQL (#191821)
+	
+
+
+.crabbox.yaml
+	
+improve(ci): skip browser setup for remote static checks (#223201)
+	
+
+
+.dockerignore
+	
+refactor: keep generated protocol validators out of source diffs
+	
+
+
+.env.example
+	
+docs(docker): document auth profile key mount
+	
+
+
+.gitattributes
+	
+feat(ios): prepare secure ESP device provisioning (#191625)
+	
+
+
+.gitignore
+	
+fix(ci): restore size limits and report architectural regressions (#2…
+	
+
+
+.npmrc
+	
+chore(deps): enforce seven-day npm cooldowns and refresh eligible pins (
+	
+
+
+.oxfmtrc.jsonc
+	
+refactor(skills): separate maintainer operations and shorten CI guides (
+	
+
+
+.oxlintrc.json
+	
+Remove repository line-count limits and let the fork transport enforc…
+	
+
+
+.pre-commit-config.yaml
+	
+fix(ci): use the same Ruff version locally and in CI (#233504)
+	
+
+
+.semgrepignore
+	
+docs(outbound): add CLAUDE.md sibling symlink for AGENTS.md
+	
+
+
+AGENTS.md
+	
+docs: help contributors improve existing tests as they change behavior (
+	
+
+
+CHANGELOG.md
+	
+docs: add OpenClaw 2026.12.21 full release notes (#230878)
+	
+
+
+CONTRIBUTING.md
+	
+docs: point contributors to the current plugin import checks (#215591)
+	
+
+
+Dockerfile
+	
+ci: install stock Bun 1.5.0 in CI and smoke tests (#230165)
+	
+
+
+GLOSSARY.md
+	
+improve(macos): clarify mouse and keyboard access in Permissions (#23…
+	
+
+
+LICENSE
+	
+fix: restore MIT license detection (#163838)
+	
+
+
+README.md
+	
+docs: use single-branch blobless clones for source installs (#227372)
+	
+
+
+SECURITY.md
+	
+fix(security): recommend Node 26.15.1 and 24.24.0 (CVE-2026-143945) (#…
+	
+
+
+THIRD_PARTY_NOTICES.md
+	
+feat: set up and upgrade OpenClaw ID v2 in Safari and older Chrome (#…
+	
+
+
+VISION.md
+	
+feat: tell ClawHub where a plugin install started (#222686)
+	
+
+
+appcast-arm64.xml
+	
+chore(release): update appcast for 2026.12.21 (#233989)
+	
+
+
+appcast-x86_64.xml
+	
+chore(release): update appcast for 2026.12.21 (#233989)
+	
+
+
+appcast.xml
+	
+chore(release): update appcast for 2026.12.21 (#233989)
+	
+
+
+cli-invocation.d.mts
+	
+fix: restore Beam uploads, IMAP, Chrome MCP and plugin commands in st…
+	
+
+
+cli-invocation.mjs
+	
+fix: preserve managed GitHub exec on packaged Windows (#201712)
+	
+
+
+cli-parent-lifetime.d.mts
+	
+fix: preserve standalone CLI commands across startup respawns (#174545)
+	
+
+
+cli-parent-lifetime.mjs
+	
+fix(cli): stop children after an early launcher disconnect (#189915)
+	
+
+
+cli-root-options.d.mts
+	
+chore: remove unused exports that keep check-dependencies red on main (…
+	
+
+
+cli-root-options.mjs
+	
+chore: remove unused exports that keep check-dependencies red on main (…
+	
+
+
+docker-compose.yml
+	
+fix(gateway): admit container published-port browser origins at runti…
+	
+
+
+docker-entrypoint.mjs
+	
+fix(docker): avoid pre-boot Doctor delays on container recreation (#2…
+	
+
+
+fly.toml
+	
+feat(gateway): add /startupz startup probe and fix deployment templat…
+	
+
+
+gateway-prewarm.mjs
+	
+fix: preserve standalone CLI commands across startup respawns (#174545)
+	
+
+
+gateway-run-argv.d.mts
+	
+fix(gateway): preserve active work during recovered Node restarts (#1…
+	
+
+
+gateway-run-argv.mjs
+	
+feat: let one trusted agent message its workers as you (#223843)
+	
+
+
+gateway-shutdown-budget.d.mts
+	
+fix(update): interrupted update is force-killed 2s after Ctrl-C or SI…
+	
+
+
+gateway-shutdown-budget.mjs
+	
+fix(update): interrupted update is force-killed 2s after Ctrl-C or SI…
+	
+
+
+node-compile-cache.d.mts
+	
+fix: keep host applications from restarting when OpenClaw finds a pat…
+	
+
+
+node-compile-cache.mjs
+	
+fix: stop a few stuck file reads from freezing every chat (#231613)
+	
+
+
+node-host-launcher.mjs
+	
+feat: update an older device from New Session (#231263)
+	
+
+
+node-runtime-env.d.mts
+	
+fix: let Linux updates find Node with custom config directories (#225024
+	
+
+
+node-runtime-env.mjs
+	
+fix: let Linux updates find Node with custom config directories (#225024
+	
+
+
+node-runtime-recovery.d.mts
+	
+fix: use an installed patched Node for Windows CLI commands after upd…
+	
+
+
+node-runtime-recovery.mjs
+	
+fix: pass launcher messages through the Node.js recovery (#232091)
+	
+
+
+node-runtime-update.d.mts
+	
+fix: complete Gateway upgrades after Node prefix changes (#145335)
+	
+
+
+node-runtime-update.mjs
+	
+fix: keep saved command output clean when updating Node (#230931)
+	
+
+
+node-sqlite-capabilities.d.mts
+	
+fix: retain local helper programs in standalone builds (#183120)
+	
+
+
+node-sqlite-capabilities.mjs
+	
+perf(sqlite): fold version read into capability round trip (#183576)
+	
+
+
+node-sqlite.d.mts
+	
+fix: retain local helper programs in standalone builds (#183120)
+	
+
+
+node-sqlite.mjs
+	
+fix: keep updates working below recommended Node security patches (#1…
+	
+
+
+node-version.d.mts
+	
+fix: separate update failures from warnings in the Control UI (#227709)
+	
+
+
+node-version.mjs
+	
+fix: show where to find upgrade steps in the Node.js security warning
+	
+
+
+openclaw.mjs
+	
+fix: keep host applications from restarting when OpenClaw finds a pat…
+	
+
+
+package.json
+	
+chore(whatsapp): let Baileys acknowledge status updates (#234032)
+	
+
+
+pnpm-lock.yaml
+	
+chore(whatsapp): let Baileys acknowledge status updates (#234032)
+	
+
+
+pnpm-workspace.yaml
+	
+chore(whatsapp): let Baileys acknowledge status updates (#234032)
+	
+
+
+release-launcher-forward.d.mts
+	
+feat(update): Git installs update through prepared releases and a res…
+	
+
+
+release-launcher-forward.mjs
+	
+fix: explain when Windows cannot open the installed OpenClaw version …
+	
+
+
+render.yaml
+	
+fix(deploy): repair probes that silently pass and a blueprint that ca…
+	
+
+
+runtime-process-bootstrap.generated.d.mts
+	
+fix: retain local helper programs in standalone builds (#183120)
+	
+
+
+runtime-process-bootstrap.generated.mjs
+	
+fix: retain local helper programs in standalone builds (#183120)
+	
+
+
+runtime-process-scripts.generated.d.mts
+	
+fix: keep Gateway responsive during cold terminal startup (#200162)
+	
+
+
+runtime-process-scripts.generated.mjs
+	
+fix: let Doctor recover when its temporary directory is missing (#224822
+	
+
+
+standalone-runtime-profile.d.mts
+	
+refactor: privatize standalone runtime profile resolver (#183111)
+	
+
+
+standalone-runtime-profile.mjs
+	
+refactor: privatize standalone runtime profile resolver (#183111)
+	
+
+
+taxonomy.yaml
+	
+test(qa): share Google AI Ultra OAuth proof across mock and live (#22…
+	
+
+
+tsconfig.core.json
+	
+refactor(memory): move overview presentation into Memory Core (#174452)
+	
+
+
+tsconfig.extensions.json
+	
+feat(plugins): support Solid Control UI views (#168408)
+	
+
+
+tsconfig.extensions.projects.json
+	
+chore: move test tsconfigs
+	
+
+
+tsconfig.json
+	
+fix: keep source and session link titles from rendering as math (#230500
+	
+
+
+tsconfig.packages.json
+	
+fix: preserve explicit Access choices and enforce role grants (#184930)
+	
+
+
+tsconfig.scripts.json
+	
+perf(ui): avoid redundant session list reads during activity (#177328)
+	
+
+
+tsconfig.ui.json
+	
+chore(ui): enable Solid 2 alongside Lit (#168305)
+	
+
+
+tsdown.ai.config.ts
+	
+improve(ai): avoid model runtime imports for API key lookups (#167448)
+	
+
+
+tsdown.config.ts
+	
+improve: shrink the cloud worker archive by sharing code between its …
+	
+
+
+vitest.config.ts
+	
+refactor(test): remove obsolete Vitest config adapters (#139442)
+	
+
+
+worker-heap-flag.d.mts
+	
+fix(gateway): reduce major GC stalls from temporary Buffers (#221321)
+	
+
+
+worker-heap-flag.mjs
+	
+fix(gateway): reduce major GC stalls from temporary Buffers (#221321)
+	
+Repository files navigation
+README
+Contributing
+MIT license
+Security
+OpenClaw 🦞 — Your assistant, on your devices, in your chats
+
+    
+
+OpenClaw is an open-source AI assistant that runs on your own computer and meets you in the channels you already use: Discord, iMessage, Slack, Teams, Telegram, WhatsApp, and 20+ more, plus native apps for macOS, iOS, Android, Windows, and Linux. One Gateway runs it as a personal claw on a laptop or as a shared multiplayer claw; configuration is the only difference.
+
+Yours, with no catch. State, memory, and credentials live on your hardware. Models and agent harnesses (Claude, Codex, local models) are plugins you can swap without changing anything else. Your prompts go to the model provider and chat platforms you configure, plus any diagnostics export you enable yourself. OpenClaw is stewarded by the OpenClaw Foundation, an independent 501(c)(3), and has no paid tier, hosted service, or token. The architecture case — trusted gateway, untrusted execution, policy enforced by code — is in Why OpenClaw.
+
+Update checks and telemetry. The daily update check is on by default. The Foundation's update service records version and platform details and derives approximate location from the request. Anonymous feature statistics are opt-in. Identifier-free installation counts and update outcomes can be reported without feature opt-in, but only when the receiver advertises support. Set update.checkOnStart: false to stop Gateway update telemetry and automatic updates. See what is sent and how to opt out.
+
+Website · Docs · Getting started · Why OpenClaw · FAQ · Vision · DeepWiki
+
+Install
+
+The installer supports macOS, Linux, and Windows. It provisions a supported Node.js runtime when needed.
+
+# macOS / Linux / WSL2
+curl -fsSL https://openclaw.ai/install.sh | bash
+# Windows PowerShell
+iwr -useb https://openclaw.ai/install.ps1 | iex
+
+Already manage Node.js? Install the published package instead (Node 24.16.0+ on 24.x or 26.1.0+; 24.24.0+/26.15.1+ strongly recommended for security):
+
+npm install -g openclaw@latest --allow-scripts=openclaw
+
+That command is for npm 12 or npm 11.16+. On npm 11.15 and earlier, omit --allow-scripts=openclaw. See the installation guide for the lifecycle script contract, Docker, Nix, and other deployment paths.
+
+Quick start
+
+On a fresh install, the installer scripts start onboarding automatically. Complete the wizard they open. If you installed the package directly with npm, pnpm, or Bun, run:
+
+openclaw onboard --install-daemon
+
+After onboarding:
+
+openclaw gateway status
+openclaw dashboard
+
+Onboarding verifies model access, creates the workspace, and configures the Gateway. The last command opens the Control UI; send a message there to confirm the assistant is working. See the getting started guide for channel setup and troubleshooting.
+
+How it fits together
+The Gateway is the local control plane for sessions, tools, events, and channel connections.
+The Control UI, CLI, and TUI connect to the Gateway.
+Channels bring the assistant to WhatsApp, Telegram, Slack, Discord, Google Chat, Signal, iMessage, and other messaging services.
+Companion apps and nodes add voice, Canvas, camera, screen, and device-local actions on supported platforms.
+
+OpenClaw works with hosted and local model providers. Its tools, skills, and plugins extend what an assistant can do.
+
+Security
+
+Treat inbound messages as untrusted input. DM-capable channels pair unknown senders by default; approve a pairing request with openclaw pairing approve <channel> <code>.
+
+Tools run on the host for the main session unless you configure sandboxing. Read the security guide, exposure runbook, and sandboxing guide before connecting other users or exposing the Gateway remotely.
+
+Documentation
+Goal	Start here
+Configure models and auth	Models · Model providers
+Connect a messaging service	Channels
+Add tools, skills, and plugins	Tools · Skills · Plugins · ClawHub
+Run apps and device nodes	Platforms · Nodes
+Use the CLI and chat commands	CLI reference · Slash commands
+Configure or operate the Gateway	Configuration · Architecture · Updating · Release channels
+Development
+
+The repository is a pnpm workspace. Plain npm install at the repository root is not supported.
+
+git clone --single-branch --filter=blob:none https://github.com/openclaw/openclaw.git
+cd openclaw
+pnpm install
+pnpm build
+pnpm ui:build
+
+See CONTRIBUTING.md for the contribution workflow and the source setup guide for the development loop.
+
+Governance
+
+OpenClaw is developed in the open by the OpenClaw Foundation, an independent 501(c)(3). The Foundation employs the core team and signs releases. Donors and infrastructure sponsors support the Foundation; none of them own or direct the project. OpenAI is a donor, not an owner.
+
+Community
+
+See CONTRIBUTING.md for maintainers and contribution guidelines; AI-assisted PRs are welcome.
+
+Use the issue chooser for bugs and feature requests, get official OpenClaw support at community.openclaw.ai, and report vulnerabilities through SECURITY.md. New capabilities usually belong in plugins built on the plugin SDK and shared through ClawHub.
+
+OpenClaw was built for Molty, a space lobster AI assistant, by Peter Steinberger and the community. Explore the project lore, soul.md, Peter's site, Star History, and @openclaw.
+
+Special thanks to Mario Zechner for his support and for pi, and to Adam Doppelt for the lobster.bot domain.
+
+Donors and sponsors
+
+The Foundation is funded by donors including Amazon, Lobster Computer Company, Offline Holdings, OpenAI, Red Hat, and the University of Michigan, with infrastructure support from Blacksmith, Convex, GitHub, NVIDIA, and Vercel.
+
+						
+Contributors
+
+Thanks to all clawtributors:
+
+                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                       
+
+License
+
+MIT © OpenClaw Foundation. See THIRD_PARTY_NOTICES.md for incorporated or adapted code.
+
+About
+
+The AI that really does things. Any OS. Any Platform. The lobster way. 🦞
+
+openclaw.ai
+Topics
+ai
+assistant
+crustacean
+molty
+openclaw
+own-your-data
+personal
+Resources
+Readme
+MIT license
+Contributing
+Contributing
+Security policy
+Security policy
+Activity
+Custom properties
+Stars
+396.9k stars
+Watchers
+1.7k watching
+Forks
+83.3k forks
+Report repository
+Releases
+348
+ (348)
+openclaw 2026.12.21
+Latest
++ 347 releases
+Sponsor this project
+openclawopenclaw
+Learn more about GitHub Sponsors
+Used by
+2.2K
+ (2.2K)
++ 2,206
+Contributors
+3,846
+ (3,846)
++ 3,832 contributors
+Languages
+TypeScript
+88.9%
+Swift
+5.2%
+JavaScript
+2.1%
+Kotlin
+2%
+Shell
+0.6%
+CSS
+0.5%
+Other
+0.7%
+Footer
+© 2026 GitHub, Inc.
+Footer navigation
+Terms
+Privacy
+Security
+Status
+Community
+Docs
+Contact
+Manage cookies
+Do not share my personal information

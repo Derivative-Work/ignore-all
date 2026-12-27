@@ -1,0 +1,263 @@
+◆ Press
+
+Reporting on OpenClaw's product, company news, and people, with articles added when outlets report something new and every link pointing to the original piece.
+
+Media inquiries: press@openclaw.org
+
+GOOGLE
+Dec 9, 2026
+Try your Google AI Ultra plan in eligible coding agents
+
+Google named OpenClaw as one of seven tools in a pilot offering eligible AI Ultra subscribers a separate monthly Gemini 4 allowance through January 9, 2027.
+
+Seth Odoom and Evan Otero
+STANFORD GSB
+Dec 8, 2026
+AI@GSB: Peter Steinberger on Personal AI Agents
+
+Peter Steinberger joins Stanford GSB students to discuss personal agents, student projects and how teams can work together in a shared OpenClaw session.
+
+Stanford Graduate School of Business
+THE NEW STACK
+Nov 24, 2026
+OpenClaw at one: its chief architect on a year of explosive growth, wooing the enterprise, and being Meta’s muse
+
+Vincent Koc tells The New Stack how a WhatsApp experiment grew into an independent open-source project and why the team built shared sessions.
+
+Paul Sawers
+COMPUTERWORLD
+Nov 24, 2026
+OpenClaw launches an AI performance benchmark that it argues is more realistic than others
+
+Can an agent reconcile receipts and flag a suspicious payment? Computerworld looks at what OpenClaw’s ShellBench tests and where it falls short.
+
+Evan Schuman
+TECHCRUNCH
+Nov 24, 2026
+Even the best AI agents struggle with everyday life
+
+TechCrunch reports that even the strongest models failed more than a third of everyday tasks in ShellBench, a benchmark the OpenClaw Foundation helped develop.
+
+Rebecca Bellan
+NVIDIA
+Nov 23, 2026
+Merry Making: Play, Build and Create With NVIDIA Technologies This Holiday Season
+
+NVIDIA’s holiday guide includes a Jetson robot arm demo in which OpenClaw plans the steps, calls NVIDIA tools and checks the results.
+
+NVIDIA Writers
+THE REGISTER
+Sep 30, 2026
+OpenClaw slips on a suit to evade widespread business bans
+
+The Register examines the security concerns behind workplace bans on OpenClaw and the governance and audit controls proposed for OpenClaw Enterprise.
+
+Simon Sharwood
+VENTUREBEAT
+Sep 29, 2026
+OpenClaw launches free enterprise control plane for persistent AI agents, backed by OpenAI, Red Hat and Nvidia
+
+VentureBeat looks at how OpenAI and Red Hat piloted OpenClaw Enterprise and how teams can control what their agents can access.
+
+Carl Franzen
+TECHCRUNCH
+Sep 22, 2026
+Meta admits Muse’s likeness to OpenClaw isn’t a coincidence
+
+Meta’s Nat Friedman explains how OpenClaw inspired the design of Muse, a personal agent his team built from scratch.
+
+Sarah Perez
+TECHCRUNCH
+Jun 30, 2026
+OpenClaw is finally available on Android and iOS
+
+OpenClaw lands on phones: native iOS and Android apps with chat, Talk mode, and remote action approvals paired to your own Gateway.
+
+Lucas Ropek
+FAST COMPANY
+Jun 2026
+How Peter Steinberger built OpenClaw
+
+Fast Company puts OpenClaw’s creator on its AI 20 for 2026: building in public, a Discord as the showroom, and half a million systems running the lobster.
+
+Fast Company
+MICROSOFT
+Jun 2, 2026
+Build 2026: Furthering Windows as the trusted platform for development
+
+Straight from the Build keynote: OpenClaw runs natively on Windows inside Microsoft Execution Containers — “the Windows node and gateway run contained, so your system stays secure.”
+
+Pavan Davuluri, EVP Windows + Devices
+TECHCRUNCH
+Jun 2, 2026
+Microsoft launches Scout, an OpenClaw-inspired personal assistant
+
+Microsoft ships a personal assistant openly inspired by OpenClaw, bringing agent workflows to the Microsoft 365 ecosystem.
+
+Russell Brandom
+BUSINESS INSIDER
+May 5, 2026
+Google is building an AI agent that could be its answer to OpenClaw
+
+Google reportedly builds ‘Remy,’ a 24/7 personal agent inside Gemini, positioned as its answer to OpenClaw.
+
+Hugh Langley
+GEEKWIRE
+May 4, 2026
+Microsoft’s OpenClaw team takes on the personal assistant challenge
+
+Inside Microsoft’s ‘Project Lobster’: a CVP-led team, ClawPilot desktops on Mac and Windows, and thousands of daily internal users building the enterprise-grade OpenClaw.
+
+Mary Jo Foley
+TECHCRUNCH
+Apr 28, 2026
+Red Hat’s OpenClaw maintainer just made enterprise Claw deployments a lot safer
+
+Red Hat maintainer work lands upstream to make production OpenClaw deployments safer.
+
+Julie Bort
+BBC NEWS
+Apr 6, 2026
+How China fell for a lobster: What an AI assistant tells us about Beijing’s ambition
+
+The BBC on China’s lobster frenzy: students to retirees lining up at Tencent and Baidu for custom claws, and what ‘raising lobsters’ reveals about Beijing’s AI ambitions.
+
+Fan Wang and Yan Chen
+SEMAFOR
+Apr 3, 2026
+Anthropic eyes its own version of OpenClaw
+
+After Microsoft and Google, Anthropic is building its own answer to OpenClaw as customer demand for agent platforms grows.
+
+Rachyl Jones
+LENNY’S NEWSLETTER
+Mar 29, 2026
+From skeptic to true believer: How OpenClaw changed my life
+
+Claire Vo on going from a deleted calendar to nine specialized agents that run family scheduling, sales research, and homework help.
+
+Claire Vo and Lenny Rachitsky
+SEMAFOR
+Mar 27, 2026
+OpenClaw is coming for businesses
+
+“Every company in the world today needs to have an OpenClaw strategy” — Nvidia CEO Jensen Huang, as Semafor charts the lobster’s arrival in the enterprise.
+
+Rachyl Jones
+FORTUNE
+Mar 14, 2026
+‘Raise a lobster’: How OpenClaw is the latest craze transforming China’s AI sector
+
+Fortune on the craze reshaping China’s AI sector — and how OpenClaw pushed the country’s open-source model builders forward.
+
+Nicholas Gordon
+CNBC
+Mar 12, 2026
+Lobster buffet: China’s tech firms feast on OpenClaw as companies race to deploy AI agents
+
+The lobster rush goes global: Tencent, Alibaba, and Baidu race to offer one-click OpenClaw deployments as adoption spreads across China’s tech industry.
+
+Evelyn Cheng and Dylan Butts
+MIT TECHNOLOGY REVIEW
+Mar 11, 2026
+Hustlers are cashing in on China’s OpenClaw AI craze
+
+MIT Technology Review on the OpenClaw gold rush: a cottage industry of installers, preconfigured lobster hardware, and district governments backing claw ventures across China.
+
+Caiwei Chen
+THE VERGE
+Mar 7, 2026
+The OpenClaw superfan meetup serves optimism and lobster
+
+The Verge visits ClawCon and meets the people running their calendars, households, and side businesses through OpenClaw.
+
+The Verge
+AXIOS
+Mar 4, 2026
+OpenClaw agent based on Anthropic Claude Opus almost gets job
+
+Agents in the wild: an OpenClaw agent named Octavius Fabrius gets a virtual credit card, hunts for work to pay it back, and lands a trial copywriting gig.
+
+Axios
+TECHCRUNCH
+Feb 25, 2026
+OpenClaw creator’s advice to AI builders is to be more playful and allow yourself time to improve
+
+Why makers picked up OpenClaw so quickly: experimentation, agency, and workflows they own end to end.
+
+Sarah Perez
+BUSINESS INSIDER
+Feb 19, 2026
+'Eccentric but brilliant': OpenClaw's creator got feedback from Mark Zuckerberg
+
+Mark Zuckerberg sends OpenClaw’s creator detailed product feedback: ‘eccentric but brilliant.’
+
+Business Insider
+VENTUREBEAT
+Feb 17, 2026
+OpenAI’s acquisition of OpenClaw signals the beginning of the end of the ChatGPT era
+
+VentureBeat on the OpenAI move: the industry’s attention is moving from what AI can say to what AI can do.
+
+Sam Witteveen
+TECHCRUNCH
+Feb 15, 2026
+OpenClaw creator Peter Steinberger joins OpenAI
+
+Steinberger joins OpenAI; OpenClaw continues under long-term foundation governance.
+
+Anthony Ha
+THE VERGE
+Feb 15, 2026
+OpenClaw creator Peter Steinberger joins OpenAI
+
+OpenClaw’s creator takes a platform role at OpenAI while the project continues as open source under the foundation.
+
+The Verge
+BUSINESS INSIDER
+Feb 15, 2026
+OpenClaw's creator is heading to OpenAI. He says it could've been a 'huge company,' but building one didn't excite him.
+
+Why Steinberger passed on building a company around OpenClaw and joined OpenAI instead.
+
+Business Insider
+VENTUREBEAT
+Feb 6, 2026
+What the OpenClaw moment means for enterprises: 5 big takeaways
+
+The ‘OpenClaw moment’ as VentureBeat sees it: autonomous agents have escaped the lab, and enterprises are rethinking data prep, pricing, and workflows around it.
+
+Carl Franzen
+TECHCRUNCH
+Jan 30, 2026
+OpenClaw’s AI assistants are now building their own social network
+
+The first long piece on the OpenClaw takeoff: the rebrand, the growth numbers, and who was building with it.
+
+Anna Heim
+
+An OpenClaw Foundation project.
+
+PRODUCT
+Install
+Showcase
+Integrations
+Docs
+RESOURCES
+Support
+Blog
+Podcast
+View as Markdown
+Shoutouts
+Privacy policy
+Terms of service
+PROJECT
+Foundation
+Security
+GitHub
+
+Open-source assistant infrastructure.
+
+© 2026
+
+OpenClaw Foundation

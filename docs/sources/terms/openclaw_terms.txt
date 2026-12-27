@@ -1,0 +1,63 @@
+OPENCLAW
+
+Terms of Service
+
+Simple version: OpenClaw is free, open-source software that you run yourself. We don’t host it for you, we don’t hold your data, and it comes with no warranty.
+
+Effective date: November 25, 2026
+1. What OpenClaw is
+
+OpenClaw is an open-source personal AI assistant. You install it and run it yourself, on your own computer, server, or other infrastructure (a “gateway”). The OpenClaw project does not offer a hosted version, does not run your gateway, and does not receive the conversations, files, credentials, or other data that pass through it.
+
+These terms cover your use of OpenClaw software published by the OpenClaw project, including the gateway, command-line tools, desktop and mobile apps, browser extension, and plugins we publish, and your use of openclaw.ai and its related project websites.
+
+2. License
+
+The OpenClaw source code is available under the MIT License. That license governs what you may do with the code. Nothing in these terms limits the rights it gives you.
+
+3. Your responsibilities
+You choose where OpenClaw runs, who can reach it, and what it can access. Keep your gateway, tokens, and devices secure.
+When you connect OpenClaw to an AI provider, messaging app, or other service (for example by signing in with an account or adding an API key), your use of that service is governed by that service’s own terms and policies, and any fees are between you and that service.
+Use OpenClaw lawfully and do not use it to harm others, to send spam or malware, or to access accounts or data you are not authorized to access.
+AI output can be wrong. Review what the assistant does before relying on it, especially for anything legal, financial, medical, or safety-critical.
+4. No warranty
+
+OpenClaw and the project websites are provided “as is” and “as available”, without warranties of any kind, express or implied, including warranties of merchantability, fitness for a particular purpose, and non-infringement.
+
+5. Limitation of liability
+
+To the fullest extent permitted by law, the OpenClaw project, its maintainers, and contributors are not liable for any indirect, incidental, special, consequential, or punitive damages, or for any loss of data, profits, or accounts, arising from your use of OpenClaw or the project websites.
+
+6. Privacy
+
+See our Privacy Policy for how OpenClaw apps and the project websites handle data. Project-operated Discord bots have their own terms.
+
+7. Changes and contact
+
+We may update these terms. If we do, we will post the new version here and update the effective date above. Questions: security@openclaw.ai.
+
+An OpenClaw Foundation project.
+
+PRODUCT
+Install
+Showcase
+Integrations
+Docs
+RESOURCES
+Support
+Blog
+Podcast
+View as Markdown
+Press
+Shoutouts
+Privacy policy
+PROJECT
+Foundation
+Security
+GitHub
+
+Open-source assistant infrastructure.
+
+© 2026
+
+OpenClaw Foundation

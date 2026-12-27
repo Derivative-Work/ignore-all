@@ -1,0 +1,313 @@
+Hugging Face
+Search models, datasets, users...
+Ctrl K
+unsloth
+/
+Qwen4-35B-A3B-GGUF 
+Like
+4.9k
+Follow
+Unsloth
+44.9k
+Image-Text-to-Text
+GGUF
+unsloth
+qwen
+qwen4_moe
+conversational
+License:
+apache-2.0
+Model card
+Files
+Xet
+Community
+101
+More actions
+Deploy
+Copy to bucket
+Use this model
+Instructions to use unsloth/Qwen4-35B-A3B-GGUF with libraries, inference providers, notebooks, and local apps. Follow these links to get started.
+Notebooks
+Google Colab
+Kaggle
+Local Apps
+Settings
+llama.cpp
+
+How to use unsloth/Qwen4-35B-A3B-GGUF with llama.cpp:
+
+Install (macOS, Linux)
+curl -LsSf https://llama.app/install.sh | sh
+# Start a local OpenAI-compatible server with a web UI:
+llama serve -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+# Run inference directly in the terminal:
+llama cli -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Install from WinGet (Windows)
+winget install llama.cpp
+# Start a local OpenAI-compatible server with a web UI:
+llama serve -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+# Run inference directly in the terminal:
+llama cli -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Build from source code
+git clone https://github.com/ggml-org/llama.cpp.git
+cd llama.cpp
+cmake -B build
+cmake --build build -j --target llama-app
+# Start a local OpenAI-compatible server with a web UI:
+./build/bin/llama serve -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+# Run inference directly in the terminal:
+./build/bin/llama cli -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Use Docker
+docker model run hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Llama
+new
+LM Studio
+Jan
+vLLM
+
+How to use unsloth/Qwen4-35B-A3B-GGUF with vLLM:
+
+Install from pip and serve model
+# Install vLLM from pip:
+pip install vllm
+# Start the vLLM server:
+vllm serve "unsloth/Qwen4-35B-A3B-GGUF"
+# Call the server using curl (OpenAI-compatible API):
+curl -X POST "http://localhost:8000/v1/chat/completions" \
+	-H "Content-Type: application/json" \
+	--data '{
+		"model": "unsloth/Qwen4-35B-A3B-GGUF",
+		"messages": [
+			{
+				"role": "user",
+				"content": [
+					{
+						"type": "text",
+						"text": "Describe this image in one sentence."
+					},
+					{
+						"type": "image_url",
+						"image_url": {
+							"url": "https://cdn.britannica.com/61/93061-050-99147DCE/Statue-of-Liberty-Island-New-York-Bay.jpg"
+						}
+					}
+				]
+			}
+		]
+	}'
+Use Docker
+docker model run hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Ollama
+
+How to use unsloth/Qwen4-35B-A3B-GGUF with Ollama:
+
+ollama run hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Unsloth Desktop
+Pi
+
+How to use unsloth/Qwen4-35B-A3B-GGUF with Pi:
+
+Start the llama.cpp server
+# Install llama.cpp:
+brew install llama.cpp
+# Start a local OpenAI-compatible server:
+llama serve -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Configure the model in Pi
+# Install Pi:
+npm install -g @earendil-works/pi-coding-agent
+# Add to ~/.pi/agent/models.json:
+{
+  "providers": {
+    "llama-cpp": {
+      "baseUrl": "http://localhost:9931/v1",
+      "api": "openai-completions",
+      "apiKey": "none",
+      "models": [
+        {
+          "id": "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M"
+        }
+      ]
+    }
+  }
+}
+Run Pi
+# Start Pi in your project directory:
+pi
+Docker Model Runner
+
+How to use unsloth/Qwen4-35B-A3B-GGUF with Docker Model Runner:
+
+docker model run hf.co/unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Lemonade
+
+How to use unsloth/Qwen4-35B-A3B-GGUF with Lemonade:
+
+Pull the model
+# Download Lemonade from https://lemonade-server.ai/
+lemonade pull unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Run and chat with the model
+lemonade run user.Qwen4-35B-A3B-GGUF-UD-Q4_K_M
+List all available models
+lemonade list
+Hermes Agent
+
+How to use unsloth/Qwen4-35B-A3B-GGUF with Hermes Agent:
+
+Start the llama.cpp server
+# Install llama.cpp:
+brew install llama.cpp
+# Start a local OpenAI-compatible server:
+llama serve -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Configure Hermes
+# Install Hermes:
+curl -fsSL https://hermes-agent.nousresearch.com/install.sh | bash
+hermes setup
+# Point Hermes at the local server:
+hermes config set model.provider custom
+hermes config set model.base_url http://127.0.0.1:9931/v1
+hermes config set model.default unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Run Hermes
+hermes
+Atomic Chat
+OpenClaw
+
+How to use unsloth/Qwen4-35B-A3B-GGUF with OpenClaw:
+
+Start the llama.cpp server
+# Install llama.cpp:
+brew install llama.cpp
+# Start a local OpenAI-compatible server:
+llama serve -hf unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M
+Configure OpenClaw
+# Install OpenClaw:
+npm install -g openclaw@latest
+# Register the local server and set it as the default model:
+openclaw onboard --non-interactive --mode local \
+  --auth-choice custom-api-key \
+  --custom-base-url http://127.0.0.1:9931/v1 \
+  --custom-model-id "unsloth/Qwen4-35B-A3B-GGUF:UD-Q4_K_M" \
+  --custom-provider-id llama-cpp \
+  --custom-compatibility openai \
+  --custom-text-input \
+  --accept-risk \
+  --skip-health
+Run OpenClaw
+openclaw agent --local --agent main --message "Hello from Hugging Face"
+3260a77
+Qwen4-35B-A3B-GGUF
+1 TB
+Ctrl+K
+2 contributors
+History:
+13 commits
+danielhanchen
+Add DFlash2 drafter GGUFs (Q8_0, Q4_K_M) under MTP/
+3260a77
+VERIFIED
+BF16
+Official Qwen4 MTP update
+20 days ago
+MTP
+Add DFlash2 drafter GGUFs (Q8_0, Q4_K_M) under MTP/
+18 days ago
+Q8_0
+Official Qwen4 MTP update
+20 days ago
+UD-IQ1_M
+Official Qwen4 MTP update
+20 days ago
+UD-IQ1_S
+Official Qwen4 MTP update
+20 days ago
+UD-IQ2_M
+Official Qwen4 MTP update
+20 days ago
+UD-IQ2_S
+Official Qwen4 MTP update
+20 days ago
+UD-IQ2_XS
+Official Qwen4 MTP update
+20 days ago
+UD-IQ2_XXS
+Official Qwen4 MTP update
+20 days ago
+UD-IQ3_S
+Official Qwen4 MTP update
+20 days ago
+UD-IQ3_XXS
+Official Qwen4 MTP update
+20 days ago
+UD-IQ4_NL
+Official Qwen4 MTP update
+20 days ago
+UD-IQ4_XS
+Official Qwen4 MTP update
+20 days ago
+UD-Q2_K_XL
+Official Qwen4 MTP update
+20 days ago
+UD-Q3_K_XL
+Official Qwen4 MTP update
+20 days ago
+UD-Q4_K_M
+Official Qwen4 MTP update
+20 days ago
+UD-Q4_K_S
+Official Qwen4 MTP update
+20 days ago
+UD-Q4_K_XL
+Official Qwen4 MTP update
+20 days ago
+UD-Q5_K_M
+Official Qwen4 MTP update
+20 days ago
+UD-Q5_K_S
+Official Qwen4 MTP update
+20 days ago
+UD-Q5_K_XL
+Official Qwen4 MTP update
+20 days ago
+UD-Q6_K
+Official Qwen4 MTP update
+20 days ago
+UD-Q6_K_XL
+Official Qwen4 MTP update
+20 days ago
+UD-Q8_K_XL
+Official Qwen4 MTP update
+20 days ago
+engram
+Qwen4-35B-A3B GGUF
+23 days ago
+.gitattributes
+9.93 kB
+Add DFlash2 drafter GGUFs (Q8_0, Q4_K_M) under MTP/
+18 days ago
+LICENSE
+11.5 kB
+Add LICENSE
+23 days ago
+README.md
+16.2 kB
+Update README.md
+23 days ago
+imatrix_unsloth.gguf_file
+389 MB
+Xet
+Qwen4-35B-A3B GGUF
+23 days ago
+mmproj-BF16.gguf
+903 MB
+Xet
+Qwen4-35B-A3B GGUF
+23 days ago
+mmproj-F16.gguf
+899 MB
+Xet
+Qwen4-35B-A3B GGUF
+23 days ago
+mmproj-F32.gguf
+1.79 GB
+Xet
+Qwen4-35B-A3B GGUF
+23 days ago
