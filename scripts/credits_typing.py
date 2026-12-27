@@ -7,7 +7,8 @@ human interventions 69, after the planning chat's message 30).
    included; after a line, the carriage returns over "return" sixteenths and the next line starts on the next beat; a
    blank line is one more line feed, a beat. No line is typed through the music's rest ("hold"): the next one
    starts as the music comes back. The last line is typed
-   so that its last character lands on the last chord, with the one bell; the beats left before it are shared out at
+   so that its last character lands on the last chord. The bell rings on every line's last character (human
+   interventions 70; the planning chat had one bell only, on the last), the last one on the last chord; the beats left before it are shared out at
    the blank lines, one at a time from the first. -> timing/credits_typing.json (times in seconds of the music, which
    starts with shot 57).
 2. The sound, made in code like the reel sounds (scripts/sfx_reel.py; its noise burst recipe): for each character a
@@ -65,6 +66,7 @@ def schedule(extra):
             i = int(np.flatnonzero(g >= h1 - 0.02)[0])  # with the music coming back, wherever the tracker's beat falls
         for c, ch in enumerate(text):
             ev.append({"t": g[i + c], "kind": "char" if ch != " " else "space", "row": row, "col": c, "ch": ch})
+        ev.append({"t": g[i + len(text) - 1], "kind": "bell", "row": row})  # every line's (human interventions 70)
         ev.append({"t": g[i + len(text)], "kind": "cr", "row": row, "from_col": len(text),
                    "dur": g[i + span] - g[i + len(text)]})
         row += 1

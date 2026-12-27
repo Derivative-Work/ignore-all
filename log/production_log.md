@@ -4768,3 +4768,15 @@ Human interventions 71.
   so nothing shows that neither end shows. Checked for all eight panels by the same arithmetic in Python: no blank margin
   beyond the ends', and where the ring moves both ways, half its sideways move is done when half its vertical one is.
 - **Sheet:** `review/m6/57_push_claude.jpg`, frames 339 to 368 of the composition `LiveTest` (Claude's push).
+
+## 156. 2026-12-26 — A bell on every line (CPU)
+
+Human interventions 70.
+
+- `scripts/credits_typing.py`: a bell event on every typed line's last character, besides the last one on the last chord
+  (11 bells; 321 events). `config/credits.json`: the rule in its words, and the bell at −16 dB where it was −11, since
+  eleven bells over the music raised the peaks: with the post-filtered music, the sum's sample peak is −2.07 dBFS (at
+  49.65 s, the fourth line's last key and bell), which the edit's +1.1 dB (the music's −0.8 and the master's +1.9) keeps
+  just under −1. `.venv/bin/python -I scripts/credits_typing.py` → `timing/credits_typing.json`,
+  `audio/sfx/teletype_typing.wav`, `audio/credits/credits_mockup.wav`. The agent's sounds stay as the baseline for Codex's
+  (production log 157).
