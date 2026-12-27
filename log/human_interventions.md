@@ -949,3 +949,36 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   credits, and the release staging, with the open questions (65 to 69, 71a) put to the human. rc3 is not yet approved;
   no draft release is made, nothing is made public.
 - **Done:** pushed 2026-12-27 (efea41a..a67afcb); production logs 164 and on.
+
+## 78. 2026-12-27 — Gemini's run as words; six fixes for the next candidate; the Shorts, thumbnails, subtitles and the credits music
+
+- **Said:** "Make Gemini's run words only, and on the same frame, cite why it's not shown." Then: "Since we're already
+  re-rendering: See about getting the red text in the mirror shots to look more like lipstick. The hypnotist doesn't
+  have a shadow when she steps over the "FIXED" plank. When the puppet falls on the floor, there's seemingly floating
+  boards on it (it looks like they're everywhere, but it's particularly noticeable at this shot). "I found an
+  instruction in...": the burned-in titles for this shot only are redundant with the typewriter. Remove them for this
+  shot. Put the "UP TO" before "300 CLICKS...". Also reframe this so that the card isn't obscuring the text." And on the
+  four questions: "1. The shorts cuts are good. Follow the others' format for these, particularly Twelve Months and
+  Chapter One regarding how to place facts cards and burned subtitles. For "two days", put the injection disclosure as
+  a card at the beginning (there's no cards there, so there's space). 2. Show me the options for thumbnails - off the
+  top of my head, the ones with a hand and the probe seem compelling, particularly the one where the hypnotist rotates
+  the probe and the one with the pocket watch 3. No, don't put that in the subtitles (that only becomes a potential
+  injection avenue if they're reading the screen, so they'll also see the disclaimer too) 4. The credits music is a
+  cover of the main track".
+- **On:** plan question 73 (the vendors' terms; Google's brand guidance on product visuals in entertainment), rc3
+  (production log 163), and questions 65, 66, 67 and 71a.
+- **Read as:**
+  - Question 73: Gemini's run leaves 57's pictures; on its place in the "In Chrome" slide, words: what it did and why
+    no screen is shown (Google's brand guidance), cited. The other stills stay as they are. The words go to the human
+    before the final render.
+  - Six fixes for rc4: shots 16 and 34's writing made to read as lipstick on glass; a shadow for the Hypnotist in shot 12
+    as she steps over the plank; the floor's floating boards found and fixed wherever they show (10 most of all); no
+    burned-in sung line over shot 48, whose teletype carries the words (the subtitles file keeps them); the rival poster
+    in 29 reads "UP TO 300 CLICKS A MINUTE!", and 29 is reframed so card 9 covers none of the poster's words.
+  - Question 65: the four Shorts as proposed, made the way Twelve Months' and Chapter One's were (the cards and the sung
+    line placed for the vertical frame); "Two days" opens on a card disclosing the injection it shows (shot 44).
+  - Question 66: a sheet of thumbnail options, the hand and the probe above all: the Hypnotist turning the probe and the
+    pocket watch.
+  - Question 67's second half: no; the line over 20a stays on screen only.
+  - Question 71a: the credits music is a cover of the main take.
+- **Done:** production logs 168 and on.
