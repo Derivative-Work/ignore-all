@@ -366,7 +366,9 @@ Still open from M4: 47 to 51, to be seen again in rc1, and now rc2 (edit times; 
     That is 67 words where there were 46, and the page has 5.6 s of 59's 30 s (weights 5, 5, 3 and 3). Proposed: weights
     5, 5, 5 and 2, so the three pages have 8.8 s each and the series card 3.5 s. Take these words and weights, or change
     them?
-69. **The live test's upload is one frame late.** Its sound runs 42.7 ms behind the picture all the way through
+69. ~~**The live test's upload is one frame late.**~~ **Moot** (production log 185): the live test ran on Dec 25 and 26
+    on the upload as it was, and its recordings are in the video, so a corrected copy has nothing left to serve: left
+    as it is (a). The question was: its sound runs 42.7 ms behind the picture all the way through
     (`edit/livetest/ignore-all-livetest.mp4`; production log 140). Joining its pieces by stream copy kept the sound
     encoder's lead-in. Late sound that small is well under what viewers notice (broadcast guidance puts the threshold
     near 125 ms late), and rc1, rendered in one piece, is exact.

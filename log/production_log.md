@@ -5434,3 +5434,19 @@ Human interventions 82; plan question 66.
   read; the description unchanged (4,704 bytes, 14 chapters); the Shorts' titles 41 to 52 characters, as before.
 - **Docs:** `docs/release_notes.md`'s thumbnail row describes it; plan questions 66 and 66b closed and the M6 row
   updated; `docs/vendor_terms.md` notes the title against OpenAI's trademark clause.
+
+## 185. 2026-12-27 — v1.0 staged; plan question 69 moot (CPU)
+
+- **Manifest:** `ionice -c3 nice -n 19 scripts/manifest.sh` → `MANIFEST.sha256`, 95,654 files (the 48 option files
+  and the release's thumbnail added); 3:21 at idle disk priority, the other project's generation run on the GPU
+  throughout. `log/render_logs/manifest_pl184.out`.
+- **Staged:** `ionice -c3 nice -n 19 scripts/release.sh` (no `--create`) → `release/` (git-ignored), 16 s, 5.7 GB
+  (the videos hard-linked, so 2.5 GB of tars and the thumbnail new on disk; 48 GB free after). The main video is
+  rc4 byte for byte; the four Shorts, the captions (71 cues), the thumbnail (B2), `inputs-suno.tar` (13 files,
+  784 MB), `inputs-mix.tar` (31 files, 668 MB), `takes-1.tar` (3,208 files, 1.90 GB) and `takes-2.tar` (519 files,
+  591 MB), `SHA256SUMS`. The script's checks passed: every file under 2 GiB, nothing of the creator's captures in a
+  tar, every file in the tars in the manifest, and the manifest still matching the audio, the videos, the thumbnail
+  and the takes. `log/render_logs/release_stage_pl185.out`.
+- **Not done:** the draft GitHub release (`--create`) and the push wait for the human's word; the repository stays
+  private until the human makes it public with the video.
+- **Plan question 69** (the live test's upload one frame late) closed as moot: the live test ran on it as it was.
