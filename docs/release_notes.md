@@ -16,7 +16,7 @@ AI-generated satire. Every source the fact cards rely on is in [docs/sources.md]
 | `ignore-all_short_twodays.mp4` | Short 3, "Two Days", 38.0 s: verse 4, the Volunteer's own record, with the blacklight card, opening on a card that says so |
 | `ignore-all_short_hundredth.mp4` | Short 4, "The Hundredth Try", 59.9 s: the countdown to the hundredth shout, cut mid-word |
 | `ignore-all.en.srt` | English captions for the video: the advisory, the lyrics as sung, and the blacklight card's words |
-| `ignore-all_thumbnail.jpg`, `.png` | The thumbnail: to come (plan question 66) |
+| `ignore-all_thumbnail.jpg`, `.png` | The thumbnail: the title over the Hypnotist's pocket watch and the Volunteer (1280×720 for the upload; the PNG at 1920×1080) |
 | `inputs-suno.tar` | Suno's audio, which can't be regenerated: the take as downloaded, its eleven Suno Studio stems, and the credits music's take |
 | `inputs-mix.tar` | The video's soundtrack and what it is made from: the mono folds of both takes, post-filtered (music-deslop) with and without the fallback, the reel's sounds made in code, and Codex's teletype sounds |
 | `takes-1.tar`, `takes-2.tar` | What can't be made again exactly: every FLUX.2 [dev] still, every LTX-2.3 and LongCat-Video-Avatar take, used or not, Codex's mattes, and the Blender libraries Codex built (3,727 files, 2.5 GB) |

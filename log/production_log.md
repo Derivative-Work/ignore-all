@@ -5421,3 +5421,16 @@ Human interventions 82; plan question 66.
   the Release row says uploaded, private.
 - **Not done:** no push. The manifest waits for the thumbnail pick (it hashes every large file, and the other project's
   run has the GPU).
+
+## 184. 2026-12-27 — The thumbnail and the title in the release; the sources marked read (CPU)
+
+- **Thumbnail:** `config/thumbnails.json` "pick": "B2" (human interventions 84). `scripts/thumbnail_bait.py --pick`
+  (new flag; a full run does it too) copies it → `renders/final/ignore-all_thumbnail.jpg` (1280x720, 141 KB) and
+  `.png` (1920x1080, 2.8 MB), which `scripts/release.sh` stages. Viewed before the copy; byte-identical to
+  `renders/thumbnails/ignore-all_thumbnail_B2_title_watch.*`.
+- **Title:** `config/release.json` "titles" gains the pick first, marked "pick", with why it's true; a new "song" key
+  holds the bare name, so the Shorts' titles stay "<title> | Ignore All Previous Instructions".
+  `.venv/bin/python -I scripts/metadata.py rc4` → `METADATA.md`: the title and the thumbnail named, the sources marked
+  read; the description unchanged (4,704 bytes, 14 chapters); the Shorts' titles 41 to 52 characters, as before.
+- **Docs:** `docs/release_notes.md`'s thumbnail row describes it; plan questions 66 and 66b closed and the M6 row
+  updated; `docs/vendor_terms.md` notes the title against OpenAI's trademark clause.

@@ -1035,3 +1035,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Decided:** it stays private until the human has read the sources (`docs/sources.md`, pushed at human interventions
   81). The thumbnail, the title (plan questions 66 and 66b) and the M6 gate are still open.
 - **Done:** production log 183.
+
+## 84. 2026-12-27 — The sources read; the thumbnail and the title
+
+- **Said,** after production log 183: "Facts check out. I went with B2 and "Ignore All Previous Instructions — modeled
+  with GPT-6.3 Astra""
+- **Did:** read the sources (`docs/sources.md`, as pushed at human interventions 81) and set the thumbnail and the
+  title on the private upload.
+- **Decided:** plan question 66: option B2 (the title over 51's watch and probe) is the thumbnail, and the other 23 stay
+  for A/B tests. Plan question 66b: the title is "Ignore All Previous Instructions — modeled with GPT-6.3 Astra", with
+  "with", and with the trademark clause in `docs/vendor_terms.md` in view.
+- **Done:** production log 184.

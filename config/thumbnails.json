@@ -1,5 +1,7 @@
 {
  "_doc": "Thumbnail options for A/B tests (plan question 66; human interventions 82), drawn by scripts/thumbnail_bait.py on the edit's own frames (scripts/thumb_stills.py; review/thumbnail/frames/f<edit frame>.png). Coordinates are in a 1280x720 design; crop is [x0, y0, width] as fractions of the frame. 'why' says where each word comes from: the title, a lyric, words on screen in the video, or a fact the video states. A: the bare frame. B: the title, calm, in the edit's slab. C: louder.",
+ "pick": "B2",
+ "_pick": "The human's pick for the upload (human interventions 84): scripts/thumbnail_bait.py copies it to renders/final/ignore-all_thumbnail.jpg and .png, which scripts/release.sh stages. The rest stay in renders/thumbnails/ for A/B tests.",
  "size": [1920, 1080],
  "jpg": [1280, 720],
  "colours": {

@@ -95,8 +95,22 @@ srt = ROOT / "subtitles/ignore-all.en.srt"
 cues = sum(1 for ln in srt.read_text().splitlines() if "-->" in ln)
 last_key = SHOT["57"]["start"] + json.loads((ROOT / "timing/credits_typing.json").read_text())["events"][-1]["t"]
 
-titles = "\n".join(f"| {i} | `{t['title'].replace('|', chr(92) + '|')}` | {len(t['title'])} | {t['why']} |"  # a pipe, escaped for the table
+titles = "\n".join(f"| {str(i) + (' (the pick)' if t.get('pick') else '')} | `{t['title'].replace('|', chr(92) + '|')}` | {len(t['title'])} | {t['why']} |"  # a pipe, escaped for the table
                    for i, t in enumerate(REL["titles"], 1))
+PICK = next((t["title"] for t in REL["titles"] if t.get("pick")), None)
+THUMBS = json.loads((ROOT / "config/thumbnails.json").read_text())
+thumb = ROOT / "renders/final/ignore-all_thumbnail.jpg"
+if THUMBS.get("pick") and thumb.exists():
+    tp = THUMBS["pick"]
+    thumb_line = (f"`{thumb.relative_to(ROOT)}` ({THUMBS['thumbs'][tp]['name']}, option {tp}; human interventions 84), "
+                  f"{thumb.stat().st_size // 1000} KB, 1280x720; the other options in `renders/thumbnails/` for A/B tests (production log 182)")
+else:
+    thumb_line = "to come (plan question 66)"
+pick_line = (f"- **The thumbnail and the title,** set on the upload by the human (human interventions 84): option "
+             f"{THUMBS['pick']}\n  and `{PICK}`.\n  The other thumbnails stay in `renders/thumbnails/` for A/B tests "
+             f"(production log 182)." if PICK and THUMBS.get("pick") else
+             "- **The thumbnail:** options to A/B test in `renders/thumbnails/` (production log 182); the first pick and the title\n"
+             "  wait on plan questions 66 and 66b.")
 up_head = "**Uploaded, private:** " + VIDEO + " (human interventions 83). **Before it goes public:**" if VIDEO else "**Before uploading:**"
 shorts_link = ("Upload them after the main video is public; their descriptions link it." if VIDEO
                else "Upload them after the main video, with its link in place of [main video].")
@@ -109,12 +123,11 @@ to them. The description is also in `docs/youtube_description.txt`. The human up
 {up_head}
 - **The M6 gate:** release candidate {TAG[2:] if TAG.startswith('rc') else TAG} is with the human for the final look
   (production log {RC_LOG.get(TAG, '?')}). Not yet passed.
-- **The sources, read by the human:** `docs/sources.md` (every card's quotes checked against the saved pages; production
-  log 164).
+- **The sources:** `docs/sources.md` (every card's quotes checked against the saved pages; production log 164). Read by
+  the human: "Facts check out" (human interventions 84).
 - **The repository public at the same moment as the video** (the M7 triage, T19): the description links it and its
   sources. The human makes it public; the agent doesn't.
-- **The thumbnail:** options to A/B test in `renders/thumbnails/` (production log 182); the first pick and the title
-  wait on plan questions 66 and 66b.
+{pick_line}
 - **The Shorts** (below): {shorts_link[0].lower() + shorts_link[1:]}
 - **Altered content:** the description's second paragraph opens "AI-generated satire"; set YouTube's label as below.
 
@@ -123,11 +136,11 @@ to them. The description is also in `docs/youtube_description.txt`. The human up
 ## Main video (16:9, 1920×1080, 24 fps)
 
 **File:** `{main.relative_to(ROOT)}` ({int(dur // 60)}:{dur % 60:04.1f}, {size / 1e6:.1f} MB). Captions:
-`{srt.relative_to(ROOT)}` ({cues} cues). Thumbnail: to come (plan question 66).
+`{srt.relative_to(ROOT)}` ({cues} cues). Thumbnail: {thumb_line}.
 
 ### Title
 
-| # | Title | Characters | Why it's true |
+{'**The title** (human interventions 84): `' + PICK + '`. The others are kept for later tests.' + chr(10) + chr(10) if PICK else ''}| # | Title | Characters | Why it's true |
 | --- | --- | --- | --- |
 {titles}
 
@@ -176,7 +189,7 @@ for i, s in enumerate(SH["shorts"], 1):
     f = ROOT / f"renders/shorts/ignore-all_short_{s['id']}_{TAG}.mp4"
     file_line = (f"`{f.relative_to(ROOT)}` ({probe(f)[0]:.1f} s, {probe(f)[1] / 1e6:.1f} MB)" if f.exists()
                  else f"`{f.relative_to(ROOT)}` (to render: `scripts/m6_shorts.sh {TAG}`)")
-    title = f"{s['title']} | {REL['titles'][0]['title']}"
+    title = f"{s['title']} | {REL['song']}"
     link = U["link"].replace("[main video]", VIDEO) if VIDEO else U["link"]
     text = "\n\n".join([U["advisory"], U["maker"], f"{s['hook']} {U['about']}", s["description"], link + "\n" + U["repo"], U["hashtags"]])
     bad = sorted(set(re.findall(r"[<>\u2018\u2019\u201c\u201d]", text)))

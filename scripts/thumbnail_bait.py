@@ -15,8 +15,12 @@ Usage: .venv/bin/python -I scripts/thumbnail_bait.py [--only A1,C3]
        -> renders/thumbnails/ignore-all_thumbnail_<ID>_<name>.jpg (1280x720) and .png (1920x1080), and the boards
           review/thumbnail/thumbnail_options_<group>.jpg (each option big, and at the feed's size beside it),
           thumbnail_options_all.jpg (every option, 480x270) and thumbnail_options_small.jpg (every option at 168x94)
+       .venv/bin/python -I scripts/thumbnail_bait.py --pick
+       -> the human's pick (config "pick") copied to renders/final/ignore-all_thumbnail.jpg and .png, for the
+          release; a full run copies it too
 """
 import argparse
+import shutil
 import json
 import math
 from pathlib import Path
@@ -260,10 +264,25 @@ def overview(items, name, tw, th, cols, label=True):
     print(p.relative_to(ROOT))
 
 
+def copy_pick():
+    """The human's pick (config "pick") to renders/final/ignore-all_thumbnail.jpg and .png, for the release."""
+    pick = CFG.get("pick")
+    if not pick:
+        return
+    final = ROOT / "renders/final"
+    for ext in ("jpg", "png"):
+        src = ROOT / f"renders/thumbnails/ignore-all_thumbnail_{pick}_{CFG['thumbs'][pick]['name']}.{ext}"
+        shutil.copy2(src, final / f"ignore-all_thumbnail.{ext}")
+        print(f"{src.relative_to(ROOT)} -> renders/final/ignore-all_thumbnail.{ext}")
+
+
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument("--only")
+    ap.add_argument("--pick", action="store_true", help="only copy the pick to renders/final")
     a = ap.parse_args()
+    if a.pick:
+        return copy_pick()
     only = set(a.only.split(",")) if a.only else None
     groups = {}
     for tid, t in CFG["thumbs"].items():
@@ -278,6 +297,7 @@ def main():
         every = [x for g in groups.values() for x in g]
         overview(every, "thumbnail_options_all", 480, 270, 4)
         overview(every, "thumbnail_options_small", 168, 94, 6, label=False)
+    copy_pick()
 
 
 if __name__ == "__main__":

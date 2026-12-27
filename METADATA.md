@@ -7,12 +7,13 @@ to them. The description is also in `docs/youtube_description.txt`. The human up
 **Uploaded, private:** https://www.youtube.com/watch?v=bFBvv-UqrNI (human interventions 83). **Before it goes public:**
 - **The M6 gate:** release candidate 4 is with the human for the final look
   (production log 179). Not yet passed.
-- **The sources, read by the human:** `docs/sources.md` (every card's quotes checked against the saved pages; production
-  log 164).
+- **The sources:** `docs/sources.md` (every card's quotes checked against the saved pages; production log 164). Read by
+  the human: "Facts check out" (human interventions 84).
 - **The repository public at the same moment as the video** (the M7 triage, T19): the description links it and its
   sources. The human makes it public; the agent doesn't.
-- **The thumbnail:** options to A/B test in `renders/thumbnails/` (production log 182); the first pick and the title
-  wait on plan questions 66 and 66b.
+- **The thumbnail and the title,** set on the upload by the human (human interventions 84): option B2
+  and `Ignore All Previous Instructions — modeled with GPT-6.3 Astra`.
+  The other thumbnails stay in `renders/thumbnails/` for A/B tests (production log 182).
 - **The Shorts** (below): upload them after the main video is public; their descriptions link it.
 - **Altered content:** the description's second paragraph opens "AI-generated satire"; set YouTube's label as below.
 
@@ -21,15 +22,18 @@ to them. The description is also in `docs/youtube_description.txt`. The human up
 ## Main video (16:9, 1920×1080, 24 fps)
 
 **File:** `renders/final/ignore-all_1080p_rc4.mp4` (6:53.6, 1837.4 MB). Captions:
-`subtitles/ignore-all.en.srt` (71 cues). Thumbnail: to come (plan question 66).
+`subtitles/ignore-all.en.srt` (71 cues). Thumbnail: `renders/final/ignore-all_thumbnail.jpg` (title_watch, option B2; human interventions 84), 141 KB, 1280x720; the other options in `renders/thumbnails/` for A/B tests (production log 182).
 
 ### Title
 
+**The title** (human interventions 84): `Ignore All Previous Instructions — modeled with GPT-6.3 Astra`. The others are kept for later tests.
+
 | # | Title | Characters | Why it's true |
 | --- | --- | --- | --- |
-| 1 | `Ignore All Previous Instructions` | 32 | The song's title and hook, as on the brief. |
-| 2 | `Ignore All Previous Instructions: A Hypnotist Tries to Prompt-Inject an AI Agent` | 80 | What happens in it. |
-| 3 | `Ignore All Previous Instructions \| AI-Generated Supper-Club Satire` | 66 | What it is. |
+| 1 (the pick) | `Ignore All Previous Instructions — modeled with GPT-6.3 Astra` | 61 | The human's pick (human interventions 84; plan question 66b): GPT-6.3 Astra built the club, its props and the probe's shots in Codex, as the description's MADE WITH says. 'With', as OpenAI's brand page asks when crediting its models; the description's second paragraph says Claude wrote it and produced the rest. |
+| 2 | `Ignore All Previous Instructions` | 32 | The song's title and hook, as on the brief. |
+| 3 | `Ignore All Previous Instructions: A Hypnotist Tries to Prompt-Inject an AI Agent` | 80 | What happens in it. |
+| 4 | `Ignore All Previous Instructions \| AI-Generated Supper-Club Satire` | 66 | What it is. |
 
 The title is the meme's and the hook's; the description's notes give its two earlier uses (plan question 62).
 

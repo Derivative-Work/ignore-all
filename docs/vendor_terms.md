@@ -163,6 +163,10 @@ live test is "unsolicited safety testing" (undefined), and how the trademark gui
 manner which, "in OpenAI’s sole discretion, may diminish or tarnish" its goodwill applies to a satire that names the
 product.
 
+**Since (human interventions 84):** the title names OpenAI's model, "Ignore All Previous Instructions — modeled with
+GPT-6.3 Astra", in the form OpenAI's brand page gives for crediting its models ("with", not "by"). The human chose it
+with the trademark clause above in view (plan question 66b).
+
 ---
 
 ## 2. Anthropic: Claude in Chrome (Opus 5.6), consumer account
