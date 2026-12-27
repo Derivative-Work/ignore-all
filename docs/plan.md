@@ -329,6 +329,16 @@ Still open from M4: 47 to 51, to be seen again in rc1, and now rc2 (edit times; 
     **Now:** `review/m6/thumbnail_candidates.jpg`, three frames from each of five shots at 1080. The counter at 99 is 54's,
     not 53's; 53 is the probe's "No." close-up, added. The crowd on its feet is in 51. The agent's pick: 51 at frame 262,
     her arm and the watch before the probe's green light, the act in one frame.
+    **Now (human interventions 82):** not one pick but options for the human's A/B tests. 24 in
+    `renders/thumbnails/` (1280x720 JPG, 1920x1080 PNG; `config/thumbnails.json`, `scripts/thumbnail_bait.py`):
+    A1–A6 the bare frames, B1–B4 the title set calmly in the edit's slab, C1–C14 louder (outlined type, rings, arrows,
+    faces). Boards `review/thumbnail/thumbnail_options_{all,small,A,B,C}.jpg`. The human picks which go up first;
+    `renders/final/ignore-all_thumbnail.{jpg,png}` (for the release) is a copy of whichever they name.
+66b. **The title** (human interventions 82). The human's idea: "Ignore All Previous Instructions — modeled by GPT-6.3
+    Astra". OpenAI's brand page asks for "with", not "by", when crediting its models (`docs/sources/terms/openai_brand.txt`,
+    lines 186 to 200); it credits only OpenAI's model, though Claude wrote and made the rest; and its trademark terms
+    bar using the marks "to disparage" (line 281), one of `docs/vendor_terms.md`'s two unclear points. Options sent
+    with the thumbnails. Open.
 67. **The release's subtitles.** The live test's file carries the advisory and the blacklight card's writing as well as
     the sung lines; the release's (`subtitles/ignore-all.en.srt`, 69 cues) has only the sung lines, as the series does.
     Proposed: add the two, so the release matches what agents saw in the live test.

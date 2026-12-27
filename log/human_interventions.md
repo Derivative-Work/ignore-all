@@ -1016,3 +1016,13 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Said:** "Push what you have so I can review the sources and claims myself"
 - **Done:** pushed a67afcb..cad35f8 to origin main (production logs 164 to 175, human interventions 77 to 80). Codex
   m6_08's work in progress, not yet checked, stayed out.
+
+## 82. 2026-12-27 — Thumbnails to A/B test, louder ones too; the title
+
+- **Said:** "Make a bunch of options, I'll A/B test them when it comes time for that. These are good, but also make some
+  that would be considered "clickbait-adjacent", including some options that have the title in them. For title: I'm
+  thinking along the lines of "Ignore All Previous Instructions — modeled by GPT-6.3 Astra" (trying to play on the
+  complicity of Skydive being shown in here) -- also suggest other options"
+- **Decided:** plan question 66 is no longer one pick: a set of options for the human's A/B tests, from the edit's own
+  frames. The title is open (plan question 66b).
+- **Done:** production log 182.
