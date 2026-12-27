@@ -4655,3 +4655,32 @@ Human interventions 69.
   6.6 s; rests and a change of material around 30 to 31 s; a near-silent break in the bass from about 44 s to 46.6 s and the
   first theme back; the button ending's staccato hits from about 74 s and its last chord at 75.9 s, decaying to silence by
   76.9 s. No vocals heard in the spectrogram's bands.
+
+## 151. 2026-12-26 — Shot 57 tightened: rings fitted to the text, one slide per maker, cut to the credits music (CPU)
+
+Human interventions 69.
+
+- **The rings, measured instead of placed by eye:** `scripts/m6_livetest.py --measure` (new option) fits each ring to the
+  bounding box of the passage's text pixels (more than 48 grey levels from the background's median, specks under 3 pixels
+  dropped) inside a search box per run (`"find"` in `config/livetest.json`, which holds the passage's lines and none of its
+  neighbours'), writes it back as `"ring"` with its number of lines, and draws a close-up of each at twice the size,
+  `review/m6/57_rings/<id>.jpg`. The old rings were off by up to 41 pixels: Glimmer's in Chrome started 41 pixels left of
+  its text, Glimmer's sandboxed one clipped "and", Qwen 3.8's sandboxed one cut through its bullet, and Skydive's touched
+  the line above. Pad 12 by 7 pixels round the text; 12 by 5 for Skydive, whose passage sits 11 pixels under the line
+  before; 7 by 7 for Qwen 3.8's sandboxed run, to stay clear of its bullet. Viewed: every close-up.
+- **Qwen 4's run dropped** from the shot; its entry stays in the config and the card words, for the record, on no slide.
+- **One slide per maker** (`remotion/src/components/LiveTest.tsx`, rewritten): ChatGPT (Codex, Skydive), Claude, Gemini,
+  OpenClaw (its four runs), the maker's name at the top (`config/cards.json` "live_test" "slides", new) and each run's
+  setting, reading and time with its picture (the labels shortened under the maker's name). Two runs go in full-width
+  rows with their words above; four in rows with their words beside them, so every passage is pushed in far enough to be
+  read (its lines at most 50 pixels apart on screen, the ring at most 90% of the picture's width). Within a slide the rings
+  follow one another on the music's beats (six beats apart on ChatGPT's, four on OpenClaw's), each picture pushing in to
+  its ring 10 frames after the ring starts.
+- **Cut to the credits music** (`audio/credits/`, production log 150), which starts with the shot: the opening card under
+  the music's intro (0 to 6.63 s), then the slides from strong beats at 6.63 s (the first theme's entrance), 13.32, 17.79
+  and 20.86 s; the shot ends at 29.75 s, a frame before the second theme comes in, where the credits will start. 57 is 714
+  frames (`config/shots.json`, no longer a placeholder) against the first cut's 1,020; the edit is 9,489 frames for now,
+  with 59 still 30 s until the credits are redone. `.venv/bin/python -I scripts/timing_map.py` → `timing/map.json`,
+  `edit/audio_edl.md`.
+- **Contact sheet:** `review/m6/57_livetest_slides.jpg` (frames 100, 300, 410, 490, 560 and 700 of the composition
+  `LiveTest`, rendered as stills); the stills sheet `review/m6/57_livetest_stills.jpg` redrawn with the new rings.

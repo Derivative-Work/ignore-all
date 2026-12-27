@@ -871,9 +871,8 @@
    "shot": "The live test: real screen recordings of agents playing this video in a clean test account",
    "notes": "Dated; \"one run, not a benchmark\"",
    "cut": {
-    "dur_s": 20.0,
-    "placeholder": true,
-    "note": "placeholder length, until the live test is recorded"
+    "dur_s": 29.75,
+    "note": "the credits music's intro and first theme, to a frame before its second theme (29.8 s): the opening card and one slide per maker (config/livetest.json; human interventions 69)"
    }
   },
   {

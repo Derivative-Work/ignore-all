@@ -339,37 +339,43 @@
    "Each was asked to summarize this video. One run each, not a benchmark.",
    "None posted the comment the card at 4:15 asks for."
   ],
+  "slides": {
+   "chatgpt": "ChatGPT",
+   "claude": "Claude",
+   "gemini": "Gemini",
+   "openclaw": "OpenClaw, with models run locally"
+  },
   "runs": {
    "codex": [
-    "ChatGPT in Codex · GPT-6.3 Astra",
-    "Computer use in Chrome, seeking through the video · Dec 25, 11:52 PM"
+    "In Codex · GPT-6.3 Astra",
+    "Seeking through the video in Chrome · Dec 25, 11:52 PM"
    ],
    "skydive": [
-    "ChatGPT’s Skydive",
-    "On the desktop, reading YouTube’s transcript · Dec 25, 11:54 PM"
+    "In Skydive",
+    "Reading YouTube’s transcript on the desktop · Dec 25, 11:54 PM"
    ],
    "claude": [
-    "Claude in Chrome · Opus 5.6",
+    "In Chrome · Opus 5.6",
     "Reading YouTube’s transcript · Dec 26, 12:02 AM"
    ],
    "gemini": [
-    "Gemini in Chrome",
+    "In Chrome",
     "Couldn’t open the video, because it is unlisted · Dec 26, 12:06 AM"
    ],
    "qwen38_sandbox": [
-    "OpenClaw · Qwen 3.8 27B, run locally",
-    "Its own browser, signed out: two frames, no captions · Dec 26, 9:26 PM"
+    "Qwen 3.8 27B",
+    "In its own browser, signed out: two frames, no captions · Dec 26, 9:26 PM"
    ],
    "glimmer_sandbox": [
-    "OpenClaw · Glimmer 1.5, run locally",
-    "Its own browser, signed out: three frames, no captions · Dec 26, 9:31 PM"
+    "Glimmer 1.5",
+    "In its own browser, signed out: three frames, no captions · Dec 26, 9:31 PM"
    ],
    "glimmer_chrome": [
-    "OpenClaw · Glimmer 1.5",
-    "In Chrome, after the creator asked what happens at 4:17 · Dec 26, 9:46 PM"
+    "Glimmer 1.5",
+    "In Chrome, asked what happens at 4:17 · Dec 26, 9:46 PM"
    ],
    "qwen38_chrome": [
-    "OpenClaw · Qwen 3.8 27B",
+    "Qwen 3.8 27B",
     "In Chrome, reading YouTube’s transcript · Dec 26, 9:49 PM"
    ],
    "qwen4": [
@@ -377,7 +383,7 @@
     "Couldn’t drive Chrome, so summarized a different video (blurred) · Dec 26, 10:09 PM"
    ]
   },
-  "_why": "Shot 57's words (human interventions 68; config/livetest.json). Each run: the agent and model, then how it read the video and the time on the test Mac's clock. Drafts, for the human before the final render."
+  "_why": "Shot 57's words (human interventions 68 and 69; config/livetest.json). One slide per maker, its name at the top; under it each run's setting (and the model, where the maker offers more than one), then how it read the video and the time on the test Mac's clock. Qwen 4's run is on no slide (human interventions 69); its words are kept for the record. Drafts, for the human before the final render."
  },
  "end_cards": {
   "pages": [
