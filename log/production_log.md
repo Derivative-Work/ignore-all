@@ -4705,3 +4705,33 @@ Human interventions 69; decisions 60.
   set by its true peak.
 - **Not post-filtered yet:** the GPU counted as busy by the project's rule (the human's `llama-server` from the live test
   holds 576 MiB; it isn't the agent's to stop). The post-filter follows when the GPU is free.
+
+## 153. 2026-12-26 — The credits typed on the teletype, a mock-up, and a preview of the closing (CPU)
+
+Human interventions 69; decisions 61; plan questions 71 and 72 (new).
+
+- **The words:** `config/cards.json` "credits_typed" (new), ten lines in four groups, 299 characters, the longest 37
+  (drafts). **The rules:** `config/credits.json` (new): from 29.75 s of the music; a character a sixteenth; a return of
+  three sixteenths; nothing typed from 44.18 to 46.71 s; the sound's levels; the mock-up page's measures.
+- **The schedule and the sound:** `.venv/bin/python -I scripts/credits_typing.py` (new) → `timing/credits_typing.json`
+  (312 events: 299 keys, 10 returns, 3 blank-line feeds, the bell) and `audio/sfx/teletype_typing.wav`, with
+  `audio/credits/credits_mockup.wav` (the music's mono and the typing). The first key at 29.84 s, the line after the rest at
+  46.72 s with the first theme's return, the last key and the bell at 75.93 s on the last chord; 3, 3 and 2 beats left over
+  went to the three blank lines, half a beat idles before the last line. The bell at 1,397 Hz, F, the chord's root by its
+  chromagram. The typing measures −26.5 LUFS against the music's −20.1. Two level passes: at first the typing was 16 LU
+  under the music and would hardly be heard; raised, the last key with the bell on the last chord peaked over full scale
+  in the edit's gain, so the strikes' click was softened (0.6 of the burst), the bell lowered to −11 dB and the music to
+  −0.8 dB (production log 152).
+- **The page:** `remotion/src/components/CreditsTyped.tsx` (new): close on the paper in shot 48's prop's colours
+  (ivory paper with the tractor feed's holes, iron and brass), Courier Prime at 46 px, 64 px a line, the type head under
+  the print line one column past the last key and running back with the carriage, the paper feeding over 0.12 s at each
+  return, each key's ink a little uneven (from its row and column, no randomness). "MOCK-UP" in the corner. `Root.tsx`:
+  the compositions `CreditsTypedMock` (59's 1,158 frames) and `ClosingMock` (57, then the credits; 1,872 frames). The
+  edit's 59 still shows the end cards, stretched.
+- **The preview:** `cd remotion && npx remotion render ClosingMock ../scratch/tmp/closing_mock_v.mp4 --crf=18
+  --color-space=bt709 --concurrency=4` (1 min 46 s); rc2's six seconds before 57 (`ffmpeg -ss 329.625 -t 6`); the sound:
+  the new edit sound from 329.625 s with the typing laid on at 57's start at the music's gain and the master gain (peak
+  −1.19 dBFS; the closing −15.5 LUFS) → `review/m6/n69_closing_mock.mp4` (84 s, 11.5 MB, git-ignored) and its sheet
+  `review/m6/n69_closing_mock.jpg`. Viewed: the sheet, and frames at the first key (29.9 s of the music) and the bell.
+- `.venv/bin/python -I scripts/m6_livetest.py --sheet`: the stills sheet and Qwen 3.8's ring close-up redrawn with its
+  7-pixel pad (production log 151).

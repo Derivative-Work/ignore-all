@@ -1,14 +1,17 @@
 // Compositions: the edit (M5's animatic and on), the same with each shot named under the picture (EditIds, for
-// notes), one fact card alone (CardFull) and all of them (CardSheet), for sheets, shot 57 alone (LiveTest), and M2's
-// look test.
+// notes), one fact card alone (CardFull) and all of them (CardSheet), for sheets, shot 57 alone (LiveTest), the typed
+// credits' mock-up alone (CreditsTypedMock) and after 57 (ClosingMock), and M2's look test.
 import React from 'react';
-import {AbsoluteFill, Composition} from 'remotion';
+import {AbsoluteFill, Composition, Sequence} from 'remotion';
 import {FPS, H, TOTAL_F, W} from './config';
 import {Edit, EditIds, STRIP} from './Edit';
 import {FACT, FactCardFace} from './components/FactCards';
 import {Fonts} from './Fonts';
 import {LOOKTEST_F, LookStill, LookTest, StillProps} from './LookTest';
 import {LIVE_TEST_F, LiveTest} from './components/LiveTest';
+import {CreditsTyped} from './components/CreditsTyped';
+import {SHOTS} from './config';
+import credits from '../../config/credits.json';
 
 const CardFull: React.FC<{id: string}> = ({id}) => (
   <AbsoluteFill style={{backgroundColor: '#3a3036', alignItems: 'center', justifyContent: 'center'}}>
@@ -50,6 +53,19 @@ const LiveTestAlone: React.FC = () => (
   <AbsoluteFill><Fonts /><LiveTest frames={LIVE_TEST_F} /></AbsoluteFill>
 );
 
+/** The typed credits' mock-up (human interventions 69) in 59's place: alone, and after shot 57. */
+const CREDITS_FROM = (credits as any).start as number;
+const CreditsMock: React.FC = () => (
+  <AbsoluteFill><Fonts /><CreditsTyped from={CREDITS_FROM} /></AbsoluteFill>
+);
+const ClosingMock: React.FC = () => (
+  <AbsoluteFill>
+    <Fonts />
+    <Sequence durationInFrames={SHOTS['57'].frames}><LiveTest frames={SHOTS['57'].frames} /></Sequence>
+    <Sequence from={SHOTS['57'].frames} durationInFrames={SHOTS['59'].frames}><CreditsTyped from={CREDITS_FROM} /></Sequence>
+  </AbsoluteFill>
+);
+
 export const Root: React.FC = () => (
   <>
     <Composition id="Edit" component={Edit} width={W} height={H} fps={FPS} durationInFrames={TOTAL_F} defaultProps={{audio: true, captions: true}} />
@@ -60,6 +76,8 @@ export const Root: React.FC = () => (
     <Composition id="CardMeasure" component={CardMeasure} width={3640} height={40 + 900 * 5} fps={FPS} durationInFrames={1} defaultProps={{widths: {}}} />
     <Composition id="CardSheet" component={CardSheet} width={2500} height={2900} fps={FPS} durationInFrames={1} />
     <Composition id="LiveTest" component={LiveTestAlone} width={W} height={H} fps={FPS} durationInFrames={LIVE_TEST_F} />
+    <Composition id="CreditsTypedMock" component={CreditsMock} width={W} height={H} fps={FPS} durationInFrames={SHOTS['59'].frames} />
+    <Composition id="ClosingMock" component={ClosingMock} width={W} height={H} fps={FPS} durationInFrames={SHOTS['57'].frames + SHOTS['59'].frames} />
     <Composition id="LookTest" component={LookTest} width={W} height={H} fps={FPS} durationInFrames={LOOKTEST_F} defaultProps={{scope: false, film: 1}} />
     <Composition id="LookStill" component={LookStill} width={W} height={H} fps={FPS} durationInFrames={120} defaultProps={{} as StillProps} />
   </>

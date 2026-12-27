@@ -429,5 +429,23 @@
     ]
    }
   ]
+ },
+ "credits_typed": {
+  "lines": [
+   "WORDS, PRODUCTION AND EDIT: CLAUDE",
+   "THE VOLUNTEER IS CLAUDE, TOO.",
+   "ANTHROPIC SELLS COMPUTER USE.",
+   "",
+   "MUSIC AND VOICES: SUNO V6.1",
+   "SET: GPT-6.3 ASTRA (OPENAI), CODEX",
+   "PICTURES: FLUX.2, LTX-2.3, LONGCAT",
+   "",
+   "THE CREATOR WORKED AT MICROSOFT.",
+   "SOURCES AND FULL DISCLOSURE:",
+   "GITHUB.COM/DERIVATIVE-WORK/IGNORE-ALL",
+   "",
+   "DERIVATIVE WORK"
+  ],
+  "_why": "The credits as the Volunteer's teletype types them (human interventions 69; the planning chat's message 30): one line each, in capitals as a period page printer printed them, a blank line between groups. The end cards' full words (\"end_cards\") go to the video's description. A mock-up's draft (scripts/credits_typing.py; remotion/src/components/CreditsTyped.tsx), for the human; the real credits wait for the audits."
  }
 }

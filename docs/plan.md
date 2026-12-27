@@ -472,6 +472,24 @@ Still open from M4: 47 to 51, to be seen again in rc1, and now rc2 (edit times; 
     the change is in the edit only: 20 cut at frame 83, the recording as insert 20a, 21 retired, with no new generation or
     set render. It would go into rc2 with the hand (production log 142). Which, and are the card's words right?
 
+71. **The credits music** (human interventions 69; production logs 150 to 153). The take you generated from the planning
+    chat's teletype prompt, under 57 and the credits from 57's first frame. Preview with the typed credits' mock-up:
+    `review/m6/n69_closing_mock.mp4`.
+    - a. **Which clip is it a cover of?** Suno's record marks it a cover of a private clip of this account, without
+      naming it (`log/prompts/m6_credits_suno.md`). If it covers one of yours with its own prompt, that prompt belongs in
+      the record too.
+    - b. **Its level:** about 4 LU under the song, so the song's level is unchanged without a limiter (decisions 60). Say
+      if it should sit louder.
+    - c. **The post-filter** waits for the GPU: your local model server from the live test (`llama-server`) holds 576 MiB
+      of it. Close it when you're done with it, or say the agent may run the post-filter beside it.
+72. **The typed credits** (decisions 61; a mock-up). One line each, typed on every sixteenth, the bell on the last chord.
+    The words (`config/cards.json` "credits_typed"), drafts: WORDS, PRODUCTION AND EDIT: CLAUDE / THE VOLUNTEER IS
+    CLAUDE, TOO. / ANTHROPIC SELLS COMPUTER USE. // MUSIC AND VOICES: SUNO V6.1 / SET: GPT-6.3 ASTRA (OPENAI), CODEX /
+    PICTURES: FLUX.2, LTX-2.3, LONGCAT // THE CREATOR WORKED AT MICROSOFT. / SOURCES AND FULL DISCLOSURE: /
+    GITHUB.COM/DERIVATIVE-WORK/IGNORE-ALL // DERIVATIVE WORK. The end cards' full words go to the description, so question
+    68's TOOLS page becomes the description's. Take the format and words, or change them? The real render, on shot 48's
+    teletype in Blender, waits for the audits.
+
 ## The brief's own open items, for the agent to check
 
 - ~~What Claude's computer use requires on a Mac, and whether it limits which apps it sees (verse 2; before lock).~~ The
