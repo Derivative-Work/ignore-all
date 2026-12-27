@@ -218,7 +218,8 @@ job() {
     esac
     if [[ -z ${OUT:-} && $mode != m6 ]]; then
         case $mode:$id in
-            m6check:9a|m6check:11|*:p12|*:p29pov) dir=scratch/$mode/m6_08/$id;;
+            m6check:9a|m6check:11|*:p12) dir=scratch/$mode/m6_08/$id;;
+            *:p29pov) dir=scratch/$mode/m6_09/$id;;
         esac
     fi
     if [[ $id == 59 && $mode != m6 ]]; then

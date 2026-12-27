@@ -5304,3 +5304,17 @@ Human interventions 78, 79.
   reframed again so no lettering falls inside x 1040 to 1860, y 610 to 870, nor below y 870, the bill unchanged. m6_08's
   render of the view moved to `archive/m6/before_m6_09/plates_29/pov`, its stills to `scratch/m6check_before_m6_09/` and
   `scratch/m6test_before_m6_09/`.
+
+## 178. 2026-12-27 — Codex m6_09: 29's poster view clear of card 9; 29 composited and staged again (GPU: Blender; CPU)
+
+- **Run:** `scratch/codex/run_m6_09.sh` (resuming the club session, Extra High; brief `log/prompts/codex/m6_09_poster_frame.md`),
+  10:19 to 10:26, exit 0. Answer `log/codex/m6_09_poster_frame_answer.md` (verbatim; it acted on no on-screen words).
+- **29:** the `pov` camera from 137 mm to 114 mm, aimed to centre the unchanged bill in the left eyecup
+  (`blender/street_plates.py`) → `assets/gen/blender/m6/plates/29/pov/motion/` (26 frames, 3 min 40 s; peak 5.1 GB RAM,
+  5.5 GiB VRAM). The lettering lies in x 254 to 1007, y 281 to 766 in every frame (`scratch/codex/m6_09/bounds.csv`):
+  33 px clear of the card with its margin, 104 px above the captions; the smallest capitals 30 px. Sheet
+  `review/m6/29_pov.jpg` redone with the right box.
+- **Composited and staged again:** m6_08's composite of 29 moved to `archive/m6/before_m6_09/comp/`; `scripts/m4_composite.py
+  comp 29 --hd --seeds 100 --takes m4_29_720p_gated_s100`; `scripts/m5_stage.py --hd 29` and at half size. `Final` stills at
+  4167, 4177, 4192 (`scratch/m7/rc4_pre/g*.png`; 4177 also as `scratch/m7/fixes/edit_4177_after_m6_09.png`), viewed:
+  every word of the poster left of card 9 and above the sung line.
