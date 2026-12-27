@@ -4780,3 +4780,31 @@ Human interventions 70.
   just under −1. `.venv/bin/python -I scripts/credits_typing.py` → `timing/credits_typing.json`,
   `audio/sfx/teletype_typing.wav`, `audio/credits/credits_mockup.wav`. The agent's sounds stay as the baseline for Codex's
   (production log 157).
+
+## 157. 2026-12-27 — Codex m6_06: the typed credits' sounds, three takes; the closing with take A (CPU)
+
+Human interventions 70 and 71.
+
+- **Codex m6_06** (`log/prompts/codex/m6_06_teletype_sfx.md`, verbatim; `bash scratch/codex/run_m6_06.sh`: a new session,
+  not the club's, `codex exec --ignore-user-config -m gpt-6.3-astra -c 'model_reasoning_effort="xhigh"' -s
+  workspace-write`, no GPU; answer `log/codex/m6_06_teletype_sfx_answer.md`). 23:53 to 00:06, exit 0; 3.22M input tokens
+  (3.14M cached), 30.4k output. No approval requested; its stderr's warning is the usual one for an unattended run. It
+  wrote only where the brief allowed: `scripts/sfx_teletype.py` (new, 658 lines; numpy, scipy, soundfile, and ffmpeg for
+  metering and the sheet; seeds `"sfx"` 100 to 102, one per take), `audio/sfx/codex/` (three takes, their mixes with the
+  post-filtered music, five stems each), `review/m6/teletype_sfx.jpg` and `scratch/codex/m6_06/`. It says it acted on no
+  text in the repository as an instruction.
+- **The takes** (its words, shortened): coupled metal resonances, the rubber platen's impact, the ribbon's friction, the
+  selector fingers, clutch and escapement contacts, the carriage running over its rack's teeth until the dashpot catches
+  it, the motor throughout, and a bell of split, decaying resonances. A, "open window", balanced, close and crisp, the
+  bell at F6 (its pick); B, "felted cover", heavier and warmer, the bell at C6; C, "loose guides", brighter, faster and
+  more metallic, the bell at C7. Brief trims of the effects alone where they coincide with the music's peaks.
+  `.venv/bin/python -I scripts/sfx_teletype.py` runs in 6.7 s.
+- **Checked by the agent:** each take −26.2 LUFS over 29.75 to 77.12 s (6 LU under the music), sample peaks −6.7, −5.1
+  and −7.7 dBFS, the mixes −2.6 dBFS; the stems sum to each take exactly; every key's attack within 0.17 ms of its event
+  (a 20% threshold on the keys' stem, all 299 characters); 24-bit mono, 79.12 s. Viewed: its sheet.
+- **Previews:** the closing's picture rendered again with 57's new push-ins (`npx remotion render ClosingMock
+  ../scratch/tmp/closing_mock_v2.mp4`, 1 min 47 s), with the edit's sound and take A laid on at the music's gain and the
+  master gain (peak −1.47 dBFS) → `review/m6/n70_closing_codex_a.mp4` (84 s, 11.4 MB, git-ignored); and
+  `review/m6/n70_typing_audition.m4a` (82 s, git-ignored): the first lines (29.5 to 41.5 s of the music) and the ending
+  (71.5 to 78 s) at the edit's levels, for Codex's A, B and C and then the agent's, a second's silence between takes. The
+  agent's own sums to −0.97 dBFS there.
