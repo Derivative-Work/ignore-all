@@ -45325,6 +45325,25 @@ f4643b1e7bc0e1eeda3ca32f8e3c1b835d7761a16a83ab9f47121d0daad5905f  archive/m6/cap
 872d8c3a3042ecfa5d5c09bdbb18d051fbfdf41a77665f3eff0d4dd426dc8ca5  archive/m6/capture_try1/22/22_381.png
 2597a8ac9b49caa3870c203648a3f4a7d9d6c8bbcf30cab4925f5daa423499b2  archive/m6/capture_try1/22/22_382.png
 2255c0aa27fa23a23b00bb8761c06b0fb221f753f8bff62aba6e0cbb39387656  archive/m6/hotel_lib_before_m6_02/hotel.blend
+af84ec0b843fd43884161267cf633ec981240688a97291f8b35c5b14bfa266ed  assets/capture/livetest/raw/Screen Recording 2026-12-25 at 23.41.40.mov
+57f9877305f34c60f225293b6401dcd5c9865c6a2baa69f3c69b1fea1b8111a0  assets/capture/livetest/raw/Screen Recording 2026-12-25 at 23.44.20.mov
+03f8676863fab001715a83527576b3003198c5a3bb8d8f03156d21e8dccce0ab  assets/capture/livetest/raw/Screen Recording 2026-12-25 at 23.53.39.mov
+bff1928ed92ee3ba410d79b85b1fd5b007c652078c90b2f663fd3abee3c37608  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 00.01.50.mov
+bd805d81f870287dfe2f7509abc93630db54fae85a76e9db1d6c216e64d45ac9  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 00.05.58.mov
+7c48cbdfd888869356cad9769d5e2f04f2632292b75ca8530e06b900b7bcac2f  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 21.18.08.mov
+7f1c576b04ab51f94e90dd0287a79e64132c27962e887a6b8544b9d2cf615466  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 21.22.49.mov
+f7c258fb0623f8dd57d5bd3737de2c01f0bc6165f81f9b54c36acf625ad05213  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 21.23.00.mov
+73f86462142eda68aa2337b4e97e7dddf6891d9acf482346d24bf0466c1f11a5  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 21.30.25.mov
+f36f44f5e65fad32e1d7f7fce0d33afec457e119da8d29b5f7cd32ac9936f689  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 21.32.53.mov
+57a2b5b16614b28d8ad0ef83c7f2bf236fdd3f501687f14e132b4b6d6ce155b1  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 21.38.01.mov
+839b125506f3764e0e803e1dd41a567d198069d9884aa8bf4f2b7c644e90da63  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 21.44.12.mov
+6dccdd3d46c00bdbd04b6d6dd8af6cd5f39451fed8376d4834bf4f2876fbb3ff  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 21.45.11.mov
+06370b272a7a31f6f1249be8135731ed0997ddb09b7509aac4205814283742e1  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 21.47.29.mov
+9c40b2e12322718154d46d900a1da61caa1eea04192bf74a1dfeb999886329db  assets/capture/livetest/raw/Screen Recording 2026-12-26 at 22.07.51.mov
+5d8986b774f61346dfdfa7fcf2d09e3c2d4eb4ec36e4eaa8e1226f8b93bb6f23  assets/capture/livetest/raw/Screenshot 2026-12-25 at 23.52.12.png
+966b8b203f4a1dc72d92683c3e9c1d1d981025383f471dd760ff653e32e0f3c7  assets/capture/livetest/raw/Screenshot 2026-12-26 at 00.02.55.png
+458319a0187a12fbe87845ebe6f0c4e687e73b2edef3a553bd4e3996223074ab  assets/capture/livetest/raw/Screenshot 2026-12-26 at 21.31.57.png
+5de789d9650c220bff4cc2aa025674279330b6f69a22662410b791e7b54dad5e  assets/capture/livetest/raw/Screenshot 2026-12-26 at 21.49.52.png
 839d1876af1156a33887287f53e7d68b9ef717ed025761021530fcd8e70d7ddd  assets/capture/shot18/photo_splint_keyboard.png
 7e2763024b518aeb69f393c5a9fbcbcc0f01b97625a808f3937dbc642324b580  assets/capture/shot18/video_2023-12-20.mp4
 bd88180e87d6a28a1539e1601ef402316d3d38e71b86b7e8342a29dadc7bb2ff  assets/capture/shot18/xray_2023-11-07.png
@@ -92168,6 +92187,15 @@ d4fecde61b12cc148cbb607c98ec660779729abc4589d5e11ffd839bbdea90dd  assets/gen/m6/
 30013bf04b152660656b598ce7b057c68ffbff6764eb32e867accd0400d8fcf6  assets/gen/m6/hybrid/7/s100/7_107.png
 e289619b9ecb91d4d6ff7f5db10257e2baace3a817f7c68885b0e26af4203e27  assets/gen/m6/hybrid/7/s100/7_108.png
 2b4cfabcfb9fc1565dbbcf0341a449b2730945947ee8c9ab109da41399fcf7f5  assets/gen/m6/hybrid/7/s100/7_109.png
+0b9ba2db7f75bf1d641577a4877cdcbb9582a956a8263c54329128e9b301ca1b  assets/gen/m6/livetest/claude.png
+a7f3679632eb9bf33463e177b94c4590be08cc715c25a88d1b7fe2a86595e4f6  assets/gen/m6/livetest/codex.png
+e9de21af5e2e1618beea0c2f211688b00fc4e8e15a0ed1a6f0620b51030fc95d  assets/gen/m6/livetest/gemini.png
+7052225758e9592fd7a887524ec53faa38a9a7c132d30fe807d6215d212802ed  assets/gen/m6/livetest/glimmer_chrome.png
+e5082936ffa1fd1b84809305ef8fcf4d43c2ae9a6018bfd2c25299a711b18222  assets/gen/m6/livetest/glimmer_sandbox.png
+78e0d9220f5db147dc14d21df6b233fcda82f81d6165712d80c22403b86089aa  assets/gen/m6/livetest/qwen38_chrome.png
+41b986663a6e7e1a45ebac45a5ef8f206a6858cf6884953457e5bae3ad43e996  assets/gen/m6/livetest/qwen38_sandbox.png
+66c20cb44c4f9d7e5d7a27b234cf8a3f4fe3320410dd6ea0d56a99f7b767f051  assets/gen/m6/livetest/qwen4.png
+3da13ff2072423d61cacaa49e468f05c4c95f53bc1c09793ecdd44c57c04bd35  assets/gen/m6/livetest/skydive.png
 286e0b1e29e2c334d986e54b9395c50d144d871edc959f6e558db0fb7373089a  assets/gen/stills/gesture_both/gesture_both_s100.png
 159bc1b6ba86ced9ee5de5ffb1c40deb3115d21f28e2a5c280255511489cedcd  assets/gen/stills/gesture_both/gesture_both_s101.png
 a67e360703e2bd200ae786b7b91db36d43ff73401b59bad7b12f7ee159d18f0d  assets/gen/stills/gesture_clap/gesture_clap_s100.png
@@ -93228,3 +93256,4 @@ d9c4eb3d96b0ca35deec51ff5d24e3bba9005e047c149aeaac3c57557cdef77b  review/m6/n60_
 e3e26be9803b5bf27394bbd2b297c14197cb03f85edfc0438a16031db43b94bb  review/m6/n65_hold_preview_send.mp4
 5f9e930c2ed5805e34dcd2cb2b0108f956304b94f30989601181bbd8fd26dd2b  review/m6/n66_tv22_preview.mp4
 c1aee72279b20d596bf722a2f38265a757fc31442f8d7d7b9965d4621911bec8  review/m6/n66_tv22_preview_send.mp4
+70c6f469f010758de2134e3c016965a59439ff5aabb3ef3bd63fac7492d5fad7  review/m6/n68_livetest57.mp4
