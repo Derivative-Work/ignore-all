@@ -58,16 +58,25 @@ const Panel: React.FC<{run: any; box: Box; r0: number}> = ({run, box, r0}) => {
   const s0 = Math.min(s1, Math.max(fit, s1 / T.zoom_max));
   const p0 = r0 + T.push[0];
   const k = interpolate(f, [p0, p0 + T.push[1]], [0, 1], {...clamp, easing: Easing.inOut(Easing.sin)});
-  const s = s0 + (s1 - s0) * k;
-  // The picture's centre: the area's centre at first (the ring's, if the picture starts closer than fitted), the
-  // ring's centre at the end, kept inside the picture.
+  // The two framings: at first the area's centre (the ring's, if the picture starts closer than fitted), at the end the
+  // ring's centre, each kept inside the picture (a side the picture doesn't fill stays centred).
   const near = s0 > fit;
-  const fx = interpolate(k, [0, 1], [near ? rx + rW / 2 : w / 2, rx + rW / 2]);
-  const fy = interpolate(k, [0, 1], [near ? ry + rH / 2 : h / 2, ry + rH / 2]);
-  const hx = AW / (2 * s), hy = AH / (2 * s);
-  const cxp = w * s > AW ? Math.min(Math.max(fx, hx), w - hx) : w / 2;
-  const cyp = h * s > AH ? Math.min(Math.max(fy, hy), h - hy) : h / 2;
-  const tx = AW / 2 - cxp * s, ty = AH / 2 - cyp * s;
+  const frame = (sc: number, fx: number, fy: number): [number, number] => {
+    const hx = AW / (2 * sc), hy = AH / (2 * sc);
+    const cxp = w * sc > AW ? Math.min(Math.max(fx, hx), w - hx) : w / 2;
+    const cyp = h * sc > AH ? Math.min(Math.max(fy, hy), h - hy) : h / 2;
+    return [AW / 2 - cxp * sc, AH / 2 - cyp * sc];
+  };
+  const [t0x, t0y] = frame(s0, near ? rx + rW / 2 : w / 2, near ? ry + rH / 2 : h / 2);
+  const [t1x, t1y] = frame(s1, rx + rW / 2, ry + rH / 2);
+  // One move between them (human interventions 71): the scale grows evenly in steps of ratio, and the picture zooms
+  // about the one point that stays put from the first framing to the last, so it travels in a straight line, both ways
+  // at once, never further than either end shows. (Kept inside at every frame, a side that still fitted stayed centred
+  // until it overflowed: a vertical move, then a horizontal one.)
+  const s = s0 * Math.pow(s1 / s0, k);
+  const still = Math.abs(s1 - s0) < 1e-6;
+  const tx = still ? t0x + (t1x - t0x) * k : t0x + (s0 - s) * ((t0x - t1x) / (s1 - s0));
+  const ty = still ? t0y + (t1y - t0y) * k : t0y + (s0 - s) * ((t0y - t1y) / (s1 - s0));
   const draw = interpolate(f, [r0, r0 + T.ring_in], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
   const per = 2 * (rW + rH);
   const rr = Math.min(10, py + 4);

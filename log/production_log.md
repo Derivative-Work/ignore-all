@@ -4753,3 +4753,18 @@ Human interventions 70; decisions 60.
 - **In the edit:** `config/edl.json`'s `credits_music` takes the post-filtered file, and the plain fold under the
   unfiltered master (`path_by_master`, new in `scripts/timing_map.py` and `scripts/audio_edit.py`). `timing_map.py`, then
   `audio_edit.py nofallback` and `unfiltered`: master gain +1.9 dB as before, −14.7 and −14.8 LUFS, −1.0 dBTP.
+
+## 155. 2026-12-26 — 57's push-ins as one move (CPU)
+
+Human interventions 71.
+
+- **The cause:** each frame kept the picture's centre inside the picture, so a side the picture didn't yet fill stayed
+  centred until the zoom made it overflow, and only then moved. On Claude's and Gemini's slides the picture first slid
+  the wrong way sideways (the ring's screen position 88% and 30% of its whole sideways move backwards while the vertical
+  move was half done), then came back: a vertical pan, then a horizontal one.
+- **Now** (`remotion/src/components/LiveTest.tsx`): the first and last framings are worked out as before, and between them
+  the picture zooms about the one point that both framings leave in the same place on screen, the scale growing in even
+  ratios (geometric), with the same ease. The move is a straight line; every edge of what is shown moves one way only,
+  so nothing shows that neither end shows. Checked for all eight panels by the same arithmetic in Python: no blank margin
+  beyond the ends', and where the ring moves both ways, half its sideways move is done when half its vertical one is.
+- **Sheet:** `review/m6/57_push_claude.jpg`, frames 339 to 368 of the composition `LiveTest` (Claude's push).
