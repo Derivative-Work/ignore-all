@@ -5218,3 +5218,11 @@ Chapter One regarding how to place facts cards and burned subtitles"; "Two days"
 - **`scripts/metadata.py`**: a Shorts section in `METADATA.md` (file, title, description per Short; each description
   checked for bytes, straight quotes and angle brackets). Run for rc3 (`.venv/bin/python -I scripts/metadata.py rc3`):
   the main description unchanged (4,704 bytes, 14 chapters); the Shorts' files marked "to render". To run again for rc4.
+
+## 173. 2026-12-27 — The release's archive measured; plan question 74 (CPU)
+
+Human interventions 79 (the upscales left out). `du -sh` over `assets/gen`: 68 GB in all. SeedVR2's upscales
+(`m6/clips` 4.7 GB, `m6/comp_up` 3.1 GB) 7.8 GB; composites made by scripts (`m4/hybrid` 21 GB, `m4/comp` 5.4,
+`m6/hybrid` 4.6, `m6/comp` 3.1) 34.1 GB; Blender's renders (`blender/m2` 0.15, `m3` 1.1, `m4` 8.3, `m6` 14) 23.6 GB;
+the capture's composites (`m6/capture`) 1.1 GB; the generated takes and inputs (`stills` 0.66, `clips` 0.24, `lipsync`
+0.13, `m4/matte` 0.21, `blender/lib` 1.2) about 2.4 GB. Plan question 74 proposes the last group only in the tars.

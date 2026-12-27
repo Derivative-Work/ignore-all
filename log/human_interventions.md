@@ -982,3 +982,21 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   - Question 67's second half: no; the line over 20a stays on screen only.
   - Question 71a: the credits music is a cover of the main take.
 - **Done:** production logs 168 and on.
+
+## 79. 2026-12-27 — Notes on the fixes; the advisory card and Gemini's note approved; the upscales out of the release
+
+- **Said,** during production log 168: "floating boards: I only noticed it in that shot. Don't re-render the others if
+  that's the only thing that's wrong in them." And: "hypnotist's shadow: off the top of my head, this can be done by
+  modeling the hypnotist, making her transparent for everything but shadows, and then using that as the plate."
+- **Said,** during production log 171: "The part of the Google disclaimer I wanted to emphasize in there was the one about
+  products not being shown "not working properly"."
+- **Said,** after production log 172: "Does that 68 GB include the results of upscaling? Those can probably be excluded.
+  Yes, the "Two Days" advisory and Gemini note are good."
+- **Decided:**
+  - The tape fixed in 10 only (and in 12's plate, which is rendered again anyway); her shadow from a shadow-only stand-in
+    in 12's plate (both in Codex m6_08, production log 168).
+  - Gemini's note quotes Google's "Don’t show our products not working properly" (production log 170), and is approved
+    as worded, with the "Two Days" Short's opening advisory card (production log 171).
+  - The release's archive leaves out the SeedVR2 upscales (assets/gen/m6/clips, assets/gen/m6/comp_up). The rest of
+    what it holds: plan question 74.
+- **Done:** production logs 168 to 172, and 173.

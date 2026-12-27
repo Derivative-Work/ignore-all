@@ -517,6 +517,21 @@ Still open from M4: 47 to 51, to be seen again in rc1, and now rc2 (edit times; 
     without authorization; the test was run, and the card is harmless, so that is about the test, not the publishing.
     How to go on: as it is; ask Google through the hub before the upload; or change 57 (Gemini's run as words only, or the
     Chrome and YouTube chrome cropped away), which means a new release candidate.
+74. **The release's archive** (human interventions 79: the SeedVR2 upscales left out). The series' releases hold the
+    takes in tars of under GitHub's 2 GiB a file (Twelve Months: all of `assets/gen` but its upscale tests, 9.1 GB in five
+    tars; Chapter One left its frames out). Here `assets/gen` is 68 GB, more than the disk has free to stage (59 GB):
+    - SeedVR2's upscales (`m6/clips`, `m6/comp_up`): 7.8 GB. **Out.**
+    - The composites the logged scripts make from the takes, the plates and the mattes (`m4/hybrid` 21 GB, `m4/comp`
+      5.4, `m6/hybrid` 4.6, `m6/comp` 3.1): 34.1 GB.
+    - Blender's renders, the frames, plates and passes (`blender/m2`, `m3`, `m4`, `m6`): 23.6 GB, made again from the
+      libraries by `scripts/m6_renders.sh` and the M2 to M4 scripts.
+    - The screen recordings' composites (`m6/capture`, 1.1 GB) and the live test's crops (`m6/livetest`): made from
+      `assets/capture/`, which stays private; what of them the video shows is in the video.
+    - What can't be made again exactly: the FLUX.2 stills, the LTX and LongCat takes, the lip-sync takes, Codex's
+      mattes, and the Blender libraries Codex built: about 2.4 GB.
+
+    Proposed: the tars hold the last group (two tars); everything else is listed with its hash in `MANIFEST.sha256`, with
+    the command that makes it in the production log. Or add the composites too (18 more tars), or the renders as well.
 
 ## The brief's own open items, for the agent to check
 
