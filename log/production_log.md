@@ -5047,3 +5047,29 @@ Production logs 148 and 160 to 162; human interventions 74 to 76.
   that Codex rendered it (production log 162); `.venv/bin/python -I scripts/timing_map.py` rewrote `timing/map.json` and
   `edit/audio_edl.md` with only those two fields changed (the frames are as they were). Only the labels in a later
   EditIds and the timing tables read the type.
+
+## 164. 2026-12-27 — The sources brought up to the condensed cards (CPU)
+
+Human interventions 74 to 77; decisions 62 and 63; the M7 triage (`log/audits/2026-12-27_m7_triage.md`).
+
+- **Why:** `docs/sources.md` was last written at production log 131. Since then the cards were condensed (decisions 63),
+  the capture card over 20a was added (production logs 143 to 147), and card 11's halves moved; several cards now say
+  things their saved quotes didn't yet show: the 1.4%, "some higher", the linked system card, "TechCrunch couldn’t
+  verify it", "Signal’s president", the override.
+- **`docs/sources/checks.json`** (the old copy in `scratch/m7/checks_before_164.json`): eleven new quotes, each from a
+  page already saved on Dec 25 and the one the triage read: Whittaker as Signal's president (door); the launch page's
+  link to the Skydive appendix and the appendix's indirect prompt injection (poster); "Yue believes …" and "TechCrunch
+  could not independently verify …" (showup); the chart's 8.0%, 7.6% and 1.4% (onein100, countdown); Opus 5.5's 54.61%
+  in a coding test (onein100's "some higher"); PromptArmor's Loan Estimate (twodays' "a test file"); the page's browser-use
+  title (notice); System & App Protection Override in Claude Code's docs (capture, its first entry). The notes of
+  trick, solved, door, mind, skydive, poster, town, showup, onein100, twodays, notice, works and countdown say what the
+  cards now say and why (the triage's T8 to T15).
+- **`scripts/sources.py`** (the old copy in `scratch/m7/sources_before_164.py`): a quote not in a page's text copy is
+  looked for in its saved HTML with the entities decoded, and listed with the HTML's path: the 1.4% is only in the
+  chart's description (its alt text), which the text copy leaves out. A quote in neither still stops the script. The
+  unnumbered cards are headed by their own first shot (the capture card was headed "Shot 18"; it is on 20a).
+- **Run:** `.venv/bin/python -I scripts/sources.py` → `docs/sources.md`: 21 cards, 66 quotes checked (55 before), none
+  missing.
+- **Noted for the human:** the 1.4% is Opus 4.5 with the improved safeguards of the browser extension Anthropic launched
+  that day; the model alone was 8.0% on the same chart. Card 13 says "in browser use", where the safeguards are on, and
+  the approved words stand; the note in `docs/sources.md` says it plainly.

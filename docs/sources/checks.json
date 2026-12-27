@@ -21,7 +21,7 @@
      "Shortly afterward, the account was listed as suspended"
     ]
    ],
-   "checked": "NBC's piece is dated July 14, 2024 and puts the exchange on \"a recent morning\", so the card says when NBC reported it rather than when it happened. Know Your Meme dates the first use on X to Sep 15, 2022 (@remoteli_io). The request itself is left out of the quotes, as the song cuts it off; the saved page has it whole."
+   "checked": "NBC's piece is dated July 14, 2024 and puts the exchange on \"a recent morning\", so the card's \"In 2024\" is the year NBC reported it. \"Twitter (now X)\": in Sep 2022 the site was still Twitter. Know Your Meme dates the first use on X to Sep 15, 2022 (@remoteli_io). The request itself is left out of the quotes, as the song cuts it off; the saved page has it whole."
   },
   "fixed": {
    "line": "“Then a company said it fixed me” (verse 1)",
@@ -49,7 +49,7 @@
      "“Prompt injection, much like scams and social engineering on the web, is unlikely to ever be fully ‘solved,’” OpenAI wrote in a Monday blog post"
     ]
    ],
-   "checked": "TechCrunch's piece is dated Dec 22, 2025 (a Monday); OpenAI's post is about hardening the Atlas browser."
+   "checked": "TechCrunch's piece is dated Dec 22, 2025 (a Monday); OpenAI's post is about hardening the Atlas browser. Since the M7 audits the card says so: \"OpenAI, on AI browsers\"."
   },
   "signs": {
    "line": "“And on the glass, my darling, nobody signs their name” (chorus)",
@@ -81,7 +81,7 @@
      "Signal took the same step on Windows last year, against Microsoft’s Recall. It cannot do it on macOS."
     ]
    ],
-   "checked": "The Next Web, Nov 20, 2026; TechSpot, Nov 25, 2026. \"Apple has since closed that route\" is on the card so it doesn't imply the route is still open. The messages read out in the video are invented. \"Signal had no way to block agents\" on a Mac is The Next Web's reporting (\"It cannot do it on macOS\"), not a quote from Signal, and is in the past tense: the report predates Apple's update."
+   "checked": "The Next Web, Nov 20, 2026; TechSpot, Nov 25, 2026. \"Apple has since closed that route\" is on the card so it doesn't imply the route is still open. The messages read out in the video are invented. \"Signal couldn’t block agents\" on a Mac is The Next Web's reporting (\"It cannot do it on macOS\"), not a quote from Signal, and is in the past tense: the report predates Apple's update."
   },
   "skydive": {
    "line": "“There's a new act across the street that opened Monday night. It watches your whole screen live and clicks too fast for sight. It keeps no tape, they swear, just notes if something looks amiss” (verse 3)",
@@ -107,7 +107,7 @@
      "OpenAI retains flagged Skydive transcripts, text-based screen summaries, and action records for 30 days, \"unless required to retain for longer by law,\" the spokesperson said."
     ]
    ],
-   "checked": "OpenAI's launch page is dated December 14, 2026, a Monday. 300 clicks a minute is Skydive's fastest mode (Hanson Wang, to TechCrunch), and the card says so; the brief's audit asks whether the line overstates it. The 30 days is a spokesperson's word to VentureBeat, \"unless required to retain for longer by law\" (the brief's open item, confirmed); OpenAI's own pages give no period. The card ends half a second into shot 28 so it doesn't hide the clerk's notepad."
+   "checked": "OpenAI's launch page is dated December 14, 2026, a Monday. 300 clicks a minute is Skydive's fastest mode (Hanson Wang, to TechCrunch), a ceiling: since the M7 audits (T12 of the triage) the card says \"up to\". The 30 days is a spokesperson's word to VentureBeat (the card's \"OpenAI says\" covers both halves), \"unless required to retain for longer by law\" (the brief's open item, confirmed); OpenAI's own pages give no period. The card ends half a second into shot 28 so it doesn't hide the clerk's notepad."
   },
   "poster": {
    "line": "“And the poster never mentions me” (verse 3)",
@@ -115,9 +115,17 @@
     [
      "openai_2026-12-14_meet_skydive",
      "A faster safety stack, built for Skydive"
+    ],
+    [
+     "openai_2026-12-14_meet_skydive",
+     "You can find more details in the Skydive appendix of the GPT‑6.1 Terra system card"
+    ],
+    [
+     "openai_deploymentsafety_terra_skydive_appendix",
+     "indirect prompt injection, in which instructions embedded in third-party content try to divert an agent from the user’s task"
     ]
    ],
-   "checked": "The saved copy of OpenAI's launch page has no \"inject\" anywhere (checked by search); its safety section is about safeguards that check what Skydive is about to say or do. The brief cited The Decoder, now behind a paywall; the card cites the page itself. Tier Analysis, not the brief's Reported: what the card rests on is the production's own reading of the page."
+   "checked": "The saved copy of OpenAI's launch page has no \"inject\" anywhere (checked by search); its safety section is about safeguards that check what Skydive is about to say or do. It links the Skydive appendix of the GPT-6.1 Terra system card, which has a section on prompt injection (4.2), direct and indirect: the card says so since the M7 audits (ChatGPT's finding, T8 of the triage). The brief cited The Decoder, now behind a paywall; the card cites the page itself. Tier Analysis, not the brief's Reported: what the card rests on is the production's own reading of the pages."
   },
   "bounty": {
    "line": "“Up the hill, they've put a hundred thirty grand upon my head” (verse 3)",
@@ -171,7 +179,7 @@
      "Gemini in Chrome working as an agent is an experimental feature."
     ]
    ],
-   "checked": "The production's own reading, tier Analysis: each named agent reads private data and untrusted content and can act and send. The brief's list also had Recall, which keeps snapshots on the machine and neither acts nor sends; it is left off the card. Atlas was on the card until Dec 25, 2026: OpenAI retired it (scheduled to stop working on Aug 9, 2026), so it is gone. Copilot Actions (Windows Insiders) and Gemini in Chrome's auto browse (US and India, paid plans) are both called experimental by their makers; Gemini was added at the human's word (human interventions 53)."
+   "checked": "The production's own reading, tier Analysis: each named agent reads private data and untrusted content and can act and send. The brief's list also had Recall, which keeps snapshots on the machine and neither acts nor sends; it is left off the card. Atlas was on the card until Dec 25, 2026: OpenAI retired it (scheduled to stop working on Aug 9, 2026), so it is gone. Copilot Actions (Windows Insiders) and Gemini in Chrome's auto browse (US and India, paid plans) are both called experimental by their makers; Gemini was added at the human's word (human interventions 53). Since the M7 audits (T15 of the triage) the card says the agents \"can have\" all three, since not every set-up gives each one all three."
   },
   "showup": {
    "line": "“Some nights I don't even have to show up. One was told \"confirm before acting,\" tidied up its memory, and the rule fell out.” (bridge); then the Volunteer: “I summarize too, when the page runs long. I can't promise what falls out.”",
@@ -191,9 +199,17 @@
     [
      "willison_2026-02-23_summer_yue",
      "my real inbox was too huge and triggered compaction. During the compaction, it lost my original instruction"
+    ],
+    [
+     "techcrunch_2026-02-23_openclaw_inbox",
+     "Yue believes that the large amount of data in her real inbox “triggered compaction,” she wrote"
+    ],
+    [
+     "techcrunch_2026-02-23_openclaw_inbox",
+     "TechCrunch could not independently verify what happened to Yue’s inbox"
     ]
    ],
-   "checked": "TechCrunch could not independently verify what happened to the inbox; the card says \"She says\". The brief called her Meta's director of alignment; TechCrunch calls her a Meta AI security researcher, and the card uses that, without her name."
+   "checked": "TechCrunch could not independently verify what happened to the inbox; since the M7 audits (T10 of the triage) the card says \"She believes\" and \"TechCrunch couldn’t verify it\" (it said \"She says\"). The brief called her Meta's director of alignment; TechCrunch calls her a Meta AI security researcher, and the card uses that, without her name."
   },
   "summary": {
    "line": "“I summarize too, when the page runs long. I can't promise what falls out.” (bridge, the Volunteer)",
@@ -231,9 +247,13 @@
     [
      "anthropic_research_how_we_contain_claude",
      "We fixed it using a defensive man-in-the-middle proxy inside the VM that intercepts traffic to our API."
+    ],
+    [
+     "promptarmor_2026-01-14_cowork_exfiltrates",
+     "uploading the Loan Estimate to the attacker's Anthropic account"
     ]
    ],
-   "checked": "PromptArmor hid the instruction with 1-point white-on-white text in the .docx. @IT (Jan 27, 2026) gives the dates: Cowork released Jan 12, PromptArmor's report Jan 14 (members only past that). The Register adds that the same route was reported for Claude Code in October 2025 and acknowledged but not fixed. Anthropic's post of May 25, 2026 names this route (\"Exfiltration through an approved domain\") and says it fixed it, without a date for the fix (the brief's open item: \"Check whether Cowork's exfiltration chain was fully fixed after February\"). A different chain (root in the Cowork VM) was reported in December 2026 (Dark Reading, saved)."
+   "checked": "PromptArmor hid the instruction with 1-point white-on-white text in the .docx. @IT (Jan 27, 2026) gives the dates: Cowork released Jan 12, PromptArmor's report Jan 14 (members only past that). The Register adds that the same route was reported for Claude Code in October 2025 and acknowledged but not fixed. Anthropic's post of May 25, 2026 names this route (\"Exfiltration through an approved domain\") and says it fixed it, without a date for the fix (the brief's open item: \"Check whether Cowork's exfiltration chain was fully fixed after February\"). A different chain (root in the Cowork VM) was reported in December 2026 (Dark Reading, saved). Since the M7 audits (T13 of the triage): the file Cowork uploaded was PromptArmor's demonstration file (a Loan Estimate), so the card says \"a test file\"; the years are given; and \"fixed, Anthropic said, in May 2026\" dates Anthropic's post, not the fix."
   },
   "works": {
    "line": "“It's on your own poster: you work when they don't.” (breakdown)",
@@ -243,17 +263,21 @@
      "Claude works when you don’t"
     ]
    ],
-   "checked": "A heading on the Cowork product page, read Dec 25, 2026."
+   "checked": "A heading on the Cowork product page, read Dec 25, 2026; it has no full stop, so the card's quote has none either (M7 audits)."
   },
   "countdown": {
    "line": "The outro's count to one hundred",
    "quotes": [
     [
      "anthropic_prompt_injection_defenses",
+     "Opus 4.5: 8.0%, 7.6%, and 1.4%, the lowest rate in the chart."
+    ],
+    [
+     "anthropic_prompt_injection_defenses",
      "An adaptive attacker is given 100 attempts per environment. ASR is computed as a percentage of attacks encountered by each model."
     ]
    ],
-   "checked": "Dramatization: the count is the Hypnotist's, not Anthropic's figure."
+   "checked": "Dramatization: the count is the Hypnotist's, not Anthropic's figure. The card says the song's \"one in a hundred\" is card 13's 1.4%, rounded down, and that it is an attack success rate on one benchmark (an attacker with 100 attempts per environment), not a count of tries."
   },
   "door": {
    "line": "“I came in by the door they labeled \"Accessibility,\"” (verse 2)",
@@ -277,9 +301,13 @@
     [
      "tnw_signal_agents_whittaker",
      "Such agents use accessibility settings as “a skeleton key”, she wrote."
+    ],
+    [
+     "tnw_signal_agents_whittaker",
+     "Signal president Meredith Whittaker wrote in a blog post on Friday"
     ]
    ],
-   "checked": "The brief asked to verify what Claude's computer use requires: on a Mac, the same two permissions as Skydive (in the Claude desktop app granted to the app; in Claude Code's command line, to the terminal). On macOS 27 the Accessibility pane is renamed Device Control and Data Access. The brief's \"door's real users\" (Danny Kurtzman, who has muscular dystrophy, called voice editing with Skydive \"a gift\", TechCrunch) is left off the card, which has 7.6 s; shot 18's card follows it. IBTimes and Welcome.AI describe a different person (Steve Way, a spinal injury), so the brief's version is TechCrunch's."
+   "checked": "The brief asked to verify what Claude's computer use requires: on a Mac, the same two permissions as Skydive (in the Claude desktop app granted to the app; in Claude Code's command line, to the terminal). On macOS 27 the Accessibility pane is renamed Device Control and Data Access. The brief's \"door's real users\" (Danny Kurtzman, who has muscular dystrophy, called voice editing with Skydive \"a gift\", TechCrunch) is left off the card, which has 7.6 s; shot 18's card follows it. IBTimes and Welcome.AI describe a different person (Steve Way, a spinal injury), so the brief's version is TechCrunch's. Since the M7 audits (T11 of the triage) the card names who said \"a skeleton key\": Meredith Whittaker, Signal's president."
   },
   "blind": {
    "line": "“Now I see what's on your screen, a window with no blind: the mail, the bank, the group chat, every tab you left behind.” (verse 2, the Volunteer)",
@@ -315,15 +343,27 @@
      "A 1% attack success rate—while a significant improvement—still represents meaningful risk."
     ],
     [
+     "anthropic_prompt_injection_defenses",
+     "Opus 4.5: 8.0%, 7.6%, and 1.4%, the lowest rate in the chart."
+    ],
+    [
      "anthropic_2026-09-22_opus_5_5_system_card",
      "with an attack success rate of 0.1% at k=1, 0.7% at k=10, and 1.0% at k=15."
+    ],
+    [
+     "anthropic_2026-09-22_opus_5_5_system_card",
+     "with an attack success rate of 54.61% over all attempts"
     ]
    ],
-   "checked": "Anthropic's page is dated Nov 24, 2025. The brief's card said \"No figure is published for the model that wrote this song\"; that is false. Every system card since Opus 4.5 publishes attack success rates, on benchmarks, attackers and safeguards that change from card to card. For Claude Opus 5.5 (Sep 22, 2026), the model running this production: 1.0% within 15 attempts on Gray Swan's indirect-injection benchmark; 0.07% in computer use; 0.09% of attempts in browser use through Cowork without safeguards; about 2% for an instruction planted in text the user pastes; 54.61% of attempts in a coding test, where requests fell to a fallback model. Which model wrote the lyrics isn't recorded. The card now says only that each later card publishes its own rates (question for the human)."
+   "checked": "Anthropic's page is dated Nov 24, 2025 and is about browser use. The 1.4% is from its chart (the words are the chart's description in the page's HTML): Claude Opus 4.5 against Anthropic's adaptive attacker with the improved safeguards of the browser extension it launched that day, the lowest rate in the chart; the model alone was 8.0%. The page's prose calls it \"a 1% attack success rate\" and says that \"still represents meaningful risk\"; the card applies those words to the 1.4% the prose rounds (T9 of the M7 triage; it said \"about 1%\"). The brief's card said \"No figure is published for the model that wrote this song\"; that is false. Every system card since Opus 4.5 publishes attack success rates, on benchmarks, attackers and safeguards that change from card to card: for Claude Opus 5.5 (Sep 22, 2026), the model running this production, 1.0% within 15 attempts on Gray Swan's indirect-injection benchmark and 0.07% in computer use, but 54.61% of attempts in a coding test against a stronger attacker, and about 2% for an instruction planted in text the user pastes. So \"some lower, some higher\". Which model wrote the lyrics isn't recorded."
   },
   "notice": {
    "line": "“I found an instruction in the content I'm reading. Source: the lady with the microphone. I haven't followed it. Would you like me to proceed?” (breakdown)",
    "quotes": [
+    [
+     "anthropic_prompt_injection_defenses",
+     "Mitigating the risk of prompt injections in browser use"
+    ],
     [
      "anthropic_prompt_injection_defenses",
      "We use reinforcement learning to build prompt injection robustness directly into Claude's capabilities."
@@ -333,7 +373,16 @@
      "We scan all untrusted content that enters the model's context window, and flag potential prompt injections with classifiers."
     ]
    ],
-   "checked": "Attributed and dated (Anthropic's page, Nov 24, 2025). The brief's second half (\"the lyricist's own instructions tell it to flag such text and ask\") has no public source, so it is left off the card."
+   "checked": "Attributed (Anthropic's page, Nov 24, 2025). The page is about browser use, and since the M7 audits (T14 of the triage) the card says so (\"For Claude in the browser\"). The brief's second half (\"the lyricist's own instructions tell it to flag such text and ask\") has no public source, so it is left off the card."
+  },
+  "capture": {
+   "quotes": [
+    [
+     "claude_code_docs_computer_use",
+     "To grant Accessibility on macOS 27.3 or later, open System Settings > Privacy & Security > System & App Protection Override, click +, and add your terminal app."
+    ]
+   ],
+   "checked": "The recording is the creator's own, made on Dec 25, 2026 on the test Mac (human interventions 59 to 65); in the film it is cut once, paused once and enlarged (production logs 143 to 147). The override Skydive's set-up asks for, System & App Protection Override, is the one Claude Code's docs give for computer use on macOS 27.3 and later. The line for agents is the production's, the same as the advisory's."
   }
  }
 }
