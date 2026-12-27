@@ -5450,3 +5450,14 @@ Human interventions 82; plan question 66.
 - **Not done:** the draft GitHub release (`--create`) and the push wait for the human's word; the repository stays
   private until the human makes it public with the video.
 - **Plan question 69** (the live test's upload one frame late) closed as moot: the live test ran on it as it was.
+
+## 186. 2026-12-27 — Pushed; the draft release v1.0 created and its files uploaded (network)
+
+- **Push** (human interventions 85): `git push origin main`, cad35f8..f7155fe (production logs 176 to 185, human
+  interventions 82 to 85, the manifests).
+- **Draft release:** `nice -n 10 scripts/release.sh --create` → staged again (the same 13 files, the same SHA256SUMS),
+  then `gh release create v1.0 --draft --target main --title "Ignore All Previous Instructions v1.0" --notes-file
+  docs/release_notes.md` and each file uploaded: 13 files, 6.09 GB (5.67 GiB), in 27:46. `log/render_logs/release_create_pl186.out`.
+- **Checked:** every asset's digest in GitHub's API (`gh api repos/Derivative-Work/ignore-all/releases`) equals its line
+  in `release/SHA256SUMS`, and every size matches (12 of 12, and SHA256SUMS itself). The release is a draft, untagged
+  until published; the tag v1.0 will be made on main when the human publishes it. The repository is still private.

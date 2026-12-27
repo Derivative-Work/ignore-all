@@ -29,3 +29,39 @@ aa559e1abd6f58e6b916e36a4c89febf40bd2c28ea119ba83e8d1343c127148d  inputs-mix.tar
 85ce0c2f074fa12726efbe27475425a66b702ab32ad9d2642dfc2c7c088ed10a  takes-1.tar
 22d35556b7d5ec664a3b08de2e5a8be4cd48cc1b52cc302cda920e1cb3b74d3a  takes-2.tar
 https://github.com/Derivative-Work/ignore-all/releases/tag/untagged-2e74bfb2369cd57c484b
+ignore-all_1080p.mp4: uploaded now
+ignore-all_short_chorus.mp4: uploaded now
+ignore-all_short_newact.mp4: uploaded now
+ignore-all_short_twodays.mp4: uploaded now
+ignore-all_short_hundredth.mp4: uploaded now
+ignore-all.en.srt: uploaded now
+ignore-all_thumbnail.jpg: uploaded now
+ignore-all_thumbnail.png: uploaded now
+inputs-suno.tar: uploaded now
+inputs-mix.tar: uploaded now
+takes-1.tar: uploaded now
+takes-2.tar: uploaded now
+SHA256SUMS: uploaded now
+	Command being timed: "nice -n 10 scripts/release.sh --create"
+	User time (seconds): 18.04
+	System time (seconds): 16.93
+	Percent of CPU this job got: 2%
+	Elapsed (wall clock) time (h:mm:ss or m:ss): 27:45.96
+	Average shared text size (kbytes): 0
+	Average unshared data size (kbytes): 0
+	Average stack size (kbytes): 0
+	Average total size (kbytes): 0
+	Maximum resident set size (kbytes): 47092
+	Average resident set size (kbytes): 0
+	Major (requiring I/O) page faults: 6
+	Minor (reclaiming a frame) page faults: 1137905
+	Voluntary context switches: 1154771
+	Involuntary context switches: 633
+	Swaps: 0
+	File system inputs: 17989736
+	File system outputs: 7708144
+	Socket messages sent: 0
+	Socket messages received: 0
+	Signals delivered: 0
+	Page size (bytes): 4096
+	Exit status: 0
