@@ -855,3 +855,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   The planning chat kept to one bell to stay clear of a 1950 typewriter novelty piece; the human judges the music
   distinct enough. Questions 71 a and b and 72 stand.
 - **Done:** production logs 154 and on.
+
+## 71. 2026-12-26 — Smoother push-ins in 57
+
+- **Said:** "Also smooth out the motions in the zooms to the highlights: the vertical first, then horizontal pans are a
+  little jarring"
+- **On:** shot 57's push-ins to the ringed passages, in the closing's preview (`review/m6/n69_closing_mock.mp4`;
+  production log 151).
+- **Read as:** each push-in should be one smooth move to the ring, not a vertical pan and then a horizontal one. The
+  cause: the picture's centre was kept inside the picture at every frame, so a side that still fitted stayed centred
+  until the zoom made it overflow, and only then began to travel.
+- **Done:** production log 155.
