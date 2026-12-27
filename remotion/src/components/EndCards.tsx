@@ -1,19 +1,12 @@
-// After the reel runs out, in modern colour: a stand-in for the live test's recordings (57; the human records them)
-// and the end cards (59): the disclosure, the tools and sources, and the series end card. Each page holds its share of
-// the shot by its "weight". Words only from config/cards.json "end_cards" and "live_test".
+// After the reel runs out, in modern colour: the end cards (59), the disclosure, the tools and sources, and the series
+// end card; the live test before them (57) is LiveTest.tsx. Each page holds its share of the shot by its "weight".
+// Words only from config/cards.json "end_cards".
 import React from 'react';
 import {AbsoluteFill, interpolate, useCurrentFrame} from 'remotion';
 import {CARDS, PAL, SANS, clamp} from '../config';
 
 const E = CARDS.end_cards;
 const page: React.CSSProperties = {backgroundColor: '#0d0c10', color: '#ece6da', fontFamily: SANS, padding: '110px 200px', justifyContent: 'center'};
-
-export const LiveTestStandIn: React.FC<{frames: number}> = () => (
-  <AbsoluteFill style={{...page, alignItems: 'center', textAlign: 'center'}}>
-    <div style={{fontSize: 30, letterSpacing: 6, color: '#8f8a7e'}}>{CARDS.live_test.kicker}</div>
-    <div style={{fontSize: 56, fontWeight: 500, marginTop: 28, lineHeight: 1.3}}>{CARDS.live_test.text}</div>
-  </AbsoluteFill>
-);
 
 const Page: React.FC<{p: any}> = ({p}) => (
   <AbsoluteFill style={page}>

@@ -1,5 +1,6 @@
 // Compositions: the edit (M5's animatic and on), the same with each shot named under the picture (EditIds, for
-// notes), one fact card alone (CardFull) and all of them (CardSheet), for sheets, and M2's look test.
+// notes), one fact card alone (CardFull) and all of them (CardSheet), for sheets, shot 57 alone (LiveTest), and M2's
+// look test.
 import React from 'react';
 import {AbsoluteFill, Composition} from 'remotion';
 import {FPS, H, TOTAL_F, W} from './config';
@@ -7,6 +8,7 @@ import {Edit, EditIds, STRIP} from './Edit';
 import {FACT, FactCardFace} from './components/FactCards';
 import {Fonts} from './Fonts';
 import {LOOKTEST_F, LookStill, LookTest, StillProps} from './LookTest';
+import {LIVE_TEST_F, LiveTest} from './components/LiveTest';
 
 const CardFull: React.FC<{id: string}> = ({id}) => (
   <AbsoluteFill style={{backgroundColor: '#3a3036', alignItems: 'center', justifyContent: 'center'}}>
@@ -43,6 +45,11 @@ const CardSheet: React.FC = () => (
   </AbsoluteFill>
 );
 
+/** Shot 57 alone at its weights' length, for previews before the timing map gives it its length. */
+const LiveTestAlone: React.FC = () => (
+  <AbsoluteFill><Fonts /><LiveTest frames={LIVE_TEST_F} /></AbsoluteFill>
+);
+
 export const Root: React.FC = () => (
   <>
     <Composition id="Edit" component={Edit} width={W} height={H} fps={FPS} durationInFrames={TOTAL_F} defaultProps={{audio: true, captions: true}} />
@@ -52,6 +59,7 @@ export const Root: React.FC = () => (
     <Composition id="CardFull" component={CardFull} width={1000} height={720} fps={FPS} durationInFrames={1} defaultProps={{id: 'trick'}} />
     <Composition id="CardMeasure" component={CardMeasure} width={3640} height={40 + 900 * 5} fps={FPS} durationInFrames={1} defaultProps={{widths: {}}} />
     <Composition id="CardSheet" component={CardSheet} width={2500} height={2900} fps={FPS} durationInFrames={1} />
+    <Composition id="LiveTest" component={LiveTestAlone} width={W} height={H} fps={FPS} durationInFrames={LIVE_TEST_F} />
     <Composition id="LookTest" component={LookTest} width={W} height={H} fps={FPS} durationInFrames={LOOKTEST_F} defaultProps={{scope: false, film: 1}} />
     <Composition id="LookStill" component={LookStill} width={W} height={H} fps={FPS} durationInFrames={120} defaultProps={{} as StillProps} />
   </>

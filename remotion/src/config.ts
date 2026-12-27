@@ -1,13 +1,16 @@
 // Shared settings: the frame and the look (config/look.json), the seeds, the timing map, and every word on screen
-// (config/cards.json). After Chapter One's config.ts (same author, MIT), smooth() included.
+// (config/cards.json), and the live test's boxes (config/livetest.json). After Chapter One's config.ts (same author,
+// MIT), smooth() included.
 import look from '../../config/look.json';
 import seeds from '../../config/seeds.json';
 import tmap from '../../timing/map.json';
 import cards from '../../config/cards.json';
+import livetest from '../../config/livetest.json';
 
 export const LOOK = look as any;
 export const MAP = tmap as any;
 export const CARDS = cards as any;
+export const LIVE = livetest as any;
 export const PAL = LOOK.palette as Record<string, string>;
 export const W = LOOK.frame.width as number;
 export const H = LOOK.frame.height as number;
