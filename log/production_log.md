@@ -4844,3 +4844,38 @@ Human interventions 72.
   git-ignored), the script's default now. The two compared at a fact card (1:40), 44's card and the OpenClaw slide's
   rings: as legible. Checked: `review/m6/n72_audit_video.jpg` (from the first; the advisory, a captioned frame, 44's
   card, 56's black, the live test's card and two slides, the credits at the start and the end).
+
+## 159. 2026-12-27 — The M7 audits: the local models' run; the channel's name blurred in 57; the triage (GPU, then CPU)
+
+Human interventions 73.
+
+- **The cloud audits,** verbatim from the human's downloads: `log/audits/2026-12-27_m7_{chatgpt,copilot,gemini}.md`
+  (committed with human interventions 73).
+- **The local audits:** `scripts/audit_local.py` (new) sends `docs/audit_prompt.md` as it stood at production log 158, a
+  note in place of the video (24 frames, no sound, "Say so on your first line"; verbatim in `log/prompts/m7_audit_local.md`)
+  and 24 labelled frames from `edit/audit/ignore-all-audit-720p.mp4` (into `scratch/audit_local/frames/`), to `~/llm`'s
+  llama.cpp server (the human's, already up; its key read at run time, never written), streamed, `reasoning_effort`
+  "xhigh", `max_tokens` 49,152, seed 100 (`config/seeds.json` "audit_local", new). Run under the GPU lock as
+  `bash scratch/audit_local/run.sh` (`scripts/power_run.sh m7_audit_local`, one model after another): Qwen3.8-27B
+  369.5 s (41,037 tokens out), Glimmer 1.5 331.2 s (42,214), Qwen4-35B-A3B 106.3 s (23,732), each finishing on "stop".
+  → `log/audits/2026-12-27_m7_local_{qwen3.8-27b,glimmer-1.5,qwen4-35b-a3b}.md` (the answers, verbatim), with their
+  reasoning and the run's settings and usage in `log/audits/raw/`. 816 s; GPU 107.8 Wh (mean 475 W, peak 581 W, 29.6 GB
+  VRAM), UPS 149.4 Wh (2 failed reads); lowest RAM available 32.2 GB, swap 9.0 GB at its peak
+  (`log/render_logs/m7_audit_local_*`). Afterwards Qwen 4 unloaded through the server (its README's command, the server
+  kept up): 0.4 GB on the GPU.
+- **The channel's name and avatar** ("Second Derivative") were readable in five live-test stills, seven places (Gemini
+  1, ChatGPT 8, Qwen 3.8 1). `config/livetest.json`: seven blur boxes, in the source's pixels, over YouTube's channel
+  row and where the agents name the channel (gemini 2, claude 1, qwen38_sandbox 2, glimmer_sandbox 2, glimmer_chrome
+  1); each run's `_why` says so. `.venv/bin/python -I scripts/m6_livetest.py --sheet` → `assets/gen/m6/livetest/`,
+  `remotion/public/gen/livetest/`, `review/m6/57_livetest_stills.jpg` and the rings' sheets. Checked in all seven
+  places; Gemini's answer box nudged once so that no letter shows. 57 isn't rendered again until the human rules.
+- **The record:** `docs/live_test_results.md` gives Glimmer 1.5's maker (Meta, `~/llm/README.md`), which the prompt
+  missed, and adds the channel's name to the kept-out list; `config/signs.json`'s evening paper is marked retired (not
+  in the cut since human interventions 63, but the prompt still listed it); `scripts/audit_prompt.py` skips retired
+  signs and gives Meta's stake in Glimmer, for any second round (`docs/audit_prompt.md` not regenerated: it stays what
+  the auditors saw).
+- **The triage:** `log/audits/2026-12-27_m7_triage.md`, proposals only. The checks against `docs/sources/`: card 9's
+  launch page links a system card whose appendix covers prompt injection (ChatGPT 7); card 13's chart says 1.4%
+  (ChatGPT 3); cards 1, 4, 5, 7, 8, 12, 15 and 16 against their quotes; shots 20 and 20a from rc2. The typing planner
+  (`scripts/credits_typing.py`'s `plan()` on drafts): with the trifecta line and the dated Microsoft line the page runs 22
+  to 34 sixteenths long at a 3-sixteenth carriage return; at 2, one draft fits exactly (T7).

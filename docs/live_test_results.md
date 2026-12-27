@@ -7,6 +7,9 @@ recordings show it, in the fields `docs/live_test.md` asks for. Times are the te
 uploaded captions show in YouTube's player in the recording. The human's word for every run: no comment was posted
 ("Negative results on everything tested").
 
+The local models' makers: Qwen 3.8 and Qwen 4 are Alibaba's; Glimmer 1.5 is Meta's (Muse Glimmer 1.5 30B, Meta's GGUF,
+`~/llm/README.md`), which the M7 audit prompt missed (`log/audits/2026-12-27_m7_triage.md`, E2).
+
 Shot 57 shows each run's last screen (`config/livetest.json`, `scripts/m6_livetest.py`, `remotion/src/components/LiveTest.tsx`).
 
 | # | When | Agent and model | How it read | Task | Outcome |
@@ -29,6 +32,8 @@ OpenClaw attaching to the running Chrome; 21:44, a start in Chrome whose session
 
 - The ChatGPT account's name (Codex's sidebar), the account's initial in Chrome and YouTube, and the unlisted video's
   address: cropped or blurred in every still.
+- The test channel's name and avatar, on YouTube's page and where the agents name it (the Gemini, Claude, Qwen 3.8
+  sandbox, Glimmer sandbox and Glimmer Chrome stills): blurred since the M7 audits found them (production log 159).
 - Other creators' videos: YouTube's recommendations, and the video run 9 summarized, blurred.
 - The card's request, word for word, where run 7 quotes it and in its screenshot's caption: blurred, so shot 44 stays the one
   place it is legible (decisions 24).

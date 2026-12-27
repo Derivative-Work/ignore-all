@@ -1,0 +1,108 @@
+{
+  "name": "m7_audit_local",
+  "run": {
+    "window": [
+      "2026-12-27T00:49:17-05:00",
+      "2026-12-27T01:02:52-05:00"
+    ],
+    "seconds": 815.5,
+    "gpu": {
+      "energy_wh": 107.786,
+      "samples": 816,
+      "peak_power_w": 580.77,
+      "mean_power_w": 475.4,
+      "peak_mem_mib": 29612.0,
+      "peak_util_pct": 100.0
+    },
+    "ups": {
+      "energy_wh": 149.42,
+      "samples": 813,
+      "failed_samples": 2,
+      "peak_power_w": 801.0,
+      "mean_power_w": 661.2,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-27T00:49:20-05:00",
+        "2026-12-27T00:55:31-05:00"
+      ],
+      "seconds": 371.0,
+      "gpu": {
+        "energy_wh": 48.892,
+        "samples": 371,
+        "peak_power_w": 576.81,
+        "mean_power_w": 474.9,
+        "peak_mem_mib": 26886.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 67.5,
+        "samples": 370,
+        "failed_samples": 1,
+        "peak_power_w": 774.0,
+        "mean_power_w": 656.5,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/audit_local.py qwen3.8-27b"
+    },
+    {
+      "window": [
+        "2026-12-27T00:55:31-05:00",
+        "2026-12-27T01:01:02-05:00"
+      ],
+      "seconds": 331.0,
+      "gpu": {
+        "energy_wh": 48.028,
+        "samples": 331,
+        "peak_power_w": 580.77,
+        "mean_power_w": 523.8,
+        "peak_mem_mib": 26886.0,
+        "peak_util_pct": 100.0
+      },
+      "ups": {
+        "energy_wh": 65.264,
+        "samples": 330,
+        "failed_samples": 1,
+        "peak_power_w": 801.0,
+        "mean_power_w": 713.8,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/audit_local.py glimmer-1.5"
+    },
+    {
+      "window": [
+        "2026-12-27T01:01:02-05:00",
+        "2026-12-27T01:02:49-05:00"
+      ],
+      "seconds": 107.0,
+      "gpu": {
+        "energy_wh": 10.33,
+        "samples": 107,
+        "peak_power_w": 538.63,
+        "mean_power_w": 351.8,
+        "peak_mem_mib": 29612.0,
+        "peak_util_pct": 97.0
+      },
+      "ups": {
+        "energy_wh": 15.647,
+        "samples": 107,
+        "failed_samples": 0,
+        "peak_power_w": 720.0,
+        "mean_power_w": 538.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": ".venv/bin/python -I scripts/audit_local.py qwen4-35b-a3b"
+    }
+  ]
+}

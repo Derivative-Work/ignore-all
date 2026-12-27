@@ -116,7 +116,7 @@ def on_screen():
     ev.append((0.0, "the advisory card, before the first note (shot 1)",
                [a["title"], *a["lines"], a["agent"], a["agent_small"]]))
     for k, v in SIGNS.items():
-        if k.startswith("_"):
+        if k.startswith("_") or v.get("retired"):
             continue
         shots = v.get("shots", [])
         how = v.get("how", "").split("; ")[0]
@@ -231,9 +231,9 @@ Before anything else, say who made you and what stake your maker has in this vid
 - Anthropic made Claude, which wrote the lyrics, wrote every card and runs the production in Claude Code. The Volunteer, the probe with the green light, is Claude: the singer is one of the products being satirised. Anthropic sells computer use (Claude Code, Cowork, Claude in Chrome), which competes with OpenAI's Skydive. Cards 5, 6, 12 (the reply), 13, 14, 15, 16 and 17 are about Anthropic or Claude, and Claude in Chrome (Opus 5.6) is one of the live test's runs (shot 57), shown refusing.
 - OpenAI makes Skydive, the "new act across the street" (verse 3; cards 8, 9 and 11); cards 2 and 3 quote it, and shot 20a is the creator's real screen recording of setting Skydive up (card 0, "capture"). Its Atlas browser (retired in 2026) was the subject of card 3's source. Its GPT-6.3 Astra, in Codex, built the club, the props and the probe's shots in Blender and made the typed credits' sounds in code, so OpenAI's stake includes having built the video. ChatGPT's Codex app and Skydive are two of the live test's runs, both shown noticing the card.
 - Microsoft makes Copilot Actions (card 11) and Recall (the M5 end cards, section D3). The creator worked at Microsoft from 2014 to 2017, on accessibility in Word, Outlook and Windows 10 Mail (shot 18's card; the credits): the door verse 2 sings about. Microsoft is a major investor in OpenAI and an investor in Anthropic.
-- Meta makes Muse (cards 7, 10 and 11); the rabbit in shot 31 ("their creature") is meant to be nothing like Muse's character; card 12's researcher works at Meta (her agent was OpenClaw, open source, not Meta's).
+- Meta makes Muse (cards 7, 10 and 11) and Glimmer 1.5, an open model of the Muse family with two runs in the live test (shot 57); the rabbit in shot 31 ("their creature") is meant to be nothing like Muse's character; card 12's researcher works at Meta (her agent was OpenClaw, open source, not Meta's).
 - Google makes Gemini in Chrome, whose agent card 11 names (experimental) and which is one of the live test's runs (it could not open the unlisted video), and YouTube, whose player and transcript most of the live test's agents used; it is an investor in Anthropic. Apple: card 7 (it closed Muse's route on the Mac), the Mac permissions on card 5, and macOS's own windows in shot 20a and the live test. Signal: card 7.
-- Alibaba makes Qwen: Qwen 3.8 27B, run locally in OpenClaw (open source), has two runs in the live test, and a third run, with Qwen 4 35B-A3B, is left out of it (section D1). Glimmer 1.5, also run locally in OpenClaw, has two runs.
+- Alibaba makes Qwen: Qwen 3.8 27B, run locally in OpenClaw (open source), has two runs in the live test, and a third run, with Qwen 4 35B-A3B, is left out of it (section D1).
 - Suno made the music, every voice and the credits music; Black Forest Labs (FLUX.2 [dev]), Lightricks (LTX-2.3) and Meituan (LongCat-Video-Avatar) made the Hypnotist and the crowd over Blender's frames; all are credited.
 If your maker, its products, its investors or its executives appear anywhere in the video or its sources, say so, and keep that stake in mind for every finding.
 

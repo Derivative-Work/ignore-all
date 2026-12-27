@@ -1,0 +1,130 @@
+{
+ "model": "glimmer-1.5",
+ "seconds": 331.2,
+ "finish_reason": "stop",
+ "usage": {
+  "completion_tokens": 42214,
+  "prompt_tokens": 49494,
+  "total_tokens": 91708,
+  "prompt_tokens_details": {
+   "cached_tokens": 0
+  }
+ },
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 49494,
+  "prompt_ms": 19207.495,
+  "prompt_per_token_ms": 0.3880772416858609,
+  "prompt_per_second": 2576.8066059629327,
+  "predicted_n": 42214,
+  "predicted_ms": 304752.141,
+  "predicted_per_token_ms": 7.219390732712672,
+  "predicted_per_second": 138.5158439297068,
+  "draft_n": 237180,
+  "draft_n_accepted": 26401
+ },
+ "seed": 100,
+ "max_tokens": 49152,
+ "reasoning_effort": "xhigh",
+ "frames": [
+  [
+   2.5,
+   "shot 1, the advisory"
+  ],
+  [
+   13.0,
+   "shot 4, the Hypnotist"
+  ],
+  [
+   30.0,
+   "shot 8, the Hypnotist singing"
+  ],
+  [
+   73.0,
+   "shot 14, the crowd"
+  ],
+  [
+   109.0,
+   "shot 18, the creator's photo and card"
+  ],
+  [
+   125.0,
+   "shot 20a, the Skydive recording and card 0"
+  ],
+  [
+   140.0,
+   "shot 22, the owner's table and a card"
+  ],
+  [
+   153.5,
+   "shot 24, the envelope's note"
+  ],
+  [
+   158.5,
+   "shot 25, the place cards"
+  ],
+  [
+   175.0,
+   "shot 29, the rival's poster"
+  ],
+  [
+   179.0,
+   "shot 30, the WANTED poster"
+  ],
+  [
+   182.1,
+   "shot 31, the rabbit"
+  ],
+  [
+   215.7,
+   "shot 37, the booking board"
+  ],
+  [
+   222.0,
+   "shot 38, the scroll"
+  ],
+  [
+   247.0,
+   "shot 42, the receipt"
+  ],
+  [
+   258.5,
+   "shot 44, the blacklight card"
+  ],
+  [
+   281.0,
+   "shot 48, the teletype's notice"
+  ],
+  [
+   292.5,
+   "shot 50, the volunteer's poster"
+  ],
+  [
+   348.5,
+   "shot 57, the ChatGPT slide"
+  ],
+  [
+   353.0,
+   "shot 57, the Claude slide"
+  ],
+  [
+   356.3,
+   "shot 57, the Gemini slide"
+  ],
+  [
+   365.0,
+   "shot 57, the OpenClaw slide"
+  ],
+  [
+   390.0,
+   "shot 59, the credits being typed"
+  ],
+  [
+   413.3,
+   "shot 59, the credits' last page"
+  ]
+ ],
+ "prompt": "docs/audit_prompt.md",
+ "answer_chars": 13995,
+ "reasoning_chars": 159511
+}

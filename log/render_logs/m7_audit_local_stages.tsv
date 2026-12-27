@@ -1,0 +1,4 @@
+start	end	stage
+2026-12-27T00:49:20-05:00	2026-12-27T00:55:31-05:00	.venv/bin/python -I scripts/audit_local.py qwen3.8-27b
+2026-12-27T00:55:31-05:00	2026-12-27T01:01:02-05:00	.venv/bin/python -I scripts/audit_local.py glimmer-1.5
+2026-12-27T01:01:02-05:00	2026-12-27T01:02:49-05:00	.venv/bin/python -I scripts/audit_local.py qwen4-35b-a3b
