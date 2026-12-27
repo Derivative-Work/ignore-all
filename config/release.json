@@ -1,6 +1,8 @@
 {
  "_doc": "The release's words off screen (production log 165): the YouTube description's paragraphs, its chapters' names (the timing map's sections), the titles and tags, read by scripts/metadata.py, which writes docs/youtube_description.txt and METADATA.md and checks them against YouTube's limits. Straight quotes and apostrophes: the Data API counts bytes, and the limit is 5,000. The description opens with the advisory (docs/plan.md, Release) and carries what the M7 triage's T19 and H14 put in it (log/audits/2026-12-27_m7_triage.md): the nine runs with their makers and outcomes, the M5 end cards in full (config/cards.json end_cards; 'made by unsupervised agents' reworded), Codex's typing sounds, the Opus 5.5 figures with their tests, the title's earlier uses, where real interfaces appear, the accessibility note, the invented tangerine poem, the one deliberate injection, and that the live test's order and words are Claude's. {t:<shot>} is that shot's start in the edit, as m:ss.",
  "repo": "https://github.com/Derivative-Work/ignore-all",
+ "video": "https://www.youtube.com/watch?v=bFBvv-UqrNI",
+ "_video": "The main video on YouTube, uploaded by the human and private until they have read the sources (human interventions 83). scripts/metadata.py puts it in place of [main video] in the Shorts' descriptions.",
  "chapters": {
   "_why": "YouTube wants each chapter at least 10 s long: the 5 s advisory goes into the first. Names for viewers, not the map's.",
   "names": {"Opening": null, "Intro": "Viewer advisory and intro", "Verse 1": "Verse 1: the four words", "Chorus": "Chorus",

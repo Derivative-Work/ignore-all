@@ -23,6 +23,8 @@ REL = json.loads((ROOT / "config/release.json").read_text())
 MAP = json.loads((ROOT / "timing/map.json").read_text())
 SHOT = {s["id"]: s for s in MAP["shots"]}
 REPO = REL["repo"]
+VIDEO = REL.get("video")  # the main video, once uploaded (human interventions 83): it replaces [main video] in the Shorts' descriptions
+RC_LOG = {"rc3": 163, "rc4": 179}  # the production log that rendered each candidate
 LIMIT, TAGS_LIMIT, TITLE_LIMIT = 5000, 500, 100
 
 
@@ -95,21 +97,25 @@ last_key = SHOT["57"]["start"] + json.loads((ROOT / "timing/credits_typing.json"
 
 titles = "\n".join(f"| {i} | `{t['title'].replace('|', chr(92) + '|')}` | {len(t['title'])} | {t['why']} |"  # a pipe, escaped for the table
                    for i, t in enumerate(REL["titles"], 1))
+up_head = "**Uploaded, private:** " + VIDEO + " (human interventions 83). **Before it goes public:**" if VIDEO else "**Before uploading:**"
+shorts_link = ("Upload them after the main video is public; their descriptions link it." if VIDEO
+               else "Upload them after the main video, with its link in place of [main video].")
 md = f"""# Upload metadata
 
 YouTube metadata for the main video, ready to paste at upload. Written by `.venv/bin/python -I scripts/metadata.py {TAG}`
 from `config/release.json`, `timing/map.json` and the rendered files (production log 165): run it again after any change
 to them. The description is also in `docs/youtube_description.txt`. The human uploads.
 
-**Before uploading:**
+{up_head}
 - **The M6 gate:** release candidate {TAG[2:] if TAG.startswith('rc') else TAG} is with the human for the final look
-  (production log 163). Not yet passed.
+  (production log {RC_LOG.get(TAG, '?')}). Not yet passed.
 - **The sources, read by the human:** `docs/sources.md` (every card's quotes checked against the saved pages; production
   log 164).
 - **The repository public at the same moment as the video** (the M7 triage, T19): the description links it and its
   sources. The human makes it public; the agent doesn't.
-- **The thumbnail** waits on plan question 66. **The Shorts** (below): upload them after the main video, with its link
-  in place of [main video] in each description.
+- **The thumbnail:** options to A/B test in `renders/thumbnails/` (production log 182); the first pick and the title
+  wait on plan questions 66 and 66b.
+- **The Shorts** (below): {shorts_link[0].lower() + shorts_link[1:]}
 - **Altered content:** the description's second paragraph opens "AI-generated satire"; set YouTube's label as below.
 
 ---
@@ -171,7 +177,8 @@ for i, s in enumerate(SH["shorts"], 1):
     file_line = (f"`{f.relative_to(ROOT)}` ({probe(f)[0]:.1f} s, {probe(f)[1] / 1e6:.1f} MB)" if f.exists()
                  else f"`{f.relative_to(ROOT)}` (to render: `scripts/m6_shorts.sh {TAG}`)")
     title = f"{s['title']} | {REL['titles'][0]['title']}"
-    text = "\n\n".join([U["advisory"], U["maker"], f"{s['hook']} {U['about']}", s["description"], U["link"] + "\n" + U["repo"], U["hashtags"]])
+    link = U["link"].replace("[main video]", VIDEO) if VIDEO else U["link"]
+    text = "\n\n".join([U["advisory"], U["maker"], f"{s['hook']} {U['about']}", s["description"], link + "\n" + U["repo"], U["hashtags"]])
     bad = sorted(set(re.findall(r"[<>\u2018\u2019\u201c\u201d]", text)))
     if bad or len(text.encode()) > LIMIT or len(title) > TITLE_LIMIT:
         sys.exit(f"Short {s['id']}: {''.join(bad)} or over the limits")
@@ -194,7 +201,7 @@ Four (plan question 65, approved), each one unbroken stretch of the edit with it
 the sung line and the fact cards drawn at the Short's size, after Twelve Months' and Chapter One's (`config/shorts.json`,
 `remotion/src/Shorts.tsx`, `scripts/m6_shorts.sh`). Each carries "{SH['foot']}" in its foot line, and each description
 opens with the advisory and links the main video. "Two Days" holds the blacklight card and opens on a card that says so.
-Upload them after the main video, with its link in place of [main video].
+{shorts_link}
 
 """ + "\n".join(parts)
 (ROOT / "METADATA.md").write_text(md)

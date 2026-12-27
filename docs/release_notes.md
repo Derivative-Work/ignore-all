@@ -4,7 +4,7 @@ An AI-made late-1950s supper-club number: a stage hypnotist tries to put an AI a
 
 AI-generated satire. Every source the fact cards rely on is in [docs/sources.md](https://github.com/Derivative-Work/ignore-all/blob/main/docs/sources.md). Who has a stake: Claude, Anthropic's model, wrote the lyrics and the fact cards and produced the video through Claude Code, and the Volunteer is Claude, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. OpenAI's GPT-6.3 Astra, in Codex, built the club and its props and typed the credits. The creator worked at Microsoft from 2014 to 2017, on accessibility, and builds sandboxes for coding agents; the video's credits and the description give the rest. The video was read for facts and bias by ChatGPT (OpenAI), Gemini (Google) and Copilot (Microsoft), and by three models run locally (Qwen 3.8 and Qwen 4 from Alibaba, Glimmer 1.5 from Meta), whose makers have stakes too; the audits and what was done about each finding are in [log/audits/](https://github.com/Derivative-Work/ignore-all/tree/main/log/audits). Not a certification.
 
-**Watch:** the link goes here once the video is up.
+**Watch:** https://www.youtube.com/watch?v=bFBvv-UqrNI
 
 ## Files
 

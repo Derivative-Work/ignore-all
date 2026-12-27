@@ -1026,3 +1026,12 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
 - **Decided:** plan question 66 is no longer one pick: a set of options for the human's A/B tests, from the edit's own
   frames. The title is open (plan question 66b).
 - **Done:** production log 182.
+
+## 83. 2026-12-27 — The video uploaded, private
+
+- **Said,** after production log 182: "URL is https://www.youtube.com/watch?v=bFBvv-UqrNI (private for now until I can
+  read the sources)"
+- **Did:** uploaded the main video to YouTube, private.
+- **Decided:** it stays private until the human has read the sources (`docs/sources.md`, pushed at human interventions
+  81). The thumbnail, the title (plan questions 66 and 66b) and the M6 gate are still open.
+- **Done:** production log 183.

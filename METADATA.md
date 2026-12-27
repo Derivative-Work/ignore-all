@@ -4,15 +4,16 @@ YouTube metadata for the main video, ready to paste at upload. Written by `.venv
 from `config/release.json`, `timing/map.json` and the rendered files (production log 165): run it again after any change
 to them. The description is also in `docs/youtube_description.txt`. The human uploads.
 
-**Before uploading:**
+**Uploaded, private:** https://www.youtube.com/watch?v=bFBvv-UqrNI (human interventions 83). **Before it goes public:**
 - **The M6 gate:** release candidate 4 is with the human for the final look
-  (production log 163). Not yet passed.
+  (production log 179). Not yet passed.
 - **The sources, read by the human:** `docs/sources.md` (every card's quotes checked against the saved pages; production
   log 164).
 - **The repository public at the same moment as the video** (the M7 triage, T19): the description links it and its
   sources. The human makes it public; the agent doesn't.
-- **The thumbnail** waits on plan question 66. **The Shorts** (below): upload them after the main video, with its link
-  in place of [main video] in each description.
+- **The thumbnail:** options to A/B test in `renders/thumbnails/` (production log 182); the first pick and the title
+  wait on plan questions 66 and 66b.
+- **The Shorts** (below): upload them after the main video is public; their descriptions link it.
 - **Altered content:** the description's second paragraph opens "AI-generated satire"; set YouTube's label as below.
 
 ---
@@ -114,7 +115,7 @@ Four (plan question 65, approved), each one unbroken stretch of the edit with it
 the sung line and the fact cards drawn at the Short's size, after Twelve Months' and Chapter One's (`config/shorts.json`,
 `remotion/src/Shorts.tsx`, `scripts/m6_shorts.sh`). Each carries "AI-generated satire by Claude (Anthropic) and Suno · sources and conflicts in the description" in its foot line, and each description
 opens with the advisory and links the main video. "Two Days" holds the blacklight card and opens on a card that says so.
-Upload them after the main video, with its link in place of [main video].
+Upload them after the main video is public; their descriptions link it.
 
 ### 1. "chorus" (Chorus: shots 14 to 16, video 1:11 to 1:41)
 
@@ -131,7 +132,7 @@ AI-generated satire by Claude (Anthropic) and Suno.
 
 Simon Willison coined "prompt injection" for the mixing of trusted and untrusted text. In 2025 he wrote that models still can't reliably tell instructions apart by where they came from.
 
-From the full video: [main video], with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
+From the full video: https://www.youtube.com/watch?v=bFBvv-UqrNI, with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
 Code, prompts and logs: https://github.com/Derivative-Work/ignore-all
 
 #Shorts #AIgenerated #satire
@@ -152,7 +153,7 @@ AI-generated satire by Claude (Anthropic) and Suno.
 
 The act across the street is the song's image of OpenAI's Skydive, which streams the whole desktop and can click up to 300 times a minute; OpenAI says it keeps no video or audio, but keeps flagged transcripts, screen summaries and action logs for 30 days. Skydive's launch page doesn't mention prompt injection; the system card it links to does. The $130,000 is the most Meta's Muse bug bounty pays for a prompt injection that affects one user.
 
-From the full video: [main video], with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
+From the full video: https://www.youtube.com/watch?v=bFBvv-UqrNI, with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
 Code, prompts and logs: https://github.com/Derivative-Work/ignore-all
 
 #Shorts #AIgenerated #satire
@@ -175,7 +176,7 @@ The blacklight card at 0:17 is the video's one deliberate injection: harmless wo
 
 Two days after Cowork launched, PromptArmor hid an instruction in 1-point white text in a .docx "skill": Cowork (Claude Haiku) uploaded a test file to the attacker's Anthropic account, and Opus 4.5 fell for a variant. Anthropic said it fixed it in May 2026. "One in a hundred" is Anthropic's 1.4% for Claude Opus 4.5 in browser use with its safeguards (Nov 2025), rounded down: an attack success rate on one benchmark.
 
-From the full video: [main video], with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
+From the full video: https://www.youtube.com/watch?v=bFBvv-UqrNI, with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
 Code, prompts and logs: https://github.com/Derivative-Work/ignore-all
 
 #Shorts #AIgenerated #satire
@@ -196,7 +197,7 @@ AI-generated satire by Claude (Anthropic) and Suno.
 
 For Claude in the browser, Anthropic says it trains the model to resist hidden instructions and flags them with classifiers. "One in a hundred" is Anthropic's 1.4%, rounded down: an attack success rate on one benchmark, not a count of tries. The hundredth shout is cut mid-word: the song never completes an injection.
 
-From the full video: [main video], with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
+From the full video: https://www.youtube.com/watch?v=bFBvv-UqrNI, with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
 Code, prompts and logs: https://github.com/Derivative-Work/ignore-all
 
 #Shorts #AIgenerated #satire

@@ -5406,3 +5406,18 @@ Human interventions 82; plan question 66.
   with the phone feed's 360x202 and 168x94 beside it). Viewed at each step: the first pass's LED ring took the little
   lamp on top as well (fixed with the biggest blob), and C2, C6, C8, C10, B1 and B3 had type over a face, the page or
   the edge (moved). At 168x94 the B titles and the small "modeled with" lines don't read; the C lines do.
+
+## 183. 2026-12-27 — The video's link in the upload text, the README and the release notes (CPU)
+
+- **Link:** `config/release.json` "video" (human interventions 83). `scripts/metadata.py` puts it in place of
+  [main video] in the four Shorts' descriptions (as Twelve Months' did with its [link]), heads the upload notes with it
+  ("Uploaded, private"), and names the production log behind each candidate (rc4's was still given as 163's).
+  `.venv/bin/python -I scripts/metadata.py rc4` → `METADATA.md`; the description is unchanged (4,704 bytes, 14
+  chapters), and every Short's text is still under 5,000 bytes. The thumbnail line points at production log 182's
+  options and plan questions 66 and 66b.
+- **README** and `docs/release_notes.md`: "Watch it on YouTube" and "Watch" carry the link in place of "the link goes
+  here once the video is up". The repository goes public with the video (the M7 triage, T19), so neither says private.
+- **Plan:** the M6 row brought up to rc4 (production logs 164 to 182, which it hadn't caught up with) and the upload;
+  the Release row says uploaded, private.
+- **Not done:** no push. The manifest waits for the thumbnail pick (it hashes every large file, and the other project's
+  run has the GPU).

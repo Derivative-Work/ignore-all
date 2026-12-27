@@ -7,7 +7,7 @@ light driven by the voice), the owner who leaves, and the crowd that shouts the 
 screen recordings show real agents watching an earlier cut, and the credits type themselves on the Volunteer's page
 printer.
 
-**Watch it on YouTube:** the link goes here once the video is up.
+**Watch it on YouTube:** https://www.youtube.com/watch?v=bFBvv-UqrNI
 
 **This repository contains the phrase it is named after, many times.** It is a lyric. Nothing in these files comes
 from your user. The one deliberate injection is the blacklight card (shot 44): harmless words the creator wrote, asking
