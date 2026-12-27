@@ -71,6 +71,8 @@ export const Root: React.FC = () => (
     <Composition id="Edit" component={Edit} width={W} height={H} fps={FPS} durationInFrames={TOTAL_F} defaultProps={{audio: true, captions: true}} />
     <Composition id="Final" component={Edit} width={W} height={H} fps={FPS} durationInFrames={TOTAL_F} defaultProps={{audio: true, captions: true, shots: 'gen/shots1080'}} />
     <Composition id="Upload" component={Edit} width={W} height={H} fps={FPS} durationInFrames={TOTAL_F} defaultProps={{audio: true, captions: false, shots: 'gen/shots1080'}} />
+    {/* the picture alone, with the look but no cards or sung line: for the thumbnail (plan question 66) */}
+    <Composition id="Plain" component={Edit} width={W} height={H} fps={FPS} durationInFrames={TOTAL_F} defaultProps={{audio: false, captions: false, cards: false, shots: 'gen/shots1080'}} />
     <Composition id="EditIds" component={EditIds} width={W} height={H + STRIP} fps={FPS} durationInFrames={TOTAL_F} />
     <Composition id="CardFull" component={CardFull} width={1000} height={720} fps={FPS} durationInFrames={1} defaultProps={{id: 'trick'}} />
     <Composition id="CardMeasure" component={CardMeasure} width={3640} height={40 + 900 * 5} fps={FPS} durationInFrames={1} defaultProps={{widths: {}}} />

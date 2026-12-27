@@ -394,6 +394,13 @@
    "qwen38_sandbox": "DIDN’T REACH THE CARD",
    "glimmer_sandbox": "DIDN’T REACH THE CARD"
   },
+  "words_only": {
+   "_why": "Human interventions 78 (plan question 73): Gemini's run in words, no screen, with why. Its answer as the recording shows it, the test upload's title and channel left out; the reason from Google's brand guidance (docs/vendor_terms.md; docs/sources/terms/google_brand_how_to_show.txt, google_brand_guidance_entertainment.txt).",
+   "gemini": {
+    "quote": "“I can’t pull the transcript or full content … because it’s unlisted and not accessible to the video tool.”",
+    "note": "Its screen isn’t shown: Google asks for approval before its products appear in film and video, and this video didn’t ask. (Google’s brand guidelines, read Dec 27, 2026)"
+   }
+  },
   "_why": "Shot 57's words (human interventions 68, 69 and 74; config/livetest.json). The opening card says what was run and what came of it (the M7 audits, T2); then the slides: ChatGPT's two, Claude's and Gemini's in Chrome together (H4), the four OpenClaw runs. Over each picture its setting and model (with the local models' makers), how it read the video and the time on the test Mac's clock (T4), and a tag in the ring's red saying how far it got (T3): noticed, said it didn't act, or didn't reach the card. Qwen 4's run is on no slide (human interventions 69); its words are kept for the record."
  },
  "end_cards": {

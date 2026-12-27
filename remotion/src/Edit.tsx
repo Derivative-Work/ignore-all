@@ -67,7 +67,7 @@ export const ShotBody: React.FC<{shot: any}> = ({shot}) => {
 
 const LAST_FILM = SHOTS['57'].start_frame as number;
 
-export const Edit: React.FC<{audio?: boolean; captions?: boolean; shots?: string}> = ({audio = true, captions = true, shots: dir = 'gen/shots'}) => {
+export const Edit: React.FC<{audio?: boolean; captions?: boolean; cards?: boolean; shots?: string}> = ({audio = true, captions = true, cards = true, shots: dir = 'gen/shots'}) => {
   const frame = useCurrentFrame();
   const shots = MAP.shots as any[];
   const film = shots.filter((s) => !MODERN.has(s.id));
@@ -81,7 +81,7 @@ export const Edit: React.FC<{audio?: boolean; captions?: boolean; shots?: string
           {film.map((s) => (
             <Sequence key={s.id} from={s.start_frame} durationInFrames={s.frames} name={`${s.id} ${s.type}`}><ShotBody shot={s} /></Sequence>
           ))}
-          <FactCards frame={frame} />
+          {cards ? <FactCards frame={frame} /> : null}
         </Film>
       ) : (
         modern.map((s) => (

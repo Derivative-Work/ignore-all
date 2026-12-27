@@ -70,6 +70,9 @@ export const Caption: React.FC<{t: number; scope?: boolean}> = ({t, scope}) => {
     return t >= l.start - 1e-6 && t < end;
   });
   if (i < 0) return null;
+  // No burned-in line over a shot whose picture already carries the words (48's teletype; human interventions 78).
+  const over = (MAP.shots as any[]).find((s) => t >= s.start - 1e-6 && t < s.end);
+  if (over && (C.not_over_shots ?? []).includes(over.id)) return null;
   const l = ls[i];
   const base = scope ? SCOPE_BAR : 0;
   return (

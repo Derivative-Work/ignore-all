@@ -5154,3 +5154,20 @@ Human interventions 78.
   without rebuilding `club.blend`); her shadow from a shadow-only stand-in in a new plate `plates/12/motion_r3`; the
   lipstick reworked as a stick's strokes of wax on glass, 16 and 34 re-rendered; the bill remade and 29's `pov` camera
   reframed so every word lies clear of card 9 and the captions. Checks of 9a and 11 against their finals; four sheets.
+
+## 169. 2026-12-27 — Gemini's run in words; no burned-in line over 48; the thumbnail options (CPU)
+
+Human interventions 78; plan questions 66 and 73.
+
+- **Gemini's run** (`config/cards.json` `live_test.words_only`; `remotion/src/components/LiveTest.tsx`, the old copy in
+  `scratch/m7/LiveTest_before_words.tsx`): on the "In Chrome" slide, Gemini's place keeps its title, tag and line, and
+  where its screen was, its answer in words, ringed on the same beat as before ("I can’t pull the transcript or full
+  content … because it’s unlisted and not accessible to the video tool.", the test upload's title and channel left out
+  as before), and under it: "Its screen isn’t shown: Google asks for approval before its products appear in film and
+  video, and this video didn’t ask. (Google’s brand guidelines, read Dec 27, 2026)". Still of `Final` at 8480
+  (`scratch/m7/fixes/gemini_words.png`, viewed, sent to the human for the words).
+- **48:** `config/look.json` captions `not_over_shots` ["48"], and `Caption` (`remotion/src/components/Cards.tsx`) draws
+  no line while the frame is in a listed shot. The subtitles file is unchanged.
+- **`Plain`** (`remotion/src/Root.tsx`; `Edit` gains `cards`): the edit's picture with the look, without cards or sung
+  line, for the thumbnail. `npx remotion still Plain` at 15 frames of 15b, 51, 7 and 5 → `review/m6/thumbnail_options.jpg`
+  (viewed, sent).

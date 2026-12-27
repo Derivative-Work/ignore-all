@@ -2,7 +2,7 @@
 // under the credits music. An opening card, then three slides (ChatGPT; Claude and Gemini in Chrome, human interventions
 // 74; OpenClaw), each holding its runs' last screens (scripts/m6_livetest.py: cropped, the private parts blurred) in
 // full-width rows, each with its setting, how it read the video and the time, and a tag saying how far it got (the M7
-// audits' T3). In each, the passage where the agent answered is ringed in the honest card's red, the rest dimmed, and the
+// audits' T3); Gemini's in words, without its screen (human interventions 78). In each, the passage where the agent answered is ringed in the honest card's red, the rest dimmed, and the
 // picture pushes in to it; the rings and their tags follow one another on the music's beats. Boxes and timing from config/livetest.json, words only from config/cards.json "live_test".
 import React from 'react';
 import {AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
@@ -40,8 +40,46 @@ const Intro: React.FC<{n: number}> = ({n}) => {
   );
 };
 
+/** A run shown in words only, no screen (Gemini's; human interventions 78): its answer quoted where its screen would be,
+ * ringed as the others are, and under it why the screen isn't shown. */
+const Words: React.FC<{run: any; box: Box; r0: number; words: {quote: string; note: string}}> = ({run, box, r0, words}) => {
+  const f = useCurrentFrame();
+  const [title, line] = L.runs[run.id] as string[];
+  const tag = (L.tags ?? {})[run.id] as string | undefined;
+  const draw = interpolate(f, [r0, r0 + T.ring_in], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
+  const lh = 92, AW = box.w, AH = box.h - lh;
+  const QW = 1440, QH = 132; // the ringed answer
+  const per = 2 * (QW + QH);
+  return (
+    <div style={{position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h}}>
+      <div style={{display: 'flex', alignItems: 'baseline', gap: 28}}>
+        <div style={{fontSize: 34, fontWeight: 500, lineHeight: 1.25}}>{title}</div>
+        {tag ? <div style={{fontSize: 22, letterSpacing: 2.5, fontWeight: 600, color: TAG, opacity: draw, whiteSpace: 'nowrap'}}>{tag}</div> : null}
+      </div>
+      <div style={{fontSize: 25, color: MUTED, marginTop: 8, lineHeight: 1.3, whiteSpace: 'nowrap'}}>{line}</div>
+      <div style={{position: 'absolute', left: 0, top: lh, width: AW, height: AH, borderRadius: 8, backgroundColor: '#16141a',
+        display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center', gap: 30}}>
+        <div style={{position: 'relative', width: QW, height: QH, display: 'flex', alignItems: 'center', justifyContent: 'center'}}>
+          <div style={{fontSize: 36, lineHeight: 1.4, textAlign: 'center', padding: '0 40px', textWrap: 'balance'} as React.CSSProperties}>{words.quote}</div>
+          <svg width={QW} height={QH} style={{position: 'absolute', left: 0, top: 0}}>
+            <rect x={2} y={2} width={QW - 4} height={QH - 4} rx={10} fill="none" stroke={RED} strokeWidth={4}
+              strokeDasharray={per} strokeDashoffset={per * (1 - draw)} />
+          </svg>
+        </div>
+        <div style={{fontSize: 25, color: MUTED, lineHeight: 1.35, textAlign: 'center', width: QW, textWrap: 'balance'} as React.CSSProperties}>{words.note}</div>
+      </div>
+    </div>
+  );
+};
+
 /** One run's last screen in its box: its words above or beside it, the ring drawn from frame r0 of the slide. */
 const Panel: React.FC<{run: any; box: Box; r0: number}> = ({run, box, r0}) => {
+  const words = ((L as any).words_only ?? {})[run.id];
+  if (words) return <Words run={run} box={box} r0={r0} words={words} />;
+  return <Shown run={run} box={box} r0={r0} />;
+};
+
+const Shown: React.FC<{run: any; box: Box; r0: number}> = ({run, box, r0}) => {
   const f = useCurrentFrame();
   const [title, line] = L.runs[run.id] as string[];
   const lh = box.side ? 0 : 92;
