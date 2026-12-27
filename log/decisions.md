@@ -1118,3 +1118,20 @@ Human interventions 60, 61; production log 143. Changes decisions 56 where it sa
   upload's working title in four stills) is left as it is, being what the agents saw and nothing private; H12 (card 6)
   keeps its words, already 3.2 words a second, the caveat on browsers being in it; H14 (card 5 and accessibility) goes to
   the description's line, not the card, which condensing would lengthen.
+
+## 63. 2026-12-27 — The condensed cards in; card 11's time; the creator's line in the credits (human interventions 76)
+
+- **The fact cards:** `config/cards.json` takes the words in `docs/m7_cards_condensed.md` (`scratch/m7/card_drafts.json`)
+  for 18 cards, the creator card's second paragraph, and card 9's source line ("OpenAI’s launch page and the system card
+  it links, read Dec 25, 2026"). Cards 4, 0 (the capture) and 6 keep theirs.
+- **Card 11's time:** the trifecta card ends 1.2 s early (`to_offset_s` −1.2) and "town" starts there (`from_offset_s`
+  −1.2): 4.5 s and 23 words (5.1 a second), 4.6 s and 23 words (5.0), where they were 5.7 s at 4.0 and 3.4 s at 6.7.
+- **The creator's line:** "CREATOR AT MICROSOFT, 2014-17." becomes two lines, "CREATOR: ACCESSIBILITY AT MICROSOFT" /
+  "2014-17, NOW AGENT SANDBOXES." Tried: "NOW BUILDS AGENT SANDBOXES" (too long by 6 sixteenths even at the quicker
+  return), "MICROSOFT ACCESSIBILITY" (reads as a product), and trimming other lines ("PRODUCTION, EDIT", dropping
+  CODEX); none read better. A comma, not a semicolon, after 2014-17: Codex's teletype keys a period teleprinter's
+  characters, which have no semicolon (`scripts/sfx_teletype.py` stopped on it).
+- **To fit,** the carriage return goes from three sixteenths to two (0.22 s at the credits' tempo; still a full beat's
+  pause at each blank line but one): from 28.06 s the page now ends on the last chord with a beat spare at the first
+  blank line and none at the others. It types 352 characters where it typed 318, the last on the last chord as before.
+  The bell: five lines reach column 32 (31.52, 53.08, 57.11, 61.55 and 72.73 s), each 0.11 s before a beat, as before.

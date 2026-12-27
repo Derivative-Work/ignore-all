@@ -2,10 +2,10 @@
  "_doc": "The credits typed on the Volunteer's teletype, a mock-up (human interventions 69): how scripts/credits_typing.py times the typing to the credits music (timing/credits_music.json) and makes its sound, and how remotion/src/components/CreditsTyped.tsx draws the page. Times are seconds of the music, which starts with shot 57. The words are in config/cards.json \"credits_typed\".",
  "start": 28.0,
  "typing": {
-  "_why": "One character a sixteenth note (the beats split in four: about 9 a second, a period teletype's 100 words a minute), spaces included, as the machine cycles on every character. After a line's last character, the carriage returns and the paper feeds a line over return sixteenths, and the next line starts on the next beat. A blank line is one more line feed, one beat. Nothing is typed in the music's rest (hold), and the last line is typed so its last character lands on the last chord. The time left before it is shared out as pauses at the blank lines. The bell is a margin bell, as on the real machine (human interventions 74): it rings once on a line long enough to reach bell_col, eight columns from the page's right margin (40), as the carriage gets there, wherever that falls in the music; shorter lines don't ring, and nothing puts it on a barline or a chord.",
+  "_why": "One character a sixteenth note (the beats split in four: about 9 a second, a period teletype's 100 words a minute), spaces included, as the machine cycles on every character. After a line's last character, the carriage returns and the paper feeds a line over return sixteenths (two, 0.22 s, since the creator's lines were added: human interventions 76; three before), and the next line starts on the next beat. A blank line is one more line feed, one beat. Nothing is typed in the music's rest (hold), and the last line is typed so its last character lands on the last chord. The time left before it is shared out as pauses at the blank lines. The bell is a margin bell, as on the real machine (human interventions 74): it rings once on a line long enough to reach bell_col, eight columns from the page's right margin (40), as the carriage gets there, wherever that falls in the music; shorter lines don't ring, and nothing puts it on a barline or a chord.",
   "per_char": 1,
   "bell_col": 32,
-  "return": 3,
+  "return": 2,
   "hold": [44.18, 46.71]
  },
  "sound": {

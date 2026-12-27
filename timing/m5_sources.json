@@ -356,12 +356,12 @@
   "57": {
    "source": null,
    "what": "a placeholder for the live test's recordings",
-   "frames": 480
+   "frames": 672
   },
   "59": {
    "source": null,
    "what": "the end cards, in code",
-   "frames": 720
+   "frames": 1200
   }
  }
 }

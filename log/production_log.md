@@ -4937,3 +4937,42 @@ Human interventions 74 and 75; decisions 62.
   showed the longest tag running into its picture in the rows of four, so the tags there wrap), with the edit's sound
   from 57's first frame (335.625 s, 78 s) → `review/m6/n74_closing.mp4` (7.1 MB, git-ignored). Frames viewed: the
   opening card, each slide with its tags, the typed page.
+
+## 161. 2026-12-27 — The condensed cards in; card 11's time; the creator's line in the credits; Codex's typing again; the cards' reel (CPU)
+
+Human interventions 76; decisions 63.
+
+- **The fact cards:** `config/cards.json` takes the approved words of `docs/m7_cards_condensed.md` for 18 cards (from
+  `scratch/m7/card_drafts.json`), the creator card's second paragraph and card 9's source line; the trifecta card ends 1.2
+  s early and "town" starts there (`to_offset_s` and `from_offset_s` −1.2: 5.1 and 5.0 words a second, by
+  `scratch/m7/card_pace.py`). The trifecta card's new words left "it." alone on a fourth line at its width of 620 px; at
+  650 they set in three (`npx remotion still CardFull` at 650 and 680, viewed). The doc is marked approved; the earlier
+  `config/cards.json` in `scratch/m7/cards_before_condense.json`.
+- **The creator's line** (decisions 63): `config/cards.json` "credits_typed" "CREATOR: ACCESSIBILITY AT MICROSOFT" /
+  "2014-17, NOW AGENT SANDBOXES."; `config/credits.json` the return at two sixteenths. Drafts tried with the planner
+  (`scripts/credits_typing.py`'s `plan()` on each, in a scratch loop) are in the decision. `.venv/bin/python -I
+  scripts/credits_typing.py` → `timing/credits_typing.json`: 371 events, 352 characters from 28.061 s, the last on the
+  last chord (75.929 s), a beat spare at the first blank line, five bells (31.52, 53.08, 57.11, 61.55, 72.73 s), each
+  0.11 s before a beat; also `audio/sfx/teletype_typing.wav` and `audio/credits/credits_mockup.wav`.
+- **Codex's typing on it:** the first run stopped on the semicolon the first draft had (`KeyError: ';'`: the teleprinter's
+  code has none), so the line takes a comma. Take A from production log 160 moved to `archive/m6/teletype_sfx_v2/` (with
+  its stems), then `.venv/bin/python -I scripts/sfx_teletype.py`: all three takes made and passed the script's checks
+  (A −26.2 LUFS, mix −2.57 dBFS, every key within 0.15 ms; B within 0.26 ms; C), and `review/m6/teletype_sfx.jpg` is
+  current again. Checked by the agent: A's stems sum to it exactly; its bell's five onsets fall within a millisecond of
+  the schedule.
+- **The edit's sound:** `.venv/bin/python -I scripts/audio_edit.py`: unchanged gain (+1.9 dB), −14.6 and −14.7 LUFS, −1.0
+  dBTP.
+- **The closing:** `npx remotion render ClosingMock` → `scratch/m7/closing_mock_v4.mp4`, with the edit's sound from
+  335.625 s → `review/m6/n76_closing.mp4` (7.2 MB, git-ignored); its last frame viewed (all 14 lines, the last on the
+  page's foot).
+- **The cards' reel** (`scratch/m7/card_reel.sh`, one bundle and a render per range): `npx remotion render Final` at
+  1920x1080 over each changed card's frames ±0.6 s (13 ranges, 3,739 frames, `scratch/m7/card_reel_ranges.json`; 42
+  staged at 1080 first with `.venv/bin/python -I scripts/m5_stage.py --hd 42`); a frame from the middle of each card
+  viewed (`scratch/m7/reel/sheet_{0,1,2}.jpg`): every card in its place, nothing clipped; the trifecta card's range
+  rendered again at 650 px (viewed). Joined at 1280x720 with the edit's sound under each range, then CRF 27 to send →
+  `review/m6/n76_cards.mp4` (2 min 36 s, 19.2 MB, git-ignored).
+- **Codex m6_07** (the credits on the page printer, shot 59; `log/prompts/codex/m6_07_teletype_credits.md`, run by
+  `scratch/codex/run_m6_07.sh`, resuming the club session at xhigh): briefed, started after this step. Before it, the
+  club_probe shots' check stills (6, 24, 40, 41, 45, 46, 48, 53) moved from `scratch/m6check/` to
+  `scratch/m6check_before_m6_07/`, so its check of 48, and the agent's of the rest afterwards, render afresh.
+- **The record:** `docs/plan.md` question 72.

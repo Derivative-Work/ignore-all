@@ -1,5 +1,8 @@
 # The fact cards, condensed (for the human, before any render)
 
+**Approved** (human interventions 76) and in `config/cards.json` (decisions 63), with one change of time: card 11
+“town” starts 1.2 s early, over the end of the trifecta card, so the two read at 5.1 and 5.0 words a second.
+
 Human interventions 74: the triage's card changes (T8 to T18) condensed for reading. Words a second over each card's
 time on screen; the cards' times are unchanged. Cards 4 (Willison's coinage), 0 (the capture) and 6 keep their words.
 The tier, date and source lines stay as they are except where noted. US spelling and curly quotes, as on screen.

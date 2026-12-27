@@ -922,3 +922,16 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   the experimental ones; card 15 ("notice") is reworded to read naturally, still limited to browser use. Both go back to
   the human, word for word, before any render.
 - **Done:** `docs/m7_cards_condensed.md` revised; production logs 160 and on.
+
+## 76. 2026-12-27 — The condensed cards approved; card 11 takes time from the card before it; the creator in the credits
+
+- **Said:** "For the cards: Yes you can let card 11 eat some of card 10's time. For the typing: See if you can get
+  something about my time at Microsoft being accessibility work, and my more recent work on agent sandboxes".
+- **On:** the condensed fact cards in `docs/m7_cards_condensed.md` (cards 11 and 15 as revised after human interventions
+  75), the offer to start card 11 1.2 s early, and the preview `review/m6/n74_closing.mp4`.
+- **Read as:** the condensed cards are approved as sent. Card 11 ("town") starts 1.2 s early, taking the time from the
+  card shown just before it: the trifecta card, which the drafts number 11 with "town" (the two halves of card 11 in
+  `config/cards.json`); the human's "card 10" is read as that card, since card 10, the bounty card, ends 20 s before
+  card 11 starts. The typed page's creator line names the accessibility work at Microsoft and the work on agent sandboxes now
+  (as the disclosure card's "Builds sandboxes for coding agents at work"); its words go back to the human.
+- **Done:** production log 161; decisions 63.

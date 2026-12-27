@@ -495,6 +495,9 @@ Still open from M4: 47 to 51, to be seen again in rc1, and now rc2 (edit times; 
     **After the M7 audits** (human interventions 74): the words are the triage's T7 page (the session's trifecta, the
     Microsoft years), typed from 28.06 s now that 57 is shorter; the bell is a margin bell, on the four long lines only.
     The real render on the teletype is next once the cards' words are approved.
+    **Approved** (human interventions 76): the creator's line now names the accessibility work at Microsoft and the
+    agent sandboxes (decisions 63), the return quickened to fit. The real render, on shot 48's page printer, is Codex's
+    m6_07 (`log/prompts/codex/m6_07_teletype_credits.md`).
 
 ## The brief's own open items, for the agent to check
 
