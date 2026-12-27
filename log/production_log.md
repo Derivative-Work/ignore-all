@@ -4976,3 +4976,43 @@ Human interventions 76; decisions 63.
   club_probe shots' check stills (6, 24, 40, 41, 45, 46, 48, 53) moved from `scratch/m6check/` to
   `scratch/m6check_before_m6_07/`, so its check of 48, and the agent's of the rest afterwards, render afresh.
 - **The record:** `docs/plan.md` question 72.
+
+## 162. 2026-12-27 — The typed credits on the page printer: shot 59 in Blender (Codex m6_07), checked and in the edit (GPU; CPU)
+
+Human interventions 69 and 76; decisions 61 and 63.
+
+- **Codex m6_07** (`log/prompts/codex/m6_07_teletype_credits.md`, run by `scratch/codex/run_m6_07.sh`, resuming the club
+  session at xhigh, 03:16 to 04:05; answer `log/codex/m6_07_teletype_credits_answer.md`, verbatim): a view `p_credits`
+  for shot 59 on 48's page printer. `blender/credits_printer.py` (new) reads `timing/credits_typing.json`,
+  `config/cards.json` "credits_typed" and `config/credits.json` "page" and draws the print master
+  (`assets/gen/blender/lib/credits_59.png`: Courier Prime from `remotion/public/fonts`, the ribbon's pressure and
+  registration varied from seed 100), and gives each frame's state (the rows fed, the carriage's column, the strike);
+  `blender/lib/gr_club_probe.py` `credits_web()` and `credits_impression()`: a fresh web through 48's paper path, moving
+  past the platen, its ink gated cell by cell by the impression clock, a narrower type face on the hammer; 48's 474 mm
+  stock, 10.16 mm pitch, 19.05 mm leading; capitals 31 to 33 px tall. One locked 90 mm camera; the probe left out
+  (`player()` skipped for this view only). `blender/club_probe.py`: the view and its cues; frames whose state hasn't
+  changed copy the last render ("a film hold": 747 renders, 453 held frames). `scripts/m6_renders.sh`: job `59`
+  (outside `all`; 1920x1080, 128 samples, denoised), its TEST and CHECK frames, `FRAMES` with four digits, a size
+  override for 48's CHECK. The final: `scripts/m6_renders.sh 59` through `scripts/codex_gpu.sh`, 40 min 36 s (GPU 115.3
+  Wh, peak 330 W, 4.1 GB; UPS 271.9 Wh; `log/render_logs/codex_m6_s59_*`) → `assets/gen/blender/m6/59/59_001.png` to
+  `59_1200.png`. Its check (`scratch/codex/m6_07/strikes.csv`): all 318 strikes on their event's frame and column,
+  the first on 2 and the last on 1151; no green, no clipping. 48's middle frame at 1920x1080 against the final within
+  one level (`scratch/codex/m6_07/48_comparison.json`). `review/m6/59.jpg` (viewed). Codex reports it read 15 rows where
+  the brief said 14: the page has 15 since the creator's line became two (production log 161); the brief was wrong.
+- **Checked by the agent:**
+  - The diff: every change is behind the new view or shot 59; 48's paths are as they were.
+  - The strikes: 318 in the schedule (with 34 spaces, the 352 characters), 318 in Codex's check.
+  - The holds: the left edge (curtain and iron) between consecutive rendered frames in 1 to 240 changes by 0.017 of
+    a level on average, so the noise is fixed and the holds don't show.
+  - A 1:1 crop of frame 640 (viewed): crisp type, the ribbon's unevenness slight.
+  - The other club_probe shots: `CHECK=1 scripts/m6_renders.sh 6 24 40 41 45 46 53` (256 s; the earlier check stills
+    moved aside before the run, production log 161): 24, 40, 41, 45, 46 and 53 within one level of
+    `scratch/m6check_before_m6_07/`; 6 within 64, the difference `scripts/m6_renders.sh` already records (its old check
+    has the band v1). The power summary of this run spans earlier runs logged under the same job names, so it isn't
+    given here.
+- **In the edit:** `scripts/m3_cut.py` gains `frame_files()`, which counts four-digit frame names too (59 is the first
+  shot past 999 frames), used by `scripts/m5_stage.py`; 59 leaves the staging's "in code" list.
+  `remotion/src/Edit.tsx`: 59 drawn from its staged frames like any shot, still outside the film look; the mock-up
+  (`CreditsTyped.tsx`) stays for `ClosingMock`. `.venv/bin/python -I scripts/m5_stage.py --hd 59` and `scripts/m5_stage.py
+  59`: 1,200 frames each. Stills of the `Final` composition at edit frames 8726, 8727, 9327 and 9926 (viewed): 57 dark on
+  its last frame, 59 opening on the blank page, mid-line at 9327, the whole last group at the end.

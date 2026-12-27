@@ -36,6 +36,7 @@ CUES = {
     "46": [DIM, THIRD],
     "48": [SOURCE, MICROPHONE, PROCEED],
     "53": [NO],
+    "59": [2, 98, 600, 1151],
 }
 LENGTH = {n: SHOTS[n]["frames"] for n in CUES}
 DETAIL = {
@@ -47,6 +48,7 @@ DETAIL = {
     "p_tube": ("45", WHOOSH + 8),
     "p_teletype": ("48", MICROPHONE),
     "p_paper": ("48", 246),
+    "p_credits": ("59", 1200),
     "p_band": ("48", 1),
     "test_probe": ("53", 5),
 }
@@ -92,6 +94,8 @@ def setup(view, scene):
     shot = DETAIL.get(view, (view, 1))[0]
     if shot in ("46", "53"):
         stage.close_set(view)
+    elif shot == "59":
+        stage.dispatch_desk("p_credits")
     elif shot == "48":
         stage.dispatch_desk(view)
     elif shot == "45":
@@ -122,6 +126,8 @@ def shoulder_move(f):
 
 def camera(view, f, *, opening=False, screen=None):
     shot, f = DETAIL.get(view, (view, f))
+    if shot == "59":
+        return stage.credits_impression(f)
     sing, led = drive(shot, f)
     stage.club.tv.tune(shot, f, variant=screen)
     if shot in ("6","22","41"):
@@ -245,6 +251,10 @@ def render(opts):
     bpy.context.view_layer.update()
     print("Built", view, round(time.monotonic() - start, 2), "s")
     print(scene.statistics(bpy.context.view_layer), flush=True)
+    if view == "59":
+        import credits_printer
+        import shutil
+        last_pose = None
     for f in frames:
         path = (
             out
@@ -253,13 +263,26 @@ def render(opts):
         )
         if len(frames) > 1 and path.exists():
             continue
+        tmp = path.with_name("." + path.name) if view == "59" else path
+        if view == "59":
+            # No other actor, animated light, camera or changing seed in this
+            # insert. Expose a completely stationary pose as a film hold.
+            state = credits_printer.state(f)
+            if state == last_pose:
+                shutil.copyfile(last_path, tmp)
+                tmp.replace(path)
+                print("Held", path, flush=True)
+                continue
+            last_pose, last_path = state, path
         start = time.monotonic()
         scene.frame_set(f)
         gr_band.perform(ensemble, view, f)
         cam = camera(view, f)
         path.parent.mkdir(parents=True, exist_ok=True)
-        r.filepath = str(path)
+        r.filepath = str(tmp)
         bpy.ops.render.render(write_still=True)
+        if tmp != path:
+            tmp.replace(path)
         print("Rendered", path, round(time.monotonic() - start, 3), "s", flush=True)
         bpy.data.cameras.remove(cam.data, do_unlink=True)
 

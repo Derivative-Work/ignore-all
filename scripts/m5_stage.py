@@ -33,8 +33,8 @@ if HD:
     sys.argv.remove("--hd")
     OUT = ROOT / "remotion/public/gen/shots1080"
 W, H = (1920, 1080) if HD else (960, 540)
-CODE = {"1": "the advisory card, in code", "56": "black: the cut mid-word", "57": "a placeholder for the live test's recordings",
-        "59": "the end cards, in code"}
+CODE = {"1": "the advisory card, in code", "56": "black: the cut mid-word", "57": "a placeholder for the live test's recordings"}
+# 59, the typed credits, is Codex's render on the page printer since production log 162 (it was the end cards, then the mock-up, in code)
 
 
 def source(s):
@@ -52,7 +52,7 @@ def source(s):
 
 
 def count(d, i):
-    return len(list(Path(d).glob(f"{i}_[0-9][0-9][0-9].png")))
+    return len(cut.frame_files(d, i))
 
 
 def stage(d, i, n, out):
@@ -87,7 +87,7 @@ def main():
             index[i]["held"] = f"frames {have + 1} to {n} hold frame {have}"
         if want and i not in want:
             continue
-        newest = max(p.stat().st_mtime for p in Path(d).glob(f"{i}_[0-9][0-9][0-9].png"))
+        newest = max(p.stat().st_mtime for p in cut.frame_files(d, i))
         if not want and out.exists() and out.stat().st_mtime > newest and cut.frames_in(out) == n:
             continue
         stage(d, i, n, out)

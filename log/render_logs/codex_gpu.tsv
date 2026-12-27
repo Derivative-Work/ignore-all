@@ -909,3 +909,29 @@
 2026-12-27T01:57:45-05:00	2026-12-27T01:57:56-05:00	0	m6check_s43	blender/hotel.py	shot=43 picks=30 res=640x360 spp=16 out=scratch/m7/check/43 device=gpu
 2026-12-27T01:58:31-05:00	-	started	m6_s42	blender/hotel.py	shot=42 frames=1:252 res=1920x1080 spp=96 out=assets/gen/blender/m6/42 device=gpu
 2026-12-27T01:58:31-05:00	2026-12-27T02:03:21-05:00	0	m6_s42	blender/hotel.py	shot=42 frames=1:252 res=1920x1080 spp=96 out=assets/gen/blender/m6/42 device=gpu
+2026-12-27T03:19:39-05:00	-	started	m6test_s59_a	blender/club_probe.py	shot=59 picks=1,2,30,98,600,1151,1200 res=640x360 spp=16 out=scratch/codex/m6_07/m6test/59 device=gpu
+2026-12-27T03:19:39-05:00	2026-12-27T03:19:58-05:00	0	m6test_s59_a	blender/club_probe.py	shot=59 picks=1,2,30,98,600,1151,1200 res=640x360 spp=16 out=scratch/codex/m6_07/m6test/59 device=gpu
+2026-12-27T03:20:13-05:00	-	started	m6check_s59_f2_a	blender/club_probe.py	shot=59 picks=2,15,600,1200 res=1920x1080 spp=128 out=scratch/codex/m6_07/m6check/59 device=gpu
+2026-12-27T03:20:13-05:00	2026-12-27T03:20:38-05:00	0	m6check_s59_f2_a	blender/club_probe.py	shot=59 picks=2,15,600,1200 res=1920x1080 spp=128 out=scratch/codex/m6_07/m6check/59 device=gpu
+2026-12-27T03:21:45-05:00	-	started	m6test_s59_b	blender/club_probe.py	shot=59 picks=1,2,30,98,600,1151,1200 res=640x360 spp=16 out=scratch/codex/m6_07/m6test/59 device=gpu
+2026-12-27T03:21:45-05:00	2026-12-27T03:22:04-05:00	0	m6test_s59_b	blender/club_probe.py	shot=59 picks=1,2,30,98,600,1151,1200 res=640x360 spp=16 out=scratch/codex/m6_07/m6test/59 device=gpu
+2026-12-27T03:22:16-05:00	-	started	m6check_s59_f2_b	blender/club_probe.py	shot=59 picks=2,15,600,1200 res=1920x1080 spp=128 out=scratch/codex/m6_07/m6check/59 device=gpu
+2026-12-27T03:22:16-05:00	2026-12-27T03:22:41-05:00	0	m6check_s59_f2_b	blender/club_probe.py	shot=59 picks=2,15,600,1200 res=1920x1080 spp=128 out=scratch/codex/m6_07/m6check/59 device=gpu
+2026-12-27T03:22:44-05:00	-	started	m6check_s48_59	blender/club_probe.py	shot=48 band=v2 picks=128 res=1920x1080 spp=128 out=scratch/codex/m6_07/check/48 device=gpu
+2026-12-27T03:22:44-05:00	2026-12-27T03:23:17-05:00	0	m6check_s48_59	blender/club_probe.py	shot=48 band=v2 picks=128 res=1920x1080 spp=128 out=scratch/codex/m6_07/check/48 device=gpu
+2026-12-27T03:23:53-05:00	-	started	m6_s59	blender/club_probe.py	shot=59 frames=1:1200 res=1920x1080 spp=128 out=assets/gen/blender/m6/59 device=gpu
+2026-12-27T03:23:53-05:00	2026-12-27T04:04:30-05:00	0	m6_s59	blender/club_probe.py	shot=59 frames=1:1200 res=1920x1080 spp=128 out=assets/gen/blender/m6/59 device=gpu
+2026-12-27T04:06:23-05:00	-	started	m6check_s6	blender/club_probe.py	shot=6 band=v2 picks=25 res=640x360 spp=16 out=scratch/m6check/6 device=gpu
+2026-12-27T04:06:23-05:00	2026-12-27T04:07:06-05:00	0	m6check_s6	blender/club_probe.py	shot=6 band=v2 picks=25 res=640x360 spp=16 out=scratch/m6check/6 device=gpu
+2026-12-27T04:07:07-05:00	-	started	m6check_s24	blender/club_probe.py	shot=24 picks=64 res=640x360 spp=16 out=scratch/m6check/24 device=gpu
+2026-12-27T04:07:07-05:00	2026-12-27T04:07:18-05:00	0	m6check_s24	blender/club_probe.py	shot=24 picks=64 res=640x360 spp=16 out=scratch/m6check/24 device=gpu
+2026-12-27T04:07:19-05:00	-	started	m6check_s40	blender/club_probe.py	shot=40 picks=96 res=640x360 spp=16 out=scratch/m6check/40 device=gpu
+2026-12-27T04:07:19-05:00	2026-12-27T04:07:34-05:00	0	m6check_s40	blender/club_probe.py	shot=40 picks=96 res=640x360 spp=16 out=scratch/m6check/40 device=gpu
+2026-12-27T04:07:35-05:00	-	started	m6check_s41	blender/club_probe.py	shot=41 band=v2 picks=47 res=640x360 spp=16 out=scratch/m6check/41 device=gpu
+2026-12-27T04:07:35-05:00	2026-12-27T04:09:57-05:00	0	m6check_s41	blender/club_probe.py	shot=41 band=v2 picks=47 res=640x360 spp=16 out=scratch/m6check/41 device=gpu
+2026-12-27T04:09:58-05:00	-	started	m6check_s45	blender/club_probe.py	shot=45 picks=73 res=640x360 spp=16 out=scratch/m6check/45 device=gpu
+2026-12-27T04:09:58-05:00	2026-12-27T04:10:13-05:00	0	m6check_s45	blender/club_probe.py	shot=45 picks=73 res=640x360 spp=16 out=scratch/m6check/45 device=gpu
+2026-12-27T04:10:14-05:00	-	started	m6check_s46	blender/club_probe.py	shot=46 picks=32 res=640x360 spp=16 out=scratch/m6check/46 device=gpu
+2026-12-27T04:10:14-05:00	2026-12-27T04:10:25-05:00	0	m6check_s46	blender/club_probe.py	shot=46 picks=32 res=640x360 spp=16 out=scratch/m6check/46 device=gpu
+2026-12-27T04:10:26-05:00	-	started	m6check_s53	blender/club_probe.py	shot=53 picks=13 res=640x360 spp=16 out=scratch/m6check/53 device=gpu
+2026-12-27T04:10:26-05:00	2026-12-27T04:10:37-05:00	0	m6check_s53	blender/club_probe.py	shot=53 picks=13 res=640x360 spp=16 out=scratch/m6check/53 device=gpu

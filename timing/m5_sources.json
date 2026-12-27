@@ -359,9 +359,10 @@
    "frames": 672
   },
   "59": {
-   "source": null,
-   "what": "the end cards, in code",
-   "frames": 1200
+   "source": "assets/gen/blender/m6/59",
+   "what": "M6 final (Blender), 1920x1080",
+   "frames": 1200,
+   "source_frames": 1200
   }
  }
 }

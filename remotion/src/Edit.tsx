@@ -1,7 +1,8 @@
 // The whole edit, M5's animatic: every shot at its frames from timing/map.json. The pictures are staged by
 // scripts/m5_stage.py (public/gen/shots/s<id>.mp4, 960x540); the shots made in code are the advisory (1), the black
-// (56), the live test's last screens (57) and the end cards (59). Shot 18's door gives way to the human's
-// X-ray and photo (decisions 12). Through the look layer up to 56; 57 and 59 are modern, after the reel has run out.
+// (56) and the live test's last screens (57); 59, the typed credits, is Codex's render on the page printer. Shot 18's
+// door gives way to the human's X-ray and photo (decisions 12). Through the look layer up to 56; 57 and 59 are
+// modern, after the reel has run out.
 // The fact cards (config/cards.json "fact_cards") lie over the picture, inside the look, each from its anchor to its
 // end (FactCards.tsx); the sung line is captioned under it, outside the look. After Chapter One's Edit.tsx (same
 // author, MIT).
@@ -13,9 +14,6 @@ import {Film} from './components/Film';
 import {Advisory, Caption} from './components/Cards';
 import {FactCards, cardAt} from './components/FactCards';
 import {LiveTest} from './components/LiveTest';
-import {CreditsTyped} from './components/CreditsTyped';
-import credits from '../../config/credits.json';
-const CREDITS = credits as any;
 
 const MODERN = new Set(['57', '59']); // after the reel runs out: no film look
 const fill: React.CSSProperties = {width: W, height: H, objectFit: 'cover'};
@@ -62,7 +60,7 @@ export const ShotBody: React.FC<{shot: any}> = ({shot}) => {
   if (id === '1') return <Advisory />;
   if (id === '56') return <AbsoluteFill style={{backgroundColor: '#000'}} />;
   if (id === '57') return <LiveTest frames={shot.frames} />;
-  if (id === '59') return <CreditsTyped from={CREDITS.start} />; // the typed credits (human interventions 69 and 72)
+  // 59, the typed credits: Codex's render on the page printer (human interventions 76), staged like the other shots
   if (id === '18') return <Real18 />;
   return <Picture id={id} />;
 };

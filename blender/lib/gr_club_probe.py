@@ -993,7 +993,7 @@ def tractor_margins(stock):
 
 def dispatch_desk(view):
     global page, clock, platen, carriage, hammer
-    if view in ("p_teletype", "p_paper"):
+    if view in ("p_teletype", "p_paper", "p_credits"):
         stock("Drop Deck Stool")
         place("Stool", (0.84, 3.27, 0.45))
         velvet()
@@ -1007,7 +1007,8 @@ def dispatch_desk(view):
         for o in front:
             o.hide_render = o.name != "Stool" or view == "p_band"
         club.light((0, 3.8, 2.55), "key", 220, 0.32, (0, 5.74, 1.83), 78).data.spot_blend = 1
-    player()
+    if view != "p_credits":
+        player()
     spot()
     if view == "p_band":
         for o in bpy.data.objects["probe"].children_recursive:
@@ -1030,16 +1031,19 @@ def dispatch_desk(view):
     platen = place("Feed", WIRE + V((0, 0.04, 1.006)))
     carriage = place("Carriage", WIRE + V((0, -0.067, 0.965)))
     hammer = place("Impression", O, parent=carriage)
-    stock_roll, clock, _ = printed("wire")
-    tractor_margins(stock_roll)
+    if view == "p_credits":
+        credits_web()
+    else:
+        stock_roll, clock, _ = printed("wire")
+        tractor_margins(stock_roll)
 
-    # The fresh paper unrolls just in front of the platen. The unused length
-    # travels inside the cover while the stock roll sits behind the head.
-    def outgoing(u, v):
-        z = v * 960 * ADVANCE
-        return ((u - 0.5) * 0.474, 0.002 + 0.126 * z + 0.016 * sin(v * pi) + 0.004 * (u - 0.5) ** 2, z)
+        # The fresh paper unrolls just in front of the platen. The unused length
+        # travels inside the cover while the stock roll sits behind the head.
+        def outgoing(u, v):
+            z = v * 960 * ADVANCE
+            return ((u - 0.5) * 0.474, 0.002 + 0.126 * z + 0.016 * sin(v * pi) + 0.004 * (u - 0.5) ** 2, z)
 
-    page = sheet("Wire service", stock_roll, 64, 96, outgoing, 0.00048)
+        page = sheet("Wire service", stock_roll, 64, 96, outgoing, 0.00048)
     club.light(
         WIRE + V((0.34, -0.676, 1.7)), "ivory", 23, 0.72, WIRE + V((0, 0, 1))
     ).visible_glossy = False
@@ -1082,3 +1086,86 @@ def teletype(view, f, move):
     finish = WIRE + V((-.175, -1.428, 1.249))
     target = (SEAT + V((0.346, 0, 0.034))).lerp(WIRE + V((-0.018, 0, 1.112)), move)
     return k.camera(view, start.lerp(finish, move), target, 38 + 23 * move, 9)
+
+
+def credits_web():
+    """Continuous forms in 48's paper path. Move the web past a fixed platen."""
+    import credits_printer as c
+    global page, clock, paper_feed
+    c.validate()
+    m = paper("ivory")
+    sh = g.Shader(m)
+    base = sh.tree.nodes["Principled BSDF"]
+    base.inputs["Specular IOR Level"].default_value = .07
+    # A travelling material coordinate in metres carries the fibres, ink,
+    # perforations and tractor holes together, including fractional feeds.
+    paper_feed = sh.node("Value", label="Web travel").outputs[0]
+    clock = sh.node("Value", label="Impression").outputs[0]
+    uv = sh.node("SeparateXYZ")
+    sh.set(uv.inputs[0], sh.node("TexCoord").outputs["UV"])
+    op = sh.math
+    x = op("MULTIPLY", op("SUBTRACT", uv.outputs[0], .5), c.STOCK)
+    z = op("SUBTRACT", op("ADD", .981 - c.LINE,
+                          op("MULTIPLY", uv.outputs[1], .318)), paper_feed)
+    fibre = sh.node("CombineXYZ")
+    sh.set(fibre.inputs[0], x)
+    sh.set(fibre.inputs[1], z)
+    sh.set(sh.tree.nodes["Noise Texture"].inputs[0], fibre.outputs[0])
+    col = op("ADD", c.COLS/2, op("DIVIDE", x, c.PITCH))
+    row = op("SUBTRACT", .5, op("DIVIDE", z, c.LEADING))
+    pos = sh.node("CombineXYZ")
+    sh.set(pos.inputs[0], op("DIVIDE", col, c.COLS))
+    sh.set(pos.inputs[1], op("SUBTRACT", 1, op("DIVIDE", row, c.ROWS)))
+    image = bpy.data.images.load(str(c.MASTER))
+    image.colorspace_settings.name = "Non-Color"
+    raster = sh.node("TexImage", image=image, extension="CLIP")
+    sh.set(raster.inputs[0], pos.outputs[0])
+    cell = op("ADD", op("MULTIPLY", c.COLS, op("FLOOR", row)), op("FLOOR", col))
+    coverage = op("MULTIPLY", op("LESS_THAN", cell, clock), raster.outputs[0])
+
+    margin = op("ABSOLUTE", x)
+    dx = op("SUBTRACT", margin, .229)
+    dz = op("SUBTRACT", op("FLOORED_MODULO", z, .0127), .00635)
+    holes = op("ADD", op("MULTIPLY", dx, dx), op("MULTIPLY", dz, dz))
+    sh.set(base.inputs["Alpha"], op("GREATER_THAN", holes, .00285**2))
+    # Perforated strip inside each tractor margin.
+    seam = op("LESS_THAN", op("ABSOLUTE", op("SUBTRACT", margin, .219)), .00019)
+    perf = op("MULTIPLY", seam, op("LESS_THAN", op("FLOORED_MODULO", z, .003175), .00185))
+    wash = sh.node("MixRGB")
+    sh.set(wash.inputs[0], op("MAXIMUM", coverage, op("MULTIPLY", perf, .35)))
+    # A less yellow stock for the ungraded close-up, with headroom for
+    # the light on the top right of the web.
+    for e, strength in zip(sh.tree.nodes["Color Ramp"].color_ramp.elements, (.57, .65)):
+        e.color = (*(v * strength for v in (.84, .92, .99)), 1)
+    sh.set(wash.inputs[1], sh.tree.nodes["Color Ramp"].outputs[0])
+    sh.set(wash.inputs[2], k.col("ink"))
+    sh.set(base.inputs["Base Color"], wash.outputs[0])
+
+    def path(u,v):
+        return ((u-.5)*c.STOCK, -.015 + .006*v - .002*sin(pi*v)
+                + .00065*cos(2*pi*u)*sin(pi*v), .981+.318*v)
+
+    page = sheet("Credits web", m, 80, 64, path, .00038)
+    page.location = WIRE
+    # The narrower slug on this carriage clears the freshly struck line.
+    head = next(o for o in bpy.data.collections["Impression"].objects if o.name.startswith("Type face"))
+    head.scale.x = .51
+    shaft = next(o for o in bpy.data.collections["Impression"].objects if o.name.startswith("Hammer"))
+    shaft.scale.x = .72
+    # Raised rib and rivet on the narrower hammer, only fitted to this head.
+    box("Rib", (0, -.0256, .001), (.0032, .0016, .024), g.chrome, .0007).parent = hammer
+    rod((0, -.027, .017), (0, -.025, .017), .0025, g.brass, "Slug pin").parent = hammer
+    club.light(WIRE + V((-.024, -.62, .81)), "ivory", 3.2, .8,
+               WIRE + V((0, 0, 1.04))).visible_glossy = False
+
+
+def credits_impression(f):
+    import credits_printer as c
+    rows, col, hit, gate = c.state(f)
+    clock.default_value = gate
+    paper_feed.default_value = rows * c.LEADING
+    platen.rotation_euler.x = -rows * c.LEADING / .036
+    carriage.location.x = WIRE.x + (col+.5-c.COLS/2) * c.PITCH
+    hammer.location = (0, .023 if hit else .005, .015 if hit else .009)
+    hammer.rotation_euler.x = -.85 if hit else .1
+    return k.camera("p_credits", WIRE+V((0,-1.394,1.152)), WIRE+V((0,-.014,1.090)), 90)

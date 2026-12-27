@@ -18,6 +18,11 @@
 #   scripts/m6_renders.sh blind           # 34 straight RGBA frames in m6/20_blind/rgba
 #   TEST=1 scripts/m6_renders.sh tv22white  # 1,7,30,61,100 at 640x360, 16 spp
 #   scripts/m6_renders.sh tv22              # tv22white tv22black tv22uv, outside all
+#   .venv/bin/python -B blender/credits_printer.py   # rebuild 59 master if the page changes
+#   TEST=1 scripts/m6_renders.sh 59        # seven typing proofs
+#   CHECK=1 scripts/m6_renders.sh 59       # final page, full size
+#   CHECK=1 RES=1920x1080 SPP=128 OUT=scratch/codex/m6_07/check scripts/m6_renders.sh 48
+#   scripts/m6_renders.sh 59               # credits, outside all
 # The original 178-frame 20 is retained in --list for the M5 comparison.
 # Its finals are read-only. The current 20 uses blind. Both blind and tv are outside all.
 # "all" remains pure shots. --list-plates lists the separate plate group.
@@ -97,6 +102,7 @@ all=()
 plates=()
 while read -r id args; do recipe[$id]=$args; all+=("$id"); done < <(recipes)
 while read -r id args; do recipe[$id]=$args; plates+=("$id"); done < <(plate_recipes)
+recipe[59]="1200 club_probe 1920x1080 128 128"
 tv=(tvwhite tvblack tvuv)
 recipe[tvwhite]="95 backstage 640x360 16 128 screen=white"
 recipe[tvblack]="95 backstage 640x360 16 128 screen=black"
@@ -130,7 +136,7 @@ if [[ ${TEST:-0} == 1 ]]; then
     mode=m6test
 fi
 if [[ -n ${FRAMES:-} ]]; then
-    [[ $mode != m6 && ${#jobs[@]} == 1 && $FRAMES =~ ^[1-9][0-9]{0,2}(,[1-9][0-9]{0,2})*$ ]] ||
+    [[ $mode != m6 && ${#jobs[@]} == 1 && $FRAMES =~ ^[1-9][0-9]{0,3}(,[1-9][0-9]{0,3})*$ ]] ||
         die 'FRAMES needs one CHECK/TEST shot and comma-separated frame numbers'
 fi
 in_edit() {
@@ -182,7 +188,10 @@ job() {
     first=${ranges%%:*} last=${ranges##*:}
     mid=$(( (first+last)/2 ))
     if [[ $mode != m6check ]]; then size=${RES:-1920x1080}; samples=${SPP:-$final}; fi
-    if [[ $mode == m6test && ( $id == tv* || $id == blind ) ]]; then
+    if [[ $mode == m6check && $id == 48 ]]; then
+        size=${RES:-$size} samples=${SPP:-$samples}
+    fi
+    if [[ $mode == m6test && ( $id == tv* || $id == blind || $id == 59 ) ]]; then
         size=640x360 samples=16
         if [[ $id == tvuv || $id == tv22uv ]]; then samples=1; fi
     fi
@@ -194,6 +203,13 @@ job() {
         m6check) dir=${OUT:-scratch/m6check}/$id; IFS=, read -ra frames <<< "${FRAMES:-$mid}";;
         m6test)  dir=${OUT:-scratch/m6test}/$id; IFS=, read -ra frames <<< "${FRAMES:-$first,$mid,$last}";;
     esac
+    if [[ $id == 59 && $mode != m6 ]]; then
+        dir=${OUT:-scratch/codex/m6_07/$mode}/59
+        if [[ -z ${FRAMES:-} ]]; then
+            if [[ $mode == m6test ]]; then frames=(1 2 30 98 600 1151 1200)
+            else frames=(1200); fi
+        fi
+    fi
     if [[ $mode == m6test && $id == tv* && -z ${FRAMES:-} ]]; then
         if [[ $id == tv22* ]]; then frames=(1 7 30 61 100)
         else frames=(1 31 60 89 95); fi

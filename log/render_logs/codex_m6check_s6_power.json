@@ -3,23 +3,23 @@
   "run": {
     "window": [
       "2026-12-25T16:48:30-05:00",
-      "2026-12-25T17:07:07-05:00"
+      "2026-12-27T04:07:05-05:00"
     ],
-    "seconds": 1117.2,
+    "seconds": 127115.0,
     "gpu": {
-      "energy_wh": 7.33,
-      "samples": 88,
-      "peak_power_w": 105.45,
-      "mean_power_w": 29.5,
-      "peak_mem_mib": 4525.0,
+      "energy_wh": 840.691,
+      "samples": 131,
+      "peak_power_w": 110.43,
+      "mean_power_w": 33.2,
+      "peak_mem_mib": 4646.0,
       "peak_util_pct": 59.0
     },
     "ups": {
-      "energy_wh": 71.304,
-      "samples": 85,
+      "energy_wh": 7315.921,
+      "samples": 107,
       "failed_samples": 0,
       "peak_power_w": 360.0,
-      "mean_power_w": 237.3,
+      "mean_power_w": 229.3,
       "statuses": [
         "ONLINE"
       ]
@@ -28,29 +28,29 @@
   "stages": [
     {
       "window": [
-        "2026-12-25T17:06:26-05:00",
-        "2026-12-25T17:07:04-05:00"
+        "2026-12-27T04:06:26-05:00",
+        "2026-12-27T04:07:02-05:00"
       ],
-      "seconds": 38.0,
+      "seconds": 36.0,
       "gpu": {
-        "energy_wh": 0.251,
-        "samples": 38,
-        "peak_power_w": 103.71,
-        "mean_power_w": 25.3,
-        "peak_mem_mib": 4525.0,
-        "peak_util_pct": 59.0
+        "energy_wh": 0.363,
+        "samples": 36,
+        "peak_power_w": 104.84,
+        "mean_power_w": 38.0,
+        "peak_mem_mib": 2636.0,
+        "peak_util_pct": 45.0
       },
       "ups": {
-        "energy_wh": 2.507,
-        "samples": 38,
+        "energy_wh": 1.778,
+        "samples": 19,
         "failed_samples": 0,
-        "peak_power_w": 360.0,
-        "mean_power_w": 245.8,
+        "peak_power_w": 315.0,
+        "mean_power_w": 200.4,
         "statuses": [
           "ONLINE"
         ]
       },
-      "stage": "scripts/capped.sh 18 timeout 4h bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home/antiai-aiclub/.cache --unshare-net --unshare-pid --die-with-parent --chdir /home/antiai-aiclub/Projects/ignore-all --dev-bind /dev/nvidia0 /dev/nvidia0 --dev-bind /dev/nvidiactl /dev/nvidiactl --dev-bind /dev/nvidia-uvm /dev/nvidia-uvm --dev-bind /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools --dev-bind /dev/nvidia-modeset /dev/nvidia-modeset --bind /home/antiai-aiclub/Projects/ignore-all/scratch /home/antiai-aiclub/Projects/ignore-all/scratch --bind /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender --bind /home/antiai-aiclub/Projects/ignore-all/review/m3 /home/antiai-aiclub/Projects/ignore-all/review/m3 --bind /home/antiai-aiclub/Projects/ignore-all/review/m4 /home/antiai-aiclub/Projects/ignore-all/review/m4 --bind /home/antiai-aiclub/.nv /home/antiai-aiclub/.nv --bind /home/antiai-aiclub/.cache/nvidia /home/antiai-aiclub/.cache/nvidia scratch/tools/blender-5.2.6-linux-x64/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=6 band=v1 picks=25 res=640x360 spp=16 out=scratch/m6check/6 device=gpu"
+      "stage": "scripts/capped.sh 18 timeout 4h bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home/antiai-aiclub/.cache --unshare-net --unshare-pid --die-with-parent --chdir /home/antiai-aiclub/Projects/ignore-all --dev-bind /dev/nvidia0 /dev/nvidia0 --dev-bind /dev/nvidiactl /dev/nvidiactl --dev-bind /dev/nvidia-uvm /dev/nvidia-uvm --dev-bind /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools --dev-bind /dev/nvidia-modeset /dev/nvidia-modeset --bind /home/antiai-aiclub/Projects/ignore-all/scratch /home/antiai-aiclub/Projects/ignore-all/scratch --bind /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender --bind /home/antiai-aiclub/Projects/ignore-all/review/m3 /home/antiai-aiclub/Projects/ignore-all/review/m3 --bind /home/antiai-aiclub/Projects/ignore-all/review/m4 /home/antiai-aiclub/Projects/ignore-all/review/m4 --bind /home/antiai-aiclub/.nv /home/antiai-aiclub/.nv --bind /home/antiai-aiclub/.cache/nvidia /home/antiai-aiclub/.cache/nvidia scratch/tools/blender-5.2.6-linux-x64/blender -b --factory-startup -setaudio None --python blender/club_probe.py -- shot=6 band=v2 picks=25 res=640x360 spp=16 out=scratch/m6check/6 device=gpu"
     }
   ]
 }

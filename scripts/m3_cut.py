@@ -152,13 +152,18 @@ def bar_png(path, left, right):
     im.save(path)
 
 
+def frame_files(d, i):
+    """Shot i's numbered frames in d: i_001.png on, four digits from 1000 (59 has 1200 frames; production log 162)."""
+    return [p for p in Path(d).glob(f"{i}_[0-9][0-9][0-9]*.png") if p.stem[len(i) + 1:].isdigit()]
+
+
 def find_motion(i, n):
     """The first folder with all n frames of shot i, else the first with its frame 1; frames in it or in a subfolder i."""
     found = []
     for d, label in MOTION:
         for p in (ROOT / d, ROOT / d / i):
             if (p / f"{i}_001.png").exists():
-                found.append((p, label, len(list(p.glob(f"{i}_[0-9][0-9][0-9].png")))))
+                found.append((p, label, len(frame_files(p, i))))
                 break
     whole = [f for f in found if f[2] >= n]
     pick = (whole or found or [None])[0]
@@ -191,7 +196,7 @@ def main():
             what = kind[2]
         elif motion and i == "18":  # the door, then the card for the human's material
             d, label = motion
-            built = len(list(d.glob(f"{i}_[0-9][0-9][0-9].png")))
+            built = len(frame_files(d, i))
             a, b = WORK / f"{s['start_frame']:05d}_{i}a.mp4", WORK / f"{s['start_frame']:05d}_{i}b.mp4"
             bar_png(over, left_label(s), label)
             framed(["-framerate", 24, "-start_number", 1, "-i", d / f"{i}_%03d.png"], built, over, a)
@@ -202,7 +207,7 @@ def main():
             what = f"{label}, frames 1 to {built}; then a card"
         elif motion:
             d, label = motion
-            have = len(list(d.glob(f"{i}_[0-9][0-9][0-9].png")))
+            have = len(frame_files(d, i))
             if t == "G" and i in PLATE:
                 label = f"{label}: the plate; the Hypnotist comes in M4"
             elif t == "G":
