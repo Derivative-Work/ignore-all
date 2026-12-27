@@ -1010,3 +1010,9 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   the Blender libraries (`assets/gen/stills`, `clips`, `lipsync`, `m4/matte`, `blender/lib`); the upscales, composites
   and renders stay out, listed in the manifest.
 - **Done:** production log 175.
+
+## 81. 2026-12-27 — The push, to review the sources and claims
+
+- **Said:** "Push what you have so I can review the sources and claims myself"
+- **Done:** pushed a67afcb..cad35f8 to origin main (production logs 164 to 175, human interventions 77 to 80). Codex
+  m6_08's work in progress, not yet checked, stayed out.
