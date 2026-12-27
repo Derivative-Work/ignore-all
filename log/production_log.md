@@ -5016,3 +5016,34 @@ Human interventions 69 and 76; decisions 61 and 63.
   (`CreditsTyped.tsx`) stays for `ClosingMock`. `.venv/bin/python -I scripts/m5_stage.py --hd 59` and `scripts/m5_stage.py
   59`: 1,200 frames each. Stills of the `Final` composition at edit frames 8726, 8727, 9327 and 9926 (viewed): 57 dark on
   its last frame, 59 opening on the blank page, mid-line at 9327, the whole last group at the end.
+
+## 163. 2026-12-27 — The third release candidate: everything since rc2, with the typed credits; checked and sent for the final look (CPU)
+
+Production logs 148 and 160 to 162; human interventions 74 to 76.
+
+- **Render:** `nice -n 5 scripts/m6_final.sh rc3 6`, 04:16 to 07:21, exit 0. The staging took every shot from the same
+  source as for production log 162's stills (42 restaged: its stamped receipt, production log 160; 59 from
+  `assets/gen/blender/m6/59/`); `timing/m5_sources.json` as it was.
+  - `renders/final/ignore-all_1080p_rc3.mp4`: 5,621 s at concurrency 6. 9,927 frames, as the timing map has; 1920x1080
+    H.264 (35.1 Mbit/s), yuv420p, tagged BT.709; AAC 48 kHz 317 kbit/s; 413.632 s; 1,830 MB.
+  - `review/m6/final_rc3_ids.mp4` (EditIds, 1920x1200, 9,927 frames): 5,416 s. `review/m6/final_rc3.jpg`, 48 frames.
+  - The copy to send at the script's 520 kbit/s came to 30.5 MiB, over the 30 MiB a file can be sent, because the edit
+    now runs 6:54 against rc2's 6:26; moved to `archive/m6/send_rc3_520k/`. `scripts/m6_final.sh` now encodes it at 470
+    kbit/s, and the same two passes by hand (39 s) made `review/m6/final_rc3_ids_small.mp4`: 1280x800, 9,927 frames,
+    28.0 MiB (sent).
+  - Memory: lowest available 13.4 GB (05:49, the end of the main encode), swap 8.5 GB at the start and at most 9.4 GB,
+    peak load 20.2 (`log/render_logs/m6_final_rc3_mem.log`). `log/render_logs/m6_final_rc3.out` (Remotion's zod
+    warning, harmless as before).
+- **Sound:** −14.6 LUFS integrated, true peak −1.0 dBFS, LRA 5.9 LU (ffmpeg's ebur128 with true peak).
+- **Sync:** `.venv/bin/python -I scripts/av_check.py renders/final/ignore-all_1080p_rc3.mp4 0 9927 1 2 5 20 75 150 240 320
+  330 340 360 370 400 410`: lag 0.000 ms at every point, level within 0.03 dB, correlation at least 0.9996; the points
+  from 340 s are in 57 and 59.
+- **Viewed:** the sheet, and frames of the main render at full size (`scratch/m7/rc3_frames/`): 42 at 5879 (the receipt
+  stamped DRAMATIZED under the card), 5850 and 6040 (the card over the register and the tickets), the trifecta card at
+  5060 (three lines), the town card at 5200 (Copilot Actions and Gemini in Chrome back), 57's opening card at 8100
+  and its two slides at 8500 and 8700, 59 at 9327 (mid-line) and at 9926 (the last group, the creator's two lines
+  as approved). No widow lines, nothing clipped.
+- **Shot 59's record:** `config/shots.json` gives 59 as a Blender set shot (type B, was K, "Code card") with a note
+  that Codex rendered it (production log 162); `.venv/bin/python -I scripts/timing_map.py` rewrote `timing/map.json` and
+  `edit/audio_edl.md` with only those two fields changed (the frames are as they were). Only the labels in a later
+  EditIds and the timing tables read the type.

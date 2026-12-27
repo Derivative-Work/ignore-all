@@ -41,13 +41,13 @@ if [ ! -f $IDS ]; then
   mv review/m6/part_$TAG.mp4 $IDS
   echo "== $(date -Is) $IDS rendered in $(( $(date +%s) - T0 )) s" | tee -a $LOG
 fi
-# The copy to send: 1280x800, two passes at 520 kbit/s with AAC 96 kbit/s, about 28 MiB for the 6:26 edit, under the
+# The copy to send: 1280x800, two passes at 470 kbit/s with AAC 96 kbit/s, about 28 MiB for the 6:54 edit, under the
 # 30 MiB a file can be sent. CRF 31 at full size made 41 MB, and at 500 kbit/s 1920 wide lost the cards' fade-ins to
-# blocks (production log 140).
+# blocks (production log 140). 520 kbit/s made 30.5 MiB once the edit ran 6:54 (rc3; production log 163).
 SMALL=review/m6/final_${TAG}_ids_small.mp4
 if [ ! -f $SMALL ]; then
   PL=scratch/send_$TAG; mkdir -p $PL
-  X="-vf scale=1280:800:flags=lanczos -c:v libx264 -preset slow -b:v 520k -passlogfile $PL/x"
+  X="-vf scale=1280:800:flags=lanczos -c:v libx264 -preset slow -b:v 470k -passlogfile $PL/x"
   nice ffmpeg -loglevel error -y -i $IDS $X -pass 1 -an -f null /dev/null
   nice ffmpeg -loglevel error -y -i $IDS $X -pass 2 -pix_fmt yuv420p -c:a aac -b:a 96k -movflags +faststart $SMALL
 fi
