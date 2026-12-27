@@ -842,3 +842,16 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   Volunteer's typewriter so its keys, returns and bell land on the music's. The real credits wait for the M7 audits. The
   first cut's questions 1, 2 and 4 are overtaken; 3 (the quote blurred) stands as done until the human says otherwise.
 - **Done:** production logs 150 and on.
+
+## 70. 2026-12-26 — The post-filter; Codex for the typing's sounds; a bell on every line
+
+- **Said:** "You can run the post-filter now. Let's see what Codex can pull off regarding the sound effects. I think the
+  bell on each line should be fine; the song is otherwise distinct enough."
+- **On:** the closing's preview with the typed credits' mock-up (`review/m6/n69_closing_mock.mp4`; production logs 150
+  to 153) and plan question 71 c (the post-filter waiting for the GPU, held by the human's local model server, since
+  closed).
+- **Read as:** post-filter the credits music now (the GPU is free again); ask Codex (GPT-6.3 Astra, Extra High) to make
+  the teletype's sounds, in code, against the agent's; and ring the bell at every line, not only on the last character.
+  The planning chat kept to one bell to stay clear of a 1950 typewriter novelty piece; the human judges the music
+  distinct enough. Questions 71 a and b and 72 stand.
+- **Done:** production logs 154 and on.
