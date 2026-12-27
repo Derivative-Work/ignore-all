@@ -1046,3 +1046,14 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   for A/B tests. Plan question 66b: the title is "Ignore All Previous Instructions — modeled with GPT-6.3 Astra", with
   "with", and with the trademark clause in `docs/vendor_terms.md` in view.
 - **Done:** production log 184.
+
+## 85. 2026-12-27 — The push and the draft release
+
+- **Asked,** after production log 185: whether to push the 13 local commits and create the draft v1.0 release with the
+  staged files.
+- **Said:** "Yes go ahead"
+- **Decided:** push to origin main, and `scripts/release.sh --create`: a draft release v1.0 of this repository with
+  `docs/release_notes.md` and the files staged in `release/`, for the human to publish. The repository stays private
+  until the human makes it public with the video. The M6 gate (rc4 as the final) was asked in the same message and is
+  not taken as answered.
+- **Done:** production log 186.
