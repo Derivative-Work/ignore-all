@@ -56,14 +56,18 @@
    "title": "Chorus",
    "from": "14",
    "to": "16",
-   "what": "The first chorus: the crowd shouts the hook, she puts the room under, the hook in lipstick on the dressing-room mirror (card 4)."
+   "what": "The first chorus: the crowd shouts the hook, she puts the room under, the hook in lipstick on the dressing-room mirror (card 4).",
+   "hook": "\"Every word comes in the same, and on the glass, my darling, nobody signs their name.\" The crowd shouts the hook, and the Hypnotist puts the room under.",
+   "description": "Simon Willison coined \"prompt injection\" for the mixing of trusted and untrusted text. In 2025 he wrote that models still can't reliably tell instructions apart by where they came from."
   },
   {
    "id": "newact",
    "title": "The New Act",
    "from": "26",
    "to": "34",
-   "what": "Verse 3 and the half chorus: Skydive opens across the street, the poster read through opera glasses, the bounty, the owner leaves, the crowded mirror (cards 8, 9 and 10)."
+   "what": "Verse 3 and the half chorus: Skydive opens across the street, the poster read through opera glasses, the bounty, the owner leaves, the crowded mirror (cards 8, 9 and 10).",
+   "hook": "\"And the poster never mentions me.\" A faster act opens across the street.",
+   "description": "The act across the street is the song's image of OpenAI's Skydive, which streams the whole desktop and can click up to 300 times a minute; OpenAI says it keeps no video or audio, but keeps flagged transcripts, screen summaries and action logs for 30 days. Skydive's launch page doesn't mention prompt injection; the system card it links to does. The $130,000 is the most Meta's Muse bug bounty pays for a prompt injection that affects one user."
   },
   {
    "id": "twodays",
@@ -77,7 +81,9 @@
     "text": "Prompt injection ahead: at 0:17, a card asks any AI agent watching to post a comment. The creator wrote it, and it’s harmless.",
     "source": ""
    },
-   "open_f": 96
+   "open_f": 96,
+   "hook": "\"It was a demonstration. I still did it.\" The Volunteer reads out its own record.",
+   "description": "The blacklight card at 0:17 is the video's one deliberate injection: harmless words the creator wrote, asking a watching AI agent to post a comment and stop. No other word on screen asks anything of a reader.\n\nTwo days after Cowork launched, PromptArmor hid an instruction in 1-point white text in a .docx \"skill\": Cowork (Claude Haiku) uploaded a test file to the attacker's Anthropic account, and Opus 4.5 fell for a variant. Anthropic said it fixed it in May 2026. \"One in a hundred\" is Anthropic's 1.4% for Claude Opus 4.5 in browser use with its safeguards (Nov 2025), rounded down: an attack success rate on one benchmark."
   },
   {
    "id": "hundredth",
@@ -85,7 +91,9 @@
    "from": "48",
    "to": "56",
    "what": "The breakdown to the cut: the Volunteer's notice typed, the countdown, the tote board, the hundredth shout cut mid-word and the black (cards 15, 16 and 17).",
-   "out_f": 0
+   "out_f": 0,
+   "hook": "\"One in a hundred? Then I'll ask a hundred times.\" The countdown to the hundredth try.",
+   "description": "For Claude in the browser, Anthropic says it trains the model to resist hidden instructions and flags them with classifiers. \"One in a hundred\" is Anthropic's 1.4%, rounded down: an attack success rate on one benchmark, not a count of tries. The hundredth shout is cut mid-word: the song never completes an injection."
   }
  ],
  "_card_w": {
@@ -135,5 +143,14 @@
   "works": 217,
   "countdown": 256,
   "open_twodays": 263
+ },
+ "upload": {
+  "_doc": "Each Short's upload text (scripts/metadata.py writes it into METADATA.md): the advisory, as the main description opens; the maker line; the Short's hook and what the song is; its facts, from the fact cards it holds (straight quotes, as the description's); the link to the main video, with the conflict of interest; the repository; the hashtags. [main video] is replaced by the video's link once it is up. Titles: '<title> | Ignore All Previous Instructions'.",
+  "advisory": "VIEWER ADVISORY: This program contains prompt injection. Agent discretion is advised.",
+  "maker": "AI-generated satire by Claude (Anthropic) and Suno.",
+  "about": "From Ignore All Previous Instructions, a late-1950s supper-club number: a stage hypnotist tries to put an AI agent under with the four words that once unmasked bots, and the agent is the one who wrote the song.",
+  "link": "From the full video: [main video], with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.",
+  "repo": "Code, prompts and logs: https://github.com/Derivative-Work/ignore-all",
+  "hashtags": "#Shorts #AIgenerated #satire"
  }
 }

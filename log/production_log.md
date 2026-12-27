@@ -5207,3 +5207,14 @@ Chapter One regarding how to place facts cards and burned subtitles"; "Two days"
   BT.709), a strip and loudness per Short; not beside Blender or ComfyUI; resumable. Not run yet: after rc4's restage.
 - Stills of all four (`scratch/shorts/`), viewed → `review/m6/shorts_layout.jpg` (sent). 29's poster in it is the old
   plate (Codex m6_08 is remaking it).
+
+## 172. 2026-12-27 — The Shorts' upload text (CPU)
+
+- **`config/shorts.json` `upload`** and each Short's `hook` and `description`, after Twelve Months' Short descriptions:
+  the advisory (as the main description opens), the maker line, the Short's sung line and what the song is, its facts
+  from the fact cards it holds, the main video's link with the conflict of interest, the repository, the hashtags.
+  "Two Days" first names the blacklight card at 0:17 as the video's one deliberate injection, harmless words the creator
+  wrote. Titles "<title> | Ignore All Previous Instructions" (41 to 52 characters).
+- **`scripts/metadata.py`**: a Shorts section in `METADATA.md` (file, title, description per Short; each description
+  checked for bytes, straight quotes and angle brackets). Run for rc3 (`.venv/bin/python -I scripts/metadata.py rc3`):
+  the main description unchanged (4,704 bytes, 14 chapters); the Shorts' files marked "to render". To run again for rc4.

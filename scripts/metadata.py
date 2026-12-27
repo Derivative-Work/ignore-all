@@ -6,7 +6,8 @@ and Chapter One's scripts-adapt/metadata.py (same author, MIT), rewritten for th
   bytes), straight quotes only, no angle brackets (YouTube refuses them), the first chapter at 0:00 and every chapter
   10 s or longer.
 - METADATA.md: the upload notes for the main video (the file, the titles, the description, the tags, the settings),
-  with what is still open before the upload. The Shorts and the thumbnail wait for the human (plan questions 65, 66).
+  with what is still open before the upload, and for the Shorts (config/shorts.json; production log 172): each one's
+  file, title and description, checked as the main one is (bytes, straight quotes, no angle brackets).
 
 Usage: .venv/bin/python -I scripts/metadata.py [tag, default rc3]   (tag: the release candidate the files are named with)
 """
@@ -107,7 +108,8 @@ to them. The description is also in `docs/youtube_description.txt`. The human up
   log 164).
 - **The repository public at the same moment as the video** (the M7 triage, T19): the description links it and its
   sources. The human makes it public; the agent doesn't.
-- **The Shorts and the thumbnail** wait on plan questions 65 and 66.
+- **The thumbnail** waits on plan question 66. **The Shorts** (below): upload them after the main video, with its link
+  in place of [main video] in each description.
 - **Altered content:** the description's second paragraph opens "AI-generated satire"; set YouTube's label as below.
 
 ---
@@ -157,5 +159,43 @@ apostrophes are straight). {len(chapters)} chapters, each 10 s or longer, the fi
 | Comments | Open. |
 | Visibility | The human's choice. |
 """
+
+# ---------- the Shorts ----------
+SH = json.loads((ROOT / "config/shorts.json").read_text())
+U = SH["upload"]
+parts = []
+for i, s in enumerate(SH["shorts"], 1):
+    a = SHOT[s["from"]]["start"]
+    b = SHOT[s["to"]]["end"]
+    f = ROOT / f"renders/shorts/ignore-all_short_{s['id']}_{TAG}.mp4"
+    file_line = (f"`{f.relative_to(ROOT)}` ({probe(f)[0]:.1f} s, {probe(f)[1] / 1e6:.1f} MB)" if f.exists()
+                 else f"`{f.relative_to(ROOT)}` (to render: `scripts/m6_shorts.sh {TAG}`)")
+    title = f"{s['title']} | {REL['titles'][0]['title']}"
+    text = "\n\n".join([U["advisory"], U["maker"], f"{s['hook']} {U['about']}", s["description"], U["link"] + "\n" + U["repo"], U["hashtags"]])
+    bad = sorted(set(re.findall(r"[<>\u2018\u2019\u201c\u201d]", text)))
+    if bad or len(text.encode()) > LIMIT or len(title) > TITLE_LIMIT:
+        sys.exit(f"Short {s['id']}: {''.join(bad)} or over the limits")
+    parts.append(f"""### {i}. "{s['id']}" ({s['title']}: shots {s['from']} to {s['to']}, video {mmss(a)} to {mmss(b)})
+
+**File:** {file_line}.
+
+Title: `{title}` ({len(title)} characters)
+
+```
+{text}
+```
+""")
+md += f"""
+---
+
+## Vertical Shorts (9:16, 1080×1920, 24 fps)
+
+Four (plan question 65, approved), each one unbroken stretch of the edit with its own sound; the picture with its look,
+the sung line and the fact cards drawn at the Short's size, after Twelve Months' and Chapter One's (`config/shorts.json`,
+`remotion/src/Shorts.tsx`, `scripts/m6_shorts.sh`). Each carries "{SH['foot']}" in its foot line, and each description
+opens with the advisory and links the main video. "Two Days" holds the blacklight card and opens on a card that says so.
+Upload them after the main video, with its link in place of [main video].
+
+""" + "\n".join(parts)
 (ROOT / "METADATA.md").write_text(md)
 print(f"docs/youtube_description.txt: {n_chars} characters, {n_bytes} bytes, {len(chapters)} chapters; METADATA.md for {TAG}")

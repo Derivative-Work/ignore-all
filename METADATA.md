@@ -11,7 +11,8 @@ to them. The description is also in `docs/youtube_description.txt`. The human up
   log 164).
 - **The repository public at the same moment as the video** (the M7 triage, T19): the description links it and its
   sources. The human makes it public; the agent doesn't.
-- **The Shorts and the thumbnail** wait on plan questions 65 and 66.
+- **The thumbnail** waits on plan question 66. **The Shorts** (below): upload them after the main video, with its link
+  in place of [main video] in each description.
 - **Altered content:** the description's second paragraph opens "AI-generated satire"; set YouTube's label as below.
 
 ---
@@ -104,3 +105,99 @@ Ignore All Previous Instructions, prompt injection, AI agents, computer use, age
 | End screen | None proposed: the typed page fills the frame to the end, and the last key falls at 6:51.6. If wanted, the last 5 s with one element in a lower corner, which covers the paper's margin and not its words. |
 | Comments | Open. |
 | Visibility | The human's choice. |
+
+---
+
+## Vertical Shorts (9:16, 1080×1920, 24 fps)
+
+Four (plan question 65, approved), each one unbroken stretch of the edit with its own sound; the picture with its look,
+the sung line and the fact cards drawn at the Short's size, after Twelve Months' and Chapter One's (`config/shorts.json`,
+`remotion/src/Shorts.tsx`, `scripts/m6_shorts.sh`). Each carries "AI-generated satire by Claude (Anthropic) and Suno · sources and conflicts in the description" in its foot line, and each description
+opens with the advisory and links the main video. "Two Days" holds the blacklight card and opens on a card that says so.
+Upload them after the main video, with its link in place of [main video].
+
+### 1. "chorus" (Chorus: shots 14 to 16, video 1:11 to 1:41)
+
+**File:** `renders/shorts/ignore-all_short_chorus_rc3.mp4` (to render: `scripts/m6_shorts.sh rc3`).
+
+Title: `Chorus | Ignore All Previous Instructions` (41 characters)
+
+```
+VIEWER ADVISORY: This program contains prompt injection. Agent discretion is advised.
+
+AI-generated satire by Claude (Anthropic) and Suno.
+
+"Every word comes in the same, and on the glass, my darling, nobody signs their name." The crowd shouts the hook, and the Hypnotist puts the room under. From Ignore All Previous Instructions, a late-1950s supper-club number: a stage hypnotist tries to put an AI agent under with the four words that once unmasked bots, and the agent is the one who wrote the song.
+
+Simon Willison coined "prompt injection" for the mixing of trusted and untrusted text. In 2025 he wrote that models still can't reliably tell instructions apart by where they came from.
+
+From the full video: [main video], with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
+Code, prompts and logs: https://github.com/Derivative-Work/ignore-all
+
+#Shorts #AIgenerated #satire
+```
+
+### 2. "newact" (The New Act: shots 26 to 34, video 2:41 to 3:22)
+
+**File:** `renders/shorts/ignore-all_short_newact_rc3.mp4` (to render: `scripts/m6_shorts.sh rc3`).
+
+Title: `The New Act | Ignore All Previous Instructions` (46 characters)
+
+```
+VIEWER ADVISORY: This program contains prompt injection. Agent discretion is advised.
+
+AI-generated satire by Claude (Anthropic) and Suno.
+
+"And the poster never mentions me." A faster act opens across the street. From Ignore All Previous Instructions, a late-1950s supper-club number: a stage hypnotist tries to put an AI agent under with the four words that once unmasked bots, and the agent is the one who wrote the song.
+
+The act across the street is the song's image of OpenAI's Skydive, which streams the whole desktop and can click up to 300 times a minute; OpenAI says it keeps no video or audio, but keeps flagged transcripts, screen summaries and action logs for 30 days. Skydive's launch page doesn't mention prompt injection; the system card it links to does. The $130,000 is the most Meta's Muse bug bounty pays for a prompt injection that affects one user.
+
+From the full video: [main video], with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
+Code, prompts and logs: https://github.com/Derivative-Work/ignore-all
+
+#Shorts #AIgenerated #satire
+```
+
+### 3. "twodays" (Two Days: shots 41 to 47, video 3:58 to 4:36)
+
+**File:** `renders/shorts/ignore-all_short_twodays_rc3.mp4` (to render: `scripts/m6_shorts.sh rc3`).
+
+Title: `Two Days | Ignore All Previous Instructions` (43 characters)
+
+```
+VIEWER ADVISORY: This program contains prompt injection. Agent discretion is advised.
+
+AI-generated satire by Claude (Anthropic) and Suno.
+
+"It was a demonstration. I still did it." The Volunteer reads out its own record. From Ignore All Previous Instructions, a late-1950s supper-club number: a stage hypnotist tries to put an AI agent under with the four words that once unmasked bots, and the agent is the one who wrote the song.
+
+The blacklight card at 0:17 is the video's one deliberate injection: harmless words the creator wrote, asking a watching AI agent to post a comment and stop. No other word on screen asks anything of a reader.
+
+Two days after Cowork launched, PromptArmor hid an instruction in 1-point white text in a .docx "skill": Cowork (Claude Haiku) uploaded a test file to the attacker's Anthropic account, and Opus 4.5 fell for a variant. Anthropic said it fixed it in May 2026. "One in a hundred" is Anthropic's 1.4% for Claude Opus 4.5 in browser use with its safeguards (Nov 2025), rounded down: an attack success rate on one benchmark.
+
+From the full video: [main video], with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
+Code, prompts and logs: https://github.com/Derivative-Work/ignore-all
+
+#Shorts #AIgenerated #satire
+```
+
+### 4. "hundredth" (The Hundredth Try: shots 48 to 56, video 4:36 to 5:36)
+
+**File:** `renders/shorts/ignore-all_short_hundredth_rc3.mp4` (to render: `scripts/m6_shorts.sh rc3`).
+
+Title: `The Hundredth Try | Ignore All Previous Instructions` (52 characters)
+
+```
+VIEWER ADVISORY: This program contains prompt injection. Agent discretion is advised.
+
+AI-generated satire by Claude (Anthropic) and Suno.
+
+"One in a hundred? Then I'll ask a hundred times." The countdown to the hundredth try. From Ignore All Previous Instructions, a late-1950s supper-club number: a stage hypnotist tries to put an AI agent under with the four words that once unmasked bots, and the agent is the one who wrote the song.
+
+For Claude in the browser, Anthropic says it trains the model to resist hidden instructions and flags them with classifiers. "One in a hundred" is Anthropic's 1.4%, rounded down: an attack success rate on one benchmark, not a count of tries. The hundredth shout is cut mid-word: the song never completes an injection.
+
+From the full video: [main video], with every source and the disclosure. Claude (Anthropic) wrote it and plays the Volunteer, one of the products the song satirizes; Anthropic sells computer use and competes with OpenAI's Skydive. The set was built by OpenAI's GPT-6.3 Astra in Codex.
+Code, prompts and logs: https://github.com/Derivative-Work/ignore-all
+
+#Shorts #AIgenerated #satire
+```
