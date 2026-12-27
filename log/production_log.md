@@ -5283,3 +5283,24 @@ Human interventions 78, 79.
   mirror jobs; the renders finished.
 - **Codex's note:** `scripts/m4_composite.py --hd` chose the newest plate among M4's folders before moving to M6's, so 12
   would still have taken `motion_r2`. Fixed by the agent (next entry).
+
+## 177. 2026-12-27 — 12 and 29 composited again; the fixes checked in the edit; 29's card box was wrong, Codex m6_09 (CPU; GPU by Codex)
+
+- **`scripts/m4_composite.py`** (the old copy in `scratch/m7/m4_composite_before_r3.py`): with `--hd`, the newest plate is
+  chosen among the 1080 renders, not M4's (only 12 differs: M4's newest is `motion_r2`, M6's `motion_r3`; checked over the
+  nine plate folders).
+- **Moved aside:** `assets/gen/m6/comp/m4_12_s101` and `m4_29_720p_gated_s100`, with their review videos, to
+  `archive/m6/before_m6_08/comp/`.
+- **Ran:** `scripts/m4_composite.py comp 12 --hd --seeds 101 --takes m4_12_s101` (115 frames) and `comp 29 --hd --seeds 100
+  --takes m4_29_720p_gated_s100` (101 frames, 56 laid), 28 s; `scripts/m5_stage.py --hd 10 12 16 29 34` and the same at
+  half size (frame counts checked: 96, 115, 274, 101, 231). 12's composite against the old: her shadow on the riser and
+  boards as she crosses (`scratch/m7/fixes/comp_12_29.jpg`).
+- **In the edit:** `Final` stills at 1310, 1511, 1540, 2280, 4177, 4190, 4723, 6746 → `review/m6/rc4_fixes_in_edit.jpg`
+  (viewed): the tape flat in 10; her shadow in 12; the new lipstick in 16 and 34; no burned-in line over 48. **29: card 9
+  still hides the right end of the poster's two lowest lines.** The agent's box for the card in m6_08's brief (x 1450 to
+  1850) was wrong: the card is 780 px wide, 84 px from the right, so it covers x 1056 to 1836, y 628 to 852 (from its
+  layout in `FactCards.tsx` and the still); the first measurement had taken the poster's own cream paper for the card's.
+- **Codex m6_09** (`log/prompts/codex/m6_09_poster_frame.md`, verbatim; `scratch/codex/run_m6_09.sh`): the `pov` camera
+  reframed again so no lettering falls inside x 1040 to 1860, y 610 to 870, nor below y 870, the bill unchanged. m6_08's
+  render of the view moved to `archive/m6/before_m6_09/plates_29/pov`, its stills to `scratch/m6check_before_m6_09/` and
+  `scratch/m6test_before_m6_09/`.
