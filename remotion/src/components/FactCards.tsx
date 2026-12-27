@@ -7,7 +7,7 @@ import {interpolate} from 'remotion';
 import {CARDS, FPS, MAP, PAL, SANS, SERIF, SHOTS, clamp, smoothT} from '../config';
 
 const LINES: Record<string, any> = Object.fromEntries((MAP.lines as any[]).map((l) => [l.key, l]));
-const FADE = 8;
+export const FADE = 8;
 
 /** An anchor in the timing map's terms, as an edit frame. */
 export const anchor = (a: string, offset = 0): number => {
@@ -18,11 +18,11 @@ export const anchor = (a: string, offset = 0): number => {
   return Math.round((s + offset) * FPS);
 };
 
-type Card = {n: number; id: string; tier: string; date: string; text: string; source: string; from: string; to: string;
+export type Card = {n: number; id: string; tier: string; date: string; text: string; source: string; from: string; to: string;
   from_offset_s?: number; to_offset_s?: number; place?: 'left' | 'right' | 'bottom-left' | 'bottom-right'; width?: number; label?: string;
   then?: {from: string; from_offset_s?: number; text: string; source?: string}[]};
 export const FACT: Card[] = CARDS.fact_cards as Card[];
-const span = (c: Card): [number, number] => [anchor(c.from, c.from_offset_s ?? 0), anchor(c.to, c.to_offset_s ?? 0)];
+export const span = (c: Card): [number, number] => [anchor(c.from, c.from_offset_s ?? 0), anchor(c.to, c.to_offset_s ?? 0)];
 
 /** The card on screen at an edit frame, as the animatic's strip names it. */
 export const cardAt = (frame: number): string | null => {

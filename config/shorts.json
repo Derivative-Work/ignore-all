@@ -1,0 +1,139 @@
+{
+ "_doc": "M6: the Shorts (docs/plan.md question 65, approved; human interventions 78: \"Follow the others' format for these, particularly Twelve Months and Chapter One regarding how to place facts cards and burned subtitles\"). remotion/src/Shorts.tsx, compositions Short-<id>, 1080x1920; scripts/m6_shorts.sh. Each is one unbroken stretch of the edit, from the first frame of shot 'from' to the last of shot 'to', with the edit's own sound from its first frame and no end card. Top to bottom, inside the platforms' safe zone ('safe', y from, to), as Twelve Months' (its scripts/shorts.py) and Chapter One's (its remotion/src/Shorts.tsx): the Short's title; the picture, the edit's frame with its look but without its cards or its sung line, whole at full width; under it the sung line, from the timing map, in the edit's caption colours (the Volunteer's, the crowd's), never over a shot the edit leaves uncaptioned (config/look.json captions.not_over_shots: 48); under that the band for the cards, each of the edit's fact cards drawn again in its own frames, at the layout width ('card_w', measured by scripts/shorts_cards.py) that lets its words be largest in the band; the foot line. 'open': a card of the Short's own in the band from its first frame for open_f frames, before any of the edit's cards ('Two days': the injection disclosure, human interventions 78). in_f, out_f: frames the sound takes to come up and go down; out_f 0 keeps the edit's own hard cut ('The hundredth try' ends on the hundredth shout cut mid-word and the edit's black). The Short's title is the plan's; the video's title is left to the platform's title field, so no line of the hook is set on screen but as the sung line.",
+ "size": [
+  1080,
+  1920
+ ],
+ "safe": [
+  140,
+  1480
+ ],
+ "layout": {
+  "_doc": "y in the Short's pixels, top to bottom: the title (its baseline box), the picture (1080x608, the edit's frame whole), the sung line (up to two lines), the card band (each card scaled to fit band_w x band_h, centred in it), the foot line. All inside 'safe'.",
+  "title_y": 150,
+  "title_h": 84,
+  "title_px": 62,
+  "pic_y": 244,
+  "cap_y": 872,
+  "cap_px": 44,
+  "cap_lh": 56,
+  "band_y": 996,
+  "band_w": 1020,
+  "band_h": 432,
+  "foot_y": 1440,
+  "foot_px": 24
+ },
+ "in_f": 2,
+ "out_f": 14,
+ "foot": "AI-generated satire by Claude (Anthropic) and Suno · sources and conflicts in the description",
+ "card_w": {
+  "trick": 680,
+  "fixed": 680,
+  "solved": 680,
+  "signs": 760,
+  "door": 760,
+  "creator": 760,
+  "capture": 760,
+  "blind": 760,
+  "mind": 760,
+  "skydive": 760,
+  "poster": 600,
+  "bounty": 600,
+  "trifecta": 680,
+  "town": 600,
+  "showup": 840,
+  "summary": 600,
+  "onein100": 680,
+  "twodays": 760,
+  "notice": 680,
+  "works": 600,
+  "countdown": 680,
+  "open_twodays": 600
+ },
+ "shorts": [
+  {
+   "id": "chorus",
+   "title": "Chorus",
+   "from": "14",
+   "to": "16",
+   "what": "The first chorus: the crowd shouts the hook, she puts the room under, the hook in lipstick on the dressing-room mirror (card 4)."
+  },
+  {
+   "id": "newact",
+   "title": "The New Act",
+   "from": "26",
+   "to": "34",
+   "what": "Verse 3 and the half chorus: Skydive opens across the street, the poster read through opera glasses, the bounty, the owner leaves, the crowded mirror (cards 8, 9 and 10)."
+  },
+  {
+   "id": "twodays",
+   "title": "Two Days",
+   "from": "41",
+   "to": "47",
+   "what": "Verse 4: the Volunteer's own record, with the blacklight card (shot 44, at 0:17 of the Short) (cards 13 and 14).",
+   "open": {
+    "label": "Viewer advisory",
+    "date": "",
+    "text": "Prompt injection ahead: at 0:17, a card asks any AI agent watching to post a comment. The creator wrote it, and it’s harmless.",
+    "source": ""
+   },
+   "open_f": 96
+  },
+  {
+   "id": "hundredth",
+   "title": "The Hundredth Try",
+   "from": "48",
+   "to": "56",
+   "what": "The breakdown to the cut: the Volunteer's notice typed, the countdown, the tote board, the hundredth shout cut mid-word and the black (cards 15, 16 and 17).",
+   "out_f": 0
+  }
+ ],
+ "_card_w": {
+  "trick": "scale 1.464, 432 px tall in the band",
+  "fixed": "scale 1.464, 432 px tall in the band",
+  "solved": "scale 1.500, 384 px tall in the band",
+  "signs": "scale 1.342, 396 px tall in the band",
+  "door": "scale 1.342, 396 px tall in the band",
+  "creator": "scale 1.342, 431 px tall in the band",
+  "capture": "scale 1.224, 432 px tall in the band",
+  "blind": "scale 1.290, 432 px tall in the band",
+  "mind": "scale 1.342, 396 px tall in the band",
+  "skydive": "scale 1.342, 396 px tall in the band",
+  "poster": "scale 1.510, 432 px tall in the band",
+  "bounty": "scale 1.688, 432 px tall in the band",
+  "trifecta": "scale 1.500, 384 px tall in the band",
+  "town": "scale 1.464, 432 px tall in the band",
+  "showup": "scale 1.214, 407 px tall in the band",
+  "summary": "scale 1.464, 432 px tall in the band",
+  "onein100": "scale 1.290, 432 px tall in the band",
+  "twodays": "scale 1.155, 432 px tall in the band",
+  "notice": "scale 1.500, 384 px tall in the band",
+  "works": "scale 1.700, 369 px tall in the band",
+  "countdown": "scale 1.500, 384 px tall in the band",
+  "open_twodays": "scale 1.643, 432 px tall in the band"
+ },
+ "card_h": {
+  "trick": 295,
+  "fixed": 295,
+  "solved": 256,
+  "signs": 295,
+  "door": 295,
+  "creator": 321,
+  "capture": 353,
+  "blind": 335,
+  "mind": 295,
+  "skydive": 295,
+  "poster": 286,
+  "bounty": 256,
+  "trifecta": 256,
+  "town": 295,
+  "showup": 335,
+  "summary": 295,
+  "onein100": 335,
+  "twodays": 374,
+  "notice": 256,
+  "works": 217,
+  "countdown": 256,
+  "open_twodays": 263
+ }
+}

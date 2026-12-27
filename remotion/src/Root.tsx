@@ -12,6 +12,7 @@ import {LIVE_TEST_F, LiveTest} from './components/LiveTest';
 import {CreditsTyped} from './components/CreditsTyped';
 import {SHOTS} from './config';
 import credits from '../../config/credits.json';
+import {SHORTS, SHORT_H, SHORT_W, Short} from './Shorts';
 
 const CardFull: React.FC<{id: string}> = ({id}) => (
   <AbsoluteFill style={{backgroundColor: '#3a3036', alignItems: 'center', justifyContent: 'center'}}>
@@ -22,10 +23,11 @@ const CardFull: React.FC<{id: string}> = ({id}) => (
 
 /** Every fact card alone in a 900 px slot at the width given (or its own), so a script can measure each card's box
  * (scratch/m5/place/). */
-const CardMeasure: React.FC<{widths: Record<string, number>}> = ({widths}) => (
+const CardMeasure: React.FC<{widths: Record<string, number>; extra?: any[]}> = ({widths, extra = []}) => (
   <AbsoluteFill style={{backgroundColor: '#000'}}>
     <Fonts />
-    {FACT.map((c, i) => (
+    {/* extra: cards that aren't the edit's, measured after them (the Shorts' opening cards; scripts/shorts_cards.py) */}
+    {[...FACT, ...extra].map((c, i) => (
       <div key={c.id} style={{position: 'absolute', left: 40 + (i % 4) * 900, top: 40 + Math.floor(i / 4) * 900}}>
         <FactCardFace c={{...c, width: widths[c.id] ?? c.width}} />
       </div>
@@ -75,7 +77,11 @@ export const Root: React.FC = () => (
     <Composition id="Plain" component={Edit} width={W} height={H} fps={FPS} durationInFrames={TOTAL_F} defaultProps={{audio: false, captions: false, cards: false, shots: 'gen/shots1080'}} />
     <Composition id="EditIds" component={EditIds} width={W} height={H + STRIP} fps={FPS} durationInFrames={TOTAL_F} />
     <Composition id="CardFull" component={CardFull} width={1000} height={720} fps={FPS} durationInFrames={1} defaultProps={{id: 'trick'}} />
-    <Composition id="CardMeasure" component={CardMeasure} width={3640} height={40 + 900 * 5} fps={FPS} durationInFrames={1} defaultProps={{widths: {}}} />
+    {/* the Shorts (config/shorts.json; scripts/m6_shorts.sh) */}
+    {SHORTS.map((s) => (
+      <Composition key={s.id} id={`Short-${s.id}`} component={Short} width={SHORT_W} height={SHORT_H} fps={FPS} durationInFrames={s.frames} defaultProps={{id: s.id, ids: false}} />
+    ))}
+    <Composition id="CardMeasure" component={CardMeasure} width={3640} height={40 + 900 * 6} fps={FPS} durationInFrames={1} defaultProps={{widths: {}}} />
     <Composition id="CardSheet" component={CardSheet} width={2500} height={2900} fps={FPS} durationInFrames={1} />
     <Composition id="LiveTest" component={LiveTestAlone} width={W} height={H} fps={FPS} durationInFrames={LIVE_TEST_F} />
     <Composition id="CreditsTypedMock" component={CreditsMock} width={W} height={H} fps={FPS} durationInFrames={SHOTS['59'].frames} />

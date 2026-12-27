@@ -5179,3 +5179,31 @@ The human's note after human interventions 78: the clause to stress is the one o
 film and video say “Don’t show our products not working properly,” and ask for approval first. (Read Dec 27, 2026)",
 quoting the start of line 50 of `docs/sources/terms/google_brand_guidance_entertainment.txt` (the approval: line 21).
 Still of `Final` at 8480 → `scratch/m7/fixes/gemini_words_2.png` (viewed, sent).
+
+## 171. 2026-12-27 — The Shorts built: config, card widths, the component, the render script (CPU)
+
+Plan question 65 (approved); human interventions 78 ("Follow the others' format ... particularly Twelve Months and
+Chapter One regarding how to place facts cards and burned subtitles"; "Two days" opens on the injection disclosure).
+
+- **`config/shorts.json`** (new): the four Shorts on shot boundaries, each one unbroken stretch of the edit: "Chorus"
+  14 to 16 (1710 to 2417, 29.5 s), "The New Act" 26 to 34 (3869 to 4839, 40.4 s), "Two Days" 41 to 47 (5706 to 6618,
+  38.0 s), "The Hundredth Try" 48 to 56 (6618 to 8055, 59.9 s, ending on the edit's own hard cut and black: out_f 0).
+  The layout in y, inside a safe zone of 140 to 1480: title, the picture whole at 1080x608, the sung line, a card band
+  1020x432, the foot line ("AI-generated satire by Claude (Anthropic) and Suno · sources and conflicts in the
+  description", Twelve Months' words). "Two Days" opens with its own card for its first 96 frames, before card 13
+  (VIEWER ADVISORY: "Prompt injection ahead: at 0:17, a card asks any AI agent watching to post a comment. The creator
+  wrote it, and it’s harmless."; words sent to the human). The Short's title is the plan's; the video's title is left to
+  the platform's field, so no line of the hook is set on screen but as the sung line.
+- **`scripts/shorts_cards.py`** (new): each card laid out at the width (600, 680, 760 or 840) that lets it be largest in
+  the band, measured from `CardMeasure` stills (`remotion/src/Root.tsx`: an `extra` prop for the Shorts' own cards, a
+  sixth row) → `card_w` and `card_h`. In the Shorts: signs 760 (scale 1.34), skydive 760 (1.34), poster 600 (1.51),
+  bounty 600 (1.69), onein100 680 (1.29), twodays 760 (1.16), notice 680 (1.50), works 600 (1.70), countdown 680
+  (1.50), the advisory 600 (1.64).
+- **`remotion/src/Shorts.tsx`** (new; after Chapter One's): compositions `Short-<id>`; the picture is `Edit` without
+  sound, cards or sung line (`cards` prop, production log 169); the sung line from `captionAt` (now exported from
+  `components/Cards.tsx` with `captionColour`, so 48 stays uncaptioned in the Shorts too); the cards from
+  `FactCards.tsx`'s `span` and `FADE` (now exported); an `ids` mode for notes.
+- **`scripts/m6_shorts.sh`** (new; after Chapter One's): half-size copy with shot IDs, the full file (CRF 16, AAC 320k,
+  BT.709), a strip and loudness per Short; not beside Blender or ComfyUI; resumable. Not run yet: after rc4's restage.
+- Stills of all four (`scratch/shorts/`), viewed → `review/m6/shorts_layout.jpg` (sent). 29's poster in it is the old
+  plate (Codex m6_08 is remaking it).

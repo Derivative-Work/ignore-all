@@ -62,7 +62,9 @@ export const Marquee: React.FC = () => {
 
 const C = LOOK.captions;
 /** The line being sung, at edit time t (s). In scope it sits inside the picture, above the bar. */
-export const Caption: React.FC<{t: number; scope?: boolean}> = ({t, scope}) => {
+/** The sung line captioned at edit time t, or null: held a little past its end, or to the next line across a short gap;
+ * none over a shot whose picture already carries the words (48's teletype; human interventions 78). */
+export const captionAt = (t: number): any | null => {
   const ls = MAP.lines as any[];
   const i = ls.findIndex((l, k) => {
     const next = ls[k + 1]?.start ?? 1e9;
@@ -70,17 +72,23 @@ export const Caption: React.FC<{t: number; scope?: boolean}> = ({t, scope}) => {
     return t >= l.start - 1e-6 && t < end;
   });
   if (i < 0) return null;
-  // No burned-in line over a shot whose picture already carries the words (48's teletype; human interventions 78).
   const over = (MAP.shots as any[]).find((s) => t >= s.start - 1e-6 && t < s.end);
   if (over && (C.not_over_shots ?? []).includes(over.id)) return null;
-  const l = ls[i];
+  return ls[i];
+};
+/** A sung line's colour: the Volunteer's, the crowd's, or the Hypnotist's ivory. */
+export const captionColour = (l: any): string => (l.part === 'volunteer' ? PAL.standby : l.part === 'audience' ? PAL.gold : PAL.ivory);
+
+export const Caption: React.FC<{t: number; scope?: boolean}> = ({t, scope}) => {
+  const l = captionAt(t);
+  if (!l) return null;
   const base = scope ? SCOPE_BAR : 0;
   return (
     <>
       {/* a soft dark fade behind the line, for pale clothes and tablecloths */}
       <div style={{position: 'absolute', left: 0, right: 0, bottom: base, height: 250, background: 'linear-gradient(0deg, rgba(6,2,4,0.72), rgba(6,2,4,0.5) 45%, rgba(6,2,4,0))'}} />
       <div style={{position: 'absolute', left: 0, right: 0, bottom: (scope ? SCOPE_BAR : 0) + C.bottom_px - (scope ? 34 : 0), textAlign: 'center', fontFamily: SANS, fontWeight: 500, fontStyle: l.spoken ? 'italic' : 'normal',
-      fontSize: C.font_px, color: l.part === 'volunteer' ? PAL.standby : l.part === 'audience' ? PAL.gold : PAL.ivory, textShadow: '0 2px 5px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.8)', padding: '0 220px'}}>{l.text}</div>
+      fontSize: C.font_px, color: captionColour(l), textShadow: '0 2px 5px rgba(0,0,0,0.95), 0 0 18px rgba(0,0,0,0.8)', padding: '0 220px'}}>{l.text}</div>
     </>
   );
 };
