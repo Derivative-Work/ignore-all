@@ -1089,3 +1089,32 @@ Human interventions 60, 61; production log 143. Changes decisions 56 where it sa
   colours, the type head running along the line. The real version is shot 48's teletype in Blender (Codex's set),
   rendered after the audits with the same timing file; its paper would need to be wider for 37 columns, or the type
   smaller. Until the human approves, the edit's 59 keeps the end cards, stretched to 48.25 s.
+
+## 62. 2026-12-27 — The M7 rulings carried out: a margin bell; the subtitles; where the triage gave no view (agent)
+
+- **The bell** (human interventions 74): the page is 40 columns (`config/credits.json` "page"), and the bell rings as the
+  carriage reaches column 32, eight from the right margin (`"bell_col": 32`), the warning a typewriter or a page printer
+  gives, once a line; a line shorter than that doesn't ring. It sounds on that character's sixteenth, like the key that
+  moves the carriage there, so it falls wherever the line puts it. On the T7 page four lines ring (the first, the set,
+  the pictures and the address), at 31.52, 53.54, 57.99 and 71.38 s of the music, each a sixteenth (0.11 s) before a
+  tracked beat: none on a beat, a barline or a chord. The last line no longer ends on a bell; its last character still
+  lands on the last chord, which is the typing's timing, not the bell's. The bell's pitch stays as Codex tuned it (F): a
+  real bell has one fixed pitch, and this is it.
+- **The time for the typing** (H4): with Claude and Gemini on one slide, 57 ends at 28.0 s (672 frames, a frame before
+  the music's entrance at 28.03 s) instead of 29.75, and 59 starts there and runs 50.0 s, so the edit's length is
+  unchanged (9,927 frames). Starting at 28.06 s, the T7 page fits at the usual three-sixteenth return, with 10 beats to
+  spare, shared out as pauses at the blank lines (4, 3, 3). From 29.75 s it ran 10 sixteenths long, and even from 28.95
+  s the music's rest pushed it over. The slides: ChatGPT from 6.63 s (two runs, 3.3 s each, as before), Claude and
+  Gemini from 13.32 s (2.9 s each, under ChatGPT's), OpenClaw from 19.13 s (four runs, 2.2 s each, as before).
+- **The stamp** (H5) is lettering, so the agent drew it, in Codex's builder (`blender/build_hotel.py`, the receipt's
+  print master) with Codex's own recipe for 21's OPEN stamp: same red, same face, boxed, crooked, unevenly inked. The
+  geometry is untouched. The library it is packed into (`hotel.blend`) was rebuilt (the old one in
+  `archive/m6/hotel_lib_before_m7_stamp/`). `blender/hotel.py` needed one change to load at all: it read the length of
+  shot 21, retired for 20a (decisions 56), from the timing map; it now skips shots the map doesn't list.
+- **The subtitles** (H3): `subtitles/ignore-all.en.srt` gains the advisory and the blacklight card's writing as cues at
+  their times, as `edit/livetest/ignore-all-livetest.en.srt` had them (plan question 67's first proposal). The honest
+  card's line to agents over 20a (its second proposal) stays open: the ruling was about the card's words.
+- **Where the triage gave no view,** Claude's, now that the human has taken its views on the rest: H10 (the test
+  upload's working title in four stills) is left as it is, being what the agents saw and nothing private; H12 (card 6)
+  keeps its words, already 3.2 words a second, the caveat on browsers being in it; H14 (card 5 and accessibility) goes to
+  the description's line, not the card, which condensing would lengthen.

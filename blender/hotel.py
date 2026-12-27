@@ -30,7 +30,7 @@ from mathutils import Euler
 from mathutils import Vector as V
 
 SHOTS = {s["id"]: s for s in json.loads((k.ROOT / "timing/map.json").read_text())["shots"]}
-LENGTH = {n: SHOTS[n]["frames"] for n in ("13", "21", "37", "38", "39", "42", "43", "44")}
+LENGTH = {n: SHOTS[n]["frames"] for n in ("13", "21", "37", "38", "39", "42", "43", "44") if n in SHOTS}  # 21 retired for 20a (decisions 56)
 BOOKED, SOLID, TURN, AGENTS = 20, 32, 74, 89
 MAIL, BANK, CHAT, TAB = 9, 38, 67, 102
 BANK_CUT, CHAT_CUT, TAB_CUT = 30, 54, 91

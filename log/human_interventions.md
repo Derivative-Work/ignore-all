@@ -889,3 +889,36 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   then triages all six (the series' way: proposals only, for the human to rule on, every finding Claude would not take
   up listed for the human). `~/llm` is read, never written; its key is read at run time and never written down.
 - **Done:** production logs 159 and on.
+
+## 74. 2026-12-27 — The M7 rulings
+
+- **Said:** "H1: let's keep this the way a typewriter actually behaves -- the bell if the line is getting too long. Don't
+  try to align the bell to barlines: that plus rapid strings (which this instrumental doesn't have) are the main
+  borrowing risk. H2: leave it as is. The actual injection is innocuous enough if performed (which seems unlikely after
+  running the tests). H3: Keep them and fix the claim. H4: Yes. This might also save some more time for the end typing
+  afterwards too. H5: Yes, add it. I'm good with your recommendations on the rest and the gist of the proposed updated
+  cards, but let's see about condensing them for readability"
+- **On:** `log/audits/2026-12-27_m7_triage.md` (production log 159).
+- **Read as:**
+  - H1: the typed credits' bell is a margin bell, as on a real machine: it rings once, on a line that runs close to the
+    page's right margin, when the carriage passes the bell's point, wherever that falls in the music; short lines don't
+    ring, and no bell is placed on a barline or a chord (decisions 62).
+  - H2: shot 44's card stays as it is (decisions 24).
+  - H3: the release's subtitles carry the card's words, as the test upload's did (plan question 67, its first half), and
+    the record stops saying shot 44 is the one place they can be read: it is the one place on screen.
+  - H4: Claude and Gemini share one slide in 57; the time saved may go to the typed credits.
+  - H5: the receipt in shot 42 is stamped DRAMATIZED (the word as the triage gave it); 42 is rendered again.
+  - The rest: the triage's proposals and Claude's views stand (T1 to T20; H6 to H16 as Claude's views give them), with
+    the cards' words condensed for reading and shown to the human, exactly, before any render.
+- **Done:** production logs 160 and on; decisions 62.
+
+## 75. 2026-12-27 — Cards 11 and 15 (on the condensed drafts)
+
+- **Said:** "I primarily meant the facts cards", then "Card 11: Put Copilot and Gemini back. Card 15: That phrasing is
+  awkward".
+- **On:** human interventions 74's "condensing them for readability", and the drafts in `docs/m7_cards_condensed.md`.
+- **Read as:** the condensing is for the fact cards; the live test's words and the typed credits take the triage's
+  wording (T2 to T7) as proposed, trimmed only to fit. Card 11 ("town") keeps Copilot Actions and Gemini in Chrome as
+  the experimental ones; card 15 ("notice") is reworded to read naturally, still limited to browser use. Both go back to
+  the human, word for word, before any render.
+- **Done:** `docs/m7_cards_condensed.md` revised; production logs 160 and on.

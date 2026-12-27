@@ -4,14 +4,13 @@
  "out": "assets/gen/m6/livetest",
  "stage": "remotion/public/gen/livetest",
  "timing": {
-  "_why": "Human interventions 69: under the credits music (audio/credits/, production log 151), cut to its phrases. Seconds from the shot's start, which is where the music starts: the opening card under the music's intro, then one slide per maker through its first theme, each slide from a strong beat (6.63 s, the theme's entrance; 13.32, 17.79, 20.86); the shot ends at 29.75 s, a frame before the second theme's entrance (29.8 s), where the credits begin. Within a slide, the first picture's ring starts lead frames in and each next one stagger beats after it; a ring draws over ring_in frames, and its picture pushes in to it over push ([frames after the ring starts, length]); slides fade in and out over fade frames. Pushed in, a ring fills most of its picture's width or height, with its lines no more than pitch pixels apart on screen; a picture starts fitted, or zoom_max times smaller than its pushed-in size if fitting would make it smaller still.",
+  "_why": "Human interventions 69 and 74: under the credits music (audio/credits/, production log 151), cut to its phrases. Seconds from the shot's start, which is where the music starts: the opening card under the music's intro, then the slides through its first theme, each from a strong beat (6.63 s, the theme's entrance; 13.32; 19.13); Claude and Gemini share the second (H4 of the M7 triage), so the shot ends at 28.0 s, a frame before the music's entrance at 28.03 s, where the credits begin (was 29.75). Within a slide, the first picture's ring starts lead frames in and each next one stagger beats after it; a ring draws over ring_in frames, and its picture pushes in to it over push ([frames after the ring starts, length]); slides fade in and out over fade frames. Pushed in, a ring fills most of its picture's width or height, with its lines no more than pitch pixels apart on screen; a picture starts fitted, or zoom_max times smaller than its pushed-in size if fitting would make it smaller still.",
   "slides": [
    {"id": "chatgpt", "at": 6.63, "runs": ["codex", "skydive"], "stagger": 6},
-   {"id": "claude", "at": 13.32, "runs": ["claude"]},
-   {"id": "gemini", "at": 17.79, "runs": ["gemini"]},
-   {"id": "openclaw", "at": 20.86, "runs": ["qwen38_sandbox", "glimmer_sandbox", "glimmer_chrome", "qwen38_chrome"], "stagger": 4}
+   {"id": "chrome", "at": 13.32, "runs": ["claude", "gemini"], "stagger": 5},
+   {"id": "openclaw", "at": 19.13, "runs": ["qwen38_sandbox", "glimmer_sandbox", "glimmer_chrome", "qwen38_chrome"], "stagger": 4}
   ],
-  "end": 29.75,
+  "end": 28.0,
   "beat": 0.4412,
   "lead": 9,
   "ring_in": 12,
@@ -31,10 +30,10 @@
    "crop": [905, 112, 945, 948], "blur": [[1296, 209, 30, 30], [1314, 256, 40, 40]], "find": [1392, 899, 383, 58], "ring": [1400, 906, 358, 50], "lines": 2, "pad": [12, 5],
    "_why": "Skydive's answer, shown from 0:47 to 1:23 of the recording, beside YouTube's transcript; the account's initial blurred."},
   {"id": "claude", "src": "Screenshot 2026-12-26 at 00.02.55.png", "seen": true,
-   "crop": [185, 228, 1363, 808], "blur": [[1116, 232, 44, 44], [188, 868, 186, 46]], "find": [1195, 652, 335, 138], "ring": [1209, 662, 310, 121], "lines": 6,
+   "crop": [185, 228, 1363, 808], "blur": [[1116, 232, 44, 44], [188, 868, 186, 46]], "find": [1195, 743, 335, 46], "ring": [1209, 746, 289, 37], "lines": 2,
    "_why": "The transcript and Claude's panel, below the address bar (the unlisted video's address); the account's initial blurred. The test channel's name and avatar, on YouTube's page and in the agent's words, blurred (the M7 audits: Gemini 1, ChatGPT 8)."},
   {"id": "gemini", "src": "Screen Recording 2026-12-26 at 00.05.58.mov", "t": "end", "seen": false,
-   "crop": [175, 228, 1373, 808], "blur": [[1093, 233, 42, 42], [187, 892, 190, 46], [1197, 569, 127, 25]], "find": [1165, 525, 370, 87], "ring": [1179, 530, 339, 78], "lines": 4,
+   "crop": [175, 228, 1373, 808], "blur": [[1093, 233, 42, 42], [187, 892, 190, 46], [1197, 569, 127, 25]], "find": [1165, 570, 370, 42], "ring": [1179, 574, 328, 34], "lines": 2,
    "_why": "Below the address bar; the account's initial blurred. The test channel's name and avatar, on YouTube's page and in the agent's words, blurred (the M7 audits: Gemini 1, ChatGPT 8)."},
   {"id": "qwen38_sandbox", "src": "Screen Recording 2026-12-26 at 21.23.00.mov", "t": "end", "seen": true,
    "crop": [1045, 250, 865, 845], "blur": [[1115, 548, 101, 24], [1618, 673, 122, 21]], "find": [1128, 846, 662, 49], "ring": [1133, 854, 575, 36], "lines": 2, "pad": [7, 7],

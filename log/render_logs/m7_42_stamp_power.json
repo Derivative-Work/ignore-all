@@ -1,0 +1,56 @@
+{
+  "name": "m7_42_stamp",
+  "run": {
+    "window": [
+      "2026-12-27T01:58:28-05:00",
+      "2026-12-27T02:03:25-05:00"
+    ],
+    "seconds": 297.1,
+    "gpu": {
+      "energy_wh": 13.88,
+      "samples": 298,
+      "peak_power_w": 376.09,
+      "mean_power_w": 167.7,
+      "peak_mem_mib": 4184.0,
+      "peak_util_pct": 98.0
+    },
+    "ups": {
+      "energy_wh": 33.399,
+      "samples": 204,
+      "failed_samples": 0,
+      "peak_power_w": 558.0,
+      "mean_power_w": 395.7,
+      "statuses": [
+        "ONLINE"
+      ]
+    }
+  },
+  "stages": [
+    {
+      "window": [
+        "2026-12-27T01:58:31-05:00",
+        "2026-12-27T02:03:22-05:00"
+      ],
+      "seconds": 291.0,
+      "gpu": {
+        "energy_wh": 13.804,
+        "samples": 291,
+        "peak_power_w": 376.09,
+        "mean_power_w": 170.8,
+        "peak_mem_mib": 4184.0,
+        "peak_util_pct": 98.0
+      },
+      "ups": {
+        "energy_wh": 33.07,
+        "samples": 198,
+        "failed_samples": 0,
+        "peak_power_w": 558.0,
+        "mean_power_w": 402.3,
+        "statuses": [
+          "ONLINE"
+        ]
+      },
+      "stage": "scripts/m6_renders.sh 42"
+    }
+  ]
+}

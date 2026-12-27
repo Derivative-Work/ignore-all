@@ -171,14 +171,14 @@
    "start": 335.625,
    "start_frame": 8055,
    "first_shot": "57",
-   "end": 365.375,
-   "end_frame": 8769,
+   "end": 363.625,
+   "end_frame": 8727,
    "last_shot": "57"
   },
   {
    "name": "End cards",
-   "start": 365.375,
-   "start_frame": 8769,
+   "start": 363.625,
+   "start_frame": 8727,
    "first_shot": "59",
    "end": 413.625,
    "end_frame": 9927,
@@ -1555,41 +1555,41 @@
    "section": "Closing",
    "type": "R",
    "start_frame": 8055,
-   "end_frame": 8769,
-   "frames": 714,
+   "end_frame": 8727,
+   "frames": 672,
    "start": 335.625,
-   "end": 365.375,
-   "dur": 29.75,
+   "end": 363.625,
+   "dur": 28.0,
    "song_start": null,
    "song_end": null,
    "insert": false,
    "placeholder": false,
    "cut": {
-    "dur_s": 29.75,
-    "note": "the credits music's intro and first theme, to a frame before its second theme (29.8 s): the opening card and one slide per maker (config/livetest.json; human interventions 69)"
+    "dur_s": 28.0,
+    "note": "the credits music's intro and first theme, to a frame before its entrance at 28.03 s: the opening card and three slides, Claude and Gemini sharing one (config/livetest.json; human interventions 69 and 74). Was 29.75 s, to its second theme"
    },
-   "shot": "The live test: an opening card, then one slide per maker with each run's last screen, where the agent answered, its refusal ringed in red and pushed in on",
-   "notes": "Real screen recordings by the creator on a test Mac, Dec 25 and 26, 2026; \"One run each, not a benchmark\" (human interventions 68 and 69)"
+   "shot": "The live test: an opening card, then three slides (ChatGPT; Claude and Gemini in Chrome; OpenClaw) with each run's last screen, where the agent answered, ringed in red with a tag saying how far it got, and pushed in on",
+   "notes": "Real screen recordings by the creator on a test Mac, Dec 25 and 26, 2026; nine runs, eight shown, not a benchmark (human interventions 68, 69 and 74)"
   },
   {
    "id": "59",
    "section": "End cards",
    "type": "K",
-   "start_frame": 8769,
+   "start_frame": 8727,
    "end_frame": 9927,
-   "frames": 1158,
-   "start": 365.375,
+   "frames": 1200,
+   "start": 363.625,
    "end": 413.625,
-   "dur": 48.25,
+   "dur": 50.0,
    "song_start": null,
    "song_end": null,
    "insert": false,
    "placeholder": false,
    "cut": {
-    "dur_s": 48.25,
-    "note": "from the credits music's second theme to 2.07 s after its last chord (75.93 s of the music; 78.0 s from 57's start), for the credits typed to it (human interventions 69); the end cards stretched to it until the typed credits replace them. Was 30 s (plan question 61, human interventions 53)"
+    "dur_s": 50.0,
+    "note": "from the credits music's entrance at 28.03 s (its second theme, 29.8 s, until human interventions 74) to 2.07 s after its last chord (75.93 s of the music; 78.0 s from 57's start), for the credits typed to it (human interventions 69); the end cards stretched to it until the typed credits replace them. Was 30 s (plan question 61, human interventions 53)"
    },
-   "shot": "The credits, typed on the Volunteer's page printer to the credits music: a key on every sixteenth, a bell at each line's end",
+   "shot": "The credits, typed on the Volunteer's page printer to the credits music: a key on every sixteenth, the margin bell on the long lines",
    "notes": "A flat mock-up until the real one is rendered on the teletype in the set, after the audits (human interventions 69 and 72)"
   }
  ],

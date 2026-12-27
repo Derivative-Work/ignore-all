@@ -192,6 +192,21 @@ def lettering(parts, main, signs, directory):
         bill.paste("#654961", (118, 3342), ribbon(Image.new("L", (1044, 9), 255), rng, 113))
         m = ribbon(ink(s["foot"], face), rng, 129)
         bill.paste("#50324e", ((1280 - m.width) // 2, 3460), m)
+        if s.get("stamp"):
+            # Human interventions 74 (the agent, after the M7 audits): stamped across the figures like 21's OPEN, in
+            # the same red and recipe, multiplied so the print shows through the ink.
+            m = ink(s["stamp"], font(s["stamp_font"], 104))
+            mark = Image.new("L", (m.width + 56, m.height + 40))
+            mark.paste(m, (28, 20))
+            ImageDraw.Draw(mark).rounded_rectangle(
+                (5, 5, mark.width - 6, mark.height - 6), 10, outline=255, width=9
+            )
+            mark = ribbon(mark, rng, 99, 9).rotate(-3.0, Image.Resampling.BICUBIC, expand=True)
+            if mark.width > 1200:
+                raise ValueError("Stamp wider than the receipt")
+            layer = Image.new("RGB", bill.size, "#ffffff")
+            layer.paste("#b01024", ((1280 - mark.width) // 2, 3122 - mark.height // 2), mark)  # in the gap between HELD and THROUGH
+            bill = ImageChops.multiply(bill, layer)
         bill.save(directory / "hotel_receipt.png")
 
     if "Ultraviolet" in parts:

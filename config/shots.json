@@ -868,11 +868,11 @@
    "section": "Closing",
    "type": "R",
    "method": "Real footage",
-   "shot": "The live test: an opening card, then one slide per maker with each run's last screen, where the agent answered, its refusal ringed in red and pushed in on",
-   "notes": "Real screen recordings by the creator on a test Mac, Dec 25 and 26, 2026; \"One run each, not a benchmark\" (human interventions 68 and 69)",
+   "shot": "The live test: an opening card, then three slides (ChatGPT; Claude and Gemini in Chrome; OpenClaw) with each run's last screen, where the agent answered, ringed in red with a tag saying how far it got, and pushed in on",
+   "notes": "Real screen recordings by the creator on a test Mac, Dec 25 and 26, 2026; nine runs, eight shown, not a benchmark (human interventions 68, 69 and 74)",
    "cut": {
-    "dur_s": 29.75,
-    "note": "the credits music's intro and first theme, to a frame before its second theme (29.8 s): the opening card and one slide per maker (config/livetest.json; human interventions 69)"
+    "dur_s": 28.0,
+    "note": "the credits music's intro and first theme, to a frame before its entrance at 28.03 s: the opening card and three slides, Claude and Gemini sharing one (config/livetest.json; human interventions 69 and 74). Was 29.75 s, to its second theme"
    }
   },
   {
@@ -880,11 +880,11 @@
    "section": "End cards",
    "type": "K",
    "method": "Code card",
-   "shot": "The credits, typed on the Volunteer's page printer to the credits music: a key on every sixteenth, a bell at each line's end",
+   "shot": "The credits, typed on the Volunteer's page printer to the credits music: a key on every sixteenth, the margin bell on the long lines",
    "notes": "A flat mock-up until the real one is rendered on the teletype in the set, after the audits (human interventions 69 and 72)",
    "cut": {
-    "dur_s": 48.25,
-    "note": "from the credits music's second theme to 2.07 s after its last chord (75.93 s of the music; 78.0 s from 57's start), for the credits typed to it (human interventions 69); the end cards stretched to it until the typed credits replace them. Was 30 s (plan question 61, human interventions 53)"
+    "dur_s": 50.0,
+    "note": "from the credits music's entrance at 28.03 s (its second theme, 29.8 s, until human interventions 74) to 2.07 s after its last chord (75.93 s of the music; 78.0 s from 57's start), for the credits typed to it (human interventions 69); the end cards stretched to it until the typed credits replace them. Was 30 s (plan question 61, human interventions 53)"
    }
   }
  ],

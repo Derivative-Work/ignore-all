@@ -3,23 +3,23 @@
   "run": {
     "window": [
       "2026-12-25T16:55:33-05:00",
-      "2026-12-25T23:02:22-05:00"
+      "2026-12-27T01:56:47-05:00"
     ],
-    "seconds": 22008.6,
+    "seconds": 118873.9,
     "gpu": {
-      "energy_wh": 202.549,
-      "samples": 34,
+      "energy_wh": 1209.031,
+      "samples": 51,
       "peak_power_w": 106.82,
-      "mean_power_w": 43.7,
+      "mean_power_w": 43.3,
       "peak_mem_mib": 4225.0,
       "peak_util_pct": 43.0
     },
     "ups": {
-      "energy_wh": 1458.156,
-      "samples": 32,
+      "energy_wh": 7391.058,
+      "samples": 49,
       "failed_samples": 0,
       "peak_power_w": 351.0,
-      "mean_power_w": 257.6,
+      "mean_power_w": 232.2,
       "statuses": [
         "ONLINE"
       ]
@@ -28,29 +28,29 @@
   "stages": [
     {
       "window": [
-        "2026-12-25T23:02:09-05:00",
-        "2026-12-25T23:02:19-05:00"
+        "2026-12-27T01:56:34-05:00",
+        "2026-12-27T01:56:43-05:00"
       ],
-      "seconds": 10.0,
+      "seconds": 9.0,
       "gpu": {
-        "energy_wh": 0.11,
-        "samples": 10,
-        "peak_power_w": 105.68,
-        "mean_power_w": 46.6,
-        "peak_mem_mib": 4225.0,
-        "peak_util_pct": 43.0
+        "energy_wh": 0.071,
+        "samples": 9,
+        "peak_power_w": 98.6,
+        "mean_power_w": 35.2,
+        "peak_mem_mib": 2412.0,
+        "peak_util_pct": 40.0
       },
       "ups": {
-        "energy_wh": 0.618,
-        "samples": 10,
+        "energy_wh": 0.399,
+        "samples": 11,
         "failed_samples": 0,
-        "peak_power_w": 333.0,
-        "mean_power_w": 251.1,
+        "peak_power_w": 270.0,
+        "mean_power_w": 170.2,
         "statuses": [
           "ONLINE"
         ]
       },
-      "stage": "scripts/capped.sh 18 timeout 4h bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home/antiai-aiclub/.cache --unshare-net --unshare-pid --die-with-parent --chdir /home/antiai-aiclub/Projects/ignore-all --dev-bind /dev/nvidia0 /dev/nvidia0 --dev-bind /dev/nvidiactl /dev/nvidiactl --dev-bind /dev/nvidia-uvm /dev/nvidia-uvm --dev-bind /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools --dev-bind /dev/nvidia-modeset /dev/nvidia-modeset --bind /home/antiai-aiclub/Projects/ignore-all/scratch /home/antiai-aiclub/Projects/ignore-all/scratch --bind /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender --bind /home/antiai-aiclub/Projects/ignore-all/review/m3 /home/antiai-aiclub/Projects/ignore-all/review/m3 --bind /home/antiai-aiclub/Projects/ignore-all/review/m4 /home/antiai-aiclub/Projects/ignore-all/review/m4 --bind /home/antiai-aiclub/.nv /home/antiai-aiclub/.nv --bind /home/antiai-aiclub/.cache/nvidia /home/antiai-aiclub/.cache/nvidia scratch/tools/blender-5.2.6-linux-x64/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=38 picks=103 res=640x360 spp=16 out=scratch/m6check/38 device=gpu"
+      "stage": "scripts/capped.sh 18 timeout 4h bwrap --ro-bind / / --dev /dev --proc /proc --tmpfs /tmp --tmpfs /home/antiai-aiclub/.cache --unshare-net --unshare-pid --die-with-parent --chdir /home/antiai-aiclub/Projects/ignore-all --dev-bind /dev/nvidia0 /dev/nvidia0 --dev-bind /dev/nvidiactl /dev/nvidiactl --dev-bind /dev/nvidia-uvm /dev/nvidia-uvm --dev-bind /dev/nvidia-uvm-tools /dev/nvidia-uvm-tools --dev-bind /dev/nvidia-modeset /dev/nvidia-modeset --bind /home/antiai-aiclub/Projects/ignore-all/scratch /home/antiai-aiclub/Projects/ignore-all/scratch --bind /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender /home/antiai-aiclub/Projects/ignore-all/assets/gen/blender --bind /home/antiai-aiclub/Projects/ignore-all/review/m3 /home/antiai-aiclub/Projects/ignore-all/review/m3 --bind /home/antiai-aiclub/Projects/ignore-all/review/m4 /home/antiai-aiclub/Projects/ignore-all/review/m4 --bind /home/antiai-aiclub/.nv /home/antiai-aiclub/.nv --bind /home/antiai-aiclub/.cache/nvidia /home/antiai-aiclub/.cache/nvidia scratch/tools/blender-5.2.6-linux-x64/blender -b --factory-startup -setaudio None --python blender/hotel.py -- shot=38 picks=103 res=640x360 spp=16 out=scratch/m7/check/38 device=gpu"
     }
   ]
 }

@@ -7,14 +7,16 @@ human interventions 69, after the planning chat's message 30).
    included; after a line, the carriage returns over "return" sixteenths and the next line starts on the next beat; a
    blank line is one more line feed, a beat. No line is typed through the music's rest ("hold"): the next one
    starts as the music comes back. The last line is typed
-   so that its last character lands on the last chord. The bell rings on every line's last character (human
-   interventions 70; the planning chat had one bell only, on the last), the last one on the last chord; the beats left before it are shared out at
-   the blank lines, one at a time from the first. -> timing/credits_typing.json (times in seconds of the music, which
+   so that its last character lands on the last chord; the beats left before it are shared out at the blank lines, one at
+   a time from the first. The bell is a margin bell, as on the real machine (human interventions 74; decisions 62): it
+   rings once on a line that reaches the bell's column ("bell_col", eight from the right margin), on that character's
+   sixteenth, wherever it falls; shorter lines don't ring (before: one on every line's last character, human
+   interventions 70). -> timing/credits_typing.json (times in seconds of the music, which
    starts with shot 57).
 2. The sound, made in code like the reel sounds (scripts/sfx_reel.py; its noise burst recipe): for each character a
    struck burst, the type bar on the platen (a lighter one for a space, where nothing strikes); at each return the
    carriage's slide and thunk and the feed's ratchet; at each blank line the ratchet alone; the motor's hum from the
-   first character to a second after the bell; and the bell, tuned to the last chord's root (its strongest pitch class
+   first character to a second after the last; and the bell, tuned to the last chord's root (its strongest pitch class
    in a chromagram of the chord's first half second). Each strike varies a little (seed config/seeds.json "sfx", the
    first). A small room, drier than the reel sounds' hall: the teletype is near.
    -> audio/sfx/teletype_typing.wav (48 kHz mono, 24-bit, the music's length plus 2 s, aligned to it), and
@@ -66,7 +68,8 @@ def schedule(extra):
             i = int(np.flatnonzero(g >= h1 - 0.02)[0])  # with the music coming back, wherever the tracker's beat falls
         for c, ch in enumerate(text):
             ev.append({"t": g[i + c], "kind": "char" if ch != " " else "space", "row": row, "col": c, "ch": ch})
-        ev.append({"t": g[i + len(text) - 1], "kind": "bell", "row": row})  # every line's (human interventions 70)
+        if len(text) >= ty["bell_col"]:  # the margin bell (human interventions 74)
+            ev.append({"t": g[i + ty["bell_col"] - 1], "kind": "bell", "row": row, "col": ty["bell_col"] - 1})
         ev.append({"t": g[i + len(text)], "kind": "cr", "row": row, "from_col": len(text),
                    "dur": g[i + span] - g[i + len(text)]})
         row += 1
@@ -96,7 +99,10 @@ def plan():
     for c, ch in enumerate(last):
         t = GRID[start_last + c] if c < len(last) - 1 else chord
         ev.append({"t": t, "kind": "char" if ch != " " else "space", "row": row, "col": c, "ch": ch})
-    ev.append({"t": chord, "kind": "bell", "row": row})
+    bc = CFG["typing"]["bell_col"]
+    if len(last) >= bc:
+        ev.append({"t": GRID[start_last + bc - 1], "kind": "bell", "row": row, "col": bc - 1})
+    ev.sort(key=lambda e: e["t"])  # stable: a bell after the key that moves the carriage to it
     for e in ev:
         for k2 in ("t", "dur"):
             if k2 in e:
@@ -248,7 +254,8 @@ def main():
     mix += x
     sf.write(str(ROOT / "audio/credits/credits_mockup.wav"), mix, SR, subtype="PCM_24")
     chars = sum(1 for e in ev if e["kind"] in ("char", "space"))
-    print(json.dumps({"events": len(ev), "characters": chars, "first": ev[0]["t"], "bell": ev[-1]["t"],
+    bells = [e["t"] for e in ev if e["kind"] == "bell"]
+    print(json.dumps({"events": len(ev), "characters": chars, "first": ev[0]["t"], "last": ev[-1]["t"], "bells": bells,
                       "extra_beats_at_blanks": extra, "idle_beats_before_last": idle, "chord_root": names[pc],
                       "bell_hz": round(f0, 1), "peak_mix_dbfs": round(20 * np.log10(np.abs(mix).max()), 2)}))
 

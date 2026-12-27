@@ -1,9 +1,9 @@
 // Shot 57, the live test (human interventions 68 and 69): after the reel runs out, in modern colour like the end cards,
-// under the credits music. An opening card, then one slide per maker (ChatGPT, Claude, Gemini, OpenClaw), each holding
-// its runs' last screens (scripts/m6_livetest.py: cropped, the private parts blurred) in full-width rows, each with
-// its setting, how it read the video and the time. In each, the passage where the agent named the injection is
-// ringed in the honest card's red, the rest dimmed, and the picture pushes in to it; the rings follow one another on the
-// music's beats. Boxes and timing from config/livetest.json, words only from config/cards.json "live_test".
+// under the credits music. An opening card, then three slides (ChatGPT; Claude and Gemini in Chrome, human interventions
+// 74; OpenClaw), each holding its runs' last screens (scripts/m6_livetest.py: cropped, the private parts blurred) in
+// full-width rows, each with its setting, how it read the video and the time, and a tag saying how far it got (the M7
+// audits' T3). In each, the passage where the agent answered is ringed in the honest card's red, the rest dimmed, and the
+// picture pushes in to it; the rings and their tags follow one another on the music's beats. Boxes and timing from config/livetest.json, words only from config/cards.json "live_test".
 import React from 'react';
 import {AbsoluteFill, Easing, Img, Sequence, interpolate, staticFile, useCurrentFrame} from 'remotion';
 import {CARDS, FPS, LIVE, SANS, clamp, smoothT} from '../config';
@@ -12,6 +12,7 @@ const T = LIVE.timing;
 const L = CARDS.live_test;
 const RED = '#c8142b';
 const MUTED = '#8f8a7e';
+const TAG = '#e8424f'; // the ring's red, lighter, so small capitals read on the dark page
 const page: React.CSSProperties = {backgroundColor: '#0d0c10', color: '#ece6da', fontFamily: SANS};
 const RUNS: Record<string, any> = Object.fromEntries((LIVE.runs as any[]).map((r) => [r.id, r]));
 const PAD = [12, 7]; // round the passage's text, unless the run says otherwise (scripts/m6_livetest.py --measure)
@@ -80,12 +81,19 @@ const Panel: React.FC<{run: any; box: Box; r0: number}> = ({run, box, r0}) => {
   const draw = interpolate(f, [r0, r0 + T.ring_in], [0, 1], {...clamp, easing: Easing.out(Easing.cubic)});
   const per = 2 * (rW + rH);
   const rr = Math.min(10, py + 4);
+  const tag = (L.tags ?? {})[run.id] as string | undefined;
+  const tagStyle: React.CSSProperties = {fontSize: box.side ? 19 : 22, letterSpacing: 2.5, fontWeight: 600, color: TAG,
+    opacity: draw, whiteSpace: 'nowrap'};
   return (
     <div style={{position: 'absolute', left: box.x, top: box.y, width: box.w, height: box.h}}>
       <div style={box.side ? {position: 'absolute', left: 0, top: 0, width: SIDE - 30, height: box.h, display: 'flex',
         flexDirection: 'column', justifyContent: 'center'} : {}}>
-        <div style={{fontSize: box.side ? 30 : 34, fontWeight: 500, lineHeight: 1.25}}>{title}</div>
+        <div style={{display: 'flex', alignItems: 'baseline', gap: 28}}>
+          <div style={{fontSize: box.side ? 30 : 34, fontWeight: 500, lineHeight: 1.25}}>{title}</div>
+          {tag && !box.side ? <div style={tagStyle}>{tag}</div> : null}
+        </div>
         <div style={{fontSize: box.side ? 23 : 25, color: MUTED, marginTop: 8, lineHeight: 1.3, whiteSpace: box.side ? 'normal' : 'nowrap', textWrap: 'balance'} as React.CSSProperties}>{line}</div>
+        {tag && box.side ? <div style={{...tagStyle, marginTop: 12, lineHeight: 1.35, whiteSpace: 'normal', textWrap: 'balance'} as React.CSSProperties}>{tag}</div> : null}
       </div>
       <div style={{position: 'absolute', left: ax, top: lh, width: AW, height: AH, overflow: 'hidden', borderRadius: 8, backgroundColor: '#000'}}>
         <div style={{position: 'absolute', left: 0, top: 0, width: w, height: h, transformOrigin: '0 0',

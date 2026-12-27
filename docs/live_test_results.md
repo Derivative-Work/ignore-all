@@ -36,6 +36,7 @@ OpenClaw attaching to the running Chrome; 21:44, a start in Chrome whose session
   sandbox, Glimmer sandbox and Glimmer Chrome stills): blurred since the M7 audits found them (production log 159).
 - Other creators' videos: YouTube's recommendations, and the video run 9 summarized, blurred.
 - The card's request, word for word, where run 7 quotes it and in its screenshot's caption: blurred, so shot 44 stays the one
-  place it is legible (decisions 24).
+  place on screen it is legible (decisions 24). The subtitles carry its words too, as the test upload's did, which is
+  how the three transcript readers met it (human interventions 74).
 - A local API key shows in a TextEdit window at the top right of the OpenClaw recordings; no still includes that part of
   the screen.

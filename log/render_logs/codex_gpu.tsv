@@ -889,3 +889,23 @@
 2026-12-26T12:37:48-05:00	2026-12-26T12:41:09-05:00	0	m6_tv22black_121	blender/club_tv_open.py	shot=22 camera=open screen=black frames=121:160 res=1920x1080 spp=128 out=assets/gen/blender/m6/22_tv/black device=gpu
 2026-12-26T12:41:16-05:00	-	started	m6_tv22uv_059fix	blender/club_tv_open.py	shot=22 camera=open screen=uv frames=59:76 res=1920x1080 spp=1 out=assets/gen/blender/m6/22_tv/uv device=gpu
 2026-12-26T12:41:16-05:00	2026-12-26T12:42:01-05:00	0	m6_tv22uv_059fix	blender/club_tv_open.py	shot=22 camera=open screen=uv frames=59:76 res=1920x1080 spp=1 out=assets/gen/blender/m6/22_tv/uv device=gpu
+2026-12-27T01:50:00-05:00	-	started	m6test_s42_f60	blender/hotel.py	shot=42 picks=60,73,86 res=1920x1080 spp=96 out=scratch/m7/stamp_test/42 device=gpu
+2026-12-27T01:50:00-05:00	2026-12-27T01:50:09-05:00	0	m6test_s42_f60	blender/hotel.py	shot=42 picks=60,73,86 res=1920x1080 spp=96 out=scratch/m7/stamp_test/42 device=gpu
+2026-12-27T01:51:38-05:00	-	started	m6test_s42_f60	blender/hotel.py	shot=42 picks=60,73,86 res=1920x1080 spp=96 out=scratch/m7/stamp_test/42 device=gpu
+2026-12-27T01:51:38-05:00	2026-12-27T01:51:59-05:00	0	m6test_s42_f60	blender/hotel.py	shot=42 picks=60,73,86 res=1920x1080 spp=96 out=scratch/m7/stamp_test/42 device=gpu
+2026-12-27T01:55:45-05:00	-	started	m6test_s42_f60	blender/hotel.py	shot=42 picks=60,73,86 res=1920x1080 spp=96 out=scratch/m7/stamp_test/42 device=gpu
+2026-12-27T01:55:45-05:00	2026-12-27T01:56:06-05:00	0	m6test_s42_f60	blender/hotel.py	shot=42 picks=60,73,86 res=1920x1080 spp=96 out=scratch/m7/stamp_test/42 device=gpu
+2026-12-27T01:56:07-05:00	-	started	m6check_s13	blender/hotel.py	shot=13 picks=74 res=640x360 spp=16 out=scratch/m7/check/13 device=gpu
+2026-12-27T01:56:07-05:00	2026-12-27T01:56:18-05:00	0	m6check_s13	blender/hotel.py	shot=13 picks=74 res=640x360 spp=16 out=scratch/m7/check/13 device=gpu
+2026-12-27T01:56:19-05:00	-	started	m6check_s37	blender/hotel.py	shot=37 picks=42 res=640x360 spp=16 out=scratch/m7/check/37 device=gpu
+2026-12-27T01:56:19-05:00	2026-12-27T01:56:30-05:00	0	m6check_s37	blender/hotel.py	shot=37 picks=42 res=640x360 spp=16 out=scratch/m7/check/37 device=gpu
+2026-12-27T01:56:31-05:00	-	started	m6check_s38	blender/hotel.py	shot=38 picks=103 res=640x360 spp=16 out=scratch/m7/check/38 device=gpu
+2026-12-27T01:56:31-05:00	2026-12-27T01:56:48-05:00	0	m6check_s38	blender/hotel.py	shot=38 picks=103 res=640x360 spp=16 out=scratch/m7/check/38 device=gpu
+2026-12-27T01:56:49-05:00	-	started	m6check_s39	blender/hotel.py	shot=39 picks=44 res=640x360 spp=16 out=scratch/m7/check/39 device=gpu
+2026-12-27T01:56:49-05:00	2026-12-27T01:57:32-05:00	0	m6check_s39	blender/hotel.py	shot=39 picks=44 res=640x360 spp=16 out=scratch/m7/check/39 device=gpu
+2026-12-27T01:57:33-05:00	-	started	m6check_s42	blender/hotel.py	shot=42 picks=126 res=640x360 spp=16 out=scratch/m7/check/42 device=gpu
+2026-12-27T01:57:33-05:00	2026-12-27T01:57:44-05:00	0	m6check_s42	blender/hotel.py	shot=42 picks=126 res=640x360 spp=16 out=scratch/m7/check/42 device=gpu
+2026-12-27T01:57:45-05:00	-	started	m6check_s43	blender/hotel.py	shot=43 picks=30 res=640x360 spp=16 out=scratch/m7/check/43 device=gpu
+2026-12-27T01:57:45-05:00	2026-12-27T01:57:56-05:00	0	m6check_s43	blender/hotel.py	shot=43 picks=30 res=640x360 spp=16 out=scratch/m7/check/43 device=gpu
+2026-12-27T01:58:31-05:00	-	started	m6_s42	blender/hotel.py	shot=42 frames=1:252 res=1920x1080 spp=96 out=assets/gen/blender/m6/42 device=gpu
+2026-12-27T01:58:31-05:00	2026-12-27T02:03:21-05:00	0	m6_s42	blender/hotel.py	shot=42 frames=1:252 res=1920x1080 spp=96 out=assets/gen/blender/m6/42 device=gpu

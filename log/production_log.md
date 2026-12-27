@@ -4879,3 +4879,61 @@ Human interventions 73.
   (ChatGPT 3); cards 1, 4, 5, 7, 8, 12, 15 and 16 against their quotes; shots 20 and 20a from rc2. The typing planner
   (`scripts/credits_typing.py`'s `plan()` on drafts): with the trifecta line and the dated Microsoft line the page runs 22
   to 34 sixteenths long at a 3-sixteenth carriage return; at 2, one draft fits exactly (T7).
+
+## 160. 2026-12-27 — The M7 rulings carried out: the closing's words and slides, the margin bell, 42 stamped, the subtitles; the cards condensed for the human (GPU: Blender; CPU)
+
+Human interventions 74 and 75; decisions 62.
+
+- **The fact cards, condensed** (not yet in the video): `docs/m7_cards_condensed.md`, each card's words now and proposed
+  and its pace over its time on screen (from `scripts/audit_prompt.py`'s card times; a scratch script,
+  `scratch/m7/card_pace.py`). Revised after human interventions 75: card 11 keeps Copilot Actions and Gemini in Chrome,
+  card 15 reworded. Sent to the human; the cards change in `config/cards.json` only once they are approved.
+- **57, the live test** (T2 to T5, H4; the words as the triage gave them): `config/cards.json` "live_test": the opening
+  card's three lines, the slides ChatGPT, "In Chrome" (Claude and Gemini) and OpenClaw, the run lines with the local
+  models' makers, and a new "tags" field, one per run. `config/livetest.json`: the slides at 6.63, 13.32 (stagger 5
+  beats) and 19.13 s, the shot to 28.0 s; Claude's and Gemini's find boxes narrowed to their last two lines and
+  `.venv/bin/python -I scripts/m6_livetest.py --measure --sheet` → their rings [1209, 746, 289, 37] and [1179, 574, 328,
+  34], two lines each (`review/m6/57_rings/claude.jpg`, `gemini.jpg`, viewed), the stills made again.
+  `remotion/src/components/LiveTest.tsx`: the tag beside the run's name in the ring's red lightened for reading
+  (`#e8424f`), under the run's words in the rows of four, wrapped there, fading in as the ring draws.
+- **The lengths:** `config/shots.json` 57 28.0 s, 59 50.0 s (their descriptions too); `config/credits.json` start 28.0.
+  `.venv/bin/python -I scripts/timing_map.py` → `timing/map.json`: 57 from frame 8055 for 672, 59 from 8727 for 1,200,
+  the edit still 9,927 frames.
+- **The credits** (T7, H1): `config/cards.json` "credits_typed" the triage's page; `scripts/credits_typing.py` and
+  `config/credits.json`: the margin bell (`bell_col` 32). `.venv/bin/python -I scripts/credits_typing.py` →
+  `timing/credits_typing.json`: 335 events, 318 characters from 28.061 s, the last on the last chord (75.929 s), 10 beats
+  spare at the blank lines (4, 3, 3), four bells at 31.52, 53.54, 57.99 and 71.38 s.
+- **Codex's typing, take A, on the new schedule:** the takes made for the old one moved to `archive/m6/teletype_sfx_v1/`
+  (with their sheet); `.venv/bin/python -I scripts/sfx_teletype.py` made take A (`audio/sfx/codex/teletype_a.wav`, its
+  mix and stems), which passed the script's own checks (−26.2 LUFS, 6 LU under the music; the mix −2.59 dBFS, −2.57 at
+  4x; every key within 0.15 ms of its event), then stopped at take B, whose softer attack now misses its own 1 ms check
+  (2.4 ms); C and the sheet were not made. B and C aren't in the edit. Checked by the agent: A's stems sum to it exactly,
+  and its bell stem's four onsets fall within a millisecond of the schedule's bells. `review/m6/teletype_sfx.jpg` still
+  shows the old schedule.
+- **The edit's sound:** `.venv/bin/python -I scripts/audio_edit.py` → `edit/audio/ignore-all-edit-nofallback.wav` and
+  `-unfiltered.wav`: unchanged gain (+1.9 dB), −14.6 and −14.7 LUFS, −1.0 dBTP.
+- **42, the receipt stamped DRAMATIZED** (H5): `config/signs.json` `register_receipt` gains the stamp and its face;
+  `blender/build_hotel.py` draws it in its print master, 21's OPEN recipe (decisions 62), between HELD and THROUGH →
+  `assets/gen/blender/lib/hotel_receipt.png` (the old one in `archive/m6/hotel_receipt_v1/`). The image is packed into
+  the hotel's library, so the library was rebuilt: `scripts/capped.sh 18 scratch/tools/blender-5.2.6-linux-x64/blender
+  -b --factory-startup -setaudio None --python blender/build_hotel.py -- lib=hotel_m7.blend` (26 s, 806,658 polygons),
+  then swapped in for `hotel.blend` (the old one in `archive/m6/hotel_lib_before_m7_stamp/`). `blender/hotel.py` skips
+  the retired 21 when it reads the shots' lengths (decisions 62); without that it didn't load. Checks: `TEST=1
+  RES=1920x1080 SPP=96 FRAMES=60,73,86 OUT=scratch/m7/stamp_test scripts/m6_renders.sh 42` (the stamp reads at 1:1 on
+  frame 73), and `CHECK=1 OUT=scratch/m7/check scripts/m6_renders.sh 13 37 38 39 42 43`: each within one level of its
+  m6_01 check (`scratch/m6check`), so no other hotel shot changed. The final: 42's frames 1 to 88 (the register, before
+  the cloakroom at 89) moved to `archive/m6/42_before_stamp/`, then `scripts/power_run.sh m7_42_stamp
+  'scripts/m6_renders.sh 42'` → `assets/gen/blender/m6/42/` (88 frames at 1920x1080, 96 samples, 297 s; GPU 13.9 Wh,
+  peak 376 W, 4.2 GB; UPS 33.4 Wh; `log/render_logs/m7_42_stamp_*`). Against the old frames, only 63 to 88 change (the
+  receipt), and two pixels of 29. `review/m6/42_stamp.jpg` (viewed). The renders' wrapper writes its logs under the job's
+  name, so `log/render_logs/codex_m6_s42_*` and `codex_m6check_s{13,37,38,39,42,43}_*` now hold these runs (the earlier
+  ones in git).
+- **The subtitles** (H3): `scripts/srt.py` adds the advisory over shot 1 and the blacklight card's writing from 44's
+  frame 56 to its end, as the test upload had them → `subtitles/ignore-all.en.srt` (71 cues; the card at 4:16.958 to
+  4:21.667, as in `edit/livetest/ignore-all-livetest.en.srt`). The claim corrected in `docs/live_test_results.md` and
+  `CLAUDE.md`: shot 44 is the one place on screen the request can be read; the subtitles carry it too.
+- **The record:** `docs/plan.md` questions 67 (first half answered) and 72.
+- **The preview:** `cd remotion && npx remotion render ClosingMock ../scratch/m7/closing_mock_v3.mp4` (twice: the first
+  showed the longest tag running into its picture in the rows of four, so the tags there wrap), with the edit's sound
+  from 57's first frame (335.625 s, 78 s) → `review/m6/n74_closing.mp4` (7.1 MB, git-ignored). Frames viewed: the
+  opening card, each slide with its tags, the typed page.
