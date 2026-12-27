@@ -5372,3 +5372,37 @@ Human interventions 78 (question 1) and the notes after it; production logs 168 
 `.venv/bin/python -I scripts/metadata.py rc4`: `METADATA.md` now names `renders/final/ignore-all_1080p_rc4.mp4` (6:53.6,
 1,837.4 MB) and the four Shorts' files with their lengths and sizes (production log 180); the description unchanged
 (`docs/youtube_description.txt`, 4,704 bytes, 14 chapters). The thumbnail line still waits on the human's pick.
+
+## 182. 2026-12-27 — Thumbnail options for A/B tests: 24, from the edit's own frames (CPU)
+
+Human interventions 82; plan question 66.
+
+- **Frames:** `scripts/thumb_stills.py` (new): the `Plain` composition (the edit's picture with its look, no sung line,
+  cards or sound) bundled once into `scratch/tmp/thumb_bundle` and drawn as 1920x1080 stills, one Chrome at a time →
+  `review/thumbnail/frames/f<edit frame>.png` (git-ignored; 49 rendered, about 2 s each, and four copied from production
+  log 169's `scratch/m7/thumbs/`). Survey sheets `review/thumbnail/survey_a.jpg` (shots 9, 10, 15, 15a, 24, 26, 29, 31,
+  48, 50, 53) and `survey_b.jpg` (51, 52, 54, 15b), viewed. The tote board shows 99 throughout 54. The bundle (1.6 GB,
+  the public folder copied in) removed afterwards (`--clean`). The other project's generation run had the GPU from
+  about 14:30; these are CPU only, peak about 1 GB.
+- **Options:** `scripts/thumbnail_bait.py` (new, from All Systems Operational's, same author, MIT: its outlined type,
+  shade, ring and arrow) draws `config/thumbnails.json` (new) on those frames; the probe's LED is found as the biggest
+  blob of bright green, for rings and arrows. Every word is the title, a lyric, words on screen in the video or a fact it
+  states, each option's source in its `why`; no hidden or faint text, no real logo or product screen, nothing from the
+  blacklight card, no green but the LED.
+  - A1–A6, the bare frames: 15b's hand turning the probe, 51's watch before the probe, 51's LED and watch close, 15's
+    close-up, 51's watch and shout, 53's "No.".
+  - B1–B4, the title calm in Alfa Slab One (the edit's slab), cream: on 15b, 51, 7 (the act from the floor), and B4 with
+    the human's line as "modeled with GPT-6.3 Astra".
+  - C1–C14, louder (Jost Black, white and yellow, outlined; red rings and arrows): the title over 51's shout (C1), "I'LL
+    ASK A HUNDRED TIMES." on 15's face (C2, her lyric), "NO." (C3, 53), "TRY 99: NO." (C4, 54), "HYPNOTIST VS AI AGENT"
+    (C5, 15 and 24), "IT NOTICED." with 48's page ringed at "I HAVEN'T FOLLOWED IT." (C6), "THE SET WAS MODELED WITH
+    GPT-6.3 ASTRA" before 29's marquee (C7), "AN AI MOCKS ITS OWN AD" with 50's poster ringed (C8), the title as the
+    crowd shouts it (C9, 51), "IT WROTE THE POEM." (C10, 9's puppet), "PROMPT INJECTION, LIVE." with an arrow to the
+    LED (C11, 15b), "THE 100TH TRY" (C12, 51), the title with "MODELED WITH GPT-6.3 ASTRA" (C13, 51), "THE FASTEST ACT
+    IN TOWN?" (C14, 29).
+- **Out:** `renders/thumbnails/ignore-all_thumbnail_<ID>_<name>.jpg` (1280x720, at most 243 KB, under YouTube's 2 MB)
+  and `.png` (1920x1080); boards `review/thumbnail/thumbnail_options_all.jpg` (every option at 480x270),
+  `thumbnail_options_small.jpg` (at 168x94, the sidebar's size), and `thumbnail_options_{A,B,C}.jpg` (each at 960x540
+  with the phone feed's 360x202 and 168x94 beside it). Viewed at each step: the first pass's LED ring took the little
+  lamp on top as well (fixed with the biggest blob), and C2, C6, C8, C10, B1 and B3 had type over a face, the page or
+  the edge (moved). At 168x94 the B titles and the small "modeled with" lines don't read; the C lines do.
