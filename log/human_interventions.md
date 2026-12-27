@@ -935,3 +935,17 @@ Append-only. Every human action: when, what, and why. Planning-chat message numb
   card 11 starts. The typed page's creator line names the accessibility work at Microsoft and the work on agent sandboxes now
   (as the disclosure card's "Builds sandboxes for coding agents at work"); its words go back to the human.
 - **Done:** production log 161; decisions 63.
+
+## 77. 2026-12-27 — The typed credits approved; rc3 for the final look; the push, and the release work started
+
+- **Said:** "The typed credits are now good. It's ready for the final look once you're able." (during production log
+  162), then, after rc3 was sent: "Push and start while I review it".
+- **On:** the typed page as human interventions 76 left it (the creator's two lines included), and rc3
+  (`review/m6/final_rc3_ids_small.mp4`; production log 163).
+- **Read as:** the typed credits' words are approved, and the human wanted the render on the page printer and a
+  release candidate with everything for a final look. The push is of `main` as committed (66 commits, efea41a to
+  a67afcb, to `origin`), once; any later push is asked for again. "Start" is the release work that needs no ruling:
+  the sources for the condensed cards, the description and metadata, the README, release notes, the licences and
+  credits, and the release staging, with the open questions (65 to 69, 71a) put to the human. rc3 is not yet approved;
+  no draft release is made, nothing is made public.
+- **Done:** pushed 2026-12-27 (efea41a..a67afcb); production logs 164 and on.
