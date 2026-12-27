@@ -5128,3 +5128,29 @@ The brief's live-test item ("each vendor's terms on publishing results"); human 
   in entertainment, which cover the Chrome and YouTube interface in every still of 57. Not read: YouTube's brand site
   (served no text), regional versions, Apple's interface. Put to the human as plan question 73.
 - **`.gitignore`:** `docs/sources/terms/*.html`.
+
+## 168. 2026-12-27 — The fixes for rc4 found and briefed to Codex (m6_08) (CPU; GPU by Codex)
+
+Human interventions 78.
+
+- **Found:**
+  - 10's floating boards are the three strips of gaffer tape, built in `blender/lib/gr_stage.py` as boxes centred at
+    z 0.459, 0.003 thick (0.4575 to 0.4605), over boards whose tops are at 0.450 (a Blender query of `club.blend`'s
+    "Deck": `scratch` script, its output in this entry): 7.5 mm in the air and 3 mm thick, which at the marionette's
+    scale reads as loose boards. Several of the club's shots draw them; some hide or move them already. Only 10 is
+    re-rendered for them (the human's word), and 12, which is rendered again for its shadow.
+  - 12 is her generated take `m4_12_s101` over Codex's plate (`plates/12/motion_r2`), steered by Codex's stand-in: the
+    human's way to her shadow (a model of her seen only by shadow rays, in the plate) fits it.
+  - 16 and 34's writing is Codex's wax-deposit texture (`blender/lib/gr_rouge.py`), set in script faces.
+  - 29's view of the poster is its own plate (`plates/29/pov/motion`, frames 20 to 45; `blender/street_plates.py`),
+    and card 9 (bottom right, about x 1450 to 1850, y 600 to 870 at 1080, measured on rc3's frame 4177) covers its lower
+    lines.
+- **`config/signs.json`:** the rival poster's second line "UP TO 300 CLICKS A MINUTE!" (was "300 CLICKS A MINUTE!").
+- **Moved aside** before the run (renderers skip what exists): `assets/gen/blender/m6/10`, `16`, `34` and
+  `plates/29/pov` to `archive/m6/before_m6_08/`; their check and test stills to `scratch/m6check_before_m6_08/` and
+  `scratch/m6test_before_m6_08/`.
+- **Codex m6_08** (`log/prompts/codex/m6_08_rc4_fixes.md`, verbatim; `scratch/codex/run_m6_08.sh`, resuming the club
+  session at xhigh): the tape seated (10 re-rendered, the fix local to the views that need it, the source corrected
+  without rebuilding `club.blend`); her shadow from a shadow-only stand-in in a new plate `plates/12/motion_r3`; the
+  lipstick reworked as a stick's strokes of wax on glass, 16 and 34 re-rendered; the bill remade and 29's `pov` camera
+  reframed so every word lies clear of card 9 and the captions. Checks of 9a and 11 against their finals; four sheets.
