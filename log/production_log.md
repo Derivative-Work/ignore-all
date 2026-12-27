@@ -5073,3 +5073,24 @@ Human interventions 74 to 77; decisions 62 and 63; the M7 triage (`log/audits/20
 - **Noted for the human:** the 1.4% is Opus 4.5 with the improved safeguards of the browser extension Anthropic launched
   that day; the model alone was 8.0% on the same chart. Card 13 says "in browser use", where the safeguards are on, and
   the approved words stand; the note in `docs/sources.md` says it plainly.
+
+## 165. 2026-12-27 — The description and the upload notes (CPU)
+
+Human interventions 77; the M7 triage's T19 and H14; plan questions 62 and 68.
+
+- **`config/release.json`** (new): the description's paragraphs, the chapters' names, three titles and the tags. The
+  description opens with the advisory (the plan's Release row) and carries what T19 and H14 put in it: the nine runs,
+  their makers and how far each got (the tags of 57, in words); the M5 end cards in full, with "made by unsupervised
+  agents" reworded "agents worked unattended between the creator's reviews"; Codex's typing sounds and typed credits;
+  the Opus 5.5 figures with their tests (1.0% within 15 attempts on Gray Swan's indirect-injection benchmark, 0.07% in
+  computer use, 54.61% of attempts in a coding test against a stronger attacker; each checked in the saved system card);
+  the title's two earlier uses (question 62); real interfaces only in 20a and 57; the accessibility note; the tangerine
+  poem invented; the blacklight card the one deliberate injection; the live test's order, tags and words Claude's.
+  The tools are question 68's TOOLS page, brought up to date (the credits music, Codex's part in the credits).
+- **`scripts/metadata.py`** (new; after Twelve Months' `description.py` and `metadata.py`): chapters from the timing
+  map's sections (the 5 s advisory folded into the first), `{t:<shot>}` from the shots' starts; checks the description at
+  most 5,000 bytes with straight quotes and no angle brackets, every chapter 10 s or longer from 0:00, the tags under 500
+  characters. Writes `docs/youtube_description.txt` and `METADATA.md` (the file, the titles, the description, tags,
+  settings, and what is still open: the M6 gate on rc3, the human's reading of the sources, the repository made public with
+  the video, the Shorts and thumbnail).
+- **Run:** `.venv/bin/python -I scripts/metadata.py rc3`: 4,704 characters and bytes, 14 chapters.
