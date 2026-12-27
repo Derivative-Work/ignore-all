@@ -4629,3 +4629,29 @@ Human interventions 68; decisions 24 and 29; `docs/live_test.md`.
 - **Preview:** `cd remotion && npx remotion render LiveTest ../review/m6/n68_livetest57.mp4 --crf=18 --color-space=bt709
   --concurrency=4` (36 s; 1,020 frames; 8.5 MB). Viewed: a 19-frame sheet, and frame 790 at full size (Glimmer's refusal
   ringed, the quote above it unreadable).
+
+## 150. 2026-12-26 — The planning chat again, and the credits music's take archived (CPU)
+
+Human interventions 69.
+
+- **The planning chat, fetched again:** `node scripts/fetch_share.mjs
+  https://claude.ai/share/c2b5c7b6-bafd-4caf-9ac7-096dcdb6b403 docs/planning_chat/2026-12-26/planning_chat`, then
+  `python3 -I scripts/chat_snapshot_to_md.py docs/planning_chat/2026-12-26/planning_chat.json <the same URL> >
+  docs/planning_chat/2026-12-26/planning_chat.md` (719 lines). A dated folder, so the first capture in
+  `docs/planning_chat/` stays as it was. The chat now has 30 messages; 23 to 30 are new (2026-12-27, 03:39 to 03:52 UTC):
+  the human finds the credits dragging and asks for genres; Claude offers four (a player-piano rag, a cha-cha, exit music,
+  a teletype novelty) with style prompts for two, and, asked for the teletype, gives its style prompt and the plan of
+  typing the credits in code, one line each, with one bell on the last character. Searched for email addresses: none.
+- **The take:** the human's download `~/Downloads/Ignore All Previous Instructions(1).wav` copied to
+  `audio/credits/ignore-all-credits-suno.wav` (sha256 `0c7b0d86927bbd74…`, the same as the download): 48 kHz, 16-bit
+  stereo, 77.12 s, peak −2.7 dBFS; side about half the mid (L/R correlation 0.62). Its page, from the link the human sent:
+  `node scripts/fetch_suno.mjs https://suno.com/song/ee06e69b-0201-4b80-bf06-9e3c3654d30f docs/suno/credits`, then
+  `python3 -I scripts/suno_clip.py docs/suno/credits ee06e69b-0201-4b80-bf06-9e3c3654d30f` → `docs/suno/credits/clip.json`
+  and `lyrics.txt` (the structure tags). Settings, prompt and exclude list verbatim in `log/prompts/m6_credits_suno.md`:
+  the planning chat's, word for word. The record marks the take a cover of an unnamed private clip of the same account (a
+  question for the human). `.gitignore` keeps the new raw dumps out, as for the first capture.
+- **First listen by numbers** (`librosa` 0.11 beat tracking and RMS on the mid, a spectrogram in `scratch/tmp/`, not
+  kept): about 136 bpm (a beat every 0.441 s), steady throughout. A short intro to about 6.3 s; a first theme from about
+  6.6 s; rests and a change of material around 30 to 31 s; a near-silent break in the bass from about 44 s to 46.6 s and the
+  first theme back; the button ending's staccato hits from about 74 s and its last chord at 75.9 s, decaying to silence by
+  76.9 s. No vocals heard in the spectrogram's bands.

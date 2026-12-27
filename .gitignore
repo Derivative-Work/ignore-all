@@ -47,6 +47,9 @@ models/
 docs/suno/resp_*.json
 docs/suno/page.html
 docs/planning_chat/planning_chat.html
+docs/planning_chat/*/planning_chat.html
+docs/suno/*/resp_*.json
+docs/suno/*/page.html
 
 # Review stills (large): in the manifest; the contact sheets (review/*.jpg) stay in git
 review/**/*.png
